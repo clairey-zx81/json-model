@@ -1211,7 +1211,8 @@ def is_compatible(version: int, compatibility: str) -> bool:
 def json_schema_test_suite(version: int, fmodel):
     ntests = 0
     # load model
-    checker = model_checker_from_url(fmodel, resolver=Resolver(None, dirmap()), auto=True)
+    resolver = Resolver(None, dirmap())
+    checker = model_checker_from_url(fmodel, resolver=resolver, auto=True, relib="re")
     # run all tests
     path = pathlib.Path(f"./JSON-Schema-Test-Suite/validation/tests")
     if not path.is_dir():
@@ -1270,10 +1271,9 @@ def test_draft9():
 
 @pytest.mark.schema
 @pytest.mark.draft
+@pytest.mark.skip("FIXME: invalid regex issue for python")
 def test_draft_next():
-    pytest.mark.skip("fixme!")
-    # json_schema_test_suite(9999, "../models/json-schema-draft-next.model.json")
-    pass
+    json_schema_test_suite(9999, "../models/json-schema-draft-next.model.json")
 
 # file consistency
 SUFFIXES: list[str] = [
