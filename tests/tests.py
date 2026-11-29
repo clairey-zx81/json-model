@@ -1184,10 +1184,11 @@ def test_schema_suite_tests():
         EXPECT.get("jsts-files-annotation", 0)
     )
 
-# the semantics is not too clear
+# match spec pseudo code
+# sigh: reinventing a complex section syntax tells something about json schema
 def is_compatible(version: int, compatibility: str) -> bool:
     # process in order
-    current, started = 0, True
+    current, valid = 0, True
     for item in compatibility.split(","):
         vs = re.search(r"^(|=|<=)(\d+)$", item)
         assert vs is not None, f"invalid compatibility item: {item}"
@@ -1195,24 +1196,16 @@ def is_compatible(version: int, compatibility: str) -> bool:
         assert iversion > current, f"unordered compatibility item: {item}"
         current = iversion
         if icmp == "=":
-            if version == iversion:
-                return True
-            elif version < iversion:  # ???
-                return False
-            started = False
+            valid = version == iversion
         elif icmp == "":  # section start
-            if version < iversion:
-                return False
-            started = True
+            valid = version >= iversion
         elif icmp == "<=":  # section end
-            assert started, f"unstarted compatibility section: {item}"
-            if version <= iversion:
-                return True
-            started = False
-            # else proceed, but if the next one is <= as well this is strange
+            valid = version <= iversion
         else:  # dead code
             assert False, f"unexpected compatibility comparison: {icmp}"
-    return started
+        if version <= iversion:  # this avoids ambiguities
+            break
+    return valid
 
 @pytest.mark.schema
 def json_schema_test_suite(version: int, fmodel):
