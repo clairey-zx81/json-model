@@ -130,8 +130,9 @@ the following caveats, and others:
 [Sourcemeta](https://sourcemeta.com)
 [JSON Schema Benchmark](https://github.com/sourcemeta-research/jsonschema-benchmark)
 also provides
-[benchmark artifacts](https://github.com/sourcemeta-research/jsonschema-benchmark/actions)
-which includes 15 JSON Schema validation tools including our compiler with
+[benchmark artifacts](https://sourcemeta-research-jsonschema-benchmark.s3.eu-central-003.backblazeb2.com/latest/index.html)
+from [github actions](https://github.com/sourcemeta-research/jsonschema-benchmark/actions)
+which includes 63 JSON Schema validation tools/variants including our compiler with
 C, JS and Python backends, using the `jsu compile` command only.
 
 It should be noted that benchmarking conditions are quite different compared to our own:
@@ -148,10 +149,13 @@ It should be noted that benchmarking conditions are quite different compared to 
 4. Data collection is quite different:
    - There is no loop to compute an average performance, but an initial _cold_ one-shot measure,
      a warming phase loop (up to 1000 rounds, kept under 10 seconds) and a _hot_ one-shot measure:
-     This may tend to mask effects from occasional GC runs.
+     This tend to mask effects from occasional GC and JIT runs.
    - All tests for one schema are measured together: this reduces measure overheads,
      is less favorable to cache effects, and makes it impossible to investigate
      individual test figures.
-5. Performance runs uses multiple dockers through github actions:
+5. The runs also measure parse times, which is an interesting comparison point because
+   use cases really need json validation to be in the same order of magnitude than
+   parsing.
+6. Performance runs uses multiple dockers through github actions:
    Runners assigned to the job were not always homogeneous with older scripts, which
    resulted in unstable reports, but now seem to be identical.
