@@ -151,8 +151,10 @@ Section _The jmc Compiler_ is not too bad for an initial understanding.
 
 Procedure for releasing a new python package version:
 
-- consider releasing both JSU and JMC at the same time!
-- consider testing bowtie and jsonschema-benchmark dockers with the dev branch
+- consider releasing both JSU and JMC at the same time
+- update JSU's JSTS.md bowtie conformance tests
+- check JSB run with the `dev` versions
+- check github CI status on the `dev` branches
 - merge `dev` changes into the `main` branch
 - update `json_model/data/VERSION`, `BACKLOG.md` and `VERSION.md`
 - `git commit` and `git tag` as new version
@@ -171,6 +173,7 @@ Procedure for releasing a new python package version:
 - if okay:
   - push sources and tags: `git push && git push --tags`
   - publish package(s): `twine upload dist/*`
+- regenerate JSU and JMC docker images
 - check `jsonschema-benchmark` container build
 - check `bowtie` container build
 
