@@ -48,7 +48,7 @@ arg("--unshift", "-u", action="store_true", default=False,
     help="unshift measure overhead estimation from reported measures, default is not")
 arg("--compact", "-c", action="store_true", default=False,
     help="compact but less precise comparison display, default is not")
-arg("--performance", "--perf", "-P", default="best", choices=["best", "blaze", "jmc-c", "ajv"],
+arg("--performance", "--perf", "-P", default="best", choices=["best", "blaze", "corvus", "jmc-c", "ajv"],
     help="which tool get the 1.0 performance reference")
 arg("--aggregate", "-g", default="median", choices=["min", "mean", "median"],
     help="choose aggregate function for summarizing performance, default is \"median\"")
@@ -106,9 +106,9 @@ if args.tools in TOOL_SHORTCUT:
 # task letter -> task, column, compilation, description
 TOOLS: dict[str, tuple[str, str, str, str]] = {
     # external references
-    "B": ("blaze", "_blaze_", "blaze", "**blaze** is [Sourcemeta Blaze CLI](https://github.com/sourcemeta/jsonschema) (external reference, C++)"),
-    "A": ("ajv", "_ajv_", "ajv", "**ajv** is [Ajv JSON schema Validator](https://ajv.js.org) (external reference, JS)"),
-    "C": ("corvus", "_corvus_", "corvus", "**corvus** is [Corvus.Text.Json](https://corvus-oss.org/Corvus.JsonSchema/) (external reference, C#)"),
+    "B": ("blaze", "_blaze_", "blaze", "**blaze** is [Sourcemeta Blaze CLI](https://github.com/sourcemeta/jsonschema) (external, C++)"),
+    "A": ("ajv", "_ajv_", "ajv", "**ajv** is [Ajv JSON schema Validator](https://ajv.js.org) (external, JS)"),
+    "C": ("corvus", "_corvus_", "corvus", "**corvus** is [Corvus.Text.Json](https://corvus-oss.org/Corvus.JsonSchema/) (external, C#)"),
     # JSU model conversion
     "m": ("jsu", "_model_", "jsu-model", "**model** is JSU schema-to-model conversion"),
     # JMC backends
@@ -134,15 +134,22 @@ if args.tools:
     for i, t in enumerate(args.tools):
         name, col, comp, bla = TOOLS[t]
         report_tools.append(name)
+        if dobetter and args.performance == name:
+            if bla[-1] == ")":
+                bla = bla[:-1] + ", **reference**)"
+            else:
+                bla += " (**reference**)"
         TOOL_SUMMARY += bla + (".\n" if i == last_tool else ",\n")
         TOOL[name] = col
+    if dobetter:
+        TOOL_SUMMARY += "For relative performance comparison purpose, the _reference_ tool performance is set to 1.0.\n"
 
     log.info(f"selected tools {args.tools}: {report_tools}")
     log.debug(f"TOOL = {TOOL}")
 
 TOOL_SUMMARY += """
 For each tool:
-maximum/geometrical average/minimum **time** performance ratio;
+maximum/geometrical average/minimum **time** performance ratio (the lower the better);
 overall validation **speed** in bytes per µs and lines per µs"""
 
 if args.best:
@@ -151,7 +158,8 @@ if args.best:
 # FIXME should exist!
 if dobetter:
     assert args.performance in TOOL
-    TOOL_SUMMARY += f";\nnumber of better-than-reference ({TOOL[args.performance]}) performance (or for the reference, number of best performance)"
+    ref_tool = TOOL[args.performance]
+    TOOL_SUMMARY += f";\nnumber of better-than-reference ({ref_tool}) performance (or for {ref_tool}, number of best performance)"
 
 #
 # cases
