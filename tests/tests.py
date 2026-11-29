@@ -295,7 +295,7 @@ EXPECT: dict[str, int] = {
     "draft-7:jsts": 304,
     "draft-2019:jsts": 417,
     "draft-2020:jsts": 431,
-    "draft-9999:jsts": 369,  # next
+    "draft-9999:jsts": 421,  # next
 }
 
 #
@@ -1271,9 +1271,8 @@ def test_draft9():
 
 @pytest.mark.schema
 @pytest.mark.draft
-@pytest.mark.skip("FIXME: invalid regex issue for python")
 def test_draft_next():
-    json_schema_test_suite(9999, "../models/json-schema-draft-next.model.json")
+    json_schema_test_suite(9999, "../models/json-schema-draft-next-fuzzy.model.json")
 
 # file consistency
 SUFFIXES: list[str] = [
