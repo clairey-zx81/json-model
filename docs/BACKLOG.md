@@ -9,6 +9,7 @@
 - [x] bench: really show running C compiler version
 - [x] bench: improve tool reference explanation
 - [x] docs: update release procedure
+- [x] tests: sync compatibility test with jsu version
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?
 - [ ] java-runtime: consider automatic updates?
