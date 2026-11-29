@@ -85,4 +85,5 @@ markers = [
   "c: C language",
   "sql: PL/pgSQL language",
   "schema: JSON Schema related tests",
+  "draft: JSTS draft tests",
 ]
