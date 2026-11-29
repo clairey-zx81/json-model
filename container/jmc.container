@@ -12,7 +12,7 @@ ARG JSU=main
 RUN /app/venv/bin/pip install setuptools-git-versioning
 
 #
-# actual application stuff is installed from sources
+# actual application stuff is installed from sources, from the configured branch
 #
 # JMC
 #

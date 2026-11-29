@@ -20,9 +20,9 @@ RUN apt update ; \
     apt clean
 
 # sanity check for non default installations
-RUN type gcc || ln -s /usr/bin/gcc-16 /usr/bin/gcc
+# RUN type gcc || ln -s /usr/bin/gcc-16 /usr/bin/gcc
 # RUN type g++ || ln -s /usr/bin/g++-16 /usr/bin/g++
-RUN type clang || ln -s /usr/bin/clang-22 /usr/bin/clang
+# RUN type clang || ln -s /usr/bin/clang-22 /usr/bin/clang
 
 # set unicode
 RUN locale-gen C.UTF-8
