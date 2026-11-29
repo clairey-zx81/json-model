@@ -8,6 +8,7 @@
 - [x] java: update dependencies
 - [x] bench: really show running C compiler version
 - [x] bench: improve tool reference explanation
+- [x] docs: update release procedure
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?
 - [ ] java-runtime: consider automatic updates?
