@@ -289,12 +289,12 @@ EXPECT: dict[str, int] = {
     "jsts-files-validation": 69,
     "jsts-files-annotation": 7,
     # tests json models of json schema versions
-    "draft-3:jsts": 176,
-    "draft-4:jsts": 193,
-    "draft-6:jsts": 262,
-    "draft-7:jsts": 298,
-    "draft-2019:jsts": 411,
-    "draft-2020:jsts": 425,
+    "draft-3:jsts": 179,
+    "draft-4:jsts": 194,
+    "draft-6:jsts": 263,
+    "draft-7:jsts": 304,
+    "draft-2019:jsts": 417,
+    "draft-2020:jsts": 431,
     "draft-9999:jsts": 369,  # next
 }
 
@@ -1240,37 +1240,45 @@ def json_schema_test_suite(version: int, fmodel):
     assert ntests == EXPECT.get(f"draft-{version}:jsts", 0)
 
 @pytest.mark.schema
+@pytest.mark.draft
 def test_draft3():
     # strict: fails on infinite-loop-detection.json[0]
     # nesting: fails on ref.json[7]
     json_schema_test_suite(3, "../models/json-schema-draft-03-fuzzy.model.json")
 
 @pytest.mark.schema
+@pytest.mark.draft
 def test_draft4():
     # strict/nesting: fails on infinite-loop-detection.json[0]
     json_schema_test_suite(4, "../models/json-schema-draft-04-fuzzy.model.json")
 
 @pytest.mark.schema
+@pytest.mark.draft
 def test_draft6():
     # strict: fails on ref.json[6]
     json_schema_test_suite(6, "../models/json-schema-draft-06-fuzzy.model.json")
 
 @pytest.mark.schema
+@pytest.mark.draft
 def test_draft7():
     json_schema_test_suite(7, "../models/json-schema-draft-07.model.json")
 
 @pytest.mark.schema
+@pytest.mark.draft
 def test_draft8():
     # strict: fails on vocabulary.json[0] (meta schema url)
     json_schema_test_suite(2019, "../models/json-schema-draft-2019-09-fuzzy.model.json")
 
 @pytest.mark.schema
+@pytest.mark.draft
 def test_draft9():
     # strict: fails on vocabulary.json[0] (meta schema url)
     json_schema_test_suite(2020, "../models/json-schema-draft-2020-12-fuzzy.model.json")
 
 @pytest.mark.schema
+@pytest.mark.draft
 def test_draft_next():
+    pytest.mark.skip("fixme!")
     # json_schema_test_suite(9999, "../models/json-schema-draft-next.model.json")
     pass
 
