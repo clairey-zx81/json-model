@@ -1184,20 +1184,35 @@ def test_schema_suite_tests():
         EXPECT.get("jsts-files-annotation", 0)
     )
 
-# the semantics is not so clear
-# "4,<=6,9999" (in format-hostname.json)
+# the semantics is not too clear
 def is_compatible(version: int, compatibility: str) -> bool:
+    # process in order
+    current, started = 0, True
     for item in compatibility.split(","):
-        if item.startswith("="):
-            return version == int(item[1:])
-        elif item.startswith("<="):
-            if version > int(item[2:]):
+        vs = re.search(r"^(|=|<=)(\d+)$", item)
+        assert vs is not None, f"invalid compatibility item: {item}"
+        icmp, iversion = vs.group(1), int(vs.group(2))
+        assert iversion > current, f"unordered compatibility item: {item}"
+        current = iversion
+        if icmp == "=":
+            if version == iversion:
+                return True
+            elif version < iversion:  # ???
                 return False
-            # else pass
-        elif version < int(item):
-            return False
-        # else pass
-    return True
+            started = False
+        elif icmp == "":  # section start
+            if version < iversion:
+                return False
+            started = True
+        elif icmp == "<=":  # section end
+            assert started, f"unstarted compatibility section: {item}"
+            if version <= iversion:
+                return True
+            started = False
+            # else proceed, but if the next one is <= as well this is strange
+        else:  # dead code
+            assert False, f"unexpected compatibility comparison: {icmp}"
+    return started
 
 @pytest.mark.schema
 def json_schema_test_suite(version: int, fmodel):
