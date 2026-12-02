@@ -1,2 +1,3 @@
 # run cron job on calcutta
-7 4 * * *  $HOME/bin/jmc_bench_cron.sh -b -- -N -T BCcvsy > /tmp/jmc_bench_cron.out 2>&1
+# Mn H Da Mo DoW command
+07 04 * * *  $HOME/bin/jmc_bench_cron.sh -b -- -N -T BCcvsy > /tmp/jmc_bench_cron.out 2>&1
