@@ -12,6 +12,7 @@
 - [x] tests: sync compatibility test with jsu version
 - [x] tests: update JSTS counts
 - [x] tests: better handle xdist count gathering
+- [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?
 - [ ] java-runtime: consider automatic updates?
