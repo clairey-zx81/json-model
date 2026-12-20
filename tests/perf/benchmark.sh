@@ -47,6 +47,7 @@ function usage()
      --env|-e VARS: environment variables to export to jmc container
      --task|-T TASK: comparisons to perform (B=blaze A=ajv C=corvus c=C s=JS v=Java/GSON y=Python l=Perl)
      --unshift|-u: unshift overhead estimation from measures
+     --performance|-P TOOL: use this tool as a reference, overriding defaults
      --load|-L: reduce load by half for java tests
      --negs|-N: also run negative tests (once)
 EOF
@@ -60,7 +61,7 @@ DEFAULT_TASK="BCcvsy"
 
 # defaults
 PARA=8 LOOP=1000 RUNS=3 ID="benchmark" TASK=$DEFAULT_TASK
-cap=1 debug= show_opts= load= content= collect= run_opts= negs=
+cap=1 debug= show_opts= show_opts_over= load= content= collect= run_opts= negs=
 export JMC=latest JSC=latest AJV=latest CORVUS=latest JMC_ENV=$JMC_ENV
 
 # get options
@@ -126,6 +127,8 @@ while [[ "$1" == -* ]] ; do
     -nc|--no-content) run_opts+=" --no-content" ; show_opts+=" --no-content" ; content= ;;
     --collect) run_opts+=" --collect"; collect=1 ;;
     --no-collect) run_opts+=" --no-collect"; collect= ;;
+    --performance=*|--perf=*) show_opts_over+=" $opt" ;;
+    -P|--perf|--performance) show_opts_over+=" $opt $1" ; shift ;;
     --) break ;;
     *) err 1 "unexpected option: $opt" ;;
   esac
@@ -267,6 +270,9 @@ tasks=""
 
 # tell report about tools to include
 show_opts+=" --tools=$TASK"
+
+# option overrides
+show_opts+=$show_opts_over
 
 # default is to try with all java json libs
 export JMC_JAVA_LIBS=""
