@@ -282,6 +282,7 @@ EXPECT: dict[str, int] = {
     "mv-38:models": 5,
     "mv-38:values": 92,
     "mv-38:verrors:schema": 32,  # subschema tests
+    "mv-38:opts:c": "--clamp-ints",
     # miscellaneous tests
     "bads:models": 77,
     "bads:models:errors-jsm": 5,
