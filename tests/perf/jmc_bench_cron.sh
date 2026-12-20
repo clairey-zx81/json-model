@@ -2,7 +2,7 @@
 #
 # run performance script from cron
 #
-# NOTE running cron script is a copy
+# NOTE running cron script is a manual copy on calcutta
 
 #
 # Bench setup
@@ -185,7 +185,6 @@ done
 #
 # build external images
 #
-
 if [ "$build" ] ; then
   msg "building"
   # set venv for "jmc"
@@ -204,11 +203,17 @@ else
 fi
 
 #
+# move to target directory
+#
+if [ "$check" -o "$run" ] ; then
+  cd $TARGET || err 5 "cannot cd to: $TARGET"
+fi
+
+#
 # check for new versions
 #
 if [ "$check" ] ; then
   msg "checking"
-  cd $TARGET || err 5 "cannot cd to: $TARGET"
 
   docker pull $SBC_IMG || err 6 "cannot docker pull: $SBC_IMG"
   docker pull $JMC_IMG || err 6 "cannot docker pull: $JMC_IMG"

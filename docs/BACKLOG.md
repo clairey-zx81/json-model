@@ -17,6 +17,7 @@
 - [x] sql-backend: make overflow int8 check more resilient
 - [x] tests: make SQL tests resilient to internal errors
 - [x] bench: allow to override default performance reference _(blaze)_
+- [x] bench: cd to target directory more consistenty
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?
