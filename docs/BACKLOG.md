@@ -21,6 +21,7 @@
 - [x] bench: use `--clamp-ints` option on OpenAPI benchmark values
 - [x] runtime: accept `wss:` web-socket secured scheme (C, Java, JS, Python, Perl, SQL)
 - [x] models: add missing alternative to openapi 311 model license object
+- [ ] bench: show count of failed cases if any
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?
