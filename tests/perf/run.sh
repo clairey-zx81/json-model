@@ -74,7 +74,7 @@ EOF
 # defaults
 LOOP=1000 TASK="all" TEST="instances.jsonl"
 # command options
-jsu_opts_2=" $JSU_OPTS" jmc_opts_2= jmc_run_opts=
+jsu_opts_2=" $JSU_OPTS" jmc_opts_2= jmc_run_opts= jmc_c_run_opts=
 ajv_cmp_opts=" --messages=false --code-optimize=2 --strict=false" ajv_val_opts=
 blaze_cmp_opts=" -f" blaze_val_opts=
 corvus_cmp_opts= corvus_val_opts=" --no-diag"
@@ -211,7 +211,8 @@ for dir ; do
 
   # skip custom OpenAPI model as the schema does not check sub-schemas, for fairer comparison
   # this means that a large chunk of the schema is not really checked (or 80% rejections)
-  [ $name = "openapi" ] && jsu_opts+=" --no-id --no-fix"
+  # also some test values use u64 max which is not compatible with jansson
+  [ $name = "openapi" ] && jsu_opts+=" --no-id --no-fix" jmc_c_run_opts+=" --clamp-ints"
 
   # always take the fuzzy version for JSON Schema Draft-04 meta schema (or 87% rejections)
   [ $name = "draft-04" ] && jsu_opts+=" --no-fix"
@@ -365,7 +366,7 @@ for dir ; do
 
     [ "$trg" = "jmc-c" -a "$jmc_out_ko" -eq 0 ] && {
       echo "## $dir jmc-c run"
-      $jmc exec ${prefix}.exe $jmc_run_opts -T $LOOP --jsonl $dir/$TEST \
+      $jmc exec ${prefix}.exe $jmc_run_opts $jmc_c_run_opts -T $LOOP --jsonl $dir/$TEST \
         2> ${prefix}_jmc-c.out
     }
 
