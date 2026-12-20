@@ -1341,7 +1341,7 @@ static const uint64_t
     s_rtsps  = 0x00003a7370737472LL,
     s_telnet = 0x003a74656e6c6574LL,
     s_mailto = 0x003a6f746c69616dLL,
-    s_amqp   = 0x0000000070715d61LL
+    s_amqp   = 0x0000000070715d61LL    // amqps?:
     // s_imap   = 0x0000003a70616d69LL,
     // s_imaps  = 0x00003a7370616d69LL,
 #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__   // ordered
@@ -1353,7 +1353,7 @@ static const uint64_t
     s_rtsps  = 0x72747370733a0000LL,
     s_telnet = 0x74656c6e65743a00LL,
     s_mailto = 0x6d61696c746f3a00LL,
-    s_amqp   = 0x616d717000000000LL
+    s_amqp   = 0x616d717000000000LL  // amqps?:
     // s_imap   = 0x696d61703a000000LL,
     // s_imaps  = 0x696d6170733a0000LL,
 #else
@@ -1366,17 +1366,19 @@ static const uint32_t
     s_ftp  = 0x3a707466,
     s_oci  = 0x3a69636f,
     s_ssh  = 0x3a687373,
-    s_slsl = 0x00002f2f,
+    s_slsl = 0x00002f2f,  // slash-slash
     s_cm   = 0x003a6d63,
-    s_s3   = 0x003a3373
+    s_s3   = 0x003a3373,
+    s_wss  = 0x3a737377
     // s_irc = 0x3a637269
 #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__   // ordered
     s_ftp  = 0x6674703a,
     s_oci  = 0x6f63693a,
     s_ssh  = 0x7373683a,
-    s_slsl = 0x2f2f0000,
+    s_slsl = 0x2f2f0000,  // slash-slash
     s_cm   = 0x636d3a00,
-    s_s3   = 0x73333a00
+    s_s3   = 0x73333a00,
+    s_wss  = 0x7773733a
     // s_irc = 0x6972633a
 #else
 #  error FIXME unhandled byte order
@@ -1896,7 +1898,8 @@ jm_is_valid_url(const char *url, jm_path_t *path, jm_report_t *rep)
         jm_str_eq_4(url, s_oci)    || jm_str_eq_5(url, s_file)   ||
         jm_str_eq_4(url, s_ssh)    || jm_str_eq_8(url, s_telnet) ||
         jm_str_eq_8(url, s_mailto) || jm_str_eq_3(url, s_cm)     ||
-        jm_str_eq_3(url, s_s3)     || jm_str_eq_5(url, s_amqp)
+        jm_str_eq_3(url, s_s3)     || jm_str_eq_5(url, s_amqp)   ||
+        jm_str_eq_4(url, s_wss)
     ) && jm_rfc3986_is_uri(url, true, false);
 }
 
@@ -1913,7 +1916,8 @@ jm_is_valid_url_rel(const char *url, jm_path_t *path, jm_report_t *rep)
         jm_str_eq_4(url, s_oci)    || jm_str_eq_5(url, s_file)   ||
         jm_str_eq_4(url, s_ssh)    || jm_str_eq_8(url, s_telnet) ||
         jm_str_eq_8(url, s_mailto) || jm_str_eq_3(url, s_cm)     ||
-        jm_str_eq_3(url, s_s3)     || jm_str_eq_5(url, s_amqp)
+        jm_str_eq_3(url, s_s3)     || jm_str_eq_5(url, s_amqp)   ||
+        jm_str_eq_4(url, s_wss)
     ) && jm_rfc3986_is_uri(url, true, false)) || jm_rfc3986_is_uri(url, false, true);
 }
 

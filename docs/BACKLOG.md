@@ -19,6 +19,7 @@
 - [x] bench: allow to override default performance reference _(blaze)_
 - [x] bench: cd to target directory more consistenty
 - [x] bench: use `--clamp-ints` option on OpenAPI benchmark values
+- [x] c-runtime: accept `wss:` web-socket secured scheme
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?
