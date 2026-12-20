@@ -134,7 +134,7 @@ public class Runtime
             // URI is quite restrictive
             if (s.startsWith("ssh:"))
                 return SSH_RE.matcher(s).find();
-            if (s.startsWith("oci:"))
+            if (s.startsWith("oci:") || s.startsWith("wss:"))
                 return is_valid_url("http:" + s.substring(4));
             if (s.startsWith("s3:") || s.startsWith("cm:"))
                 return is_valid_url("http:" + s.substring(3));

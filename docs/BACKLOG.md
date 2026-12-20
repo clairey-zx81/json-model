@@ -19,7 +19,7 @@
 - [x] bench: allow to override default performance reference _(blaze)_
 - [x] bench: cd to target directory more consistenty
 - [x] bench: use `--clamp-ints` option on OpenAPI benchmark values
-- [x] c-runtime: accept `wss:` web-socket secured scheme
+- [x] runtime: accept `wss:` web-socket secured scheme (C, Java, JS, Python, Perl, SQL)
 - [x] models: add missing alternative to openapi 311 model license object
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation

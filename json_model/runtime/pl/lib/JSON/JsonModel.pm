@@ -153,6 +153,7 @@ my %WITH_AUTH = (
     "oci" => 1,
     "cm" => 1,
     "s3" => 1,
+    "wss" => 1,
 );
 
 my %WITH_ADDR = (

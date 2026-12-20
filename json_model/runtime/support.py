@@ -251,7 +251,7 @@ def is_valid_url(value: Jsonable, path: Path, rep: Report = None) -> bool:
     if not valid:
         if value.startswith("file://"):  # FIXME simplistic
             return True
-        elif value.startswith("oci:"):
+        elif value.startswith("oci:") or value.startswith("wss:"):
             # NOTE handle oci:... (Oracle Cloud Infrastructure) with a recursion
             return is_valid_url("http:" + value[4:], path, rep)
         elif value.startswith("s3:") or value.startswith("cm:"):
