@@ -42,7 +42,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .'$ab'.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -51,7 +51,7 @@ BEGIN
       -- handle must b property
       must_count := must_count + 1;
       -- .'$ab'.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -82,7 +82,7 @@ BEGIN
       -- handle must c property
       must_count := must_count + 1;
       -- .'$cd'.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -91,7 +91,7 @@ BEGIN
       -- handle must d property
       must_count := must_count + 1;
       -- .'$cd'.d
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -165,7 +165,7 @@ BEGIN
         FOR arr_0_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
           arr_0_item := pval -> arr_0_idx;
           -- .array.a0.0
-          res := JSONB_TYPEOF(arr_0_item) = 'number' AND (arr_0_item)::INT8 = (arr_0_item)::FLOAT8 AND (arr_0_item)::INT8 >= 0;
+          res := JSONB_TYPEOF(arr_0_item) = 'number' AND (arr_0_item)::NUMERIC(24) = (arr_0_item)::FLOAT8 AND (arr_0_item)::INT8 >= 0;
           IF NOT res THEN
             EXIT;
           END IF;
@@ -338,7 +338,7 @@ BEGIN
     FOR arr_4_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_4_item := val -> arr_4_idx;
       -- .constraints.cia0.'@'.0
-      res := JSONB_TYPEOF(arr_4_item) = 'number' AND (arr_4_item)::INT8 = (arr_4_item)::FLOAT8 AND (arr_4_item)::INT8 >= 0;
+      res := JSONB_TYPEOF(arr_4_item) = 'number' AND (arr_4_item)::NUMERIC(24) = (arr_4_item)::FLOAT8 AND (arr_4_item)::INT8 >= 0;
       IF NOT res THEN
         EXIT;
       END IF;
@@ -368,7 +368,7 @@ BEGIN
     FOR arr_5_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_5_item := val -> arr_5_idx;
       -- .constraints.cia1.'@'.0
-      res := JSONB_TYPEOF(arr_5_item) = 'number' AND (arr_5_item)::INT8 = (arr_5_item)::FLOAT8 AND (arr_5_item)::INT8 >= 0;
+      res := JSONB_TYPEOF(arr_5_item) = 'number' AND (arr_5_item)::NUMERIC(24) = (arr_5_item)::FLOAT8 AND (arr_5_item)::INT8 >= 0;
       IF NOT res THEN
         EXIT;
       END IF;
@@ -398,7 +398,7 @@ BEGIN
     FOR arr_6_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_6_item := val -> arr_6_idx;
       -- .constraints.cia2.'@'.0
-      res := JSONB_TYPEOF(arr_6_item) = 'number' AND (arr_6_item)::INT8 = (arr_6_item)::FLOAT8 AND (arr_6_item)::INT8 >= 0;
+      res := JSONB_TYPEOF(arr_6_item) = 'number' AND (arr_6_item)::NUMERIC(24) = (arr_6_item)::FLOAT8 AND (arr_6_item)::INT8 >= 0;
       IF NOT res THEN
         EXIT;
       END IF;
@@ -417,7 +417,7 @@ CREATE OR REPLACE FUNCTION _jm_f_7(val JSONB, path TEXT[], rep jm_report_entry[]
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .constraints.cii0
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 = 10;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 = 10;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -430,7 +430,7 @@ DECLARE
 BEGIN
   -- .constraints.cii1
   -- .constraints.cii1.'@'
-  res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
   IF res THEN
     ival_3 := (val)::INT8;
     res := ival_3 <> 10 AND ival_3 <= 12 AND ival_3 >= 8;
@@ -448,7 +448,7 @@ DECLARE
 BEGIN
   -- .constraints.cii2
   -- .constraints.cii2.'@'
-  res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
   IF res THEN
     ival_4 := (val)::INT8;
     res := ival_4 <= 9 AND ival_4 >= 8;
@@ -624,7 +624,7 @@ CREATE OR REPLACE FUNCTION _jm_f_19(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .constraints.cni0
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 = 42;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 = 42;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -638,7 +638,7 @@ DECLARE
 BEGIN
   -- .constraints.cni1
   -- .constraints.cni1.'@'
-  res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 1;
+  res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 1;
   IF res THEN
     ival_11 := (val)::INT8;
     fval_3 := (val)::FLOAT8;
@@ -653,7 +653,7 @@ CREATE OR REPLACE FUNCTION _jm_f_21(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .constraints.cni2
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 = 42;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 = 42;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1024,7 +1024,7 @@ CREATE OR REPLACE FUNCTION _jm_f_41(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i0
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1033,7 +1033,7 @@ CREATE OR REPLACE FUNCTION _jm_f_42(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i1
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 1;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 1;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1042,7 +1042,7 @@ CREATE OR REPLACE FUNCTION _jm_f_43(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i2
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1051,7 +1051,7 @@ CREATE OR REPLACE FUNCTION _jm_f_44(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i3
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1060,7 +1060,7 @@ CREATE OR REPLACE FUNCTION _jm_f_45(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i4
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1069,7 +1069,7 @@ CREATE OR REPLACE FUNCTION _jm_f_46(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i5
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1078,7 +1078,7 @@ CREATE OR REPLACE FUNCTION _jm_f_47(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i6
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1087,7 +1087,7 @@ CREATE OR REPLACE FUNCTION _jm_f_48(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i7
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1096,7 +1096,7 @@ CREATE OR REPLACE FUNCTION _jm_f_49(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i8
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1105,7 +1105,7 @@ CREATE OR REPLACE FUNCTION _jm_f_50(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.i9
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 = 42;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 = 42;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1114,7 +1114,7 @@ CREATE OR REPLACE FUNCTION _jm_f_51(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .int.ia
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 = -42;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 = -42;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1173,7 +1173,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1182,7 +1182,7 @@ BEGIN
     IF prop = 'b' THEN
       -- handle may b property
       -- .merge.m0.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1212,7 +1212,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m1.'|'.1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1221,7 +1221,7 @@ BEGIN
       -- handle must c property
       must_count := must_count + 1;
       -- .merge.m1.'|'.1.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1251,7 +1251,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m1.'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1260,7 +1260,7 @@ BEGIN
       -- handle must b property
       must_count := must_count + 1;
       -- .merge.m1.'|'.0.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1290,7 +1290,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m2.'|'.1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1299,7 +1299,7 @@ BEGIN
       -- handle must c property
       must_count := must_count + 1;
       -- .merge.m2.'|'.1.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1329,7 +1329,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m2.'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1338,7 +1338,7 @@ BEGIN
       -- handle must b property
       must_count := must_count + 1;
       -- .merge.m2.'|'.0.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1368,7 +1368,7 @@ BEGIN
       -- handle must b property
       must_count := must_count + 1;
       -- .merge.m3.'|'.3.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1377,7 +1377,7 @@ BEGIN
       -- handle must d property
       must_count := must_count + 1;
       -- .merge.m3.'|'.3.d
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1407,7 +1407,7 @@ BEGIN
       -- handle must b property
       must_count := must_count + 1;
       -- .merge.m3.'|'.2.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1416,7 +1416,7 @@ BEGIN
       -- handle must c property
       must_count := must_count + 1;
       -- .merge.m3.'|'.2.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1446,7 +1446,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m3.'|'.1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1455,7 +1455,7 @@ BEGIN
       -- handle must d property
       must_count := must_count + 1;
       -- .merge.m3.'|'.1.d
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1485,7 +1485,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m3.'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1494,7 +1494,7 @@ BEGIN
       -- handle must c property
       must_count := must_count + 1;
       -- .merge.m3.'|'.0.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1524,7 +1524,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .merge.m4.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1533,7 +1533,7 @@ BEGIN
       -- handle must b property
       must_count := must_count + 1;
       -- .merge.m4.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1542,7 +1542,7 @@ BEGIN
       -- handle must c property
       must_count := must_count + 1;
       -- .merge.m4.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1551,7 +1551,7 @@ BEGIN
       -- handle must d property
       must_count := must_count + 1;
       -- .merge.m4.d
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1703,7 +1703,7 @@ BEGIN
       -- handle must a property
       must_count := must_count + 1;
       -- .object.o1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1712,7 +1712,7 @@ BEGIN
       -- handle must b property
       must_count := must_count + 1;
       -- .object.o1.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1721,7 +1721,7 @@ BEGIN
       -- handle must c property
       must_count := must_count + 1;
       -- .object.o1.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1748,7 +1748,7 @@ BEGIN
     IF prop = 'a' THEN
       -- handle may a property
       -- .object.o2.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1775,7 +1775,7 @@ BEGIN
     IF STARTS_WITH(prop, 'a') THEN
       -- handle 1 re props
       -- .object.o3.'/^a/'
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1828,7 +1828,7 @@ BEGIN
   FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
     -- handle other props
     -- .object.o5.''
-    res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+    res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
     IF NOT res THEN
       RETURN FALSE;
     END IF;
@@ -1933,7 +1933,7 @@ BEGIN
       -- .or.o0
       -- .or.o0.'|'.0
       -- .or.o0.'|'.1
-      res := JSONB_TYPEOF(pval) = 'boolean' OR JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8;
+      res := JSONB_TYPEOF(pval) = 'boolean' OR JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1955,7 +1955,7 @@ BEGIN
       -- .or.o2.'|'.1
       -- .or.o2.'|'.2
       -- .or.o2.'|'.3
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0 OR JSONB_TYPEOF(pval) = 'string' AND jm_is_valid_uuid(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL) OR JSONB_TYPEOF(pval) = 'array' OR JSONB_TYPEOF(pval) = 'object';
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0 OR JSONB_TYPEOF(pval) = 'string' AND jm_is_valid_uuid(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL) OR JSONB_TYPEOF(pval) = 'array' OR JSONB_TYPEOF(pval) = 'object';
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2089,7 +2089,7 @@ CREATE OR REPLACE FUNCTION _jm_f_70(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .predefs.I32
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -2098,7 +2098,7 @@ CREATE OR REPLACE FUNCTION _jm_f_71(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .predefs.I64
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -2107,7 +2107,7 @@ CREATE OR REPLACE FUNCTION _jm_f_72(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .predefs.INT
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -2116,7 +2116,7 @@ CREATE OR REPLACE FUNCTION _jm_f_73(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .predefs.INTEGER
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -2215,7 +2215,7 @@ CREATE OR REPLACE FUNCTION _jm_f_84(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .predefs.U32
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -2224,7 +2224,7 @@ CREATE OR REPLACE FUNCTION _jm_f_85(val JSONB, path TEXT[], rep jm_report_entry[
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .predefs.U64
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -2399,7 +2399,7 @@ BEGIN
         FOR arr_7_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
           arr_7_item := pval -> arr_7_idx;
           -- .tuple.t1.'@'.0
-          res := JSONB_TYPEOF(arr_7_item) = 'number' AND (arr_7_item)::INT8 = (arr_7_item)::FLOAT8 AND (arr_7_item)::INT8 >= 0;
+          res := JSONB_TYPEOF(arr_7_item) = 'number' AND (arr_7_item)::NUMERIC(24) = (arr_7_item)::FLOAT8 AND (arr_7_item)::INT8 >= 0;
           IF NOT res THEN
             EXIT;
           END IF;
@@ -2419,10 +2419,10 @@ BEGIN
       res := JSONB_TYPEOF(pval) = 'array' AND JSONB_ARRAY_LENGTH(pval) = 2;
       IF res THEN
         -- .tuple.t2.0
-        res := JSONB_TYPEOF(pval -> 0) = 'number' AND (pval -> 0)::INT8 = (pval -> 0)::FLOAT8 AND (pval -> 0)::INT8 >= 0;
+        res := JSONB_TYPEOF(pval -> 0) = 'number' AND (pval -> 0)::NUMERIC(24) = (pval -> 0)::FLOAT8 AND (pval -> 0)::INT8 >= 0;
         IF res THEN
           -- .tuple.t2.1
-          res := JSONB_TYPEOF(pval -> 1) = 'number' AND (pval -> 1)::INT8 = (pval -> 1)::FLOAT8 AND (pval -> 1)::INT8 >= 0;
+          res := JSONB_TYPEOF(pval -> 1) = 'number' AND (pval -> 1)::NUMERIC(24) = (pval -> 1)::FLOAT8 AND (pval -> 1)::INT8 >= 0;
         END IF;
       END IF;
       IF NOT res THEN
@@ -2438,7 +2438,7 @@ BEGIN
         res := JSONB_TYPEOF(pval -> 0) = 'boolean';
         IF res THEN
           -- .tuple.t3.1
-          res := JSONB_TYPEOF(pval -> 1) = 'number' AND (pval -> 1)::INT8 = (pval -> 1)::FLOAT8 AND (pval -> 1)::INT8 >= 0;
+          res := JSONB_TYPEOF(pval -> 1) = 'number' AND (pval -> 1)::NUMERIC(24) = (pval -> 1)::FLOAT8 AND (pval -> 1)::INT8 >= 0;
           IF res THEN
             -- .tuple.t3.2
             res := JSONB_TYPEOF(pval -> 2) = 'string';
@@ -2463,7 +2463,7 @@ BEGIN
         IF res THEN
           FOR idx_0 IN 1 .. len_0-1 LOOP
             -- .tuple.t4.'@'.1
-            res := JSONB_TYPEOF(pval -> idx_0) = 'number' AND (pval -> idx_0)::INT8 = (pval -> idx_0)::FLOAT8 AND (pval -> idx_0)::INT8 >= 0;
+            res := JSONB_TYPEOF(pval -> idx_0) = 'number' AND (pval -> idx_0)::NUMERIC(24) = (pval -> idx_0)::FLOAT8 AND (pval -> idx_0)::INT8 >= 0;
             IF NOT res THEN
               EXIT;
             END IF;
@@ -2508,7 +2508,7 @@ BEGIN
       -- .xor.x0
       -- .xor.x0.'|'.0
       -- .xor.x0.'|'.1
-      res := JSONB_TYPEOF(pval) = 'boolean' OR JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8;
+      res := JSONB_TYPEOF(pval) = 'boolean' OR JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2541,12 +2541,12 @@ BEGIN
       -- generic xor list
       xc_1 := 0;
       -- .xor.x2.'^'.0
-      xr_1 := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8;
+      xr_1 := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8;
       IF xr_1 THEN
         xc_1 := xc_1 + 1;
       END IF;
       -- .xor.x2.'^'.1
-      xr_1 := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      xr_1 := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF xr_1 THEN
         xc_1 := xc_1 + 1;
       END IF;
@@ -2560,7 +2560,7 @@ BEGIN
       -- .xor.x3
       -- not-case xor list
       -- .xor.x3.'^'.1
-      res := NOT (JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0);
+      res := NOT (JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0);
       IF NOT res THEN
         RETURN FALSE;
       END IF;

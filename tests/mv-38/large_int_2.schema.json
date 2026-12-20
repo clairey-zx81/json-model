@@ -1,0 +1,6 @@
+{
+  "description": "bounds incompatible with i64",
+  "type": "integer",
+  "maximum": 123456789012345678901234567890,
+  "minimum": -23456789012345678901234567890
+}

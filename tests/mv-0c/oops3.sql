@@ -12,7 +12,7 @@ BEGIN
   -- .
   -- .'|'.0
   -- .'|'.1
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0 OR JSONB_TYPEOF(val) = 'boolean' AND (val)::BOOL = FALSE;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0 OR JSONB_TYPEOF(val) = 'boolean' AND (val)::BOOL = FALSE;
 END;
 $$ LANGUAGE PLpgSQL;
 

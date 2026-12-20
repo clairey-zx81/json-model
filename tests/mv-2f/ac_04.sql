@@ -4,7 +4,7 @@ CREATE EXTENSION IF NOT EXISTS json_model;
 CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 = 42;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 = 42;
 END;
 $$ LANGUAGE PLpgSQL;
 

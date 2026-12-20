@@ -10,7 +10,7 @@ CREATE OR REPLACE FUNCTION json_model_2(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$Pp'
-  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0;
+  RETURN JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -75,7 +75,7 @@ BEGIN
         res := JSONB_TYPEOF(pval -> 0) = 'boolean';
         IF res THEN
           -- .o.t.1
-          res := JSONB_TYPEOF(pval -> 1) = 'number' AND (pval -> 1)::INT8 = (pval -> 1)::FLOAT8 AND (pval -> 1)::INT8 >= 0;
+          res := JSONB_TYPEOF(pval -> 1) = 'number' AND (pval -> 1)::NUMERIC(24) = (pval -> 1)::FLOAT8 AND (pval -> 1)::INT8 >= 0;
         END IF;
       END IF;
       IF NOT res THEN

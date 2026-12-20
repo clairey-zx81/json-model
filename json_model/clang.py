@@ -266,7 +266,7 @@ class CLangJansson(Language):
             with_path: bool = True, with_report: bool = True, with_comment: bool = True,
             with_predef: bool = True, strcmp_opt: bool = True, regex_opt: bool = True,
             unique_opt: bool = True, inline: bool = True, with_hints: bool = True,
-            byte_order: str = "le", max_strcmp_cset: int = 64,
+            clamp_ints: bool = True, byte_order: str = "le", max_strcmp_cset: int = 64,
             partition_threshold: int = 32, relib: str = "pcre2", int_t: str = "int64_t"
         ):
 
@@ -278,7 +278,7 @@ class CLangJansson(Language):
              path_t="jm_path_t", float_t="double", str_t="const char *", hash_t="uint32_t",
              match_t="bool" if relib == "pcre2" else "int", with_hints=with_hints,
              eoi=";", relib=relib, debug=debug, with_predef=with_predef, fast_strlen=False,
-             predefs=set(CLANG_RUNTIME_PREDEFS),
+             clamp_ints=clamp_ints, predefs=set(CLANG_RUNTIME_PREDEFS),
              set_caps=(type(None), bool, int, float, str)
         )  # type: ignore
 

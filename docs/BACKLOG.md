@@ -13,6 +13,9 @@
 - [x] tests: update JSTS counts
 - [x] tests: better handle xdist count gathering
 - [x] c-runtime: be resilient to integer overflow (eg 18446744073709551615 = 0xffffffffffffffff).
+- [x] backend: allow to clamp int constants to max/min int64 (C, Java)
+- [x] sql-backend: make overflow int8 check more resilient
+- [x] tests: make SQL tests resilient to internal errors
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?

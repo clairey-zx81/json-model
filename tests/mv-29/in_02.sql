@@ -25,7 +25,7 @@ BEGIN
     FOR arr_0_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_0_item := val -> arr_0_idx;
       -- .'.in'
-      arr_0_inres := JSONB_TYPEOF(arr_0_item) = 'number' AND (arr_0_item)::INT8 = (arr_0_item)::FLOAT8 AND (arr_0_item)::INT8 = 1;
+      arr_0_inres := JSONB_TYPEOF(arr_0_item) = 'number' AND (arr_0_item)::NUMERIC(24) = (arr_0_item)::FLOAT8 AND (arr_0_item)::INT8 = 1;
       IF arr_0_inres THEN
         arr_0_inlen := arr_0_inlen + 1;
       END IF;

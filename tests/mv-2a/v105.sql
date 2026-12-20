@@ -15,11 +15,11 @@ DECLARE
   ival_0 INT;
 BEGIN
   -- .
-  res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
   IF res THEN
     -- .'&'.0
     -- .'&'.0.'@'
-    res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 1;
+    res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 1;
     IF res THEN
       ival_2 := (val)::INT8;
       res := (ival_2 % 7) = 0;
@@ -27,7 +27,7 @@ BEGIN
     IF res THEN
       -- .'&'.1
       -- .'&'.1.'@'
-      res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 1;
+      res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 1;
       IF res THEN
         ival_1 := (val)::INT8;
         res := (ival_1 % 3) = 0;
@@ -35,7 +35,7 @@ BEGIN
       IF res THEN
         -- .'&'.2
         -- .'&'.2.'@'
-        res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 1;
+        res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 1;
         IF res THEN
           ival_0 := (val)::INT8;
           res := (ival_0 % 5) = 0;

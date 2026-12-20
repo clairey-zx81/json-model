@@ -15,6 +15,9 @@ type RegMap = dict[str, str]
 # predefs for null, bool, int and number
 # all others are expected to be strings (?!)
 _TYPED_PREDEFS: set[str] = {"$NULL"} | BOOL_MODEL_PREDEFS | INT_MODEL_PREDEFS | FLOAT_MODEL_PREDEFS
+_MAX_INT64:int = 0x7fffffffffffffff
+_MIN_INT64:int = -_MAX_INT64 - 1
+
 
 class Language:
     """Dumb abstraction of an imperative language to manipulate JSON data.
@@ -41,7 +44,7 @@ class Language:
             # options
             with_path: bool = True, with_report: bool = True, with_package: bool = False,
             with_predef: bool = True, with_comment: bool = True, with_hints: bool = True,
-            fast_strlen: bool = True, set_caps: tuple[type] = (str,),
+            fast_strlen: bool = True, clamp_ints: bool = False, set_caps: tuple[type] = (str,),
         ):
 
         # parameter consistency
@@ -60,6 +63,7 @@ class Language:
         self._with_predef = with_predef
         self._with_hints = with_hints
         self._fast_strlen = fast_strlen
+        self._clamp_ints = clamp_ints
 
         # comparison operators
         self._eq = eq
@@ -278,6 +282,12 @@ class Language:
             return self._true if c else self._false
         elif isinstance(c, str):
             return self.esc(c)
+        elif isinstance(c, int) and self._clamp_ints:
+            if c > _MAX_INT64:
+                c = _MAX_INT64
+            elif c < _MIN_INT64:
+                c = _MIN_INT64
+            return str(c)
         else:
             return str(c)
 

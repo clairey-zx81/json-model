@@ -17,7 +17,7 @@ BEGIN
   -- .
   -- .'|'.0
   -- .'|'.0.'@'
-  res := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8;
+  res := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8;
   IF res THEN
     ival_0 := (val)::INT8;
     res := ival_0 <= 2;

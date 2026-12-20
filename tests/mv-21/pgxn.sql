@@ -344,7 +344,7 @@ BEGIN
   -- .'$Version'
   -- .'$Version'.'|'.0
   -- .'$Version'.'|'.1
-  RETURN json_model_9(val, NULL, NULL) OR JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 = 0;
+  RETURN json_model_9(val, NULL, NULL) OR JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 = 0;
 END;
 $$ LANGUAGE PLpgSQL;
 

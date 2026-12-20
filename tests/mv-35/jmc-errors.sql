@@ -12,7 +12,7 @@ BEGIN
   IF res THEN
     FOR arr_0_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_0_item := val -> arr_0_idx;
-      res := JSONB_TYPEOF(arr_0_item) = 'number' AND (arr_0_item)::INT8 = (arr_0_item)::FLOAT8 AND (arr_0_item)::INT8 >= 0;
+      res := JSONB_TYPEOF(arr_0_item) = 'number' AND (arr_0_item)::NUMERIC(24) = (arr_0_item)::FLOAT8 AND (arr_0_item)::INT8 >= 0;
       IF NOT res THEN
         EXIT;
       END IF;

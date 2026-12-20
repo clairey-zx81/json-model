@@ -25,7 +25,7 @@ BEGIN
       -- handle must i property
       must_count := must_count + 1;
       -- .i
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8;
       IF NOT res THEN
         RETURN FALSE;
       END IF;

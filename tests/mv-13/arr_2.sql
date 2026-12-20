@@ -18,7 +18,7 @@ BEGIN
     res := JSONB_TYPEOF(val -> 0) = 'boolean';
     IF res THEN
       -- .1
-      res := JSONB_TYPEOF(val -> 1) = 'number' AND (val -> 1)::INT8 = (val -> 1)::FLOAT8 AND (val -> 1)::INT8 >= 0;
+      res := JSONB_TYPEOF(val -> 1) = 'number' AND (val -> 1)::NUMERIC(24) = (val -> 1)::FLOAT8 AND (val -> 1)::INT8 >= 0;
     END IF;
   END IF;
   RETURN res;

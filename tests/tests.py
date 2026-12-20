@@ -279,9 +279,12 @@ EXPECT: dict[str, int] = {
     "mv-37:models:errors-jsg": 3,  # FIXME
     "mv-37:verrors:schema": 14,  # subschema tests
     # mv-38
-    "mv-38:models": 5,
-    "mv-38:values": 92,
+    "mv-38:models": 6,
+    "mv-38:values": 105,
     "mv-38:verrors:schema": 32,  # subschema tests
+    "mv-38:models:errors-sql": 1,
+    "mv-38:models:errors-c": 1,  # TODO add --clamp-ints to jm checker launch
+    "mv-38:models:errors-java": 1,
     "mv-38:opts:c": "--clamp-ints",
     # miscellaneous tests
     "bads:models": 77,

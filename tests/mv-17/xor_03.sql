@@ -13,7 +13,7 @@ BEGIN
   -- .
   -- not-case xor list
   -- .'^'.1
-  RETURN NOT (JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0);
+  RETURN NOT (JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0);
 END;
 $$ LANGUAGE PLpgSQL;
 

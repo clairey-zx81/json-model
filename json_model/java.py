@@ -29,12 +29,12 @@ class Java(Language):
     def __init__(self, *,
                  debug: bool = False, with_package: bool = False, with_predef: bool = True,
                  with_path: bool = True, with_report: bool = True, with_comment: bool = True,
-                 relib: str = "re", int_t: str = "long"):
+                 clamp_ints: bool = True, relib: str = "re", int_t: str = "long"):
 
         super().__init__(
             "Java",
              with_path=with_path, with_report=with_report, with_comment=with_comment,
-             with_package=with_package, with_predef=with_predef,
+             with_package=with_package, with_predef=with_predef, clamp_ints=clamp_ints,
              not_op="!", and_op="&&", or_op="||", lcom="//",
              true="true", false="false", null="null", check_t="Checker", json_t="Object",
              path_t="Path", float_t="double", str_t="String", bool_t="boolean", int_t="long",
@@ -163,7 +163,8 @@ class Java(Language):
         if isinstance(c, (list, dict)):
             return self.json_cst(c)
         elif isinstance(c, int) and not isinstance(c, bool):
-            return str(c) + ("" if -2147483648 <= c <= 2147483647 else "L")  # java long constant
+            return super().const(c) + \
+                ("" if -2147483648 <= c <= 2147483647 else "L")  # java long constant
         else:
             return super().const(c)
 

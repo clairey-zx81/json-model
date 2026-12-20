@@ -113,7 +113,8 @@ class PLpgSQL(Language):
         elif tval is bool:
             return f"JSONB_TYPEOF({var}) = 'boolean'"
         elif tval is int:
-            return self.is_num(var) + f" AND ({var})::INT8 = ({var})::FLOAT8"  # pyright: ignore
+            icast = "INT8" if self._clamp_ints else "NUMERIC(24)"
+            return self.is_num(var) + f" AND ({var})::{icast} = ({var})::FLOAT8"  # pyright: ignore
         elif tval is float:
             return self.is_num(var)
         elif tval is Number:

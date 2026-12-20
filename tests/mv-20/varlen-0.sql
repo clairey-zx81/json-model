@@ -21,7 +21,7 @@ BEGIN
     len_0 := JSONB_ARRAY_LENGTH(val);
     IF len_0 > 0 THEN
       -- .'@'.0
-      res := JSONB_TYPEOF(val -> 0) = 'number' AND (val -> 0)::INT8 = (val -> 0)::FLOAT8;
+      res := JSONB_TYPEOF(val -> 0) = 'number' AND (val -> 0)::NUMERIC(24) = (val -> 0)::FLOAT8;
     END IF;
     IF res THEN
       IF len_0 > 1 THEN

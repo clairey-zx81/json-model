@@ -16,11 +16,11 @@ BEGIN
   -- remove duplicate xor list
   res := TRUE;
   -- .'^'.1
-  is_0 := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 0;
+  is_0 := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 0;
   res := NOT is_0;
   IF res THEN
     -- .'^'.4
-    is_0 := JSONB_TYPEOF(val) = 'number' AND (val)::INT8 = (val)::FLOAT8 AND (val)::INT8 >= 1;
+    is_0 := JSONB_TYPEOF(val) = 'number' AND (val)::NUMERIC(24) = (val)::FLOAT8 AND (val)::INT8 >= 1;
     res := NOT is_0;
   END IF;
   IF res THEN

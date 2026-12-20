@@ -76,7 +76,7 @@ BEGIN
     ELSEIF _jm_re_0(prop, NULL, NULL) THEN
       -- handle 1 re props
       -- .'/^[0-9]+$/'
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
       IF NOT res THEN
         RETURN FALSE;
       END IF;

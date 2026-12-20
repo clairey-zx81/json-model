@@ -23,7 +23,7 @@ BEGIN
       -- handle must tag property
       must_count := must_count + 1;
       -- .'|'.0.tag
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 = 18;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 = 18;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -62,7 +62,7 @@ BEGIN
       -- handle must tag property
       must_count := must_count + 1;
       -- .'|'.1.tag
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 = 42;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 = 42;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -101,7 +101,7 @@ BEGIN
       -- handle must tag property
       must_count := must_count + 1;
       -- .'|'.2.tag
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::INT8 = (pval)::FLOAT8 AND (pval)::INT8 = 1024;
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 = 1024;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
