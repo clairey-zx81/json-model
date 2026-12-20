@@ -267,6 +267,7 @@ int main(int argc, char* argv[])
     bool version = false;
     bool show_time = false;
     bool parse = false;
+    bool clamp_ints = false;
     int loop = 1;
 
     const struct option options[] = {
@@ -278,6 +279,8 @@ int main(int argc, char* argv[])
         { "name", required_argument, NULL, 'n' },
         { "test", no_argument, NULL, 't' },
         { "jsonl", no_argument, NULL, 'L' },
+        { "clamp-ints", no_argument, NULL, 1007 },
+        { "no-clamp-ints", no_argument, NULL, 1008 },
         // output
         { "report", no_argument, NULL, 'r' },
         { "no-report", no_argument, NULL, 1002 },
@@ -351,6 +354,12 @@ int main(int argc, char* argv[])
                 break;
             case 1006:
                 jm_valid_regex_strict = false;
+                break;
+            case 1007:
+                clamp_ints = true;
+                break;
+            case 1008:
+                clamp_ints = false;
                 break;
             case 'C':
                 if (str_eq(optarg, "monotonic") || str_eq(optarg, "m"))
@@ -430,7 +439,6 @@ int main(int argc, char* argv[])
     for (int i = optind; i < argc; i++)
     {
         json_error_t error;
-        json_t *value;
 
         if (jsonl)
         {
@@ -444,12 +452,12 @@ int main(int argc, char* argv[])
                 continue;
             }
 
+            char *data = load_file(input);
+            fclose(input);
+            string_array_t sa = split_data(data);
+
             if (parse)
             {
-                FILE *parsed = fopen(argv[i], "r");
-                char *data = load_file(parsed);
-                fclose(parsed);
-                string_array_t sa = split_data(data);
                 double sum1 = 0.0, sum2 = 0.0;
                 size_t n = loop;
                 while (n--)
@@ -457,6 +465,7 @@ int main(int argc, char* argv[])
                     const double start = now();
                     for (int j = 0; j < sa.size; j++)
                     {
+                        // NOTE no clamp, failures are silently ignored?
                         json_t *val = json_loads(sa.array[j], JSON_DECODE_ANY|JSON_ALLOW_NUL, &error);
                         json_decref(val);
                     }
@@ -468,14 +477,24 @@ int main(int argc, char* argv[])
                 const double pstd = sqrt(sum2 / loop - pavg * pavg);
                 fprintf(stderr, "%s %lu: PARSE %.03f ± %.03f µs (%.03f)\n",
                         argv[i], sa.size, pavg, pstd, empty);
-                free(data);
-                free(sa.array);
             }
 
-            while ((value = json_loadf(input,
-                                       JSON_DISABLE_EOF_CHECK|JSON_DECODE_ANY|JSON_ALLOW_NUL,
-                                       &error)))
+            if (clamp_ints)
             {
+                for (int j = 0; j < sa.size; j++)
+                    jm_clamp_json_integers(sa.array[j], strlen(sa.array[j]));
+            }
+
+            for (int j = 0; j < sa.size; j++)
+            {
+                json_t * value = json_loads(sa.array[j], JSON_DECODE_ANY|JSON_ALLOW_NUL, &error);
+                if (value == NULL)
+                {
+                    fprintf(stdout, "%s[%d]: ERROR (%s at %d:%d)\n",
+                            argv[i], j, error.text, error.line, error.column);
+                    errors++;
+                    continue;
+                }
                 if (!process_value(name, value, argv[i], count, expect_anything,
                                    report, show_time, loop, empty))
                     errors++;
@@ -483,22 +502,21 @@ int main(int argc, char* argv[])
                 json_decref(value);
             }
 
-            if (value == NULL)  // if not EOF, it is probably an error
-            {
-                unsigned char c;
-                if (fread(&c, 1, 1, input) != 0)
-                {
-                    fprintf(stdout, "%s: ERROR (%s at %d:%d)\n",
-                            argv[i], error.text, error.line, error.column);
-                    errors++;
-                    continue;
-                }
-            }
+            free(data);
+            free(sa.array);
         }
         else
         {
             // read and parse JSON file
-            json_t *value = json_load_file(argv[i], JSON_DECODE_ANY|JSON_ALLOW_NUL, &error);
+            FILE * file = fopen(argv[i], "r");
+            char * data = load_file(file);
+            fclose(file);
+
+            if (clamp_ints)
+                jm_clamp_json_integers(data, strlen(data));
+
+            json_t *value = json_loads(data, JSON_DECODE_ANY|JSON_ALLOW_NUL, &error);
+
             if (value == NULL)
             {
                 fprintf(stdout, "%s: ERROR (%s at %d:%d)\n",
@@ -506,6 +524,8 @@ int main(int argc, char* argv[])
                 errors++;
                 continue;
             }
+
+            free(data);
 
             if (test)
             {

@@ -1,0 +1,15 @@
+[
+  [ true, -42 ],
+  [ true, 123456789012345678901234567890 ],
+  [ true, -23456789012345678901234567890 ],
+  [ false, null ],
+  [ false, true ],
+  [ false, false ],
+  [ false, 3.1415927 ],
+  [ false, "" ],
+  [ false, "unexpected" ],
+  [ false, [] ],
+  [ false, [1, "expected"] ],
+  [ false, {} ],
+  [ false, {"un": "expected"} ]
+]

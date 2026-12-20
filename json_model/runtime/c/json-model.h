@@ -90,6 +90,9 @@ extern bool jm_re_anchored_dotstar(const char *);
 // set on init
 extern char * jm_version_string;
 
+// int overflow stuff
+extern int jm_clamp_json_integers(char *s, size_t len);
+
 #define array_length(arr) (sizeof(arr) / sizeof((arr)[0]))
 typedef int (*jm_cmp_fun_t)(const void *, const void *);
 

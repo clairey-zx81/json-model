@@ -8,8 +8,98 @@
 #include <ctype.h>
 #include <time.h>
 #include <string.h>
+#include <stdint.h>
+#include <ctype.h>
 
 char *jm_version_string = "<unknown>";
+
+/*
+ * clamp overflowing integers to max/min in64, based on CC + some manual optimization and fixes
+ */
+
+/* 2^63 = 9223372036854775808, so floor(2^63 / 10) = 922337203685477580 and the
+ * last digit of 2^63 is 8. These are compile-time constants, so there is no
+ * runtime division. */
+#define LIM_DIV10  922337203685477580ULL
+#define LIM_LAST   8u
+
+static const char INT64_MAXS[] = "9223372036854775807";   /* 19 chars */
+static const char INT64_MINS[] = "-9223372036854775808";  /* 20 chars */
+
+/* Rewrites `s` in place: every JSON integer outside of strings that does not
+ * fit in int64_t is replaced by INT64_MAX / INT64_MIN, padded with trailing
+ * spaces so the buffer length is unchanged. Assumes well-formed JSON.
+ * Do not assume that the string is zero-terminated here. */
+int jm_clamp_json_integers(char *s, size_t len)
+{
+    int         clamped = 0;
+    char       *p   = s;
+    char *const end = s + len;
+
+    while (p < end) {
+        unsigned char c = (unsigned char)*p;
+
+        if (c == '"') {
+            // skip quoted string and escapes
+            p++;
+            while (p < end && *p != '"')
+                p += (*p == '\\') ? 2 : 1;
+            p++;
+        }
+        else if (c == '-' || isdigit(c)) {
+            char    *start  = p;
+            int      neg    = (c == '-');
+            bool     is_int = true, ovf = false;
+            uint64_t acc    = 0;   /* magnitude, never exceeds 2^63 while !ovf */
+
+            if (neg) p++;
+
+            while (p < end) {
+                unsigned char d = (unsigned char)*p;
+                if (isdigit(d)) {
+                    if (is_int && !ovf) {
+                        unsigned v = d - '0';
+                        /* acc*10+v > 2^63 ?  Compared against constants only. */
+                        ovf = !likely(acc < LIM_DIV10) || acc > LIM_DIV10 || (acc == LIM_DIV10 && v > LIM_LAST);
+                        acc = acc * 10 + v;
+                    }
+                    p++;
+                }
+                else if (d == '.' || d == 'e' || d == 'E') {
+                    is_int = false;
+                    p++;
+                }
+                else if (d == '+' || d == '-') {   /* exponent sign */
+                    p++;
+                }
+                else break;
+            }
+
+            if (is_int) {
+                /* Magnitude is at most 2^63 here. That is valid only for
+                 * negatives; a positive with bit 63 set is 2^63 -> overflow. */
+                if (!neg && (acc >> 63))
+                    ovf = true;
+
+                if (ovf) {
+                    const char *rep  = neg ? INT64_MINS : INT64_MAXS;
+                    size_t      rlen = neg ? sizeof INT64_MINS - 1 : sizeof INT64_MAXS - 1;
+                    size_t      tlen = (size_t)(p - start);
+
+                    clamped += 1;
+                    memcpy(start, rep, rlen);
+                    if (tlen >= rlen) {
+                        memset(start + rlen, ' ', tlen - rlen);
+                    }
+                }
+            }
+        }
+        else {
+            p++;
+        }
+    }
+    return clamped;
+}
 
 /*
  * JSON API extensions

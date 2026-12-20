@@ -12,7 +12,7 @@
 - [x] tests: sync compatibility test with jsu version
 - [x] tests: update JSTS counts
 - [x] tests: better handle xdist count gathering
-- [ ] c-runtime: make it resilient to integer overflow (eg 18446744073709551615 = 0xffffffffffffffff).
+- [x] c-runtime: be resilient to integer overflow (eg 18446744073709551615 = 0xffffffffffffffff).
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation
 - [ ] model: preprocessed model output is _not_ reintrant: feature or bug?
