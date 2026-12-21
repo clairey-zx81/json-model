@@ -48,7 +48,8 @@ arg("--unshift", "-u", action="store_true", default=False,
     help="unshift measure overhead estimation from reported measures, default is not")
 arg("--compact", "-c", action="store_true", default=False,
     help="compact but less precise comparison display, default is not")
-arg("--performance", "--perf", "-P", default="best", choices=["best", "blaze", "corvus", "jmc-c", "ajv"],
+arg("--performance", "--perf", "-P", default="best",
+    choices=["best", "blaze", "corvus", "jmc-c", "ajv", "A", "B", "C", "c", "v", "s", "y", "l"],
     help="which tool get the 1.0 performance reference")
 arg("--aggregate", "-g", default="median", choices=["min", "mean", "median"],
     help="choose aggregate function for summarizing performance, default is \"median\"")
@@ -122,6 +123,10 @@ TOOLS: dict[str, tuple[str, str, str, str]] = {
     "l": ("jmc-pl", "pl", "jmc-pl", "**pl** is JMC for Perl"),
     "q": ("jmc-sql", "sql", "jmc-sql", "**sql** is JMC for PL/pgSQL"),
 }
+
+# one-letter shortcut
+if args.performance in TOOLS:
+    args.performance = TOOLS[args.performance][0]
 
 TOOL_SUMMARY: str = "\n"
 TOOL: dict[str, str] = {}
