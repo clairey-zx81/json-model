@@ -200,6 +200,11 @@ publish.site: build.site
 
 .PHONY: publish.py
 publish.py: venv/.dist
+	branch=$$(git rev-parse --abbrev-ref HEAD)
+	[ "$${branch}" = "main" ] || {
+	  echo "# publish on branch main, not $${branch}"
+	  exit 1
+	}
 	source venv/bin/activate
 	python -m build
 	twine check dist/*

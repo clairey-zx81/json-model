@@ -2,6 +2,7 @@
 
 ## Current Tasks
 
+- [x] dev: check for `main` branch before publishing
 - [ ] bench: show count of failed cases if any
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation
