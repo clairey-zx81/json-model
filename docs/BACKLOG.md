@@ -2,25 +2,6 @@
 
 ## Current Tasks
 
-- [x] docs: move docs to a sub directory
-- [x] bench: improve benchmark section titles
-- [x] front: split `-Ofast` as `-O3 -ffast-math` to please `clang-22`
-- [x] java: update dependencies
-- [x] bench: really show running C compiler version
-- [x] bench: improve tool reference explanation
-- [x] docs: update release procedure
-- [x] tests: sync compatibility test with jsu version
-- [x] tests: update JSTS counts
-- [x] tests: better handle xdist count gathering
-- [x] c-runtime: be resilient to integer overflow (eg 18446744073709551615 = 0xffffffffffffffff).
-- [x] backend: allow to clamp int constants to max/min int64 (C, Java)
-- [x] sql-backend: make overflow int8 check more resilient
-- [x] tests: make SQL tests resilient to internal errors
-- [x] bench: allow to override default performance reference _(blaze)_
-- [x] bench: cd to target directory more consistenty
-- [x] bench: use `--clamp-ints` option on OpenAPI benchmark values
-- [x] runtime: accept `wss:` web-socket secured scheme (C, Java, JS, Python, Perl, SQL)
-- [x] models: add missing alternative to openapi 311 model license object
 - [ ] bench: show count of failed cases if any
 - [ ] front: report compilation performance with some granularity
 - [ ] bench: add resilience to jmc failure to radar generation

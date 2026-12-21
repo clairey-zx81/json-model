@@ -1,5 +1,27 @@
 # JSON Model Compiler Versions
 
+## 2.1.1 on 2026-12-21
+
+- docs: move docs to a sub directory
+- bench: improve benchmark section titles
+- front: split `-Ofast` as `-O3 -ffast-math` to please `clang-22`
+- java: update dependencies
+- bench: really show running C compiler version
+- bench: improve tool reference explanation
+- docs: update release procedure
+- tests: sync compatibility test with jsu version
+- tests: update JSTS counts
+- tests: better handle xdist count gathering
+- c-runtime: be resilient to integer overflow (eg 18446744073709551615 = 0xffffffffffffffff).
+- backend: allow to clamp int constants to max/min int64 (C, Java)
+- sql-backend: make overflow int8 check more resilient
+- tests: make SQL tests resilient to internal errors
+- bench: allow to override default performance reference _(blaze)_
+- bench: cd to target directory more consistenty
+- bench: use `--clamp-ints` option on OpenAPI benchmark values
+- runtime: accept `wss:` web-socket secured scheme (C, Java, JS, Python, Perl, SQL)
+- models: add missing alternative to openapi 311 model license object
+
 ## 2.1.0 on 2026-11-28
 
 - bench: show configurable number of artifacts, defaults to 12
