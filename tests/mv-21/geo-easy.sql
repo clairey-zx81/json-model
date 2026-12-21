@@ -95,16 +95,44 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check $Point (.'$Point')
+-- check $bbox (.'$bbox')
 CREATE OR REPLACE FUNCTION json_model_5(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  arr_3_idx INT8;
+  arr_3_item JSONB;
+  ival_3 INT;
+BEGIN
+  -- .'$bbox'
+  -- .'$bbox'.'@'
+  res := JSONB_TYPEOF(val) = 'array';
+  IF res THEN
+    FOR arr_3_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
+      arr_3_item := val -> arr_3_idx;
+      -- .'$bbox'.'@'.0
+      res := JSONB_TYPEOF(arr_3_item) = 'number';
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+  END IF;
+  IF res THEN
+    ival_3 := JSONB_ARRAY_LENGTH(val);
+    res := ival_3 <= 6 AND ival_3 >= 4;
+  END IF;
+  RETURN res;
+END;
+$$ LANGUAGE PLpgSQL;
+
+-- check $Point (.'$Point')
+CREATE OR REPLACE FUNCTION json_model_6(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_3_idx INT8;
-  arr_3_item JSONB;
 BEGIN
   -- .'$Point'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -134,17 +162,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$Point'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_3_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_3_item := pval -> arr_3_idx;
-          -- .'$Point'.bbox.0
-          res := JSONB_TYPEOF(arr_3_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -158,7 +176,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $MultiPoint (.'$MultiPoint')
-CREATE OR REPLACE FUNCTION json_model_6(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_7(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -167,8 +185,6 @@ DECLARE
   pval JSONB;
   arr_4_idx INT8;
   arr_4_item JSONB;
-  arr_5_idx INT8;
-  arr_5_item JSONB;
 BEGIN
   -- .'$MultiPoint'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -208,17 +224,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$MultiPoint'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_5_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_5_item := pval -> arr_5_idx;
-          -- .'$MultiPoint'.bbox.0
-          res := JSONB_TYPEOF(arr_5_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -232,15 +238,13 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $LineString (.'$LineString')
-CREATE OR REPLACE FUNCTION json_model_7(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_8(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_6_idx INT8;
-  arr_6_item JSONB;
 BEGIN
   -- .'$LineString'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -270,17 +274,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$LineString'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_6_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_6_item := pval -> arr_6_idx;
-          -- .'$LineString'.bbox.0
-          res := JSONB_TYPEOF(arr_6_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -294,17 +288,15 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $MultiLineString (.'$MultiLineString')
-CREATE OR REPLACE FUNCTION json_model_8(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_9(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_7_idx INT8;
-  arr_7_item JSONB;
-  arr_8_idx INT8;
-  arr_8_item JSONB;
+  arr_5_idx INT8;
+  arr_5_item JSONB;
 BEGIN
   -- .'$MultiLineString'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -327,10 +319,10 @@ BEGIN
       -- .'$MultiLineString'.coordinates
       res := JSONB_TYPEOF(pval) = 'array';
       IF res THEN
-        FOR arr_7_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_7_item := pval -> arr_7_idx;
+        FOR arr_5_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
+          arr_5_item := pval -> arr_5_idx;
           -- .'$MultiLineString'.coordinates.0
-          res := json_model_3(arr_7_item, NULL, NULL);
+          res := json_model_3(arr_5_item, NULL, NULL);
           IF NOT res THEN
             EXIT;
           END IF;
@@ -344,17 +336,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$MultiLineString'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_8_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_8_item := pval -> arr_8_idx;
-          -- .'$MultiLineString'.bbox.0
-          res := JSONB_TYPEOF(arr_8_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -368,17 +350,15 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $Polygon (.'$Polygon')
-CREATE OR REPLACE FUNCTION json_model_9(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_10(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_9_idx INT8;
-  arr_9_item JSONB;
-  arr_10_idx INT8;
-  arr_10_item JSONB;
+  arr_6_idx INT8;
+  arr_6_item JSONB;
 BEGIN
   -- .'$Polygon'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -401,10 +381,10 @@ BEGIN
       -- .'$Polygon'.coordinates
       res := JSONB_TYPEOF(pval) = 'array';
       IF res THEN
-        FOR arr_9_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_9_item := pval -> arr_9_idx;
+        FOR arr_6_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
+          arr_6_item := pval -> arr_6_idx;
           -- .'$Polygon'.coordinates.0
-          res := json_model_4(arr_9_item, NULL, NULL);
+          res := json_model_4(arr_6_item, NULL, NULL);
           IF NOT res THEN
             EXIT;
           END IF;
@@ -418,17 +398,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$Polygon'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_10_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_10_item := pval -> arr_10_idx;
-          -- .'$Polygon'.bbox.0
-          res := JSONB_TYPEOF(arr_10_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -442,19 +412,17 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $MultiPolygon (.'$MultiPolygon')
-CREATE OR REPLACE FUNCTION json_model_10(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_11(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_11_idx INT8;
-  arr_11_item JSONB;
-  arr_12_idx INT8;
-  arr_12_item JSONB;
-  arr_13_idx INT8;
-  arr_13_item JSONB;
+  arr_7_idx INT8;
+  arr_7_item JSONB;
+  arr_8_idx INT8;
+  arr_8_item JSONB;
 BEGIN
   -- .'$MultiPolygon'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -477,15 +445,15 @@ BEGIN
       -- .'$MultiPolygon'.coordinates
       res := JSONB_TYPEOF(pval) = 'array';
       IF res THEN
-        FOR arr_11_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_11_item := pval -> arr_11_idx;
+        FOR arr_7_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
+          arr_7_item := pval -> arr_7_idx;
           -- .'$MultiPolygon'.coordinates.0
-          res := JSONB_TYPEOF(arr_11_item) = 'array';
+          res := JSONB_TYPEOF(arr_7_item) = 'array';
           IF res THEN
-            FOR arr_12_idx IN 0 .. JSONB_ARRAY_LENGTH(arr_11_item) - 1 LOOP
-              arr_12_item := arr_11_item -> arr_12_idx;
+            FOR arr_8_idx IN 0 .. JSONB_ARRAY_LENGTH(arr_7_item) - 1 LOOP
+              arr_8_item := arr_7_item -> arr_8_idx;
               -- .'$MultiPolygon'.coordinates.0.0
-              res := json_model_4(arr_12_item, NULL, NULL);
+              res := json_model_4(arr_8_item, NULL, NULL);
               IF NOT res THEN
                 EXIT;
               END IF;
@@ -504,17 +472,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$MultiPolygon'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_13_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_13_item := pval -> arr_13_idx;
-          -- .'$MultiPolygon'.bbox.0
-          res := JSONB_TYPEOF(arr_13_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -529,7 +487,7 @@ $$ LANGUAGE PLpgSQL;
 
 
 -- check $geometry (.'$geometry')
-CREATE OR REPLACE FUNCTION json_model_11(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_12(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -552,17 +510,15 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $GeometryCollection (.'$GeometryCollection')
-CREATE OR REPLACE FUNCTION json_model_12(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_13(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_14_idx INT8;
-  arr_14_item JSONB;
-  arr_15_idx INT8;
-  arr_15_item JSONB;
+  arr_9_idx INT8;
+  arr_9_item JSONB;
 BEGIN
   -- .'$GeometryCollection'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -585,10 +541,10 @@ BEGIN
       -- .'$GeometryCollection'.geometries
       res := JSONB_TYPEOF(pval) = 'array';
       IF res THEN
-        FOR arr_14_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_14_item := pval -> arr_14_idx;
+        FOR arr_9_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
+          arr_9_item := pval -> arr_9_idx;
           -- .'$GeometryCollection'.geometries.0
-          res := json_model_11(arr_14_item, NULL, NULL);
+          res := json_model_12(arr_9_item, NULL, NULL);
           IF NOT res THEN
             EXIT;
           END IF;
@@ -602,17 +558,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$GeometryCollection'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_15_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_15_item := pval -> arr_15_idx;
-          -- .'$GeometryCollection'.bbox.0
-          res := JSONB_TYPEOF(arr_15_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -626,15 +572,13 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $Feature (.'$Feature')
-CREATE OR REPLACE FUNCTION json_model_13(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_14(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_16_idx INT8;
-  arr_16_item JSONB;
 BEGIN
   -- .'$Feature'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -658,7 +602,7 @@ BEGIN
       -- .'$Feature'.geometry.'|'.0
       -- .'$Feature'.geometry.'|'.1
       -- .'$Feature'.geometry.'|'.2
-      res := JSONB_TYPEOF(pval) = 'null' OR json_model_11(pval, NULL, NULL) OR json_model_12(pval, NULL, NULL);
+      res := JSONB_TYPEOF(pval) = 'null' OR json_model_12(pval, NULL, NULL) OR json_model_13(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -688,17 +632,7 @@ BEGIN
     ELSEIF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$Feature'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_16_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_16_item := pval -> arr_16_idx;
-          -- .'$Feature'.bbox.0
-          res := JSONB_TYPEOF(arr_16_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -712,17 +646,15 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $FeatureCollection (.'$FeatureCollection')
-CREATE OR REPLACE FUNCTION json_model_14(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_15(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_17_idx INT8;
-  arr_17_item JSONB;
-  arr_18_idx INT8;
-  arr_18_item JSONB;
+  arr_10_idx INT8;
+  arr_10_item JSONB;
 BEGIN
   -- .'$FeatureCollection'
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -745,10 +677,10 @@ BEGIN
       -- .'$FeatureCollection'.features
       res := JSONB_TYPEOF(pval) = 'array';
       IF res THEN
-        FOR arr_17_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_17_item := pval -> arr_17_idx;
+        FOR arr_10_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
+          arr_10_item := pval -> arr_10_idx;
           -- .'$FeatureCollection'.features.0
-          res := json_model_13(arr_17_item, NULL, NULL);
+          res := json_model_14(arr_10_item, NULL, NULL);
           IF NOT res THEN
             EXIT;
           END IF;
@@ -762,17 +694,7 @@ BEGIN
     IF prop = 'bbox' THEN
       -- handle may bbox property
       -- .'$FeatureCollection'.bbox
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_18_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_18_item := pval -> arr_18_idx;
-          -- .'$FeatureCollection'.bbox.0
-          res := JSONB_TYPEOF(arr_18_item) = 'number';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
+      res := json_model_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -786,16 +708,15 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 
--- check $ (.)
-CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_entry[])
+-- check $Geo (.'$Geo')
+CREATE OR REPLACE FUNCTION json_model_16(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   tag_1 JSONB;
   fun_1 TEXT;
 BEGIN
-  -- Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
-  -- .
+  -- .'$Geo'
   res := JSONB_TYPEOF(val) = 'object';
   IF res THEN
     IF val ? 'type' THEN
@@ -806,14 +727,25 @@ BEGIN
       res := FALSE;
     END IF;
   END IF;
-  RETURN res OR json_model_11(val, NULL, NULL);
+  RETURN res OR json_model_12(val, NULL, NULL);
+END;
+$$ LANGUAGE PLpgSQL;
+
+-- check $ (.)
+CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+BEGIN
+  -- Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
+  -- .
+  -- .'@'
+  RETURN json_model_16(val, NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
 CREATE OR REPLACE FUNCTION check_model_map(name TEXT)
 RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
-  map JSONB := JSONB '{"":"json_model_1","position":"json_model_2","coord_array":"json_model_3","linear_ring":"json_model_4","Point":"json_model_5","MultiPoint":"json_model_6","LineString":"json_model_7","MultiLineString":"json_model_8","Polygon":"json_model_9","MultiPolygon":"json_model_10","geometry":"json_model_11","GeometryCollection":"json_model_12","Feature":"json_model_13","FeatureCollection":"json_model_14"}';
+  map JSONB := JSONB '{"":"json_model_1","position":"json_model_2","coord_array":"json_model_3","linear_ring":"json_model_4","bbox":"json_model_5","Point":"json_model_6","MultiPoint":"json_model_7","LineString":"json_model_8","MultiLineString":"json_model_9","Polygon":"json_model_10","MultiPolygon":"json_model_11","geometry":"json_model_12","GeometryCollection":"json_model_13","Feature":"json_model_14","FeatureCollection":"json_model_15","Geo":"json_model_16"}';
 BEGIN
   RETURN map->>name;
 END;
@@ -824,17 +756,17 @@ $$ LANGUAGE plpgsql;
 --
 TRUNCATE jm_constant_maps;
 INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"Point"', 'json_model_5'),
-  ('_jm_map_0', JSONB '"MultiPoint"', 'json_model_6'),
-  ('_jm_map_0', JSONB '"LineString"', 'json_model_7'),
-  ('_jm_map_0', JSONB '"MultiLineString"', 'json_model_8'),
-  ('_jm_map_0', JSONB '"Polygon"', 'json_model_9'),
-  ('_jm_map_0', JSONB '"MultiPolygon"', 'json_model_10')
+  ('_jm_map_0', JSONB '"Point"', 'json_model_6'),
+  ('_jm_map_0', JSONB '"MultiPoint"', 'json_model_7'),
+  ('_jm_map_0', JSONB '"LineString"', 'json_model_8'),
+  ('_jm_map_0', JSONB '"MultiLineString"', 'json_model_9'),
+  ('_jm_map_0', JSONB '"Polygon"', 'json_model_10'),
+  ('_jm_map_0', JSONB '"MultiPolygon"', 'json_model_11')
 ;
 INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_1', JSONB '"GeometryCollection"', 'json_model_12'),
-  ('_jm_map_1', JSONB '"Feature"', 'json_model_13'),
-  ('_jm_map_1', JSONB '"FeatureCollection"', 'json_model_14')
+  ('_jm_map_1', JSONB '"GeometryCollection"', 'json_model_13'),
+  ('_jm_map_1', JSONB '"Feature"', 'json_model_14'),
+  ('_jm_map_1', JSONB '"FeatureCollection"', 'json_model_15')
 ;
 
 --

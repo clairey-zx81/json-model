@@ -15,15 +15,17 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static jm_constmap_t _jm_map_0_tab[6];
 static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static jm_constmap_t _jm_map_0_tab[6];
 static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static jm_constmap_t _jm_map_1_tab[3];
+static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
-jm_propmap_t check_model_map_tab[14];
-const size_t check_model_map_size = 14;
+jm_propmap_t check_model_map_tab[16];
+const size_t check_model_map_size = 16;
 
 // check $position (.'$position')
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
@@ -144,8 +146,58 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-// check $Point (.'$Point')
+// check $bbox (.'$bbox')
 static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    // .'$bbox'
+    bool res = json_is_array(val);
+    if (likely(res))
+    {
+        int64_t size_1 = json_array_size(val);
+        if (likely(size_1 >= 4 && size_1 <= 6))
+        {
+            // unrolled prefix type check
+            json_t * item_3 = json_array_get(val, 0);
+            json_t * item_4 = json_array_get(val, 1);
+            json_t * item_5 = json_array_get(val, 2);
+            json_t * item_6 = json_array_get(val, 3);
+            res = jm_json_is_number(item_3) && jm_json_is_number(item_4) && jm_json_is_number(item_5) && jm_json_is_number(item_6);
+            if (likely(res))
+            {
+                for (int64_t scan_0_idx = 4; scan_0_idx < size_1; scan_0_idx++)
+                {
+                    json_t * item_7 = json_array_get(val, scan_0_idx);
+                    res = jm_json_is_number(item_7);
+                    if (unlikely(! res))
+                    {
+                        jm_path_t scan_0_lpath = (jm_path_t) { NULL, scan_0_idx, path, NULL };
+                        if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$bbox'.'@'.1]", (path ? &scan_0_lpath : NULL));
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$bbox'.'@'.1]", path);
+            }
+            // optional remaining items
+        }
+        else
+        {
+            if (rep) jm_report_add_entry(rep, "unexpected array size [.'$bbox']", path);
+            res = false;
+        }
+    }
+    else
+    {
+        if (rep) jm_report_add_entry(rep, "expecting an array [.'$bbox'.@]", path);
+        res = false;
+    }
+    return res;
+}
+
+// check $Point (.'$Point')
+static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Point'
     if (unlikely(! json_is_object(val)))
@@ -192,26 +244,10 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$Point'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_2_idx;
-                json_t *arr_2_item;
-                json_array_foreach(pval, arr_2_idx, arr_2_item)
-                {
-                    jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_0 : NULL), NULL };
-                    // .'$Point'.bbox.0
-                    res = jm_json_is_number(arr_2_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$Point'.bbox.0]", ((path ? &lpath_0 : NULL) ? &arr_2_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Point'.bbox]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$Point'.bbox]", (path ? &lpath_0 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Point'.bbox]", (path ? &lpath_0 : NULL));
                 return false;
             }
@@ -238,7 +274,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $MultiPoint (.'$MultiPoint')
-static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$MultiPoint'
     if (unlikely(! json_is_object(val)))
@@ -276,16 +312,16 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_array(pval);
             if (likely(res))
             {
-                size_t arr_3_idx;
-                json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                size_t arr_2_idx;
+                json_t *arr_2_item;
+                json_array_foreach(pval, arr_2_idx, arr_2_item)
                 {
-                    jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_1 : NULL), NULL };
+                    jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_1 : NULL), NULL };
                     // .'$MultiPoint'.coordinates.0
-                    res = json_model_2(arr_3_item, ((path ? &lpath_1 : NULL) ? &arr_3_lpath : NULL), rep);
+                    res = json_model_2(arr_2_item, ((path ? &lpath_1 : NULL) ? &arr_2_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$position\" [.'$MultiPoint'.coordinates.0]", ((path ? &lpath_1 : NULL) ? &arr_3_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$position\" [.'$MultiPoint'.coordinates.0]", ((path ? &lpath_1 : NULL) ? &arr_2_lpath : NULL));
                         break;
                     }
                 }
@@ -302,26 +338,10 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$MultiPoint'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_4_idx;
-                json_t *arr_4_item;
-                json_array_foreach(pval, arr_4_idx, arr_4_item)
-                {
-                    jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_1 : NULL), NULL };
-                    // .'$MultiPoint'.bbox.0
-                    res = jm_json_is_number(arr_4_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$MultiPoint'.bbox.0]", ((path ? &lpath_1 : NULL) ? &arr_4_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$MultiPoint'.bbox]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$MultiPoint'.bbox]", (path ? &lpath_1 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$MultiPoint'.bbox]", (path ? &lpath_1 : NULL));
                 return false;
             }
@@ -348,7 +368,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $LineString (.'$LineString')
-static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$LineString'
     if (unlikely(! json_is_object(val)))
@@ -396,26 +416,10 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$LineString'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_5_idx;
-                json_t *arr_5_item;
-                json_array_foreach(pval, arr_5_idx, arr_5_item)
-                {
-                    jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_2 : NULL), NULL };
-                    // .'$LineString'.bbox.0
-                    res = jm_json_is_number(arr_5_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$LineString'.bbox.0]", ((path ? &lpath_2 : NULL) ? &arr_5_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$LineString'.bbox]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$LineString'.bbox]", (path ? &lpath_2 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$LineString'.bbox]", (path ? &lpath_2 : NULL));
                 return false;
             }
@@ -442,7 +446,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $MultiLineString (.'$MultiLineString')
-static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$MultiLineString'
     if (unlikely(! json_is_object(val)))
@@ -480,16 +484,16 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_array(pval);
             if (likely(res))
             {
-                size_t arr_6_idx;
-                json_t *arr_6_item;
-                json_array_foreach(pval, arr_6_idx, arr_6_item)
+                size_t arr_3_idx;
+                json_t *arr_3_item;
+                json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
-                    jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_3 : NULL), NULL };
+                    jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_3 : NULL), NULL };
                     // .'$MultiLineString'.coordinates.0
-                    res = json_model_3(arr_6_item, ((path ? &lpath_3 : NULL) ? &arr_6_lpath : NULL), rep);
+                    res = json_model_3(arr_3_item, ((path ? &lpath_3 : NULL) ? &arr_3_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", ((path ? &lpath_3 : NULL) ? &arr_6_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", ((path ? &lpath_3 : NULL) ? &arr_3_lpath : NULL));
                         break;
                     }
                 }
@@ -506,26 +510,10 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$MultiLineString'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_7_idx;
-                json_t *arr_7_item;
-                json_array_foreach(pval, arr_7_idx, arr_7_item)
-                {
-                    jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_3 : NULL), NULL };
-                    // .'$MultiLineString'.bbox.0
-                    res = jm_json_is_number(arr_7_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$MultiLineString'.bbox.0]", ((path ? &lpath_3 : NULL) ? &arr_7_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$MultiLineString'.bbox]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$MultiLineString'.bbox]", (path ? &lpath_3 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$MultiLineString'.bbox]", (path ? &lpath_3 : NULL));
                 return false;
             }
@@ -552,7 +540,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $Polygon (.'$Polygon')
-static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Polygon'
     if (unlikely(! json_is_object(val)))
@@ -589,16 +577,16 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_array(pval);
             if (likely(res))
             {
-                size_t arr_8_idx;
-                json_t *arr_8_item;
-                json_array_foreach(pval, arr_8_idx, arr_8_item)
+                size_t arr_4_idx;
+                json_t *arr_4_item;
+                json_array_foreach(pval, arr_4_idx, arr_4_item)
                 {
-                    jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_4 : NULL), NULL };
+                    jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_4 : NULL), NULL };
                     // .'$Polygon'.coordinates.0
-                    res = json_model_4(arr_8_item, ((path ? &lpath_4 : NULL) ? &arr_8_lpath : NULL), rep);
+                    res = json_model_4(arr_4_item, ((path ? &lpath_4 : NULL) ? &arr_4_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", ((path ? &lpath_4 : NULL) ? &arr_8_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", ((path ? &lpath_4 : NULL) ? &arr_4_lpath : NULL));
                         break;
                     }
                 }
@@ -615,26 +603,10 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$Polygon'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_9_idx;
-                json_t *arr_9_item;
-                json_array_foreach(pval, arr_9_idx, arr_9_item)
-                {
-                    jm_path_t arr_9_lpath = (jm_path_t) { NULL, arr_9_idx, (path ? &lpath_4 : NULL), NULL };
-                    // .'$Polygon'.bbox.0
-                    res = jm_json_is_number(arr_9_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$Polygon'.bbox.0]", ((path ? &lpath_4 : NULL) ? &arr_9_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_4 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Polygon'.bbox]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$Polygon'.bbox]", (path ? &lpath_4 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Polygon'.bbox]", (path ? &lpath_4 : NULL));
                 return false;
             }
@@ -661,7 +633,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $MultiPolygon (.'$MultiPolygon')
-static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$MultiPolygon'
     if (unlikely(! json_is_object(val)))
@@ -699,32 +671,32 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_array(pval);
             if (likely(res))
             {
-                size_t arr_10_idx;
-                json_t *arr_10_item;
-                json_array_foreach(pval, arr_10_idx, arr_10_item)
+                size_t arr_5_idx;
+                json_t *arr_5_item;
+                json_array_foreach(pval, arr_5_idx, arr_5_item)
                 {
-                    jm_path_t arr_10_lpath = (jm_path_t) { NULL, arr_10_idx, (path ? &lpath_5 : NULL), NULL };
+                    jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_5 : NULL), NULL };
                     // .'$MultiPolygon'.coordinates.0
-                    res = json_is_array(arr_10_item);
+                    res = json_is_array(arr_5_item);
                     if (likely(res))
                     {
-                        size_t arr_11_idx;
-                        json_t *arr_11_item;
-                        json_array_foreach(arr_10_item, arr_11_idx, arr_11_item)
+                        size_t arr_6_idx;
+                        json_t *arr_6_item;
+                        json_array_foreach(arr_5_item, arr_6_idx, arr_6_item)
                         {
-                            jm_path_t arr_11_lpath = (jm_path_t) { NULL, arr_11_idx, ((path ? &lpath_5 : NULL) ? &arr_10_lpath : NULL), NULL };
+                            jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, ((path ? &lpath_5 : NULL) ? &arr_5_lpath : NULL), NULL };
                             // .'$MultiPolygon'.coordinates.0.0
-                            res = json_model_4(arr_11_item, (((path ? &lpath_5 : NULL) ? &arr_10_lpath : NULL) ? &arr_11_lpath : NULL), rep);
+                            res = json_model_4(arr_6_item, (((path ? &lpath_5 : NULL) ? &arr_5_lpath : NULL) ? &arr_6_lpath : NULL), rep);
                             if (unlikely(! res))
                             {
-                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", (((path ? &lpath_5 : NULL) ? &arr_10_lpath : NULL) ? &arr_11_lpath : NULL));
+                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", (((path ? &lpath_5 : NULL) ? &arr_5_lpath : NULL) ? &arr_6_lpath : NULL));
                                 break;
                             }
                         }
                     }
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$MultiPolygon'.coordinates.0]", ((path ? &lpath_5 : NULL) ? &arr_10_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$MultiPolygon'.coordinates.0]", ((path ? &lpath_5 : NULL) ? &arr_5_lpath : NULL));
                         break;
                     }
                 }
@@ -741,26 +713,10 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$MultiPolygon'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_12_idx;
-                json_t *arr_12_item;
-                json_array_foreach(pval, arr_12_idx, arr_12_item)
-                {
-                    jm_path_t arr_12_lpath = (jm_path_t) { NULL, arr_12_idx, (path ? &lpath_5 : NULL), NULL };
-                    // .'$MultiPolygon'.bbox.0
-                    res = jm_json_is_number(arr_12_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$MultiPolygon'.bbox.0]", ((path ? &lpath_5 : NULL) ? &arr_12_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_5 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$MultiPolygon'.bbox]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$MultiPolygon'.bbox]", (path ? &lpath_5 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$MultiPolygon'.bbox]", (path ? &lpath_5 : NULL));
                 return false;
             }
@@ -794,7 +750,7 @@ static INLINE jm_check_fun_t _jm_map_0(json_t *val)
 }
 
 // check $geometry (.'$geometry')
-static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$geometry'
     bool res = json_is_object(val);
@@ -826,7 +782,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $GeometryCollection (.'$GeometryCollection')
-static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$GeometryCollection'
     if (unlikely(! json_is_object(val)))
@@ -864,16 +820,16 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_array(pval);
             if (likely(res))
             {
-                size_t arr_13_idx;
-                json_t *arr_13_item;
-                json_array_foreach(pval, arr_13_idx, arr_13_item)
+                size_t arr_7_idx;
+                json_t *arr_7_item;
+                json_array_foreach(pval, arr_7_idx, arr_7_item)
                 {
-                    jm_path_t arr_13_lpath = (jm_path_t) { NULL, arr_13_idx, (path ? &lpath_6 : NULL), NULL };
+                    jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_6 : NULL), NULL };
                     // .'$GeometryCollection'.geometries.0
-                    res = json_model_11(arr_13_item, ((path ? &lpath_6 : NULL) ? &arr_13_lpath : NULL), rep);
+                    res = json_model_12(arr_7_item, ((path ? &lpath_6 : NULL) ? &arr_7_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", ((path ? &lpath_6 : NULL) ? &arr_13_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", ((path ? &lpath_6 : NULL) ? &arr_7_lpath : NULL));
                         break;
                     }
                 }
@@ -890,26 +846,10 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$GeometryCollection'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_14_idx;
-                json_t *arr_14_item;
-                json_array_foreach(pval, arr_14_idx, arr_14_item)
-                {
-                    jm_path_t arr_14_lpath = (jm_path_t) { NULL, arr_14_idx, (path ? &lpath_6 : NULL), NULL };
-                    // .'$GeometryCollection'.bbox.0
-                    res = jm_json_is_number(arr_14_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$GeometryCollection'.bbox.0]", ((path ? &lpath_6 : NULL) ? &arr_14_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_6 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$GeometryCollection'.bbox]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$GeometryCollection'.bbox]", (path ? &lpath_6 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$GeometryCollection'.bbox]", (path ? &lpath_6 : NULL));
                 return false;
             }
@@ -936,7 +876,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $Feature (.'$Feature')
-static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Feature'
     if (unlikely(! json_is_object(val)))
@@ -976,12 +916,12 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 if (rep) jm_report_add_entry(rep, "not null [.'$Feature'.geometry.'|'.0]", (path ? &lpath_7 : NULL));
                 // .'$Feature'.geometry.'|'.1
-                res = json_model_11(pval, (path ? &lpath_7 : NULL), rep);
+                res = json_model_12(pval, (path ? &lpath_7 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$geometry\" [.'$Feature'.geometry.'|'.1]", (path ? &lpath_7 : NULL));
                     // .'$Feature'.geometry.'|'.2
-                    res = json_model_12(pval, (path ? &lpath_7 : NULL), rep);
+                    res = json_model_13(pval, (path ? &lpath_7 : NULL), rep);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$GeometryCollection\" [.'$Feature'.geometry.'|'.2]", (path ? &lpath_7 : NULL));
@@ -1057,26 +997,10 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$Feature'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_15_idx;
-                json_t *arr_15_item;
-                json_array_foreach(pval, arr_15_idx, arr_15_item)
-                {
-                    jm_path_t arr_15_lpath = (jm_path_t) { NULL, arr_15_idx, (path ? &lpath_7 : NULL), NULL };
-                    // .'$Feature'.bbox.0
-                    res = jm_json_is_number(arr_15_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$Feature'.bbox.0]", ((path ? &lpath_7 : NULL) ? &arr_15_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_7 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Feature'.bbox]", (path ? &lpath_7 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$Feature'.bbox]", (path ? &lpath_7 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Feature'.bbox]", (path ? &lpath_7 : NULL));
                 return false;
             }
@@ -1107,7 +1031,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // check $FeatureCollection (.'$FeatureCollection')
-static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$FeatureCollection'
     if (unlikely(! json_is_object(val)))
@@ -1145,16 +1069,16 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_array(pval);
             if (likely(res))
             {
-                size_t arr_16_idx;
-                json_t *arr_16_item;
-                json_array_foreach(pval, arr_16_idx, arr_16_item)
+                size_t arr_8_idx;
+                json_t *arr_8_item;
+                json_array_foreach(pval, arr_8_idx, arr_8_item)
                 {
-                    jm_path_t arr_16_lpath = (jm_path_t) { NULL, arr_16_idx, (path ? &lpath_8 : NULL), NULL };
+                    jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_8 : NULL), NULL };
                     // .'$FeatureCollection'.features.0
-                    res = json_model_13(arr_16_item, ((path ? &lpath_8 : NULL) ? &arr_16_lpath : NULL), rep);
+                    res = json_model_14(arr_8_item, ((path ? &lpath_8 : NULL) ? &arr_8_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", ((path ? &lpath_8 : NULL) ? &arr_16_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", ((path ? &lpath_8 : NULL) ? &arr_8_lpath : NULL));
                         break;
                     }
                 }
@@ -1171,26 +1095,10 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may bbox property
             // .'$FeatureCollection'.bbox
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                size_t arr_17_idx;
-                json_t *arr_17_item;
-                json_array_foreach(pval, arr_17_idx, arr_17_item)
-                {
-                    jm_path_t arr_17_lpath = (jm_path_t) { NULL, arr_17_idx, (path ? &lpath_8 : NULL), NULL };
-                    // .'$FeatureCollection'.bbox.0
-                    res = jm_json_is_number(arr_17_item);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "not a -1.0 loose float [.'$FeatureCollection'.bbox.0]", ((path ? &lpath_8 : NULL) ? &arr_17_lpath : NULL));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path ? &lpath_8 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$FeatureCollection'.bbox]", (path ? &lpath_8 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$bbox\" [.'$FeatureCollection'.bbox]", (path ? &lpath_8 : NULL));
                 if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$FeatureCollection'.bbox]", (path ? &lpath_8 : NULL));
                 return false;
             }
@@ -1223,11 +1131,10 @@ static INLINE jm_check_fun_t _jm_map_1(json_t *val)
     return jm_search_constmap(&cst, _jm_map_1_tab, 3);
 }
 
-// check $ (.)
-static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
+// check $Geo (.'$Geo')
+static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    // Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
-    // .
+    // .'$Geo'
     bool res = json_is_object(val);
     if (likely(res))
     {
@@ -1240,25 +1147,39 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             else
             {
                 res = false;
-                if (rep) jm_report_add_entry(rep, "tag <type> value not found [.'|']", path);
+                if (rep) jm_report_add_entry(rep, "tag <type> value not found [.'$Geo'.'|']", path);
             }
         }
         else
         {
             res = false;
-            if (rep) jm_report_add_entry(rep, "tag prop <type> is missing [.'|']", path);
+            if (rep) jm_report_add_entry(rep, "tag prop <type> is missing [.'$Geo'.'|']", path);
         }
     }
     else
     {
-        if (rep) jm_report_add_entry(rep, "value is not an object [.'|']", path);
+        if (rep) jm_report_add_entry(rep, "value is not an object [.'$Geo'.'|']", path);
     }
-    return res || json_model_11(val, path, rep);
+    return res || json_model_12(val, path, rep);
+}
+
+// check $ (.)
+static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    // Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
+    // .
+    // .'@'
+    bool res = json_model_16(val, path, rep);
+    if (unlikely(! res))
+    {
+        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Geo\" [.'@']", path);
+    }
+    return res;
 }
 
 jm_check_fun_t check_model_map(const char *pname)
 {
-    return jm_search_propmap(pname, check_model_map_tab, 14);
+    return jm_search_propmap(pname, check_model_map_tab, 16);
 }
 
 static bool initialized = false;
@@ -1269,32 +1190,34 @@ const char *check_model_init(void)
     {
         initialized = true;
         jm_version_string = JSON_MODEL_VERSION;
-        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 6, { .s = "Point" } }, json_model_5 };
-        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 11, { .s = "MultiPoint" } }, json_model_6 };
-        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 11, { .s = "LineString" } }, json_model_7 };
-        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 16, { .s = "MultiLineString" } }, json_model_8 };
-        _jm_map_0_tab[4] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Polygon" } }, json_model_9 };
-        _jm_map_0_tab[5] = (jm_constmap_t) { (jm_constant_t) { 13, { .s = "MultiPolygon" } }, json_model_10 };
+        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 6, { .s = "Point" } }, json_model_6 };
+        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 11, { .s = "MultiPoint" } }, json_model_7 };
+        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 11, { .s = "LineString" } }, json_model_8 };
+        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 16, { .s = "MultiLineString" } }, json_model_9 };
+        _jm_map_0_tab[4] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Polygon" } }, json_model_10 };
+        _jm_map_0_tab[5] = (jm_constmap_t) { (jm_constant_t) { 13, { .s = "MultiPolygon" } }, json_model_11 };
         jm_sort_constmap(_jm_map_0_tab, 6);
-        _jm_map_1_tab[0] = (jm_constmap_t) { (jm_constant_t) { 19, { .s = "GeometryCollection" } }, json_model_12 };
-        _jm_map_1_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Feature" } }, json_model_13 };
-        _jm_map_1_tab[2] = (jm_constmap_t) { (jm_constant_t) { 18, { .s = "FeatureCollection" } }, json_model_14 };
+        _jm_map_1_tab[0] = (jm_constmap_t) { (jm_constant_t) { 19, { .s = "GeometryCollection" } }, json_model_13 };
+        _jm_map_1_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Feature" } }, json_model_14 };
+        _jm_map_1_tab[2] = (jm_constmap_t) { (jm_constant_t) { 18, { .s = "FeatureCollection" } }, json_model_15 };
         jm_sort_constmap(_jm_map_1_tab, 3);
         check_model_map_tab[0] = (jm_propmap_t) { "", json_model_1 };
         check_model_map_tab[1] = (jm_propmap_t) { "position", json_model_2 };
         check_model_map_tab[2] = (jm_propmap_t) { "coord_array", json_model_3 };
         check_model_map_tab[3] = (jm_propmap_t) { "linear_ring", json_model_4 };
-        check_model_map_tab[4] = (jm_propmap_t) { "Point", json_model_5 };
-        check_model_map_tab[5] = (jm_propmap_t) { "MultiPoint", json_model_6 };
-        check_model_map_tab[6] = (jm_propmap_t) { "LineString", json_model_7 };
-        check_model_map_tab[7] = (jm_propmap_t) { "MultiLineString", json_model_8 };
-        check_model_map_tab[8] = (jm_propmap_t) { "Polygon", json_model_9 };
-        check_model_map_tab[9] = (jm_propmap_t) { "MultiPolygon", json_model_10 };
-        check_model_map_tab[10] = (jm_propmap_t) { "geometry", json_model_11 };
-        check_model_map_tab[11] = (jm_propmap_t) { "GeometryCollection", json_model_12 };
-        check_model_map_tab[12] = (jm_propmap_t) { "Feature", json_model_13 };
-        check_model_map_tab[13] = (jm_propmap_t) { "FeatureCollection", json_model_14 };
-        jm_sort_propmap(check_model_map_tab, 14);
+        check_model_map_tab[4] = (jm_propmap_t) { "bbox", json_model_5 };
+        check_model_map_tab[5] = (jm_propmap_t) { "Point", json_model_6 };
+        check_model_map_tab[6] = (jm_propmap_t) { "MultiPoint", json_model_7 };
+        check_model_map_tab[7] = (jm_propmap_t) { "LineString", json_model_8 };
+        check_model_map_tab[8] = (jm_propmap_t) { "MultiLineString", json_model_9 };
+        check_model_map_tab[9] = (jm_propmap_t) { "Polygon", json_model_10 };
+        check_model_map_tab[10] = (jm_propmap_t) { "MultiPolygon", json_model_11 };
+        check_model_map_tab[11] = (jm_propmap_t) { "geometry", json_model_12 };
+        check_model_map_tab[12] = (jm_propmap_t) { "GeometryCollection", json_model_13 };
+        check_model_map_tab[13] = (jm_propmap_t) { "Feature", json_model_14 };
+        check_model_map_tab[14] = (jm_propmap_t) { "FeatureCollection", json_model_15 };
+        check_model_map_tab[15] = (jm_propmap_t) { "Geo", json_model_16 };
+        jm_sort_propmap(check_model_map_tab, 16);
     }
     return NULL;
 }

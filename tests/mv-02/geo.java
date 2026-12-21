@@ -144,8 +144,48 @@ public class geo extends ModelChecker
         return res;
     }
 
-    // check $Point (.'$Point')
+    // check $bbox (.'$bbox')
     public boolean json_model_5(Object val, Path path, Report rep)
+    {
+        // .'$bbox'
+        // .'$bbox'.'@'
+        boolean res = json.isArray(val);
+        if (res)
+        {
+            int arr_2_idx = -1;
+            Iterator<Object> arr_2_item_loop = json.arrayIterator(val);
+            while (arr_2_item_loop.hasNext())
+            {
+                arr_2_idx++;
+                Object arr_2_item = arr_2_item_loop.next();
+                Path arr_2_lpath = new Path(arr_2_idx, path);
+                // .'$bbox'.'@'.0
+                res = json.isNumber(arr_2_item);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("not a -1.0 loose float [.'$bbox'.'@'.0]", (path != null ? arr_2_lpath : null));
+                    break;
+                }
+            }
+        }
+        if (res)
+        {
+            long ival_2 = json.arrayLength(val);
+            res = ival_2 <= 6 && ival_2 >= 4;
+            if (! res)
+            {
+                if (rep != null) rep.addEntry("constraints failed [.'$bbox']", path);
+            }
+        }
+        else
+        {
+            if (rep != null) rep.addEntry("not array or unexpected array [.'$bbox'.'@']", path);
+        }
+        return res;
+    }
+
+    // check $Point (.'$Point')
+    public boolean json_model_6(Object val, Path path, Report rep)
     {
         // .'$Point'
         if (! json.isObject(val))
@@ -193,28 +233,10 @@ public class geo extends ModelChecker
             {
                 // handle may bbox property
                 // .'$Point'.bbox
-                res = json.isArray(pval);
-                if (res)
-                {
-                    int arr_2_idx = -1;
-                    Iterator<Object> arr_2_item_loop = json.arrayIterator(pval);
-                    while (arr_2_item_loop.hasNext())
-                    {
-                        arr_2_idx++;
-                        Object arr_2_item = arr_2_item_loop.next();
-                        Path arr_2_lpath = new Path(arr_2_idx, (path != null ? lpath_0 : null));
-                        // .'$Point'.bbox.0
-                        res = json.isNumber(arr_2_item);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("not a -1.0 loose float [.'$Point'.bbox.0]", ((path != null ? lpath_0 : null) != null ? arr_2_lpath : null));
-                            break;
-                        }
-                    }
-                }
+                res = json_model_5(pval, (path != null ? lpath_0 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$Point'.bbox]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$Point'.bbox]", (path != null ? lpath_0 : null));
                     if (rep != null) rep.addEntry("invalid optional prop value [.'$Point'.bbox]", (path != null ? lpath_0 : null));
                     return false;
                 }
@@ -242,7 +264,7 @@ public class geo extends ModelChecker
     }
 
     // check $MultiPoint (.'$MultiPoint')
-    public boolean json_model_6(Object val, Path path, Report rep)
+    public boolean json_model_7(Object val, Path path, Report rep)
     {
         // .'$MultiPoint'
         if (! json.isObject(val))
@@ -308,28 +330,10 @@ public class geo extends ModelChecker
             {
                 // handle may bbox property
                 // .'$MultiPoint'.bbox
-                res = json.isArray(pval);
-                if (res)
-                {
-                    int arr_4_idx = -1;
-                    Iterator<Object> arr_4_item_loop = json.arrayIterator(pval);
-                    while (arr_4_item_loop.hasNext())
-                    {
-                        arr_4_idx++;
-                        Object arr_4_item = arr_4_item_loop.next();
-                        Path arr_4_lpath = new Path(arr_4_idx, (path != null ? lpath_1 : null));
-                        // .'$MultiPoint'.bbox.0
-                        res = json.isNumber(arr_4_item);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("not a -1.0 loose float [.'$MultiPoint'.bbox.0]", ((path != null ? lpath_1 : null) != null ? arr_4_lpath : null));
-                            break;
-                        }
-                    }
-                }
+                res = json_model_5(pval, (path != null ? lpath_1 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiPoint'.bbox]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$MultiPoint'.bbox]", (path != null ? lpath_1 : null));
                     if (rep != null) rep.addEntry("invalid optional prop value [.'$MultiPoint'.bbox]", (path != null ? lpath_1 : null));
                     return false;
                 }
@@ -357,7 +361,7 @@ public class geo extends ModelChecker
     }
 
     // check $LineString (.'$LineString')
-    public boolean json_model_7(Object val, Path path, Report rep)
+    public boolean json_model_8(Object val, Path path, Report rep)
     {
         // .'$LineString'
         if (! json.isObject(val))
@@ -405,28 +409,10 @@ public class geo extends ModelChecker
             {
                 // handle may bbox property
                 // .'$LineString'.bbox
-                res = json.isArray(pval);
-                if (res)
-                {
-                    int arr_5_idx = -1;
-                    Iterator<Object> arr_5_item_loop = json.arrayIterator(pval);
-                    while (arr_5_item_loop.hasNext())
-                    {
-                        arr_5_idx++;
-                        Object arr_5_item = arr_5_item_loop.next();
-                        Path arr_5_lpath = new Path(arr_5_idx, (path != null ? lpath_2 : null));
-                        // .'$LineString'.bbox.0
-                        res = json.isNumber(arr_5_item);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("not a -1.0 loose float [.'$LineString'.bbox.0]", ((path != null ? lpath_2 : null) != null ? arr_5_lpath : null));
-                            break;
-                        }
-                    }
-                }
+                res = json_model_5(pval, (path != null ? lpath_2 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$LineString'.bbox]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$LineString'.bbox]", (path != null ? lpath_2 : null));
                     if (rep != null) rep.addEntry("invalid optional prop value [.'$LineString'.bbox]", (path != null ? lpath_2 : null));
                     return false;
                 }
@@ -454,7 +440,7 @@ public class geo extends ModelChecker
     }
 
     // check $MultiLineString (.'$MultiLineString')
-    public boolean json_model_8(Object val, Path path, Report rep)
+    public boolean json_model_9(Object val, Path path, Report rep)
     {
         // .'$MultiLineString'
         if (! json.isObject(val))
@@ -492,18 +478,18 @@ public class geo extends ModelChecker
                 res = json.isArray(pval);
                 if (res)
                 {
-                    int arr_6_idx = -1;
-                    Iterator<Object> arr_6_item_loop = json.arrayIterator(pval);
-                    while (arr_6_item_loop.hasNext())
+                    int arr_4_idx = -1;
+                    Iterator<Object> arr_4_item_loop = json.arrayIterator(pval);
+                    while (arr_4_item_loop.hasNext())
                     {
-                        arr_6_idx++;
-                        Object arr_6_item = arr_6_item_loop.next();
-                        Path arr_6_lpath = new Path(arr_6_idx, (path != null ? lpath_3 : null));
+                        arr_4_idx++;
+                        Object arr_4_item = arr_4_item_loop.next();
+                        Path arr_4_lpath = new Path(arr_4_idx, (path != null ? lpath_3 : null));
                         // .'$MultiLineString'.coordinates.0
-                        res = json_model_3(arr_6_item, ((path != null ? lpath_3 : null) != null ? arr_6_lpath : null), rep);
+                        res = json_model_3(arr_4_item, ((path != null ? lpath_3 : null) != null ? arr_4_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", ((path != null ? lpath_3 : null) != null ? arr_6_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", ((path != null ? lpath_3 : null) != null ? arr_4_lpath : null));
                             break;
                         }
                     }
@@ -520,28 +506,10 @@ public class geo extends ModelChecker
             {
                 // handle may bbox property
                 // .'$MultiLineString'.bbox
-                res = json.isArray(pval);
-                if (res)
-                {
-                    int arr_7_idx = -1;
-                    Iterator<Object> arr_7_item_loop = json.arrayIterator(pval);
-                    while (arr_7_item_loop.hasNext())
-                    {
-                        arr_7_idx++;
-                        Object arr_7_item = arr_7_item_loop.next();
-                        Path arr_7_lpath = new Path(arr_7_idx, (path != null ? lpath_3 : null));
-                        // .'$MultiLineString'.bbox.0
-                        res = json.isNumber(arr_7_item);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("not a -1.0 loose float [.'$MultiLineString'.bbox.0]", ((path != null ? lpath_3 : null) != null ? arr_7_lpath : null));
-                            break;
-                        }
-                    }
-                }
+                res = json_model_5(pval, (path != null ? lpath_3 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiLineString'.bbox]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$MultiLineString'.bbox]", (path != null ? lpath_3 : null));
                     if (rep != null) rep.addEntry("invalid optional prop value [.'$MultiLineString'.bbox]", (path != null ? lpath_3 : null));
                     return false;
                 }
@@ -569,7 +537,7 @@ public class geo extends ModelChecker
     }
 
     // check $Polygon (.'$Polygon')
-    public boolean json_model_9(Object val, Path path, Report rep)
+    public boolean json_model_10(Object val, Path path, Report rep)
     {
         // .'$Polygon'
         if (! json.isObject(val))
@@ -607,18 +575,18 @@ public class geo extends ModelChecker
                 res = json.isArray(pval);
                 if (res)
                 {
-                    int arr_8_idx = -1;
-                    Iterator<Object> arr_8_item_loop = json.arrayIterator(pval);
-                    while (arr_8_item_loop.hasNext())
+                    int arr_5_idx = -1;
+                    Iterator<Object> arr_5_item_loop = json.arrayIterator(pval);
+                    while (arr_5_item_loop.hasNext())
                     {
-                        arr_8_idx++;
-                        Object arr_8_item = arr_8_item_loop.next();
-                        Path arr_8_lpath = new Path(arr_8_idx, (path != null ? lpath_4 : null));
+                        arr_5_idx++;
+                        Object arr_5_item = arr_5_item_loop.next();
+                        Path arr_5_lpath = new Path(arr_5_idx, (path != null ? lpath_4 : null));
                         // .'$Polygon'.coordinates.0
-                        res = json_model_4(arr_8_item, ((path != null ? lpath_4 : null) != null ? arr_8_lpath : null), rep);
+                        res = json_model_4(arr_5_item, ((path != null ? lpath_4 : null) != null ? arr_5_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", ((path != null ? lpath_4 : null) != null ? arr_8_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", ((path != null ? lpath_4 : null) != null ? arr_5_lpath : null));
                             break;
                         }
                     }
@@ -635,28 +603,10 @@ public class geo extends ModelChecker
             {
                 // handle may bbox property
                 // .'$Polygon'.bbox
-                res = json.isArray(pval);
-                if (res)
-                {
-                    int arr_9_idx = -1;
-                    Iterator<Object> arr_9_item_loop = json.arrayIterator(pval);
-                    while (arr_9_item_loop.hasNext())
-                    {
-                        arr_9_idx++;
-                        Object arr_9_item = arr_9_item_loop.next();
-                        Path arr_9_lpath = new Path(arr_9_idx, (path != null ? lpath_4 : null));
-                        // .'$Polygon'.bbox.0
-                        res = json.isNumber(arr_9_item);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("not a -1.0 loose float [.'$Polygon'.bbox.0]", ((path != null ? lpath_4 : null) != null ? arr_9_lpath : null));
-                            break;
-                        }
-                    }
-                }
+                res = json_model_5(pval, (path != null ? lpath_4 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$Polygon'.bbox]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$Polygon'.bbox]", (path != null ? lpath_4 : null));
                     if (rep != null) rep.addEntry("invalid optional prop value [.'$Polygon'.bbox]", (path != null ? lpath_4 : null));
                     return false;
                 }
@@ -684,7 +634,7 @@ public class geo extends ModelChecker
     }
 
     // check $MultiPolygon (.'$MultiPolygon')
-    public boolean json_model_10(Object val, Path path, Report rep)
+    public boolean json_model_11(Object val, Path path, Report rep)
     {
         // .'$MultiPolygon'
         if (! json.isObject(val))
@@ -722,36 +672,36 @@ public class geo extends ModelChecker
                 res = json.isArray(pval);
                 if (res)
                 {
-                    int arr_10_idx = -1;
-                    Iterator<Object> arr_10_item_loop = json.arrayIterator(pval);
-                    while (arr_10_item_loop.hasNext())
+                    int arr_6_idx = -1;
+                    Iterator<Object> arr_6_item_loop = json.arrayIterator(pval);
+                    while (arr_6_item_loop.hasNext())
                     {
-                        arr_10_idx++;
-                        Object arr_10_item = arr_10_item_loop.next();
-                        Path arr_10_lpath = new Path(arr_10_idx, (path != null ? lpath_5 : null));
+                        arr_6_idx++;
+                        Object arr_6_item = arr_6_item_loop.next();
+                        Path arr_6_lpath = new Path(arr_6_idx, (path != null ? lpath_5 : null));
                         // .'$MultiPolygon'.coordinates.0
-                        res = json.isArray(arr_10_item);
+                        res = json.isArray(arr_6_item);
                         if (res)
                         {
-                            int arr_11_idx = -1;
-                            Iterator<Object> arr_11_item_loop = json.arrayIterator(arr_10_item);
-                            while (arr_11_item_loop.hasNext())
+                            int arr_7_idx = -1;
+                            Iterator<Object> arr_7_item_loop = json.arrayIterator(arr_6_item);
+                            while (arr_7_item_loop.hasNext())
                             {
-                                arr_11_idx++;
-                                Object arr_11_item = arr_11_item_loop.next();
-                                Path arr_11_lpath = new Path(arr_11_idx, ((path != null ? lpath_5 : null) != null ? arr_10_lpath : null));
+                                arr_7_idx++;
+                                Object arr_7_item = arr_7_item_loop.next();
+                                Path arr_7_lpath = new Path(arr_7_idx, ((path != null ? lpath_5 : null) != null ? arr_6_lpath : null));
                                 // .'$MultiPolygon'.coordinates.0.0
-                                res = json_model_4(arr_11_item, (((path != null ? lpath_5 : null) != null ? arr_10_lpath : null) != null ? arr_11_lpath : null), rep);
+                                res = json_model_4(arr_7_item, (((path != null ? lpath_5 : null) != null ? arr_6_lpath : null) != null ? arr_7_lpath : null), rep);
                                 if (! res)
                                 {
-                                    if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", (((path != null ? lpath_5 : null) != null ? arr_10_lpath : null) != null ? arr_11_lpath : null));
+                                    if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", (((path != null ? lpath_5 : null) != null ? arr_6_lpath : null) != null ? arr_7_lpath : null));
                                     break;
                                 }
                             }
                         }
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiPolygon'.coordinates.0]", ((path != null ? lpath_5 : null) != null ? arr_10_lpath : null));
+                            if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiPolygon'.coordinates.0]", ((path != null ? lpath_5 : null) != null ? arr_6_lpath : null));
                             break;
                         }
                     }
@@ -768,28 +718,10 @@ public class geo extends ModelChecker
             {
                 // handle may bbox property
                 // .'$MultiPolygon'.bbox
-                res = json.isArray(pval);
-                if (res)
-                {
-                    int arr_12_idx = -1;
-                    Iterator<Object> arr_12_item_loop = json.arrayIterator(pval);
-                    while (arr_12_item_loop.hasNext())
-                    {
-                        arr_12_idx++;
-                        Object arr_12_item = arr_12_item_loop.next();
-                        Path arr_12_lpath = new Path(arr_12_idx, (path != null ? lpath_5 : null));
-                        // .'$MultiPolygon'.bbox.0
-                        res = json.isNumber(arr_12_item);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("not a -1.0 loose float [.'$MultiPolygon'.bbox.0]", ((path != null ? lpath_5 : null) != null ? arr_12_lpath : null));
-                            break;
-                        }
-                    }
-                }
+                res = json_model_5(pval, (path != null ? lpath_5 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiPolygon'.bbox]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$MultiPolygon'.bbox]", (path != null ? lpath_5 : null));
                     if (rep != null) rep.addEntry("invalid optional prop value [.'$MultiPolygon'.bbox]", (path != null ? lpath_5 : null));
                     return false;
                 }
@@ -859,28 +791,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$geometry'.'|'.0.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_13_idx = -1;
-                Iterator<Object> arr_13_item_loop = json.arrayIterator(pval);
-                while (arr_13_item_loop.hasNext())
-                {
-                    arr_13_idx++;
-                    Object arr_13_item = arr_13_item_loop.next();
-                    Path arr_13_lpath = new Path(arr_13_idx, (path != null ? lpath : null));
-                    // .'$geometry'.'|'.0.bbox.0
-                    res = json.isNumber(arr_13_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$geometry'.'|'.0.bbox.0]", ((path != null ? lpath : null) != null ? arr_13_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.0.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.0.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.0]", (path != null ? lpath : null));
                 return false;
             }
@@ -923,18 +837,18 @@ public class geo extends ModelChecker
         res = json.isArray(pval);
         if (res)
         {
-            int arr_14_idx = -1;
-            Iterator<Object> arr_14_item_loop = json.arrayIterator(pval);
-            while (arr_14_item_loop.hasNext())
+            int arr_8_idx = -1;
+            Iterator<Object> arr_8_item_loop = json.arrayIterator(pval);
+            while (arr_8_item_loop.hasNext())
             {
-                arr_14_idx++;
-                Object arr_14_item = arr_14_item_loop.next();
-                Path arr_14_lpath = new Path(arr_14_idx, (path != null ? lpath : null));
+                arr_8_idx++;
+                Object arr_8_item = arr_8_item_loop.next();
+                Path arr_8_lpath = new Path(arr_8_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.1.coordinates.0
-                res = json_model_2(arr_14_item, ((path != null ? lpath : null) != null ? arr_14_lpath : null), rep);
+                res = json_model_2(arr_8_item, ((path != null ? lpath : null) != null ? arr_8_lpath : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$geometry'.'|'.1.coordinates.0]", ((path != null ? lpath : null) != null ? arr_14_lpath : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$geometry'.'|'.1.coordinates.0]", ((path != null ? lpath : null) != null ? arr_8_lpath : null));
                     break;
                 }
             }
@@ -949,28 +863,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$geometry'.'|'.1.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_15_idx = -1;
-                Iterator<Object> arr_15_item_loop = json.arrayIterator(pval);
-                while (arr_15_item_loop.hasNext())
-                {
-                    arr_15_idx++;
-                    Object arr_15_item = arr_15_item_loop.next();
-                    Path arr_15_lpath = new Path(arr_15_idx, (path != null ? lpath : null));
-                    // .'$geometry'.'|'.1.bbox.0
-                    res = json.isNumber(arr_15_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$geometry'.'|'.1.bbox.0]", ((path != null ? lpath : null) != null ? arr_15_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.1.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.1.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.1]", (path != null ? lpath : null));
                 return false;
             }
@@ -1021,28 +917,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$geometry'.'|'.2.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_16_idx = -1;
-                Iterator<Object> arr_16_item_loop = json.arrayIterator(pval);
-                while (arr_16_item_loop.hasNext())
-                {
-                    arr_16_idx++;
-                    Object arr_16_item = arr_16_item_loop.next();
-                    Path arr_16_lpath = new Path(arr_16_idx, (path != null ? lpath : null));
-                    // .'$geometry'.'|'.2.bbox.0
-                    res = json.isNumber(arr_16_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$geometry'.'|'.2.bbox.0]", ((path != null ? lpath : null) != null ? arr_16_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.2.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.2.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.2]", (path != null ? lpath : null));
                 return false;
             }
@@ -1085,18 +963,18 @@ public class geo extends ModelChecker
         res = json.isArray(pval);
         if (res)
         {
-            int arr_17_idx = -1;
-            Iterator<Object> arr_17_item_loop = json.arrayIterator(pval);
-            while (arr_17_item_loop.hasNext())
+            int arr_9_idx = -1;
+            Iterator<Object> arr_9_item_loop = json.arrayIterator(pval);
+            while (arr_9_item_loop.hasNext())
             {
-                arr_17_idx++;
-                Object arr_17_item = arr_17_item_loop.next();
-                Path arr_17_lpath = new Path(arr_17_idx, (path != null ? lpath : null));
+                arr_9_idx++;
+                Object arr_9_item = arr_9_item_loop.next();
+                Path arr_9_lpath = new Path(arr_9_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.3.coordinates.0
-                res = json_model_3(arr_17_item, ((path != null ? lpath : null) != null ? arr_17_lpath : null), rep);
+                res = json_model_3(arr_9_item, ((path != null ? lpath : null) != null ? arr_9_lpath : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$geometry'.'|'.3.coordinates.0]", ((path != null ? lpath : null) != null ? arr_17_lpath : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$geometry'.'|'.3.coordinates.0]", ((path != null ? lpath : null) != null ? arr_9_lpath : null));
                     break;
                 }
             }
@@ -1111,28 +989,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$geometry'.'|'.3.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_18_idx = -1;
-                Iterator<Object> arr_18_item_loop = json.arrayIterator(pval);
-                while (arr_18_item_loop.hasNext())
-                {
-                    arr_18_idx++;
-                    Object arr_18_item = arr_18_item_loop.next();
-                    Path arr_18_lpath = new Path(arr_18_idx, (path != null ? lpath : null));
-                    // .'$geometry'.'|'.3.bbox.0
-                    res = json.isNumber(arr_18_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$geometry'.'|'.3.bbox.0]", ((path != null ? lpath : null) != null ? arr_18_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.3.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.3.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.3]", (path != null ? lpath : null));
                 return false;
             }
@@ -1175,18 +1035,18 @@ public class geo extends ModelChecker
         res = json.isArray(pval);
         if (res)
         {
-            int arr_19_idx = -1;
-            Iterator<Object> arr_19_item_loop = json.arrayIterator(pval);
-            while (arr_19_item_loop.hasNext())
+            int arr_10_idx = -1;
+            Iterator<Object> arr_10_item_loop = json.arrayIterator(pval);
+            while (arr_10_item_loop.hasNext())
             {
-                arr_19_idx++;
-                Object arr_19_item = arr_19_item_loop.next();
-                Path arr_19_lpath = new Path(arr_19_idx, (path != null ? lpath : null));
+                arr_10_idx++;
+                Object arr_10_item = arr_10_item_loop.next();
+                Path arr_10_lpath = new Path(arr_10_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.4.coordinates.0
-                res = json_model_4(arr_19_item, ((path != null ? lpath : null) != null ? arr_19_lpath : null), rep);
+                res = json_model_4(arr_10_item, ((path != null ? lpath : null) != null ? arr_10_lpath : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.4.coordinates.0]", ((path != null ? lpath : null) != null ? arr_19_lpath : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.4.coordinates.0]", ((path != null ? lpath : null) != null ? arr_10_lpath : null));
                     break;
                 }
             }
@@ -1201,28 +1061,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$geometry'.'|'.4.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_20_idx = -1;
-                Iterator<Object> arr_20_item_loop = json.arrayIterator(pval);
-                while (arr_20_item_loop.hasNext())
-                {
-                    arr_20_idx++;
-                    Object arr_20_item = arr_20_item_loop.next();
-                    Path arr_20_lpath = new Path(arr_20_idx, (path != null ? lpath : null));
-                    // .'$geometry'.'|'.4.bbox.0
-                    res = json.isNumber(arr_20_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$geometry'.'|'.4.bbox.0]", ((path != null ? lpath : null) != null ? arr_20_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.4.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.4.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.4]", (path != null ? lpath : null));
                 return false;
             }
@@ -1265,36 +1107,36 @@ public class geo extends ModelChecker
         res = json.isArray(pval);
         if (res)
         {
-            int arr_21_idx = -1;
-            Iterator<Object> arr_21_item_loop = json.arrayIterator(pval);
-            while (arr_21_item_loop.hasNext())
+            int arr_11_idx = -1;
+            Iterator<Object> arr_11_item_loop = json.arrayIterator(pval);
+            while (arr_11_item_loop.hasNext())
             {
-                arr_21_idx++;
-                Object arr_21_item = arr_21_item_loop.next();
-                Path arr_21_lpath = new Path(arr_21_idx, (path != null ? lpath : null));
+                arr_11_idx++;
+                Object arr_11_item = arr_11_item_loop.next();
+                Path arr_11_lpath = new Path(arr_11_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.5.coordinates.0
-                res = json.isArray(arr_21_item);
+                res = json.isArray(arr_11_item);
                 if (res)
                 {
-                    int arr_22_idx = -1;
-                    Iterator<Object> arr_22_item_loop = json.arrayIterator(arr_21_item);
-                    while (arr_22_item_loop.hasNext())
+                    int arr_12_idx = -1;
+                    Iterator<Object> arr_12_item_loop = json.arrayIterator(arr_11_item);
+                    while (arr_12_item_loop.hasNext())
                     {
-                        arr_22_idx++;
-                        Object arr_22_item = arr_22_item_loop.next();
-                        Path arr_22_lpath = new Path(arr_22_idx, ((path != null ? lpath : null) != null ? arr_21_lpath : null));
+                        arr_12_idx++;
+                        Object arr_12_item = arr_12_item_loop.next();
+                        Path arr_12_lpath = new Path(arr_12_idx, ((path != null ? lpath : null) != null ? arr_11_lpath : null));
                         // .'$geometry'.'|'.5.coordinates.0.0
-                        res = json_model_4(arr_22_item, (((path != null ? lpath : null) != null ? arr_21_lpath : null) != null ? arr_22_lpath : null), rep);
+                        res = json_model_4(arr_12_item, (((path != null ? lpath : null) != null ? arr_11_lpath : null) != null ? arr_12_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.5.coordinates.0.0]", (((path != null ? lpath : null) != null ? arr_21_lpath : null) != null ? arr_22_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.5.coordinates.0.0]", (((path != null ? lpath : null) != null ? arr_11_lpath : null) != null ? arr_12_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.5.coordinates.0]", ((path != null ? lpath : null) != null ? arr_21_lpath : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.5.coordinates.0]", ((path != null ? lpath : null) != null ? arr_11_lpath : null));
                     break;
                 }
             }
@@ -1309,28 +1151,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$geometry'.'|'.5.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_23_idx = -1;
-                Iterator<Object> arr_23_item_loop = json.arrayIterator(pval);
-                while (arr_23_item_loop.hasNext())
-                {
-                    arr_23_idx++;
-                    Object arr_23_item = arr_23_item_loop.next();
-                    Path arr_23_lpath = new Path(arr_23_idx, (path != null ? lpath : null));
-                    // .'$geometry'.'|'.5.bbox.0
-                    res = json.isNumber(arr_23_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$geometry'.'|'.5.bbox.0]", ((path != null ? lpath : null) != null ? arr_23_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.5.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.5.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.5]", (path != null ? lpath : null));
                 return false;
             }
@@ -1340,7 +1164,7 @@ public class geo extends ModelChecker
 
 
     // check $geometry (.'$geometry')
-    public boolean json_model_11(Object val, Path path, Report rep)
+    public boolean json_model_12(Object val, Path path, Report rep)
     {
         // .'$geometry'
         boolean res = json.isObject(val);
@@ -1372,7 +1196,7 @@ public class geo extends ModelChecker
     }
 
     // check $GeometryCollection (.'$GeometryCollection')
-    public boolean json_model_12(Object val, Path path, Report rep)
+    public boolean json_model_13(Object val, Path path, Report rep)
     {
         // .'$GeometryCollection'
         // check open must/may only props
@@ -1407,18 +1231,18 @@ public class geo extends ModelChecker
         res = json.isArray(pval);
         if (res)
         {
-            int arr_24_idx = -1;
-            Iterator<Object> arr_24_item_loop = json.arrayIterator(pval);
-            while (arr_24_item_loop.hasNext())
+            int arr_13_idx = -1;
+            Iterator<Object> arr_13_item_loop = json.arrayIterator(pval);
+            while (arr_13_item_loop.hasNext())
             {
-                arr_24_idx++;
-                Object arr_24_item = arr_24_item_loop.next();
-                Path arr_24_lpath = new Path(arr_24_idx, (path != null ? lpath : null));
+                arr_13_idx++;
+                Object arr_13_item = arr_13_item_loop.next();
+                Path arr_13_lpath = new Path(arr_13_idx, (path != null ? lpath : null));
                 // .'$GeometryCollection'.geometries.0
-                res = json_model_11(arr_24_item, ((path != null ? lpath : null) != null ? arr_24_lpath : null), rep);
+                res = json_model_12(arr_13_item, ((path != null ? lpath : null) != null ? arr_13_lpath : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", ((path != null ? lpath : null) != null ? arr_24_lpath : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", ((path != null ? lpath : null) != null ? arr_13_lpath : null));
                     break;
                 }
             }
@@ -1433,28 +1257,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$GeometryCollection'.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_25_idx = -1;
-                Iterator<Object> arr_25_item_loop = json.arrayIterator(pval);
-                while (arr_25_item_loop.hasNext())
-                {
-                    arr_25_idx++;
-                    Object arr_25_item = arr_25_item_loop.next();
-                    Path arr_25_lpath = new Path(arr_25_idx, (path != null ? lpath : null));
-                    // .'$GeometryCollection'.bbox.0
-                    res = json.isNumber(arr_25_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$GeometryCollection'.bbox.0]", ((path != null ? lpath : null) != null ? arr_25_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$GeometryCollection'.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$GeometryCollection'.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$GeometryCollection']", (path != null ? lpath : null));
                 return false;
             }
@@ -1463,7 +1269,7 @@ public class geo extends ModelChecker
     }
 
     // check $Feature (.'$Feature')
-    public boolean json_model_13(Object val, Path path, Report rep)
+    public boolean json_model_14(Object val, Path path, Report rep)
     {
         // .'$Feature'
         // check open must/may only props
@@ -1501,12 +1307,12 @@ public class geo extends ModelChecker
         {
             if (rep != null) rep.addEntry("not null [.'$Feature'.geometry.'|'.0]", (path != null ? lpath : null));
             // .'$Feature'.geometry.'|'.1
-            res = json_model_11(pval, (path != null ? lpath : null), rep);
+            res = json_model_12(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
                 if (rep != null) rep.addEntry("unexpected value for model \"$geometry\" [.'$Feature'.geometry.'|'.1]", (path != null ? lpath : null));
                 // .'$Feature'.geometry.'|'.2
-                res = json_model_12(pval, (path != null ? lpath : null), rep);
+                res = json_model_13(pval, (path != null ? lpath : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected value for model \"$GeometryCollection\" [.'$Feature'.geometry.'|'.2]", (path != null ? lpath : null));
@@ -1579,28 +1385,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$Feature'.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_26_idx = -1;
-                Iterator<Object> arr_26_item_loop = json.arrayIterator(pval);
-                while (arr_26_item_loop.hasNext())
-                {
-                    arr_26_idx++;
-                    Object arr_26_item = arr_26_item_loop.next();
-                    Path arr_26_lpath = new Path(arr_26_idx, (path != null ? lpath : null));
-                    // .'$Feature'.bbox.0
-                    res = json.isNumber(arr_26_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$Feature'.bbox.0]", ((path != null ? lpath : null) != null ? arr_26_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$Feature'.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$Feature'.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$Feature']", (path != null ? lpath : null));
                 return false;
             }
@@ -1609,7 +1397,7 @@ public class geo extends ModelChecker
     }
 
     // check $FeatureCollection (.'$FeatureCollection')
-    public boolean json_model_14(Object val, Path path, Report rep)
+    public boolean json_model_15(Object val, Path path, Report rep)
     {
         // .'$FeatureCollection'
         // check open must/may only props
@@ -1644,18 +1432,18 @@ public class geo extends ModelChecker
         res = json.isArray(pval);
         if (res)
         {
-            int arr_27_idx = -1;
-            Iterator<Object> arr_27_item_loop = json.arrayIterator(pval);
-            while (arr_27_item_loop.hasNext())
+            int arr_14_idx = -1;
+            Iterator<Object> arr_14_item_loop = json.arrayIterator(pval);
+            while (arr_14_item_loop.hasNext())
             {
-                arr_27_idx++;
-                Object arr_27_item = arr_27_item_loop.next();
-                Path arr_27_lpath = new Path(arr_27_idx, (path != null ? lpath : null));
+                arr_14_idx++;
+                Object arr_14_item = arr_14_item_loop.next();
+                Path arr_14_lpath = new Path(arr_14_idx, (path != null ? lpath : null));
                 // .'$FeatureCollection'.features.0
-                res = json_model_13(arr_27_item, ((path != null ? lpath : null) != null ? arr_27_lpath : null), rep);
+                res = json_model_14(arr_14_item, ((path != null ? lpath : null) != null ? arr_14_lpath : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", ((path != null ? lpath : null) != null ? arr_27_lpath : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", ((path != null ? lpath : null) != null ? arr_14_lpath : null));
                     break;
                 }
             }
@@ -1670,28 +1458,10 @@ public class geo extends ModelChecker
         {
             lpath = new Path("bbox", path);
             // .'$FeatureCollection'.bbox
-            res = json.isArray(pval);
-            if (res)
-            {
-                int arr_28_idx = -1;
-                Iterator<Object> arr_28_item_loop = json.arrayIterator(pval);
-                while (arr_28_item_loop.hasNext())
-                {
-                    arr_28_idx++;
-                    Object arr_28_item = arr_28_item_loop.next();
-                    Path arr_28_lpath = new Path(arr_28_idx, (path != null ? lpath : null));
-                    // .'$FeatureCollection'.bbox.0
-                    res = json.isNumber(arr_28_item);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 loose float [.'$FeatureCollection'.bbox.0]", ((path != null ? lpath : null) != null ? arr_28_lpath : null));
-                        break;
-                    }
-                }
-            }
+            res = json_model_5(pval, (path != null ? lpath : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$FeatureCollection'.bbox]", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$FeatureCollection'.bbox]", (path != null ? lpath : null));
                 if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$FeatureCollection']", (path != null ? lpath : null));
                 return false;
             }
@@ -1700,11 +1470,10 @@ public class geo extends ModelChecker
     }
 
 
-    // check $ (.)
-    public boolean json_model_1(Object val, Path path, Report rep)
+    // check $Geo (.'$Geo')
+    public boolean json_model_16(Object val, Path path, Report rep)
     {
-        // Geo JSON Model JSON_MODEL_LOOSE_FLOAT
-        // .
+        // .'$Geo'
         boolean res = json.isObject(val);
         if (res)
         {
@@ -1717,20 +1486,34 @@ public class geo extends ModelChecker
                 else
                 {
                     res = false;
-                    if (rep != null) rep.addEntry("tag <type> value not found [.'|']", path);
+                    if (rep != null) rep.addEntry("tag <type> value not found [.'$Geo'.'|']", path);
                 }
             }
             else
             {
                 res = false;
-                if (rep != null) rep.addEntry("tag prop <type> is missing [.'|']", path);
+                if (rep != null) rep.addEntry("tag prop <type> is missing [.'$Geo'.'|']", path);
             }
         }
         else
         {
-            if (rep != null) rep.addEntry("value is not an object [.'|']", path);
+            if (rep != null) rep.addEntry("value is not an object [.'$Geo'.'|']", path);
         }
-        return res || json_model_11(val, path, rep);
+        return res || json_model_12(val, path, rep);
+    }
+
+    // check $ (.)
+    public boolean json_model_1(Object val, Path path, Report rep)
+    {
+        // Geo JSON Model JSON_MODEL_LOOSE_FLOAT
+        // .
+        // .'@'
+        boolean res = json_model_16(val, path, rep);
+        if (! res)
+        {
+            if (rep != null) rep.addEntry("unexpected value for model \"$Geo\" [.'@']", path);
+        }
+        return res;
     }
 
 
@@ -1747,24 +1530,26 @@ public class geo extends ModelChecker
             _jm_map_0_cmap.put(json.safeJSON("\"Polygon\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"MultiPolygon\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_5(o, p, r);} });
             _jm_map_1_cmap = new HashMap<Object, Checker>();
-            _jm_map_1_cmap.put(json.safeJSON("\"GeometryCollection\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_12(o, p, r);} });
-            _jm_map_1_cmap.put(json.safeJSON("\"Feature\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_13(o, p, r);} });
-            _jm_map_1_cmap.put(json.safeJSON("\"FeatureCollection\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
+            _jm_map_1_cmap.put(json.safeJSON("\"GeometryCollection\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_13(o, p, r);} });
+            _jm_map_1_cmap.put(json.safeJSON("\"Feature\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
+            _jm_map_1_cmap.put(json.safeJSON("\"FeatureCollection\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} });
             geo_map_pmap = new HashMap<String, Checker>();
             geo_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
             geo_map_pmap.put("position", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
             geo_map_pmap.put("coord_array", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
             geo_map_pmap.put("linear_ring", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            geo_map_pmap.put("Point", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_5(o, p, r);} });
-            geo_map_pmap.put("MultiPoint", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_6(o, p, r);} });
-            geo_map_pmap.put("LineString", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_7(o, p, r);} });
-            geo_map_pmap.put("MultiLineString", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_8(o, p, r);} });
-            geo_map_pmap.put("Polygon", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_9(o, p, r);} });
-            geo_map_pmap.put("MultiPolygon", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_10(o, p, r);} });
-            geo_map_pmap.put("geometry", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_11(o, p, r);} });
-            geo_map_pmap.put("GeometryCollection", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_12(o, p, r);} });
-            geo_map_pmap.put("Feature", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_13(o, p, r);} });
-            geo_map_pmap.put("FeatureCollection", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
+            geo_map_pmap.put("bbox", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_5(o, p, r);} });
+            geo_map_pmap.put("Point", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_6(o, p, r);} });
+            geo_map_pmap.put("MultiPoint", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_7(o, p, r);} });
+            geo_map_pmap.put("LineString", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_8(o, p, r);} });
+            geo_map_pmap.put("MultiLineString", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_9(o, p, r);} });
+            geo_map_pmap.put("Polygon", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_10(o, p, r);} });
+            geo_map_pmap.put("MultiPolygon", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_11(o, p, r);} });
+            geo_map_pmap.put("geometry", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_12(o, p, r);} });
+            geo_map_pmap.put("GeometryCollection", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_13(o, p, r);} });
+            geo_map_pmap.put("Feature", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
+            geo_map_pmap.put("FeatureCollection", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} });
+            geo_map_pmap.put("Geo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_16(o, p, r);} });
                 super.init(json);
             }
             catch (Exception e) {

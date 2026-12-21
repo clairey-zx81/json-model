@@ -1,0 +1,10 @@
+{
+  "#": "changed constraint for compatibility",
+  "pl": [6, 7],
+  "py": [6, 7],
+  "js": [6, 7],
+  "java": [6, 7],
+  "c": [6, 7],
+  "sql": [6, 7],
+  "schema": [33]
+}

@@ -21,12 +21,14 @@ sub json_model_7($$$);
 sub json_model_8($$$);
 sub json_model_9($$$);
 sub json_model_10($$$);
-my %_jm_map_0;
 sub json_model_11($$$);
+my %_jm_map_0;
 sub json_model_12($$$);
 sub json_model_13($$$);
 sub json_model_14($$$);
+sub json_model_15($$$);
 my %_jm_map_1;
+sub json_model_16($$$);
 sub json_model_1($$$);
 my %check_model_map;
 
@@ -135,8 +137,43 @@ sub json_model_4($$$)
     return $res;
 }
 
-# check $Point (.'$Point')
+# check $bbox (.'$bbox')
 sub json_model_5($$$)
+{
+    my ($val, $path, $rep) = @_;
+    # .'$bbox'
+    # .'$bbox'.'@'
+    my $res = jm_is_array($val);
+    if ($res)
+    {
+        for my $arr_3_idx (0 .. $#$val)
+        {
+            my $arr_3_item = $$val[$arr_3_idx];
+            my $arr_3_lpath = defined $path ? [@{$path}, $arr_3_idx] : undef;
+            # .'$bbox'.'@'.0
+            $res = jm_is_numeric($arr_3_item);
+            unless ($res)
+            {
+                push @$rep, ["not a -1.0 loose float [.'\$bbox'.'\@'.0]", defined $path ? $arr_3_lpath : undef] if defined $rep;
+                last;
+            }
+        }
+    }
+    if ($res)
+    {
+        my $ival_3 = scalar @$val;
+        $res = $ival_3 <= 6 && $ival_3 >= 4;
+        push @$rep, ["constraints failed [.'\$bbox']", $path] if defined $rep and not $res;
+    }
+    else
+    {
+        push @$rep, ["not array or unexpected array [.'\$bbox'.'\@']", $path] if defined $rep;
+    }
+    return $res;
+}
+
+# check $Point (.'$Point')
+sub json_model_6($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$Point'
@@ -183,25 +220,10 @@ sub json_model_5($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$Point'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_3_idx (0 .. $#$pval)
-            {
-                my $arr_3_item = $$pval[$arr_3_idx];
-                my $arr_3_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_3_idx] : undef;
-                # .'$Point'.bbox.0
-                $res = jm_is_numeric($arr_3_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$Point'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_3_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$Point'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$Point'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$Point']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -210,7 +232,7 @@ sub json_model_5($$$)
 }
 
 # check $MultiPoint (.'$MultiPoint')
-sub json_model_6($$$)
+sub json_model_7($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$MultiPoint'
@@ -272,25 +294,10 @@ sub json_model_6($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$MultiPoint'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_5_idx (0 .. $#$pval)
-            {
-                my $arr_5_item = $$pval[$arr_5_idx];
-                my $arr_5_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_5_idx] : undef;
-                # .'$MultiPoint'.bbox.0
-                $res = jm_is_numeric($arr_5_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$MultiPoint'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_5_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$MultiPoint'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$MultiPoint'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$MultiPoint']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -299,7 +306,7 @@ sub json_model_6($$$)
 }
 
 # check $LineString (.'$LineString')
-sub json_model_7($$$)
+sub json_model_8($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$LineString'
@@ -346,25 +353,10 @@ sub json_model_7($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$LineString'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_6_idx (0 .. $#$pval)
-            {
-                my $arr_6_item = $$pval[$arr_6_idx];
-                my $arr_6_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_6_idx] : undef;
-                # .'$LineString'.bbox.0
-                $res = jm_is_numeric($arr_6_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$LineString'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_6_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$LineString'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$LineString'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$LineString']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -373,7 +365,7 @@ sub json_model_7($$$)
 }
 
 # check $MultiLineString (.'$MultiLineString')
-sub json_model_8($$$)
+sub json_model_9($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$MultiLineString'
@@ -411,15 +403,15 @@ sub json_model_8($$$)
     $res = jm_is_array($pval);
     if ($res)
     {
-        for my $arr_7_idx (0 .. $#$pval)
+        for my $arr_5_idx (0 .. $#$pval)
         {
-            my $arr_7_item = $$pval[$arr_7_idx];
-            my $arr_7_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_7_idx] : undef;
+            my $arr_5_item = $$pval[$arr_5_idx];
+            my $arr_5_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_5_idx] : undef;
             # .'$MultiLineString'.coordinates.0
-            $res = json_model_3($arr_7_item, defined (defined $path ? $lpath : undef) ? $arr_7_lpath : undef, $rep);
+            $res = json_model_3($arr_5_item, defined (defined $path ? $lpath : undef) ? $arr_5_lpath : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$coord_array\" [.'\$MultiLineString'.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_7_lpath : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$coord_array\" [.'\$MultiLineString'.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_5_lpath : undef] if defined $rep;
                 last;
             }
         }
@@ -435,25 +427,10 @@ sub json_model_8($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$MultiLineString'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_8_idx (0 .. $#$pval)
-            {
-                my $arr_8_item = $$pval[$arr_8_idx];
-                my $arr_8_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_8_idx] : undef;
-                # .'$MultiLineString'.bbox.0
-                $res = jm_is_numeric($arr_8_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$MultiLineString'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_8_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$MultiLineString'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$MultiLineString'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$MultiLineString']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -462,7 +439,7 @@ sub json_model_8($$$)
 }
 
 # check $Polygon (.'$Polygon')
-sub json_model_9($$$)
+sub json_model_10($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$Polygon'
@@ -500,15 +477,15 @@ sub json_model_9($$$)
     $res = jm_is_array($pval);
     if ($res)
     {
-        for my $arr_9_idx (0 .. $#$pval)
+        for my $arr_6_idx (0 .. $#$pval)
         {
-            my $arr_9_item = $$pval[$arr_9_idx];
-            my $arr_9_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_9_idx] : undef;
+            my $arr_6_item = $$pval[$arr_6_idx];
+            my $arr_6_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_6_idx] : undef;
             # .'$Polygon'.coordinates.0
-            $res = json_model_4($arr_9_item, defined (defined $path ? $lpath : undef) ? $arr_9_lpath : undef, $rep);
+            $res = json_model_4($arr_6_item, defined (defined $path ? $lpath : undef) ? $arr_6_lpath : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$Polygon'.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_9_lpath : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$Polygon'.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_6_lpath : undef] if defined $rep;
                 last;
             }
         }
@@ -524,25 +501,10 @@ sub json_model_9($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$Polygon'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_10_idx (0 .. $#$pval)
-            {
-                my $arr_10_item = $$pval[$arr_10_idx];
-                my $arr_10_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_10_idx] : undef;
-                # .'$Polygon'.bbox.0
-                $res = jm_is_numeric($arr_10_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$Polygon'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_10_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$Polygon'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$Polygon'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$Polygon']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -551,7 +513,7 @@ sub json_model_9($$$)
 }
 
 # check $MultiPolygon (.'$MultiPolygon')
-sub json_model_10($$$)
+sub json_model_11($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$MultiPolygon'
@@ -589,30 +551,30 @@ sub json_model_10($$$)
     $res = jm_is_array($pval);
     if ($res)
     {
-        for my $arr_11_idx (0 .. $#$pval)
+        for my $arr_7_idx (0 .. $#$pval)
         {
-            my $arr_11_item = $$pval[$arr_11_idx];
-            my $arr_11_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_11_idx] : undef;
+            my $arr_7_item = $$pval[$arr_7_idx];
+            my $arr_7_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_7_idx] : undef;
             # .'$MultiPolygon'.coordinates.0
-            $res = jm_is_array($arr_11_item);
+            $res = jm_is_array($arr_7_item);
             if ($res)
             {
-                for my $arr_12_idx (0 .. $#$arr_11_item)
+                for my $arr_8_idx (0 .. $#$arr_7_item)
                 {
-                    my $arr_12_item = $$arr_11_item[$arr_12_idx];
-                    my $arr_12_lpath = defined (defined (defined $path ? $lpath : undef) ? $arr_11_lpath : undef) ? [@{(defined (defined $path ? $lpath : undef) ? $arr_11_lpath : undef)}, $arr_12_idx] : undef;
+                    my $arr_8_item = $$arr_7_item[$arr_8_idx];
+                    my $arr_8_lpath = defined (defined (defined $path ? $lpath : undef) ? $arr_7_lpath : undef) ? [@{(defined (defined $path ? $lpath : undef) ? $arr_7_lpath : undef)}, $arr_8_idx] : undef;
                     # .'$MultiPolygon'.coordinates.0.0
-                    $res = json_model_4($arr_12_item, defined (defined (defined $path ? $lpath : undef) ? $arr_11_lpath : undef) ? $arr_12_lpath : undef, $rep);
+                    $res = json_model_4($arr_8_item, defined (defined (defined $path ? $lpath : undef) ? $arr_7_lpath : undef) ? $arr_8_lpath : undef, $rep);
                     unless ($res)
                     {
-                        push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$MultiPolygon'.coordinates.0.0]", defined (defined (defined $path ? $lpath : undef) ? $arr_11_lpath : undef) ? $arr_12_lpath : undef] if defined $rep;
+                        push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$MultiPolygon'.coordinates.0.0]", defined (defined (defined $path ? $lpath : undef) ? $arr_7_lpath : undef) ? $arr_8_lpath : undef] if defined $rep;
                         last;
                     }
                 }
             }
             unless ($res)
             {
-                push @$rep, ["not array or unexpected array [.'\$MultiPolygon'.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_11_lpath : undef] if defined $rep;
+                push @$rep, ["not array or unexpected array [.'\$MultiPolygon'.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_7_lpath : undef] if defined $rep;
                 last;
             }
         }
@@ -628,25 +590,10 @@ sub json_model_10($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$MultiPolygon'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_13_idx (0 .. $#$pval)
-            {
-                my $arr_13_item = $$pval[$arr_13_idx];
-                my $arr_13_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_13_idx] : undef;
-                # .'$MultiPolygon'.bbox.0
-                $res = jm_is_numeric($arr_13_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$MultiPolygon'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_13_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$MultiPolygon'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$MultiPolygon'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$MultiPolygon']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -656,7 +603,7 @@ sub json_model_10($$$)
 
 
 # check $geometry (.'$geometry')
-sub json_model_11($$$)
+sub json_model_12($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$geometry'
@@ -691,7 +638,7 @@ sub json_model_11($$$)
 }
 
 # check $GeometryCollection (.'$GeometryCollection')
-sub json_model_12($$$)
+sub json_model_13($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$GeometryCollection'
@@ -729,15 +676,15 @@ sub json_model_12($$$)
     $res = jm_is_array($pval);
     if ($res)
     {
-        for my $arr_14_idx (0 .. $#$pval)
+        for my $arr_9_idx (0 .. $#$pval)
         {
-            my $arr_14_item = $$pval[$arr_14_idx];
-            my $arr_14_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_14_idx] : undef;
+            my $arr_9_item = $$pval[$arr_9_idx];
+            my $arr_9_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_9_idx] : undef;
             # .'$GeometryCollection'.geometries.0
-            $res = json_model_11($arr_14_item, defined (defined $path ? $lpath : undef) ? $arr_14_lpath : undef, $rep);
+            $res = json_model_12($arr_9_item, defined (defined $path ? $lpath : undef) ? $arr_9_lpath : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$geometry\" [.'\$GeometryCollection'.geometries.0]", defined (defined $path ? $lpath : undef) ? $arr_14_lpath : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$geometry\" [.'\$GeometryCollection'.geometries.0]", defined (defined $path ? $lpath : undef) ? $arr_9_lpath : undef] if defined $rep;
                 last;
             }
         }
@@ -753,25 +700,10 @@ sub json_model_12($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$GeometryCollection'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_15_idx (0 .. $#$pval)
-            {
-                my $arr_15_item = $$pval[$arr_15_idx];
-                my $arr_15_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_15_idx] : undef;
-                # .'$GeometryCollection'.bbox.0
-                $res = jm_is_numeric($arr_15_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$GeometryCollection'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_15_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$GeometryCollection'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$GeometryCollection'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$GeometryCollection']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -780,7 +712,7 @@ sub json_model_12($$$)
 }
 
 # check $Feature (.'$Feature')
-sub json_model_13($$$)
+sub json_model_14($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$Feature'
@@ -821,12 +753,12 @@ sub json_model_13($$$)
     {
         push @$rep, ["not null [.'\$Feature'.geometry.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
         # .'$Feature'.geometry.'|'.1
-        $res = json_model_11($pval, defined $path ? $lpath : undef, $rep);
+        $res = json_model_12($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
             push @$rep, ["unexpected value for model \"\$geometry\" [.'\$Feature'.geometry.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
             # .'$Feature'.geometry.'|'.2
-            $res = json_model_12($pval, defined $path ? $lpath : undef, $rep);
+            $res = json_model_13($pval, defined $path ? $lpath : undef, $rep);
             push @$rep, ["unexpected value for model \"\$GeometryCollection\" [.'\$Feature'.geometry.'|'.2]", defined $path ? $lpath : undef] if defined $rep and not $res;
         }
     }
@@ -896,25 +828,10 @@ sub json_model_13($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$Feature'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_16_idx (0 .. $#$pval)
-            {
-                my $arr_16_item = $$pval[$arr_16_idx];
-                my $arr_16_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_16_idx] : undef;
-                # .'$Feature'.bbox.0
-                $res = jm_is_numeric($arr_16_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$Feature'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_16_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$Feature'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$Feature'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$Feature']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -923,7 +840,7 @@ sub json_model_13($$$)
 }
 
 # check $FeatureCollection (.'$FeatureCollection')
-sub json_model_14($$$)
+sub json_model_15($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$FeatureCollection'
@@ -961,15 +878,15 @@ sub json_model_14($$$)
     $res = jm_is_array($pval);
     if ($res)
     {
-        for my $arr_17_idx (0 .. $#$pval)
+        for my $arr_10_idx (0 .. $#$pval)
         {
-            my $arr_17_item = $$pval[$arr_17_idx];
-            my $arr_17_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_17_idx] : undef;
+            my $arr_10_item = $$pval[$arr_10_idx];
+            my $arr_10_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_10_idx] : undef;
             # .'$FeatureCollection'.features.0
-            $res = json_model_13($arr_17_item, defined (defined $path ? $lpath : undef) ? $arr_17_lpath : undef, $rep);
+            $res = json_model_14($arr_10_item, defined (defined $path ? $lpath : undef) ? $arr_10_lpath : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$Feature\" [.'\$FeatureCollection'.features.0]", defined (defined $path ? $lpath : undef) ? $arr_17_lpath : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$Feature\" [.'\$FeatureCollection'.features.0]", defined (defined $path ? $lpath : undef) ? $arr_10_lpath : undef] if defined $rep;
                 last;
             }
         }
@@ -985,25 +902,10 @@ sub json_model_14($$$)
         $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$FeatureCollection'.bbox
-        $res = jm_is_array($pval);
-        if ($res)
-        {
-            for my $arr_18_idx (0 .. $#$pval)
-            {
-                my $arr_18_item = $$pval[$arr_18_idx];
-                my $arr_18_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_18_idx] : undef;
-                # .'$FeatureCollection'.bbox.0
-                $res = jm_is_numeric($arr_18_item);
-                unless ($res)
-                {
-                    push @$rep, ["not a -1.0 loose float [.'\$FeatureCollection'.bbox.0]", defined (defined $path ? $lpath : undef) ? $arr_18_lpath : undef] if defined $rep;
-                    last;
-                }
-            }
-        }
+        $res = json_model_5($pval, defined $path ? $lpath : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$FeatureCollection'.bbox]", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$FeatureCollection'.bbox]", defined $path ? $lpath : undef] if defined $rep;
             push @$rep, ["unexpected value for optional prop <bbox> [.'\$FeatureCollection']", defined $path ? $lpath : undef] if defined $rep;
             return 0;
         }
@@ -1012,12 +914,11 @@ sub json_model_14($$$)
 }
 
 
-# check $ (.)
-sub json_model_1($$$)
+# check $Geo (.'$Geo')
+sub json_model_16($$$)
 {
     my ($val, $path, $rep) = @_;
-    # Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
-    # .
+    # .'$Geo'
     my $res = jm_is_object($val);
     if ($res)
     {
@@ -1032,20 +933,32 @@ sub json_model_1($$$)
             else
             {
                 $res = 0;
-                push @$rep, ["tag <type> value not found [.'|']", $path] if defined $rep;
+                push @$rep, ["tag <type> value not found [.'\$Geo'.'|']", $path] if defined $rep;
             }
         }
         else
         {
             $res = 0;
-            push @$rep, ["tag prop <type> is missing [.'|']", $path] if defined $rep;
+            push @$rep, ["tag prop <type> is missing [.'\$Geo'.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        push @$rep, ["value is not an object [.'|']", $path] if defined $rep;
+        push @$rep, ["value is not an object [.'\$Geo'.'|']", $path] if defined $rep;
     }
-    return $res || json_model_11($val, $path, $rep);
+    return $res || json_model_12($val, $path, $rep);
+}
+
+# check $ (.)
+sub json_model_1($$$)
+{
+    my ($val, $path, $rep) = @_;
+    # Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
+    # .
+    # .'@'
+    my $res = json_model_16($val, $path, $rep);
+    push @$rep, ["unexpected value for model \"\$Geo\" [.'\@']", $path] if defined $rep and not $res;
+    return $res;
 }
 
 
@@ -1059,33 +972,35 @@ sub check_model_init()
     {
         $initialized = 1;
         %_jm_map_0 = (
-            "Point" => \&json_model_5,
-            "MultiPoint" => \&json_model_6,
-            "LineString" => \&json_model_7,
-            "MultiLineString" => \&json_model_8,
-            "Polygon" => \&json_model_9,
-            "MultiPolygon" => \&json_model_10,
+            "Point" => \&json_model_6,
+            "MultiPoint" => \&json_model_7,
+            "LineString" => \&json_model_8,
+            "MultiLineString" => \&json_model_9,
+            "Polygon" => \&json_model_10,
+            "MultiPolygon" => \&json_model_11,
         );
         %_jm_map_1 = (
-            "GeometryCollection" => \&json_model_12,
-            "Feature" => \&json_model_13,
-            "FeatureCollection" => \&json_model_14,
+            "GeometryCollection" => \&json_model_13,
+            "Feature" => \&json_model_14,
+            "FeatureCollection" => \&json_model_15,
         );
         %check_model_map = (
             "" => \&json_model_1,
             "position" => \&json_model_2,
             "coord_array" => \&json_model_3,
             "linear_ring" => \&json_model_4,
-            "Point" => \&json_model_5,
-            "MultiPoint" => \&json_model_6,
-            "LineString" => \&json_model_7,
-            "MultiLineString" => \&json_model_8,
-            "Polygon" => \&json_model_9,
-            "MultiPolygon" => \&json_model_10,
-            "geometry" => \&json_model_11,
-            "GeometryCollection" => \&json_model_12,
-            "Feature" => \&json_model_13,
-            "FeatureCollection" => \&json_model_14,
+            "bbox" => \&json_model_5,
+            "Point" => \&json_model_6,
+            "MultiPoint" => \&json_model_7,
+            "LineString" => \&json_model_8,
+            "MultiLineString" => \&json_model_9,
+            "Polygon" => \&json_model_10,
+            "MultiPolygon" => \&json_model_11,
+            "geometry" => \&json_model_12,
+            "GeometryCollection" => \&json_model_13,
+            "Feature" => \&json_model_14,
+            "FeatureCollection" => \&json_model_15,
+            "Geo" => \&json_model_16,
         );
     }
 }

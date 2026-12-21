@@ -25,6 +25,14 @@
       },
       "minItems": 4
     },
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 6,
+      "minItems": 4
+    },
     "Point": {
       "type": "object",
       "properties": {
@@ -35,10 +43,7 @@
           "$ref": "#/$defs/position"
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -60,10 +65,7 @@
           }
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -82,10 +84,7 @@
           "$ref": "#/$defs/coord_array"
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -107,10 +106,7 @@
           }
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -132,10 +128,7 @@
           }
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -160,10 +153,7 @@
           }
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -207,10 +197,7 @@
           }
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -260,10 +247,7 @@
           ]
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -286,10 +270,7 @@
           }
         },
         "bbox": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          }
+          "$ref": "#/$defs/bbox"
         }
       },
       "required": [
@@ -297,20 +278,23 @@
         "features"
       ],
       "additionalProperties": true
+    },
+    "Geo": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/geometry"
+        },
+        {
+          "$ref": "#/$defs/GeometryCollection"
+        },
+        {
+          "$ref": "#/$defs/Feature"
+        },
+        {
+          "$ref": "#/$defs/FeatureCollection"
+        }
+      ]
     }
   },
-  "anyOf": [
-    {
-      "$ref": "#/$defs/GeometryCollection"
-    },
-    {
-      "$ref": "#/$defs/Feature"
-    },
-    {
-      "$ref": "#/$defs/FeatureCollection"
-    },
-    {
-      "$ref": "#/$defs/geometry"
-    }
-  ]
+  "$ref": "#/$defs/Geo"
 }

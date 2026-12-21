@@ -8,45 +8,47 @@ export type coord_array = position[]
 
 export type linear_ring = position[]
 
+export type bbox = number[]
+
 export interface Point {
 	type: string
 	coordinates: position
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface MultiPoint {
 	type: string
 	coordinates: position[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface LineString {
 	type: string
 	coordinates: coord_array
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface MultiLineString {
 	type: string
 	coordinates: coord_array[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface Polygon {
 	type: string
 	coordinates: linear_ring[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface MultiPolygon {
 	type: string
 	coordinates: linear_ring[][]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
@@ -55,7 +57,7 @@ export type geometry = (Point | MultiPoint | LineString | MultiLineString | Poly
 export interface GeometryCollection {
 	type: string
 	geometries: geometry[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
@@ -68,16 +70,17 @@ export interface Feature {
 	geometry: (null | geometry | GeometryCollection)
 	properties: (null | Feature_properties_1)
 	id?: (string | number)
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface FeatureCollection {
 	type: string
 	features: Feature[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
-/* Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT */
-export type RootModel = (GeometryCollection | Feature | FeatureCollection | geometry)
+export type Geo = (geometry | GeometryCollection | Feature | FeatureCollection)
+
+export type RootModel = Geo

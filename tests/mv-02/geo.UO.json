@@ -1,11 +1,6 @@
 [
   {
-    "|": [
-      "$geometry",
-      "$GeometryCollection",
-      "$Feature",
-      "$FeatureCollection"
-    ],
+    "@": "$Geo",
     "#": "JsonModel 1 (JSON_MODEL_LOOSE_FLOAT)",
     "$": {
       "position": {
@@ -30,51 +25,49 @@
         ">=": 4,
         "#": "JsonModel 4 (JSON_MODEL_LOOSE_FLOAT)"
       },
+      "bbox": {
+        "@": [
+          -1.0
+        ],
+        ">=": 4,
+        "<=": 6,
+        "#": "JsonModel 5 (JSON_MODEL_LOOSE_FLOAT)"
+      },
       "Point": {
         "type": "Point",
         "coordinates": "$position",
-        "?bbox": [
-          -1.0
-        ],
-        "#": "JsonModel 5 (JSON_MODEL_LOOSE_FLOAT)"
+        "?bbox": "$bbox",
+        "#": "JsonModel 6 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "MultiPoint": {
         "type": "MultiPoint",
         "coordinates": [
           "$position"
         ],
-        "?bbox": [
-          -1.0
-        ],
-        "#": "JsonModel 6 (JSON_MODEL_LOOSE_FLOAT)"
+        "?bbox": "$bbox",
+        "#": "JsonModel 7 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "LineString": {
         "type": "LineString",
         "coordinates": "$coord_array",
-        "?bbox": [
-          -1.0
-        ],
-        "#": "JsonModel 7 (JSON_MODEL_LOOSE_FLOAT)"
+        "?bbox": "$bbox",
+        "#": "JsonModel 8 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "MultiLineString": {
         "type": "MultiLineString",
         "coordinates": [
           "$coord_array"
         ],
-        "?bbox": [
-          -1.0
-        ],
-        "#": "JsonModel 8 (JSON_MODEL_LOOSE_FLOAT)"
+        "?bbox": "$bbox",
+        "#": "JsonModel 9 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "Polygon": {
         "type": "Polygon",
         "coordinates": [
           "$linear_ring"
         ],
-        "?bbox": [
-          -1.0
-        ],
-        "#": "JsonModel 9 (JSON_MODEL_LOOSE_FLOAT)"
+        "?bbox": "$bbox",
+        "#": "JsonModel 10 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "MultiPolygon": {
         "type": "MultiPolygon",
@@ -83,19 +76,15 @@
             "$linear_ring"
           ]
         ],
-        "?bbox": [
-          -1.0
-        ],
-        "#": "JsonModel 10 (JSON_MODEL_LOOSE_FLOAT)"
+        "?bbox": "$bbox",
+        "#": "JsonModel 11 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "geometry": {
         "|": [
           {
             "type": "Point",
             "coordinates": "$position",
-            "?bbox": [
-              -1.0
-            ],
+            "?bbox": "$bbox",
             "": "$ANY"
           },
           {
@@ -103,17 +92,13 @@
             "coordinates": [
               "$position"
             ],
-            "?bbox": [
-              -1.0
-            ],
+            "?bbox": "$bbox",
             "": "$ANY"
           },
           {
             "type": "LineString",
             "coordinates": "$coord_array",
-            "?bbox": [
-              -1.0
-            ],
+            "?bbox": "$bbox",
             "": "$ANY"
           },
           {
@@ -121,9 +106,7 @@
             "coordinates": [
               "$coord_array"
             ],
-            "?bbox": [
-              -1.0
-            ],
+            "?bbox": "$bbox",
             "": "$ANY"
           },
           {
@@ -131,9 +114,7 @@
             "coordinates": [
               "$linear_ring"
             ],
-            "?bbox": [
-              -1.0
-            ],
+            "?bbox": "$bbox",
             "": "$ANY"
           },
           {
@@ -143,24 +124,20 @@
                 "$linear_ring"
               ]
             ],
-            "?bbox": [
-              -1.0
-            ],
+            "?bbox": "$bbox",
             "": "$ANY"
           }
         ],
-        "#": "JsonModel 11 (JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 12 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "GeometryCollection": {
         "type": "GeometryCollection",
         "geometries": [
           "$geometry"
         ],
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY",
-        "#": "JsonModel 12 (JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 13 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "Feature": {
         "type": "Feature",
@@ -185,22 +162,27 @@
             -1.0
           ]
         },
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY",
-        "#": "JsonModel 13 (JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 14 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "FeatureCollection": {
         "type": "FeatureCollection",
         "features": [
           "$Feature"
         ],
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY",
-        "#": "JsonModel 14 (JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 15 (JSON_MODEL_LOOSE_FLOAT)"
+      },
+      "Geo": {
+        "|": [
+          "$geometry",
+          "$GeometryCollection",
+          "$Feature",
+          "$FeatureCollection"
+        ],
+        "#": "JsonModel 16 (JSON_MODEL_LOOSE_FLOAT)"
       },
       "#": "Symbol 1",
       "": "https://json-model.org/models/geo"
@@ -230,50 +212,48 @@
     "#": "JsonModel 4 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
-    "type": "Point",
-    "coordinates": "$position",
-    "?bbox": [
+    "@": [
       -1.0
     ],
+    ">=": 4,
+    "<=": 6,
     "#": "JsonModel 5 (JSON_MODEL_LOOSE_FLOAT)"
+  },
+  {
+    "type": "Point",
+    "coordinates": "$position",
+    "?bbox": "$bbox",
+    "#": "JsonModel 6 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "MultiPoint",
     "coordinates": [
       "$position"
     ],
-    "?bbox": [
-      -1.0
-    ],
-    "#": "JsonModel 6 (JSON_MODEL_LOOSE_FLOAT)"
+    "?bbox": "$bbox",
+    "#": "JsonModel 7 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "LineString",
     "coordinates": "$coord_array",
-    "?bbox": [
-      -1.0
-    ],
-    "#": "JsonModel 7 (JSON_MODEL_LOOSE_FLOAT)"
+    "?bbox": "$bbox",
+    "#": "JsonModel 8 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "MultiLineString",
     "coordinates": [
       "$coord_array"
     ],
-    "?bbox": [
-      -1.0
-    ],
-    "#": "JsonModel 8 (JSON_MODEL_LOOSE_FLOAT)"
+    "?bbox": "$bbox",
+    "#": "JsonModel 9 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "Polygon",
     "coordinates": [
       "$linear_ring"
     ],
-    "?bbox": [
-      -1.0
-    ],
-    "#": "JsonModel 9 (JSON_MODEL_LOOSE_FLOAT)"
+    "?bbox": "$bbox",
+    "#": "JsonModel 10 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "MultiPolygon",
@@ -282,19 +262,15 @@
         "$linear_ring"
       ]
     ],
-    "?bbox": [
-      -1.0
-    ],
-    "#": "JsonModel 10 (JSON_MODEL_LOOSE_FLOAT)"
+    "?bbox": "$bbox",
+    "#": "JsonModel 11 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "|": [
       {
         "type": "Point",
         "coordinates": "$position",
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY"
       },
       {
@@ -302,17 +278,13 @@
         "coordinates": [
           "$position"
         ],
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY"
       },
       {
         "type": "LineString",
         "coordinates": "$coord_array",
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY"
       },
       {
@@ -320,9 +292,7 @@
         "coordinates": [
           "$coord_array"
         ],
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY"
       },
       {
@@ -330,9 +300,7 @@
         "coordinates": [
           "$linear_ring"
         ],
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY"
       },
       {
@@ -342,24 +310,20 @@
             "$linear_ring"
           ]
         ],
-        "?bbox": [
-          -1.0
-        ],
+        "?bbox": "$bbox",
         "": "$ANY"
       }
     ],
-    "#": "JsonModel 11 (JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 12 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "GeometryCollection",
     "geometries": [
       "$geometry"
     ],
-    "?bbox": [
-      -1.0
-    ],
+    "?bbox": "$bbox",
     "": "$ANY",
-    "#": "JsonModel 12 (JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 13 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "Feature",
@@ -384,21 +348,26 @@
         -1.0
       ]
     },
-    "?bbox": [
-      -1.0
-    ],
+    "?bbox": "$bbox",
     "": "$ANY",
-    "#": "JsonModel 13 (JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 14 (JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "type": "FeatureCollection",
     "features": [
       "$Feature"
     ],
-    "?bbox": [
-      -1.0
-    ],
+    "?bbox": "$bbox",
     "": "$ANY",
-    "#": "JsonModel 14 (JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 15 (JSON_MODEL_LOOSE_FLOAT)"
+  },
+  {
+    "|": [
+      "$geometry",
+      "$GeometryCollection",
+      "$Feature",
+      "$FeatureCollection"
+    ],
+    "#": "JsonModel 16 (JSON_MODEL_LOOSE_FLOAT)"
   }
 ]

@@ -112,8 +112,41 @@ function json_model_4(val, path, rep)
     return res
 }
 
-// check $Point (.'$Point')
+// check $bbox (.'$bbox')
 function json_model_5(val, path, rep)
+{
+    // .'$bbox'
+    // .'$bbox'.'@'
+    let res = Array.isArray(val)
+    if (res)
+    {
+        for (let arr_3_idx = 0; arr_3_idx < val.length; arr_3_idx++)
+        {
+            let arr_3_item = val[arr_3_idx]
+            let arr_3_lpath = path ? path.concat([arr_3_idx]) : null
+            // .'$bbox'.'@'.0
+            res = typeof arr_3_item == 'number'
+            if (! res)
+            {
+                rep !== null && rep.push(["not a -1.0 loose float [.'$bbox'.'@'.0]", (path ? arr_3_lpath : null)])
+                break
+            }
+        }
+    }
+    if (res)
+    {
+        let ival_3 = val.length
+        res = ival_3 <= 6 && ival_3 >= 4
+        if (! res)
+            rep !== null && rep.push(["constraints failed [.'$bbox']", path])
+    }
+    else
+        rep !== null && rep.push(["not array or unexpected array [.'$bbox'.'@']", path])
+    return res
+}
+
+// check $Point (.'$Point')
+function json_model_6(val, path, rep)
 {
     // .'$Point'
     // check open must/may only props
@@ -159,25 +192,10 @@ function json_model_5(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$Point'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_3_idx = 0; arr_3_idx < pval.length; arr_3_idx++)
-            {
-                let arr_3_item = pval[arr_3_idx]
-                let arr_3_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_3_idx]) : null
-                // .'$Point'.bbox.0
-                res = typeof arr_3_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$Point'.bbox.0]", ((path ? lpath : null) ? arr_3_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$Point'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$Point'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$Point']", (path ? lpath : null)])
             return false
         }
@@ -186,7 +204,7 @@ function json_model_5(val, path, rep)
 }
 
 // check $MultiPoint (.'$MultiPoint')
-function json_model_6(val, path, rep)
+function json_model_7(val, path, rep)
 {
     // .'$MultiPoint'
     // check open must/may only props
@@ -247,25 +265,10 @@ function json_model_6(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$MultiPoint'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_5_idx = 0; arr_5_idx < pval.length; arr_5_idx++)
-            {
-                let arr_5_item = pval[arr_5_idx]
-                let arr_5_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_5_idx]) : null
-                // .'$MultiPoint'.bbox.0
-                res = typeof arr_5_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$MultiPoint'.bbox.0]", ((path ? lpath : null) ? arr_5_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$MultiPoint'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$MultiPoint'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$MultiPoint']", (path ? lpath : null)])
             return false
         }
@@ -274,7 +277,7 @@ function json_model_6(val, path, rep)
 }
 
 // check $LineString (.'$LineString')
-function json_model_7(val, path, rep)
+function json_model_8(val, path, rep)
 {
     // .'$LineString'
     // check open must/may only props
@@ -320,25 +323,10 @@ function json_model_7(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$LineString'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_6_idx = 0; arr_6_idx < pval.length; arr_6_idx++)
-            {
-                let arr_6_item = pval[arr_6_idx]
-                let arr_6_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_6_idx]) : null
-                // .'$LineString'.bbox.0
-                res = typeof arr_6_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$LineString'.bbox.0]", ((path ? lpath : null) ? arr_6_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$LineString'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$LineString'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$LineString']", (path ? lpath : null)])
             return false
         }
@@ -347,7 +335,7 @@ function json_model_7(val, path, rep)
 }
 
 // check $MultiLineString (.'$MultiLineString')
-function json_model_8(val, path, rep)
+function json_model_9(val, path, rep)
 {
     // .'$MultiLineString'
     // check open must/may only props
@@ -384,15 +372,15 @@ function json_model_8(val, path, rep)
     res = Array.isArray(pval)
     if (res)
     {
-        for (let arr_7_idx = 0; arr_7_idx < pval.length; arr_7_idx++)
+        for (let arr_5_idx = 0; arr_5_idx < pval.length; arr_5_idx++)
         {
-            let arr_7_item = pval[arr_7_idx]
-            let arr_7_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_7_idx]) : null
+            let arr_5_item = pval[arr_5_idx]
+            let arr_5_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_5_idx]) : null
             // .'$MultiLineString'.coordinates.0
-            res = json_model_3(arr_7_item, ((path ? lpath : null) ? arr_7_lpath : null), rep)
+            res = json_model_3(arr_5_item, ((path ? lpath : null) ? arr_5_lpath : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", ((path ? lpath : null) ? arr_7_lpath : null)])
+                rep !== null && rep.push(["unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", ((path ? lpath : null) ? arr_5_lpath : null)])
                 break
             }
         }
@@ -408,25 +396,10 @@ function json_model_8(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$MultiLineString'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_8_idx = 0; arr_8_idx < pval.length; arr_8_idx++)
-            {
-                let arr_8_item = pval[arr_8_idx]
-                let arr_8_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_8_idx]) : null
-                // .'$MultiLineString'.bbox.0
-                res = typeof arr_8_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$MultiLineString'.bbox.0]", ((path ? lpath : null) ? arr_8_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$MultiLineString'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$MultiLineString'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$MultiLineString']", (path ? lpath : null)])
             return false
         }
@@ -435,7 +408,7 @@ function json_model_8(val, path, rep)
 }
 
 // check $Polygon (.'$Polygon')
-function json_model_9(val, path, rep)
+function json_model_10(val, path, rep)
 {
     // .'$Polygon'
     // check open must/may only props
@@ -472,15 +445,15 @@ function json_model_9(val, path, rep)
     res = Array.isArray(pval)
     if (res)
     {
-        for (let arr_9_idx = 0; arr_9_idx < pval.length; arr_9_idx++)
+        for (let arr_6_idx = 0; arr_6_idx < pval.length; arr_6_idx++)
         {
-            let arr_9_item = pval[arr_9_idx]
-            let arr_9_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_9_idx]) : null
+            let arr_6_item = pval[arr_6_idx]
+            let arr_6_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_6_idx]) : null
             // .'$Polygon'.coordinates.0
-            res = json_model_4(arr_9_item, ((path ? lpath : null) ? arr_9_lpath : null), rep)
+            res = json_model_4(arr_6_item, ((path ? lpath : null) ? arr_6_lpath : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", ((path ? lpath : null) ? arr_9_lpath : null)])
+                rep !== null && rep.push(["unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", ((path ? lpath : null) ? arr_6_lpath : null)])
                 break
             }
         }
@@ -496,25 +469,10 @@ function json_model_9(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$Polygon'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_10_idx = 0; arr_10_idx < pval.length; arr_10_idx++)
-            {
-                let arr_10_item = pval[arr_10_idx]
-                let arr_10_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_10_idx]) : null
-                // .'$Polygon'.bbox.0
-                res = typeof arr_10_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$Polygon'.bbox.0]", ((path ? lpath : null) ? arr_10_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$Polygon'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$Polygon'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$Polygon']", (path ? lpath : null)])
             return false
         }
@@ -523,7 +481,7 @@ function json_model_9(val, path, rep)
 }
 
 // check $MultiPolygon (.'$MultiPolygon')
-function json_model_10(val, path, rep)
+function json_model_11(val, path, rep)
 {
     // .'$MultiPolygon'
     // check open must/may only props
@@ -560,30 +518,30 @@ function json_model_10(val, path, rep)
     res = Array.isArray(pval)
     if (res)
     {
-        for (let arr_11_idx = 0; arr_11_idx < pval.length; arr_11_idx++)
+        for (let arr_7_idx = 0; arr_7_idx < pval.length; arr_7_idx++)
         {
-            let arr_11_item = pval[arr_11_idx]
-            let arr_11_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_11_idx]) : null
+            let arr_7_item = pval[arr_7_idx]
+            let arr_7_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_7_idx]) : null
             // .'$MultiPolygon'.coordinates.0
-            res = Array.isArray(arr_11_item)
+            res = Array.isArray(arr_7_item)
             if (res)
             {
-                for (let arr_12_idx = 0; arr_12_idx < arr_11_item.length; arr_12_idx++)
+                for (let arr_8_idx = 0; arr_8_idx < arr_7_item.length; arr_8_idx++)
                 {
-                    let arr_12_item = arr_11_item[arr_12_idx]
-                    let arr_12_lpath = ((path ? lpath : null) ? arr_11_lpath : null) ? ((path ? lpath : null) ? arr_11_lpath : null).concat([arr_12_idx]) : null
+                    let arr_8_item = arr_7_item[arr_8_idx]
+                    let arr_8_lpath = ((path ? lpath : null) ? arr_7_lpath : null) ? ((path ? lpath : null) ? arr_7_lpath : null).concat([arr_8_idx]) : null
                     // .'$MultiPolygon'.coordinates.0.0
-                    res = json_model_4(arr_12_item, (((path ? lpath : null) ? arr_11_lpath : null) ? arr_12_lpath : null), rep)
+                    res = json_model_4(arr_8_item, (((path ? lpath : null) ? arr_7_lpath : null) ? arr_8_lpath : null), rep)
                     if (! res)
                     {
-                        rep !== null && rep.push(["unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", (((path ? lpath : null) ? arr_11_lpath : null) ? arr_12_lpath : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", (((path ? lpath : null) ? arr_7_lpath : null) ? arr_8_lpath : null)])
                         break
                     }
                 }
             }
             if (! res)
             {
-                rep !== null && rep.push(["not array or unexpected array [.'$MultiPolygon'.coordinates.0]", ((path ? lpath : null) ? arr_11_lpath : null)])
+                rep !== null && rep.push(["not array or unexpected array [.'$MultiPolygon'.coordinates.0]", ((path ? lpath : null) ? arr_7_lpath : null)])
                 break
             }
         }
@@ -599,25 +557,10 @@ function json_model_10(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$MultiPolygon'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_13_idx = 0; arr_13_idx < pval.length; arr_13_idx++)
-            {
-                let arr_13_item = pval[arr_13_idx]
-                let arr_13_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_13_idx]) : null
-                // .'$MultiPolygon'.bbox.0
-                res = typeof arr_13_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$MultiPolygon'.bbox.0]", ((path ? lpath : null) ? arr_13_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$MultiPolygon'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$MultiPolygon'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$MultiPolygon']", (path ? lpath : null)])
             return false
         }
@@ -627,7 +570,7 @@ function json_model_10(val, path, rep)
 
 
 // check $geometry (.'$geometry')
-function json_model_11(val, path, rep)
+function json_model_12(val, path, rep)
 {
     // .'$geometry'
     let res = val !== null && typeof val == 'object' && !Array.isArray(val)
@@ -657,7 +600,7 @@ function json_model_11(val, path, rep)
 }
 
 // check $GeometryCollection (.'$GeometryCollection')
-function json_model_12(val, path, rep)
+function json_model_13(val, path, rep)
 {
     // .'$GeometryCollection'
     // check open must/may only props
@@ -694,15 +637,15 @@ function json_model_12(val, path, rep)
     res = Array.isArray(pval)
     if (res)
     {
-        for (let arr_14_idx = 0; arr_14_idx < pval.length; arr_14_idx++)
+        for (let arr_9_idx = 0; arr_9_idx < pval.length; arr_9_idx++)
         {
-            let arr_14_item = pval[arr_14_idx]
-            let arr_14_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_14_idx]) : null
+            let arr_9_item = pval[arr_9_idx]
+            let arr_9_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_9_idx]) : null
             // .'$GeometryCollection'.geometries.0
-            res = json_model_11(arr_14_item, ((path ? lpath : null) ? arr_14_lpath : null), rep)
+            res = json_model_12(arr_9_item, ((path ? lpath : null) ? arr_9_lpath : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", ((path ? lpath : null) ? arr_14_lpath : null)])
+                rep !== null && rep.push(["unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", ((path ? lpath : null) ? arr_9_lpath : null)])
                 break
             }
         }
@@ -718,25 +661,10 @@ function json_model_12(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$GeometryCollection'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_15_idx = 0; arr_15_idx < pval.length; arr_15_idx++)
-            {
-                let arr_15_item = pval[arr_15_idx]
-                let arr_15_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_15_idx]) : null
-                // .'$GeometryCollection'.bbox.0
-                res = typeof arr_15_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$GeometryCollection'.bbox.0]", ((path ? lpath : null) ? arr_15_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$GeometryCollection'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$GeometryCollection'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$GeometryCollection']", (path ? lpath : null)])
             return false
         }
@@ -745,7 +673,7 @@ function json_model_12(val, path, rep)
 }
 
 // check $Feature (.'$Feature')
-function json_model_13(val, path, rep)
+function json_model_14(val, path, rep)
 {
     // .'$Feature'
     // check open must/may only props
@@ -785,12 +713,12 @@ function json_model_13(val, path, rep)
     {
         rep !== null && rep.push(["not null [.'$Feature'.geometry.'|'.0]", (path ? lpath : null)])
         // .'$Feature'.geometry.'|'.1
-        res = json_model_11(pval, (path ? lpath : null), rep)
+        res = json_model_12(pval, (path ? lpath : null), rep)
         if (! res)
         {
             rep !== null && rep.push(["unexpected value for model \"$geometry\" [.'$Feature'.geometry.'|'.1]", (path ? lpath : null)])
             // .'$Feature'.geometry.'|'.2
-            res = json_model_12(pval, (path ? lpath : null), rep)
+            res = json_model_13(pval, (path ? lpath : null), rep)
             if (! res)
                 rep !== null && rep.push(["unexpected value for model \"$GeometryCollection\" [.'$Feature'.geometry.'|'.2]", (path ? lpath : null)])
         }
@@ -862,25 +790,10 @@ function json_model_13(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$Feature'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_16_idx = 0; arr_16_idx < pval.length; arr_16_idx++)
-            {
-                let arr_16_item = pval[arr_16_idx]
-                let arr_16_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_16_idx]) : null
-                // .'$Feature'.bbox.0
-                res = typeof arr_16_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$Feature'.bbox.0]", ((path ? lpath : null) ? arr_16_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$Feature'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$Feature'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$Feature']", (path ? lpath : null)])
             return false
         }
@@ -889,7 +802,7 @@ function json_model_13(val, path, rep)
 }
 
 // check $FeatureCollection (.'$FeatureCollection')
-function json_model_14(val, path, rep)
+function json_model_15(val, path, rep)
 {
     // .'$FeatureCollection'
     // check open must/may only props
@@ -926,15 +839,15 @@ function json_model_14(val, path, rep)
     res = Array.isArray(pval)
     if (res)
     {
-        for (let arr_17_idx = 0; arr_17_idx < pval.length; arr_17_idx++)
+        for (let arr_10_idx = 0; arr_10_idx < pval.length; arr_10_idx++)
         {
-            let arr_17_item = pval[arr_17_idx]
-            let arr_17_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_17_idx]) : null
+            let arr_10_item = pval[arr_10_idx]
+            let arr_10_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_10_idx]) : null
             // .'$FeatureCollection'.features.0
-            res = json_model_13(arr_17_item, ((path ? lpath : null) ? arr_17_lpath : null), rep)
+            res = json_model_14(arr_10_item, ((path ? lpath : null) ? arr_10_lpath : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", ((path ? lpath : null) ? arr_17_lpath : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", ((path ? lpath : null) ? arr_10_lpath : null)])
                 break
             }
         }
@@ -950,25 +863,10 @@ function json_model_14(val, path, rep)
         lpath = path ? path.concat(["bbox"]) : null
         pval = val.bbox
         // .'$FeatureCollection'.bbox
-        res = Array.isArray(pval)
-        if (res)
-        {
-            for (let arr_18_idx = 0; arr_18_idx < pval.length; arr_18_idx++)
-            {
-                let arr_18_item = pval[arr_18_idx]
-                let arr_18_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_18_idx]) : null
-                // .'$FeatureCollection'.bbox.0
-                res = typeof arr_18_item == 'number'
-                if (! res)
-                {
-                    rep !== null && rep.push(["not a -1.0 loose float [.'$FeatureCollection'.bbox.0]", ((path ? lpath : null) ? arr_18_lpath : null)])
-                    break
-                }
-            }
-        }
+        res = json_model_5(pval, (path ? lpath : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$FeatureCollection'.bbox]", (path ? lpath : null)])
+            rep !== null && rep.push(["unexpected value for model \"$bbox\" [.'$FeatureCollection'.bbox]", (path ? lpath : null)])
             rep !== null && rep.push(["unexpected value for optional prop <bbox> [.'$FeatureCollection']", (path ? lpath : null)])
             return false
         }
@@ -977,11 +875,10 @@ function json_model_14(val, path, rep)
 }
 
 
-// check $ (.)
-function json_model_1(val, path, rep)
+// check $Geo (.'$Geo')
+function json_model_16(val, path, rep)
 {
-    // Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
-    // .
+    // .'$Geo'
     let res = val !== null && typeof val == 'object' && !Array.isArray(val)
     if (res)
     {
@@ -994,18 +891,30 @@ function json_model_1(val, path, rep)
             else
             {
                 res = false
-                rep !== null && rep.push(["tag <type> value not found [.'|']", path])
+                rep !== null && rep.push(["tag <type> value not found [.'$Geo'.'|']", path])
             }
         }
         else
         {
             res = false
-            rep !== null && rep.push(["tag prop <type> is missing [.'|']", path])
+            rep !== null && rep.push(["tag prop <type> is missing [.'$Geo'.'|']", path])
         }
     }
     else
-        rep !== null && rep.push(["value is not an object [.'|']", path])
-    return res || json_model_11(val, path, rep)
+        rep !== null && rep.push(["value is not an object [.'$Geo'.'|']", path])
+    return res || json_model_12(val, path, rep)
+}
+
+// check $ (.)
+function json_model_1(val, path, rep)
+{
+    // Easy Geo JSON Model JSON_MODEL_LOOSE_FLOAT
+    // .
+    // .'@'
+    let res = json_model_16(val, path, rep)
+    if (! res)
+        rep !== null && rep.push(["unexpected value for model \"$Geo\" [.'@']", path])
+    return res
 }
 
 
@@ -1018,29 +927,31 @@ export function check_model_init()
     {
         initialized = true;
         runtime.jm_set_rx(RegExp)
-        _jm_map_0.set("Point", json_model_5)
-        _jm_map_0.set("MultiPoint", json_model_6)
-        _jm_map_0.set("LineString", json_model_7)
-        _jm_map_0.set("MultiLineString", json_model_8)
-        _jm_map_0.set("Polygon", json_model_9)
-        _jm_map_0.set("MultiPolygon", json_model_10)
-        _jm_map_1.set("GeometryCollection", json_model_12)
-        _jm_map_1.set("Feature", json_model_13)
-        _jm_map_1.set("FeatureCollection", json_model_14)
+        _jm_map_0.set("Point", json_model_6)
+        _jm_map_0.set("MultiPoint", json_model_7)
+        _jm_map_0.set("LineString", json_model_8)
+        _jm_map_0.set("MultiLineString", json_model_9)
+        _jm_map_0.set("Polygon", json_model_10)
+        _jm_map_0.set("MultiPolygon", json_model_11)
+        _jm_map_1.set("GeometryCollection", json_model_13)
+        _jm_map_1.set("Feature", json_model_14)
+        _jm_map_1.set("FeatureCollection", json_model_15)
         check_model_map.set("", json_model_1)
         check_model_map.set("position", json_model_2)
         check_model_map.set("coord_array", json_model_3)
         check_model_map.set("linear_ring", json_model_4)
-        check_model_map.set("Point", json_model_5)
-        check_model_map.set("MultiPoint", json_model_6)
-        check_model_map.set("LineString", json_model_7)
-        check_model_map.set("MultiLineString", json_model_8)
-        check_model_map.set("Polygon", json_model_9)
-        check_model_map.set("MultiPolygon", json_model_10)
-        check_model_map.set("geometry", json_model_11)
-        check_model_map.set("GeometryCollection", json_model_12)
-        check_model_map.set("Feature", json_model_13)
-        check_model_map.set("FeatureCollection", json_model_14)
+        check_model_map.set("bbox", json_model_5)
+        check_model_map.set("Point", json_model_6)
+        check_model_map.set("MultiPoint", json_model_7)
+        check_model_map.set("LineString", json_model_8)
+        check_model_map.set("MultiLineString", json_model_9)
+        check_model_map.set("Polygon", json_model_10)
+        check_model_map.set("MultiPolygon", json_model_11)
+        check_model_map.set("geometry", json_model_12)
+        check_model_map.set("GeometryCollection", json_model_13)
+        check_model_map.set("Feature", json_model_14)
+        check_model_map.set("FeatureCollection", json_model_15)
+        check_model_map.set("Geo", json_model_16)
     }
 }
 

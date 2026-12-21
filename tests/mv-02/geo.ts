@@ -8,81 +8,83 @@ export type coord_array = position[]
 
 export type linear_ring = position[]
 
+export type bbox = number[]
+
 export interface Point {
 	type: string
 	coordinates: position
-	bbox?: number[]
+	bbox?: bbox
 }
 
 export interface MultiPoint {
 	type: string
 	coordinates: position[]
-	bbox?: number[]
+	bbox?: bbox
 }
 
 export interface LineString {
 	type: string
 	coordinates: coord_array
-	bbox?: number[]
+	bbox?: bbox
 }
 
 export interface MultiLineString {
 	type: string
 	coordinates: coord_array[]
-	bbox?: number[]
+	bbox?: bbox
 }
 
 export interface Polygon {
 	type: string
 	coordinates: linear_ring[]
-	bbox?: number[]
+	bbox?: bbox
 }
 
 export interface MultiPolygon {
 	type: string
 	coordinates: linear_ring[][]
-	bbox?: number[]
+	bbox?: bbox
 }
 
 export interface geometry_0 {
 	type: string
 	coordinates: position
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface geometry_1 {
 	type: string
 	coordinates: position[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface geometry_2 {
 	type: string
 	coordinates: coord_array
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface geometry_3 {
 	type: string
 	coordinates: coord_array[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface geometry_4 {
 	type: string
 	coordinates: linear_ring[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface geometry_5 {
 	type: string
 	coordinates: linear_ring[][]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
@@ -91,7 +93,7 @@ export type geometry = (geometry_0 | geometry_1 | geometry_2 | geometry_3 | geom
 export interface GeometryCollection {
 	type: string
 	geometries: geometry[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
@@ -104,16 +106,17 @@ export interface Feature {
 	geometry: (null | geometry | GeometryCollection)
 	properties: (null | Feature_properties_1)
 	id?: (string | number)
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
 export interface FeatureCollection {
 	type: string
 	features: Feature[]
-	bbox?: number[]
+	bbox?: bbox
 	[key: string]: any
 }
 
-/* Geo JSON Model JSON_MODEL_LOOSE_FLOAT */
-export type RootModel = (geometry | GeometryCollection | Feature | FeatureCollection)
+export type Geo = (geometry | GeometryCollection | Feature | FeatureCollection)
+
+export type RootModel = Geo
