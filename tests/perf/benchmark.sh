@@ -11,13 +11,14 @@ START=$SECONDS
 
 # expected by jmc and js-cli wrappers
 export POD=${POD:-docker}
+version="unknown"
 
 # error handling
 function err()
 {
   local status=$1
   shift 1
-  echo "$@" >&2
+  echo "$0" "[$version]" "$@" >&2
   exit $status
 }
 
@@ -57,6 +58,11 @@ EOF
 # script directory
 script_dir=$(dirname $0)
 
+# read version
+version_file=$script_dir/.version
+[ -f "$version_file" ] && read version < "$version_file"
+
+# usual benchmark
 DEFAULT_TASK="BCcvsy"
 
 # defaults
@@ -82,12 +88,7 @@ while [[ "$1" == -* ]] ; do
         jmc exec javac --version | head -1
         jmc exec perl -e 'print "Perl $^V\n"' | head -1
       } 2> /dev/null
-      version=$(dirname $0)/.version
-      if [ -f "$version" ] ; then
-        echo "$0 version: $(cat "$version")"
-      else
-        echo "$0 version: unknown"
-      fi
+      echo "$0 version: $version"
       exit 0
       ;;
     --id=*) ID=${opt#*=} ;;
