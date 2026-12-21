@@ -9,40 +9,41 @@
     "position": { "@": [ -1.0 ], ">=": 2, "<=": 3 },
     "coord_array": { "@": [ "$position" ], ">=": 2 },
     "linear_ring": { "@": [ "$position" ], ">=": 4 },
+    "bbox": { "@": [ -1.0 ], ">=": 4, "<=": 6 },
     "Point": {
       "type": "Point",
       "coordinates": "$position",
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "MultiPoint": {
       "type": "MultiPoint",
       "coordinates": [ "$position" ],
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "LineString": {
       "type": "LineString",
       "coordinates": "$coord_array",
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "MultiLineString": {
       "type": "MultiLineString",
       "coordinates": [ "$coord_array" ],
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "Polygon": {
       "type": "Polygon",
       "coordinates": [ "$linear_ring" ],
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "MultiPolygon": {
       "type": "MultiPolygon",
       "coordinates": [ [ "$linear_ring" ] ],
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "geometry": {
@@ -52,7 +53,7 @@
     "GeometryCollection": {
       "type": "GeometryCollection",
       "geometries": [ "$geometry" ],
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "Feature": {
@@ -60,15 +61,18 @@
       "geometry": { "|": [ null, "$geometry", "$GeometryCollection" ] },
       "properties": { "|": [ null, { "": "$ANY" } ] },
       "?id": { "|": [ "", -1.0 ] },
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
     },
     "FeatureCollection": {
       "type": "FeatureCollection",
       "features": [ "$Feature" ],
-      "?bbox": [ -1.0 ],
+      "?bbox": "$bbox",
       "": "$ANY"
+    },
+    "Geo": {
+      "^": [ "$geometry", "$GeometryCollection", "$Feature", "$FeatureCollection" ]
     }
   },
-  "^": [ "$geometry", "$GeometryCollection", "$Feature", "$FeatureCollection" ]
+  "@": "$Geo"
 }

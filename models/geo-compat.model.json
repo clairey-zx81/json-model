@@ -1,0 +1,14 @@
+{
+  "#": "Geo JSON Model compatible with Geo JSON Official Schema - JSON_MODEL_LOOSE_FLOAT",
+  "#.url": "https://geojson.org",
+  "~": "https://json-model.org/models/json-model",
+  "$": {
+    "": "https://json-model.org/models/geo-compat"
+  },
+  "%": {
+    "<": "$https://json-model.org/models/geo",
+    "$position": { "/": "<=" },
+    "$bbox": { "/": "<=" }
+  },
+  "@": "$Geo"
+}
