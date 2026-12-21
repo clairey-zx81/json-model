@@ -31,7 +31,7 @@ geo.values.json[29]: FAIL (.: not array or unexpected array [.'$linear_ring'.'@'
 geo.values.json[30]: FAIL (.: not array or unexpected array [.'$linear_ring'.'@'])
 geo.values.json[31]: PASS
 geo.values.json[32]: PASS
-geo.values.json[33]: ERROR unexpected FAIL (.bbox: invalid optional prop value [.'$Point'.bbox]; .bbox: unexpected value for model "$bbox" [.'$Point'.bbox]; .bbox: constraints failed [.'$bbox'])
+geo.values.json[33]: PASS
 geo.values.json[34]: FAIL (.coord: unexpected prop [.'$Point'])
 geo.values.json[35]: FAIL (.: missing mandatory prop <coordinates> [.'$Point'])
 geo.values.json[36]: FAIL (.: missing mandatory prop <type> [.'$Point']; .: missing mandatory prop <coordinates> [.'$Point'])

@@ -329,8 +329,42 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- object .'$License'.'|'.1
+-- object .'$License'.'|'.2
 CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  must_count INT;
+  prop TEXT;
+  pval JSONB;
+BEGIN
+  -- value known to be an object
+  must_count := 0;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    IF prop = 'name' THEN
+      -- handle must name property
+      must_count := must_count + 1;
+      -- .'$License'.'|'.2.name
+      res := JSONB_TYPEOF(pval) = 'string';
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+      CONTINUE;
+    END IF;
+    IF _jm_re_1(prop, NULL, NULL) THEN
+      -- handle 1 re props
+      -- .'$License'.'|'.2.'/^x\\-.*$/'
+      res := TRUE;
+    ELSE
+      RETURN FALSE;
+    END IF;
+  END LOOP;
+  RETURN must_count = 1;
+END;
+$$ LANGUAGE PLpgSQL;
+
+-- object .'$License'.'|'.1
+CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -373,7 +407,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$License'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -422,12 +456,13 @@ BEGIN
   -- .'$License'
   -- .'$License'.'|'.0
   -- .'$License'.'|'.1
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_2(val, NULL, NULL) OR _jm_obj_1(val, NULL, NULL));
+  -- .'$License'.'|'.2
+  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_3(val, NULL, NULL) OR _jm_obj_2(val, NULL, NULL) OR _jm_obj_1(val, NULL, NULL));
 END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Server'.variables
-CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -485,7 +520,7 @@ BEGIN
     ELSEIF prop = 'variables' THEN
       -- handle may variables property
       -- .'$Server'.variables
-      res := _jm_obj_3(pval, NULL, NULL);
+      res := _jm_obj_4(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1433,7 +1468,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$parameterSchemaOnly'.examples
-CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1510,7 +1545,7 @@ BEGIN
     ELSEIF prop = 'examples' THEN
       -- handle may examples property
       -- .'$parameterSchemaOnly'.examples
-      res := _jm_obj_4(pval, NULL, NULL);
+      res := _jm_obj_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1523,7 +1558,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$parameterContentOnly'.content
-CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1561,7 +1596,7 @@ BEGIN
     IF prop = 'content' THEN
       -- handle may content property
       -- .'$parameterContentOnly'.content
-      res := _jm_obj_5(pval, NULL, NULL);
+      res := _jm_obj_6(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1583,7 +1618,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$Parameter'.'|'.1.content
-CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_8(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1606,7 +1641,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Parameter'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1671,7 +1706,7 @@ BEGIN
     ELSEIF prop = 'content' THEN
       -- handle may content property
       -- .'$Parameter'.'|'.1.content
-      res := _jm_obj_7(pval, NULL, NULL);
+      res := _jm_obj_8(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1698,7 +1733,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- check _jm_obj_8_map_allowEmptyValue (.'$Parameter'.'|'.0.allowEmptyValue)
+-- check _jm_obj_9_map_allowEmptyValue (.'$Parameter'.'|'.0.allowEmptyValue)
 CREATE OR REPLACE FUNCTION _jm_f_25(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -1707,7 +1742,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_allowReserved (.'$Parameter'.'|'.0.allowReserved)
+-- check _jm_obj_9_map_allowReserved (.'$Parameter'.'|'.0.allowReserved)
 CREATE OR REPLACE FUNCTION _jm_f_26(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -1716,7 +1751,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_deprecated (.'$Parameter'.'|'.0.deprecated)
+-- check _jm_obj_9_map_deprecated (.'$Parameter'.'|'.0.deprecated)
 CREATE OR REPLACE FUNCTION _jm_f_27(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -1725,7 +1760,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_description (.'$Parameter'.'|'.0.description)
+-- check _jm_obj_9_map_description (.'$Parameter'.'|'.0.description)
 CREATE OR REPLACE FUNCTION _jm_f_28(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -1734,7 +1769,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_example (.'$Parameter'.'|'.0.example)
+-- check _jm_obj_9_map_example (.'$Parameter'.'|'.0.example)
 CREATE OR REPLACE FUNCTION _jm_f_29(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -1743,7 +1778,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_examples (.'$Parameter'.'|'.0.examples)
+-- check _jm_obj_9_map_examples (.'$Parameter'.'|'.0.examples)
 CREATE OR REPLACE FUNCTION _jm_f_30(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
@@ -1769,7 +1804,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_explode (.'$Parameter'.'|'.0.explode)
+-- check _jm_obj_9_map_explode (.'$Parameter'.'|'.0.explode)
 CREATE OR REPLACE FUNCTION _jm_f_31(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -1778,7 +1813,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_required (.'$Parameter'.'|'.0.required)
+-- check _jm_obj_9_map_required (.'$Parameter'.'|'.0.required)
 CREATE OR REPLACE FUNCTION _jm_f_32(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -1787,7 +1822,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-CREATE OR REPLACE FUNCTION _jm_obj_8_map(name TEXT)
+CREATE OR REPLACE FUNCTION _jm_obj_9_map(name TEXT)
 RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   map JSONB := JSONB '{"allowEmptyValue":"_jm_f_25","allowReserved":"_jm_f_26","deprecated":"_jm_f_27","description":"_jm_f_28","example":"_jm_f_29","examples":"_jm_f_30","explode":"_jm_f_31","required":"_jm_f_32","schema":"json_model_32","style":"json_model_15"}';
@@ -1797,7 +1832,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$Parameter'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_8(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_9(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1828,9 +1863,9 @@ BEGIN
       END IF;
       CONTINUE;
     END IF;
-    IF _jm_obj_8_map(prop) IS NOT NULL THEN
+    IF _jm_obj_9_map(prop) IS NOT NULL THEN
       -- handle 10 may props
-      pfun := _jm_obj_8_map(prop);
+      pfun := _jm_obj_9_map(prop);
       IF NOT jm_call(pfun, pval, NULL, NULL) THEN
         RETURN FALSE;
       END IF;
@@ -1855,12 +1890,12 @@ BEGIN
   -- .'$Parameter'
   -- .'$Parameter'.'|'.0
   -- .'$Parameter'.'|'.1
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_8(val, NULL, NULL) OR _jm_obj_6(val, NULL, NULL));
+  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_9(val, NULL, NULL) OR _jm_obj_7(val, NULL, NULL));
 END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$RequestBody'.content
-CREATE OR REPLACE FUNCTION _jm_obj_9(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_10(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1906,7 +1941,7 @@ BEGIN
     ELSEIF prop = 'content' THEN
       -- handle may content property
       -- .'$RequestBody'.content
-      res := _jm_obj_9(pval, NULL, NULL);
+      res := _jm_obj_10(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1933,7 +1968,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$MediaType'.examples
-CREATE OR REPLACE FUNCTION _jm_obj_10(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_11(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1958,7 +1993,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$MediaType'.encoding
-CREATE OR REPLACE FUNCTION _jm_obj_11(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_12(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2009,7 +2044,7 @@ BEGIN
     ELSEIF prop = 'examples' THEN
       -- handle may examples property
       -- .'$MediaType'.examples
-      res := _jm_obj_10(pval, NULL, NULL);
+      res := _jm_obj_11(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2017,7 +2052,7 @@ BEGIN
     ELSEIF prop = 'encoding' THEN
       -- handle may encoding property
       -- .'$MediaType'.encoding
-      res := _jm_obj_11(pval, NULL, NULL);
+      res := _jm_obj_12(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2036,7 +2071,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Encoding'.headers
-CREATE OR REPLACE FUNCTION _jm_obj_12(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_13(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2084,7 +2119,7 @@ BEGIN
     ELSEIF prop = 'headers' THEN
       -- handle may headers property
       -- .'$Encoding'.headers
-      res := _jm_obj_12(pval, NULL, NULL);
+      res := _jm_obj_13(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2180,7 +2215,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Response'.headers
-CREATE OR REPLACE FUNCTION _jm_obj_13(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_14(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2205,7 +2240,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Response'.content
-CREATE OR REPLACE FUNCTION _jm_obj_14(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_15(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2228,7 +2263,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Response'.links
-CREATE OR REPLACE FUNCTION _jm_obj_15(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_16(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2276,7 +2311,7 @@ BEGIN
     ELSEIF prop = 'headers' THEN
       -- handle may headers property
       -- .'$Response'.headers
-      res := _jm_obj_13(pval, NULL, NULL);
+      res := _jm_obj_14(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2284,7 +2319,7 @@ BEGIN
     ELSEIF prop = 'content' THEN
       -- handle may content property
       -- .'$Response'.content
-      res := _jm_obj_14(pval, NULL, NULL);
+      res := _jm_obj_15(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2292,7 +2327,7 @@ BEGIN
     ELSEIF prop = 'links' THEN
       -- handle may links property
       -- .'$Response'.links
-      res := _jm_obj_15(pval, NULL, NULL);
+      res := _jm_obj_16(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2409,7 +2444,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Link'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_16(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_17(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2473,7 +2508,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Link'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_17(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_18(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2543,12 +2578,12 @@ BEGIN
   -- .'$Link'
   -- .'$Link'.'|'.0
   -- .'$Link'.'|'.1
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_17(val, NULL, NULL) OR _jm_obj_16(val, NULL, NULL));
+  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_18(val, NULL, NULL) OR _jm_obj_17(val, NULL, NULL));
 END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Header'.'|'.1.content
-CREATE OR REPLACE FUNCTION _jm_obj_19(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_20(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2571,7 +2606,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Header'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_18(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_19(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2615,7 +2650,7 @@ BEGIN
     ELSEIF prop = 'content' THEN
       -- handle may content property
       -- .'$Header'.'|'.1.content
-      res := _jm_obj_19(pval, NULL, NULL);
+      res := _jm_obj_20(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2633,7 +2668,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_allowEmptyValue (.'$Header'.'|'.0.allowEmptyValue)
+-- check _jm_obj_21_map_allowEmptyValue (.'$Header'.'|'.0.allowEmptyValue)
 CREATE OR REPLACE FUNCTION _jm_f_33(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -2642,7 +2677,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_allowReserved (.'$Header'.'|'.0.allowReserved)
+-- check _jm_obj_21_map_allowReserved (.'$Header'.'|'.0.allowReserved)
 CREATE OR REPLACE FUNCTION _jm_f_34(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -2651,7 +2686,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_deprecated (.'$Header'.'|'.0.deprecated)
+-- check _jm_obj_21_map_deprecated (.'$Header'.'|'.0.deprecated)
 CREATE OR REPLACE FUNCTION _jm_f_35(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -2660,7 +2695,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_description (.'$Header'.'|'.0.description)
+-- check _jm_obj_21_map_description (.'$Header'.'|'.0.description)
 CREATE OR REPLACE FUNCTION _jm_f_36(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -2669,7 +2704,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_example (.'$Header'.'|'.0.example)
+-- check _jm_obj_21_map_example (.'$Header'.'|'.0.example)
 CREATE OR REPLACE FUNCTION _jm_f_37(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -2678,7 +2713,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_examples (.'$Header'.'|'.0.examples)
+-- check _jm_obj_21_map_examples (.'$Header'.'|'.0.examples)
 CREATE OR REPLACE FUNCTION _jm_f_38(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
@@ -2704,7 +2739,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_explode (.'$Header'.'|'.0.explode)
+-- check _jm_obj_21_map_explode (.'$Header'.'|'.0.explode)
 CREATE OR REPLACE FUNCTION _jm_f_39(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -2713,7 +2748,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_20_map_required (.'$Header'.'|'.0.required)
+-- check _jm_obj_21_map_required (.'$Header'.'|'.0.required)
 CREATE OR REPLACE FUNCTION _jm_f_40(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
@@ -2722,7 +2757,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-CREATE OR REPLACE FUNCTION _jm_obj_20_map(name TEXT)
+CREATE OR REPLACE FUNCTION _jm_obj_21_map(name TEXT)
 RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   map JSONB := JSONB '{"allowEmptyValue":"_jm_f_33","allowReserved":"_jm_f_34","deprecated":"_jm_f_35","description":"_jm_f_36","example":"_jm_f_37","examples":"_jm_f_38","explode":"_jm_f_39","required":"_jm_f_40","schema":"json_model_32","style":"json_model_15"}';
@@ -2732,7 +2767,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$Header'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_20(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_21(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   pfun TEXT;
@@ -2741,9 +2776,9 @@ DECLARE
 BEGIN
   -- value known to be an object
   FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF _jm_obj_20_map(prop) IS NOT NULL THEN
+    IF _jm_obj_21_map(prop) IS NOT NULL THEN
       -- handle 10 may props
-      pfun := _jm_obj_20_map(prop);
+      pfun := _jm_obj_21_map(prop);
       IF NOT jm_call(pfun, pval, NULL, NULL) THEN
         RETURN FALSE;
       END IF;
@@ -2765,7 +2800,7 @@ BEGIN
   -- .'$Header'
   -- .'$Header'.'|'.0
   -- .'$Header'.'|'.1
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_20(val, NULL, NULL) OR _jm_obj_18(val, NULL, NULL));
+  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_21(val, NULL, NULL) OR _jm_obj_19(val, NULL, NULL));
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -3280,7 +3315,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Discriminator'.mapping
-CREATE OR REPLACE FUNCTION _jm_obj_21(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_22(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3330,7 +3365,7 @@ BEGIN
     IF prop = 'mapping' THEN
       -- handle may mapping property
       -- .'$Discriminator'.mapping
-      res := _jm_obj_21(pval, NULL, NULL);
+      res := _jm_obj_22(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -3660,7 +3695,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$SecurityScheme'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_22(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_23(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3717,7 +3752,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$SecurityScheme'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_23(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_24(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3774,7 +3809,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$SecurityScheme'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_24(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_25(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3822,7 +3857,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$SecurityScheme'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_25(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_26(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3870,7 +3905,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$SecurityScheme'.'|'.4
-CREATE OR REPLACE FUNCTION _jm_obj_26(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_27(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3918,7 +3953,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$SecurityScheme'.'|'.5
-CREATE OR REPLACE FUNCTION _jm_obj_27(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_28(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3972,7 +4007,7 @@ BEGIN
   END IF;
   -- .'$SecurityScheme'.'|'.5
   -- .'$SecurityScheme'.'|'.2
-  RETURN res OR _jm_obj_27(val, NULL, NULL) OR _jm_obj_24(val, NULL, NULL);
+  RETURN res OR _jm_obj_28(val, NULL, NULL) OR _jm_obj_25(val, NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -4035,7 +4070,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$OAuthFlow'.scopes
-CREATE OR REPLACE FUNCTION _jm_obj_28(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_29(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4094,7 +4129,7 @@ BEGIN
       -- handle must scopes property
       must_count := must_count + 1;
       -- .'$OAuthFlow'.scopes
-      res := _jm_obj_28(pval, NULL, NULL);
+      res := _jm_obj_29(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4723,10 +4758,10 @@ $$ LANGUAGE plpgsql;
 --
 TRUNCATE jm_constant_maps;
 INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"apiKey"', '_jm_obj_22'),
-  ('_jm_map_0', JSONB '"http"', '_jm_obj_23'),
-  ('_jm_map_0', JSONB '"oauth2"', '_jm_obj_25'),
-  ('_jm_map_0', JSONB '"openIdConnect"', '_jm_obj_26')
+  ('_jm_map_0', JSONB '"apiKey"', '_jm_obj_23'),
+  ('_jm_map_0', JSONB '"http"', '_jm_obj_24'),
+  ('_jm_map_0', JSONB '"oauth2"', '_jm_obj_26'),
+  ('_jm_map_0', JSONB '"openIdConnect"', '_jm_obj_27')
 ;
 
 --

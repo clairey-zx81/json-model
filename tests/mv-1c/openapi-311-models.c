@@ -20,11 +20,11 @@ static int _jm_re_1_nn = 0;
 static bool _jm_re_1(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -34,63 +34,64 @@ static bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_0_str_test(const char *);
-static bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static INLINE bool _jm_cst_1_str_test(const char *);
-static bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static INLINE bool _jm_cst_1_str_test(const char *);
+static bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_20(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_2_str_test(const char *);
 static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_re_2_re2 = NULL;
 static int _jm_re_2_nn = 0;
 static bool _jm_re_2(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_26(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_30(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_3_str_test(const char *);
-static bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_re_3_re2 = NULL;
 static int _jm_re_3_nn = 0;
 static bool _jm_re_3(const char *s, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_38(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static jm_constmap_t _jm_map_0_tab[4];
 static bool json_model_42(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_38(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_45(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_64(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -101,14 +102,14 @@ static bool json_model_70(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_re_4_re2 = NULL;
 static int _jm_re_4_nn = 0;
 static bool _jm_re_4(const char *s, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_re_5(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_re_6(const char *s, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_45(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_94(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_77(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_78(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -665,7 +666,7 @@ static bool _jm_re_1(const char *s, jm_path_t *path, jm_report_t *rep)
     return cre2_match(_jm_re_1_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
-// object .'$openapi#License'.'|'.1
+// object .'$openapi#License'.'|'.2
 static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
@@ -676,6 +677,55 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
     json_object_foreach((json_t *) val, prop, pval)
     {
         jm_path_t lpath_4 = (jm_path_t) { prop, 0, path, NULL };
+        if (likely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
+        {
+            // handle must name property
+            must_count += 1;
+            // .'$openapi#License'.'|'.2.name
+            res = json_is_string(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#License'.'|'.2.name]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.2.name]", (path ? &lpath_4 : NULL));
+                return false;
+            }
+            continue;
+        }
+        if (likely(_jm_re_1(prop, path, rep)))
+            // handle 1 re props
+            // .'$openapi#License'.'|'.2.'/^x\\-.*$/'
+            res = true;
+        else
+        {
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#License'.'|'.2]", (path ? &lpath_4 : NULL));
+            return false;
+        }
+    }
+    if (unlikely(must_count != 1))
+    {
+        if (likely(rep != NULL))
+        {
+            if (! (json_object_get(val, "name") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <name> [.'$openapi#License'.'|'.2]", path);
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
+// object .'$openapi#License'.'|'.1
+static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    // value known to be an object
+    bool res;
+    int64_t must_count = 0;
+    const char *prop;
+    json_t *pval;
+    json_object_foreach((json_t *) val, prop, pval)
+    {
+        jm_path_t lpath_5 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
         {
             // handle must name property
@@ -684,8 +734,8 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#License'.'|'.1.name]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.1.name]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#License'.'|'.1.name]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.1.name]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -695,11 +745,11 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must url property
             must_count += 1;
             // .'$openapi#License'.'|'.1.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_4 : NULL), rep);
+            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_5 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#License'.'|'.1.url]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.1.url]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#License'.'|'.1.url]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.1.url]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -710,7 +760,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#License'.'|'.1]", (path ? &lpath_4 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#License'.'|'.1]", (path ? &lpath_5 : NULL));
             return false;
         }
     }
@@ -733,7 +783,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$openapi#License'.'|'.0
-static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -742,7 +792,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_5 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_6 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
         {
             // handle must name property
@@ -751,8 +801,8 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#License'.'|'.0.name]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.0.name]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#License'.'|'.0.name]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.0.name]", (path ? &lpath_6 : NULL));
                 return false;
             }
             continue;
@@ -765,8 +815,8 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#License'.'|'.0.identifier]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.0.identifier]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#License'.'|'.0.identifier]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#License'.'|'.0.identifier]", (path ? &lpath_6 : NULL));
                 return false;
             }
             continue;
@@ -777,7 +827,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#License'.'|'.0]", (path ? &lpath_5 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#License'.'|'.0]", (path ? &lpath_6 : NULL));
             return false;
         }
     }
@@ -807,15 +857,21 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (likely(res))
     {
         // .'$openapi#License'.'|'.0
-        res = _jm_obj_2(val, path, rep);
+        res = _jm_obj_3(val, path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#License'.'|'.0]", path);
             // .'$openapi#License'.'|'.1
-            res = _jm_obj_1(val, path, rep);
+            res = _jm_obj_2(val, path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#License'.'|'.1]", path);
+                // .'$openapi#License'.'|'.2
+                res = _jm_obj_1(val, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#License'.'|'.2]", path);
+                }
             }
         }
         if (likely(res))
@@ -835,7 +891,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#Server'.variables
-static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -847,13 +903,13 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_7 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_8 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Server'.variables.''
-        res = json_model_9(pval, (path ? &lpath_7 : NULL), rep);
+        res = json_model_9(pval, (path ? &lpath_8 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$ServerVariable\" [.'$openapi#Server'.variables.'']", (path ? &lpath_7 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$ServerVariable\" [.'$openapi#Server'.variables.'']", (path ? &lpath_8 : NULL));
             return false;
         }
     }
@@ -875,17 +931,17 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_6 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_7 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_4(prop, 0x006c7275)))
         {
             // handle must url property
             must_count += 1;
             // .'$openapi#Server'.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_6 : NULL), rep);
+            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_7 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#Server'.url]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Server'.url]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#Server'.url]", (path ? &lpath_7 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Server'.url]", (path ? &lpath_7 : NULL));
                 return false;
             }
             continue;
@@ -897,8 +953,8 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Server'.description]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Server'.description]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Server'.description]", (path ? &lpath_7 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Server'.description]", (path ? &lpath_7 : NULL));
                 return false;
             }
             continue;
@@ -907,11 +963,11 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may variables property
             // .'$openapi#Server'.variables
-            res = _jm_obj_3(pval, (path ? &lpath_6 : NULL), rep);
+            res = _jm_obj_4(pval, (path ? &lpath_7 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Server'.variables]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Server'.variables]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Server'.variables]", (path ? &lpath_7 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Server'.variables]", (path ? &lpath_7 : NULL));
                 return false;
             }
             continue;
@@ -922,7 +978,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Server']", (path ? &lpath_6 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Server']", (path ? &lpath_7 : NULL));
             return false;
         }
     }
@@ -955,7 +1011,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_8 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_9 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x00746c7561666564LL)))
         {
             // handle must default property
@@ -964,8 +1020,8 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ServerVariable'.default]", (path ? &lpath_8 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#ServerVariable'.default]", (path ? &lpath_8 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ServerVariable'.default]", (path ? &lpath_9 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#ServerVariable'.default]", (path ? &lpath_9 : NULL));
                 return false;
             }
             continue;
@@ -981,20 +1037,20 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 json_t *arr_3_item;
                 json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
-                    jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_8 : NULL), NULL };
+                    jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_9 : NULL), NULL };
                     // .'$openapi#ServerVariable'.enum.0
                     res = json_is_string(arr_3_item);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ServerVariable'.enum.0]", ((path ? &lpath_8 : NULL) ? &arr_3_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ServerVariable'.enum.0]", ((path ? &lpath_9 : NULL) ? &arr_3_lpath : NULL));
                         break;
                     }
                 }
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#ServerVariable'.enum]", (path ? &lpath_8 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#ServerVariable'.enum]", (path ? &lpath_8 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#ServerVariable'.enum]", (path ? &lpath_9 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#ServerVariable'.enum]", (path ? &lpath_9 : NULL));
                 return false;
             }
             continue;
@@ -1006,8 +1062,8 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ServerVariable'.description]", (path ? &lpath_8 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#ServerVariable'.description]", (path ? &lpath_8 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ServerVariable'.description]", (path ? &lpath_9 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#ServerVariable'.description]", (path ? &lpath_9 : NULL));
                 return false;
             }
             continue;
@@ -1018,7 +1074,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#ServerVariable']", (path ? &lpath_8 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#ServerVariable']", (path ? &lpath_9 : NULL));
             return false;
         }
     }
@@ -1037,7 +1093,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#Components'.parameters
-static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1049,19 +1105,19 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_10 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_11 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.parameters.''
         // .'$openapi#Components'.parameters.''.'|'.0
-        res = json_model_20(pval, (path ? &lpath_10 : NULL), rep);
+        res = json_model_20(pval, (path ? &lpath_11 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Parameter\" [.'$openapi#Components'.parameters.''.'|'.0]", (path ? &lpath_10 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Parameter\" [.'$openapi#Components'.parameters.''.'|'.0]", (path ? &lpath_11 : NULL));
             // .'$openapi#Components'.parameters.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_10 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_11 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.parameters.''.'|'.1]", (path ? &lpath_10 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.parameters.''.'|'.1]", (path ? &lpath_11 : NULL));
             }
         }
         if (likely(res))
@@ -1070,7 +1126,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.parameters.''.'|']", (path ? &lpath_10 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.parameters.''.'|']", (path ? &lpath_11 : NULL));
             return false;
         }
     }
@@ -1078,7 +1134,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$openapi#Components'.headers
-static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1090,19 +1146,19 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_11 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_12 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.headers.''
         // .'$openapi#Components'.headers.''.'|'.0
-        res = json_model_30(pval, (path ? &lpath_11 : NULL), rep);
+        res = json_model_30(pval, (path ? &lpath_12 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Header\" [.'$openapi#Components'.headers.''.'|'.0]", (path ? &lpath_11 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Header\" [.'$openapi#Components'.headers.''.'|'.0]", (path ? &lpath_12 : NULL));
             // .'$openapi#Components'.headers.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_11 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_12 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.headers.''.'|'.1]", (path ? &lpath_11 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.headers.''.'|'.1]", (path ? &lpath_12 : NULL));
             }
         }
         if (likely(res))
@@ -1111,7 +1167,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.headers.''.'|']", (path ? &lpath_11 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.headers.''.'|']", (path ? &lpath_12 : NULL));
             return false;
         }
     }
@@ -1119,7 +1175,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$openapi#Components'.links
-static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1131,19 +1187,19 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_12 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_13 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.links.''
         // .'$openapi#Components'.links.''.'|'.0
-        res = json_model_29(pval, (path ? &lpath_12 : NULL), rep);
+        res = json_model_29(pval, (path ? &lpath_13 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Link\" [.'$openapi#Components'.links.''.'|'.0]", (path ? &lpath_12 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Link\" [.'$openapi#Components'.links.''.'|'.0]", (path ? &lpath_13 : NULL));
             // .'$openapi#Components'.links.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_12 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_13 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.links.''.'|'.1]", (path ? &lpath_12 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.links.''.'|'.1]", (path ? &lpath_13 : NULL));
             }
         }
         if (likely(res))
@@ -1152,7 +1208,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.links.''.'|']", (path ? &lpath_12 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.links.''.'|']", (path ? &lpath_13 : NULL));
             return false;
         }
     }
@@ -1160,7 +1216,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$openapi#Components'.pathItems
-static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1172,19 +1228,19 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_13 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_14 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.pathItems.''
         // .'$openapi#Components'.pathItems.''.'|'.0
-        res = json_model_12(pval, (path ? &lpath_13 : NULL), rep);
+        res = json_model_12(pval, (path ? &lpath_14 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$PathItem\" [.'$openapi#Components'.pathItems.''.'|'.0]", (path ? &lpath_13 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$PathItem\" [.'$openapi#Components'.pathItems.''.'|'.0]", (path ? &lpath_14 : NULL));
             // .'$openapi#Components'.pathItems.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_13 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_14 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.pathItems.''.'|'.1]", (path ? &lpath_13 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.pathItems.''.'|'.1]", (path ? &lpath_14 : NULL));
             }
         }
         if (likely(res))
@@ -1193,7 +1249,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.pathItems.''.'|']", (path ? &lpath_13 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.pathItems.''.'|']", (path ? &lpath_14 : NULL));
             return false;
         }
     }
@@ -1201,7 +1257,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$openapi#Components'.models
-static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1213,13 +1269,13 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_14 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_15 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.models.''
-        res = json_model_99(pval, (path ? &lpath_14 : NULL), rep);
+        res = json_model_99(pval, (path ? &lpath_15 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#Components'.models.'']", (path ? &lpath_14 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#Components'.models.'']", (path ? &lpath_15 : NULL));
             return false;
         }
     }
@@ -1227,7 +1283,7 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$openapi#Components'.responses
-static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1239,19 +1295,19 @@ static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_15 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_16 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.responses.''
         // .'$openapi#Components'.responses.''.'|'.0
-        res = json_model_25(pval, (path ? &lpath_15 : NULL), rep);
+        res = json_model_25(pval, (path ? &lpath_16 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Response\" [.'$openapi#Components'.responses.''.'|'.0]", (path ? &lpath_15 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Response\" [.'$openapi#Components'.responses.''.'|'.0]", (path ? &lpath_16 : NULL));
             // .'$openapi#Components'.responses.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_15 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_16 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.responses.''.'|'.1]", (path ? &lpath_15 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.responses.''.'|'.1]", (path ? &lpath_16 : NULL));
             }
         }
         if (likely(res))
@@ -1260,7 +1316,7 @@ static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *re
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.responses.''.'|']", (path ? &lpath_15 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.responses.''.'|']", (path ? &lpath_16 : NULL));
             return false;
         }
     }
@@ -1268,7 +1324,7 @@ static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$openapi#Components'.examples
-static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1280,19 +1336,19 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_16 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_17 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.examples.''
         // .'$openapi#Components'.examples.''.'|'.0
-        res = json_model_27(pval, (path ? &lpath_16 : NULL), rep);
+        res = json_model_27(pval, (path ? &lpath_17 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#Components'.examples.''.'|'.0]", (path ? &lpath_16 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#Components'.examples.''.'|'.0]", (path ? &lpath_17 : NULL));
             // .'$openapi#Components'.examples.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_16 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_17 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.examples.''.'|'.1]", (path ? &lpath_16 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.examples.''.'|'.1]", (path ? &lpath_17 : NULL));
             }
         }
         if (likely(res))
@@ -1301,7 +1357,7 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.examples.''.'|']", (path ? &lpath_16 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.examples.''.'|']", (path ? &lpath_17 : NULL));
             return false;
         }
     }
@@ -1309,7 +1365,7 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Components'.requestBodies
-static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1321,19 +1377,19 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_17 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_18 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.requestBodies.''
         // .'$openapi#Components'.requestBodies.''.'|'.0
-        res = json_model_21(pval, (path ? &lpath_17 : NULL), rep);
+        res = json_model_21(pval, (path ? &lpath_18 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$RequestBody\" [.'$openapi#Components'.requestBodies.''.'|'.0]", (path ? &lpath_17 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$RequestBody\" [.'$openapi#Components'.requestBodies.''.'|'.0]", (path ? &lpath_18 : NULL));
             // .'$openapi#Components'.requestBodies.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_17 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_18 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.requestBodies.''.'|'.1]", (path ? &lpath_17 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.requestBodies.''.'|'.1]", (path ? &lpath_18 : NULL));
             }
         }
         if (likely(res))
@@ -1342,7 +1398,7 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.requestBodies.''.'|']", (path ? &lpath_17 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.requestBodies.''.'|']", (path ? &lpath_18 : NULL));
             return false;
         }
     }
@@ -1350,7 +1406,7 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Components'.securitySchemes
-static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1362,19 +1418,19 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_18 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_19 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.securitySchemes.''
         // .'$openapi#Components'.securitySchemes.''.'|'.0
-        res = json_model_42(pval, (path ? &lpath_18 : NULL), rep);
+        res = json_model_42(pval, (path ? &lpath_19 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$SecurityScheme\" [.'$openapi#Components'.securitySchemes.''.'|'.0]", (path ? &lpath_18 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$SecurityScheme\" [.'$openapi#Components'.securitySchemes.''.'|'.0]", (path ? &lpath_19 : NULL));
             // .'$openapi#Components'.securitySchemes.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_18 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_19 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.securitySchemes.''.'|'.1]", (path ? &lpath_18 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.securitySchemes.''.'|'.1]", (path ? &lpath_19 : NULL));
             }
         }
         if (likely(res))
@@ -1383,7 +1439,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.securitySchemes.''.'|']", (path ? &lpath_18 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.securitySchemes.''.'|']", (path ? &lpath_19 : NULL));
             return false;
         }
     }
@@ -1391,7 +1447,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Components'.callbacks
-static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1403,19 +1459,19 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_19 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_20 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Components'.callbacks.''
         // .'$openapi#Components'.callbacks.''.'|'.0
-        res = json_model_26(pval, (path ? &lpath_19 : NULL), rep);
+        res = json_model_26(pval, (path ? &lpath_20 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Callback\" [.'$openapi#Components'.callbacks.''.'|'.0]", (path ? &lpath_19 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Callback\" [.'$openapi#Components'.callbacks.''.'|'.0]", (path ? &lpath_20 : NULL));
             // .'$openapi#Components'.callbacks.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_19 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_20 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.callbacks.''.'|'.1]", (path ? &lpath_19 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Components'.callbacks.''.'|'.1]", (path ? &lpath_20 : NULL));
             }
         }
         if (likely(res))
@@ -1424,7 +1480,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.callbacks.''.'|']", (path ? &lpath_19 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Components'.callbacks.''.'|']", (path ? &lpath_20 : NULL));
             return false;
         }
     }
@@ -1445,7 +1501,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_9 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_10 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_1 = *((uint32_t *) (prop));
         if (hash_1 <= 0x6b6e696c)
         {
@@ -1453,11 +1509,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may parameters property
                 // .'$openapi#Components'.parameters
-                res = _jm_obj_4(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_5(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.parameters]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.parameters]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.parameters]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.parameters]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1466,11 +1522,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may headers property
                 // .'$openapi#Components'.headers
-                res = _jm_obj_5(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_6(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.headers]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.headers]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.headers]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.headers]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1479,11 +1535,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may links property
                 // .'$openapi#Components'.links
-                res = _jm_obj_6(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_7(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.links]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.links]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.links]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.links]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1492,11 +1548,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may pathItems property
                 // .'$openapi#Components'.pathItems
-                res = _jm_obj_7(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_8(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.pathItems]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.pathItems]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.pathItems]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.pathItems]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1505,11 +1561,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may models property
                 // .'$openapi#Components'.models
-                res = _jm_obj_8(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_9(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.models]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.models]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.models]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.models]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1521,11 +1577,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may responses property
                 // .'$openapi#Components'.responses
-                res = _jm_obj_9(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_10(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.responses]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.responses]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.responses]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.responses]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1534,11 +1590,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may examples property
                 // .'$openapi#Components'.examples
-                res = _jm_obj_10(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_11(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.examples]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.examples]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.examples]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.examples]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1547,11 +1603,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may requestBodies property
                 // .'$openapi#Components'.requestBodies
-                res = _jm_obj_11(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_12(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.requestBodies]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.requestBodies]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.requestBodies]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.requestBodies]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1560,11 +1616,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may securitySchemes property
                 // .'$openapi#Components'.securitySchemes
-                res = _jm_obj_12(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_13(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.securitySchemes]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.securitySchemes]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.securitySchemes]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.securitySchemes]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1573,11 +1629,11 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may callbacks property
                 // .'$openapi#Components'.callbacks
-                res = _jm_obj_13(pval, (path ? &lpath_9 : NULL), rep);
+                res = _jm_obj_14(pval, (path ? &lpath_10 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.callbacks]", (path ? &lpath_9 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.callbacks]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Components'.callbacks]", (path ? &lpath_10 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Components'.callbacks]", (path ? &lpath_10 : NULL));
                     return false;
                 }
                 continue;
@@ -1589,7 +1645,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Components']", (path ? &lpath_9 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Components']", (path ? &lpath_10 : NULL));
             return false;
         }
     }
@@ -1610,15 +1666,15 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_20 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_21 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_1(prop, 0x2f))
         {
             // handle 2 re props
             // .'$openapi#Paths'.'/^//'
-            res = json_model_12(pval, (path ? &lpath_20 : NULL), rep);
+            res = json_model_12(pval, (path ? &lpath_21 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$PathItem\" [.'$openapi#Paths'.'/^//']", (path ? &lpath_20 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$PathItem\" [.'$openapi#Paths'.'/^//']", (path ? &lpath_21 : NULL));
                 return false;
             }
         }
@@ -1628,7 +1684,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Paths']", (path ? &lpath_20 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Paths']", (path ? &lpath_21 : NULL));
             return false;
         }
     }
@@ -1649,7 +1705,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_21 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_22 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_2 = *((uint32_t *) (prop));
         if (hash_2 <= 0x63746170)
         {
@@ -1660,8 +1716,8 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#PathItem'.description]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.description]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#PathItem'.description]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.description]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1670,11 +1726,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may get property
                 // .'$openapi#PathItem'.get
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.get]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.get]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.get]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.get]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1683,11 +1739,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may put property
                 // .'$openapi#PathItem'.put
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.put]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.put]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.put]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.put]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1696,11 +1752,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may patch property
                 // .'$openapi#PathItem'.patch
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.patch]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.patch]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.patch]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.patch]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1709,11 +1765,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may trace property
                 // .'$openapi#PathItem'.trace
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.trace]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.trace]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.trace]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.trace]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1729,18 +1785,18 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     json_t *arr_4_item;
                     json_array_foreach(pval, arr_4_idx, arr_4_item)
                     {
-                        jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_21 : NULL), NULL };
+                        jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_22 : NULL), NULL };
                         // .'$openapi#PathItem'.parameters.0
                         // .'$openapi#PathItem'.parameters.0.'|'.0
-                        res = json_model_20(arr_4_item, ((path ? &lpath_21 : NULL) ? &arr_4_lpath : NULL), rep);
+                        res = json_model_20(arr_4_item, ((path ? &lpath_22 : NULL) ? &arr_4_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Parameter\" [.'$openapi#PathItem'.parameters.0.'|'.0]", ((path ? &lpath_21 : NULL) ? &arr_4_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Parameter\" [.'$openapi#PathItem'.parameters.0.'|'.0]", ((path ? &lpath_22 : NULL) ? &arr_4_lpath : NULL));
                             // .'$openapi#PathItem'.parameters.0.'|'.1
-                            res = json_model_32(arr_4_item, ((path ? &lpath_21 : NULL) ? &arr_4_lpath : NULL), rep);
+                            res = json_model_32(arr_4_item, ((path ? &lpath_22 : NULL) ? &arr_4_lpath : NULL), rep);
                             if (unlikely(! res))
                             {
-                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#PathItem'.parameters.0.'|'.1]", ((path ? &lpath_21 : NULL) ? &arr_4_lpath : NULL));
+                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#PathItem'.parameters.0.'|'.1]", ((path ? &lpath_22 : NULL) ? &arr_4_lpath : NULL));
                             }
                         }
                         if (likely(res))
@@ -1749,15 +1805,15 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         }
                         else
                         {
-                            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#PathItem'.parameters.0.'|']", ((path ? &lpath_21 : NULL) ? &arr_4_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#PathItem'.parameters.0.'|']", ((path ? &lpath_22 : NULL) ? &arr_4_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#PathItem'.parameters]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.parameters]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#PathItem'.parameters]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.parameters]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1769,11 +1825,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may $ref property
                 // .'$openapi#PathItem'.'$ref'
-                res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_21 : NULL), rep);
+                res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.'$openapi#PathItem'.'$ref']", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.'$ref']", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.'$openapi#PathItem'.'$ref']", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.'$ref']", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1785,8 +1841,8 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#PathItem'.summary]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.summary]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#PathItem'.summary]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.summary]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1795,11 +1851,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may post property
                 // .'$openapi#PathItem'.post
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.post]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.post]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.post]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.post]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1808,11 +1864,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may delete property
                 // .'$openapi#PathItem'.delete
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.delete]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.delete]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.delete]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.delete]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1821,11 +1877,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may options property
                 // .'$openapi#PathItem'.options
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.options]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.options]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.options]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.options]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1834,11 +1890,11 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may head property
                 // .'$openapi#PathItem'.head
-                res = json_model_13(pval, (path ? &lpath_21 : NULL), rep);
+                res = json_model_13(pval, (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.head]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.head]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.head]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.head]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1854,20 +1910,20 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     json_t *arr_5_item;
                     json_array_foreach(pval, arr_5_idx, arr_5_item)
                     {
-                        jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_21 : NULL), NULL };
+                        jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_22 : NULL), NULL };
                         // .'$openapi#PathItem'.servers.0
-                        res = json_model_13(arr_5_item, ((path ? &lpath_21 : NULL) ? &arr_5_lpath : NULL), rep);
+                        res = json_model_13(arr_5_item, ((path ? &lpath_22 : NULL) ? &arr_5_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.servers.0]", ((path ? &lpath_21 : NULL) ? &arr_5_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Operation\" [.'$openapi#PathItem'.servers.0]", ((path ? &lpath_22 : NULL) ? &arr_5_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#PathItem'.servers]", (path ? &lpath_21 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.servers]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#PathItem'.servers]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#PathItem'.servers]", (path ? &lpath_22 : NULL));
                     return false;
                 }
                 continue;
@@ -1879,7 +1935,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#PathItem']", (path ? &lpath_21 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#PathItem']", (path ? &lpath_22 : NULL));
             return false;
         }
     }
@@ -1887,7 +1943,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#Operation'.callbacks
-static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1899,19 +1955,19 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_23 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_24 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Operation'.callbacks.''
         // .'$openapi#Operation'.callbacks.''.'|'.0
-        res = json_model_26(pval, (path ? &lpath_23 : NULL), rep);
+        res = json_model_26(pval, (path ? &lpath_24 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Callback\" [.'$openapi#Operation'.callbacks.''.'|'.0]", (path ? &lpath_23 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Callback\" [.'$openapi#Operation'.callbacks.''.'|'.0]", (path ? &lpath_24 : NULL));
             // .'$openapi#Operation'.callbacks.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_23 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_24 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Operation'.callbacks.''.'|'.1]", (path ? &lpath_23 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Operation'.callbacks.''.'|'.1]", (path ? &lpath_24 : NULL));
             }
         }
         if (likely(res))
@@ -1920,7 +1976,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Operation'.callbacks.''.'|']", (path ? &lpath_23 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Operation'.callbacks.''.'|']", (path ? &lpath_24 : NULL));
             return false;
         }
     }
@@ -1941,7 +1997,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_22 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_23 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_3 = *((uint32_t *) (prop));
         if (hash_3 <= 0x70736572)
         {
@@ -1952,8 +2008,8 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.summary]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.summary]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.summary]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.summary]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -1965,8 +2021,8 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.description]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.description]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.description]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.description]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -1975,11 +2031,11 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may externalDocs property
                 // .'$openapi#Operation'.externalDocs
-                res = json_model_14(pval, (path ? &lpath_22 : NULL), rep);
+                res = json_model_14(pval, (path ? &lpath_23 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Operation'.externalDocs]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.externalDocs]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Operation'.externalDocs]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.externalDocs]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -1995,18 +2051,18 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     json_t *arr_6_item;
                     json_array_foreach(pval, arr_6_idx, arr_6_item)
                     {
-                        jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_22 : NULL), NULL };
+                        jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.parameters.0
                         // .'$openapi#Operation'.parameters.0.'|'.0
-                        res = json_model_20(arr_6_item, ((path ? &lpath_22 : NULL) ? &arr_6_lpath : NULL), rep);
+                        res = json_model_20(arr_6_item, ((path ? &lpath_23 : NULL) ? &arr_6_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Parameter\" [.'$openapi#Operation'.parameters.0.'|'.0]", ((path ? &lpath_22 : NULL) ? &arr_6_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Parameter\" [.'$openapi#Operation'.parameters.0.'|'.0]", ((path ? &lpath_23 : NULL) ? &arr_6_lpath : NULL));
                             // .'$openapi#Operation'.parameters.0.'|'.1
-                            res = json_model_32(arr_6_item, ((path ? &lpath_22 : NULL) ? &arr_6_lpath : NULL), rep);
+                            res = json_model_32(arr_6_item, ((path ? &lpath_23 : NULL) ? &arr_6_lpath : NULL), rep);
                             if (unlikely(! res))
                             {
-                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Operation'.parameters.0.'|'.1]", ((path ? &lpath_22 : NULL) ? &arr_6_lpath : NULL));
+                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Operation'.parameters.0.'|'.1]", ((path ? &lpath_23 : NULL) ? &arr_6_lpath : NULL));
                             }
                         }
                         if (likely(res))
@@ -2015,15 +2071,15 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         }
                         else
                         {
-                            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Operation'.parameters.0.'|']", ((path ? &lpath_22 : NULL) ? &arr_6_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Operation'.parameters.0.'|']", ((path ? &lpath_23 : NULL) ? &arr_6_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.parameters]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.parameters]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.parameters]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.parameters]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2032,11 +2088,11 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may responses property
                 // .'$openapi#Operation'.responses
-                res = json_model_24(pval, (path ? &lpath_22 : NULL), rep);
+                res = json_model_24(pval, (path ? &lpath_23 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Responses\" [.'$openapi#Operation'.responses]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.responses]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Responses\" [.'$openapi#Operation'.responses]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.responses]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2045,11 +2101,11 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may callbacks property
                 // .'$openapi#Operation'.callbacks
-                res = _jm_obj_14(pval, (path ? &lpath_22 : NULL), rep);
+                res = _jm_obj_15(pval, (path ? &lpath_23 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Operation'.callbacks]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.callbacks]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Operation'.callbacks]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.callbacks]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2068,20 +2124,20 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     json_t *arr_7_item;
                     json_array_foreach(pval, arr_7_idx, arr_7_item)
                     {
-                        jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_22 : NULL), NULL };
+                        jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.tags.0
                         res = json_is_string(arr_7_item);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.tags.0]", ((path ? &lpath_22 : NULL) ? &arr_7_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.tags.0]", ((path ? &lpath_23 : NULL) ? &arr_7_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.tags]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.tags]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.tags]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.tags]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2093,8 +2149,8 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.operationId]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.operationId]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Operation'.operationId]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.operationId]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2104,15 +2160,15 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may requestBody property
                 // .'$openapi#Operation'.requestBody
                 // .'$openapi#Operation'.requestBody.'|'.0
-                res = json_model_21(pval, (path ? &lpath_22 : NULL), rep);
+                res = json_model_21(pval, (path ? &lpath_23 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$RequestBody\" [.'$openapi#Operation'.requestBody.'|'.0]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$RequestBody\" [.'$openapi#Operation'.requestBody.'|'.0]", (path ? &lpath_23 : NULL));
                     // .'$openapi#Operation'.requestBody.'|'.1
-                    res = json_model_32(pval, (path ? &lpath_22 : NULL), rep);
+                    res = json_model_32(pval, (path ? &lpath_23 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Operation'.requestBody.'|'.1]", (path ? &lpath_22 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Operation'.requestBody.'|'.1]", (path ? &lpath_23 : NULL));
                     }
                 }
                 if (likely(res))
@@ -2121,8 +2177,8 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Operation'.requestBody.'|']", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.requestBody]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Operation'.requestBody.'|']", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.requestBody]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2134,8 +2190,8 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Operation'.deprecated]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.deprecated]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Operation'.deprecated]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.deprecated]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2151,20 +2207,20 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     json_t *arr_8_item;
                     json_array_foreach(pval, arr_8_idx, arr_8_item)
                     {
-                        jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_22 : NULL), NULL };
+                        jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.security.0
-                        res = json_model_45(arr_8_item, ((path ? &lpath_22 : NULL) ? &arr_8_lpath : NULL), rep);
+                        res = json_model_45(arr_8_item, ((path ? &lpath_23 : NULL) ? &arr_8_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$SecurityRequirement\" [.'$openapi#Operation'.security.0]", ((path ? &lpath_22 : NULL) ? &arr_8_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$SecurityRequirement\" [.'$openapi#Operation'.security.0]", ((path ? &lpath_23 : NULL) ? &arr_8_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.security]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.security]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.security]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.security]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2180,20 +2236,20 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     json_t *arr_9_item;
                     json_array_foreach(pval, arr_9_idx, arr_9_item)
                     {
-                        jm_path_t arr_9_lpath = (jm_path_t) { NULL, arr_9_idx, (path ? &lpath_22 : NULL), NULL };
+                        jm_path_t arr_9_lpath = (jm_path_t) { NULL, arr_9_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.servers.0
-                        res = json_model_8(arr_9_item, ((path ? &lpath_22 : NULL) ? &arr_9_lpath : NULL), rep);
+                        res = json_model_8(arr_9_item, ((path ? &lpath_23 : NULL) ? &arr_9_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Server\" [.'$openapi#Operation'.servers.0]", ((path ? &lpath_22 : NULL) ? &arr_9_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Server\" [.'$openapi#Operation'.servers.0]", ((path ? &lpath_23 : NULL) ? &arr_9_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.servers]", (path ? &lpath_22 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.servers]", (path ? &lpath_22 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#Operation'.servers]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Operation'.servers]", (path ? &lpath_23 : NULL));
                     return false;
                 }
                 continue;
@@ -2205,7 +2261,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Operation']", (path ? &lpath_22 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Operation']", (path ? &lpath_23 : NULL));
             return false;
         }
     }
@@ -2227,17 +2283,17 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_24 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_25 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_4(prop, 0x006c7275))
         {
             // handle must url property
             must_count += 1;
             // .'$openapi#ExternalDocumentation'.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_24 : NULL), rep);
+            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_25 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#ExternalDocumentation'.url]", (path ? &lpath_24 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#ExternalDocumentation'.url]", (path ? &lpath_24 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#ExternalDocumentation'.url]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#ExternalDocumentation'.url]", (path ? &lpath_25 : NULL));
                 return false;
             }
             continue;
@@ -2249,8 +2305,8 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ExternalDocumentation'.description]", (path ? &lpath_24 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#ExternalDocumentation'.description]", (path ? &lpath_24 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#ExternalDocumentation'.description]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#ExternalDocumentation'.description]", (path ? &lpath_25 : NULL));
                 return false;
             }
             continue;
@@ -2261,7 +2317,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#ExternalDocumentation']", (path ? &lpath_24 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#ExternalDocumentation']", (path ? &lpath_25 : NULL));
             return false;
         }
     }
@@ -2290,7 +2346,7 @@ static INLINE bool _jm_cst_0_str_test(const char *s)
 }
 
 // object .'$openapi#Parameter'.'|'.1.content
-static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2302,13 +2358,13 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_26 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_27 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Parameter'.'|'.1.content.''
-        res = json_model_22(pval, (path ? &lpath_26 : NULL), rep);
+        res = json_model_22(pval, (path ? &lpath_27 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.1.content.'']", (path ? &lpath_26 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.1.content.'']", (path ? &lpath_27 : NULL));
             return false;
         }
     }
@@ -2316,7 +2372,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Parameter'.'|'.1
-static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -2325,7 +2381,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_25 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_26 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
         {
             // handle must name property
@@ -2334,8 +2390,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.name]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.name]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.name]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.name]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -2348,8 +2404,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_0_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.'$openapi#Parameter'.'|'.1.in.'|']", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.in]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.'$openapi#Parameter'.'|'.1.in.'|']", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.in]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -2361,8 +2417,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.description]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.description]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.description]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.description]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -2374,8 +2430,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.1.required]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.required]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.1.required]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.required]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -2387,8 +2443,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.1.deprecated]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.deprecated]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.1.deprecated]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.deprecated]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -2400,8 +2456,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -2410,11 +2466,11 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may content property
             // .'$openapi#Parameter'.'|'.1.content
-            res = _jm_obj_16(pval, (path ? &lpath_25 : NULL), rep);
+            res = _jm_obj_17(pval, (path ? &lpath_26 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Parameter'.'|'.1.content]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.content]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Parameter'.'|'.1.content]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.1.content]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -2425,7 +2481,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Parameter'.'|'.1]", (path ? &lpath_25 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Parameter'.'|'.1]", (path ? &lpath_26 : NULL));
             return false;
         }
     }
@@ -2458,7 +2514,7 @@ static INLINE bool _jm_cst_1_str_test(const char *s)
 }
 
 // object .'$openapi#Parameter'.'|'.0.examples
-static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2470,19 +2526,19 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_28 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_29 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Parameter'.'|'.0.examples.''
         // .'$openapi#Parameter'.'|'.0.examples.''.'|'.0
-        res = json_model_27(pval, (path ? &lpath_28 : NULL), rep);
+        res = json_model_27(pval, (path ? &lpath_29 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.0]", (path ? &lpath_28 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.0]", (path ? &lpath_29 : NULL));
             // .'$openapi#Parameter'.'|'.0.examples.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_28 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_29 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.1]", (path ? &lpath_28 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.1]", (path ? &lpath_29 : NULL));
             }
         }
         if (likely(res))
@@ -2491,7 +2547,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path ? &lpath_28 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path ? &lpath_29 : NULL));
             return false;
         }
     }
@@ -2499,7 +2555,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Parameter'.'|'.0
-static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -2508,7 +2564,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_27 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_28 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
         {
             // handle must name property
@@ -2517,8 +2573,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.name]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.name]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.name]", (path ? &lpath_28 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.name]", (path ? &lpath_28 : NULL));
                 return false;
             }
             continue;
@@ -2531,8 +2587,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_1_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.'$openapi#Parameter'.'|'.0.in.'|']", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.in]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.'$openapi#Parameter'.'|'.0.in.'|']", (path ? &lpath_28 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.in]", (path ? &lpath_28 : NULL));
                 return false;
             }
             continue;
@@ -2547,8 +2603,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.description]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.description]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.description]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.description]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2557,11 +2613,11 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may style property
                 // .'$openapi#Parameter'.'|'.0.style
-                res = json_model_17(pval, (path ? &lpath_27 : NULL), rep);
+                res = json_model_17(pval, (path ? &lpath_28 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Style\" [.'$openapi#Parameter'.'|'.0.style]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.style]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Style\" [.'$openapi#Parameter'.'|'.0.style]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.style]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2573,8 +2629,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.explode]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.explode]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.explode]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.explode]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2583,11 +2639,11 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may model property
                 // .'$openapi#Parameter'.'|'.0.model
-                res = json_model_99(pval, (path ? &lpath_27 : NULL), rep);
+                res = json_model_99(pval, (path ? &lpath_28 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.0.model]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.model]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.0.model]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.model]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2602,8 +2658,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.required]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.required]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.required]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.required]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2615,8 +2671,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.deprecated]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.deprecated]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.deprecated]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.deprecated]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2628,8 +2684,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2641,8 +2697,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.allowReserved]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowReserved]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Parameter'.'|'.0.allowReserved]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowReserved]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2658,11 +2714,11 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may examples property
                 // .'$openapi#Parameter'.'|'.0.examples
-                res = _jm_obj_18(pval, (path ? &lpath_27 : NULL), rep);
+                res = _jm_obj_19(pval, (path ? &lpath_28 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Parameter'.'|'.0.examples]", (path ? &lpath_27 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.examples]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Parameter'.'|'.0.examples]", (path ? &lpath_28 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Parameter'.'|'.0.examples]", (path ? &lpath_28 : NULL));
                     return false;
                 }
                 continue;
@@ -2674,7 +2730,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Parameter'.'|'.0]", (path ? &lpath_27 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Parameter'.'|'.0]", (path ? &lpath_28 : NULL));
             return false;
         }
     }
@@ -2704,12 +2760,12 @@ static bool json_model_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (likely(res))
     {
         // .'$openapi#Parameter'.'|'.0
-        res = _jm_obj_17(val, path, rep);
+        res = _jm_obj_18(val, path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Parameter'.'|'.0]", path);
             // .'$openapi#Parameter'.'|'.1
-            res = _jm_obj_15(val, path, rep);
+            res = _jm_obj_16(val, path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Parameter'.'|'.1]", path);
@@ -2758,7 +2814,7 @@ static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#RequestBody'.content
-static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2770,13 +2826,13 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_30 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_31 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#RequestBody'.content.''
-        res = json_model_22(pval, (path ? &lpath_30 : NULL), rep);
+        res = json_model_22(pval, (path ? &lpath_31 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#RequestBody'.content.'']", (path ? &lpath_30 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#RequestBody'.content.'']", (path ? &lpath_31 : NULL));
             return false;
         }
     }
@@ -2797,7 +2853,7 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_29 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_30 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x7470697263736564LL) && jm_str_eq_4(prop + 8, 0x006e6f69)))
         {
             // handle may description property
@@ -2805,8 +2861,8 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#RequestBody'.description]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#RequestBody'.description]", (path ? &lpath_29 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#RequestBody'.description]", (path ? &lpath_30 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#RequestBody'.description]", (path ? &lpath_30 : NULL));
                 return false;
             }
             continue;
@@ -2815,11 +2871,11 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may content property
             // .'$openapi#RequestBody'.content
-            res = _jm_obj_19(pval, (path ? &lpath_29 : NULL), rep);
+            res = _jm_obj_20(pval, (path ? &lpath_30 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#RequestBody'.content]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#RequestBody'.content]", (path ? &lpath_29 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#RequestBody'.content]", (path ? &lpath_30 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#RequestBody'.content]", (path ? &lpath_30 : NULL));
                 return false;
             }
             continue;
@@ -2831,8 +2887,8 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#RequestBody'.required]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#RequestBody'.required]", (path ? &lpath_29 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#RequestBody'.required]", (path ? &lpath_30 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#RequestBody'.required]", (path ? &lpath_30 : NULL));
                 return false;
             }
             continue;
@@ -2843,7 +2899,7 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#RequestBody']", (path ? &lpath_29 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#RequestBody']", (path ? &lpath_30 : NULL));
             return false;
         }
     }
@@ -2851,7 +2907,7 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#MediaType'.examples
-static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2863,19 +2919,19 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_32 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_33 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#MediaType'.examples.''
         // .'$openapi#MediaType'.examples.''.'|'.0
-        res = json_model_27(pval, (path ? &lpath_32 : NULL), rep);
+        res = json_model_27(pval, (path ? &lpath_33 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#MediaType'.examples.''.'|'.0]", (path ? &lpath_32 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#MediaType'.examples.''.'|'.0]", (path ? &lpath_33 : NULL));
             // .'$openapi#MediaType'.examples.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_32 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_33 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#MediaType'.examples.''.'|'.1]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#MediaType'.examples.''.'|'.1]", (path ? &lpath_33 : NULL));
             }
         }
         if (likely(res))
@@ -2884,7 +2940,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#MediaType'.examples.''.'|']", (path ? &lpath_32 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#MediaType'.examples.''.'|']", (path ? &lpath_33 : NULL));
             return false;
         }
     }
@@ -2892,7 +2948,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#MediaType'.encoding
-static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2904,13 +2960,13 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_33 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_34 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#MediaType'.encoding.''
-        res = json_model_23(pval, (path ? &lpath_33 : NULL), rep);
+        res = json_model_23(pval, (path ? &lpath_34 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", (path ? &lpath_33 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", (path ? &lpath_34 : NULL));
             return false;
         }
     }
@@ -2931,7 +2987,7 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_31 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_32 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x00656c706d617865LL)))
         {
             // handle may example property
@@ -2943,11 +2999,11 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may examples property
             // .'$openapi#MediaType'.examples
-            res = _jm_obj_20(pval, (path ? &lpath_31 : NULL), rep);
+            res = _jm_obj_21(pval, (path ? &lpath_32 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#MediaType'.examples]", (path ? &lpath_31 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#MediaType'.examples]", (path ? &lpath_31 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#MediaType'.examples]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#MediaType'.examples]", (path ? &lpath_32 : NULL));
                 return false;
             }
             continue;
@@ -2956,11 +3012,11 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may encoding property
             // .'$openapi#MediaType'.encoding
-            res = _jm_obj_21(pval, (path ? &lpath_31 : NULL), rep);
+            res = _jm_obj_22(pval, (path ? &lpath_32 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#MediaType'.encoding]", (path ? &lpath_31 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#MediaType'.encoding]", (path ? &lpath_31 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#MediaType'.encoding]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#MediaType'.encoding]", (path ? &lpath_32 : NULL));
                 return false;
             }
             continue;
@@ -2969,11 +3025,11 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may model property
             // .'$openapi#MediaType'.model
-            res = json_model_99(pval, (path ? &lpath_31 : NULL), rep);
+            res = json_model_99(pval, (path ? &lpath_32 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", (path ? &lpath_31 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#MediaType'.model]", (path ? &lpath_31 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#MediaType'.model]", (path ? &lpath_32 : NULL));
                 return false;
             }
             continue;
@@ -2984,7 +3040,7 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#MediaType']", (path ? &lpath_31 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#MediaType']", (path ? &lpath_32 : NULL));
             return false;
         }
     }
@@ -2992,7 +3048,7 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#Encoding'.headers
-static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3004,19 +3060,19 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_35 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_36 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Encoding'.headers.''
         // .'$openapi#Encoding'.headers.''.'|'.0
-        res = json_model_30(pval, (path ? &lpath_35 : NULL), rep);
+        res = json_model_30(pval, (path ? &lpath_36 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", (path ? &lpath_35 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", (path ? &lpath_36 : NULL));
             // .'$openapi#Encoding'.headers.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_35 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_36 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", (path ? &lpath_36 : NULL));
             }
         }
         if (likely(res))
@@ -3025,7 +3081,7 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Encoding'.headers.''.'|']", (path ? &lpath_35 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Encoding'.headers.''.'|']", (path ? &lpath_36 : NULL));
             return false;
         }
     }
@@ -3046,7 +3102,7 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_34 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_35 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x54746e65746e6f63LL) && jm_str_eq_4(prop + 8, 0x00657079)))
         {
             // handle may contentType property
@@ -3054,8 +3110,8 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.contentType]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.contentType]", (path ? &lpath_35 : NULL));
                 return false;
             }
             continue;
@@ -3064,11 +3120,11 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may headers property
             // .'$openapi#Encoding'.headers
-            res = _jm_obj_22(pval, (path ? &lpath_34 : NULL), rep);
+            res = _jm_obj_23(pval, (path ? &lpath_35 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Encoding'.headers]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.headers]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Encoding'.headers]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.headers]", (path ? &lpath_35 : NULL));
                 return false;
             }
             continue;
@@ -3077,11 +3133,11 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may style property
             // .'$openapi#Encoding'.style
-            res = json_model_17(pval, (path ? &lpath_34 : NULL), rep);
+            res = json_model_17(pval, (path ? &lpath_35 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Style\" [.'$openapi#Encoding'.style]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.style]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Style\" [.'$openapi#Encoding'.style]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.style]", (path ? &lpath_35 : NULL));
                 return false;
             }
             continue;
@@ -3093,8 +3149,8 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Encoding'.explode]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.explode]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Encoding'.explode]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.explode]", (path ? &lpath_35 : NULL));
                 return false;
             }
             continue;
@@ -3106,8 +3162,8 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Encoding'.allowReserved]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.allowReserved]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Encoding'.allowReserved]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Encoding'.allowReserved]", (path ? &lpath_35 : NULL));
                 return false;
             }
             continue;
@@ -3118,7 +3174,7 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Encoding']", (path ? &lpath_34 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Encoding']", (path ? &lpath_35 : NULL));
             return false;
         }
     }
@@ -3145,21 +3201,21 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_36 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_37 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x00746c7561666564LL)))
         {
             // handle may default property
             // .'$openapi#Responses'.default
             // .'$openapi#Responses'.default.'|'.0
-            res = json_model_25(pval, (path ? &lpath_36 : NULL), rep);
+            res = json_model_25(pval, (path ? &lpath_37 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Response\" [.'$openapi#Responses'.default.'|'.0]", (path ? &lpath_36 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Response\" [.'$openapi#Responses'.default.'|'.0]", (path ? &lpath_37 : NULL));
                 // .'$openapi#Responses'.default.'|'.1
-                res = json_model_32(pval, (path ? &lpath_36 : NULL), rep);
+                res = json_model_32(pval, (path ? &lpath_37 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Responses'.default.'|'.1]", (path ? &lpath_36 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Responses'.default.'|'.1]", (path ? &lpath_37 : NULL));
                 }
             }
             if (likely(res))
@@ -3168,8 +3224,8 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Responses'.default.'|']", (path ? &lpath_36 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Responses'.default]", (path ? &lpath_36 : NULL));
+                if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Responses'.default.'|']", (path ? &lpath_37 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Responses'.default]", (path ? &lpath_37 : NULL));
                 return false;
             }
             continue;
@@ -3179,15 +3235,15 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle 2 re props
             // .'$openapi#Responses'.'/^[1-5](\\d\\d|XX)$/'
             // .'$openapi#Responses'.'/^[1-5](\\d\\d|XX)$/'.'|'.0
-            res = json_model_25(pval, (path ? &lpath_36 : NULL), rep);
+            res = json_model_25(pval, (path ? &lpath_37 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Response\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.0]", (path ? &lpath_36 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Response\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.0]", (path ? &lpath_37 : NULL));
                 // .'$openapi#Responses'.'/^[1-5](\\d\\d|XX)$/'.'|'.1
-                res = json_model_32(pval, (path ? &lpath_36 : NULL), rep);
+                res = json_model_32(pval, (path ? &lpath_37 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.1]", (path ? &lpath_36 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.1]", (path ? &lpath_37 : NULL));
                 }
             }
             if (likely(res))
@@ -3196,7 +3252,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? &lpath_36 : NULL));
+                if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? &lpath_37 : NULL));
                 return false;
             }
         }
@@ -3206,7 +3262,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Responses']", (path ? &lpath_36 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Responses']", (path ? &lpath_37 : NULL));
             return false;
         }
     }
@@ -3214,7 +3270,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#Response'.headers
-static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3226,19 +3282,19 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_38 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_39 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Response'.headers.''
         // .'$openapi#Response'.headers.''.'|'.0
-        res = json_model_30(pval, (path ? &lpath_38 : NULL), rep);
+        res = json_model_30(pval, (path ? &lpath_39 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Header\" [.'$openapi#Response'.headers.''.'|'.0]", (path ? &lpath_38 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Header\" [.'$openapi#Response'.headers.''.'|'.0]", (path ? &lpath_39 : NULL));
             // .'$openapi#Response'.headers.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_38 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_39 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Response'.headers.''.'|'.1]", (path ? &lpath_38 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Response'.headers.''.'|'.1]", (path ? &lpath_39 : NULL));
             }
         }
         if (likely(res))
@@ -3247,7 +3303,7 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Response'.headers.''.'|']", (path ? &lpath_38 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Response'.headers.''.'|']", (path ? &lpath_39 : NULL));
             return false;
         }
     }
@@ -3255,7 +3311,7 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Response'.content
-static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3267,13 +3323,13 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_39 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_40 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Response'.content.''
-        res = json_model_22(pval, (path ? &lpath_39 : NULL), rep);
+        res = json_model_22(pval, (path ? &lpath_40 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#Response'.content.'']", (path ? &lpath_39 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#Response'.content.'']", (path ? &lpath_40 : NULL));
             return false;
         }
     }
@@ -3281,7 +3337,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Response'.links
-static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3293,19 +3349,19 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_40 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_41 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Response'.links.''
         // .'$openapi#Response'.links.''.'|'.0
-        res = json_model_29(pval, (path ? &lpath_40 : NULL), rep);
+        res = json_model_29(pval, (path ? &lpath_41 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Link\" [.'$openapi#Response'.links.''.'|'.0]", (path ? &lpath_40 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Link\" [.'$openapi#Response'.links.''.'|'.0]", (path ? &lpath_41 : NULL));
             // .'$openapi#Response'.links.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_40 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_41 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Response'.links.''.'|'.1]", (path ? &lpath_40 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Response'.links.''.'|'.1]", (path ? &lpath_41 : NULL));
             }
         }
         if (likely(res))
@@ -3314,7 +3370,7 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Response'.links.''.'|']", (path ? &lpath_40 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Response'.links.''.'|']", (path ? &lpath_41 : NULL));
             return false;
         }
     }
@@ -3335,7 +3391,7 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_37 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_38 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x7470697263736564LL) && jm_str_eq_4(prop + 8, 0x006e6f69)))
         {
             // handle may description property
@@ -3343,8 +3399,8 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Response'.description]", (path ? &lpath_37 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.description]", (path ? &lpath_37 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Response'.description]", (path ? &lpath_38 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.description]", (path ? &lpath_38 : NULL));
                 return false;
             }
             continue;
@@ -3353,11 +3409,11 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may headers property
             // .'$openapi#Response'.headers
-            res = _jm_obj_23(pval, (path ? &lpath_37 : NULL), rep);
+            res = _jm_obj_24(pval, (path ? &lpath_38 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Response'.headers]", (path ? &lpath_37 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.headers]", (path ? &lpath_37 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Response'.headers]", (path ? &lpath_38 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.headers]", (path ? &lpath_38 : NULL));
                 return false;
             }
             continue;
@@ -3366,11 +3422,11 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may content property
             // .'$openapi#Response'.content
-            res = _jm_obj_24(pval, (path ? &lpath_37 : NULL), rep);
+            res = _jm_obj_25(pval, (path ? &lpath_38 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Response'.content]", (path ? &lpath_37 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.content]", (path ? &lpath_37 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Response'.content]", (path ? &lpath_38 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.content]", (path ? &lpath_38 : NULL));
                 return false;
             }
             continue;
@@ -3379,11 +3435,11 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may links property
             // .'$openapi#Response'.links
-            res = _jm_obj_25(pval, (path ? &lpath_37 : NULL), rep);
+            res = _jm_obj_26(pval, (path ? &lpath_38 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Response'.links]", (path ? &lpath_37 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.links]", (path ? &lpath_37 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Response'.links]", (path ? &lpath_38 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Response'.links]", (path ? &lpath_38 : NULL));
                 return false;
             }
             continue;
@@ -3394,7 +3450,7 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Response']", (path ? &lpath_37 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Response']", (path ? &lpath_38 : NULL));
             return false;
         }
     }
@@ -3415,21 +3471,21 @@ static bool json_model_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_41 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_check_fun_string(json_model_28, prop, (path ? &lpath_41 : NULL), rep))
+        jm_path_t lpath_42 = (jm_path_t) { prop, 0, path, NULL };
+        if (jm_check_fun_string(json_model_28, prop, (path ? &lpath_42 : NULL), rep))
         {
             // handle 1 key props
             // .'$openapi#Callback'.'$Expression'
             // .'$openapi#Callback'.'$Expression'.'|'.0
-            res = json_model_12(pval, (path ? &lpath_41 : NULL), rep);
+            res = json_model_12(pval, (path ? &lpath_42 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", (path ? &lpath_41 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", (path ? &lpath_42 : NULL));
                 // .'$openapi#Callback'.'$Expression'.'|'.1
-                res = json_model_32(pval, (path ? &lpath_41 : NULL), rep);
+                res = json_model_32(pval, (path ? &lpath_42 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", (path ? &lpath_41 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", (path ? &lpath_42 : NULL));
                 }
             }
             if (likely(res))
@@ -3438,7 +3494,7 @@ static bool json_model_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Callback'.'$Expression'.'|']", (path ? &lpath_41 : NULL));
+                if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Callback'.'$Expression'.'|']", (path ? &lpath_42 : NULL));
                 return false;
             }
         }
@@ -3448,7 +3504,7 @@ static bool json_model_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Callback']", (path ? &lpath_41 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Callback']", (path ? &lpath_42 : NULL));
             return false;
         }
     }
@@ -3469,7 +3525,7 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_42 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_43 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x007972616d6d7573LL)))
         {
             // handle may summary property
@@ -3477,8 +3533,8 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Example'.summary]", (path ? &lpath_42 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Example'.summary]", (path ? &lpath_42 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Example'.summary]", (path ? &lpath_43 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Example'.summary]", (path ? &lpath_43 : NULL));
                 return false;
             }
             continue;
@@ -3490,8 +3546,8 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Example'.description]", (path ? &lpath_42 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Example'.description]", (path ? &lpath_42 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Example'.description]", (path ? &lpath_43 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Example'.description]", (path ? &lpath_43 : NULL));
                 return false;
             }
             continue;
@@ -3510,8 +3566,8 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Example'.externalValue]", (path ? &lpath_42 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Example'.externalValue]", (path ? &lpath_42 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Example'.externalValue]", (path ? &lpath_43 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Example'.externalValue]", (path ? &lpath_43 : NULL));
                 return false;
             }
             continue;
@@ -3522,7 +3578,7 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Example']", (path ? &lpath_42 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Example']", (path ? &lpath_43 : NULL));
             return false;
         }
     }
@@ -3542,7 +3598,7 @@ static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#Link'.'|'.1
-static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -3551,7 +3607,7 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_43 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_44 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x6f6974617265706fLL) && jm_str_eq_4(prop + 8, 0x0064496e)))
         {
             // handle must operationId property
@@ -3560,8 +3616,8 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.1.operationId]", (path ? &lpath_43 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Link'.'|'.1.operationId]", (path ? &lpath_43 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.1.operationId]", (path ? &lpath_44 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Link'.'|'.1.operationId]", (path ? &lpath_44 : NULL));
                 return false;
             }
             continue;
@@ -3573,7 +3629,7 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_object(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.1.parameters]", (path ? &lpath_43 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.1.parameters]", (path ? &lpath_44 : NULL));
                 return false;
             }
             continue;
@@ -3592,8 +3648,8 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.1.description]", (path ? &lpath_43 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.1.description]", (path ? &lpath_43 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.1.description]", (path ? &lpath_44 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.1.description]", (path ? &lpath_44 : NULL));
                 return false;
             }
             continue;
@@ -3602,11 +3658,11 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may server property
             // .'$openapi#Link'.'|'.1.server
-            res = json_model_8(pval, (path ? &lpath_43 : NULL), rep);
+            res = json_model_8(pval, (path ? &lpath_44 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.1.server]", (path ? &lpath_43 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.1.server]", (path ? &lpath_43 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.1.server]", (path ? &lpath_44 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.1.server]", (path ? &lpath_44 : NULL));
                 return false;
             }
             continue;
@@ -3617,7 +3673,7 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Link'.'|'.1]", (path ? &lpath_43 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Link'.'|'.1]", (path ? &lpath_44 : NULL));
             return false;
         }
     }
@@ -3636,7 +3692,7 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Link'.'|'.0
-static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -3645,7 +3701,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_44 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_45 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x6f6974617265706fLL) && jm_str_eq_5(prop + 8, 0x000000006665526eLL)))
         {
             // handle must operationRef property
@@ -3654,8 +3710,8 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.0.operationRef]", (path ? &lpath_44 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Link'.'|'.0.operationRef]", (path ? &lpath_44 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.0.operationRef]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Link'.'|'.0.operationRef]", (path ? &lpath_45 : NULL));
                 return false;
             }
             continue;
@@ -3667,7 +3723,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_object(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.0.parameters]", (path ? &lpath_44 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.0.parameters]", (path ? &lpath_45 : NULL));
                 return false;
             }
             continue;
@@ -3686,8 +3742,8 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.0.description]", (path ? &lpath_44 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.0.description]", (path ? &lpath_44 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Link'.'|'.0.description]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.0.description]", (path ? &lpath_45 : NULL));
                 return false;
             }
             continue;
@@ -3696,11 +3752,11 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may server property
             // .'$openapi#Link'.'|'.0.server
-            res = json_model_8(pval, (path ? &lpath_44 : NULL), rep);
+            res = json_model_8(pval, (path ? &lpath_45 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.0.server]", (path ? &lpath_44 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.0.server]", (path ? &lpath_44 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.0.server]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Link'.'|'.0.server]", (path ? &lpath_45 : NULL));
                 return false;
             }
             continue;
@@ -3711,7 +3767,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Link'.'|'.0]", (path ? &lpath_44 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Link'.'|'.0]", (path ? &lpath_45 : NULL));
             return false;
         }
     }
@@ -3737,12 +3793,12 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (likely(res))
     {
         // .'$openapi#Link'.'|'.0
-        res = _jm_obj_27(val, path, rep);
+        res = _jm_obj_28(val, path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Link'.'|'.0]", path);
             // .'$openapi#Link'.'|'.1
-            res = _jm_obj_26(val, path, rep);
+            res = _jm_obj_27(val, path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Link'.'|'.1]", path);
@@ -3765,7 +3821,7 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#Header'.'|'.1.content
-static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3777,13 +3833,13 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_46 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_47 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Header'.'|'.1.content.''
-        res = json_model_22(pval, (path ? &lpath_46 : NULL), rep);
+        res = json_model_22(pval, (path ? &lpath_47 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.1.content.'']", (path ? &lpath_46 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.1.content.'']", (path ? &lpath_47 : NULL));
             return false;
         }
     }
@@ -3791,7 +3847,7 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Header'.'|'.1
-static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -3799,7 +3855,7 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_45 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_46 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x7470697263736564LL) && jm_str_eq_4(prop + 8, 0x006e6f69)))
         {
             // handle may description property
@@ -3807,8 +3863,8 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Header'.'|'.1.description]", (path ? &lpath_45 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.description]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Header'.'|'.1.description]", (path ? &lpath_46 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.description]", (path ? &lpath_46 : NULL));
                 return false;
             }
             continue;
@@ -3820,8 +3876,8 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.1.required]", (path ? &lpath_45 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.required]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.1.required]", (path ? &lpath_46 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.required]", (path ? &lpath_46 : NULL));
                 return false;
             }
             continue;
@@ -3833,8 +3889,8 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.1.deprecated]", (path ? &lpath_45 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.deprecated]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.1.deprecated]", (path ? &lpath_46 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.deprecated]", (path ? &lpath_46 : NULL));
                 return false;
             }
             continue;
@@ -3846,8 +3902,8 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path ? &lpath_45 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path ? &lpath_46 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path ? &lpath_46 : NULL));
                 return false;
             }
             continue;
@@ -3856,11 +3912,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may content property
             // .'$openapi#Header'.'|'.1.content
-            res = _jm_obj_29(pval, (path ? &lpath_45 : NULL), rep);
+            res = _jm_obj_30(pval, (path ? &lpath_46 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Header'.'|'.1.content]", (path ? &lpath_45 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.content]", (path ? &lpath_45 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Header'.'|'.1.content]", (path ? &lpath_46 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.1.content]", (path ? &lpath_46 : NULL));
                 return false;
             }
             continue;
@@ -3871,7 +3927,7 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Header'.'|'.1]", (path ? &lpath_45 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Header'.'|'.1]", (path ? &lpath_46 : NULL));
             return false;
         }
     }
@@ -3879,7 +3935,7 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Header'.'|'.0.examples
-static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3891,19 +3947,19 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_48 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_49 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#Header'.'|'.0.examples.''
         // .'$openapi#Header'.'|'.0.examples.''.'|'.0
-        res = json_model_27(pval, (path ? &lpath_48 : NULL), rep);
+        res = json_model_27(pval, (path ? &lpath_49 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#Header'.'|'.0.examples.''.'|'.0]", (path ? &lpath_48 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Example\" [.'$openapi#Header'.'|'.0.examples.''.'|'.0]", (path ? &lpath_49 : NULL));
             // .'$openapi#Header'.'|'.0.examples.''.'|'.1
-            res = json_model_32(pval, (path ? &lpath_48 : NULL), rep);
+            res = json_model_32(pval, (path ? &lpath_49 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Header'.'|'.0.examples.''.'|'.1]", (path ? &lpath_48 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Reference\" [.'$openapi#Header'.'|'.0.examples.''.'|'.1]", (path ? &lpath_49 : NULL));
             }
         }
         if (likely(res))
@@ -3912,7 +3968,7 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Header'.'|'.0.examples.''.'|']", (path ? &lpath_48 : NULL));
+            if (rep) jm_report_add_entry(rep, "no model matched [.'$openapi#Header'.'|'.0.examples.''.'|']", (path ? &lpath_49 : NULL));
             return false;
         }
     }
@@ -3920,7 +3976,7 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#Header'.'|'.0
-static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -3928,7 +3984,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_47 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_48 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_5 = *((uint32_t *) (prop));
         if (hash_5 <= 0x6c797473)
         {
@@ -3939,8 +3995,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Header'.'|'.0.description]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.description]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Header'.'|'.0.description]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.description]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -3949,11 +4005,11 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may style property
                 // .'$openapi#Header'.'|'.0.style
-                res = json_model_17(pval, (path ? &lpath_47 : NULL), rep);
+                res = json_model_17(pval, (path ? &lpath_48 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Style\" [.'$openapi#Header'.'|'.0.style]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.style]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Style\" [.'$openapi#Header'.'|'.0.style]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.style]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -3965,8 +4021,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.explode]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.explode]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.explode]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.explode]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -3975,11 +4031,11 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may model property
                 // .'$openapi#Header'.'|'.0.model
-                res = json_model_99(pval, (path ? &lpath_47 : NULL), rep);
+                res = json_model_99(pval, (path ? &lpath_48 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.0.model]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.model]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.0.model]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.model]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -3994,8 +4050,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.required]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.required]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.required]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.required]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -4007,8 +4063,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.deprecated]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.deprecated]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.deprecated]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.deprecated]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -4020,8 +4076,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -4033,8 +4089,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.allowReserved]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.allowReserved]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#Header'.'|'.0.allowReserved]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.allowReserved]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -4050,11 +4106,11 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may examples property
                 // .'$openapi#Header'.'|'.0.examples
-                res = _jm_obj_31(pval, (path ? &lpath_47 : NULL), rep);
+                res = _jm_obj_32(pval, (path ? &lpath_48 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Header'.'|'.0.examples]", (path ? &lpath_47 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.examples]", (path ? &lpath_47 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Header'.'|'.0.examples]", (path ? &lpath_48 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Header'.'|'.0.examples]", (path ? &lpath_48 : NULL));
                     return false;
                 }
                 continue;
@@ -4066,7 +4122,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Header'.'|'.0]", (path ? &lpath_47 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Header'.'|'.0]", (path ? &lpath_48 : NULL));
             return false;
         }
     }
@@ -4082,12 +4138,12 @@ static bool json_model_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (likely(res))
     {
         // .'$openapi#Header'.'|'.0
-        res = _jm_obj_30(val, path, rep);
+        res = _jm_obj_31(val, path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Header'.'|'.0]", path);
             // .'$openapi#Header'.'|'.1
-            res = _jm_obj_28(val, path, rep);
+            res = _jm_obj_29(val, path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#Header'.'|'.1]", path);
@@ -4124,7 +4180,7 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_49 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_50 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
         {
             // handle must name property
@@ -4133,8 +4189,8 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Tag'.name]", (path ? &lpath_49 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Tag'.name]", (path ? &lpath_49 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Tag'.name]", (path ? &lpath_50 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Tag'.name]", (path ? &lpath_50 : NULL));
                 return false;
             }
             continue;
@@ -4146,8 +4202,8 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Tag'.description]", (path ? &lpath_49 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Tag'.description]", (path ? &lpath_49 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Tag'.description]", (path ? &lpath_50 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Tag'.description]", (path ? &lpath_50 : NULL));
                 return false;
             }
             continue;
@@ -4156,11 +4212,11 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may externalDocs property
             // .'$openapi#Tag'.externalDocs
-            res = json_model_14(pval, (path ? &lpath_49 : NULL), rep);
+            res = json_model_14(pval, (path ? &lpath_50 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", (path ? &lpath_49 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Tag'.externalDocs]", (path ? &lpath_49 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", (path ? &lpath_50 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Tag'.externalDocs]", (path ? &lpath_50 : NULL));
                 return false;
             }
             continue;
@@ -4171,7 +4227,7 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Tag']", (path ? &lpath_49 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Tag']", (path ? &lpath_50 : NULL));
             return false;
         }
     }
@@ -4204,7 +4260,7 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_50 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_51 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_5(prop, 0x0000000066657224LL))
         {
             // handle must $ref property
@@ -4213,8 +4269,8 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Reference'.'$ref']", (path ? &lpath_50 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Reference'.'$ref']", (path ? &lpath_50 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Reference'.'$ref']", (path ? &lpath_51 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#Reference'.'$ref']", (path ? &lpath_51 : NULL));
                 return false;
             }
             continue;
@@ -4226,8 +4282,8 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Reference'.summary]", (path ? &lpath_50 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Reference'.summary]", (path ? &lpath_50 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Reference'.summary]", (path ? &lpath_51 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Reference'.summary]", (path ? &lpath_51 : NULL));
                 return false;
             }
             continue;
@@ -4239,13 +4295,13 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Reference'.description]", (path ? &lpath_50 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Reference'.description]", (path ? &lpath_50 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#Reference'.description]", (path ? &lpath_51 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#Reference'.description]", (path ? &lpath_51 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Reference']", (path ? &lpath_50 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#Reference']", (path ? &lpath_51 : NULL));
         return false;
     }
     if (unlikely(must_count != 1))
@@ -4272,7 +4328,7 @@ static INLINE bool _jm_cst_3_str_test(const char *s)
 }
 
 // object .'$openapi#SecurityScheme'.'|'.0
-static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4285,7 +4341,7 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_51 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_52 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -4294,8 +4350,8 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000079654b697061LL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? &lpath_51 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? &lpath_51 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? &lpath_52 : NULL));
                 return false;
             }
             continue;
@@ -4308,8 +4364,8 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? &lpath_51 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? &lpath_51 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? &lpath_52 : NULL));
                 return false;
             }
             continue;
@@ -4322,8 +4378,8 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_3_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", (path ? &lpath_51 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", (path ? &lpath_51 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", (path ? &lpath_52 : NULL));
                 return false;
             }
             continue;
@@ -4335,13 +4391,13 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? &lpath_51 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? &lpath_51 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? &lpath_52 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", (path ? &lpath_51 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", (path ? &lpath_52 : NULL));
         return false;
     }
     if (unlikely(must_count != 3))
@@ -4373,7 +4429,7 @@ static bool _jm_re_3(const char *s, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#SecurityScheme'.'|'.1
-static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4386,7 +4442,7 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_52 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_53 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -4395,8 +4451,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000070747468LL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? &lpath_52 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? &lpath_53 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? &lpath_53 : NULL));
                 return false;
             }
             continue;
@@ -4407,11 +4463,11 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.1.scheme
             // "/bearer/i"
-            res = json_is_string(pval) && _jm_re_3(json_string_value(pval), (path ? &lpath_52 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_3(json_string_value(pval), (path ? &lpath_53 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? &lpath_52 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? &lpath_53 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? &lpath_53 : NULL));
                 return false;
             }
             continue;
@@ -4423,8 +4479,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? &lpath_52 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? &lpath_53 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? &lpath_53 : NULL));
                 return false;
             }
             continue;
@@ -4436,13 +4492,13 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? &lpath_52 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? &lpath_52 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? &lpath_53 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? &lpath_53 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", (path ? &lpath_52 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", (path ? &lpath_53 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -4464,7 +4520,7 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#SecurityScheme'.'|'.2
-static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4477,7 +4533,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_53 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_54 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -4486,8 +4542,8 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000070747468LL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? &lpath_53 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? &lpath_53 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? &lpath_54 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? &lpath_54 : NULL));
                 return false;
             }
             continue;
@@ -4500,8 +4556,8 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? &lpath_53 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? &lpath_53 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? &lpath_54 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? &lpath_54 : NULL));
                 return false;
             }
             continue;
@@ -4513,13 +4569,13 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? &lpath_53 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? &lpath_53 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? &lpath_54 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? &lpath_54 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", (path ? &lpath_53 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", (path ? &lpath_54 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -4541,7 +4597,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#SecurityScheme'.'|'.3
-static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4554,7 +4610,7 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_54 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_55 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -4563,8 +4619,8 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000032687475616fLL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? &lpath_54 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? &lpath_54 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? &lpath_55 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? &lpath_55 : NULL));
                 return false;
             }
             continue;
@@ -4574,11 +4630,11 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must flows property
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.3.flows
-            res = json_model_43(pval, (path ? &lpath_54 : NULL), rep);
+            res = json_model_43(pval, (path ? &lpath_55 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.3.flows]", (path ? &lpath_54 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.flows]", (path ? &lpath_54 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.3.flows]", (path ? &lpath_55 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.flows]", (path ? &lpath_55 : NULL));
                 return false;
             }
             continue;
@@ -4590,13 +4646,13 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? &lpath_54 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? &lpath_54 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? &lpath_55 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? &lpath_55 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", (path ? &lpath_54 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", (path ? &lpath_55 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -4618,7 +4674,7 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#SecurityScheme'.'|'.4
-static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4631,7 +4687,7 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_55 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_56 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -4641,8 +4697,8 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x6f4364496e65706fLL) && jm_str_eq_6(sval_0 + 8, 0x0000007463656e6eLL));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? &lpath_55 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? &lpath_55 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? &lpath_56 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? &lpath_56 : NULL));
                 return false;
             }
             continue;
@@ -4652,11 +4708,11 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must openIdConnectUrl property
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_55 : NULL), rep);
+            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_56 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path ? &lpath_55 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path ? &lpath_55 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path ? &lpath_56 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path ? &lpath_56 : NULL));
                 return false;
             }
             continue;
@@ -4668,13 +4724,13 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? &lpath_55 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? &lpath_55 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? &lpath_56 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? &lpath_56 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", (path ? &lpath_55 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", (path ? &lpath_56 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -4696,7 +4752,7 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#SecurityScheme'.'|'.5
-static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_38(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4708,7 +4764,7 @@ static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_56 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_57 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_8(prop, 0x7470697263736564LL) && jm_str_eq_4(prop + 8, 0x006e6f69))
         {
             // handle may description property
@@ -4716,8 +4772,8 @@ static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? &lpath_56 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? &lpath_56 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? &lpath_57 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? &lpath_57 : NULL));
                 return false;
             }
             continue;
@@ -4728,7 +4784,7 @@ static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", (path ? &lpath_56 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", (path ? &lpath_57 : NULL));
             return false;
         }
     }
@@ -4774,12 +4830,12 @@ static bool json_model_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (! res)
     {
         // .'$openapi#SecurityScheme'.'|'.5
-        res = _jm_obj_37(val, path, rep);
+        res = _jm_obj_38(val, path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#SecurityScheme'.'|'.5]", path);
             // .'$openapi#SecurityScheme'.'|'.2
-            res = _jm_obj_34(val, path, rep);
+            res = _jm_obj_35(val, path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#SecurityScheme'.'|'.2]", path);
@@ -4803,16 +4859,16 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_57 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_58 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x746963696c706d69LL) && jm_str_eq_0(prop + 8)))
         {
             // handle may implicit property
             // .'$openapi#OAuthFlows'.implicit
-            res = json_model_44(pval, (path ? &lpath_57 : NULL), rep);
+            res = json_model_44(pval, (path ? &lpath_58 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.implicit]", (path ? &lpath_57 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", (path ? &lpath_57 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.implicit]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", (path ? &lpath_58 : NULL));
                 return false;
             }
             continue;
@@ -4821,11 +4877,11 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may password property
             // .'$openapi#OAuthFlows'.password
-            res = json_model_44(pval, (path ? &lpath_57 : NULL), rep);
+            res = json_model_44(pval, (path ? &lpath_58 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.password]", (path ? &lpath_57 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.password]", (path ? &lpath_57 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.password]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.password]", (path ? &lpath_58 : NULL));
                 return false;
             }
             continue;
@@ -4834,11 +4890,11 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may clientCredentials property
             // .'$openapi#OAuthFlows'.clientCredentials
-            res = json_model_44(pval, (path ? &lpath_57 : NULL), rep);
+            res = json_model_44(pval, (path ? &lpath_58 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.clientCredentials]", (path ? &lpath_57 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", (path ? &lpath_57 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.clientCredentials]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", (path ? &lpath_58 : NULL));
                 return false;
             }
             continue;
@@ -4847,11 +4903,11 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may authorizationCode property
             // .'$openapi#OAuthFlows'.authorizationCode
-            res = json_model_44(pval, (path ? &lpath_57 : NULL), rep);
+            res = json_model_44(pval, (path ? &lpath_58 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.authorizationCode]", (path ? &lpath_57 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", (path ? &lpath_57 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.authorizationCode]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", (path ? &lpath_58 : NULL));
                 return false;
             }
             continue;
@@ -4862,7 +4918,7 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#OAuthFlows']", (path ? &lpath_57 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#OAuthFlows']", (path ? &lpath_58 : NULL));
             return false;
         }
     }
@@ -4870,7 +4926,7 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#OAuthFlow'.scopes
-static INLINE bool _jm_obj_38(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4882,13 +4938,13 @@ static INLINE bool _jm_obj_38(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_59 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_60 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#OAuthFlow'.scopes.''
         res = json_is_string(pval);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#OAuthFlow'.scopes.'']", (path ? &lpath_59 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#OAuthFlow'.scopes.'']", (path ? &lpath_60 : NULL));
             return false;
         }
     }
@@ -4910,17 +4966,17 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_58 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_59 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x7a69726f68747561LL) && jm_str_eq_8(prop + 8, 0x6c72556e6f697461LL) && jm_str_eq_0(prop + 16)))
         {
             // handle must authorizationUrl property
             must_count += 1;
             // .'$openapi#OAuthFlow'.authorizationUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_58 : NULL), rep);
+            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_59 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.authorizationUrl]", (path ? &lpath_58 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#OAuthFlow'.authorizationUrl]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.authorizationUrl]", (path ? &lpath_59 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#OAuthFlow'.authorizationUrl]", (path ? &lpath_59 : NULL));
                 return false;
             }
             continue;
@@ -4930,11 +4986,11 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must tokenUrl property
             must_count += 1;
             // .'$openapi#OAuthFlow'.tokenUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_58 : NULL), rep);
+            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_59 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.tokenUrl]", (path ? &lpath_58 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#OAuthFlow'.tokenUrl]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.tokenUrl]", (path ? &lpath_59 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#OAuthFlow'.tokenUrl]", (path ? &lpath_59 : NULL));
                 return false;
             }
             continue;
@@ -4944,11 +5000,11 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must scopes property
             must_count += 1;
             // .'$openapi#OAuthFlow'.scopes
-            res = _jm_obj_38(pval, (path ? &lpath_58 : NULL), rep);
+            res = _jm_obj_39(pval, (path ? &lpath_59 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#OAuthFlow'.scopes]", (path ? &lpath_58 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#OAuthFlow'.scopes]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#OAuthFlow'.scopes]", (path ? &lpath_59 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#OAuthFlow'.scopes]", (path ? &lpath_59 : NULL));
                 return false;
             }
             continue;
@@ -4957,11 +5013,11 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may refreshUrl property
             // .'$openapi#OAuthFlow'.refreshUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_58 : NULL), rep);
+            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_59 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.refreshUrl]", (path ? &lpath_58 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlow'.refreshUrl]", (path ? &lpath_58 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.refreshUrl]", (path ? &lpath_59 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#OAuthFlow'.refreshUrl]", (path ? &lpath_59 : NULL));
                 return false;
             }
             continue;
@@ -4972,7 +5028,7 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#OAuthFlow']", (path ? &lpath_58 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#OAuthFlow']", (path ? &lpath_59 : NULL));
             return false;
         }
     }
@@ -5012,7 +5068,7 @@ static bool json_model_45(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_60 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_61 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$openapi#SecurityRequirement'.''
         res = json_is_array(pval);
@@ -5022,19 +5078,19 @@ static bool json_model_45(const json_t *val, jm_path_t *path, jm_report_t *rep)
             json_t *arr_10_item;
             json_array_foreach(pval, arr_10_idx, arr_10_item)
             {
-                jm_path_t arr_10_lpath = (jm_path_t) { NULL, arr_10_idx, (path ? &lpath_60 : NULL), NULL };
+                jm_path_t arr_10_lpath = (jm_path_t) { NULL, arr_10_idx, (path ? &lpath_61 : NULL), NULL };
                 // .'$openapi#SecurityRequirement'.''.0
                 res = json_is_string(arr_10_item);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", ((path ? &lpath_60 : NULL) ? &arr_10_lpath : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", ((path ? &lpath_61 : NULL) ? &arr_10_lpath : NULL));
                     break;
                 }
             }
         }
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#SecurityRequirement'.'']", (path ? &lpath_60 : NULL));
+            if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#SecurityRequirement'.'']", (path ? &lpath_61 : NULL));
             return false;
         }
     }
@@ -5161,7 +5217,7 @@ static bool _jm_re_4(const char *s, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#model#Element'.'|'.5
-static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -5169,7 +5225,7 @@ static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_61 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_62 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_2(prop, 0x00000023)))
         {
             // handle may # property
@@ -5177,20 +5233,20 @@ static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", (path ? &lpath_61 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", (path ? &lpath_61 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", (path ? &lpath_62 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", (path ? &lpath_62 : NULL));
                 return false;
             }
             continue;
         }
-        if (jm_check_fun_string(json_model_91, prop, (path ? &lpath_61 : NULL), rep))
+        if (jm_check_fun_string(json_model_91, prop, (path ? &lpath_62 : NULL), rep))
         {
             // handle 1 key props
             // .'$openapi#model#Element'.'|'.5.'$Prop'
-            res = json_model_99(pval, (path ? &lpath_61 : NULL), rep);
+            res = json_model_99(pval, (path ? &lpath_62 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", (path ? &lpath_61 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", (path ? &lpath_62 : NULL));
                 return false;
             }
         }
@@ -5200,7 +5256,7 @@ static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.5]", (path ? &lpath_61 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.5]", (path ? &lpath_62 : NULL));
             return false;
         }
     }
@@ -5208,7 +5264,7 @@ static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#model#Element'.'|'.4
-static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -5217,7 +5273,7 @@ static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_62 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_63 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_2(prop, 0x0000002b))
         {
             // handle must + property
@@ -5230,20 +5286,20 @@ static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *r
                 json_t *arr_12_item;
                 json_array_foreach(pval, arr_12_idx, arr_12_item)
                 {
-                    jm_path_t arr_12_lpath = (jm_path_t) { NULL, arr_12_idx, (path ? &lpath_62 : NULL), NULL };
+                    jm_path_t arr_12_lpath = (jm_path_t) { NULL, arr_12_idx, (path ? &lpath_63 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.4.'+'.0
-                    res = json_model_83(arr_12_item, ((path ? &lpath_62 : NULL) ? &arr_12_lpath : NULL), rep);
+                    res = json_model_83(arr_12_item, ((path ? &lpath_63 : NULL) ? &arr_12_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", ((path ? &lpath_62 : NULL) ? &arr_12_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", ((path ? &lpath_63 : NULL) ? &arr_12_lpath : NULL));
                         break;
                     }
                 }
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", (path ? &lpath_62 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", (path ? &lpath_62 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", (path ? &lpath_63 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", (path ? &lpath_63 : NULL));
                 return false;
             }
             continue;
@@ -5255,8 +5311,8 @@ static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", (path ? &lpath_62 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", (path ? &lpath_62 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", (path ? &lpath_63 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", (path ? &lpath_63 : NULL));
                 return false;
             }
             continue;
@@ -5267,7 +5323,7 @@ static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.4]", (path ? &lpath_62 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.4]", (path ? &lpath_63 : NULL));
             return false;
         }
     }
@@ -5286,7 +5342,7 @@ static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#model#Element'.'|'.3
-static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -5295,7 +5351,7 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_63 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_64 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_2(prop, 0x0000005e))
         {
             // handle must ^ property
@@ -5308,20 +5364,20 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
                 json_t *arr_13_item;
                 json_array_foreach(pval, arr_13_idx, arr_13_item)
                 {
-                    jm_path_t arr_13_lpath = (jm_path_t) { NULL, arr_13_idx, (path ? &lpath_63 : NULL), NULL };
+                    jm_path_t arr_13_lpath = (jm_path_t) { NULL, arr_13_idx, (path ? &lpath_64 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.3.'^'.0
-                    res = json_model_83(arr_13_item, ((path ? &lpath_63 : NULL) ? &arr_13_lpath : NULL), rep);
+                    res = json_model_83(arr_13_item, ((path ? &lpath_64 : NULL) ? &arr_13_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", ((path ? &lpath_63 : NULL) ? &arr_13_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", ((path ? &lpath_64 : NULL) ? &arr_13_lpath : NULL));
                         break;
                     }
                 }
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", (path ? &lpath_63 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", (path ? &lpath_63 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", (path ? &lpath_64 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", (path ? &lpath_64 : NULL));
                 return false;
             }
             continue;
@@ -5333,8 +5389,8 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", (path ? &lpath_63 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", (path ? &lpath_63 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", (path ? &lpath_64 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", (path ? &lpath_64 : NULL));
                 return false;
             }
             continue;
@@ -5345,7 +5401,7 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.3]", (path ? &lpath_63 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.3]", (path ? &lpath_64 : NULL));
             return false;
         }
     }
@@ -5364,7 +5420,7 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#model#Element'.'|'.2
-static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -5373,7 +5429,7 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_64 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_65 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_2(prop, 0x00000026))
         {
             // handle must & property
@@ -5386,20 +5442,20 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
                 json_t *arr_14_item;
                 json_array_foreach(pval, arr_14_idx, arr_14_item)
                 {
-                    jm_path_t arr_14_lpath = (jm_path_t) { NULL, arr_14_idx, (path ? &lpath_64 : NULL), NULL };
+                    jm_path_t arr_14_lpath = (jm_path_t) { NULL, arr_14_idx, (path ? &lpath_65 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.2.'&'.0
-                    res = json_model_83(arr_14_item, ((path ? &lpath_64 : NULL) ? &arr_14_lpath : NULL), rep);
+                    res = json_model_83(arr_14_item, ((path ? &lpath_65 : NULL) ? &arr_14_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", ((path ? &lpath_64 : NULL) ? &arr_14_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", ((path ? &lpath_65 : NULL) ? &arr_14_lpath : NULL));
                         break;
                     }
                 }
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", (path ? &lpath_64 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", (path ? &lpath_64 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", (path ? &lpath_65 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", (path ? &lpath_65 : NULL));
                 return false;
             }
             continue;
@@ -5411,8 +5467,8 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", (path ? &lpath_64 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", (path ? &lpath_64 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", (path ? &lpath_65 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", (path ? &lpath_65 : NULL));
                 return false;
             }
             continue;
@@ -5423,7 +5479,7 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.2]", (path ? &lpath_64 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.2]", (path ? &lpath_65 : NULL));
             return false;
         }
     }
@@ -5442,7 +5498,7 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .'$openapi#model#Element'.'|'.1
-static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -5451,7 +5507,7 @@ static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_65 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_66 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_2(prop, 0x0000007c))
         {
             // handle must | property
@@ -5464,20 +5520,20 @@ static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *r
                 json_t *arr_15_item;
                 json_array_foreach(pval, arr_15_idx, arr_15_item)
                 {
-                    jm_path_t arr_15_lpath = (jm_path_t) { NULL, arr_15_idx, (path ? &lpath_65 : NULL), NULL };
+                    jm_path_t arr_15_lpath = (jm_path_t) { NULL, arr_15_idx, (path ? &lpath_66 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.1.'|'.0
-                    res = json_model_83(arr_15_item, ((path ? &lpath_65 : NULL) ? &arr_15_lpath : NULL), rep);
+                    res = json_model_83(arr_15_item, ((path ? &lpath_66 : NULL) ? &arr_15_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", ((path ? &lpath_65 : NULL) ? &arr_15_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", ((path ? &lpath_66 : NULL) ? &arr_15_lpath : NULL));
                         break;
                     }
                 }
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", (path ? &lpath_65 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", (path ? &lpath_65 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", (path ? &lpath_66 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", (path ? &lpath_66 : NULL));
                 return false;
             }
             continue;
@@ -5489,8 +5545,8 @@ static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", (path ? &lpath_65 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", (path ? &lpath_65 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", (path ? &lpath_66 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", (path ? &lpath_66 : NULL));
                 return false;
             }
             continue;
@@ -5501,7 +5557,7 @@ static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *r
             res = true;
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.1]", (path ? &lpath_65 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.1]", (path ? &lpath_66 : NULL));
             return false;
         }
     }
@@ -5536,7 +5592,7 @@ static INLINE bool _jm_re_6(const char *s, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$openapi#model#Element'.'|'.0
-static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_45(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -5545,17 +5601,17 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_66 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_67 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_2(prop, 0x00000040)))
         {
             // handle must @ property
             must_count += 1;
             // .'$openapi#model#Element'.'|'.0.'@'
-            res = json_model_99(pval, (path ? &lpath_66 : NULL), rep);
+            res = json_model_99(pval, (path ? &lpath_67 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", (path ? &lpath_66 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", (path ? &lpath_66 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", (path ? &lpath_67 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", (path ? &lpath_67 : NULL));
                 return false;
             }
             continue;
@@ -5567,8 +5623,8 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", (path ? &lpath_66 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", (path ? &lpath_66 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", (path ? &lpath_67 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", (path ? &lpath_67 : NULL));
                 return false;
             }
             continue;
@@ -5580,8 +5636,8 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#model#Element'.'|'.0.'!']", (path ? &lpath_66 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", (path ? &lpath_66 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$openapi#model#Element'.'|'.0.'!']", (path ? &lpath_67 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", (path ? &lpath_67 : NULL));
                 return false;
             }
             continue;
@@ -5594,10 +5650,10 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
-            res = json_model_77(pval, (path ? &lpath_66 : NULL), rep);
+            res = json_model_77(pval, (path ? &lpath_67 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", (path ? &lpath_66 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", (path ? &lpath_67 : NULL));
                 return false;
             }
         }
@@ -5605,16 +5661,16 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
-            res = json_model_78(pval, (path ? &lpath_66 : NULL), rep);
+            res = json_model_78(pval, (path ? &lpath_67 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", (path ? &lpath_66 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", (path ? &lpath_67 : NULL));
                 return false;
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.0]", (path ? &lpath_66 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.'$openapi#model#Element'.'|'.0]", (path ? &lpath_67 : NULL));
             return false;
         }
     }
@@ -5640,32 +5696,32 @@ static bool json_model_94(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (likely(res))
     {
         // .'$openapi#model#Element'.'|'.0
-        res = _jm_obj_44(val, path, rep);
+        res = _jm_obj_45(val, path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#model#Element'.'|'.0]", path);
             // .'$openapi#model#Element'.'|'.1
-            res = _jm_obj_43(val, path, rep);
+            res = _jm_obj_44(val, path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#model#Element'.'|'.1]", path);
                 // .'$openapi#model#Element'.'|'.2
-                res = _jm_obj_42(val, path, rep);
+                res = _jm_obj_43(val, path, rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#model#Element'.'|'.2]", path);
                     // .'$openapi#model#Element'.'|'.3
-                    res = _jm_obj_41(val, path, rep);
+                    res = _jm_obj_42(val, path, rep);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#model#Element'.'|'.3]", path);
                         // .'$openapi#model#Element'.'|'.4
-                        res = _jm_obj_40(val, path, rep);
+                        res = _jm_obj_41(val, path, rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#model#Element'.'|'.4]", path);
                             // .'$openapi#model#Element'.'|'.5
-                            res = _jm_obj_39(val, path, rep);
+                            res = _jm_obj_40(val, path, rep);
                             if (unlikely(! res))
                             {
                                 if (rep) jm_report_add_entry(rep, "unexpected element [.'$openapi#model#Element'.'|'.5]", path);
@@ -6331,10 +6387,10 @@ const char *check_model_init(void)
         if (cre2_error_code(_jm_re_3_re2))
             return cre2_error_string(_jm_re_3_re2);
         _jm_re_3_nn = cre2_num_capturing_groups(_jm_re_3_re2) + 1;
-        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 7, { .s = "apiKey" } }, _jm_obj_32 };
-        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 5, { .s = "http" } }, _jm_obj_33 };
-        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 7, { .s = "oauth2" } }, _jm_obj_35 };
-        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 14, { .s = "openIdConnect" } }, _jm_obj_36 };
+        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 7, { .s = "apiKey" } }, _jm_obj_33 };
+        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 5, { .s = "http" } }, _jm_obj_34 };
+        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 7, { .s = "oauth2" } }, _jm_obj_36 };
+        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 14, { .s = "openIdConnect" } }, _jm_obj_37 };
         jm_sort_constmap(_jm_map_0_tab, 4);
         const char * _jm_re_4_rx = "(?s)^#.";
         _jm_re_4_re2 = cre2_new(_jm_re_4_rx, strlen(_jm_re_4_rx), NULL);

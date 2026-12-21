@@ -545,7 +545,7 @@ public class openapi_311_models extends ModelChecker
         return _jm_re_1_pat.matcher(val).find();
     }
 
-    // object .'$openapi#License'.'|'.1
+    // object .'$openapi#License'.'|'.2
     public boolean _jm_obj_1(Object val, Path path, Report rep)
     {
         // value known to be an object
@@ -561,12 +561,62 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle must name property
                 must_count += 1;
+                // .'$openapi#License'.'|'.2.name
+                res = json.isString(pval);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#License'.'|'.2.name]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.2.name]", (path != null ? lpath_4 : null));
+                    return false;
+                }
+                continue;
+            }
+            if (_jm_re_1(prop, path, rep))
+                // handle 1 re props
+                // .'$openapi#License'.'|'.2.'/^x\\-.*$/'
+                res = true;
+            else
+            {
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#License'.'|'.2]", (path != null ? lpath_4 : null));
+                return false;
+            }
+        }
+        if (must_count != 1)
+        {
+            if (rep != null)
+            {
+                if (! json.objectHasProp(val, "name"))
+                {
+                    if (rep != null) rep.addEntry("missing mandatory prop <name> [.'$openapi#License'.'|'.2]", path);
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    // object .'$openapi#License'.'|'.1
+    public boolean _jm_obj_2(Object val, Path path, Report rep)
+    {
+        // value known to be an object
+        boolean res;
+        long must_count = 0;
+        Iterator<String> prop_loop = json.objectIterator(val);
+        while (prop_loop.hasNext())
+        {
+            String prop = prop_loop.next();
+            Object pval = json.objectValue(val, prop);
+            Path lpath_5 = new Path(prop, path);
+            if (prop.compareTo("name") == 0)
+            {
+                // handle must name property
+                must_count += 1;
                 // .'$openapi#License'.'|'.1.name
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#License'.'|'.1.name]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.1.name]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#License'.'|'.1.name]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.1.name]", (path != null ? lpath_5 : null));
                     return false;
                 }
                 continue;
@@ -579,8 +629,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && rt.is_valid_url(json.asString(pval));
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#License'.'|'.1.url]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.1.url]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#License'.'|'.1.url]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.1.url]", (path != null ? lpath_5 : null));
                     return false;
                 }
                 continue;
@@ -591,7 +641,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#License'.'|'.1]", (path != null ? lpath_4 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#License'.'|'.1]", (path != null ? lpath_5 : null));
                 return false;
             }
         }
@@ -614,7 +664,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#License'.'|'.0
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
+    public boolean _jm_obj_3(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -624,7 +674,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_5 = new Path(prop, path);
+            Path lpath_6 = new Path(prop, path);
             if (prop.compareTo("name") == 0)
             {
                 // handle must name property
@@ -633,8 +683,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#License'.'|'.0.name]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.0.name]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#License'.'|'.0.name]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.0.name]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -647,8 +697,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#License'.'|'.0.identifier]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.0.identifier]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#License'.'|'.0.identifier]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#License'.'|'.0.identifier]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -659,7 +709,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#License'.'|'.0]", (path != null ? lpath_5 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#License'.'|'.0]", (path != null ? lpath_6 : null));
                 return false;
             }
         }
@@ -689,15 +739,21 @@ public class openapi_311_models extends ModelChecker
         if (res)
         {
             // .'$openapi#License'.'|'.0
-            res = _jm_obj_2(val, path, rep);
+            res = _jm_obj_3(val, path, rep);
             if (! res)
             {
                 if (rep != null) rep.addEntry("unexpected element [.'$openapi#License'.'|'.0]", path);
                 // .'$openapi#License'.'|'.1
-                res = _jm_obj_1(val, path, rep);
+                res = _jm_obj_2(val, path, rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.'$openapi#License'.'|'.1]", path);
+                    // .'$openapi#License'.'|'.2
+                    res = _jm_obj_1(val, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected element [.'$openapi#License'.'|'.2]", path);
+                    }
                 }
             }
             if (res)
@@ -717,7 +773,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Server'.variables
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
+    public boolean _jm_obj_4(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -730,13 +786,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_7 = new Path(prop, path);
+            Path lpath_8 = new Path(prop, path);
             // handle other props
             // .'$openapi#Server'.variables.''
-            res = json_model_9(pval, (path != null ? lpath_7 : null), rep);
+            res = json_model_9(pval, (path != null ? lpath_8 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$ServerVariable\" [.'$openapi#Server'.variables.'']", (path != null ? lpath_7 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$ServerVariable\" [.'$openapi#Server'.variables.'']", (path != null ? lpath_8 : null));
                 return false;
             }
         }
@@ -759,7 +815,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_6 = new Path(prop, path);
+            Path lpath_7 = new Path(prop, path);
             if (prop.compareTo("url") == 0)
             {
                 // handle must url property
@@ -768,8 +824,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && rt.is_valid_url(json.asString(pval));
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#Server'.url]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Server'.url]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#Server'.url]", (path != null ? lpath_7 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Server'.url]", (path != null ? lpath_7 : null));
                     return false;
                 }
                 continue;
@@ -781,8 +837,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Server'.description]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Server'.description]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Server'.description]", (path != null ? lpath_7 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Server'.description]", (path != null ? lpath_7 : null));
                     return false;
                 }
                 continue;
@@ -791,11 +847,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may variables property
                 // .'$openapi#Server'.variables
-                res = _jm_obj_3(pval, (path != null ? lpath_6 : null), rep);
+                res = _jm_obj_4(pval, (path != null ? lpath_7 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Server'.variables]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Server'.variables]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Server'.variables]", (path != null ? lpath_7 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Server'.variables]", (path != null ? lpath_7 : null));
                     return false;
                 }
                 continue;
@@ -806,7 +862,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Server']", (path != null ? lpath_6 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Server']", (path != null ? lpath_7 : null));
                 return false;
             }
         }
@@ -840,7 +896,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_8 = new Path(prop, path);
+            Path lpath_9 = new Path(prop, path);
             if (prop.compareTo("default") == 0)
             {
                 // handle must default property
@@ -849,8 +905,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ServerVariable'.default]", (path != null ? lpath_8 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#ServerVariable'.default]", (path != null ? lpath_8 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ServerVariable'.default]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#ServerVariable'.default]", (path != null ? lpath_9 : null));
                     return false;
                 }
                 continue;
@@ -868,20 +924,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_3_idx++;
                         Object arr_3_item = arr_3_item_loop.next();
-                        Path arr_3_lpath = new Path(arr_3_idx, (path != null ? lpath_8 : null));
+                        Path arr_3_lpath = new Path(arr_3_idx, (path != null ? lpath_9 : null));
                         // .'$openapi#ServerVariable'.enum.0
                         res = json.isString(arr_3_item);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ServerVariable'.enum.0]", ((path != null ? lpath_8 : null) != null ? arr_3_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ServerVariable'.enum.0]", ((path != null ? lpath_9 : null) != null ? arr_3_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#ServerVariable'.enum]", (path != null ? lpath_8 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#ServerVariable'.enum]", (path != null ? lpath_8 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#ServerVariable'.enum]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#ServerVariable'.enum]", (path != null ? lpath_9 : null));
                     return false;
                 }
                 continue;
@@ -893,8 +949,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ServerVariable'.description]", (path != null ? lpath_8 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#ServerVariable'.description]", (path != null ? lpath_8 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ServerVariable'.description]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#ServerVariable'.description]", (path != null ? lpath_9 : null));
                     return false;
                 }
                 continue;
@@ -905,7 +961,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#ServerVariable']", (path != null ? lpath_8 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#ServerVariable']", (path != null ? lpath_9 : null));
                 return false;
             }
         }
@@ -924,7 +980,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.responses
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
+    public boolean _jm_obj_5(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -937,19 +993,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_10 = new Path(prop, path);
+            Path lpath_11 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.responses.''
             // .'$openapi#Components'.responses.''.'|'.0
-            res = json_model_25(pval, (path != null ? lpath_10 : null), rep);
+            res = json_model_25(pval, (path != null ? lpath_11 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Response\" [.'$openapi#Components'.responses.''.'|'.0]", (path != null ? lpath_10 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Response\" [.'$openapi#Components'.responses.''.'|'.0]", (path != null ? lpath_11 : null));
                 // .'$openapi#Components'.responses.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_10 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_11 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.responses.''.'|'.1]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.responses.''.'|'.1]", (path != null ? lpath_11 : null));
                 }
             }
             if (res)
@@ -958,7 +1014,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.responses.''.'|']", (path != null ? lpath_10 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.responses.''.'|']", (path != null ? lpath_11 : null));
                 return false;
             }
         }
@@ -966,7 +1022,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.parameters
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
+    public boolean _jm_obj_6(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -979,19 +1035,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_11 = new Path(prop, path);
+            Path lpath_12 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.parameters.''
             // .'$openapi#Components'.parameters.''.'|'.0
-            res = json_model_20(pval, (path != null ? lpath_11 : null), rep);
+            res = json_model_20(pval, (path != null ? lpath_12 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Parameter\" [.'$openapi#Components'.parameters.''.'|'.0]", (path != null ? lpath_11 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Parameter\" [.'$openapi#Components'.parameters.''.'|'.0]", (path != null ? lpath_12 : null));
                 // .'$openapi#Components'.parameters.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_11 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_12 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.parameters.''.'|'.1]", (path != null ? lpath_11 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.parameters.''.'|'.1]", (path != null ? lpath_12 : null));
                 }
             }
             if (res)
@@ -1000,7 +1056,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.parameters.''.'|']", (path != null ? lpath_11 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.parameters.''.'|']", (path != null ? lpath_12 : null));
                 return false;
             }
         }
@@ -1008,7 +1064,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.examples
-    public boolean _jm_obj_6(Object val, Path path, Report rep)
+    public boolean _jm_obj_7(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1021,19 +1077,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_12 = new Path(prop, path);
+            Path lpath_13 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.examples.''
             // .'$openapi#Components'.examples.''.'|'.0
-            res = json_model_27(pval, (path != null ? lpath_12 : null), rep);
+            res = json_model_27(pval, (path != null ? lpath_13 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#Components'.examples.''.'|'.0]", (path != null ? lpath_12 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#Components'.examples.''.'|'.0]", (path != null ? lpath_13 : null));
                 // .'$openapi#Components'.examples.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_12 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_13 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.examples.''.'|'.1]", (path != null ? lpath_12 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.examples.''.'|'.1]", (path != null ? lpath_13 : null));
                 }
             }
             if (res)
@@ -1042,7 +1098,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.examples.''.'|']", (path != null ? lpath_12 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.examples.''.'|']", (path != null ? lpath_13 : null));
                 return false;
             }
         }
@@ -1050,7 +1106,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.requestBodies
-    public boolean _jm_obj_7(Object val, Path path, Report rep)
+    public boolean _jm_obj_8(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1063,19 +1119,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_13 = new Path(prop, path);
+            Path lpath_14 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.requestBodies.''
             // .'$openapi#Components'.requestBodies.''.'|'.0
-            res = json_model_21(pval, (path != null ? lpath_13 : null), rep);
+            res = json_model_21(pval, (path != null ? lpath_14 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$RequestBody\" [.'$openapi#Components'.requestBodies.''.'|'.0]", (path != null ? lpath_13 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$RequestBody\" [.'$openapi#Components'.requestBodies.''.'|'.0]", (path != null ? lpath_14 : null));
                 // .'$openapi#Components'.requestBodies.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_13 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_14 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.requestBodies.''.'|'.1]", (path != null ? lpath_13 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.requestBodies.''.'|'.1]", (path != null ? lpath_14 : null));
                 }
             }
             if (res)
@@ -1084,7 +1140,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.requestBodies.''.'|']", (path != null ? lpath_13 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.requestBodies.''.'|']", (path != null ? lpath_14 : null));
                 return false;
             }
         }
@@ -1092,7 +1148,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.headers
-    public boolean _jm_obj_8(Object val, Path path, Report rep)
+    public boolean _jm_obj_9(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1105,19 +1161,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_14 = new Path(prop, path);
+            Path lpath_15 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.headers.''
             // .'$openapi#Components'.headers.''.'|'.0
-            res = json_model_30(pval, (path != null ? lpath_14 : null), rep);
+            res = json_model_30(pval, (path != null ? lpath_15 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Header\" [.'$openapi#Components'.headers.''.'|'.0]", (path != null ? lpath_14 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Header\" [.'$openapi#Components'.headers.''.'|'.0]", (path != null ? lpath_15 : null));
                 // .'$openapi#Components'.headers.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_14 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_15 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.headers.''.'|'.1]", (path != null ? lpath_14 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.headers.''.'|'.1]", (path != null ? lpath_15 : null));
                 }
             }
             if (res)
@@ -1126,7 +1182,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.headers.''.'|']", (path != null ? lpath_14 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.headers.''.'|']", (path != null ? lpath_15 : null));
                 return false;
             }
         }
@@ -1134,7 +1190,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.securitySchemes
-    public boolean _jm_obj_9(Object val, Path path, Report rep)
+    public boolean _jm_obj_10(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1147,19 +1203,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_15 = new Path(prop, path);
+            Path lpath_16 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.securitySchemes.''
             // .'$openapi#Components'.securitySchemes.''.'|'.0
-            res = json_model_42(pval, (path != null ? lpath_15 : null), rep);
+            res = json_model_42(pval, (path != null ? lpath_16 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$SecurityScheme\" [.'$openapi#Components'.securitySchemes.''.'|'.0]", (path != null ? lpath_15 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$SecurityScheme\" [.'$openapi#Components'.securitySchemes.''.'|'.0]", (path != null ? lpath_16 : null));
                 // .'$openapi#Components'.securitySchemes.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_15 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_16 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.securitySchemes.''.'|'.1]", (path != null ? lpath_15 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.securitySchemes.''.'|'.1]", (path != null ? lpath_16 : null));
                 }
             }
             if (res)
@@ -1168,7 +1224,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.securitySchemes.''.'|']", (path != null ? lpath_15 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.securitySchemes.''.'|']", (path != null ? lpath_16 : null));
                 return false;
             }
         }
@@ -1176,7 +1232,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.links
-    public boolean _jm_obj_10(Object val, Path path, Report rep)
+    public boolean _jm_obj_11(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1189,19 +1245,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_16 = new Path(prop, path);
+            Path lpath_17 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.links.''
             // .'$openapi#Components'.links.''.'|'.0
-            res = json_model_29(pval, (path != null ? lpath_16 : null), rep);
+            res = json_model_29(pval, (path != null ? lpath_17 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Link\" [.'$openapi#Components'.links.''.'|'.0]", (path != null ? lpath_16 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Link\" [.'$openapi#Components'.links.''.'|'.0]", (path != null ? lpath_17 : null));
                 // .'$openapi#Components'.links.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_16 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_17 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.links.''.'|'.1]", (path != null ? lpath_16 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.links.''.'|'.1]", (path != null ? lpath_17 : null));
                 }
             }
             if (res)
@@ -1210,7 +1266,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.links.''.'|']", (path != null ? lpath_16 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.links.''.'|']", (path != null ? lpath_17 : null));
                 return false;
             }
         }
@@ -1218,7 +1274,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.callbacks
-    public boolean _jm_obj_11(Object val, Path path, Report rep)
+    public boolean _jm_obj_12(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1231,19 +1287,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_17 = new Path(prop, path);
+            Path lpath_18 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.callbacks.''
             // .'$openapi#Components'.callbacks.''.'|'.0
-            res = json_model_26(pval, (path != null ? lpath_17 : null), rep);
+            res = json_model_26(pval, (path != null ? lpath_18 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Callback\" [.'$openapi#Components'.callbacks.''.'|'.0]", (path != null ? lpath_17 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Callback\" [.'$openapi#Components'.callbacks.''.'|'.0]", (path != null ? lpath_18 : null));
                 // .'$openapi#Components'.callbacks.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.callbacks.''.'|'.1]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.callbacks.''.'|'.1]", (path != null ? lpath_18 : null));
                 }
             }
             if (res)
@@ -1252,7 +1308,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.callbacks.''.'|']", (path != null ? lpath_17 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.callbacks.''.'|']", (path != null ? lpath_18 : null));
                 return false;
             }
         }
@@ -1260,7 +1316,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.pathItems
-    public boolean _jm_obj_12(Object val, Path path, Report rep)
+    public boolean _jm_obj_13(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1273,19 +1329,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_18 = new Path(prop, path);
+            Path lpath_19 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.pathItems.''
             // .'$openapi#Components'.pathItems.''.'|'.0
-            res = json_model_12(pval, (path != null ? lpath_18 : null), rep);
+            res = json_model_12(pval, (path != null ? lpath_19 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$PathItem\" [.'$openapi#Components'.pathItems.''.'|'.0]", (path != null ? lpath_18 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$PathItem\" [.'$openapi#Components'.pathItems.''.'|'.0]", (path != null ? lpath_19 : null));
                 // .'$openapi#Components'.pathItems.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_18 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.pathItems.''.'|'.1]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Components'.pathItems.''.'|'.1]", (path != null ? lpath_19 : null));
                 }
             }
             if (res)
@@ -1294,7 +1350,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.pathItems.''.'|']", (path != null ? lpath_18 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Components'.pathItems.''.'|']", (path != null ? lpath_19 : null));
                 return false;
             }
         }
@@ -1302,7 +1358,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Components'.models
-    public boolean _jm_obj_13(Object val, Path path, Report rep)
+    public boolean _jm_obj_14(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1315,13 +1371,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_19 = new Path(prop, path);
+            Path lpath_20 = new Path(prop, path);
             // handle other props
             // .'$openapi#Components'.models.''
-            res = json_model_99(pval, (path != null ? lpath_19 : null), rep);
+            res = json_model_99(pval, (path != null ? lpath_20 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#Components'.models.'']", (path != null ? lpath_19 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#Components'.models.'']", (path != null ? lpath_20 : null));
                 return false;
             }
         }
@@ -1343,16 +1399,16 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_9 = new Path(prop, path);
+            Path lpath_10 = new Path(prop, path);
             if (prop.compareTo("responses") == 0)
             {
                 // handle may responses property
                 // .'$openapi#Components'.responses
-                res = _jm_obj_4(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_5(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.responses]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.responses]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.responses]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.responses]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1361,11 +1417,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may parameters property
                 // .'$openapi#Components'.parameters
-                res = _jm_obj_5(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_6(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.parameters]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.parameters]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.parameters]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.parameters]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1374,11 +1430,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may examples property
                 // .'$openapi#Components'.examples
-                res = _jm_obj_6(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_7(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.examples]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.examples]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.examples]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.examples]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1387,11 +1443,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may requestBodies property
                 // .'$openapi#Components'.requestBodies
-                res = _jm_obj_7(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_8(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.requestBodies]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.requestBodies]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.requestBodies]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.requestBodies]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1400,11 +1456,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may headers property
                 // .'$openapi#Components'.headers
-                res = _jm_obj_8(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_9(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.headers]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.headers]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.headers]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.headers]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1413,11 +1469,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may securitySchemes property
                 // .'$openapi#Components'.securitySchemes
-                res = _jm_obj_9(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_10(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.securitySchemes]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.securitySchemes]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.securitySchemes]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.securitySchemes]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1426,11 +1482,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may links property
                 // .'$openapi#Components'.links
-                res = _jm_obj_10(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_11(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.links]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.links]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.links]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.links]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1439,11 +1495,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may callbacks property
                 // .'$openapi#Components'.callbacks
-                res = _jm_obj_11(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_12(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.callbacks]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.callbacks]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.callbacks]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.callbacks]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1452,11 +1508,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may pathItems property
                 // .'$openapi#Components'.pathItems
-                res = _jm_obj_12(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_13(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.pathItems]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.pathItems]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.pathItems]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.pathItems]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1465,11 +1521,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may models property
                 // .'$openapi#Components'.models
-                res = _jm_obj_13(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_14(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.models]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.models]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Components'.models]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Components'.models]", (path != null ? lpath_10 : null));
                     return false;
                 }
                 continue;
@@ -1480,7 +1536,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Components']", (path != null ? lpath_9 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Components']", (path != null ? lpath_10 : null));
                 return false;
             }
         }
@@ -1502,15 +1558,15 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_20 = new Path(prop, path);
+            Path lpath_21 = new Path(prop, path);
             if (prop.startsWith("/"))
             {
                 // handle 2 re props
                 // .'$openapi#Paths'.'/^//'
-                res = json_model_12(pval, (path != null ? lpath_20 : null), rep);
+                res = json_model_12(pval, (path != null ? lpath_21 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$PathItem\" [.'$openapi#Paths'.'/^//']", (path != null ? lpath_20 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$PathItem\" [.'$openapi#Paths'.'/^//']", (path != null ? lpath_21 : null));
                     return false;
                 }
             }
@@ -1520,7 +1576,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Paths']", (path != null ? lpath_20 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Paths']", (path != null ? lpath_21 : null));
                 return false;
             }
         }
@@ -1654,20 +1710,20 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_21 = new Path(prop, path);
+            Path lpath_22 = new Path(prop, path);
             if ((pfun = json_model_12_map_pmap.get(prop)) != null)
             {
                 // handle 13 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_21 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_22 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#PathItem']", (path != null ? lpath_21 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#PathItem']", (path != null ? lpath_22 : null));
                     return false;
                 }
                 continue;
             }
             if (! prop.startsWith("x-"))
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#PathItem']", (path != null ? lpath_21 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#PathItem']", (path != null ? lpath_22 : null));
                 return false;
             }
         }
@@ -1675,7 +1731,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Operation'.callbacks
-    public boolean _jm_obj_14(Object val, Path path, Report rep)
+    public boolean _jm_obj_15(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1688,19 +1744,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_23 = new Path(prop, path);
+            Path lpath_24 = new Path(prop, path);
             // handle other props
             // .'$openapi#Operation'.callbacks.''
             // .'$openapi#Operation'.callbacks.''.'|'.0
-            res = json_model_26(pval, (path != null ? lpath_23 : null), rep);
+            res = json_model_26(pval, (path != null ? lpath_24 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Callback\" [.'$openapi#Operation'.callbacks.''.'|'.0]", (path != null ? lpath_23 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Callback\" [.'$openapi#Operation'.callbacks.''.'|'.0]", (path != null ? lpath_24 : null));
                 // .'$openapi#Operation'.callbacks.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_23 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_24 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Operation'.callbacks.''.'|'.1]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Operation'.callbacks.''.'|'.1]", (path != null ? lpath_24 : null));
                 }
             }
             if (res)
@@ -1709,7 +1765,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Operation'.callbacks.''.'|']", (path != null ? lpath_23 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Operation'.callbacks.''.'|']", (path != null ? lpath_24 : null));
                 return false;
             }
         }
@@ -1731,7 +1787,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_22 = new Path(prop, path);
+            Path lpath_23 = new Path(prop, path);
             if (prop.compareTo("tags") == 0)
             {
                 // handle may tags property
@@ -1745,20 +1801,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_6_idx++;
                         Object arr_6_item = arr_6_item_loop.next();
-                        Path arr_6_lpath = new Path(arr_6_idx, (path != null ? lpath_22 : null));
+                        Path arr_6_lpath = new Path(arr_6_idx, (path != null ? lpath_23 : null));
                         // .'$openapi#Operation'.tags.0
                         res = json.isString(arr_6_item);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.tags.0]", ((path != null ? lpath_22 : null) != null ? arr_6_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.tags.0]", ((path != null ? lpath_23 : null) != null ? arr_6_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.tags]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.tags]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.tags]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.tags]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1770,8 +1826,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.summary]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.summary]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.summary]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.summary]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1783,8 +1839,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.description]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.description]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.description]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.description]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1793,11 +1849,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may externalDocs property
                 // .'$openapi#Operation'.externalDocs
-                res = json_model_14(pval, (path != null ? lpath_22 : null), rep);
+                res = json_model_14(pval, (path != null ? lpath_23 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Operation'.externalDocs]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.externalDocs]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Operation'.externalDocs]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.externalDocs]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1809,8 +1865,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.operationId]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.operationId]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Operation'.operationId]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.operationId]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1828,18 +1884,18 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_7_idx++;
                         Object arr_7_item = arr_7_item_loop.next();
-                        Path arr_7_lpath = new Path(arr_7_idx, (path != null ? lpath_22 : null));
+                        Path arr_7_lpath = new Path(arr_7_idx, (path != null ? lpath_23 : null));
                         // .'$openapi#Operation'.parameters.0
                         // .'$openapi#Operation'.parameters.0.'|'.0
-                        res = json_model_20(arr_7_item, ((path != null ? lpath_22 : null) != null ? arr_7_lpath : null), rep);
+                        res = json_model_20(arr_7_item, ((path != null ? lpath_23 : null) != null ? arr_7_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$Parameter\" [.'$openapi#Operation'.parameters.0.'|'.0]", ((path != null ? lpath_22 : null) != null ? arr_7_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$Parameter\" [.'$openapi#Operation'.parameters.0.'|'.0]", ((path != null ? lpath_23 : null) != null ? arr_7_lpath : null));
                             // .'$openapi#Operation'.parameters.0.'|'.1
-                            res = json_model_32(arr_7_item, ((path != null ? lpath_22 : null) != null ? arr_7_lpath : null), rep);
+                            res = json_model_32(arr_7_item, ((path != null ? lpath_23 : null) != null ? arr_7_lpath : null), rep);
                             if (! res)
                             {
-                                if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Operation'.parameters.0.'|'.1]", ((path != null ? lpath_22 : null) != null ? arr_7_lpath : null));
+                                if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Operation'.parameters.0.'|'.1]", ((path != null ? lpath_23 : null) != null ? arr_7_lpath : null));
                             }
                         }
                         if (res)
@@ -1848,15 +1904,15 @@ public class openapi_311_models extends ModelChecker
                         }
                         else
                         {
-                            if (rep != null) rep.addEntry("no model matched [.'$openapi#Operation'.parameters.0.'|']", ((path != null ? lpath_22 : null) != null ? arr_7_lpath : null));
+                            if (rep != null) rep.addEntry("no model matched [.'$openapi#Operation'.parameters.0.'|']", ((path != null ? lpath_23 : null) != null ? arr_7_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.parameters]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.parameters]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.parameters]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.parameters]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1866,15 +1922,15 @@ public class openapi_311_models extends ModelChecker
                 // handle may requestBody property
                 // .'$openapi#Operation'.requestBody
                 // .'$openapi#Operation'.requestBody.'|'.0
-                res = json_model_21(pval, (path != null ? lpath_22 : null), rep);
+                res = json_model_21(pval, (path != null ? lpath_23 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$RequestBody\" [.'$openapi#Operation'.requestBody.'|'.0]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$RequestBody\" [.'$openapi#Operation'.requestBody.'|'.0]", (path != null ? lpath_23 : null));
                     // .'$openapi#Operation'.requestBody.'|'.1
-                    res = json_model_32(pval, (path != null ? lpath_22 : null), rep);
+                    res = json_model_32(pval, (path != null ? lpath_23 : null), rep);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Operation'.requestBody.'|'.1]", (path != null ? lpath_22 : null));
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Operation'.requestBody.'|'.1]", (path != null ? lpath_23 : null));
                     }
                 }
                 if (res)
@@ -1883,8 +1939,8 @@ public class openapi_311_models extends ModelChecker
                 }
                 else
                 {
-                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Operation'.requestBody.'|']", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.requestBody]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Operation'.requestBody.'|']", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.requestBody]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1893,11 +1949,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may responses property
                 // .'$openapi#Operation'.responses
-                res = json_model_24(pval, (path != null ? lpath_22 : null), rep);
+                res = json_model_24(pval, (path != null ? lpath_23 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Responses\" [.'$openapi#Operation'.responses]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.responses]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Responses\" [.'$openapi#Operation'.responses]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.responses]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1906,11 +1962,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may callbacks property
                 // .'$openapi#Operation'.callbacks
-                res = _jm_obj_14(pval, (path != null ? lpath_22 : null), rep);
+                res = _jm_obj_15(pval, (path != null ? lpath_23 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Operation'.callbacks]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.callbacks]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Operation'.callbacks]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.callbacks]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1922,8 +1978,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Operation'.deprecated]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.deprecated]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Operation'.deprecated]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.deprecated]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1941,20 +1997,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_8_idx++;
                         Object arr_8_item = arr_8_item_loop.next();
-                        Path arr_8_lpath = new Path(arr_8_idx, (path != null ? lpath_22 : null));
+                        Path arr_8_lpath = new Path(arr_8_idx, (path != null ? lpath_23 : null));
                         // .'$openapi#Operation'.security.0
-                        res = json_model_45(arr_8_item, ((path != null ? lpath_22 : null) != null ? arr_8_lpath : null), rep);
+                        res = json_model_45(arr_8_item, ((path != null ? lpath_23 : null) != null ? arr_8_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$SecurityRequirement\" [.'$openapi#Operation'.security.0]", ((path != null ? lpath_22 : null) != null ? arr_8_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$SecurityRequirement\" [.'$openapi#Operation'.security.0]", ((path != null ? lpath_23 : null) != null ? arr_8_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.security]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.security]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.security]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.security]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1972,20 +2028,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_9_idx++;
                         Object arr_9_item = arr_9_item_loop.next();
-                        Path arr_9_lpath = new Path(arr_9_idx, (path != null ? lpath_22 : null));
+                        Path arr_9_lpath = new Path(arr_9_idx, (path != null ? lpath_23 : null));
                         // .'$openapi#Operation'.servers.0
-                        res = json_model_8(arr_9_item, ((path != null ? lpath_22 : null) != null ? arr_9_lpath : null), rep);
+                        res = json_model_8(arr_9_item, ((path != null ? lpath_23 : null) != null ? arr_9_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$Server\" [.'$openapi#Operation'.servers.0]", ((path != null ? lpath_22 : null) != null ? arr_9_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$Server\" [.'$openapi#Operation'.servers.0]", ((path != null ? lpath_23 : null) != null ? arr_9_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.servers]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.servers]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#Operation'.servers]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Operation'.servers]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
@@ -1996,7 +2052,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Operation']", (path != null ? lpath_22 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Operation']", (path != null ? lpath_23 : null));
                 return false;
             }
         }
@@ -2019,7 +2075,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_24 = new Path(prop, path);
+            Path lpath_25 = new Path(prop, path);
             if (prop.compareTo("url") == 0)
             {
                 // handle must url property
@@ -2028,8 +2084,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && rt.is_valid_url(json.asString(pval));
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#ExternalDocumentation'.url]", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#ExternalDocumentation'.url]", (path != null ? lpath_24 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#ExternalDocumentation'.url]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#ExternalDocumentation'.url]", (path != null ? lpath_25 : null));
                     return false;
                 }
                 continue;
@@ -2041,8 +2097,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ExternalDocumentation'.description]", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#ExternalDocumentation'.description]", (path != null ? lpath_24 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#ExternalDocumentation'.description]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#ExternalDocumentation'.description]", (path != null ? lpath_25 : null));
                     return false;
                 }
                 continue;
@@ -2053,7 +2109,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#ExternalDocumentation']", (path != null ? lpath_24 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#ExternalDocumentation']", (path != null ? lpath_25 : null));
                 return false;
             }
         }
@@ -2073,7 +2129,7 @@ public class openapi_311_models extends ModelChecker
 
 
     // object .'$openapi#Parameter'.'|'.1.content
-    public boolean _jm_obj_16(Object val, Path path, Report rep)
+    public boolean _jm_obj_17(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2086,13 +2142,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_26 = new Path(prop, path);
+            Path lpath_27 = new Path(prop, path);
             // handle other props
             // .'$openapi#Parameter'.'|'.1.content.''
-            res = json_model_22(pval, (path != null ? lpath_26 : null), rep);
+            res = json_model_22(pval, (path != null ? lpath_27 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.1.content.'']", (path != null ? lpath_26 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.1.content.'']", (path != null ? lpath_27 : null));
                 return false;
             }
         }
@@ -2100,7 +2156,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Parameter'.'|'.1
-    public boolean _jm_obj_15(Object val, Path path, Report rep)
+    public boolean _jm_obj_16(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -2110,7 +2166,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_25 = new Path(prop, path);
+            Path lpath_26 = new Path(prop, path);
             if (prop.compareTo("name") == 0)
             {
                 // handle must name property
@@ -2119,8 +2175,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.name]", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.name]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.name]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.name]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
@@ -2133,8 +2189,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isScalar(pval) && _jm_cst_0_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.'$openapi#Parameter'.'|'.1.in.'|']", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.in]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.'$openapi#Parameter'.'|'.1.in.'|']", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.in]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
@@ -2146,8 +2202,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.description]", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.description]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.description]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.description]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
@@ -2159,8 +2215,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.1.required]", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.required]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.1.required]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.required]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
@@ -2172,8 +2228,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.1.deprecated]", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.deprecated]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.1.deprecated]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.deprecated]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
@@ -2185,8 +2241,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
@@ -2195,11 +2251,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may content property
                 // .'$openapi#Parameter'.'|'.1.content
-                res = _jm_obj_16(pval, (path != null ? lpath_25 : null), rep);
+                res = _jm_obj_17(pval, (path != null ? lpath_26 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Parameter'.'|'.1.content]", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.content]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Parameter'.'|'.1.content]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.1.content]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
@@ -2210,7 +2266,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Parameter'.'|'.1]", (path != null ? lpath_25 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Parameter'.'|'.1]", (path != null ? lpath_26 : null));
                 return false;
             }
         }
@@ -2234,7 +2290,7 @@ public class openapi_311_models extends ModelChecker
 
 
     // object .'$openapi#Parameter'.'|'.0.examples
-    public boolean _jm_obj_18(Object val, Path path, Report rep)
+    public boolean _jm_obj_19(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2247,19 +2303,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_28 = new Path(prop, path);
+            Path lpath_29 = new Path(prop, path);
             // handle other props
             // .'$openapi#Parameter'.'|'.0.examples.''
             // .'$openapi#Parameter'.'|'.0.examples.''.'|'.0
-            res = json_model_27(pval, (path != null ? lpath_28 : null), rep);
+            res = json_model_27(pval, (path != null ? lpath_29 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.0]", (path != null ? lpath_28 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.0]", (path != null ? lpath_29 : null));
                 // .'$openapi#Parameter'.'|'.0.examples.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_28 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_29 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.1]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.1]", (path != null ? lpath_29 : null));
                 }
             }
             if (res)
@@ -2268,7 +2324,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path != null ? lpath_28 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path != null ? lpath_29 : null));
                 return false;
             }
         }
@@ -2276,7 +2332,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Parameter'.'|'.0
-    public boolean _jm_obj_17(Object val, Path path, Report rep)
+    public boolean _jm_obj_18(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -2286,7 +2342,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_27 = new Path(prop, path);
+            Path lpath_28 = new Path(prop, path);
             if (prop.compareTo("name") == 0)
             {
                 // handle must name property
@@ -2295,8 +2351,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.name]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.name]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.name]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.name]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2309,8 +2365,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isScalar(pval) && _jm_cst_1_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.'$openapi#Parameter'.'|'.0.in.'|']", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.in]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.'$openapi#Parameter'.'|'.0.in.'|']", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.in]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2322,8 +2378,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.description]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.description]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.description]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.description]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2335,8 +2391,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.required]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.required]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.required]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.required]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2348,8 +2404,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.deprecated]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.deprecated]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.deprecated]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.deprecated]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2361,8 +2417,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2371,11 +2427,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may style property
                 // .'$openapi#Parameter'.'|'.0.style
-                res = json_model_17(pval, (path != null ? lpath_27 : null), rep);
+                res = json_model_17(pval, (path != null ? lpath_28 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Style\" [.'$openapi#Parameter'.'|'.0.style]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.style]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Style\" [.'$openapi#Parameter'.'|'.0.style]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.style]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2387,8 +2443,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.explode]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.explode]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.explode]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.explode]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2400,8 +2456,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.allowReserved]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowReserved]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Parameter'.'|'.0.allowReserved]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowReserved]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2417,11 +2473,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may examples property
                 // .'$openapi#Parameter'.'|'.0.examples
-                res = _jm_obj_18(pval, (path != null ? lpath_27 : null), rep);
+                res = _jm_obj_19(pval, (path != null ? lpath_28 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Parameter'.'|'.0.examples]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.examples]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Parameter'.'|'.0.examples]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.examples]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2430,11 +2486,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may model property
                 // .'$openapi#Parameter'.'|'.0.model
-                res = json_model_99(pval, (path != null ? lpath_27 : null), rep);
+                res = json_model_99(pval, (path != null ? lpath_28 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.0.model]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.model]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.0.model]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Parameter'.'|'.0.model]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2445,7 +2501,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Parameter'.'|'.0]", (path != null ? lpath_27 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Parameter'.'|'.0]", (path != null ? lpath_28 : null));
                 return false;
             }
         }
@@ -2475,12 +2531,12 @@ public class openapi_311_models extends ModelChecker
         if (res)
         {
             // .'$openapi#Parameter'.'|'.0
-            res = _jm_obj_17(val, path, rep);
+            res = _jm_obj_18(val, path, rep);
             if (! res)
             {
                 if (rep != null) rep.addEntry("unexpected element [.'$openapi#Parameter'.'|'.0]", path);
                 // .'$openapi#Parameter'.'|'.1
-                res = _jm_obj_15(val, path, rep);
+                res = _jm_obj_16(val, path, rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.'$openapi#Parameter'.'|'.1]", path);
@@ -2517,7 +2573,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#RequestBody'.content
-    public boolean _jm_obj_19(Object val, Path path, Report rep)
+    public boolean _jm_obj_20(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2530,13 +2586,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_30 = new Path(prop, path);
+            Path lpath_31 = new Path(prop, path);
             // handle other props
             // .'$openapi#RequestBody'.content.''
-            res = json_model_22(pval, (path != null ? lpath_30 : null), rep);
+            res = json_model_22(pval, (path != null ? lpath_31 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#RequestBody'.content.'']", (path != null ? lpath_30 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#RequestBody'.content.'']", (path != null ? lpath_31 : null));
                 return false;
             }
         }
@@ -2558,7 +2614,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_29 = new Path(prop, path);
+            Path lpath_30 = new Path(prop, path);
             if (prop.compareTo("description") == 0)
             {
                 // handle may description property
@@ -2566,8 +2622,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#RequestBody'.description]", (path != null ? lpath_29 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#RequestBody'.description]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#RequestBody'.description]", (path != null ? lpath_30 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#RequestBody'.description]", (path != null ? lpath_30 : null));
                     return false;
                 }
                 continue;
@@ -2576,11 +2632,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may content property
                 // .'$openapi#RequestBody'.content
-                res = _jm_obj_19(pval, (path != null ? lpath_29 : null), rep);
+                res = _jm_obj_20(pval, (path != null ? lpath_30 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#RequestBody'.content]", (path != null ? lpath_29 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#RequestBody'.content]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#RequestBody'.content]", (path != null ? lpath_30 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#RequestBody'.content]", (path != null ? lpath_30 : null));
                     return false;
                 }
                 continue;
@@ -2592,8 +2648,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#RequestBody'.required]", (path != null ? lpath_29 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#RequestBody'.required]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#RequestBody'.required]", (path != null ? lpath_30 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#RequestBody'.required]", (path != null ? lpath_30 : null));
                     return false;
                 }
                 continue;
@@ -2604,7 +2660,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#RequestBody']", (path != null ? lpath_29 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#RequestBody']", (path != null ? lpath_30 : null));
                 return false;
             }
         }
@@ -2612,7 +2668,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#MediaType'.examples
-    public boolean _jm_obj_20(Object val, Path path, Report rep)
+    public boolean _jm_obj_21(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2625,19 +2681,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_32 = new Path(prop, path);
+            Path lpath_33 = new Path(prop, path);
             // handle other props
             // .'$openapi#MediaType'.examples.''
             // .'$openapi#MediaType'.examples.''.'|'.0
-            res = json_model_27(pval, (path != null ? lpath_32 : null), rep);
+            res = json_model_27(pval, (path != null ? lpath_33 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#MediaType'.examples.''.'|'.0]", (path != null ? lpath_32 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#MediaType'.examples.''.'|'.0]", (path != null ? lpath_33 : null));
                 // .'$openapi#MediaType'.examples.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_32 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_33 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#MediaType'.examples.''.'|'.1]", (path != null ? lpath_32 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#MediaType'.examples.''.'|'.1]", (path != null ? lpath_33 : null));
                 }
             }
             if (res)
@@ -2646,7 +2702,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#MediaType'.examples.''.'|']", (path != null ? lpath_32 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#MediaType'.examples.''.'|']", (path != null ? lpath_33 : null));
                 return false;
             }
         }
@@ -2654,7 +2710,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#MediaType'.encoding
-    public boolean _jm_obj_21(Object val, Path path, Report rep)
+    public boolean _jm_obj_22(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2667,13 +2723,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_33 = new Path(prop, path);
+            Path lpath_34 = new Path(prop, path);
             // handle other props
             // .'$openapi#MediaType'.encoding.''
-            res = json_model_23(pval, (path != null ? lpath_33 : null), rep);
+            res = json_model_23(pval, (path != null ? lpath_34 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", (path != null ? lpath_33 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", (path != null ? lpath_34 : null));
                 return false;
             }
         }
@@ -2695,7 +2751,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_31 = new Path(prop, path);
+            Path lpath_32 = new Path(prop, path);
             if (prop.compareTo("example") == 0)
             {
                 // handle may example property
@@ -2707,11 +2763,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may examples property
                 // .'$openapi#MediaType'.examples
-                res = _jm_obj_20(pval, (path != null ? lpath_31 : null), rep);
+                res = _jm_obj_21(pval, (path != null ? lpath_32 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#MediaType'.examples]", (path != null ? lpath_31 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#MediaType'.examples]", (path != null ? lpath_31 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#MediaType'.examples]", (path != null ? lpath_32 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#MediaType'.examples]", (path != null ? lpath_32 : null));
                     return false;
                 }
                 continue;
@@ -2720,11 +2776,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may encoding property
                 // .'$openapi#MediaType'.encoding
-                res = _jm_obj_21(pval, (path != null ? lpath_31 : null), rep);
+                res = _jm_obj_22(pval, (path != null ? lpath_32 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#MediaType'.encoding]", (path != null ? lpath_31 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#MediaType'.encoding]", (path != null ? lpath_31 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#MediaType'.encoding]", (path != null ? lpath_32 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#MediaType'.encoding]", (path != null ? lpath_32 : null));
                     return false;
                 }
                 continue;
@@ -2733,11 +2789,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may model property
                 // .'$openapi#MediaType'.model
-                res = json_model_99(pval, (path != null ? lpath_31 : null), rep);
+                res = json_model_99(pval, (path != null ? lpath_32 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", (path != null ? lpath_31 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#MediaType'.model]", (path != null ? lpath_31 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", (path != null ? lpath_32 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#MediaType'.model]", (path != null ? lpath_32 : null));
                     return false;
                 }
                 continue;
@@ -2748,7 +2804,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#MediaType']", (path != null ? lpath_31 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#MediaType']", (path != null ? lpath_32 : null));
                 return false;
             }
         }
@@ -2756,7 +2812,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Encoding'.headers
-    public boolean _jm_obj_22(Object val, Path path, Report rep)
+    public boolean _jm_obj_23(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2769,19 +2825,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_35 = new Path(prop, path);
+            Path lpath_36 = new Path(prop, path);
             // handle other props
             // .'$openapi#Encoding'.headers.''
             // .'$openapi#Encoding'.headers.''.'|'.0
-            res = json_model_30(pval, (path != null ? lpath_35 : null), rep);
+            res = json_model_30(pval, (path != null ? lpath_36 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", (path != null ? lpath_35 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", (path != null ? lpath_36 : null));
                 // .'$openapi#Encoding'.headers.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_35 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_36 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", (path != null ? lpath_35 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", (path != null ? lpath_36 : null));
                 }
             }
             if (res)
@@ -2790,7 +2846,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Encoding'.headers.''.'|']", (path != null ? lpath_35 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Encoding'.headers.''.'|']", (path != null ? lpath_36 : null));
                 return false;
             }
         }
@@ -2812,7 +2868,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_34 = new Path(prop, path);
+            Path lpath_35 = new Path(prop, path);
             if (prop.compareTo("contentType") == 0)
             {
                 // handle may contentType property
@@ -2820,8 +2876,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", (path != null ? lpath_34 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.contentType]", (path != null ? lpath_34 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", (path != null ? lpath_35 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.contentType]", (path != null ? lpath_35 : null));
                     return false;
                 }
                 continue;
@@ -2830,11 +2886,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may headers property
                 // .'$openapi#Encoding'.headers
-                res = _jm_obj_22(pval, (path != null ? lpath_34 : null), rep);
+                res = _jm_obj_23(pval, (path != null ? lpath_35 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Encoding'.headers]", (path != null ? lpath_34 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.headers]", (path != null ? lpath_34 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Encoding'.headers]", (path != null ? lpath_35 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.headers]", (path != null ? lpath_35 : null));
                     return false;
                 }
                 continue;
@@ -2843,11 +2899,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may style property
                 // .'$openapi#Encoding'.style
-                res = json_model_17(pval, (path != null ? lpath_34 : null), rep);
+                res = json_model_17(pval, (path != null ? lpath_35 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Style\" [.'$openapi#Encoding'.style]", (path != null ? lpath_34 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.style]", (path != null ? lpath_34 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Style\" [.'$openapi#Encoding'.style]", (path != null ? lpath_35 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.style]", (path != null ? lpath_35 : null));
                     return false;
                 }
                 continue;
@@ -2859,8 +2915,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Encoding'.explode]", (path != null ? lpath_34 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.explode]", (path != null ? lpath_34 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Encoding'.explode]", (path != null ? lpath_35 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.explode]", (path != null ? lpath_35 : null));
                     return false;
                 }
                 continue;
@@ -2872,8 +2928,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Encoding'.allowReserved]", (path != null ? lpath_34 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.allowReserved]", (path != null ? lpath_34 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Encoding'.allowReserved]", (path != null ? lpath_35 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Encoding'.allowReserved]", (path != null ? lpath_35 : null));
                     return false;
                 }
                 continue;
@@ -2884,7 +2940,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Encoding']", (path != null ? lpath_34 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Encoding']", (path != null ? lpath_35 : null));
                 return false;
             }
         }
@@ -2911,21 +2967,21 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_36 = new Path(prop, path);
+            Path lpath_37 = new Path(prop, path);
             if (prop.compareTo("default") == 0)
             {
                 // handle may default property
                 // .'$openapi#Responses'.default
                 // .'$openapi#Responses'.default.'|'.0
-                res = json_model_25(pval, (path != null ? lpath_36 : null), rep);
+                res = json_model_25(pval, (path != null ? lpath_37 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Response\" [.'$openapi#Responses'.default.'|'.0]", (path != null ? lpath_36 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Response\" [.'$openapi#Responses'.default.'|'.0]", (path != null ? lpath_37 : null));
                     // .'$openapi#Responses'.default.'|'.1
-                    res = json_model_32(pval, (path != null ? lpath_36 : null), rep);
+                    res = json_model_32(pval, (path != null ? lpath_37 : null), rep);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Responses'.default.'|'.1]", (path != null ? lpath_36 : null));
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Responses'.default.'|'.1]", (path != null ? lpath_37 : null));
                     }
                 }
                 if (res)
@@ -2934,8 +2990,8 @@ public class openapi_311_models extends ModelChecker
                 }
                 else
                 {
-                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Responses'.default.'|']", (path != null ? lpath_36 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Responses'.default]", (path != null ? lpath_36 : null));
+                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Responses'.default.'|']", (path != null ? lpath_37 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Responses'.default]", (path != null ? lpath_37 : null));
                     return false;
                 }
                 continue;
@@ -2945,15 +3001,15 @@ public class openapi_311_models extends ModelChecker
                 // handle 2 re props
                 // .'$openapi#Responses'.'/^[1-5](\\d\\d|XX)$/'
                 // .'$openapi#Responses'.'/^[1-5](\\d\\d|XX)$/'.'|'.0
-                res = json_model_25(pval, (path != null ? lpath_36 : null), rep);
+                res = json_model_25(pval, (path != null ? lpath_37 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Response\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.0]", (path != null ? lpath_36 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Response\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.0]", (path != null ? lpath_37 : null));
                     // .'$openapi#Responses'.'/^[1-5](\\d\\d|XX)$/'.'|'.1
-                    res = json_model_32(pval, (path != null ? lpath_36 : null), rep);
+                    res = json_model_32(pval, (path != null ? lpath_37 : null), rep);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.1]", (path != null ? lpath_36 : null));
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.1]", (path != null ? lpath_37 : null));
                     }
                 }
                 if (res)
@@ -2962,7 +3018,7 @@ public class openapi_311_models extends ModelChecker
                 }
                 else
                 {
-                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path != null ? lpath_36 : null));
+                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path != null ? lpath_37 : null));
                     return false;
                 }
             }
@@ -2972,7 +3028,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Responses']", (path != null ? lpath_36 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Responses']", (path != null ? lpath_37 : null));
                 return false;
             }
         }
@@ -2980,7 +3036,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Response'.headers
-    public boolean _jm_obj_23(Object val, Path path, Report rep)
+    public boolean _jm_obj_24(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2993,19 +3049,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_38 = new Path(prop, path);
+            Path lpath_39 = new Path(prop, path);
             // handle other props
             // .'$openapi#Response'.headers.''
             // .'$openapi#Response'.headers.''.'|'.0
-            res = json_model_30(pval, (path != null ? lpath_38 : null), rep);
+            res = json_model_30(pval, (path != null ? lpath_39 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Header\" [.'$openapi#Response'.headers.''.'|'.0]", (path != null ? lpath_38 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Header\" [.'$openapi#Response'.headers.''.'|'.0]", (path != null ? lpath_39 : null));
                 // .'$openapi#Response'.headers.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_38 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_39 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Response'.headers.''.'|'.1]", (path != null ? lpath_38 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Response'.headers.''.'|'.1]", (path != null ? lpath_39 : null));
                 }
             }
             if (res)
@@ -3014,7 +3070,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Response'.headers.''.'|']", (path != null ? lpath_38 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Response'.headers.''.'|']", (path != null ? lpath_39 : null));
                 return false;
             }
         }
@@ -3022,7 +3078,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Response'.content
-    public boolean _jm_obj_24(Object val, Path path, Report rep)
+    public boolean _jm_obj_25(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -3035,13 +3091,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_39 = new Path(prop, path);
+            Path lpath_40 = new Path(prop, path);
             // handle other props
             // .'$openapi#Response'.content.''
-            res = json_model_22(pval, (path != null ? lpath_39 : null), rep);
+            res = json_model_22(pval, (path != null ? lpath_40 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#Response'.content.'']", (path != null ? lpath_39 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#Response'.content.'']", (path != null ? lpath_40 : null));
                 return false;
             }
         }
@@ -3049,7 +3105,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Response'.links
-    public boolean _jm_obj_25(Object val, Path path, Report rep)
+    public boolean _jm_obj_26(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -3062,19 +3118,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_40 = new Path(prop, path);
+            Path lpath_41 = new Path(prop, path);
             // handle other props
             // .'$openapi#Response'.links.''
             // .'$openapi#Response'.links.''.'|'.0
-            res = json_model_29(pval, (path != null ? lpath_40 : null), rep);
+            res = json_model_29(pval, (path != null ? lpath_41 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Link\" [.'$openapi#Response'.links.''.'|'.0]", (path != null ? lpath_40 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Link\" [.'$openapi#Response'.links.''.'|'.0]", (path != null ? lpath_41 : null));
                 // .'$openapi#Response'.links.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_40 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_41 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Response'.links.''.'|'.1]", (path != null ? lpath_40 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Response'.links.''.'|'.1]", (path != null ? lpath_41 : null));
                 }
             }
             if (res)
@@ -3083,7 +3139,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Response'.links.''.'|']", (path != null ? lpath_40 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Response'.links.''.'|']", (path != null ? lpath_41 : null));
                 return false;
             }
         }
@@ -3105,7 +3161,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_37 = new Path(prop, path);
+            Path lpath_38 = new Path(prop, path);
             if (prop.compareTo("description") == 0)
             {
                 // handle may description property
@@ -3113,8 +3169,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Response'.description]", (path != null ? lpath_37 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.description]", (path != null ? lpath_37 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Response'.description]", (path != null ? lpath_38 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.description]", (path != null ? lpath_38 : null));
                     return false;
                 }
                 continue;
@@ -3123,11 +3179,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may headers property
                 // .'$openapi#Response'.headers
-                res = _jm_obj_23(pval, (path != null ? lpath_37 : null), rep);
+                res = _jm_obj_24(pval, (path != null ? lpath_38 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Response'.headers]", (path != null ? lpath_37 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.headers]", (path != null ? lpath_37 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Response'.headers]", (path != null ? lpath_38 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.headers]", (path != null ? lpath_38 : null));
                     return false;
                 }
                 continue;
@@ -3136,11 +3192,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may content property
                 // .'$openapi#Response'.content
-                res = _jm_obj_24(pval, (path != null ? lpath_37 : null), rep);
+                res = _jm_obj_25(pval, (path != null ? lpath_38 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Response'.content]", (path != null ? lpath_37 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.content]", (path != null ? lpath_37 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Response'.content]", (path != null ? lpath_38 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.content]", (path != null ? lpath_38 : null));
                     return false;
                 }
                 continue;
@@ -3149,11 +3205,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may links property
                 // .'$openapi#Response'.links
-                res = _jm_obj_25(pval, (path != null ? lpath_37 : null), rep);
+                res = _jm_obj_26(pval, (path != null ? lpath_38 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Response'.links]", (path != null ? lpath_37 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.links]", (path != null ? lpath_37 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Response'.links]", (path != null ? lpath_38 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Response'.links]", (path != null ? lpath_38 : null));
                     return false;
                 }
                 continue;
@@ -3164,7 +3220,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Response']", (path != null ? lpath_37 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Response']", (path != null ? lpath_38 : null));
                 return false;
             }
         }
@@ -3186,21 +3242,21 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_41 = new Path(prop, path);
-            if (json_model_28(json.strToJSON(prop), (path != null ? lpath_41 : null), rep))
+            Path lpath_42 = new Path(prop, path);
+            if (json_model_28(json.strToJSON(prop), (path != null ? lpath_42 : null), rep))
             {
                 // handle 1 key props
                 // .'$openapi#Callback'.'$Expression'
                 // .'$openapi#Callback'.'$Expression'.'|'.0
-                res = json_model_12(pval, (path != null ? lpath_41 : null), rep);
+                res = json_model_12(pval, (path != null ? lpath_42 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", (path != null ? lpath_41 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", (path != null ? lpath_42 : null));
                     // .'$openapi#Callback'.'$Expression'.'|'.1
-                    res = json_model_32(pval, (path != null ? lpath_41 : null), rep);
+                    res = json_model_32(pval, (path != null ? lpath_42 : null), rep);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", (path != null ? lpath_41 : null));
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", (path != null ? lpath_42 : null));
                     }
                 }
                 if (res)
@@ -3209,7 +3265,7 @@ public class openapi_311_models extends ModelChecker
                 }
                 else
                 {
-                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Callback'.'$Expression'.'|']", (path != null ? lpath_41 : null));
+                    if (rep != null) rep.addEntry("no model matched [.'$openapi#Callback'.'$Expression'.'|']", (path != null ? lpath_42 : null));
                     return false;
                 }
             }
@@ -3219,7 +3275,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Callback']", (path != null ? lpath_41 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Callback']", (path != null ? lpath_42 : null));
                 return false;
             }
         }
@@ -3241,7 +3297,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_42 = new Path(prop, path);
+            Path lpath_43 = new Path(prop, path);
             if (prop.compareTo("summary") == 0)
             {
                 // handle may summary property
@@ -3249,8 +3305,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Example'.summary]", (path != null ? lpath_42 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Example'.summary]", (path != null ? lpath_42 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Example'.summary]", (path != null ? lpath_43 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Example'.summary]", (path != null ? lpath_43 : null));
                     return false;
                 }
                 continue;
@@ -3262,8 +3318,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Example'.description]", (path != null ? lpath_42 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Example'.description]", (path != null ? lpath_42 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Example'.description]", (path != null ? lpath_43 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Example'.description]", (path != null ? lpath_43 : null));
                     return false;
                 }
                 continue;
@@ -3282,8 +3338,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Example'.externalValue]", (path != null ? lpath_42 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Example'.externalValue]", (path != null ? lpath_42 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Example'.externalValue]", (path != null ? lpath_43 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Example'.externalValue]", (path != null ? lpath_43 : null));
                     return false;
                 }
                 continue;
@@ -3294,7 +3350,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Example']", (path != null ? lpath_42 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Example']", (path != null ? lpath_43 : null));
                 return false;
             }
         }
@@ -3314,7 +3370,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Link'.'|'.1
-    public boolean _jm_obj_26(Object val, Path path, Report rep)
+    public boolean _jm_obj_27(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -3324,7 +3380,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_43 = new Path(prop, path);
+            Path lpath_44 = new Path(prop, path);
             if (prop.compareTo("operationId") == 0)
             {
                 // handle must operationId property
@@ -3333,8 +3389,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.1.operationId]", (path != null ? lpath_43 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Link'.'|'.1.operationId]", (path != null ? lpath_43 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.1.operationId]", (path != null ? lpath_44 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Link'.'|'.1.operationId]", (path != null ? lpath_44 : null));
                     return false;
                 }
                 continue;
@@ -3346,7 +3402,7 @@ public class openapi_311_models extends ModelChecker
                 res = json.isObject(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.1.parameters]", (path != null ? lpath_43 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.1.parameters]", (path != null ? lpath_44 : null));
                     return false;
                 }
                 continue;
@@ -3365,8 +3421,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.1.description]", (path != null ? lpath_43 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.1.description]", (path != null ? lpath_43 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.1.description]", (path != null ? lpath_44 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.1.description]", (path != null ? lpath_44 : null));
                     return false;
                 }
                 continue;
@@ -3375,11 +3431,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may server property
                 // .'$openapi#Link'.'|'.1.server
-                res = json_model_8(pval, (path != null ? lpath_43 : null), rep);
+                res = json_model_8(pval, (path != null ? lpath_44 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.1.server]", (path != null ? lpath_43 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.1.server]", (path != null ? lpath_43 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.1.server]", (path != null ? lpath_44 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.1.server]", (path != null ? lpath_44 : null));
                     return false;
                 }
                 continue;
@@ -3390,7 +3446,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Link'.'|'.1]", (path != null ? lpath_43 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Link'.'|'.1]", (path != null ? lpath_44 : null));
                 return false;
             }
         }
@@ -3409,7 +3465,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Link'.'|'.0
-    public boolean _jm_obj_27(Object val, Path path, Report rep)
+    public boolean _jm_obj_28(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -3419,7 +3475,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_44 = new Path(prop, path);
+            Path lpath_45 = new Path(prop, path);
             if (prop.compareTo("operationRef") == 0)
             {
                 // handle must operationRef property
@@ -3428,8 +3484,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.0.operationRef]", (path != null ? lpath_44 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Link'.'|'.0.operationRef]", (path != null ? lpath_44 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.0.operationRef]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Link'.'|'.0.operationRef]", (path != null ? lpath_45 : null));
                     return false;
                 }
                 continue;
@@ -3441,7 +3497,7 @@ public class openapi_311_models extends ModelChecker
                 res = json.isObject(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.0.parameters]", (path != null ? lpath_44 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.0.parameters]", (path != null ? lpath_45 : null));
                     return false;
                 }
                 continue;
@@ -3460,8 +3516,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.0.description]", (path != null ? lpath_44 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.0.description]", (path != null ? lpath_44 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Link'.'|'.0.description]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.0.description]", (path != null ? lpath_45 : null));
                     return false;
                 }
                 continue;
@@ -3470,11 +3526,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may server property
                 // .'$openapi#Link'.'|'.0.server
-                res = json_model_8(pval, (path != null ? lpath_44 : null), rep);
+                res = json_model_8(pval, (path != null ? lpath_45 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.0.server]", (path != null ? lpath_44 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.0.server]", (path != null ? lpath_44 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.0.server]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Link'.'|'.0.server]", (path != null ? lpath_45 : null));
                     return false;
                 }
                 continue;
@@ -3485,7 +3541,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Link'.'|'.0]", (path != null ? lpath_44 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Link'.'|'.0]", (path != null ? lpath_45 : null));
                 return false;
             }
         }
@@ -3511,12 +3567,12 @@ public class openapi_311_models extends ModelChecker
         if (res)
         {
             // .'$openapi#Link'.'|'.0
-            res = _jm_obj_27(val, path, rep);
+            res = _jm_obj_28(val, path, rep);
             if (! res)
             {
                 if (rep != null) rep.addEntry("unexpected element [.'$openapi#Link'.'|'.0]", path);
                 // .'$openapi#Link'.'|'.1
-                res = _jm_obj_26(val, path, rep);
+                res = _jm_obj_27(val, path, rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.'$openapi#Link'.'|'.1]", path);
@@ -3539,7 +3595,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Header'.'|'.1.content
-    public boolean _jm_obj_29(Object val, Path path, Report rep)
+    public boolean _jm_obj_30(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -3552,13 +3608,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_46 = new Path(prop, path);
+            Path lpath_47 = new Path(prop, path);
             // handle other props
             // .'$openapi#Header'.'|'.1.content.''
-            res = json_model_22(pval, (path != null ? lpath_46 : null), rep);
+            res = json_model_22(pval, (path != null ? lpath_47 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.1.content.'']", (path != null ? lpath_46 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.1.content.'']", (path != null ? lpath_47 : null));
                 return false;
             }
         }
@@ -3566,7 +3622,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Header'.'|'.1
-    public boolean _jm_obj_28(Object val, Path path, Report rep)
+    public boolean _jm_obj_29(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -3575,7 +3631,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_45 = new Path(prop, path);
+            Path lpath_46 = new Path(prop, path);
             if (prop.compareTo("description") == 0)
             {
                 // handle may description property
@@ -3583,8 +3639,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Header'.'|'.1.description]", (path != null ? lpath_45 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.description]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Header'.'|'.1.description]", (path != null ? lpath_46 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.description]", (path != null ? lpath_46 : null));
                     return false;
                 }
                 continue;
@@ -3596,8 +3652,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.1.required]", (path != null ? lpath_45 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.required]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.1.required]", (path != null ? lpath_46 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.required]", (path != null ? lpath_46 : null));
                     return false;
                 }
                 continue;
@@ -3609,8 +3665,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.1.deprecated]", (path != null ? lpath_45 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.deprecated]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.1.deprecated]", (path != null ? lpath_46 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.deprecated]", (path != null ? lpath_46 : null));
                     return false;
                 }
                 continue;
@@ -3622,8 +3678,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path != null ? lpath_45 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path != null ? lpath_46 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.allowEmptyValue]", (path != null ? lpath_46 : null));
                     return false;
                 }
                 continue;
@@ -3632,11 +3688,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may content property
                 // .'$openapi#Header'.'|'.1.content
-                res = _jm_obj_29(pval, (path != null ? lpath_45 : null), rep);
+                res = _jm_obj_30(pval, (path != null ? lpath_46 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Header'.'|'.1.content]", (path != null ? lpath_45 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.content]", (path != null ? lpath_45 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Header'.'|'.1.content]", (path != null ? lpath_46 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.1.content]", (path != null ? lpath_46 : null));
                     return false;
                 }
                 continue;
@@ -3647,7 +3703,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Header'.'|'.1]", (path != null ? lpath_45 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Header'.'|'.1]", (path != null ? lpath_46 : null));
                 return false;
             }
         }
@@ -3655,7 +3711,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Header'.'|'.0.examples
-    public boolean _jm_obj_31(Object val, Path path, Report rep)
+    public boolean _jm_obj_32(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -3668,19 +3724,19 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_48 = new Path(prop, path);
+            Path lpath_49 = new Path(prop, path);
             // handle other props
             // .'$openapi#Header'.'|'.0.examples.''
             // .'$openapi#Header'.'|'.0.examples.''.'|'.0
-            res = json_model_27(pval, (path != null ? lpath_48 : null), rep);
+            res = json_model_27(pval, (path != null ? lpath_49 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#Header'.'|'.0.examples.''.'|'.0]", (path != null ? lpath_48 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Example\" [.'$openapi#Header'.'|'.0.examples.''.'|'.0]", (path != null ? lpath_49 : null));
                 // .'$openapi#Header'.'|'.0.examples.''.'|'.1
-                res = json_model_32(pval, (path != null ? lpath_48 : null), rep);
+                res = json_model_32(pval, (path != null ? lpath_49 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Header'.'|'.0.examples.''.'|'.1]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Reference\" [.'$openapi#Header'.'|'.0.examples.''.'|'.1]", (path != null ? lpath_49 : null));
                 }
             }
             if (res)
@@ -3689,7 +3745,7 @@ public class openapi_311_models extends ModelChecker
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$openapi#Header'.'|'.0.examples.''.'|']", (path != null ? lpath_48 : null));
+                if (rep != null) rep.addEntry("no model matched [.'$openapi#Header'.'|'.0.examples.''.'|']", (path != null ? lpath_49 : null));
                 return false;
             }
         }
@@ -3697,7 +3753,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#Header'.'|'.0
-    public boolean _jm_obj_30(Object val, Path path, Report rep)
+    public boolean _jm_obj_31(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -3706,7 +3762,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_47 = new Path(prop, path);
+            Path lpath_48 = new Path(prop, path);
             if (prop.compareTo("description") == 0)
             {
                 // handle may description property
@@ -3714,8 +3770,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Header'.'|'.0.description]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.description]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Header'.'|'.0.description]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.description]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3727,8 +3783,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.required]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.required]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.required]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.required]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3740,8 +3796,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.deprecated]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.deprecated]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.deprecated]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.deprecated]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3753,8 +3809,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.allowEmptyValue]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3763,11 +3819,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may style property
                 // .'$openapi#Header'.'|'.0.style
-                res = json_model_17(pval, (path != null ? lpath_47 : null), rep);
+                res = json_model_17(pval, (path != null ? lpath_48 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Style\" [.'$openapi#Header'.'|'.0.style]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.style]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Style\" [.'$openapi#Header'.'|'.0.style]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.style]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3779,8 +3835,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.explode]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.explode]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.explode]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.explode]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3792,8 +3848,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.allowReserved]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.allowReserved]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#Header'.'|'.0.allowReserved]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.allowReserved]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3809,11 +3865,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may examples property
                 // .'$openapi#Header'.'|'.0.examples
-                res = _jm_obj_31(pval, (path != null ? lpath_47 : null), rep);
+                res = _jm_obj_32(pval, (path != null ? lpath_48 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Header'.'|'.0.examples]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.examples]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#Header'.'|'.0.examples]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.examples]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3822,11 +3878,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may model property
                 // .'$openapi#Header'.'|'.0.model
-                res = json_model_99(pval, (path != null ? lpath_47 : null), rep);
+                res = json_model_99(pval, (path != null ? lpath_48 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.0.model]", (path != null ? lpath_47 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.model]", (path != null ? lpath_47 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.0.model]", (path != null ? lpath_48 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Header'.'|'.0.model]", (path != null ? lpath_48 : null));
                     return false;
                 }
                 continue;
@@ -3837,7 +3893,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Header'.'|'.0]", (path != null ? lpath_47 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Header'.'|'.0]", (path != null ? lpath_48 : null));
                 return false;
             }
         }
@@ -3853,12 +3909,12 @@ public class openapi_311_models extends ModelChecker
         if (res)
         {
             // .'$openapi#Header'.'|'.0
-            res = _jm_obj_30(val, path, rep);
+            res = _jm_obj_31(val, path, rep);
             if (! res)
             {
                 if (rep != null) rep.addEntry("unexpected element [.'$openapi#Header'.'|'.0]", path);
                 // .'$openapi#Header'.'|'.1
-                res = _jm_obj_28(val, path, rep);
+                res = _jm_obj_29(val, path, rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.'$openapi#Header'.'|'.1]", path);
@@ -3896,7 +3952,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_49 = new Path(prop, path);
+            Path lpath_50 = new Path(prop, path);
             if (prop.compareTo("name") == 0)
             {
                 // handle must name property
@@ -3905,8 +3961,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Tag'.name]", (path != null ? lpath_49 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Tag'.name]", (path != null ? lpath_49 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Tag'.name]", (path != null ? lpath_50 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Tag'.name]", (path != null ? lpath_50 : null));
                     return false;
                 }
                 continue;
@@ -3918,8 +3974,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Tag'.description]", (path != null ? lpath_49 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Tag'.description]", (path != null ? lpath_49 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Tag'.description]", (path != null ? lpath_50 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Tag'.description]", (path != null ? lpath_50 : null));
                     return false;
                 }
                 continue;
@@ -3928,11 +3984,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may externalDocs property
                 // .'$openapi#Tag'.externalDocs
-                res = json_model_14(pval, (path != null ? lpath_49 : null), rep);
+                res = json_model_14(pval, (path != null ? lpath_50 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", (path != null ? lpath_49 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Tag'.externalDocs]", (path != null ? lpath_49 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", (path != null ? lpath_50 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Tag'.externalDocs]", (path != null ? lpath_50 : null));
                     return false;
                 }
                 continue;
@@ -3943,7 +3999,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Tag']", (path != null ? lpath_49 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Tag']", (path != null ? lpath_50 : null));
                 return false;
             }
         }
@@ -3977,7 +4033,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_50 = new Path(prop, path);
+            Path lpath_51 = new Path(prop, path);
             if (prop.compareTo("$ref") == 0)
             {
                 // handle must $ref property
@@ -3986,8 +4042,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Reference'.'$ref']", (path != null ? lpath_50 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Reference'.'$ref']", (path != null ? lpath_50 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Reference'.'$ref']", (path != null ? lpath_51 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#Reference'.'$ref']", (path != null ? lpath_51 : null));
                     return false;
                 }
                 continue;
@@ -3999,8 +4055,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Reference'.summary]", (path != null ? lpath_50 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Reference'.summary]", (path != null ? lpath_50 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Reference'.summary]", (path != null ? lpath_51 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Reference'.summary]", (path != null ? lpath_51 : null));
                     return false;
                 }
                 continue;
@@ -4012,13 +4068,13 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Reference'.description]", (path != null ? lpath_50 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Reference'.description]", (path != null ? lpath_50 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#Reference'.description]", (path != null ? lpath_51 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#Reference'.description]", (path != null ? lpath_51 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Reference']", (path != null ? lpath_50 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#Reference']", (path != null ? lpath_51 : null));
             return false;
         }
         if (must_count != 1)
@@ -4037,7 +4093,7 @@ public class openapi_311_models extends ModelChecker
 
 
     // object .'$openapi#SecurityScheme'.'|'.0
-    public boolean _jm_obj_32(Object val, Path path, Report rep)
+    public boolean _jm_obj_33(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -4051,7 +4107,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_51 = new Path(prop, path);
+            Path lpath_52 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -4060,8 +4116,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("apiKey") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", (path != null ? lpath_51 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", (path != null ? lpath_51 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", (path != null ? lpath_52 : null));
                     return false;
                 }
                 continue;
@@ -4074,8 +4130,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", (path != null ? lpath_51 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", (path != null ? lpath_51 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", (path != null ? lpath_52 : null));
                     return false;
                 }
                 continue;
@@ -4088,8 +4144,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isScalar(pval) && _jm_cst_3_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", (path != null ? lpath_51 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", (path != null ? lpath_51 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", (path != null ? lpath_52 : null));
                     return false;
                 }
                 continue;
@@ -4101,13 +4157,13 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", (path != null ? lpath_51 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", (path != null ? lpath_51 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", (path != null ? lpath_52 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", (path != null ? lpath_51 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", (path != null ? lpath_52 : null));
             return false;
         }
         if (must_count != 3)
@@ -4138,7 +4194,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#SecurityScheme'.'|'.1
-    public boolean _jm_obj_33(Object val, Path path, Report rep)
+    public boolean _jm_obj_34(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -4152,7 +4208,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_52 = new Path(prop, path);
+            Path lpath_53 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -4161,8 +4217,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("http") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", (path != null ? lpath_52 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", (path != null ? lpath_53 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", (path != null ? lpath_53 : null));
                     return false;
                 }
                 continue;
@@ -4173,11 +4229,11 @@ public class openapi_311_models extends ModelChecker
                 must_count += 1;
                 // .'$openapi#SecurityScheme'.'|'.1.scheme
                 // "/bearer/i"
-                res = json.isString(pval) && _jm_re_3(json.asString(pval), (path != null ? lpath_52 : null), rep);
+                res = json.isString(pval) && _jm_re_3(json.asString(pval), (path != null ? lpath_53 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path != null ? lpath_52 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path != null ? lpath_53 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path != null ? lpath_53 : null));
                     return false;
                 }
                 continue;
@@ -4189,8 +4245,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path != null ? lpath_52 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path != null ? lpath_53 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path != null ? lpath_53 : null));
                     return false;
                 }
                 continue;
@@ -4202,13 +4258,13 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", (path != null ? lpath_52 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", (path != null ? lpath_52 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", (path != null ? lpath_53 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", (path != null ? lpath_53 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", (path != null ? lpath_52 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", (path != null ? lpath_53 : null));
             return false;
         }
         if (must_count != 2)
@@ -4230,7 +4286,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#SecurityScheme'.'|'.2
-    public boolean _jm_obj_34(Object val, Path path, Report rep)
+    public boolean _jm_obj_35(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -4244,7 +4300,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_53 = new Path(prop, path);
+            Path lpath_54 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -4253,8 +4309,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("http") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", (path != null ? lpath_53 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", (path != null ? lpath_53 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", (path != null ? lpath_54 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", (path != null ? lpath_54 : null));
                     return false;
                 }
                 continue;
@@ -4267,8 +4323,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path != null ? lpath_53 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path != null ? lpath_53 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path != null ? lpath_54 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path != null ? lpath_54 : null));
                     return false;
                 }
                 continue;
@@ -4280,13 +4336,13 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", (path != null ? lpath_53 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", (path != null ? lpath_53 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", (path != null ? lpath_54 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", (path != null ? lpath_54 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", (path != null ? lpath_53 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", (path != null ? lpath_54 : null));
             return false;
         }
         if (must_count != 2)
@@ -4308,7 +4364,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#SecurityScheme'.'|'.3
-    public boolean _jm_obj_35(Object val, Path path, Report rep)
+    public boolean _jm_obj_36(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -4322,7 +4378,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_54 = new Path(prop, path);
+            Path lpath_55 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -4331,8 +4387,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("oauth2") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.3.type]", (path != null ? lpath_54 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", (path != null ? lpath_54 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.3.type]", (path != null ? lpath_55 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", (path != null ? lpath_55 : null));
                     return false;
                 }
                 continue;
@@ -4342,11 +4398,11 @@ public class openapi_311_models extends ModelChecker
                 // handle must flows property
                 must_count += 1;
                 // .'$openapi#SecurityScheme'.'|'.3.flows
-                res = json_model_43(pval, (path != null ? lpath_54 : null), rep);
+                res = json_model_43(pval, (path != null ? lpath_55 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.3.flows]", (path != null ? lpath_54 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.flows]", (path != null ? lpath_54 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.3.flows]", (path != null ? lpath_55 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.flows]", (path != null ? lpath_55 : null));
                     return false;
                 }
                 continue;
@@ -4358,13 +4414,13 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", (path != null ? lpath_54 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", (path != null ? lpath_54 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", (path != null ? lpath_55 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", (path != null ? lpath_55 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", (path != null ? lpath_54 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", (path != null ? lpath_55 : null));
             return false;
         }
         if (must_count != 2)
@@ -4386,7 +4442,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#SecurityScheme'.'|'.4
-    public boolean _jm_obj_36(Object val, Path path, Report rep)
+    public boolean _jm_obj_37(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -4400,7 +4456,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_55 = new Path(prop, path);
+            Path lpath_56 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -4409,8 +4465,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("openIdConnect") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.4.type]", (path != null ? lpath_55 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", (path != null ? lpath_55 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.4.type]", (path != null ? lpath_56 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", (path != null ? lpath_56 : null));
                     return false;
                 }
                 continue;
@@ -4423,8 +4479,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && rt.is_valid_url(json.asString(pval));
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path != null ? lpath_55 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path != null ? lpath_55 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path != null ? lpath_56 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path != null ? lpath_56 : null));
                     return false;
                 }
                 continue;
@@ -4436,13 +4492,13 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", (path != null ? lpath_55 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", (path != null ? lpath_55 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", (path != null ? lpath_56 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", (path != null ? lpath_56 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", (path != null ? lpath_55 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", (path != null ? lpath_56 : null));
             return false;
         }
         if (must_count != 2)
@@ -4464,7 +4520,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#SecurityScheme'.'|'.5
-    public boolean _jm_obj_37(Object val, Path path, Report rep)
+    public boolean _jm_obj_38(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -4477,7 +4533,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_56 = new Path(prop, path);
+            Path lpath_57 = new Path(prop, path);
             if (prop.compareTo("description") == 0)
             {
                 // handle may description property
@@ -4485,8 +4541,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", (path != null ? lpath_56 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", (path != null ? lpath_56 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", (path != null ? lpath_57 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", (path != null ? lpath_57 : null));
                     return false;
                 }
                 continue;
@@ -4497,7 +4553,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", (path != null ? lpath_56 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", (path != null ? lpath_57 : null));
                 return false;
             }
         }
@@ -4537,12 +4593,12 @@ public class openapi_311_models extends ModelChecker
         if (! res)
         {
             // .'$openapi#SecurityScheme'.'|'.5
-            res = _jm_obj_37(val, path, rep);
+            res = _jm_obj_38(val, path, rep);
             if (! res)
             {
                 if (rep != null) rep.addEntry("unexpected element [.'$openapi#SecurityScheme'.'|'.5]", path);
                 // .'$openapi#SecurityScheme'.'|'.2
-                res = _jm_obj_34(val, path, rep);
+                res = _jm_obj_35(val, path, rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.'$openapi#SecurityScheme'.'|'.2]", path);
@@ -4567,16 +4623,16 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_57 = new Path(prop, path);
+            Path lpath_58 = new Path(prop, path);
             if (prop.compareTo("implicit") == 0)
             {
                 // handle may implicit property
                 // .'$openapi#OAuthFlows'.implicit
-                res = json_model_44(pval, (path != null ? lpath_57 : null), rep);
+                res = json_model_44(pval, (path != null ? lpath_58 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.implicit]", (path != null ? lpath_57 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", (path != null ? lpath_57 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.implicit]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", (path != null ? lpath_58 : null));
                     return false;
                 }
                 continue;
@@ -4585,11 +4641,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may password property
                 // .'$openapi#OAuthFlows'.password
-                res = json_model_44(pval, (path != null ? lpath_57 : null), rep);
+                res = json_model_44(pval, (path != null ? lpath_58 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.password]", (path != null ? lpath_57 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.password]", (path != null ? lpath_57 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.password]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.password]", (path != null ? lpath_58 : null));
                     return false;
                 }
                 continue;
@@ -4598,11 +4654,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may clientCredentials property
                 // .'$openapi#OAuthFlows'.clientCredentials
-                res = json_model_44(pval, (path != null ? lpath_57 : null), rep);
+                res = json_model_44(pval, (path != null ? lpath_58 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.clientCredentials]", (path != null ? lpath_57 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", (path != null ? lpath_57 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.clientCredentials]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", (path != null ? lpath_58 : null));
                     return false;
                 }
                 continue;
@@ -4611,11 +4667,11 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle may authorizationCode property
                 // .'$openapi#OAuthFlows'.authorizationCode
-                res = json_model_44(pval, (path != null ? lpath_57 : null), rep);
+                res = json_model_44(pval, (path != null ? lpath_58 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.authorizationCode]", (path != null ? lpath_57 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", (path != null ? lpath_57 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$OAuthFlow\" [.'$openapi#OAuthFlows'.authorizationCode]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", (path != null ? lpath_58 : null));
                     return false;
                 }
                 continue;
@@ -4626,7 +4682,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#OAuthFlows']", (path != null ? lpath_57 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#OAuthFlows']", (path != null ? lpath_58 : null));
                 return false;
             }
         }
@@ -4634,7 +4690,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#OAuthFlow'.scopes
-    public boolean _jm_obj_38(Object val, Path path, Report rep)
+    public boolean _jm_obj_39(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -4647,13 +4703,13 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_59 = new Path(prop, path);
+            Path lpath_60 = new Path(prop, path);
             // handle other props
             // .'$openapi#OAuthFlow'.scopes.''
             res = json.isString(pval);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#OAuthFlow'.scopes.'']", (path != null ? lpath_59 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#OAuthFlow'.scopes.'']", (path != null ? lpath_60 : null));
                 return false;
             }
         }
@@ -4676,7 +4732,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_58 = new Path(prop, path);
+            Path lpath_59 = new Path(prop, path);
             if (prop.compareTo("authorizationUrl") == 0)
             {
                 // handle must authorizationUrl property
@@ -4685,8 +4741,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && rt.is_valid_url(json.asString(pval));
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.authorizationUrl]", (path != null ? lpath_58 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#OAuthFlow'.authorizationUrl]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.authorizationUrl]", (path != null ? lpath_59 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#OAuthFlow'.authorizationUrl]", (path != null ? lpath_59 : null));
                     return false;
                 }
                 continue;
@@ -4699,8 +4755,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && rt.is_valid_url(json.asString(pval));
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.tokenUrl]", (path != null ? lpath_58 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#OAuthFlow'.tokenUrl]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.tokenUrl]", (path != null ? lpath_59 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#OAuthFlow'.tokenUrl]", (path != null ? lpath_59 : null));
                     return false;
                 }
                 continue;
@@ -4710,11 +4766,11 @@ public class openapi_311_models extends ModelChecker
                 // handle must scopes property
                 must_count += 1;
                 // .'$openapi#OAuthFlow'.scopes
-                res = _jm_obj_38(pval, (path != null ? lpath_58 : null), rep);
+                res = _jm_obj_39(pval, (path != null ? lpath_59 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#OAuthFlow'.scopes]", (path != null ? lpath_58 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#OAuthFlow'.scopes]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$openapi#OAuthFlow'.scopes]", (path != null ? lpath_59 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#OAuthFlow'.scopes]", (path != null ? lpath_59 : null));
                     return false;
                 }
                 continue;
@@ -4726,8 +4782,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval) && rt.is_valid_url(json.asString(pval));
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.refreshUrl]", (path != null ? lpath_58 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlow'.refreshUrl]", (path != null ? lpath_58 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.refreshUrl]", (path != null ? lpath_59 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#OAuthFlow'.refreshUrl]", (path != null ? lpath_59 : null));
                     return false;
                 }
                 continue;
@@ -4738,7 +4794,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#OAuthFlow']", (path != null ? lpath_58 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#OAuthFlow']", (path != null ? lpath_59 : null));
                 return false;
             }
         }
@@ -4779,7 +4835,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_60 = new Path(prop, path);
+            Path lpath_61 = new Path(prop, path);
             // handle other props
             // .'$openapi#SecurityRequirement'.''
             res = json.isArray(pval);
@@ -4791,19 +4847,19 @@ public class openapi_311_models extends ModelChecker
                 {
                     arr_10_idx++;
                     Object arr_10_item = arr_10_item_loop.next();
-                    Path arr_10_lpath = new Path(arr_10_idx, (path != null ? lpath_60 : null));
+                    Path arr_10_lpath = new Path(arr_10_idx, (path != null ? lpath_61 : null));
                     // .'$openapi#SecurityRequirement'.''.0
                     res = json.isString(arr_10_item);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", ((path != null ? lpath_60 : null) != null ? arr_10_lpath : null));
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", ((path != null ? lpath_61 : null) != null ? arr_10_lpath : null));
                         break;
                     }
                 }
             }
             if (! res)
             {
-                if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#SecurityRequirement'.'']", (path != null ? lpath_60 : null));
+                if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#SecurityRequirement'.'']", (path != null ? lpath_61 : null));
                 return false;
             }
         }
@@ -4931,7 +4987,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#model#Element'.'|'.5
-    public boolean _jm_obj_39(Object val, Path path, Report rep)
+    public boolean _jm_obj_40(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -4940,7 +4996,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_61 = new Path(prop, path);
+            Path lpath_62 = new Path(prop, path);
             if (prop.compareTo("#") == 0)
             {
                 // handle may # property
@@ -4948,20 +5004,20 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", (path != null ? lpath_61 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", (path != null ? lpath_61 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", (path != null ? lpath_62 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", (path != null ? lpath_62 : null));
                     return false;
                 }
                 continue;
             }
-            if (json_model_91(json.strToJSON(prop), (path != null ? lpath_61 : null), rep))
+            if (json_model_91(json.strToJSON(prop), (path != null ? lpath_62 : null), rep))
             {
                 // handle 1 key props
                 // .'$openapi#model#Element'.'|'.5.'$Prop'
-                res = json_model_99(pval, (path != null ? lpath_61 : null), rep);
+                res = json_model_99(pval, (path != null ? lpath_62 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", (path != null ? lpath_61 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", (path != null ? lpath_62 : null));
                     return false;
                 }
             }
@@ -4971,7 +5027,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.5]", (path != null ? lpath_61 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.5]", (path != null ? lpath_62 : null));
                 return false;
             }
         }
@@ -4979,7 +5035,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#model#Element'.'|'.4
-    public boolean _jm_obj_40(Object val, Path path, Report rep)
+    public boolean _jm_obj_41(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -4989,7 +5045,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_62 = new Path(prop, path);
+            Path lpath_63 = new Path(prop, path);
             if (prop.compareTo("+") == 0)
             {
                 // handle must + property
@@ -5004,20 +5060,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_12_idx++;
                         Object arr_12_item = arr_12_item_loop.next();
-                        Path arr_12_lpath = new Path(arr_12_idx, (path != null ? lpath_62 : null));
+                        Path arr_12_lpath = new Path(arr_12_idx, (path != null ? lpath_63 : null));
                         // .'$openapi#model#Element'.'|'.4.'+'.0
-                        res = json_model_83(arr_12_item, ((path != null ? lpath_62 : null) != null ? arr_12_lpath : null), rep);
+                        res = json_model_83(arr_12_item, ((path != null ? lpath_63 : null) != null ? arr_12_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", ((path != null ? lpath_62 : null) != null ? arr_12_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", ((path != null ? lpath_63 : null) != null ? arr_12_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", (path != null ? lpath_62 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", (path != null ? lpath_62 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", (path != null ? lpath_63 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", (path != null ? lpath_63 : null));
                     return false;
                 }
                 continue;
@@ -5029,8 +5085,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", (path != null ? lpath_62 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", (path != null ? lpath_62 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", (path != null ? lpath_63 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", (path != null ? lpath_63 : null));
                     return false;
                 }
                 continue;
@@ -5041,7 +5097,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.4]", (path != null ? lpath_62 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.4]", (path != null ? lpath_63 : null));
                 return false;
             }
         }
@@ -5060,7 +5116,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#model#Element'.'|'.3
-    public boolean _jm_obj_41(Object val, Path path, Report rep)
+    public boolean _jm_obj_42(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -5070,7 +5126,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_63 = new Path(prop, path);
+            Path lpath_64 = new Path(prop, path);
             if (prop.compareTo("^") == 0)
             {
                 // handle must ^ property
@@ -5085,20 +5141,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_13_idx++;
                         Object arr_13_item = arr_13_item_loop.next();
-                        Path arr_13_lpath = new Path(arr_13_idx, (path != null ? lpath_63 : null));
+                        Path arr_13_lpath = new Path(arr_13_idx, (path != null ? lpath_64 : null));
                         // .'$openapi#model#Element'.'|'.3.'^'.0
-                        res = json_model_83(arr_13_item, ((path != null ? lpath_63 : null) != null ? arr_13_lpath : null), rep);
+                        res = json_model_83(arr_13_item, ((path != null ? lpath_64 : null) != null ? arr_13_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", ((path != null ? lpath_63 : null) != null ? arr_13_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", ((path != null ? lpath_64 : null) != null ? arr_13_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", (path != null ? lpath_63 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", (path != null ? lpath_63 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", (path != null ? lpath_64 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", (path != null ? lpath_64 : null));
                     return false;
                 }
                 continue;
@@ -5110,8 +5166,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", (path != null ? lpath_63 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", (path != null ? lpath_63 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", (path != null ? lpath_64 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", (path != null ? lpath_64 : null));
                     return false;
                 }
                 continue;
@@ -5122,7 +5178,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.3]", (path != null ? lpath_63 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.3]", (path != null ? lpath_64 : null));
                 return false;
             }
         }
@@ -5141,7 +5197,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#model#Element'.'|'.2
-    public boolean _jm_obj_42(Object val, Path path, Report rep)
+    public boolean _jm_obj_43(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -5151,7 +5207,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_64 = new Path(prop, path);
+            Path lpath_65 = new Path(prop, path);
             if (prop.compareTo("&") == 0)
             {
                 // handle must & property
@@ -5166,20 +5222,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_14_idx++;
                         Object arr_14_item = arr_14_item_loop.next();
-                        Path arr_14_lpath = new Path(arr_14_idx, (path != null ? lpath_64 : null));
+                        Path arr_14_lpath = new Path(arr_14_idx, (path != null ? lpath_65 : null));
                         // .'$openapi#model#Element'.'|'.2.'&'.0
-                        res = json_model_83(arr_14_item, ((path != null ? lpath_64 : null) != null ? arr_14_lpath : null), rep);
+                        res = json_model_83(arr_14_item, ((path != null ? lpath_65 : null) != null ? arr_14_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", ((path != null ? lpath_64 : null) != null ? arr_14_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", ((path != null ? lpath_65 : null) != null ? arr_14_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", (path != null ? lpath_64 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", (path != null ? lpath_64 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", (path != null ? lpath_65 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", (path != null ? lpath_65 : null));
                     return false;
                 }
                 continue;
@@ -5191,8 +5247,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", (path != null ? lpath_64 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", (path != null ? lpath_64 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", (path != null ? lpath_65 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", (path != null ? lpath_65 : null));
                     return false;
                 }
                 continue;
@@ -5203,7 +5259,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.2]", (path != null ? lpath_64 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.2]", (path != null ? lpath_65 : null));
                 return false;
             }
         }
@@ -5222,7 +5278,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#model#Element'.'|'.1
-    public boolean _jm_obj_43(Object val, Path path, Report rep)
+    public boolean _jm_obj_44(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -5232,7 +5288,7 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_65 = new Path(prop, path);
+            Path lpath_66 = new Path(prop, path);
             if (prop.compareTo("|") == 0)
             {
                 // handle must | property
@@ -5247,20 +5303,20 @@ public class openapi_311_models extends ModelChecker
                     {
                         arr_15_idx++;
                         Object arr_15_item = arr_15_item_loop.next();
-                        Path arr_15_lpath = new Path(arr_15_idx, (path != null ? lpath_65 : null));
+                        Path arr_15_lpath = new Path(arr_15_idx, (path != null ? lpath_66 : null));
                         // .'$openapi#model#Element'.'|'.1.'|'.0
-                        res = json_model_83(arr_15_item, ((path != null ? lpath_65 : null) != null ? arr_15_lpath : null), rep);
+                        res = json_model_83(arr_15_item, ((path != null ? lpath_66 : null) != null ? arr_15_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", ((path != null ? lpath_65 : null) != null ? arr_15_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", ((path != null ? lpath_66 : null) != null ? arr_15_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", (path != null ? lpath_65 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", (path != null ? lpath_65 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", (path != null ? lpath_66 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", (path != null ? lpath_66 : null));
                     return false;
                 }
                 continue;
@@ -5272,8 +5328,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", (path != null ? lpath_65 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", (path != null ? lpath_65 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", (path != null ? lpath_66 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", (path != null ? lpath_66 : null));
                     return false;
                 }
                 continue;
@@ -5284,7 +5340,7 @@ public class openapi_311_models extends ModelChecker
                 res = true;
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.1]", (path != null ? lpath_65 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.1]", (path != null ? lpath_66 : null));
                 return false;
             }
         }
@@ -5313,7 +5369,7 @@ public class openapi_311_models extends ModelChecker
     }
 
     // object .'$openapi#model#Element'.'|'.0
-    public boolean _jm_obj_44(Object val, Path path, Report rep)
+    public boolean _jm_obj_45(Object val, Path path, Report rep)
     {
         // value known to be an object
         boolean res;
@@ -5323,17 +5379,17 @@ public class openapi_311_models extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_66 = new Path(prop, path);
+            Path lpath_67 = new Path(prop, path);
             if (prop.compareTo("@") == 0)
             {
                 // handle must @ property
                 must_count += 1;
                 // .'$openapi#model#Element'.'|'.0.'@'
-                res = json_model_99(pval, (path != null ? lpath_66 : null), rep);
+                res = json_model_99(pval, (path != null ? lpath_67 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", (path != null ? lpath_66 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", (path != null ? lpath_66 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", (path != null ? lpath_67 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", (path != null ? lpath_67 : null));
                     return false;
                 }
                 continue;
@@ -5345,8 +5401,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", (path != null ? lpath_66 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", (path != null ? lpath_66 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", (path != null ? lpath_67 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", (path != null ? lpath_67 : null));
                     return false;
                 }
                 continue;
@@ -5358,8 +5414,8 @@ public class openapi_311_models extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.'$openapi#model#Element'.'|'.0.'!']", (path != null ? lpath_66 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", (path != null ? lpath_66 : null));
+                    if (rep != null) rep.addEntry("not a bool [.'$openapi#model#Element'.'|'.0.'!']", (path != null ? lpath_67 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", (path != null ? lpath_67 : null));
                     return false;
                 }
                 continue;
@@ -5372,10 +5428,10 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle 3 re props
                 // .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
-                res = json_model_77(pval, (path != null ? lpath_66 : null), rep);
+                res = json_model_77(pval, (path != null ? lpath_67 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", (path != null ? lpath_66 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", (path != null ? lpath_67 : null));
                     return false;
                 }
             }
@@ -5383,16 +5439,16 @@ public class openapi_311_models extends ModelChecker
             {
                 // handle 3 re props
                 // .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
-                res = json_model_78(pval, (path != null ? lpath_66 : null), rep);
+                res = json_model_78(pval, (path != null ? lpath_67 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", (path != null ? lpath_66 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", (path != null ? lpath_67 : null));
                     return false;
                 }
             }
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.0]", (path != null ? lpath_66 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.'$openapi#model#Element'.'|'.0]", (path != null ? lpath_67 : null));
                 return false;
             }
         }
@@ -5418,32 +5474,32 @@ public class openapi_311_models extends ModelChecker
         if (res)
         {
             // .'$openapi#model#Element'.'|'.0
-            res = _jm_obj_44(val, path, rep);
+            res = _jm_obj_45(val, path, rep);
             if (! res)
             {
                 if (rep != null) rep.addEntry("unexpected element [.'$openapi#model#Element'.'|'.0]", path);
                 // .'$openapi#model#Element'.'|'.1
-                res = _jm_obj_43(val, path, rep);
+                res = _jm_obj_44(val, path, rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.'$openapi#model#Element'.'|'.1]", path);
                     // .'$openapi#model#Element'.'|'.2
-                    res = _jm_obj_42(val, path, rep);
+                    res = _jm_obj_43(val, path, rep);
                     if (! res)
                     {
                         if (rep != null) rep.addEntry("unexpected element [.'$openapi#model#Element'.'|'.2]", path);
                         // .'$openapi#model#Element'.'|'.3
-                        res = _jm_obj_41(val, path, rep);
+                        res = _jm_obj_42(val, path, rep);
                         if (! res)
                         {
                             if (rep != null) rep.addEntry("unexpected element [.'$openapi#model#Element'.'|'.3]", path);
                             // .'$openapi#model#Element'.'|'.4
-                            res = _jm_obj_40(val, path, rep);
+                            res = _jm_obj_41(val, path, rep);
                             if (! res)
                             {
                                 if (rep != null) rep.addEntry("unexpected element [.'$openapi#model#Element'.'|'.4]", path);
                                 // .'$openapi#model#Element'.'|'.5
-                                res = _jm_obj_39(val, path, rep);
+                                res = _jm_obj_40(val, path, rep);
                                 if (! res)
                                 {
                                     if (rep != null) rep.addEntry("unexpected element [.'$openapi#model#Element'.'|'.5]", path);
@@ -6033,10 +6089,10 @@ public class openapi_311_models extends ModelChecker
             _jm_cst_3_set.add(json.safeJSON("\"cookie\""));
             _jm_re_3_pat = Pattern.compile("(?i)bearer");
             _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"apiKey\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_32(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"http\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_33(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"oauth2\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_35(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"openIdConnect\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_36(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"apiKey\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_33(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"http\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_34(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"oauth2\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_36(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"openIdConnect\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_37(o, p, r);} });
             _jm_re_4_pat = Pattern.compile("(?s)^#.");
             _jm_re_5_pat = Pattern.compile("^(<=|>=|<|>)$");
             _jm_re_6_pat = Pattern.compile("^(=|!=)$");

@@ -31,7 +31,7 @@ geo.values.json[29]: FAIL
 geo.values.json[30]: FAIL
 geo.values.json[31]: PASS
 geo.values.json[32]: PASS
-geo.values.json[33]: ERROR unexpected FAIL
+geo.values.json[33]: PASS
 geo.values.json[34]: FAIL
 geo.values.json[35]: FAIL
 geo.values.json[36]: FAIL
