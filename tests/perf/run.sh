@@ -215,7 +215,8 @@ for dir ; do
   [ $name = "openapi" ] && jsu_opts+=" --no-id --no-fix" jmc_c_run_opts+=" --clamp-ints"
 
   # always take the fuzzy version for JSON Schema Draft-04 meta schema (or 87% rejections)
-  [ $name = "draft-04" ] && jsu_opts+=" --no-fix"
+  # WIP testing with geojson for performance fairness
+  [ $name = "draft-04" -o $name = "geojson" ] && jsu_opts+=" --no-fix"
 
   # JMC compiler forwarded options:
   #

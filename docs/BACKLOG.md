@@ -8,6 +8,7 @@
 - [x] models: improve `geo` and `geo-easy` with bounded `bbox`
 - [x] models: name `geo` root object to ease imports
 - [x] models: add `geo-compat` model not check position max length
+- [x] bench: use `geo-compat` for benchmarking
 - [ ] optim: check inlining for `geo`
 - [ ] bench: show count of failed cases if any
 - [ ] front: report compilation performance with some granularity
