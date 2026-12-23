@@ -21,14 +21,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         int64_t ival_0 = json_integer_value(val);
         res = ival_0 <= 9223372036854775807 && ival_0 >= -9223372036854775808;
-        if (unlikely(! res))
-        {
-            if (rep) jm_report_add_entry(rep, "constraints failed [.]", path);
-        }
-    }
-    else
-    {
-        if (rep) jm_report_add_entry(rep, "not a -1 strict int [.'@']", path);
     }
     return res;
 }

@@ -23,12 +23,7 @@ public class large_int extends ModelChecker
     public boolean json_model_1(Object val, Path path, Report rep)
     {
         // .
-        boolean res = json.isInteger(val);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a -1 strict int [.]", path);
-        }
-        return res;
+        return json.isInteger(val);
     }
 
 

@@ -32,19 +32,13 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool = isinstance(val, list)
     if res:
         for arr_0_idx, arr_0_item in enumerate(val):
-            arr_0_lpath: Path = (path + [ arr_0_idx ]) if path is not None else None
             # .'$position'.'@'.0
             res = isinstance(arr_0_item, (int, float)) and not isinstance(arr_0_item, bool)
             if not res:
-                rep is None or rep.append(("not a -1.0 loose float [.'$position'.'@'.0]", arr_0_lpath if path is not None else None))
                 break
     if res:
         ival_0: int = len(val)
         res = ival_0 >= 2
-        if not res:
-            rep is None or rep.append(("constraints failed [.'$position']", path))
-    else:
-        rep is None or rep.append(("not array or unexpected array [.'$position'.'@']", path))
     return res
 
 # check $coord_array (.'$coord_array')
@@ -54,19 +48,13 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool = isinstance(val, list)
     if res:
         for arr_1_idx, arr_1_item in enumerate(val):
-            arr_1_lpath: Path = (path + [ arr_1_idx ]) if path is not None else None
             # .'$coord_array'.'@'.0
-            res = json_model_3(arr_1_item, arr_1_lpath if path is not None else None, rep)
+            res = json_model_3(arr_1_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$position\" [.'$coord_array'.'@'.0]", arr_1_lpath if path is not None else None))
                 break
     if res:
         ival_1: int = len(val)
         res = ival_1 >= 2
-        if not res:
-            rep is None or rep.append(("constraints failed [.'$coord_array']", path))
-    else:
-        rep is None or rep.append(("not array or unexpected array [.'$coord_array'.'@']", path))
     return res
 
 # check $linear_ring (.'$linear_ring')
@@ -76,19 +64,13 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool = isinstance(val, list)
     if res:
         for arr_2_idx, arr_2_item in enumerate(val):
-            arr_2_lpath: Path = (path + [ arr_2_idx ]) if path is not None else None
             # .'$linear_ring'.'@'.0
-            res = json_model_3(arr_2_item, arr_2_lpath if path is not None else None, rep)
+            res = json_model_3(arr_2_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$position\" [.'$linear_ring'.'@'.0]", arr_2_lpath if path is not None else None))
                 break
     if res:
         ival_2: int = len(val)
         res = ival_2 >= 4
-        if not res:
-            rep is None or rep.append(("constraints failed [.'$linear_ring']", path))
-    else:
-        rep is None or rep.append(("not array or unexpected array [.'$linear_ring'.'@']", path))
     return res
 
 # check $bbox (.'$bbox')
@@ -98,89 +80,63 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool = isinstance(val, list)
     if res:
         for arr_3_idx, arr_3_item in enumerate(val):
-            arr_3_lpath: Path = (path + [ arr_3_idx ]) if path is not None else None
             # .'$bbox'.'@'.0
             res = isinstance(arr_3_item, (int, float)) and not isinstance(arr_3_item, bool)
             if not res:
-                rep is None or rep.append(("not a -1.0 loose float [.'$bbox'.'@'.0]", arr_3_lpath if path is not None else None))
                 break
     if res:
         ival_3: int = len(val)
         res = ival_3 >= 4
-        if not res:
-            rep is None or rep.append(("constraints failed [.'$bbox']", path))
-    else:
-        rep is None or rep.append(("not array or unexpected array [.'$bbox'.'@']", path))
     return res
 
 # check $Point (.'$Point')
 def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Point'
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Point']", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_0: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$Point'.type
             res = isinstance(pval, str) and pval == "Point"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"Point\" [.'$Point'.type]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Point'.type]", lpath_0 if path is not None else None))
                 return False
             continue
         elif prop == "coordinates":
             # handle must coordinates property
             must_count += 1
             # .'$Point'.coordinates
-            res = json_model_3(pval, lpath_0 if path is not None else None, rep)
+            res = json_model_3(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$position\" [.'$Point'.coordinates]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Point'.coordinates]", lpath_0 if path is not None else None))
                 return False
             continue
         if prop == "bbox":
             # handle may bbox property
             # .'$Point'.bbox
-            res = json_model_6(pval, lpath_0 if path is not None else None, rep)
+            res = json_model_6(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$Point'.bbox]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Point'.bbox]", lpath_0 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$Point']", lpath_0 if path is not None else None))
         return False
-    if must_count != 2:
-        if rep is not None:
-            if not ("coordinates" in val):
-                rep is None or rep.append(("missing mandatory prop <coordinates> [.'$Point']", path))
-            if not "type" in val:
-                rep is None or rep.append(("missing mandatory prop <type> [.'$Point']", path))
-        return False
-    return True
+    return must_count == 2
 
 # check $MultiPoint (.'$MultiPoint')
 def json_model_8(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$MultiPoint'
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$MultiPoint']", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_1: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$MultiPoint'.type
             res = isinstance(pval, str) and pval == "MultiPoint"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"MultiPoint\" [.'$MultiPoint'.type]", lpath_1 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$MultiPoint'.type]", lpath_1 if path is not None else None))
                 return False
             continue
         elif prop == "coordinates":
@@ -190,105 +146,71 @@ def json_model_8(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_4_idx, arr_4_item in enumerate(pval):
-                    arr_4_lpath: Path = ((lpath_1 if path is not None else None) + [ arr_4_idx ]) if (lpath_1 if path is not None else None) is not None else None
                     # .'$MultiPoint'.coordinates.0
-                    res = json_model_3(arr_4_item, arr_4_lpath if (lpath_1 if path is not None else None) is not None else None, rep)
+                    res = json_model_3(arr_4_item, None, None)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$position\" [.'$MultiPoint'.coordinates.0]", arr_4_lpath if (lpath_1 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$MultiPoint'.coordinates]", lpath_1 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$MultiPoint'.coordinates]", lpath_1 if path is not None else None))
                 return False
             continue
         if prop == "bbox":
             # handle may bbox property
             # .'$MultiPoint'.bbox
-            res = json_model_6(pval, lpath_1 if path is not None else None, rep)
+            res = json_model_6(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$MultiPoint'.bbox]", lpath_1 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$MultiPoint'.bbox]", lpath_1 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$MultiPoint']", lpath_1 if path is not None else None))
         return False
-    if must_count != 2:
-        if rep is not None:
-            if not ("coordinates" in val):
-                rep is None or rep.append(("missing mandatory prop <coordinates> [.'$MultiPoint']", path))
-            if not "type" in val:
-                rep is None or rep.append(("missing mandatory prop <type> [.'$MultiPoint']", path))
-        return False
-    return True
+    return must_count == 2
 
 # check $LineString (.'$LineString')
 def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$LineString'
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$LineString']", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_2: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$LineString'.type
             res = isinstance(pval, str) and pval == "LineString"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"LineString\" [.'$LineString'.type]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$LineString'.type]", lpath_2 if path is not None else None))
                 return False
             continue
         elif prop == "coordinates":
             # handle must coordinates property
             must_count += 1
             # .'$LineString'.coordinates
-            res = json_model_4(pval, lpath_2 if path is not None else None, rep)
+            res = json_model_4(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$coord_array\" [.'$LineString'.coordinates]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$LineString'.coordinates]", lpath_2 if path is not None else None))
                 return False
             continue
         if prop == "bbox":
             # handle may bbox property
             # .'$LineString'.bbox
-            res = json_model_6(pval, lpath_2 if path is not None else None, rep)
+            res = json_model_6(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$LineString'.bbox]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$LineString'.bbox]", lpath_2 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$LineString']", lpath_2 if path is not None else None))
         return False
-    if must_count != 2:
-        if rep is not None:
-            if not ("coordinates" in val):
-                rep is None or rep.append(("missing mandatory prop <coordinates> [.'$LineString']", path))
-            if not "type" in val:
-                rep is None or rep.append(("missing mandatory prop <type> [.'$LineString']", path))
-        return False
-    return True
+    return must_count == 2
 
 # check $MultiLineString (.'$MultiLineString')
 def json_model_10(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$MultiLineString'
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$MultiLineString']", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_3: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$MultiLineString'.type
             res = isinstance(pval, str) and pval == "MultiLineString"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"MultiLineString\" [.'$MultiLineString'.type]", lpath_3 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$MultiLineString'.type]", lpath_3 if path is not None else None))
                 return False
             continue
         elif prop == "coordinates":
@@ -298,55 +220,37 @@ def json_model_10(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_5_idx, arr_5_item in enumerate(pval):
-                    arr_5_lpath: Path = ((lpath_3 if path is not None else None) + [ arr_5_idx ]) if (lpath_3 if path is not None else None) is not None else None
                     # .'$MultiLineString'.coordinates.0
-                    res = json_model_4(arr_5_item, arr_5_lpath if (lpath_3 if path is not None else None) is not None else None, rep)
+                    res = json_model_4(arr_5_item, None, None)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", arr_5_lpath if (lpath_3 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$MultiLineString'.coordinates]", lpath_3 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$MultiLineString'.coordinates]", lpath_3 if path is not None else None))
                 return False
             continue
         if prop == "bbox":
             # handle may bbox property
             # .'$MultiLineString'.bbox
-            res = json_model_6(pval, lpath_3 if path is not None else None, rep)
+            res = json_model_6(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$MultiLineString'.bbox]", lpath_3 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$MultiLineString'.bbox]", lpath_3 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$MultiLineString']", lpath_3 if path is not None else None))
         return False
-    if must_count != 2:
-        if rep is not None:
-            if not ("coordinates" in val):
-                rep is None or rep.append(("missing mandatory prop <coordinates> [.'$MultiLineString']", path))
-            if not "type" in val:
-                rep is None or rep.append(("missing mandatory prop <type> [.'$MultiLineString']", path))
-        return False
-    return True
+    return must_count == 2
 
 # check $Polygon (.'$Polygon')
 def json_model_11(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Polygon'
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Polygon']", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_4: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$Polygon'.type
             res = isinstance(pval, str) and pval == "Polygon"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"Polygon\" [.'$Polygon'.type]", lpath_4 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Polygon'.type]", lpath_4 if path is not None else None))
                 return False
             continue
         elif prop == "coordinates":
@@ -356,55 +260,37 @@ def json_model_11(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_6_idx, arr_6_item in enumerate(pval):
-                    arr_6_lpath: Path = ((lpath_4 if path is not None else None) + [ arr_6_idx ]) if (lpath_4 if path is not None else None) is not None else None
                     # .'$Polygon'.coordinates.0
-                    res = json_model_5(arr_6_item, arr_6_lpath if (lpath_4 if path is not None else None) is not None else None, rep)
+                    res = json_model_5(arr_6_item, None, None)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", arr_6_lpath if (lpath_4 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$Polygon'.coordinates]", lpath_4 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Polygon'.coordinates]", lpath_4 if path is not None else None))
                 return False
             continue
         if prop == "bbox":
             # handle may bbox property
             # .'$Polygon'.bbox
-            res = json_model_6(pval, lpath_4 if path is not None else None, rep)
+            res = json_model_6(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$Polygon'.bbox]", lpath_4 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Polygon'.bbox]", lpath_4 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$Polygon']", lpath_4 if path is not None else None))
         return False
-    if must_count != 2:
-        if rep is not None:
-            if not ("coordinates" in val):
-                rep is None or rep.append(("missing mandatory prop <coordinates> [.'$Polygon']", path))
-            if not "type" in val:
-                rep is None or rep.append(("missing mandatory prop <type> [.'$Polygon']", path))
-        return False
-    return True
+    return must_count == 2
 
 # check $MultiPolygon (.'$MultiPolygon')
 def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$MultiPolygon'
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$MultiPolygon']", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_5: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$MultiPolygon'.type
             res = isinstance(pval, str) and pval == "MultiPolygon"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"MultiPolygon\" [.'$MultiPolygon'.type]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$MultiPolygon'.type]", lpath_5 if path is not None else None))
                 return False
             continue
         elif prop == "coordinates":
@@ -414,80 +300,51 @@ def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_7_idx, arr_7_item in enumerate(pval):
-                    arr_7_lpath: Path = ((lpath_5 if path is not None else None) + [ arr_7_idx ]) if (lpath_5 if path is not None else None) is not None else None
                     # .'$MultiPolygon'.coordinates.0
                     res = isinstance(arr_7_item, list)
                     if res:
                         for arr_8_idx, arr_8_item in enumerate(arr_7_item):
-                            arr_8_lpath: Path = ((arr_7_lpath if (lpath_5 if path is not None else None) is not None else None) + [ arr_8_idx ]) if (arr_7_lpath if (lpath_5 if path is not None else None) is not None else None) is not None else None
                             # .'$MultiPolygon'.coordinates.0.0
-                            res = json_model_5(arr_8_item, arr_8_lpath if (arr_7_lpath if (lpath_5 if path is not None else None) is not None else None) is not None else None, rep)
+                            res = json_model_5(arr_8_item, None, None)
                             if not res:
-                                rep is None or rep.append(("unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", arr_8_lpath if (arr_7_lpath if (lpath_5 if path is not None else None) is not None else None) is not None else None))
                                 break
                     if not res:
-                        rep is None or rep.append(("not array or unexpected array [.'$MultiPolygon'.coordinates.0]", arr_7_lpath if (lpath_5 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$MultiPolygon'.coordinates]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$MultiPolygon'.coordinates]", lpath_5 if path is not None else None))
                 return False
             continue
         if prop == "bbox":
             # handle may bbox property
             # .'$MultiPolygon'.bbox
-            res = json_model_6(pval, lpath_5 if path is not None else None, rep)
+            res = json_model_6(pval, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$MultiPolygon'.bbox]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$MultiPolygon'.bbox]", lpath_5 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$MultiPolygon']", lpath_5 if path is not None else None))
         return False
-    if must_count != 2:
-        if rep is not None:
-            if not ("coordinates" in val):
-                rep is None or rep.append(("missing mandatory prop <coordinates> [.'$MultiPolygon']", path))
-            if not "type" in val:
-                rep is None or rep.append(("missing mandatory prop <type> [.'$MultiPolygon']", path))
-        return False
-    return True
+    return must_count == 2
 
 # object .'$geometry'.'|'.0
 def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$geometry'.'|'.0]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$geometry'.'|'.0]", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$geometry'.'|'.0.type
     res: bool = isinstance(pval, str) and pval == "Point"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"Point\" [.'$geometry'.'|'.0.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$geometry'.'|'.0]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("coordinates", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <coordinates> [.'$geometry'.'|'.0]", path))
         return False
-    lpath = (path + [ "coordinates" ]) if path is not None else None
     # .'$geometry'.'|'.0.coordinates
-    res = json_model_3(pval, lpath if path is not None else None, rep)
+    res = json_model_3(pval, None, None)
     if not res:
-        rep is None or rep.append(("unexpected value for model \"$position\" [.'$geometry'.'|'.0.coordinates]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.0]", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$geometry'.'|'.0.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$geometry'.'|'.0.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$geometry'.'|'.0]", lpath if path is not None else None))
             return False
     return True
 
@@ -495,45 +352,30 @@ def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
 def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$geometry'.'|'.1]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$geometry'.'|'.1]", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$geometry'.'|'.1.type
     res: bool = isinstance(pval, str) and pval == "MultiPoint"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"MultiPoint\" [.'$geometry'.'|'.1.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$geometry'.'|'.1]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("coordinates", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <coordinates> [.'$geometry'.'|'.1]", path))
         return False
-    lpath = (path + [ "coordinates" ]) if path is not None else None
     # .'$geometry'.'|'.1.coordinates
     res = isinstance(pval, list)
     if res:
         for arr_9_idx, arr_9_item in enumerate(pval):
-            arr_9_lpath: Path = ((lpath if path is not None else None) + [ arr_9_idx ]) if (lpath if path is not None else None) is not None else None
             # .'$geometry'.'|'.1.coordinates.0
-            res = json_model_3(arr_9_item, arr_9_lpath if (lpath if path is not None else None) is not None else None, rep)
+            res = json_model_3(arr_9_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$position\" [.'$geometry'.'|'.1.coordinates.0]", arr_9_lpath if (lpath if path is not None else None) is not None else None))
                 break
     if not res:
-        rep is None or rep.append(("not array or unexpected array [.'$geometry'.'|'.1.coordinates]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.1]", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$geometry'.'|'.1.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$geometry'.'|'.1.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$geometry'.'|'.1]", lpath if path is not None else None))
             return False
     return True
 
@@ -541,37 +383,24 @@ def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
 def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$geometry'.'|'.2]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$geometry'.'|'.2]", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$geometry'.'|'.2.type
     res: bool = isinstance(pval, str) and pval == "LineString"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"LineString\" [.'$geometry'.'|'.2.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$geometry'.'|'.2]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("coordinates", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <coordinates> [.'$geometry'.'|'.2]", path))
         return False
-    lpath = (path + [ "coordinates" ]) if path is not None else None
     # .'$geometry'.'|'.2.coordinates
-    res = json_model_4(pval, lpath if path is not None else None, rep)
+    res = json_model_4(pval, None, None)
     if not res:
-        rep is None or rep.append(("unexpected value for model \"$coord_array\" [.'$geometry'.'|'.2.coordinates]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.2]", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$geometry'.'|'.2.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$geometry'.'|'.2.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$geometry'.'|'.2]", lpath if path is not None else None))
             return False
     return True
 
@@ -579,45 +408,30 @@ def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
 def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$geometry'.'|'.3]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$geometry'.'|'.3]", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$geometry'.'|'.3.type
     res: bool = isinstance(pval, str) and pval == "MultiLineString"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"MultiLineString\" [.'$geometry'.'|'.3.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$geometry'.'|'.3]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("coordinates", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <coordinates> [.'$geometry'.'|'.3]", path))
         return False
-    lpath = (path + [ "coordinates" ]) if path is not None else None
     # .'$geometry'.'|'.3.coordinates
     res = isinstance(pval, list)
     if res:
         for arr_10_idx, arr_10_item in enumerate(pval):
-            arr_10_lpath: Path = ((lpath if path is not None else None) + [ arr_10_idx ]) if (lpath if path is not None else None) is not None else None
             # .'$geometry'.'|'.3.coordinates.0
-            res = json_model_4(arr_10_item, arr_10_lpath if (lpath if path is not None else None) is not None else None, rep)
+            res = json_model_4(arr_10_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$coord_array\" [.'$geometry'.'|'.3.coordinates.0]", arr_10_lpath if (lpath if path is not None else None) is not None else None))
                 break
     if not res:
-        rep is None or rep.append(("not array or unexpected array [.'$geometry'.'|'.3.coordinates]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.3]", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$geometry'.'|'.3.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$geometry'.'|'.3.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$geometry'.'|'.3]", lpath if path is not None else None))
             return False
     return True
 
@@ -625,45 +439,30 @@ def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
 def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$geometry'.'|'.4]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$geometry'.'|'.4]", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$geometry'.'|'.4.type
     res: bool = isinstance(pval, str) and pval == "Polygon"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"Polygon\" [.'$geometry'.'|'.4.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$geometry'.'|'.4]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("coordinates", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <coordinates> [.'$geometry'.'|'.4]", path))
         return False
-    lpath = (path + [ "coordinates" ]) if path is not None else None
     # .'$geometry'.'|'.4.coordinates
     res = isinstance(pval, list)
     if res:
         for arr_11_idx, arr_11_item in enumerate(pval):
-            arr_11_lpath: Path = ((lpath if path is not None else None) + [ arr_11_idx ]) if (lpath if path is not None else None) is not None else None
             # .'$geometry'.'|'.4.coordinates.0
-            res = json_model_5(arr_11_item, arr_11_lpath if (lpath if path is not None else None) is not None else None, rep)
+            res = json_model_5(arr_11_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.4.coordinates.0]", arr_11_lpath if (lpath if path is not None else None) is not None else None))
                 break
     if not res:
-        rep is None or rep.append(("not array or unexpected array [.'$geometry'.'|'.4.coordinates]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.4]", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$geometry'.'|'.4.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$geometry'.'|'.4.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$geometry'.'|'.4]", lpath if path is not None else None))
             return False
     return True
 
@@ -671,53 +470,36 @@ def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
 def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$geometry'.'|'.5]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$geometry'.'|'.5]", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$geometry'.'|'.5.type
     res: bool = isinstance(pval, str) and pval == "MultiPolygon"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"MultiPolygon\" [.'$geometry'.'|'.5.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$geometry'.'|'.5]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("coordinates", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <coordinates> [.'$geometry'.'|'.5]", path))
         return False
-    lpath = (path + [ "coordinates" ]) if path is not None else None
     # .'$geometry'.'|'.5.coordinates
     res = isinstance(pval, list)
     if res:
         for arr_12_idx, arr_12_item in enumerate(pval):
-            arr_12_lpath: Path = ((lpath if path is not None else None) + [ arr_12_idx ]) if (lpath if path is not None else None) is not None else None
             # .'$geometry'.'|'.5.coordinates.0
             res = isinstance(arr_12_item, list)
             if res:
                 for arr_13_idx, arr_13_item in enumerate(arr_12_item):
-                    arr_13_lpath: Path = ((arr_12_lpath if (lpath if path is not None else None) is not None else None) + [ arr_13_idx ]) if (arr_12_lpath if (lpath if path is not None else None) is not None else None) is not None else None
                     # .'$geometry'.'|'.5.coordinates.0.0
-                    res = json_model_5(arr_13_item, arr_13_lpath if (arr_12_lpath if (lpath if path is not None else None) is not None else None) is not None else None, rep)
+                    res = json_model_5(arr_13_item, None, None)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.5.coordinates.0.0]", arr_13_lpath if (arr_12_lpath if (lpath if path is not None else None) is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$geometry'.'|'.5.coordinates.0]", arr_12_lpath if (lpath if path is not None else None) is not None else None))
                 break
     if not res:
-        rep is None or rep.append(("not array or unexpected array [.'$geometry'.'|'.5.coordinates]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.5]", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$geometry'.'|'.5.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$geometry'.'|'.5.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$geometry'.'|'.5]", lpath if path is not None else None))
             return False
     return True
 
@@ -730,16 +512,9 @@ def json_model_13(val: Jsonable, path: Path, rep: Report) -> bool:
         tag_0: Jsonable
         if (tag_0 := val.get("type", UNDEFINED)) != UNDEFINED:
             fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            if fun_0 != UNDEFINED:
-                res = fun_0(val, path, rep)
-            else:
-                res = False
-                rep is None or rep.append(("tag <type> value not found [.'$geometry'.'|']", path))
+            res = fun_0 != UNDEFINED and fun_0(val, None, None)
         else:
             res = False
-            rep is None or rep.append(("tag prop <type> is missing [.'$geometry'.'|']", path))
-    else:
-        rep is None or rep.append(("value is not an object [.'$geometry'.'|']", path))
     return res
 
 # check $GeometryCollection (.'$GeometryCollection')
@@ -747,45 +522,30 @@ def json_model_14(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$GeometryCollection'
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$GeometryCollection']", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$GeometryCollection']", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$GeometryCollection'.type
     res: bool = isinstance(pval, str) and pval == "GeometryCollection"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"GeometryCollection\" [.'$GeometryCollection'.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$GeometryCollection']", lpath if path is not None else None))
         return False
     if not ((pval := val.get("geometries", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <geometries> [.'$GeometryCollection']", path))
         return False
-    lpath = (path + [ "geometries" ]) if path is not None else None
     # .'$GeometryCollection'.geometries
     res = isinstance(pval, list)
     if res:
         for arr_14_idx, arr_14_item in enumerate(pval):
-            arr_14_lpath: Path = ((lpath if path is not None else None) + [ arr_14_idx ]) if (lpath if path is not None else None) is not None else None
             # .'$GeometryCollection'.geometries.0
-            res = json_model_13(arr_14_item, arr_14_lpath if (lpath if path is not None else None) is not None else None, rep)
+            res = json_model_13(arr_14_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", arr_14_lpath if (lpath if path is not None else None) is not None else None))
                 break
     if not res:
-        rep is None or rep.append(("not array or unexpected array [.'$GeometryCollection'.geometries]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <geometries> [.'$GeometryCollection']", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$GeometryCollection'.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$GeometryCollection'.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$GeometryCollection']", lpath if path is not None else None))
             return False
     return True
 
@@ -794,84 +554,42 @@ def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Feature'
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Feature']", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$Feature']", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$Feature'.type
     res: bool = isinstance(pval, str) and pval == "Feature"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"Feature\" [.'$Feature'.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$Feature']", lpath if path is not None else None))
         return False
     if not ((pval := val.get("geometry", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <geometry> [.'$Feature']", path))
         return False
-    lpath = (path + [ "geometry" ]) if path is not None else None
     # .'$Feature'.geometry
     # .'$Feature'.geometry.'|'.0
-    res = pval is None
+    # .'$Feature'.geometry.'|'.1
+    # .'$Feature'.geometry.'|'.2
+    res = pval is None or json_model_13(pval, None, None) or json_model_14(pval, None, None)
     if not res:
-        rep is None or rep.append(("not null [.'$Feature'.geometry.'|'.0]", lpath if path is not None else None))
-        # .'$Feature'.geometry.'|'.1
-        res = json_model_13(pval, lpath if path is not None else None, rep)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"$geometry\" [.'$Feature'.geometry.'|'.1]", lpath if path is not None else None))
-            # .'$Feature'.geometry.'|'.2
-            res = json_model_14(pval, lpath if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$GeometryCollection\" [.'$Feature'.geometry.'|'.2]", lpath if path is not None else None))
-    if res:
-        rep is None or rep.clear()
-    else:
-        rep is None or rep.append(("no model matched [.'$Feature'.geometry.'|']", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <geometry> [.'$Feature']", lpath if path is not None else None))
         return False
     if not ((pval := val.get("properties", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <properties> [.'$Feature']", path))
         return False
-    lpath = (path + [ "properties" ]) if path is not None else None
     # .'$Feature'.properties
     # .'$Feature'.properties.'|'.0
-    res = pval is None
+    # .'$Feature'.properties.'|'.1
+    res = pval is None or isinstance(pval, dict)
     if not res:
-        rep is None or rep.append(("not null [.'$Feature'.properties.'|'.0]", lpath if path is not None else None))
-        # .'$Feature'.properties.'|'.1
-        res = isinstance(pval, dict)
-    if res:
-        rep is None or rep.clear()
-    else:
-        rep is None or rep.append(("no model matched [.'$Feature'.properties.'|']", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <properties> [.'$Feature']", lpath if path is not None else None))
         return False
     if (pval := val.get("id", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "id" ]) if path is not None else None
         # .'$Feature'.id
         # .'$Feature'.id.'|'.0
-        res = isinstance(pval, str)
+        # .'$Feature'.id.'|'.1
+        res = isinstance(pval, str) or isinstance(pval, (int, float)) and not isinstance(pval, bool)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"\" [.'$Feature'.id.'|'.0]", lpath if path is not None else None))
-            # .'$Feature'.id.'|'.1
-            res = isinstance(pval, (int, float)) and not isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a -1.0 loose float [.'$Feature'.id.'|'.1]", lpath if path is not None else None))
-        if res:
-            rep is None or rep.clear()
-        else:
-            rep is None or rep.append(("no model matched [.'$Feature'.id.'|']", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <id> [.'$Feature']", lpath if path is not None else None))
             return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$Feature'.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$Feature'.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$Feature']", lpath if path is not None else None))
             return False
     return True
 
@@ -880,45 +598,30 @@ def json_model_16(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$FeatureCollection'
     # check open must/may only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$FeatureCollection']", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <type> [.'$FeatureCollection']", path))
         return False
-    lpath = (path + [ "type" ]) if path is not None else None
     # .'$FeatureCollection'.type
     res: bool = isinstance(pval, str) and pval == "FeatureCollection"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"FeatureCollection\" [.'$FeatureCollection'.type]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$FeatureCollection']", lpath if path is not None else None))
         return False
     if not ((pval := val.get("features", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <features> [.'$FeatureCollection']", path))
         return False
-    lpath = (path + [ "features" ]) if path is not None else None
     # .'$FeatureCollection'.features
     res = isinstance(pval, list)
     if res:
         for arr_15_idx, arr_15_item in enumerate(pval):
-            arr_15_lpath: Path = ((lpath if path is not None else None) + [ arr_15_idx ]) if (lpath if path is not None else None) is not None else None
             # .'$FeatureCollection'.features.0
-            res = json_model_15(arr_15_item, arr_15_lpath if (lpath if path is not None else None) is not None else None, rep)
+            res = json_model_15(arr_15_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", arr_15_lpath if (lpath if path is not None else None) is not None else None))
                 break
     if not res:
-        rep is None or rep.append(("not array or unexpected array [.'$FeatureCollection'.features]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <features> [.'$FeatureCollection']", lpath if path is not None else None))
         return False
     if (pval := val.get("bbox", UNDEFINED)) != UNDEFINED:
-        lpath = (path + [ "bbox" ]) if path is not None else None
         # .'$FeatureCollection'.bbox
-        res = json_model_6(pval, lpath if path is not None else None, rep)
+        res = json_model_6(pval, None, None)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$bbox\" [.'$FeatureCollection'.bbox]", lpath if path is not None else None))
-            rep is None or rep.append(("unexpected value for optional prop <bbox> [.'$FeatureCollection']", lpath if path is not None else None))
             return False
     return True
 
@@ -931,27 +634,17 @@ def json_model_17(val: Jsonable, path: Path, rep: Report) -> bool:
         tag_1: Jsonable
         if (tag_1 := val.get("type", UNDEFINED)) != UNDEFINED:
             fun_1: CheckFun = _jm_map_1.get(tag_1, UNDEFINED) if isinstance(tag_1, str) else UNDEFINED
-            if fun_1 != UNDEFINED:
-                res = fun_1(val, path, rep)
-            else:
-                res = False
-                rep is None or rep.append(("tag <type> value not found [.'$Geo'.'|']", path))
+            res = fun_1 != UNDEFINED and fun_1(val, None, None)
         else:
             res = False
-            rep is None or rep.append(("tag prop <type> is missing [.'$Geo'.'|']", path))
-    else:
-        rep is None or rep.append(("value is not an object [.'$Geo'.'|']", path))
-    return res or json_model_13(val, path, rep)
+    return res or json_model_13(val, None, None)
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # Geo JSON Model compatible with Geo JSON Official Schema - JSON_MODEL_LOOSE_FLOAT
     # .
     # .'@'
-    res: bool = json_model_17(val, path, rep)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"$Geo\" [.'@']", path))
-    return res
+    return json_model_17(val, None, None)
 
 
 # initialization guard

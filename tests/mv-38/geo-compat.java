@@ -35,6 +35,7 @@ public class geo_compat extends ModelChecker
                 Object item_0 = json.arrayItem(val, 0);
                 Object item_1 = json.arrayItem(val, 1);
                 res = json.isNumber(item_0) && json.isNumber(item_1);
+                // optional remaining items
                 if (res)
                 {
                     for (int scan_0_idx = 2; scan_0_idx < size_0; scan_0_idx++)
@@ -42,30 +43,15 @@ public class geo_compat extends ModelChecker
                         Object item_2 = json.arrayItem(val, scan_0_idx);
                         res = json.isNumber(item_2);
                         if (! res)
-                        {
-                            Path scan_0_lpath = new Path(scan_0_idx, path);
-                            if (rep != null) rep.addEntry("unexpected array item type [.'$position'.'@'.1]", (path != null ? scan_0_lpath : null));
                             break;
-                        }
                     }
                 }
-                else
-                {
-                    if (rep != null) rep.addEntry("unexpected array item type [.'$position'.'@'.1]", path);
-                }
-                // optional remaining items
             }
             else
-            {
-                if (rep != null) rep.addEntry("unexpected array size [.'$position']", path);
                 res = false;
-            }
         }
         else
-        {
-            if (rep != null) rep.addEntry("expecting an array [.'$position'.@]", path);
             res = false;
-        }
         return res;
     }
 
@@ -83,28 +69,16 @@ public class geo_compat extends ModelChecker
             {
                 arr_0_idx++;
                 Object arr_0_item = arr_0_item_loop.next();
-                Path arr_0_lpath = new Path(arr_0_idx, path);
                 // .'$coord_array'.'@'.0
-                res = json_model_3(arr_0_item, (path != null ? arr_0_lpath : null), rep);
+                res = json_model_3(arr_0_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$coord_array'.'@'.0]", (path != null ? arr_0_lpath : null));
                     break;
-                }
             }
         }
         if (res)
         {
             long ival_0 = json.arrayLength(val);
             res = ival_0 >= 2;
-            if (! res)
-            {
-                if (rep != null) rep.addEntry("constraints failed [.'$coord_array']", path);
-            }
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$coord_array'.'@']", path);
         }
         return res;
     }
@@ -123,28 +97,16 @@ public class geo_compat extends ModelChecker
             {
                 arr_1_idx++;
                 Object arr_1_item = arr_1_item_loop.next();
-                Path arr_1_lpath = new Path(arr_1_idx, path);
                 // .'$linear_ring'.'@'.0
-                res = json_model_3(arr_1_item, (path != null ? arr_1_lpath : null), rep);
+                res = json_model_3(arr_1_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$linear_ring'.'@'.0]", (path != null ? arr_1_lpath : null));
                     break;
-                }
             }
         }
         if (res)
         {
             long ival_1 = json.arrayLength(val);
             res = ival_1 >= 4;
-            if (! res)
-            {
-                if (rep != null) rep.addEntry("constraints failed [.'$linear_ring']", path);
-            }
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$linear_ring'.'@']", path);
         }
         return res;
     }
@@ -163,28 +125,16 @@ public class geo_compat extends ModelChecker
             {
                 arr_2_idx++;
                 Object arr_2_item = arr_2_item_loop.next();
-                Path arr_2_lpath = new Path(arr_2_idx, path);
                 // .'$bbox'.'@'.0
                 res = json.isNumber(arr_2_item);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a -1.0 loose float [.'$bbox'.'@'.0]", (path != null ? arr_2_lpath : null));
                     break;
-                }
             }
         }
         if (res)
         {
             long ival_2 = json.arrayLength(val);
             res = ival_2 >= 4;
-            if (! res)
-            {
-                if (rep != null) rep.addEntry("constraints failed [.'$bbox']", path);
-            }
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$bbox'.'@']", path);
         }
         return res;
     }
@@ -194,10 +144,7 @@ public class geo_compat extends ModelChecker
     {
         // .'$Point'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Point']", path);
             return false;
-        }
         boolean res;
         long must_count = 0;
         Iterator<String> prop_loop = json.objectIterator(val);
@@ -205,7 +152,6 @@ public class geo_compat extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_0 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -213,11 +159,7 @@ public class geo_compat extends ModelChecker
                 // .'$Point'.type
                 res = json.isString(pval) && json.asString(pval).compareTo("Point") == 0;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"Point\" [.'$Point'.type]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Point'.type]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("coordinates") == 0)
@@ -225,47 +167,23 @@ public class geo_compat extends ModelChecker
                 // handle must coordinates property
                 must_count += 1;
                 // .'$Point'.coordinates
-                res = json_model_3(pval, (path != null ? lpath_0 : null), rep);
+                res = json_model_3(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$Point'.coordinates]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Point'.coordinates]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
             if (prop.compareTo("bbox") == 0)
             {
                 // handle may bbox property
                 // .'$Point'.bbox
-                res = json_model_6(pval, (path != null ? lpath_0 : null), rep);
+                res = json_model_6(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$Point'.bbox]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Point'.bbox]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Point']", (path != null ? lpath_0 : null));
             return false;
         }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "coordinates"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$Point']", path);
-                }
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$Point']", path);
-                }
-            }
-            return false;
-        }
-        return true;
+        return must_count == 2;
     }
 
     // check $MultiPoint (.'$MultiPoint')
@@ -273,10 +191,7 @@ public class geo_compat extends ModelChecker
     {
         // .'$MultiPoint'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$MultiPoint']", path);
             return false;
-        }
         boolean res;
         long must_count = 0;
         Iterator<String> prop_loop = json.objectIterator(val);
@@ -284,7 +199,6 @@ public class geo_compat extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_1 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -292,11 +206,7 @@ public class geo_compat extends ModelChecker
                 // .'$MultiPoint'.type
                 res = json.isString(pval) && json.asString(pval).compareTo("MultiPoint") == 0;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"MultiPoint\" [.'$MultiPoint'.type]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$MultiPoint'.type]", (path != null ? lpath_1 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("coordinates") == 0)
@@ -313,56 +223,28 @@ public class geo_compat extends ModelChecker
                     {
                         arr_3_idx++;
                         Object arr_3_item = arr_3_item_loop.next();
-                        Path arr_3_lpath = new Path(arr_3_idx, (path != null ? lpath_1 : null));
                         // .'$MultiPoint'.coordinates.0
-                        res = json_model_3(arr_3_item, ((path != null ? lpath_1 : null) != null ? arr_3_lpath : null), rep);
+                        res = json_model_3(arr_3_item, null, null);
                         if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$MultiPoint'.coordinates.0]", ((path != null ? lpath_1 : null) != null ? arr_3_lpath : null));
                             break;
-                        }
                     }
                 }
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiPoint'.coordinates]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$MultiPoint'.coordinates]", (path != null ? lpath_1 : null));
                     return false;
-                }
                 continue;
             }
             if (prop.compareTo("bbox") == 0)
             {
                 // handle may bbox property
                 // .'$MultiPoint'.bbox
-                res = json_model_6(pval, (path != null ? lpath_1 : null), rep);
+                res = json_model_6(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$MultiPoint'.bbox]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$MultiPoint'.bbox]", (path != null ? lpath_1 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$MultiPoint']", (path != null ? lpath_1 : null));
             return false;
         }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "coordinates"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$MultiPoint']", path);
-                }
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$MultiPoint']", path);
-                }
-            }
-            return false;
-        }
-        return true;
+        return must_count == 2;
     }
 
     // check $LineString (.'$LineString')
@@ -370,10 +252,7 @@ public class geo_compat extends ModelChecker
     {
         // .'$LineString'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$LineString']", path);
             return false;
-        }
         boolean res;
         long must_count = 0;
         Iterator<String> prop_loop = json.objectIterator(val);
@@ -381,7 +260,6 @@ public class geo_compat extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_2 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -389,11 +267,7 @@ public class geo_compat extends ModelChecker
                 // .'$LineString'.type
                 res = json.isString(pval) && json.asString(pval).compareTo("LineString") == 0;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"LineString\" [.'$LineString'.type]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$LineString'.type]", (path != null ? lpath_2 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("coordinates") == 0)
@@ -401,47 +275,23 @@ public class geo_compat extends ModelChecker
                 // handle must coordinates property
                 must_count += 1;
                 // .'$LineString'.coordinates
-                res = json_model_4(pval, (path != null ? lpath_2 : null), rep);
+                res = json_model_4(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$LineString'.coordinates]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$LineString'.coordinates]", (path != null ? lpath_2 : null));
                     return false;
-                }
                 continue;
             }
             if (prop.compareTo("bbox") == 0)
             {
                 // handle may bbox property
                 // .'$LineString'.bbox
-                res = json_model_6(pval, (path != null ? lpath_2 : null), rep);
+                res = json_model_6(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$LineString'.bbox]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$LineString'.bbox]", (path != null ? lpath_2 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$LineString']", (path != null ? lpath_2 : null));
             return false;
         }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "coordinates"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$LineString']", path);
-                }
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$LineString']", path);
-                }
-            }
-            return false;
-        }
-        return true;
+        return must_count == 2;
     }
 
     // check $MultiLineString (.'$MultiLineString')
@@ -449,10 +299,7 @@ public class geo_compat extends ModelChecker
     {
         // .'$MultiLineString'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$MultiLineString']", path);
             return false;
-        }
         boolean res;
         long must_count = 0;
         Iterator<String> prop_loop = json.objectIterator(val);
@@ -460,7 +307,6 @@ public class geo_compat extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_3 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -468,11 +314,7 @@ public class geo_compat extends ModelChecker
                 // .'$MultiLineString'.type
                 res = json.isString(pval) && json.asString(pval).compareTo("MultiLineString") == 0;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"MultiLineString\" [.'$MultiLineString'.type]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$MultiLineString'.type]", (path != null ? lpath_3 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("coordinates") == 0)
@@ -489,56 +331,28 @@ public class geo_compat extends ModelChecker
                     {
                         arr_4_idx++;
                         Object arr_4_item = arr_4_item_loop.next();
-                        Path arr_4_lpath = new Path(arr_4_idx, (path != null ? lpath_3 : null));
                         // .'$MultiLineString'.coordinates.0
-                        res = json_model_4(arr_4_item, ((path != null ? lpath_3 : null) != null ? arr_4_lpath : null), rep);
+                        res = json_model_4(arr_4_item, null, null);
                         if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$MultiLineString'.coordinates.0]", ((path != null ? lpath_3 : null) != null ? arr_4_lpath : null));
                             break;
-                        }
                     }
                 }
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiLineString'.coordinates]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$MultiLineString'.coordinates]", (path != null ? lpath_3 : null));
                     return false;
-                }
                 continue;
             }
             if (prop.compareTo("bbox") == 0)
             {
                 // handle may bbox property
                 // .'$MultiLineString'.bbox
-                res = json_model_6(pval, (path != null ? lpath_3 : null), rep);
+                res = json_model_6(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$MultiLineString'.bbox]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$MultiLineString'.bbox]", (path != null ? lpath_3 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$MultiLineString']", (path != null ? lpath_3 : null));
             return false;
         }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "coordinates"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$MultiLineString']", path);
-                }
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$MultiLineString']", path);
-                }
-            }
-            return false;
-        }
-        return true;
+        return must_count == 2;
     }
 
     // check $Polygon (.'$Polygon')
@@ -546,10 +360,7 @@ public class geo_compat extends ModelChecker
     {
         // .'$Polygon'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Polygon']", path);
             return false;
-        }
         boolean res;
         long must_count = 0;
         Iterator<String> prop_loop = json.objectIterator(val);
@@ -557,7 +368,6 @@ public class geo_compat extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_4 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -565,11 +375,7 @@ public class geo_compat extends ModelChecker
                 // .'$Polygon'.type
                 res = json.isString(pval) && json.asString(pval).compareTo("Polygon") == 0;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"Polygon\" [.'$Polygon'.type]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Polygon'.type]", (path != null ? lpath_4 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("coordinates") == 0)
@@ -586,56 +392,28 @@ public class geo_compat extends ModelChecker
                     {
                         arr_5_idx++;
                         Object arr_5_item = arr_5_item_loop.next();
-                        Path arr_5_lpath = new Path(arr_5_idx, (path != null ? lpath_4 : null));
                         // .'$Polygon'.coordinates.0
-                        res = json_model_5(arr_5_item, ((path != null ? lpath_4 : null) != null ? arr_5_lpath : null), rep);
+                        res = json_model_5(arr_5_item, null, null);
                         if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$Polygon'.coordinates.0]", ((path != null ? lpath_4 : null) != null ? arr_5_lpath : null));
                             break;
-                        }
                     }
                 }
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$Polygon'.coordinates]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Polygon'.coordinates]", (path != null ? lpath_4 : null));
                     return false;
-                }
                 continue;
             }
             if (prop.compareTo("bbox") == 0)
             {
                 // handle may bbox property
                 // .'$Polygon'.bbox
-                res = json_model_6(pval, (path != null ? lpath_4 : null), rep);
+                res = json_model_6(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$Polygon'.bbox]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Polygon'.bbox]", (path != null ? lpath_4 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Polygon']", (path != null ? lpath_4 : null));
             return false;
         }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "coordinates"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$Polygon']", path);
-                }
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$Polygon']", path);
-                }
-            }
-            return false;
-        }
-        return true;
+        return must_count == 2;
     }
 
     // check $MultiPolygon (.'$MultiPolygon')
@@ -643,10 +421,7 @@ public class geo_compat extends ModelChecker
     {
         // .'$MultiPolygon'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$MultiPolygon']", path);
             return false;
-        }
         boolean res;
         long must_count = 0;
         Iterator<String> prop_loop = json.objectIterator(val);
@@ -654,7 +429,6 @@ public class geo_compat extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_5 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -662,11 +436,7 @@ public class geo_compat extends ModelChecker
                 // .'$MultiPolygon'.type
                 res = json.isString(pval) && json.asString(pval).compareTo("MultiPolygon") == 0;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"MultiPolygon\" [.'$MultiPolygon'.type]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$MultiPolygon'.type]", (path != null ? lpath_5 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("coordinates") == 0)
@@ -683,7 +453,6 @@ public class geo_compat extends ModelChecker
                     {
                         arr_6_idx++;
                         Object arr_6_item = arr_6_item_loop.next();
-                        Path arr_6_lpath = new Path(arr_6_idx, (path != null ? lpath_5 : null));
                         // .'$MultiPolygon'.coordinates.0
                         res = json.isArray(arr_6_item);
                         if (res)
@@ -694,63 +463,32 @@ public class geo_compat extends ModelChecker
                             {
                                 arr_7_idx++;
                                 Object arr_7_item = arr_7_item_loop.next();
-                                Path arr_7_lpath = new Path(arr_7_idx, ((path != null ? lpath_5 : null) != null ? arr_6_lpath : null));
                                 // .'$MultiPolygon'.coordinates.0.0
-                                res = json_model_5(arr_7_item, (((path != null ? lpath_5 : null) != null ? arr_6_lpath : null) != null ? arr_7_lpath : null), rep);
+                                res = json_model_5(arr_7_item, null, null);
                                 if (! res)
-                                {
-                                    if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$MultiPolygon'.coordinates.0.0]", (((path != null ? lpath_5 : null) != null ? arr_6_lpath : null) != null ? arr_7_lpath : null));
                                     break;
-                                }
                             }
                         }
                         if (! res)
-                        {
-                            if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiPolygon'.coordinates.0]", ((path != null ? lpath_5 : null) != null ? arr_6_lpath : null));
                             break;
-                        }
                     }
                 }
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$MultiPolygon'.coordinates]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$MultiPolygon'.coordinates]", (path != null ? lpath_5 : null));
                     return false;
-                }
                 continue;
             }
             if (prop.compareTo("bbox") == 0)
             {
                 // handle may bbox property
                 // .'$MultiPolygon'.bbox
-                res = json_model_6(pval, (path != null ? lpath_5 : null), rep);
+                res = json_model_6(pval, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$MultiPolygon'.bbox]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$MultiPolygon'.bbox]", (path != null ? lpath_5 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$MultiPolygon']", (path != null ? lpath_5 : null));
             return false;
         }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "coordinates"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$MultiPolygon']", path);
-                }
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$MultiPolygon']", path);
-                }
-            }
-            return false;
-        }
-        return true;
+        return must_count == 2;
     }
 
     // object .'$geometry'.'|'.0
@@ -758,51 +496,26 @@ public class geo_compat extends ModelChecker
     {
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$geometry'.'|'.0]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$geometry'.'|'.0]", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$geometry'.'|'.0.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("Point") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"Point\" [.'$geometry'.'|'.0.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$geometry'.'|'.0]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "coordinates")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$geometry'.'|'.0]", path);
             return false;
-        }
-        lpath = new Path("coordinates", path);
         // .'$geometry'.'|'.0.coordinates
-        res = json_model_3(pval, (path != null ? lpath : null), rep);
+        res = json_model_3(pval, null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$geometry'.'|'.0.coordinates]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.0]", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$geometry'.'|'.0.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.0.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.0]", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -812,32 +525,16 @@ public class geo_compat extends ModelChecker
     {
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$geometry'.'|'.1]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$geometry'.'|'.1]", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$geometry'.'|'.1.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("MultiPoint") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"MultiPoint\" [.'$geometry'.'|'.1.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$geometry'.'|'.1]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "coordinates")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$geometry'.'|'.1]", path);
             return false;
-        }
-        lpath = new Path("coordinates", path);
         // .'$geometry'.'|'.1.coordinates
         res = json.isArray(pval);
         if (res)
@@ -848,33 +545,20 @@ public class geo_compat extends ModelChecker
             {
                 arr_8_idx++;
                 Object arr_8_item = arr_8_item_loop.next();
-                Path arr_8_lpath = new Path(arr_8_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.1.coordinates.0
-                res = json_model_3(arr_8_item, ((path != null ? lpath : null) != null ? arr_8_lpath : null), rep);
+                res = json_model_3(arr_8_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$position\" [.'$geometry'.'|'.1.coordinates.0]", ((path != null ? lpath : null) != null ? arr_8_lpath : null));
                     break;
-                }
             }
         }
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.1.coordinates]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.1]", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$geometry'.'|'.1.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.1.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.1]", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -884,51 +568,26 @@ public class geo_compat extends ModelChecker
     {
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$geometry'.'|'.2]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$geometry'.'|'.2]", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$geometry'.'|'.2.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("LineString") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"LineString\" [.'$geometry'.'|'.2.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$geometry'.'|'.2]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "coordinates")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$geometry'.'|'.2]", path);
             return false;
-        }
-        lpath = new Path("coordinates", path);
         // .'$geometry'.'|'.2.coordinates
-        res = json_model_4(pval, (path != null ? lpath : null), rep);
+        res = json_model_4(pval, null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$geometry'.'|'.2.coordinates]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.2]", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$geometry'.'|'.2.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.2.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.2]", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -938,32 +597,16 @@ public class geo_compat extends ModelChecker
     {
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$geometry'.'|'.3]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$geometry'.'|'.3]", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$geometry'.'|'.3.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("MultiLineString") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"MultiLineString\" [.'$geometry'.'|'.3.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$geometry'.'|'.3]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "coordinates")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$geometry'.'|'.3]", path);
             return false;
-        }
-        lpath = new Path("coordinates", path);
         // .'$geometry'.'|'.3.coordinates
         res = json.isArray(pval);
         if (res)
@@ -974,33 +617,20 @@ public class geo_compat extends ModelChecker
             {
                 arr_9_idx++;
                 Object arr_9_item = arr_9_item_loop.next();
-                Path arr_9_lpath = new Path(arr_9_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.3.coordinates.0
-                res = json_model_4(arr_9_item, ((path != null ? lpath : null) != null ? arr_9_lpath : null), rep);
+                res = json_model_4(arr_9_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$coord_array\" [.'$geometry'.'|'.3.coordinates.0]", ((path != null ? lpath : null) != null ? arr_9_lpath : null));
                     break;
-                }
             }
         }
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.3.coordinates]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.3]", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$geometry'.'|'.3.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.3.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.3]", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -1010,32 +640,16 @@ public class geo_compat extends ModelChecker
     {
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$geometry'.'|'.4]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$geometry'.'|'.4]", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$geometry'.'|'.4.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("Polygon") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"Polygon\" [.'$geometry'.'|'.4.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$geometry'.'|'.4]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "coordinates")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$geometry'.'|'.4]", path);
             return false;
-        }
-        lpath = new Path("coordinates", path);
         // .'$geometry'.'|'.4.coordinates
         res = json.isArray(pval);
         if (res)
@@ -1046,33 +660,20 @@ public class geo_compat extends ModelChecker
             {
                 arr_10_idx++;
                 Object arr_10_item = arr_10_item_loop.next();
-                Path arr_10_lpath = new Path(arr_10_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.4.coordinates.0
-                res = json_model_5(arr_10_item, ((path != null ? lpath : null) != null ? arr_10_lpath : null), rep);
+                res = json_model_5(arr_10_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.4.coordinates.0]", ((path != null ? lpath : null) != null ? arr_10_lpath : null));
                     break;
-                }
             }
         }
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.4.coordinates]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.4]", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$geometry'.'|'.4.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.4.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.4]", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -1082,32 +683,16 @@ public class geo_compat extends ModelChecker
     {
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$geometry'.'|'.5]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$geometry'.'|'.5]", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$geometry'.'|'.5.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("MultiPolygon") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"MultiPolygon\" [.'$geometry'.'|'.5.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$geometry'.'|'.5]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "coordinates")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <coordinates> [.'$geometry'.'|'.5]", path);
             return false;
-        }
-        lpath = new Path("coordinates", path);
         // .'$geometry'.'|'.5.coordinates
         res = json.isArray(pval);
         if (res)
@@ -1118,7 +703,6 @@ public class geo_compat extends ModelChecker
             {
                 arr_11_idx++;
                 Object arr_11_item = arr_11_item_loop.next();
-                Path arr_11_lpath = new Path(arr_11_idx, (path != null ? lpath : null));
                 // .'$geometry'.'|'.5.coordinates.0
                 res = json.isArray(arr_11_item);
                 if (res)
@@ -1129,40 +713,24 @@ public class geo_compat extends ModelChecker
                     {
                         arr_12_idx++;
                         Object arr_12_item = arr_12_item_loop.next();
-                        Path arr_12_lpath = new Path(arr_12_idx, ((path != null ? lpath : null) != null ? arr_11_lpath : null));
                         // .'$geometry'.'|'.5.coordinates.0.0
-                        res = json_model_5(arr_12_item, (((path != null ? lpath : null) != null ? arr_11_lpath : null) != null ? arr_12_lpath : null), rep);
+                        res = json_model_5(arr_12_item, null, null);
                         if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$linear_ring\" [.'$geometry'.'|'.5.coordinates.0.0]", (((path != null ? lpath : null) != null ? arr_11_lpath : null) != null ? arr_12_lpath : null));
                             break;
-                        }
                     }
                 }
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.5.coordinates.0]", ((path != null ? lpath : null) != null ? arr_11_lpath : null));
                     break;
-                }
             }
         }
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$geometry'.'|'.5.coordinates]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <coordinates> [.'$geometry'.'|'.5]", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$geometry'.'|'.5.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$geometry'.'|'.5.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$geometry'.'|'.5]", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -1179,23 +747,10 @@ public class geo_compat extends ModelChecker
             if ((tag_0 = json.objectValue(val, "type")) != null)
             {
                 Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                if (fun_0 != null)
-                    res = fun_0.call(val, path, rep);
-                else
-                {
-                    res = false;
-                    if (rep != null) rep.addEntry("tag <type> value not found [.'$geometry'.'|']", path);
-                }
+                res = fun_0 != null && fun_0.call(val, null, null);
             }
             else
-            {
                 res = false;
-                if (rep != null) rep.addEntry("tag prop <type> is missing [.'$geometry'.'|']", path);
-            }
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("value is not an object [.'$geometry'.'|']", path);
         }
         return res;
     }
@@ -1206,32 +761,16 @@ public class geo_compat extends ModelChecker
         // .'$GeometryCollection'
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$GeometryCollection']", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$GeometryCollection']", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$GeometryCollection'.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("GeometryCollection") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"GeometryCollection\" [.'$GeometryCollection'.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$GeometryCollection']", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "geometries")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <geometries> [.'$GeometryCollection']", path);
             return false;
-        }
-        lpath = new Path("geometries", path);
         // .'$GeometryCollection'.geometries
         res = json.isArray(pval);
         if (res)
@@ -1242,33 +781,20 @@ public class geo_compat extends ModelChecker
             {
                 arr_13_idx++;
                 Object arr_13_item = arr_13_item_loop.next();
-                Path arr_13_lpath = new Path(arr_13_idx, (path != null ? lpath : null));
                 // .'$GeometryCollection'.geometries.0
-                res = json_model_13(arr_13_item, ((path != null ? lpath : null) != null ? arr_13_lpath : null), rep);
+                res = json_model_13(arr_13_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$geometry\" [.'$GeometryCollection'.geometries.0]", ((path != null ? lpath : null) != null ? arr_13_lpath : null));
                     break;
-                }
             }
         }
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$GeometryCollection'.geometries]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <geometries> [.'$GeometryCollection']", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$GeometryCollection'.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$GeometryCollection'.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$GeometryCollection']", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -1279,124 +805,46 @@ public class geo_compat extends ModelChecker
         // .'$Feature'
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Feature']", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$Feature']", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$Feature'.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("Feature") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"Feature\" [.'$Feature'.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$Feature']", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "geometry")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <geometry> [.'$Feature']", path);
             return false;
-        }
-        lpath = new Path("geometry", path);
         // .'$Feature'.geometry
         // .'$Feature'.geometry.'|'.0
-        res = json.isNull(pval);
+        // .'$Feature'.geometry.'|'.1
+        // .'$Feature'.geometry.'|'.2
+        res = json.isNull(pval) || json_model_13(pval, null, null) || json_model_14(pval, null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not null [.'$Feature'.geometry.'|'.0]", (path != null ? lpath : null));
-            // .'$Feature'.geometry.'|'.1
-            res = json_model_13(pval, (path != null ? lpath : null), rep);
-            if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$geometry\" [.'$Feature'.geometry.'|'.1]", (path != null ? lpath : null));
-                // .'$Feature'.geometry.'|'.2
-                res = json_model_14(pval, (path != null ? lpath : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$GeometryCollection\" [.'$Feature'.geometry.'|'.2]", (path != null ? lpath : null));
-                }
-            }
-        }
-        if (res)
-        {
-            if (rep != null) rep.clearEntries();
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("no model matched [.'$Feature'.geometry.'|']", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <geometry> [.'$Feature']", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "properties")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <properties> [.'$Feature']", path);
             return false;
-        }
-        lpath = new Path("properties", path);
         // .'$Feature'.properties
         // .'$Feature'.properties.'|'.0
-        res = json.isNull(pval);
+        // .'$Feature'.properties.'|'.1
+        res = json.isNull(pval) || json.isObject(pval);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not null [.'$Feature'.properties.'|'.0]", (path != null ? lpath : null));
-            // .'$Feature'.properties.'|'.1
-            res = json.isObject(pval);
-        }
-        if (res)
-        {
-            if (rep != null) rep.clearEntries();
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("no model matched [.'$Feature'.properties.'|']", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <properties> [.'$Feature']", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "id")) != null)
         {
-            lpath = new Path("id", path);
             // .'$Feature'.id
             // .'$Feature'.id.'|'.0
-            res = json.isString(pval);
+            // .'$Feature'.id.'|'.1
+            res = json.isString(pval) || json.isNumber(pval);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Feature'.id.'|'.0]", (path != null ? lpath : null));
-                // .'$Feature'.id.'|'.1
-                res = json.isNumber(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a -1.0 loose float [.'$Feature'.id.'|'.1]", (path != null ? lpath : null));
-                }
-            }
-            if (res)
-            {
-                if (rep != null) rep.clearEntries();
-            }
-            else
-            {
-                if (rep != null) rep.addEntry("no model matched [.'$Feature'.id.'|']", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <id> [.'$Feature']", (path != null ? lpath : null));
                 return false;
-            }
         }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$Feature'.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$Feature'.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$Feature']", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -1407,32 +855,16 @@ public class geo_compat extends ModelChecker
         // .'$FeatureCollection'
         // check open must/may only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$FeatureCollection']", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "type")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$FeatureCollection']", path);
             return false;
-        }
-        lpath = new Path("type", path);
         // .'$FeatureCollection'.type
         boolean res = json.isString(pval) && json.asString(pval).compareTo("FeatureCollection") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"FeatureCollection\" [.'$FeatureCollection'.type]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <type> [.'$FeatureCollection']", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "features")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <features> [.'$FeatureCollection']", path);
             return false;
-        }
-        lpath = new Path("features", path);
         // .'$FeatureCollection'.features
         res = json.isArray(pval);
         if (res)
@@ -1443,33 +875,20 @@ public class geo_compat extends ModelChecker
             {
                 arr_14_idx++;
                 Object arr_14_item = arr_14_item_loop.next();
-                Path arr_14_lpath = new Path(arr_14_idx, (path != null ? lpath : null));
                 // .'$FeatureCollection'.features.0
-                res = json_model_15(arr_14_item, ((path != null ? lpath : null) != null ? arr_14_lpath : null), rep);
+                res = json_model_15(arr_14_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Feature\" [.'$FeatureCollection'.features.0]", ((path != null ? lpath : null) != null ? arr_14_lpath : null));
                     break;
-                }
             }
         }
         if (! res)
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.'$FeatureCollection'.features]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <features> [.'$FeatureCollection']", (path != null ? lpath : null));
             return false;
-        }
         if ((pval = json.objectValue(val, "bbox")) != null)
         {
-            lpath = new Path("bbox", path);
             // .'$FeatureCollection'.bbox
-            res = json_model_6(pval, (path != null ? lpath : null), rep);
+            res = json_model_6(pval, null, null);
             if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected value for model \"$bbox\" [.'$FeatureCollection'.bbox]", (path != null ? lpath : null));
-                if (rep != null) rep.addEntry("unexpected value for optional prop <bbox> [.'$FeatureCollection']", (path != null ? lpath : null));
                 return false;
-            }
         }
         return true;
     }
@@ -1486,25 +905,12 @@ public class geo_compat extends ModelChecker
             if ((tag_1 = json.objectValue(val, "type")) != null)
             {
                 Checker fun_1 = _jm_map_1_cmap.get(tag_1);
-                if (fun_1 != null)
-                    res = fun_1.call(val, path, rep);
-                else
-                {
-                    res = false;
-                    if (rep != null) rep.addEntry("tag <type> value not found [.'$Geo'.'|']", path);
-                }
+                res = fun_1 != null && fun_1.call(val, null, null);
             }
             else
-            {
                 res = false;
-                if (rep != null) rep.addEntry("tag prop <type> is missing [.'$Geo'.'|']", path);
-            }
         }
-        else
-        {
-            if (rep != null) rep.addEntry("value is not an object [.'$Geo'.'|']", path);
-        }
-        return res || json_model_13(val, path, rep);
+        return res || json_model_13(val, null, null);
     }
 
     // check $ (.)
@@ -1513,12 +919,7 @@ public class geo_compat extends ModelChecker
         // Geo JSON Model compatible with Geo JSON Official Schema - JSON_MODEL_LOOSE_FLOAT
         // .
         // .'@'
-        boolean res = json_model_17(val, path, rep);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$Geo\" [.'@']", path);
-        }
-        return res;
+        return json_model_17(val, null, null);
     }
 
 

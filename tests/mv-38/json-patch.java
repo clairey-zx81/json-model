@@ -26,51 +26,23 @@ public class json_patch extends ModelChecker
     {
         // check close must only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Operation'.'|'.0]", path);
             return false;
-        }
         if (json.objectSize(val) != 3)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Operation'.'|'.0]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "op")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <op> [.'$Operation'.'|'.0]", path);
             return false;
-        }
-        lpath = new Path("op", path);
         // .'$Operation'.'|'.0.op
         boolean res = json.isString(pval) && json.asString(pval).compareTo("add") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"add\" [.'$Operation'.'|'.0.op]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <op> [.'$Operation'.'|'.0]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "path")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <path> [.'$Operation'.'|'.0]", path);
             return false;
-        }
-        lpath = new Path("path", path);
         // .'$Operation'.'|'.0.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
+        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.0.path]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <path> [.'$Operation'.'|'.0]", (path != null ? lpath : null));
             return false;
-        }
-        if (! json.objectHasProp(val, "value"))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <value> [.'$Operation'.'|'.0]", path);
-            return false;
-        }
-        return true;
+        return json.objectHasProp(val, "value");
     }
 
     // object .'$Operation'.'|'.1
@@ -78,46 +50,20 @@ public class json_patch extends ModelChecker
     {
         // check close must only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Operation'.'|'.1]", path);
             return false;
-        }
         if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Operation'.'|'.1]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "op")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <op> [.'$Operation'.'|'.1]", path);
             return false;
-        }
-        lpath = new Path("op", path);
         // .'$Operation'.'|'.1.op
         boolean res = json.isString(pval) && json.asString(pval).compareTo("remove") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"remove\" [.'$Operation'.'|'.1.op]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <op> [.'$Operation'.'|'.1]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "path")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <path> [.'$Operation'.'|'.1]", path);
             return false;
-        }
-        lpath = new Path("path", path);
         // .'$Operation'.'|'.1.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.1.path]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <path> [.'$Operation'.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
+        return json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
     }
 
     // object .'$Operation'.'|'.2
@@ -125,51 +71,23 @@ public class json_patch extends ModelChecker
     {
         // check close must only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Operation'.'|'.2]", path);
             return false;
-        }
         if (json.objectSize(val) != 3)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Operation'.'|'.2]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "op")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <op> [.'$Operation'.'|'.2]", path);
             return false;
-        }
-        lpath = new Path("op", path);
         // .'$Operation'.'|'.2.op
         boolean res = json.isString(pval) && json.asString(pval).compareTo("replace") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"replace\" [.'$Operation'.'|'.2.op]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <op> [.'$Operation'.'|'.2]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "path")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <path> [.'$Operation'.'|'.2]", path);
             return false;
-        }
-        lpath = new Path("path", path);
         // .'$Operation'.'|'.2.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
+        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.2.path]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <path> [.'$Operation'.'|'.2]", (path != null ? lpath : null));
             return false;
-        }
-        if (! json.objectHasProp(val, "value"))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <value> [.'$Operation'.'|'.2]", path);
-            return false;
-        }
-        return true;
+        return json.objectHasProp(val, "value");
     }
 
     // object .'$Operation'.'|'.3
@@ -177,60 +95,26 @@ public class json_patch extends ModelChecker
     {
         // check close must only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Operation'.'|'.3]", path);
             return false;
-        }
         if (json.objectSize(val) != 3)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Operation'.'|'.3]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "op")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <op> [.'$Operation'.'|'.3]", path);
             return false;
-        }
-        lpath = new Path("op", path);
         // .'$Operation'.'|'.3.op
         boolean res = json.isString(pval) && json.asString(pval).compareTo("move") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"move\" [.'$Operation'.'|'.3.op]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <op> [.'$Operation'.'|'.3]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "path")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <path> [.'$Operation'.'|'.3]", path);
             return false;
-        }
-        lpath = new Path("path", path);
         // .'$Operation'.'|'.3.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
+        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.3.path]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <path> [.'$Operation'.'|'.3]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "from")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <from> [.'$Operation'.'|'.3]", path);
             return false;
-        }
-        lpath = new Path("from", path);
         // .'$Operation'.'|'.3.from
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.3.from]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <from> [.'$Operation'.'|'.3]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
+        return json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
     }
 
     // object .'$Operation'.'|'.4
@@ -238,60 +122,26 @@ public class json_patch extends ModelChecker
     {
         // check close must only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Operation'.'|'.4]", path);
             return false;
-        }
         if (json.objectSize(val) != 3)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Operation'.'|'.4]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "op")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <op> [.'$Operation'.'|'.4]", path);
             return false;
-        }
-        lpath = new Path("op", path);
         // .'$Operation'.'|'.4.op
         boolean res = json.isString(pval) && json.asString(pval).compareTo("copy") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"copy\" [.'$Operation'.'|'.4.op]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <op> [.'$Operation'.'|'.4]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "path")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <path> [.'$Operation'.'|'.4]", path);
             return false;
-        }
-        lpath = new Path("path", path);
         // .'$Operation'.'|'.4.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
+        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.4.path]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <path> [.'$Operation'.'|'.4]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "from")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <from> [.'$Operation'.'|'.4]", path);
             return false;
-        }
-        lpath = new Path("from", path);
         // .'$Operation'.'|'.4.from
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.4.from]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <from> [.'$Operation'.'|'.4]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
+        return json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
     }
 
     // object .'$Operation'.'|'.5
@@ -299,51 +149,23 @@ public class json_patch extends ModelChecker
     {
         // check close must only props
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Operation'.'|'.5]", path);
             return false;
-        }
         if (json.objectSize(val) != 3)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Operation'.'|'.5]", path);
             return false;
-        }
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "op")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <op> [.'$Operation'.'|'.5]", path);
             return false;
-        }
-        lpath = new Path("op", path);
         // .'$Operation'.'|'.5.op
         boolean res = json.isString(pval) && json.asString(pval).compareTo("test") == 0;
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"test\" [.'$Operation'.'|'.5.op]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <op> [.'$Operation'.'|'.5]", (path != null ? lpath : null));
             return false;
-        }
         if (! ((pval = json.objectValue(val, "path")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <path> [.'$Operation'.'|'.5]", path);
             return false;
-        }
-        lpath = new Path("path", path);
         // .'$Operation'.'|'.5.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), (path != null ? lpath : null), rep);
+        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
         if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.5.path]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <path> [.'$Operation'.'|'.5]", (path != null ? lpath : null));
             return false;
-        }
-        if (! json.objectHasProp(val, "value"))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <value> [.'$Operation'.'|'.5]", path);
-            return false;
-        }
-        return true;
+        return json.objectHasProp(val, "value");
     }
 
 
@@ -358,23 +180,10 @@ public class json_patch extends ModelChecker
             if ((tag_0 = json.objectValue(val, "op")) != null)
             {
                 Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                if (fun_0 != null)
-                    res = fun_0.call(val, path, rep);
-                else
-                {
-                    res = false;
-                    if (rep != null) rep.addEntry("tag <op> value not found [.'$Operation'.'|']", path);
-                }
+                res = fun_0 != null && fun_0.call(val, null, null);
             }
             else
-            {
                 res = false;
-                if (rep != null) rep.addEntry("tag prop <op> is missing [.'$Operation'.'|']", path);
-            }
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("value is not an object [.'$Operation'.'|']", path);
         }
         return res;
     }
@@ -392,19 +201,11 @@ public class json_patch extends ModelChecker
             {
                 arr_0_idx++;
                 Object arr_0_item = arr_0_item_loop.next();
-                Path arr_0_lpath = new Path(arr_0_idx, path);
                 // .0
-                res = json_model_2(arr_0_item, (path != null ? arr_0_lpath : null), rep);
+                res = json_model_2(arr_0_item, null, null);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Operation\" [.0]", (path != null ? arr_0_lpath : null));
                     break;
-                }
             }
-        }
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not array or unexpected array [.]", path);
         }
         return res;
     }

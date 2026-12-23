@@ -18,53 +18,25 @@ function _jm_obj_0(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Operation'.'|'.0]", path])
         return false
-    }
     if (Object.keys(val).length != 3)
-    {
-        rep !== null && rep.push(["bad property count [.'$Operation'.'|'.0]", path])
         return false
-    }
-    let lpath
     let pval
     if (! (val.op !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <op> [.'$Operation'.'|'.0]", path])
         return false
-    }
-    lpath = path ? path.concat(["op"]) : null
     pval = val.op
     // .'$Operation'.'|'.0.op
     let res = typeof pval == 'string' && pval == "add"
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"add\" [.'$Operation'.'|'.0.op]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <op> [.'$Operation'.'|'.0]", (path ? lpath : null)])
         return false
-    }
     if (! (val.path !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <path> [.'$Operation'.'|'.0]", path])
         return false
-    }
-    lpath = path ? path.concat(["path"]) : null
     pval = val.path
     // .'$Operation'.'|'.0.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
+    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.0.path]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <path> [.'$Operation'.'|'.0]", (path ? lpath : null)])
         return false
-    }
-    if (! (val.value !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <value> [.'$Operation'.'|'.0]", path])
-        return false
-    }
-    return true
+    return val.value !== undefined
 }
 
 // object .'$Operation'.'|'.1
@@ -72,48 +44,22 @@ function _jm_obj_1(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Operation'.'|'.1]", path])
         return false
-    }
     if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.'$Operation'.'|'.1]", path])
         return false
-    }
-    let lpath
     let pval
     if (! (val.op !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <op> [.'$Operation'.'|'.1]", path])
         return false
-    }
-    lpath = path ? path.concat(["op"]) : null
     pval = val.op
     // .'$Operation'.'|'.1.op
     let res = typeof pval == 'string' && pval == "remove"
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"remove\" [.'$Operation'.'|'.1.op]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <op> [.'$Operation'.'|'.1]", (path ? lpath : null)])
         return false
-    }
     if (! (val.path !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <path> [.'$Operation'.'|'.1]", path])
         return false
-    }
-    lpath = path ? path.concat(["path"]) : null
     pval = val.path
     // .'$Operation'.'|'.1.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.1.path]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <path> [.'$Operation'.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
+    return typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
 }
 
 // object .'$Operation'.'|'.2
@@ -121,53 +67,25 @@ function _jm_obj_2(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Operation'.'|'.2]", path])
         return false
-    }
     if (Object.keys(val).length != 3)
-    {
-        rep !== null && rep.push(["bad property count [.'$Operation'.'|'.2]", path])
         return false
-    }
-    let lpath
     let pval
     if (! (val.op !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <op> [.'$Operation'.'|'.2]", path])
         return false
-    }
-    lpath = path ? path.concat(["op"]) : null
     pval = val.op
     // .'$Operation'.'|'.2.op
     let res = typeof pval == 'string' && pval == "replace"
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"replace\" [.'$Operation'.'|'.2.op]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <op> [.'$Operation'.'|'.2]", (path ? lpath : null)])
         return false
-    }
     if (! (val.path !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <path> [.'$Operation'.'|'.2]", path])
         return false
-    }
-    lpath = path ? path.concat(["path"]) : null
     pval = val.path
     // .'$Operation'.'|'.2.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
+    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.2.path]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <path> [.'$Operation'.'|'.2]", (path ? lpath : null)])
         return false
-    }
-    if (! (val.value !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <value> [.'$Operation'.'|'.2]", path])
-        return false
-    }
-    return true
+    return val.value !== undefined
 }
 
 // object .'$Operation'.'|'.3
@@ -175,63 +93,29 @@ function _jm_obj_3(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Operation'.'|'.3]", path])
         return false
-    }
     if (Object.keys(val).length != 3)
-    {
-        rep !== null && rep.push(["bad property count [.'$Operation'.'|'.3]", path])
         return false
-    }
-    let lpath
     let pval
     if (! (val.op !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <op> [.'$Operation'.'|'.3]", path])
         return false
-    }
-    lpath = path ? path.concat(["op"]) : null
     pval = val.op
     // .'$Operation'.'|'.3.op
     let res = typeof pval == 'string' && pval == "move"
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"move\" [.'$Operation'.'|'.3.op]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <op> [.'$Operation'.'|'.3]", (path ? lpath : null)])
         return false
-    }
     if (! (val.path !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <path> [.'$Operation'.'|'.3]", path])
         return false
-    }
-    lpath = path ? path.concat(["path"]) : null
     pval = val.path
     // .'$Operation'.'|'.3.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
+    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.3.path]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <path> [.'$Operation'.'|'.3]", (path ? lpath : null)])
         return false
-    }
     if (! (val.from !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <from> [.'$Operation'.'|'.3]", path])
         return false
-    }
-    lpath = path ? path.concat(["from"]) : null
     pval = val.from
     // .'$Operation'.'|'.3.from
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.3.from]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <from> [.'$Operation'.'|'.3]", (path ? lpath : null)])
-        return false
-    }
-    return true
+    return typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
 }
 
 // object .'$Operation'.'|'.4
@@ -239,63 +123,29 @@ function _jm_obj_4(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Operation'.'|'.4]", path])
         return false
-    }
     if (Object.keys(val).length != 3)
-    {
-        rep !== null && rep.push(["bad property count [.'$Operation'.'|'.4]", path])
         return false
-    }
-    let lpath
     let pval
     if (! (val.op !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <op> [.'$Operation'.'|'.4]", path])
         return false
-    }
-    lpath = path ? path.concat(["op"]) : null
     pval = val.op
     // .'$Operation'.'|'.4.op
     let res = typeof pval == 'string' && pval == "copy"
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"copy\" [.'$Operation'.'|'.4.op]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <op> [.'$Operation'.'|'.4]", (path ? lpath : null)])
         return false
-    }
     if (! (val.path !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <path> [.'$Operation'.'|'.4]", path])
         return false
-    }
-    lpath = path ? path.concat(["path"]) : null
     pval = val.path
     // .'$Operation'.'|'.4.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
+    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.4.path]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <path> [.'$Operation'.'|'.4]", (path ? lpath : null)])
         return false
-    }
     if (! (val.from !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <from> [.'$Operation'.'|'.4]", path])
         return false
-    }
-    lpath = path ? path.concat(["from"]) : null
     pval = val.from
     // .'$Operation'.'|'.4.from
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.4.from]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <from> [.'$Operation'.'|'.4]", (path ? lpath : null)])
-        return false
-    }
-    return true
+    return typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
 }
 
 // object .'$Operation'.'|'.5
@@ -303,53 +153,25 @@ function _jm_obj_5(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Operation'.'|'.5]", path])
         return false
-    }
     if (Object.keys(val).length != 3)
-    {
-        rep !== null && rep.push(["bad property count [.'$Operation'.'|'.5]", path])
         return false
-    }
-    let lpath
     let pval
     if (! (val.op !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <op> [.'$Operation'.'|'.5]", path])
         return false
-    }
-    lpath = path ? path.concat(["op"]) : null
     pval = val.op
     // .'$Operation'.'|'.5.op
     let res = typeof pval == 'string' && pval == "test"
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"test\" [.'$Operation'.'|'.5.op]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <op> [.'$Operation'.'|'.5]", (path ? lpath : null)])
         return false
-    }
     if (! (val.path !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <path> [.'$Operation'.'|'.5]", path])
         return false
-    }
-    lpath = path ? path.concat(["path"]) : null
     pval = val.path
     // .'$Operation'.'|'.5.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, (path ? lpath : null), rep)
+    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
     if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.5.path]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <path> [.'$Operation'.'|'.5]", (path ? lpath : null)])
         return false
-    }
-    if (! (val.value !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <value> [.'$Operation'.'|'.5]", path])
-        return false
-    }
-    return true
+    return val.value !== undefined
 }
 
 
@@ -364,22 +186,11 @@ function json_model_2(val, path, rep)
         if ((tag_0 = val.op) != null)
         {
             let fun_0 = _jm_map_0.get(tag_0)
-            if (fun_0 !== undefined)
-                res = fun_0(val, path, rep)
-            else
-            {
-                res = false
-                rep !== null && rep.push(["tag <op> value not found [.'$Operation'.'|']", path])
-            }
+            res = fun_0 !== undefined && fun_0(val, null, null)
         }
         else
-        {
             res = false
-            rep !== null && rep.push(["tag prop <op> is missing [.'$Operation'.'|']", path])
-        }
     }
-    else
-        rep !== null && rep.push(["value is not an object [.'$Operation'.'|']", path])
     return res
 }
 
@@ -393,18 +204,12 @@ function json_model_1(val, path, rep)
         for (let arr_0_idx = 0; arr_0_idx < val.length; arr_0_idx++)
         {
             let arr_0_item = val[arr_0_idx]
-            let arr_0_lpath = path ? path.concat([arr_0_idx]) : null
             // .0
-            res = json_model_2(arr_0_item, (path ? arr_0_lpath : null), rep)
+            res = json_model_2(arr_0_item, null, null)
             if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"$Operation\" [.0]", (path ? arr_0_lpath : null)])
                 break
-            }
         }
     }
-    if (! res)
-        rep !== null && rep.push(["not array or unexpected array [.]", path])
     return res
 }
 

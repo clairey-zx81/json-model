@@ -16,25 +16,17 @@ function json_model_2(val, path, rep)
 {
     // .'$Foo'
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Foo']", path])
         return false
-    }
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_0 = path ? path.concat([prop]) : null
         if (prop == "foo")
         {
             // handle may foo property
             // .'$Foo'.foo
             res = typeof pval == 'string'
             if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Foo'.foo]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Foo'.foo]", (path ? lpath_0 : null)])
                 return false
-            }
             continue
         }
         else if (prop == "bla")
@@ -43,14 +35,9 @@ function json_model_2(val, path, rep)
             // .'$Foo'.bla
             res = typeof pval == 'boolean'
             if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$Foo'.bla]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Foo'.bla]", (path ? lpath_0 : null)])
                 return false
-            }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$Foo']", (path ? lpath_0 : null)])
         return false
     }
     return true
@@ -60,10 +47,7 @@ function json_model_2(val, path, rep)
 function json_model_1(val, path, rep)
 {
     // .
-    let res = json_model_2(val, path, rep)
-    if (! res)
-        rep !== null && rep.push(["unexpected value for model \"$Foo\" [.]", path])
-    return res
+    return json_model_2(val, null, null)
 }
 
 

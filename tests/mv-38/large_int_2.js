@@ -22,11 +22,7 @@ function json_model_1(val, path, rep)
     {
         let ival_0 = val
         res = ival_0 <= 123456789012345678901234567890 && ival_0 >= -23456789012345678901234567890
-        if (! res)
-            rep !== null && rep.push(["constraints failed [.]", path])
     }
-    else
-        rep !== null && rep.push(["not a -1 strict int [.'@']", path])
     return res
 }
 

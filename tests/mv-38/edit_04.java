@@ -23,24 +23,14 @@ public class edit_04 extends ModelChecker
     public boolean json_model_3(Object val, Path path, Report rep)
     {
         // .'$foo'
-        boolean res = json_model_4(val, path, rep);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$Foo\" [.'$foo']", path);
-        }
-        return res;
+        return json_model_4(val, null, null);
     }
 
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
     {
         // .
-        boolean res = json_model_4(val, path, rep);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$foo\" [.]", path);
-        }
-        return res;
+        return json_model_4(val, null, null);
     }
 
     // check $foo#Foo (.'$foo#Foo')
@@ -48,28 +38,20 @@ public class edit_04 extends ModelChecker
     {
         // .'$foo#Foo'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$foo#Foo']", path);
             return false;
-        }
         boolean res;
         Iterator<String> prop_loop = json.objectIterator(val);
         while (prop_loop.hasNext())
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_0 = new Path(prop, path);
             if (prop.compareTo("foo") == 0)
             {
                 // handle may foo property
                 // .'$foo#Foo'.foo
                 res = json.isInteger(pval) && json.asLong(pval) >= 1;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a 1 strict int [.'$foo#Foo'.foo]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$foo#Foo'.foo]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("bla") == 0)
@@ -78,14 +60,9 @@ public class edit_04 extends ModelChecker
                 // .'$foo#Foo'.bla
                 res = json.isBoolean(pval);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$foo#Foo'.bla]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$foo#Foo'.bla]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$foo#Foo']", (path != null ? lpath_0 : null));
             return false;
         }
         return true;

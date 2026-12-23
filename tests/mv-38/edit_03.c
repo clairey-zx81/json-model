@@ -16,27 +16,19 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Foo'
     if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$Foo']", path);
         return false;
-    }
     bool res;
     const char *prop;
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_0 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_4(prop, 0x006f6f66))
         {
             // handle may foo property
             // .'$Foo'.foo
             res = json_is_string(pval);
             if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Foo'.foo]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Foo'.foo]", (path ? &lpath_0 : NULL));
                 return false;
-            }
             continue;
         }
         else if (likely(jm_str_eq_4(prop, 0x00616c62)))
@@ -45,14 +37,9 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // .'$Foo'.bla
             res = json_is_boolean(pval);
             if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Foo'.bla]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Foo'.bla]", (path ? &lpath_0 : NULL));
                 return false;
-            }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Foo']", (path ? &lpath_0 : NULL));
         return false;
     }
     return true;
@@ -62,12 +49,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
-    bool res = json_model_2(val, path, rep);
-    if (unlikely(! res))
-    {
-        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Foo\" [.]", path);
-    }
-    return res;
+    return json_model_2(val, NULL, NULL);
 }
 
 jm_check_fun_t check_model_map(const char *pname)

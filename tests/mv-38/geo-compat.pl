@@ -50,25 +50,15 @@ sub json_model_3($$$)
         for my $arr_0_idx (0 .. $#$val)
         {
             my $arr_0_item = $$val[$arr_0_idx];
-            my $arr_0_lpath = defined $path ? [@{$path}, $arr_0_idx] : undef;
             # .'$position'.'@'.0
             $res = jm_is_numeric($arr_0_item);
-            unless ($res)
-            {
-                push @$rep, ["not a -1.0 loose float [.'\$position'.'\@'.0]", defined $path ? $arr_0_lpath : undef] if defined $rep;
-                last;
-            }
+            last unless $res;
         }
     }
     if ($res)
     {
         my $ival_0 = scalar @$val;
         $res = $ival_0 >= 2;
-        push @$rep, ["constraints failed [.'\$position']", $path] if defined $rep and not $res;
-    }
-    else
-    {
-        push @$rep, ["not array or unexpected array [.'\$position'.'\@']", $path] if defined $rep;
     }
     return $res;
 }
@@ -85,25 +75,15 @@ sub json_model_4($$$)
         for my $arr_1_idx (0 .. $#$val)
         {
             my $arr_1_item = $$val[$arr_1_idx];
-            my $arr_1_lpath = defined $path ? [@{$path}, $arr_1_idx] : undef;
             # .'$coord_array'.'@'.0
-            $res = json_model_3($arr_1_item, defined $path ? $arr_1_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$position\" [.'\$coord_array'.'\@'.0]", defined $path ? $arr_1_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_3($arr_1_item, undef, undef);
+            last unless $res;
         }
     }
     if ($res)
     {
         my $ival_1 = scalar @$val;
         $res = $ival_1 >= 2;
-        push @$rep, ["constraints failed [.'\$coord_array']", $path] if defined $rep and not $res;
-    }
-    else
-    {
-        push @$rep, ["not array or unexpected array [.'\$coord_array'.'\@']", $path] if defined $rep;
     }
     return $res;
 }
@@ -120,25 +100,15 @@ sub json_model_5($$$)
         for my $arr_2_idx (0 .. $#$val)
         {
             my $arr_2_item = $$val[$arr_2_idx];
-            my $arr_2_lpath = defined $path ? [@{$path}, $arr_2_idx] : undef;
             # .'$linear_ring'.'@'.0
-            $res = json_model_3($arr_2_item, defined $path ? $arr_2_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$position\" [.'\$linear_ring'.'\@'.0]", defined $path ? $arr_2_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_3($arr_2_item, undef, undef);
+            last unless $res;
         }
     }
     if ($res)
     {
         my $ival_2 = scalar @$val;
         $res = $ival_2 >= 4;
-        push @$rep, ["constraints failed [.'\$linear_ring']", $path] if defined $rep and not $res;
-    }
-    else
-    {
-        push @$rep, ["not array or unexpected array [.'\$linear_ring'.'\@']", $path] if defined $rep;
     }
     return $res;
 }
@@ -155,25 +125,15 @@ sub json_model_6($$$)
         for my $arr_3_idx (0 .. $#$val)
         {
             my $arr_3_item = $$val[$arr_3_idx];
-            my $arr_3_lpath = defined $path ? [@{$path}, $arr_3_idx] : undef;
             # .'$bbox'.'@'.0
             $res = jm_is_numeric($arr_3_item);
-            unless ($res)
-            {
-                push @$rep, ["not a -1.0 loose float [.'\$bbox'.'\@'.0]", defined $path ? $arr_3_lpath : undef] if defined $rep;
-                last;
-            }
+            last unless $res;
         }
     }
     if ($res)
     {
         my $ival_3 = scalar @$val;
         $res = $ival_3 >= 4;
-        push @$rep, ["constraints failed [.'\$bbox']", $path] if defined $rep and not $res;
-    }
-    else
-    {
-        push @$rep, ["not array or unexpected array [.'\$bbox'.'\@']", $path] if defined $rep;
     }
     return $res;
 }
@@ -183,30 +143,20 @@ sub json_model_7($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$Point'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Point']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     my $must_count = 0;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_0 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
             $must_count++;
             # .'$Point'.type
             $res = jm_is_string($pval) && $pval eq "Point";
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"Point\" [.'\$Point'.type]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Point'.type]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "coordinates")
@@ -214,41 +164,21 @@ sub json_model_7($$$)
             # handle must coordinates property
             $must_count++;
             # .'$Point'.coordinates
-            $res = json_model_3($pval, defined $path ? $lpath_0 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$position\" [.'\$Point'.coordinates]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Point'.coordinates]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_3($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
         if ($prop eq "bbox")
         {
             # handle may bbox property
             # .'$Point'.bbox
-            $res = json_model_6($pval, defined $path ? $lpath_0 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$bbox\" [.'\$Point'.bbox]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Point'.bbox]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_6($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Point']", defined $path ? $lpath_0 : undef] if defined $rep;
         return 0;
     }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <coordinates> [.'\$Point']", $path] if defined $rep and not exists $$val{"coordinates"};
-            push @$rep, ["missing mandatory prop <type> [.'\$Point']", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
-    }
-    return 1;
+    return $must_count == 2;
 }
 
 # check $MultiPoint (.'$MultiPoint')
@@ -256,30 +186,20 @@ sub json_model_8($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$MultiPoint'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$MultiPoint']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     my $must_count = 0;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_1 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
             $must_count++;
             # .'$MultiPoint'.type
             $res = jm_is_string($pval) && $pval eq "MultiPoint";
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"MultiPoint\" [.'\$MultiPoint'.type]", defined $path ? $lpath_1 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$MultiPoint'.type]", defined $path ? $lpath_1 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "coordinates")
@@ -293,50 +213,25 @@ sub json_model_8($$$)
                 for my $arr_4_idx (0 .. $#$pval)
                 {
                     my $arr_4_item = $$pval[$arr_4_idx];
-                    my $arr_4_lpath = defined (defined $path ? $lpath_1 : undef) ? [@{(defined $path ? $lpath_1 : undef)}, $arr_4_idx] : undef;
                     # .'$MultiPoint'.coordinates.0
-                    $res = json_model_3($arr_4_item, defined (defined $path ? $lpath_1 : undef) ? $arr_4_lpath : undef, $rep);
-                    unless ($res)
-                    {
-                        push @$rep, ["unexpected value for model \"\$position\" [.'\$MultiPoint'.coordinates.0]", defined (defined $path ? $lpath_1 : undef) ? $arr_4_lpath : undef] if defined $rep;
-                        last;
-                    }
+                    $res = json_model_3($arr_4_item, undef, undef);
+                    last unless $res;
                 }
             }
-            unless ($res)
-            {
-                push @$rep, ["not array or unexpected array [.'\$MultiPoint'.coordinates]", defined $path ? $lpath_1 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$MultiPoint'.coordinates]", defined $path ? $lpath_1 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         if ($prop eq "bbox")
         {
             # handle may bbox property
             # .'$MultiPoint'.bbox
-            $res = json_model_6($pval, defined $path ? $lpath_1 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$bbox\" [.'\$MultiPoint'.bbox]", defined $path ? $lpath_1 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$MultiPoint'.bbox]", defined $path ? $lpath_1 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_6($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$MultiPoint']", defined $path ? $lpath_1 : undef] if defined $rep;
         return 0;
     }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <coordinates> [.'\$MultiPoint']", $path] if defined $rep and not exists $$val{"coordinates"};
-            push @$rep, ["missing mandatory prop <type> [.'\$MultiPoint']", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
-    }
-    return 1;
+    return $must_count == 2;
 }
 
 # check $LineString (.'$LineString')
@@ -344,30 +239,20 @@ sub json_model_9($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$LineString'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$LineString']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     my $must_count = 0;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_2 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
             $must_count++;
             # .'$LineString'.type
             $res = jm_is_string($pval) && $pval eq "LineString";
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"LineString\" [.'\$LineString'.type]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$LineString'.type]", defined $path ? $lpath_2 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "coordinates")
@@ -375,41 +260,21 @@ sub json_model_9($$$)
             # handle must coordinates property
             $must_count++;
             # .'$LineString'.coordinates
-            $res = json_model_4($pval, defined $path ? $lpath_2 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$coord_array\" [.'\$LineString'.coordinates]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$LineString'.coordinates]", defined $path ? $lpath_2 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_4($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
         if ($prop eq "bbox")
         {
             # handle may bbox property
             # .'$LineString'.bbox
-            $res = json_model_6($pval, defined $path ? $lpath_2 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$bbox\" [.'\$LineString'.bbox]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$LineString'.bbox]", defined $path ? $lpath_2 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_6($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$LineString']", defined $path ? $lpath_2 : undef] if defined $rep;
         return 0;
     }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <coordinates> [.'\$LineString']", $path] if defined $rep and not exists $$val{"coordinates"};
-            push @$rep, ["missing mandatory prop <type> [.'\$LineString']", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
-    }
-    return 1;
+    return $must_count == 2;
 }
 
 # check $MultiLineString (.'$MultiLineString')
@@ -417,30 +282,20 @@ sub json_model_10($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$MultiLineString'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$MultiLineString']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     my $must_count = 0;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_3 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
             $must_count++;
             # .'$MultiLineString'.type
             $res = jm_is_string($pval) && $pval eq "MultiLineString";
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"MultiLineString\" [.'\$MultiLineString'.type]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$MultiLineString'.type]", defined $path ? $lpath_3 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "coordinates")
@@ -454,50 +309,25 @@ sub json_model_10($$$)
                 for my $arr_5_idx (0 .. $#$pval)
                 {
                     my $arr_5_item = $$pval[$arr_5_idx];
-                    my $arr_5_lpath = defined (defined $path ? $lpath_3 : undef) ? [@{(defined $path ? $lpath_3 : undef)}, $arr_5_idx] : undef;
                     # .'$MultiLineString'.coordinates.0
-                    $res = json_model_4($arr_5_item, defined (defined $path ? $lpath_3 : undef) ? $arr_5_lpath : undef, $rep);
-                    unless ($res)
-                    {
-                        push @$rep, ["unexpected value for model \"\$coord_array\" [.'\$MultiLineString'.coordinates.0]", defined (defined $path ? $lpath_3 : undef) ? $arr_5_lpath : undef] if defined $rep;
-                        last;
-                    }
+                    $res = json_model_4($arr_5_item, undef, undef);
+                    last unless $res;
                 }
             }
-            unless ($res)
-            {
-                push @$rep, ["not array or unexpected array [.'\$MultiLineString'.coordinates]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$MultiLineString'.coordinates]", defined $path ? $lpath_3 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         if ($prop eq "bbox")
         {
             # handle may bbox property
             # .'$MultiLineString'.bbox
-            $res = json_model_6($pval, defined $path ? $lpath_3 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$bbox\" [.'\$MultiLineString'.bbox]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$MultiLineString'.bbox]", defined $path ? $lpath_3 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_6($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$MultiLineString']", defined $path ? $lpath_3 : undef] if defined $rep;
         return 0;
     }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <coordinates> [.'\$MultiLineString']", $path] if defined $rep and not exists $$val{"coordinates"};
-            push @$rep, ["missing mandatory prop <type> [.'\$MultiLineString']", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
-    }
-    return 1;
+    return $must_count == 2;
 }
 
 # check $Polygon (.'$Polygon')
@@ -505,30 +335,20 @@ sub json_model_11($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$Polygon'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Polygon']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     my $must_count = 0;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_4 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
             $must_count++;
             # .'$Polygon'.type
             $res = jm_is_string($pval) && $pval eq "Polygon";
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"Polygon\" [.'\$Polygon'.type]", defined $path ? $lpath_4 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Polygon'.type]", defined $path ? $lpath_4 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "coordinates")
@@ -542,50 +362,25 @@ sub json_model_11($$$)
                 for my $arr_6_idx (0 .. $#$pval)
                 {
                     my $arr_6_item = $$pval[$arr_6_idx];
-                    my $arr_6_lpath = defined (defined $path ? $lpath_4 : undef) ? [@{(defined $path ? $lpath_4 : undef)}, $arr_6_idx] : undef;
                     # .'$Polygon'.coordinates.0
-                    $res = json_model_5($arr_6_item, defined (defined $path ? $lpath_4 : undef) ? $arr_6_lpath : undef, $rep);
-                    unless ($res)
-                    {
-                        push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$Polygon'.coordinates.0]", defined (defined $path ? $lpath_4 : undef) ? $arr_6_lpath : undef] if defined $rep;
-                        last;
-                    }
+                    $res = json_model_5($arr_6_item, undef, undef);
+                    last unless $res;
                 }
             }
-            unless ($res)
-            {
-                push @$rep, ["not array or unexpected array [.'\$Polygon'.coordinates]", defined $path ? $lpath_4 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Polygon'.coordinates]", defined $path ? $lpath_4 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         if ($prop eq "bbox")
         {
             # handle may bbox property
             # .'$Polygon'.bbox
-            $res = json_model_6($pval, defined $path ? $lpath_4 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$bbox\" [.'\$Polygon'.bbox]", defined $path ? $lpath_4 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Polygon'.bbox]", defined $path ? $lpath_4 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_6($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Polygon']", defined $path ? $lpath_4 : undef] if defined $rep;
         return 0;
     }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <coordinates> [.'\$Polygon']", $path] if defined $rep and not exists $$val{"coordinates"};
-            push @$rep, ["missing mandatory prop <type> [.'\$Polygon']", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
-    }
-    return 1;
+    return $must_count == 2;
 }
 
 # check $MultiPolygon (.'$MultiPolygon')
@@ -593,30 +388,20 @@ sub json_model_12($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$MultiPolygon'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$MultiPolygon']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     my $must_count = 0;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_5 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
             $must_count++;
             # .'$MultiPolygon'.type
             $res = jm_is_string($pval) && $pval eq "MultiPolygon";
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"MultiPolygon\" [.'\$MultiPolygon'.type]", defined $path ? $lpath_5 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$MultiPolygon'.type]", defined $path ? $lpath_5 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "coordinates")
@@ -630,7 +415,6 @@ sub json_model_12($$$)
                 for my $arr_7_idx (0 .. $#$pval)
                 {
                     my $arr_7_item = $$pval[$arr_7_idx];
-                    my $arr_7_lpath = defined (defined $path ? $lpath_5 : undef) ? [@{(defined $path ? $lpath_5 : undef)}, $arr_7_idx] : undef;
                     # .'$MultiPolygon'.coordinates.0
                     $res = jm_is_array($arr_7_item);
                     if ($res)
@@ -638,57 +422,28 @@ sub json_model_12($$$)
                         for my $arr_8_idx (0 .. $#$arr_7_item)
                         {
                             my $arr_8_item = $$arr_7_item[$arr_8_idx];
-                            my $arr_8_lpath = defined (defined (defined $path ? $lpath_5 : undef) ? $arr_7_lpath : undef) ? [@{(defined (defined $path ? $lpath_5 : undef) ? $arr_7_lpath : undef)}, $arr_8_idx] : undef;
                             # .'$MultiPolygon'.coordinates.0.0
-                            $res = json_model_5($arr_8_item, defined (defined (defined $path ? $lpath_5 : undef) ? $arr_7_lpath : undef) ? $arr_8_lpath : undef, $rep);
-                            unless ($res)
-                            {
-                                push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$MultiPolygon'.coordinates.0.0]", defined (defined (defined $path ? $lpath_5 : undef) ? $arr_7_lpath : undef) ? $arr_8_lpath : undef] if defined $rep;
-                                last;
-                            }
+                            $res = json_model_5($arr_8_item, undef, undef);
+                            last unless $res;
                         }
                     }
-                    unless ($res)
-                    {
-                        push @$rep, ["not array or unexpected array [.'\$MultiPolygon'.coordinates.0]", defined (defined $path ? $lpath_5 : undef) ? $arr_7_lpath : undef] if defined $rep;
-                        last;
-                    }
+                    last unless $res;
                 }
             }
-            unless ($res)
-            {
-                push @$rep, ["not array or unexpected array [.'\$MultiPolygon'.coordinates]", defined $path ? $lpath_5 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$MultiPolygon'.coordinates]", defined $path ? $lpath_5 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         if ($prop eq "bbox")
         {
             # handle may bbox property
             # .'$MultiPolygon'.bbox
-            $res = json_model_6($pval, defined $path ? $lpath_5 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$bbox\" [.'\$MultiPolygon'.bbox]", defined $path ? $lpath_5 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$MultiPolygon'.bbox]", defined $path ? $lpath_5 : undef] if defined $rep;
-                return 0;
-            }
+            $res = json_model_6($pval, undef, undef);
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$MultiPolygon']", defined $path ? $lpath_5 : undef] if defined $rep;
         return 0;
     }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <coordinates> [.'\$MultiPolygon']", $path] if defined $rep and not exists $$val{"coordinates"};
-            push @$rep, ["missing mandatory prop <type> [.'\$MultiPolygon']", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
-    }
-    return 1;
+    return $must_count == 2;
 }
 
 # object .'$geometry'.'|'.0
@@ -696,55 +451,24 @@ sub _jm_obj_0($$$)
 {
     my ($val, $path, $rep) = @_;
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$geometry'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$geometry'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$geometry'.'|'.0.type
     my $res = jm_is_string($pval) && $pval eq "Point";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"Point\" [.'\$geometry'.'|'.0.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$geometry'.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"coordinates"})
-    {
-        push @$rep, ["missing mandatory prop <coordinates> [.'\$geometry'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "coordinates"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"coordinates"};
     $pval = $$val{"coordinates"};
     # .'$geometry'.'|'.0.coordinates
-    $res = json_model_3($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$position\" [.'\$geometry'.'|'.0.coordinates]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <coordinates> [.'\$geometry'.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    $res = json_model_3($pval, undef, undef);
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$geometry'.'|'.0.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$geometry'.'|'.0.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$geometry'.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -754,34 +478,14 @@ sub _jm_obj_1($$$)
 {
     my ($val, $path, $rep) = @_;
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$geometry'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$geometry'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$geometry'.'|'.1.type
     my $res = jm_is_string($pval) && $pval eq "MultiPoint";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"MultiPoint\" [.'\$geometry'.'|'.1.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$geometry'.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"coordinates"})
-    {
-        push @$rep, ["missing mandatory prop <coordinates> [.'\$geometry'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "coordinates"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"coordinates"};
     $pval = $$val{"coordinates"};
     # .'$geometry'.'|'.1.coordinates
     $res = jm_is_array($pval);
@@ -790,34 +494,18 @@ sub _jm_obj_1($$$)
         for my $arr_9_idx (0 .. $#$pval)
         {
             my $arr_9_item = $$pval[$arr_9_idx];
-            my $arr_9_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_9_idx] : undef;
             # .'$geometry'.'|'.1.coordinates.0
-            $res = json_model_3($arr_9_item, defined (defined $path ? $lpath : undef) ? $arr_9_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$position\" [.'\$geometry'.'|'.1.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_9_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_3($arr_9_item, undef, undef);
+            last unless $res;
         }
     }
-    unless ($res)
-    {
-        push @$rep, ["not array or unexpected array [.'\$geometry'.'|'.1.coordinates]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <coordinates> [.'\$geometry'.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$geometry'.'|'.1.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$geometry'.'|'.1.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$geometry'.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -827,55 +515,24 @@ sub _jm_obj_2($$$)
 {
     my ($val, $path, $rep) = @_;
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$geometry'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$geometry'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$geometry'.'|'.2.type
     my $res = jm_is_string($pval) && $pval eq "LineString";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"LineString\" [.'\$geometry'.'|'.2.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$geometry'.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"coordinates"})
-    {
-        push @$rep, ["missing mandatory prop <coordinates> [.'\$geometry'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "coordinates"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"coordinates"};
     $pval = $$val{"coordinates"};
     # .'$geometry'.'|'.2.coordinates
-    $res = json_model_4($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$coord_array\" [.'\$geometry'.'|'.2.coordinates]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <coordinates> [.'\$geometry'.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    $res = json_model_4($pval, undef, undef);
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$geometry'.'|'.2.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$geometry'.'|'.2.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$geometry'.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -885,34 +542,14 @@ sub _jm_obj_3($$$)
 {
     my ($val, $path, $rep) = @_;
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$geometry'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$geometry'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$geometry'.'|'.3.type
     my $res = jm_is_string($pval) && $pval eq "MultiLineString";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"MultiLineString\" [.'\$geometry'.'|'.3.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$geometry'.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"coordinates"})
-    {
-        push @$rep, ["missing mandatory prop <coordinates> [.'\$geometry'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "coordinates"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"coordinates"};
     $pval = $$val{"coordinates"};
     # .'$geometry'.'|'.3.coordinates
     $res = jm_is_array($pval);
@@ -921,34 +558,18 @@ sub _jm_obj_3($$$)
         for my $arr_10_idx (0 .. $#$pval)
         {
             my $arr_10_item = $$pval[$arr_10_idx];
-            my $arr_10_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_10_idx] : undef;
             # .'$geometry'.'|'.3.coordinates.0
-            $res = json_model_4($arr_10_item, defined (defined $path ? $lpath : undef) ? $arr_10_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$coord_array\" [.'\$geometry'.'|'.3.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_10_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_4($arr_10_item, undef, undef);
+            last unless $res;
         }
     }
-    unless ($res)
-    {
-        push @$rep, ["not array or unexpected array [.'\$geometry'.'|'.3.coordinates]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <coordinates> [.'\$geometry'.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$geometry'.'|'.3.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$geometry'.'|'.3.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$geometry'.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -958,34 +579,14 @@ sub _jm_obj_4($$$)
 {
     my ($val, $path, $rep) = @_;
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$geometry'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$geometry'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$geometry'.'|'.4.type
     my $res = jm_is_string($pval) && $pval eq "Polygon";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"Polygon\" [.'\$geometry'.'|'.4.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$geometry'.'|'.4]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"coordinates"})
-    {
-        push @$rep, ["missing mandatory prop <coordinates> [.'\$geometry'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "coordinates"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"coordinates"};
     $pval = $$val{"coordinates"};
     # .'$geometry'.'|'.4.coordinates
     $res = jm_is_array($pval);
@@ -994,34 +595,18 @@ sub _jm_obj_4($$$)
         for my $arr_11_idx (0 .. $#$pval)
         {
             my $arr_11_item = $$pval[$arr_11_idx];
-            my $arr_11_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_11_idx] : undef;
             # .'$geometry'.'|'.4.coordinates.0
-            $res = json_model_5($arr_11_item, defined (defined $path ? $lpath : undef) ? $arr_11_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$geometry'.'|'.4.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_11_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_5($arr_11_item, undef, undef);
+            last unless $res;
         }
     }
-    unless ($res)
-    {
-        push @$rep, ["not array or unexpected array [.'\$geometry'.'|'.4.coordinates]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <coordinates> [.'\$geometry'.'|'.4]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$geometry'.'|'.4.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$geometry'.'|'.4.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$geometry'.'|'.4]", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -1031,34 +616,14 @@ sub _jm_obj_5($$$)
 {
     my ($val, $path, $rep) = @_;
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$geometry'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$geometry'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$geometry'.'|'.5.type
     my $res = jm_is_string($pval) && $pval eq "MultiPolygon";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"MultiPolygon\" [.'\$geometry'.'|'.5.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$geometry'.'|'.5]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"coordinates"})
-    {
-        push @$rep, ["missing mandatory prop <coordinates> [.'\$geometry'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "coordinates"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"coordinates"};
     $pval = $$val{"coordinates"};
     # .'$geometry'.'|'.5.coordinates
     $res = jm_is_array($pval);
@@ -1067,7 +632,6 @@ sub _jm_obj_5($$$)
         for my $arr_12_idx (0 .. $#$pval)
         {
             my $arr_12_item = $$pval[$arr_12_idx];
-            my $arr_12_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_12_idx] : undef;
             # .'$geometry'.'|'.5.coordinates.0
             $res = jm_is_array($arr_12_item);
             if ($res)
@@ -1075,41 +639,21 @@ sub _jm_obj_5($$$)
                 for my $arr_13_idx (0 .. $#$arr_12_item)
                 {
                     my $arr_13_item = $$arr_12_item[$arr_13_idx];
-                    my $arr_13_lpath = defined (defined (defined $path ? $lpath : undef) ? $arr_12_lpath : undef) ? [@{(defined (defined $path ? $lpath : undef) ? $arr_12_lpath : undef)}, $arr_13_idx] : undef;
                     # .'$geometry'.'|'.5.coordinates.0.0
-                    $res = json_model_5($arr_13_item, defined (defined (defined $path ? $lpath : undef) ? $arr_12_lpath : undef) ? $arr_13_lpath : undef, $rep);
-                    unless ($res)
-                    {
-                        push @$rep, ["unexpected value for model \"\$linear_ring\" [.'\$geometry'.'|'.5.coordinates.0.0]", defined (defined (defined $path ? $lpath : undef) ? $arr_12_lpath : undef) ? $arr_13_lpath : undef] if defined $rep;
-                        last;
-                    }
+                    $res = json_model_5($arr_13_item, undef, undef);
+                    last unless $res;
                 }
             }
-            unless ($res)
-            {
-                push @$rep, ["not array or unexpected array [.'\$geometry'.'|'.5.coordinates.0]", defined (defined $path ? $lpath : undef) ? $arr_12_lpath : undef] if defined $rep;
-                last;
-            }
+            last unless $res;
         }
     }
-    unless ($res)
-    {
-        push @$rep, ["not array or unexpected array [.'\$geometry'.'|'.5.coordinates]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <coordinates> [.'\$geometry'.'|'.5]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$geometry'.'|'.5.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$geometry'.'|'.5.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$geometry'.'|'.5]", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -1127,25 +671,12 @@ sub json_model_13($$$)
         if (defined($tag_0 = $$val{"type"}))
         {
             my $fun_0 = $_jm_map_0{$tag_0};
-            if (defined($fun_0))
-            {
-                $res = &$fun_0($val, $path, $rep);
-            }
-            else
-            {
-                $res = 0;
-                push @$rep, ["tag <type> value not found [.'\$geometry'.'|']", $path] if defined $rep;
-            }
+            $res = defined($fun_0) && &$fun_0($val, undef, undef);
         }
         else
         {
             $res = 0;
-            push @$rep, ["tag prop <type> is missing [.'\$geometry'.'|']", $path] if defined $rep;
         }
-    }
-    else
-    {
-        push @$rep, ["value is not an object [.'\$geometry'.'|']", $path] if defined $rep;
     }
     return $res;
 }
@@ -1156,34 +687,14 @@ sub json_model_14($$$)
     my ($val, $path, $rep) = @_;
     # .'$GeometryCollection'
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$GeometryCollection']", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$GeometryCollection']", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$GeometryCollection'.type
     my $res = jm_is_string($pval) && $pval eq "GeometryCollection";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"GeometryCollection\" [.'\$GeometryCollection'.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$GeometryCollection']", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"geometries"})
-    {
-        push @$rep, ["missing mandatory prop <geometries> [.'\$GeometryCollection']", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "geometries"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"geometries"};
     $pval = $$val{"geometries"};
     # .'$GeometryCollection'.geometries
     $res = jm_is_array($pval);
@@ -1192,34 +703,18 @@ sub json_model_14($$$)
         for my $arr_14_idx (0 .. $#$pval)
         {
             my $arr_14_item = $$pval[$arr_14_idx];
-            my $arr_14_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_14_idx] : undef;
             # .'$GeometryCollection'.geometries.0
-            $res = json_model_13($arr_14_item, defined (defined $path ? $lpath : undef) ? $arr_14_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$geometry\" [.'\$GeometryCollection'.geometries.0]", defined (defined $path ? $lpath : undef) ? $arr_14_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_13($arr_14_item, undef, undef);
+            last unless $res;
         }
     }
-    unless ($res)
-    {
-        push @$rep, ["not array or unexpected array [.'\$GeometryCollection'.geometries]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <geometries> [.'\$GeometryCollection']", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$GeometryCollection'.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$GeometryCollection'.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$GeometryCollection']", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -1230,124 +725,43 @@ sub json_model_15($$$)
     my ($val, $path, $rep) = @_;
     # .'$Feature'
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Feature']", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$Feature']", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$Feature'.type
     my $res = jm_is_string($pval) && $pval eq "Feature";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"Feature\" [.'\$Feature'.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$Feature']", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"geometry"})
-    {
-        push @$rep, ["missing mandatory prop <geometry> [.'\$Feature']", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "geometry"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"geometry"};
     $pval = $$val{"geometry"};
     # .'$Feature'.geometry
     # .'$Feature'.geometry.'|'.0
-    $res = !defined($pval);
-    unless ($res)
-    {
-        push @$rep, ["not null [.'\$Feature'.geometry.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        # .'$Feature'.geometry.'|'.1
-        $res = json_model_13($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$geometry\" [.'\$Feature'.geometry.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-            # .'$Feature'.geometry.'|'.2
-            $res = json_model_14($pval, defined $path ? $lpath : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$GeometryCollection\" [.'\$Feature'.geometry.'|'.2]", defined $path ? $lpath : undef] if defined $rep and not $res;
-        }
-    }
-    if ($res)
-    {
-        @$rep = () if defined $rep;
-    }
-    else
-    {
-        push @$rep, ["no model matched [.'\$Feature'.geometry.'|']", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <geometry> [.'\$Feature']", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"properties"})
-    {
-        push @$rep, ["missing mandatory prop <properties> [.'\$Feature']", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "properties"] : undef;
+    # .'$Feature'.geometry.'|'.1
+    # .'$Feature'.geometry.'|'.2
+    $res = !defined($pval) || json_model_13($pval, undef, undef) || json_model_14($pval, undef, undef);
+    return 0 unless $res;
+    return 0 unless exists $$val{"properties"};
     $pval = $$val{"properties"};
     # .'$Feature'.properties
     # .'$Feature'.properties.'|'.0
-    $res = !defined($pval);
-    unless ($res)
-    {
-        push @$rep, ["not null [.'\$Feature'.properties.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        # .'$Feature'.properties.'|'.1
-        $res = jm_is_object($pval);
-    }
-    if ($res)
-    {
-        @$rep = () if defined $rep;
-    }
-    else
-    {
-        push @$rep, ["no model matched [.'\$Feature'.properties.'|']", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <properties> [.'\$Feature']", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    # .'$Feature'.properties.'|'.1
+    $res = !defined($pval) || jm_is_object($pval);
+    return 0 unless $res;
     if (exists $$val{"id"})
     {
-        $lpath = defined $path ? [@{$path}, "id"] : undef;
         $pval = $$val{"id"};
         # .'$Feature'.id
         # .'$Feature'.id.'|'.0
-        $res = jm_is_string($pval);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\" [.'\$Feature'.id.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-            # .'$Feature'.id.'|'.1
-            $res = jm_is_numeric($pval);
-            push @$rep, ["not a -1.0 loose float [.'\$Feature'.id.'|'.1]", defined $path ? $lpath : undef] if defined $rep and not $res;
-        }
-        if ($res)
-        {
-            @$rep = () if defined $rep;
-        }
-        else
-        {
-            push @$rep, ["no model matched [.'\$Feature'.id.'|']", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <id> [.'\$Feature']", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        # .'$Feature'.id.'|'.1
+        $res = jm_is_string($pval) || jm_is_numeric($pval);
+        return 0 unless $res;
     }
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$Feature'.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$Feature'.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$Feature']", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -1358,34 +772,14 @@ sub json_model_16($$$)
     my ($val, $path, $rep) = @_;
     # .'$FeatureCollection'
     # check open must/may only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$FeatureCollection']", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
     my $pval;
-    unless (exists $$val{"type"})
-    {
-        push @$rep, ["missing mandatory prop <type> [.'\$FeatureCollection']", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "type"] : undef;
+    return 0 unless exists $$val{"type"};
     $pval = $$val{"type"};
     # .'$FeatureCollection'.type
     my $res = jm_is_string($pval) && $pval eq "FeatureCollection";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"FeatureCollection\" [.'\$FeatureCollection'.type]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <type> [.'\$FeatureCollection']", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"features"})
-    {
-        push @$rep, ["missing mandatory prop <features> [.'\$FeatureCollection']", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "features"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"features"};
     $pval = $$val{"features"};
     # .'$FeatureCollection'.features
     $res = jm_is_array($pval);
@@ -1394,34 +788,18 @@ sub json_model_16($$$)
         for my $arr_15_idx (0 .. $#$pval)
         {
             my $arr_15_item = $$pval[$arr_15_idx];
-            my $arr_15_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_15_idx] : undef;
             # .'$FeatureCollection'.features.0
-            $res = json_model_15($arr_15_item, defined (defined $path ? $lpath : undef) ? $arr_15_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Feature\" [.'\$FeatureCollection'.features.0]", defined (defined $path ? $lpath : undef) ? $arr_15_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_15($arr_15_item, undef, undef);
+            last unless $res;
         }
     }
-    unless ($res)
-    {
-        push @$rep, ["not array or unexpected array [.'\$FeatureCollection'.features]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <features> [.'\$FeatureCollection']", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
+    return 0 unless $res;
     if (exists $$val{"bbox"})
     {
-        $lpath = defined $path ? [@{$path}, "bbox"] : undef;
         $pval = $$val{"bbox"};
         # .'$FeatureCollection'.bbox
-        $res = json_model_6($pval, defined $path ? $lpath : undef, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected value for model \"\$bbox\" [.'\$FeatureCollection'.bbox]", defined $path ? $lpath : undef] if defined $rep;
-            push @$rep, ["unexpected value for optional prop <bbox> [.'\$FeatureCollection']", defined $path ? $lpath : undef] if defined $rep;
-            return 0;
-        }
+        $res = json_model_6($pval, undef, undef);
+        return 0 unless $res;
     }
     return 1;
 }
@@ -1439,27 +817,14 @@ sub json_model_17($$$)
         if (defined($tag_1 = $$val{"type"}))
         {
             my $fun_1 = $_jm_map_1{$tag_1};
-            if (defined($fun_1))
-            {
-                $res = &$fun_1($val, $path, $rep);
-            }
-            else
-            {
-                $res = 0;
-                push @$rep, ["tag <type> value not found [.'\$Geo'.'|']", $path] if defined $rep;
-            }
+            $res = defined($fun_1) && &$fun_1($val, undef, undef);
         }
         else
         {
             $res = 0;
-            push @$rep, ["tag prop <type> is missing [.'\$Geo'.'|']", $path] if defined $rep;
         }
     }
-    else
-    {
-        push @$rep, ["value is not an object [.'\$Geo'.'|']", $path] if defined $rep;
-    }
-    return $res || json_model_13($val, $path, $rep);
+    return $res || json_model_13($val, undef, undef);
 }
 
 # check $ (.)
@@ -1469,9 +834,7 @@ sub json_model_1($$$)
     # Geo JSON Model compatible with Geo JSON Official Schema - JSON_MODEL_LOOSE_FLOAT
     # .
     # .'@'
-    my $res = json_model_17($val, $path, $rep);
-    push @$rep, ["unexpected value for model \"\$Geo\" [.'\@']", $path] if defined $rep and not $res;
-    return $res;
+    return json_model_17($val, undef, undef);
 }
 
 

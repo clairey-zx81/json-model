@@ -15,20 +15,14 @@ export var check_model_map = new Map()
 function json_model_3(val, path, rep)
 {
     // .'$foo'
-    let res = json_model_4(val, path, rep)
-    if (! res)
-        rep !== null && rep.push(["unexpected value for model \"$Foo\" [.'$foo']", path])
-    return res
+    return json_model_4(val, null, null)
 }
 
 // check $ (.)
 function json_model_1(val, path, rep)
 {
     // .
-    let res = json_model_4(val, path, rep)
-    if (! res)
-        rep !== null && rep.push(["unexpected value for model \"$foo\" [.]", path])
-    return res
+    return json_model_4(val, null, null)
 }
 
 // check $foo#Foo (.'$foo#Foo')
@@ -36,25 +30,17 @@ function json_model_4(val, path, rep)
 {
     // .'$foo#Foo'
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$foo#Foo']", path])
         return false
-    }
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_0 = path ? path.concat([prop]) : null
         if (prop == "foo")
         {
             // handle may foo property
             // .'$foo#Foo'.foo
             res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
             if (! res)
-            {
-                rep !== null && rep.push(["not a 1 strict int [.'$foo#Foo'.foo]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$foo#Foo'.foo]", (path ? lpath_0 : null)])
                 return false
-            }
             continue
         }
         else if (prop == "bla")
@@ -63,14 +49,9 @@ function json_model_4(val, path, rep)
             // .'$foo#Foo'.bla
             res = typeof pval == 'boolean'
             if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$foo#Foo'.bla]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$foo#Foo'.bla]", (path ? lpath_0 : null)])
                 return false
-            }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$foo#Foo']", (path ? lpath_0 : null)])
         return false
     }
     return true

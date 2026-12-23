@@ -14,12 +14,7 @@ const size_t check_model_map_size = 1;
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
-    bool res = json_is_integer(val);
-    if (unlikely(! res))
-    {
-        if (rep) jm_report_add_entry(rep, "not a -1 strict int [.]", path);
-    }
-    return res;
+    return json_is_integer(val);
 }
 
 jm_check_fun_t check_model_map(const char *pname)

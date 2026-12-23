@@ -16,24 +16,14 @@ const size_t check_model_map_size = 2;
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$foo'
-    bool res = json_model_4(val, path, rep);
-    if (unlikely(! res))
-    {
-        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Foo\" [.'$foo']", path);
-    }
-    return res;
+    return json_model_4(val, NULL, NULL);
 }
 
 // check $ (.)
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
-    bool res = json_model_4(val, path, rep);
-    if (unlikely(! res))
-    {
-        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$foo\" [.]", path);
-    }
-    return res;
+    return json_model_4(val, NULL, NULL);
 }
 
 // check $foo#Foo (.'$foo#Foo')
@@ -41,27 +31,19 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$foo#Foo'
     if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$foo#Foo']", path);
         return false;
-    }
     bool res;
     const char *prop;
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_0 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_4(prop, 0x006f6f66))
         {
             // handle may foo property
             // .'$foo#Foo'.foo
             res = json_is_integer(pval) && json_integer_value(pval) >= 1;
             if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$foo#Foo'.foo]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$foo#Foo'.foo]", (path ? &lpath_0 : NULL));
                 return false;
-            }
             continue;
         }
         else if (likely(jm_str_eq_4(prop, 0x00616c62)))
@@ -70,14 +52,9 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // .'$foo#Foo'.bla
             res = json_is_boolean(pval);
             if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$foo#Foo'.bla]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$foo#Foo'.bla]", (path ? &lpath_0 : NULL));
                 return false;
-            }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$foo#Foo']", (path ? &lpath_0 : NULL));
         return false;
     }
     return true;

@@ -22,9 +22,7 @@ sub json_model_3($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$foo'
-    my $res = json_model_4($val, $path, $rep);
-    push @$rep, ["unexpected value for model \"\$Foo\" [.'\$foo']", $path] if defined $rep and not $res;
-    return $res;
+    return json_model_4($val, undef, undef);
 }
 
 # check $ (.)
@@ -32,9 +30,7 @@ sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
     # .
-    my $res = json_model_4($val, $path, $rep);
-    push @$rep, ["unexpected value for model \"\$foo\" [.]", $path] if defined $rep and not $res;
-    return $res;
+    return json_model_4($val, undef, undef);
 }
 
 # check $foo#Foo (.'$foo#Foo')
@@ -42,28 +38,18 @@ sub json_model_4($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$foo#Foo'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$foo#Foo']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_0 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "foo")
         {
             # handle may foo property
             # .'$foo#Foo'.foo
             $res = jm_is_integer($pval) && $pval >= 1;
-            unless ($res)
-            {
-                push @$rep, ["not a 1 strict int [.'\$foo#Foo'.foo]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$foo#Foo'.foo]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "bla")
@@ -71,15 +57,9 @@ sub json_model_4($$$)
             # handle may bla property
             # .'$foo#Foo'.bla
             $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$foo#Foo'.bla]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$foo#Foo'.bla]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$foo#Foo']", defined $path ? $lpath_0 : undef] if defined $rep;
         return 0;
     }
     return 1;

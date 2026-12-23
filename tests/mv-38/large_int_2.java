@@ -30,14 +30,6 @@ public class large_int_2 extends ModelChecker
         {
             long ival_0 = json.asLong(val);
             res = ival_0 <= 9223372036854775807L && ival_0 >= -9223372036854775808L;
-            if (! res)
-            {
-                if (rep != null) rep.addEntry("constraints failed [.]", path);
-            }
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("not a -1 strict int [.'@']", path);
         }
         return res;
     }

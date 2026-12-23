@@ -27,18 +27,14 @@ check_model_map: PropMap
 def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Foo'
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Foo']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_0: Path = (path + [ prop ]) if path is not None else None
         if prop == "foo":
             # handle may foo property
             # .'$Foo'.foo
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Foo'.foo]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Foo'.foo]", lpath_0 if path is not None else None))
                 return False
             continue
         elif prop == "bla":
@@ -46,21 +42,15 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Foo'.bla
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Foo'.bla]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Foo'.bla]", lpath_0 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$Foo']", lpath_0 if path is not None else None))
         return False
     return True
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # .
-    res: bool = json_model_2(val, path, rep)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"$Foo\" [.]", path))
-    return res
+    return json_model_2(val, None, None)
 
 
 # initialization guard

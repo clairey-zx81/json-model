@@ -1,46 +1,46 @@
-geo-compat.values.json[0]: FAIL (.: constraints failed [.'$position'])
-geo-compat.values.json[1]: FAIL (.: constraints failed [.'$position'])
-geo-compat.values.json[2]: FAIL (.: constraints failed [.'$position'])
+geo-compat.values.json[0]: FAIL
+geo-compat.values.json[1]: FAIL
+geo-compat.values.json[2]: FAIL
 geo-compat.values.json[3]: PASS
 geo-compat.values.json[4]: PASS
 geo-compat.values.json[5]: PASS
 geo-compat.values.json[6]: ERROR, unexpected PASS
 geo-compat.values.json[7]: ERROR, unexpected PASS
-geo-compat.values.json[8]: FAIL (.0: not a -1.0 loose float [.'$position'.'@'.0]; .: not array or unexpected array [.'$position'.'@'])
-geo-compat.values.json[9]: FAIL (.: not array or unexpected array [.'$position'.'@'])
-geo-compat.values.json[10]: FAIL (.: not array or unexpected array [.'$position'.'@'])
-geo-compat.values.json[11]: FAIL (.: not array or unexpected array [.'$position'.'@'])
-geo-compat.values.json[12]: FAIL (.: not array or unexpected array [.'$position'.'@'])
-geo-compat.values.json[13]: FAIL (.: not array or unexpected array [.'$position'.'@'])
-geo-compat.values.json[14]: FAIL (.: constraints failed [.'$coord_array'])
-geo-compat.values.json[15]: FAIL (.: constraints failed [.'$coord_array'])
+geo-compat.values.json[8]: FAIL
+geo-compat.values.json[9]: FAIL
+geo-compat.values.json[10]: FAIL
+geo-compat.values.json[11]: FAIL
+geo-compat.values.json[12]: FAIL
+geo-compat.values.json[13]: FAIL
+geo-compat.values.json[14]: FAIL
+geo-compat.values.json[15]: FAIL
 geo-compat.values.json[16]: PASS
 geo-compat.values.json[17]: PASS
 geo-compat.values.json[18]: PASS
-geo-compat.values.json[19]: FAIL (.: not array or unexpected array [.'$coord_array'.'@'])
-geo-compat.values.json[20]: FAIL (.: not array or unexpected array [.'$coord_array'.'@'])
-geo-compat.values.json[21]: FAIL (.: not array or unexpected array [.'$coord_array'.'@'])
-geo-compat.values.json[22]: FAIL (.: constraints failed [.'$linear_ring'])
-geo-compat.values.json[23]: FAIL (.: constraints failed [.'$linear_ring'])
-geo-compat.values.json[24]: FAIL (.: constraints failed [.'$linear_ring'])
-geo-compat.values.json[25]: FAIL (.: constraints failed [.'$linear_ring'])
+geo-compat.values.json[19]: FAIL
+geo-compat.values.json[20]: FAIL
+geo-compat.values.json[21]: FAIL
+geo-compat.values.json[22]: FAIL
+geo-compat.values.json[23]: FAIL
+geo-compat.values.json[24]: FAIL
+geo-compat.values.json[25]: FAIL
 geo-compat.values.json[26]: PASS
 geo-compat.values.json[27]: PASS
-geo-compat.values.json[28]: FAIL (.: not array or unexpected array [.'$linear_ring'.'@'])
-geo-compat.values.json[29]: FAIL (.: not array or unexpected array [.'$linear_ring'.'@'])
-geo-compat.values.json[30]: FAIL (.: not array or unexpected array [.'$linear_ring'.'@'])
+geo-compat.values.json[28]: FAIL
+geo-compat.values.json[29]: FAIL
+geo-compat.values.json[30]: FAIL
 geo-compat.values.json[31]: PASS
 geo-compat.values.json[32]: PASS
 geo-compat.values.json[33]: PASS
-geo-compat.values.json[34]: FAIL (.coord: unexpected prop [.'$Point'])
-geo-compat.values.json[35]: FAIL (.: missing mandatory prop <coordinates> [.'$Point'])
-geo-compat.values.json[36]: FAIL (.: missing mandatory prop <coordinates> [.'$Point']; .: missing mandatory prop <type> [.'$Point'])
-geo-compat.values.json[37]: FAIL (.: not an object [.'$Point'])
-geo-compat.values.json[38]: FAIL (.: not an object [.'$Point'])
-geo-compat.values.json[39]: FAIL (.: not an object [.'$Point'])
+geo-compat.values.json[34]: FAIL
+geo-compat.values.json[35]: FAIL
+geo-compat.values.json[36]: FAIL
+geo-compat.values.json[37]: FAIL
+geo-compat.values.json[38]: FAIL
+geo-compat.values.json[39]: FAIL
 geo-compat.values.json[40]: PASS
-geo-compat.values.json[41]: FAIL (.type: unexpected value for model "MultiPoint" [.'$MultiPoint'.type]; .type: invalid mandatory prop value [.'$MultiPoint'.type])
-geo-compat.values.json[42]: FAIL (.coordinates.0: not array or unexpected array [.'$position'.'@']; .coordinates.0: unexpected value for model "$position" [.'$MultiPoint'.coordinates.0]; .coordinates: not array or unexpected array [.'$MultiPoint'.coordinates]; .coordinates: invalid mandatory prop value [.'$MultiPoint'.coordinates])
+geo-compat.values.json[41]: FAIL
+geo-compat.values.json[42]: FAIL
 geo-compat.values.json[43]: PASS
-geo-compat.values.json[44]: FAIL (.coordinates: constraints failed [.'$coord_array']; .coordinates: unexpected value for model "$coord_array" [.'$LineString'.coordinates]; .coordinates: invalid mandatory prop value [.'$LineString'.coordinates])
-geo-compat.values.json[45]: FAIL (.type: unexpected value for model "LineString" [.'$LineString'.type]; .type: invalid mandatory prop value [.'$LineString'.type])
+geo-compat.values.json[44]: FAIL
+geo-compat.values.json[45]: FAIL

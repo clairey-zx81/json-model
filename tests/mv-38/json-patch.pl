@@ -28,54 +28,20 @@ sub _jm_obj_0($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Operation'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 3)
-    {
-        push @$rep, ["bad property count [.'\$Operation'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
+    return 0 if jm_obj_size($val) != 3;
     my $pval;
-    unless (exists $$val{"op"})
-    {
-        push @$rep, ["missing mandatory prop <op> [.'\$Operation'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "op"] : undef;
+    return 0 unless exists $$val{"op"};
     $pval = $$val{"op"};
     # .'$Operation'.'|'.0.op
     my $res = jm_is_string($pval) && $pval eq "add";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"add\" [.'\$Operation'.'|'.0.op]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <op> [.'\$Operation'.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"path"})
-    {
-        push @$rep, ["missing mandatory prop <path> [.'\$Operation'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "path"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"path"};
     $pval = $$val{"path"};
     # .'$Operation'.'|'.0.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.0.path]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <path> [.'\$Operation'.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"value"})
-    {
-        push @$rep, ["missing mandatory prop <value> [.'\$Operation'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    return 1;
+    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
+    return 0 unless $res;
+    return exists $$val{"value"};
 }
 
 # object .'$Operation'.'|'.1
@@ -83,49 +49,18 @@ sub _jm_obj_1($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Operation'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.'\$Operation'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
+    return 0 if jm_obj_size($val) != 2;
     my $pval;
-    unless (exists $$val{"op"})
-    {
-        push @$rep, ["missing mandatory prop <op> [.'\$Operation'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "op"] : undef;
+    return 0 unless exists $$val{"op"};
     $pval = $$val{"op"};
     # .'$Operation'.'|'.1.op
     my $res = jm_is_string($pval) && $pval eq "remove";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"remove\" [.'\$Operation'.'|'.1.op]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <op> [.'\$Operation'.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"path"})
-    {
-        push @$rep, ["missing mandatory prop <path> [.'\$Operation'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "path"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"path"};
     $pval = $$val{"path"};
     # .'$Operation'.'|'.1.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.1.path]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <path> [.'\$Operation'.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
+    return jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
 }
 
 # object .'$Operation'.'|'.2
@@ -133,54 +68,20 @@ sub _jm_obj_2($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Operation'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 3)
-    {
-        push @$rep, ["bad property count [.'\$Operation'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
+    return 0 if jm_obj_size($val) != 3;
     my $pval;
-    unless (exists $$val{"op"})
-    {
-        push @$rep, ["missing mandatory prop <op> [.'\$Operation'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "op"] : undef;
+    return 0 unless exists $$val{"op"};
     $pval = $$val{"op"};
     # .'$Operation'.'|'.2.op
     my $res = jm_is_string($pval) && $pval eq "replace";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"replace\" [.'\$Operation'.'|'.2.op]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <op> [.'\$Operation'.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"path"})
-    {
-        push @$rep, ["missing mandatory prop <path> [.'\$Operation'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "path"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"path"};
     $pval = $$val{"path"};
     # .'$Operation'.'|'.2.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.2.path]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <path> [.'\$Operation'.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"value"})
-    {
-        push @$rep, ["missing mandatory prop <value> [.'\$Operation'.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    return 1;
+    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
+    return 0 unless $res;
+    return exists $$val{"value"};
 }
 
 # object .'$Operation'.'|'.3
@@ -188,64 +89,23 @@ sub _jm_obj_3($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Operation'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 3)
-    {
-        push @$rep, ["bad property count [.'\$Operation'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
+    return 0 if jm_obj_size($val) != 3;
     my $pval;
-    unless (exists $$val{"op"})
-    {
-        push @$rep, ["missing mandatory prop <op> [.'\$Operation'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "op"] : undef;
+    return 0 unless exists $$val{"op"};
     $pval = $$val{"op"};
     # .'$Operation'.'|'.3.op
     my $res = jm_is_string($pval) && $pval eq "move";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"move\" [.'\$Operation'.'|'.3.op]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <op> [.'\$Operation'.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"path"})
-    {
-        push @$rep, ["missing mandatory prop <path> [.'\$Operation'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "path"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"path"};
     $pval = $$val{"path"};
     # .'$Operation'.'|'.3.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.3.path]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <path> [.'\$Operation'.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"from"})
-    {
-        push @$rep, ["missing mandatory prop <from> [.'\$Operation'.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "from"] : undef;
+    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
+    return 0 unless $res;
+    return 0 unless exists $$val{"from"};
     $pval = $$val{"from"};
     # .'$Operation'.'|'.3.from
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.3.from]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <from> [.'\$Operation'.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
+    return jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
 }
 
 # object .'$Operation'.'|'.4
@@ -253,64 +113,23 @@ sub _jm_obj_4($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Operation'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 3)
-    {
-        push @$rep, ["bad property count [.'\$Operation'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
+    return 0 if jm_obj_size($val) != 3;
     my $pval;
-    unless (exists $$val{"op"})
-    {
-        push @$rep, ["missing mandatory prop <op> [.'\$Operation'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "op"] : undef;
+    return 0 unless exists $$val{"op"};
     $pval = $$val{"op"};
     # .'$Operation'.'|'.4.op
     my $res = jm_is_string($pval) && $pval eq "copy";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"copy\" [.'\$Operation'.'|'.4.op]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <op> [.'\$Operation'.'|'.4]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"path"})
-    {
-        push @$rep, ["missing mandatory prop <path> [.'\$Operation'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "path"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"path"};
     $pval = $$val{"path"};
     # .'$Operation'.'|'.4.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.4.path]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <path> [.'\$Operation'.'|'.4]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"from"})
-    {
-        push @$rep, ["missing mandatory prop <from> [.'\$Operation'.'|'.4]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "from"] : undef;
+    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
+    return 0 unless $res;
+    return 0 unless exists $$val{"from"};
     $pval = $$val{"from"};
     # .'$Operation'.'|'.4.from
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.4.from]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <from> [.'\$Operation'.'|'.4]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
+    return jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
 }
 
 # object .'$Operation'.'|'.5
@@ -318,54 +137,20 @@ sub _jm_obj_5($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Operation'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 3)
-    {
-        push @$rep, ["bad property count [.'\$Operation'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
+    return 0 unless jm_is_object($val);
+    return 0 if jm_obj_size($val) != 3;
     my $pval;
-    unless (exists $$val{"op"})
-    {
-        push @$rep, ["missing mandatory prop <op> [.'\$Operation'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "op"] : undef;
+    return 0 unless exists $$val{"op"};
     $pval = $$val{"op"};
     # .'$Operation'.'|'.5.op
     my $res = jm_is_string($pval) && $pval eq "test";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"test\" [.'\$Operation'.'|'.5.op]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <op> [.'\$Operation'.'|'.5]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"path"})
-    {
-        push @$rep, ["missing mandatory prop <path> [.'\$Operation'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "path"] : undef;
+    return 0 unless $res;
+    return 0 unless exists $$val{"path"};
     $pval = $$val{"path"};
     # .'$Operation'.'|'.5.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, defined $path ? $lpath : undef, $rep);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\$JSONPT\" [.'\$Operation'.'|'.5.path]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <path> [.'\$Operation'.'|'.5]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"value"})
-    {
-        push @$rep, ["missing mandatory prop <value> [.'\$Operation'.'|'.5]", $path] if defined $rep;
-        return 0;
-    }
-    return 1;
+    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
+    return 0 unless $res;
+    return exists $$val{"value"};
 }
 
 
@@ -381,25 +166,12 @@ sub json_model_2($$$)
         if (defined($tag_0 = $$val{"op"}))
         {
             my $fun_0 = $_jm_map_0{$tag_0};
-            if (defined($fun_0))
-            {
-                $res = &$fun_0($val, $path, $rep);
-            }
-            else
-            {
-                $res = 0;
-                push @$rep, ["tag <op> value not found [.'\$Operation'.'|']", $path] if defined $rep;
-            }
+            $res = defined($fun_0) && &$fun_0($val, undef, undef);
         }
         else
         {
             $res = 0;
-            push @$rep, ["tag prop <op> is missing [.'\$Operation'.'|']", $path] if defined $rep;
         }
-    }
-    else
-    {
-        push @$rep, ["value is not an object [.'\$Operation'.'|']", $path] if defined $rep;
     }
     return $res;
 }
@@ -415,17 +187,11 @@ sub json_model_1($$$)
         for my $arr_0_idx (0 .. $#$val)
         {
             my $arr_0_item = $$val[$arr_0_idx];
-            my $arr_0_lpath = defined $path ? [@{$path}, $arr_0_idx] : undef;
             # .0
-            $res = json_model_2($arr_0_item, defined $path ? $arr_0_lpath : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Operation\" [.0]", defined $path ? $arr_0_lpath : undef] if defined $rep;
-                last;
-            }
+            $res = json_model_2($arr_0_item, undef, undef);
+            last unless $res;
         }
     }
-    push @$rep, ["not array or unexpected array [.]", $path] if defined $rep and not $res;
     return $res;
 }
 

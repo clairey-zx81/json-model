@@ -21,28 +21,18 @@ sub json_model_2($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$Foo'
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Foo']", $path] if defined $rep;
-        return 0;
-    }
+    return 0 unless jm_is_object($val);
     my $res;
     scalar keys %$val;
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_0 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "foo")
         {
             # handle may foo property
             # .'$Foo'.foo
             $res = jm_is_string($pval);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\" [.'\$Foo'.foo]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Foo'.foo]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "bla")
@@ -50,15 +40,9 @@ sub json_model_2($$$)
             # handle may bla property
             # .'$Foo'.bla
             $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Foo'.bla]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Foo'.bla]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Foo']", defined $path ? $lpath_0 : undef] if defined $rep;
         return 0;
     }
     return 1;
@@ -69,9 +53,7 @@ sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
     # .
-    my $res = json_model_2($val, $path, $rep);
-    push @$rep, ["unexpected value for model \"\$Foo\" [.]", $path] if defined $rep and not $res;
-    return $res;
+    return json_model_2($val, undef, undef);
 }
 
 

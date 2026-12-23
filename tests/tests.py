@@ -279,6 +279,7 @@ EXPECT: dict[str, int] = {
     "mv-37:models:errors-jsg": 3,  # FIXME
     "mv-37:verrors:schema": 14,  # subschema tests
     # mv-38
+    "mv-38:cmp-opts": {"report": False},
     "mv-38:models": 7,
     "mv-38:values": 151,
     "mv-38:models:errors-sql": 1,

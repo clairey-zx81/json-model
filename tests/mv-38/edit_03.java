@@ -24,28 +24,20 @@ public class edit_03 extends ModelChecker
     {
         // .'$Foo'
         if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Foo']", path);
             return false;
-        }
         boolean res;
         Iterator<String> prop_loop = json.objectIterator(val);
         while (prop_loop.hasNext())
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_0 = new Path(prop, path);
             if (prop.compareTo("foo") == 0)
             {
                 // handle may foo property
                 // .'$Foo'.foo
                 res = json.isString(pval);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Foo'.foo]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Foo'.foo]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("bla") == 0)
@@ -54,14 +46,9 @@ public class edit_03 extends ModelChecker
                 // .'$Foo'.bla
                 res = json.isBoolean(pval);
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Foo'.bla]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Foo'.bla]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Foo']", (path != null ? lpath_0 : null));
             return false;
         }
         return true;
@@ -71,12 +58,7 @@ public class edit_03 extends ModelChecker
     public boolean json_model_1(Object val, Path path, Report rep)
     {
         // .
-        boolean res = json_model_2(val, path, rep);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"$Foo\" [.]", path);
-        }
-        return res;
+        return json_model_2(val, null, null);
     }
 
 

@@ -30,228 +30,136 @@ jm_is_jsonpt: RegexFun
 def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Operation'.'|'.0]", path))
         return False
     if len(val) != 3:
-        rep is None or rep.append(("bad property count [.'$Operation'.'|'.0]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <op> [.'$Operation'.'|'.0]", path))
         return False
-    lpath = (path + [ "op" ]) if path is not None else None
     # .'$Operation'.'|'.0.op
     res: bool = isinstance(pval, str) and pval == "add"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"add\" [.'$Operation'.'|'.0.op]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <op> [.'$Operation'.'|'.0]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <path> [.'$Operation'.'|'.0]", path))
         return False
-    lpath = (path + [ "path" ]) if path is not None else None
     # .'$Operation'.'|'.0.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
+    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
     if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.0.path]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <path> [.'$Operation'.'|'.0]", lpath if path is not None else None))
         return False
-    if not "value" in val:
-        rep is None or rep.append(("missing mandatory prop <value> [.'$Operation'.'|'.0]", path))
-        return False
-    return True
+    return "value" in val
 
 # object .'$Operation'.'|'.1
 def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Operation'.'|'.1]", path))
         return False
     if len(val) != 2:
-        rep is None or rep.append(("bad property count [.'$Operation'.'|'.1]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <op> [.'$Operation'.'|'.1]", path))
         return False
-    lpath = (path + [ "op" ]) if path is not None else None
     # .'$Operation'.'|'.1.op
     res: bool = isinstance(pval, str) and pval == "remove"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"remove\" [.'$Operation'.'|'.1.op]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <op> [.'$Operation'.'|'.1]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <path> [.'$Operation'.'|'.1]", path))
         return False
-    lpath = (path + [ "path" ]) if path is not None else None
     # .'$Operation'.'|'.1.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.1.path]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <path> [.'$Operation'.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
+    return isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
 
 # object .'$Operation'.'|'.2
 def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Operation'.'|'.2]", path))
         return False
     if len(val) != 3:
-        rep is None or rep.append(("bad property count [.'$Operation'.'|'.2]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <op> [.'$Operation'.'|'.2]", path))
         return False
-    lpath = (path + [ "op" ]) if path is not None else None
     # .'$Operation'.'|'.2.op
     res: bool = isinstance(pval, str) and pval == "replace"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"replace\" [.'$Operation'.'|'.2.op]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <op> [.'$Operation'.'|'.2]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <path> [.'$Operation'.'|'.2]", path))
         return False
-    lpath = (path + [ "path" ]) if path is not None else None
     # .'$Operation'.'|'.2.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
+    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
     if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.2.path]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <path> [.'$Operation'.'|'.2]", lpath if path is not None else None))
         return False
-    if not "value" in val:
-        rep is None or rep.append(("missing mandatory prop <value> [.'$Operation'.'|'.2]", path))
-        return False
-    return True
+    return "value" in val
 
 # object .'$Operation'.'|'.3
 def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Operation'.'|'.3]", path))
         return False
     if len(val) != 3:
-        rep is None or rep.append(("bad property count [.'$Operation'.'|'.3]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <op> [.'$Operation'.'|'.3]", path))
         return False
-    lpath = (path + [ "op" ]) if path is not None else None
     # .'$Operation'.'|'.3.op
     res: bool = isinstance(pval, str) and pval == "move"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"move\" [.'$Operation'.'|'.3.op]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <op> [.'$Operation'.'|'.3]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <path> [.'$Operation'.'|'.3]", path))
         return False
-    lpath = (path + [ "path" ]) if path is not None else None
     # .'$Operation'.'|'.3.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
+    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
     if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.3.path]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <path> [.'$Operation'.'|'.3]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("from", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <from> [.'$Operation'.'|'.3]", path))
         return False
-    lpath = (path + [ "from" ]) if path is not None else None
     # .'$Operation'.'|'.3.from
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.3.from]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <from> [.'$Operation'.'|'.3]", lpath if path is not None else None))
-        return False
-    return True
+    return isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
 
 # object .'$Operation'.'|'.4
 def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Operation'.'|'.4]", path))
         return False
     if len(val) != 3:
-        rep is None or rep.append(("bad property count [.'$Operation'.'|'.4]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <op> [.'$Operation'.'|'.4]", path))
         return False
-    lpath = (path + [ "op" ]) if path is not None else None
     # .'$Operation'.'|'.4.op
     res: bool = isinstance(pval, str) and pval == "copy"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"copy\" [.'$Operation'.'|'.4.op]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <op> [.'$Operation'.'|'.4]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <path> [.'$Operation'.'|'.4]", path))
         return False
-    lpath = (path + [ "path" ]) if path is not None else None
     # .'$Operation'.'|'.4.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
+    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
     if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.4.path]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <path> [.'$Operation'.'|'.4]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("from", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <from> [.'$Operation'.'|'.4]", path))
         return False
-    lpath = (path + [ "from" ]) if path is not None else None
     # .'$Operation'.'|'.4.from
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.4.from]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <from> [.'$Operation'.'|'.4]", lpath if path is not None else None))
-        return False
-    return True
+    return isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
 
 # object .'$Operation'.'|'.5
 def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Operation'.'|'.5]", path))
         return False
     if len(val) != 3:
-        rep is None or rep.append(("bad property count [.'$Operation'.'|'.5]", path))
         return False
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <op> [.'$Operation'.'|'.5]", path))
         return False
-    lpath = (path + [ "op" ]) if path is not None else None
     # .'$Operation'.'|'.5.op
     res: bool = isinstance(pval, str) and pval == "test"
     if not res:
-        rep is None or rep.append(("unexpected value for model \"test\" [.'$Operation'.'|'.5.op]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <op> [.'$Operation'.'|'.5]", lpath if path is not None else None))
         return False
     if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <path> [.'$Operation'.'|'.5]", path))
         return False
-    lpath = (path + [ "path" ]) if path is not None else None
     # .'$Operation'.'|'.5.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, lpath if path is not None else None, rep)
+    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
     if not res:
-        rep is None or rep.append(("unexpected value for model \"$JSONPT\" [.'$Operation'.'|'.5.path]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <path> [.'$Operation'.'|'.5]", lpath if path is not None else None))
         return False
-    if not "value" in val:
-        rep is None or rep.append(("missing mandatory prop <value> [.'$Operation'.'|'.5]", path))
-        return False
-    return True
+    return "value" in val
 
 
 # check $Operation (.'$Operation')
@@ -262,16 +170,9 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
         tag_0: Jsonable
         if (tag_0 := val.get("op", UNDEFINED)) != UNDEFINED:
             fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            if fun_0 != UNDEFINED:
-                res = fun_0(val, path, rep)
-            else:
-                res = False
-                rep is None or rep.append(("tag <op> value not found [.'$Operation'.'|']", path))
+            res = fun_0 != UNDEFINED and fun_0(val, None, None)
         else:
             res = False
-            rep is None or rep.append(("tag prop <op> is missing [.'$Operation'.'|']", path))
-    else:
-        rep is None or rep.append(("value is not an object [.'$Operation'.'|']", path))
     return res
 
 # check $ (.)
@@ -280,14 +181,10 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool = isinstance(val, list)
     if res:
         for arr_0_idx, arr_0_item in enumerate(val):
-            arr_0_lpath: Path = (path + [ arr_0_idx ]) if path is not None else None
             # .0
-            res = json_model_2(arr_0_item, arr_0_lpath if path is not None else None, rep)
+            res = json_model_2(arr_0_item, None, None)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Operation\" [.0]", arr_0_lpath if path is not None else None))
                 break
-    if not res:
-        rep is None or rep.append(("not array or unexpected array [.]", path))
     return res
 
 
