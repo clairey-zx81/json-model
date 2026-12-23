@@ -38,17 +38,20 @@ int jm_clamp_json_integers(char *s, size_t len)
     char       *p   = s;
     char *const end = s + len;
 
-    while (p < end) {
+    while (p < end)
+    {
         unsigned char c = (unsigned char)*p;
 
-        if (c == '"') {
+        if (c == '"')  // string start
+        {
             // skip quoted string and escapes
-            p++;
+            p++;  // initial dquote
             while (p < end && *p != '"')
                 p += (*p == '\\') ? 2 : 1;
-            p++;
+            p++;  // final dquote
         }
-        else if (c == '-' || isdigit(c)) {
+        else if (c == '-' || isdigit(c))  // number start
+        {
             char    *start  = p;
             int      neg    = (c == '-');
             bool     is_int = true, ovf = false;
