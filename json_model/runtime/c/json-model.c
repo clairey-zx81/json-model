@@ -1427,12 +1427,12 @@ static const uint32_t
  *  Character classes (RFC 3986 §2)
  * ---------------------------------------------------------------- */
 
-static inline bool jm_rfc3986_is_unreserved(unsigned char c)
+static INLINE bool jm_rfc3986_is_unreserved(unsigned char c)
 {
     return isalnum(c) || c == '-' || c == '.' || c == '_' || c == '~';
 }
 
-static inline bool jm_rfc3986_is_subdelim(unsigned char c)
+static INLINE bool jm_rfc3986_is_subdelim(unsigned char c)
 {
     return
         c == '!' || c == '$' || c == '&' || c == '\'' || c == '(' ||
@@ -1444,7 +1444,7 @@ static inline bool jm_rfc3986_is_subdelim(unsigned char c)
  * is false, so the && chain short-circuits before reading past the NUL.
  * Skip leading "%" check because it is tested before calling this function.
  */
-static inline bool jm_rfc3986_match_pct_encoded(const char **pp)
+static INLINE bool jm_rfc3986_match_pct_encoded(const char **pp)
 {
     const char *p = *pp;
     // if (p[0] != '%')                      return false;
@@ -1455,7 +1455,7 @@ static inline bool jm_rfc3986_match_pct_encoded(const char **pp)
 }
 
 /* pchar = unreserved / pct-encoded / sub-delims / ":" / "@" */
-static inline bool jm_rfc3986_match_pchar(const char **pp)
+static INLINE bool jm_rfc3986_match_pchar(const char **pp)
 {
     const char *p = *pp;
     unsigned char c = (unsigned char)*p;
