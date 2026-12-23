@@ -208,8 +208,8 @@ static INLINE int64_t
 jm_json_loose_integer_value(const json_t * val)
 {
     return json_is_integer(val) ?
-        json_integer_value(val) :
-        (int64_t) json_real_value(val)
+        jm_json_integer_value(val) :
+        (int64_t) jm_json_real_value(val)
     ;
 }
 
