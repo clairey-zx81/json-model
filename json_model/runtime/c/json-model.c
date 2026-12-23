@@ -1,5 +1,7 @@
 /*
  * JSON Model Compiler Runtime for C with Jansson and RE2 or PCRE2
+ *
+ * NOTE some macros may use Jansson layout knowledge to improve performance
  */
 
 #include <json-model.h>
@@ -102,17 +104,6 @@ int jm_clamp_json_integers(char *s, size_t len)
 }
 
 /*
- * JSON API extensions
- */
-bool
-jm_json_is_scalar(const json_t *val)
-{
-    const json_type tval = json_typeof(val);
-    return (tval == JSON_STRING || tval == JSON_INTEGER || tval == JSON_REAL ||
-            tval == JSON_TRUE || tval == JSON_FALSE || tval == JSON_NULL);
-}
-
-/*
  * HASH
  */
 // left rotation
@@ -123,9 +114,6 @@ static INLINE uint64_t lrot(const uint64_t v, int n)
 }
 
 static INLINE uint64_t lrot1(uint64_t v) { return (v >> 1) | (v << 63); }
-
-// extract string length based on json_t layout
-#define jansson_string_length(v) (*(((size_t *) (v + 1)) + 1))
 
 #define extract_string_value(str, len) \
     (unlikely(len < 3) ?  ((uint8_t) *(str)) : (*(uint32_t *) (str)))
@@ -140,22 +128,22 @@ jm_fast_hash(const json_t *v)
     switch (t)
     {
         case JSON_INTEGER:
-            hash += json_integer_value(v);
+            hash += jm_json_integer_value(v);
             break;
         case JSON_REAL:
-            hash += (int) (1024.0 * json_real_value(v));
+            hash += (int) (1024.0 * jm_json_real_value(v));
             break;
         case JSON_STRING:  // consider first byte
         {
-            const size_t length = jansson_string_length(v);
-            hash += extract_string_value(json_string_value(v), length) + (length << 16);
+            const size_t length = jm_json_string_length(v);
+            hash += extract_string_value(jm_json_string_value(v), length) + (length << 16);
             break;
         }
         case JSON_ARRAY:
         {
-            size_t n = json_array_size(v);
+            size_t n = jm_json_array_size(v);
             while (n--)
-                hash = lrot1(hash) + jm_fast_hash(json_array_get(v, n));
+                hash = lrot1(hash) + jm_fast_hash(jm_json_array_get(v, n));
             break;
         }
         case JSON_OBJECT:
@@ -181,16 +169,16 @@ int
 jm_json_array_cmp(const json_t *v1, const json_t *v2)
 {
     // try size
-    size_t s1 = json_array_size(v1), s2 = json_array_size(v2);
+    size_t s1 = jm_json_array_size(v1), s2 = jm_json_array_size(v2);
     if (s1 != s2)
         return s2 - s1;
 
     // else same size, use lexicographic order: first diff concludes the comparison
     size_t index;
     json_t *iv1;
-    json_array_foreach(v1, index, iv1)
+    jm_json_array_foreach(v1, index, iv1)
     {
-        json_t *iv2 = json_array_get(v2, index);
+        json_t *iv2 = jm_json_array_get(v2, index);
         int cmp = jm_json_cmp(iv1, iv2);
         if (cmp != 0)
             return cmp;
@@ -273,17 +261,17 @@ jm_json_cmp(const json_t *v1, const json_t *v2)
             return 0;
         case JSON_INTEGER:
         {
-            int64_t i1 = json_integer_value(v1), i2 = json_integer_value(v2);
+            int64_t i1 = jm_json_integer_value(v1), i2 = jm_json_integer_value(v2);
             // do not substract to avoid overflows
             return i1 < i2 ? -1 : i1 == i2 ? 0 : 1;
         }
         case JSON_REAL:
         {
-            double r1 = json_real_value(v1), r2 = json_real_value(v2);
+            double r1 = jm_json_real_value(v1), r2 = jm_json_real_value(v2);
             return r1 < r2 ? -1 : r1 == r2 ? 0 : 1;
         }
         case JSON_STRING:
-            return strcmp(json_string_value(v1), json_string_value(v2));
+            return strcmp(jm_json_string_value(v1), jm_json_string_value(v2));
         case JSON_ARRAY:
             return jm_json_array_cmp(v1, v2);
         case JSON_OBJECT:
@@ -331,7 +319,7 @@ jm_json_array_unique_hash(const json_t *val, size_t size)
 
     for (size_t i = 0; i < size; i++)
     {
-        const json_t *json = json_array_get(val, i);
+        const json_t *json = jm_json_array_get(val, i);
         array[i] = (jm_json_hash_t) { (json_t *) json, jm_fast_hash(json) };
     }
 
@@ -380,7 +368,7 @@ jm_json_array_unique(const json_t *val)
 {
     // extract as an actual array for sorting
     // NOTE safe: if not an array, the size is 0
-    size_t size = json_array_size(val);
+    size_t size = jm_json_array_size(val);
     if (size <= 1)
         return true;
     if (size <= UNIQUE_JSON_ARRAY_HASH_LIMIT)
@@ -389,7 +377,7 @@ jm_json_array_unique(const json_t *val)
     const json_t *array[size];
     // borrow array items into a copy for sorting
     for (size_t i = 0; i < size; i++)
-        array[i] = json_array_get(val, i);
+        array[i] = jm_json_array_get(val, i);
     // relying only on qsort works because in the end
     // all items have been compared to their neighbours
     bool duplicate = false;
@@ -426,7 +414,7 @@ static int CMP_R(jm_str_cmp_r, char *)
 bool
 jm_str_array_unique(const json_t *val)
 {
-    size_t size = json_array_size(val);
+    size_t size = jm_json_array_size(val);
     if (size <= 1)
         return true;
     if (size <= UNIQUE_STRING_ARRAY_HASH_LIMIT)
@@ -434,7 +422,7 @@ jm_str_array_unique(const json_t *val)
 
     const char *array[size];
     for (size_t i = 0; i < size; i++)
-        array[i] = json_string_value(json_array_get(val, i));
+        array[i] = jm_json_string_value(jm_json_array_get(val, i));
     bool duplicate = false;
     qsort_r(array, size, sizeof(char *), (jm_cmp_r_fun_t) jm_str_cmp_r, &duplicate);
     return !duplicate;
@@ -495,7 +483,7 @@ static int CMP_R(jm_obj_cmp_r, jm_object_propval_t)
 bool
 jm_obj_array_unique(const json_t *val)
 {
-    size_t size = json_array_size(val);
+    size_t size = jm_json_array_size(val);
     if (size <= 1)
         return true;
     if (size <= UNIQUE_OBJECT_ARRAY_HASH_LIMIT)
@@ -507,7 +495,7 @@ jm_obj_array_unique(const json_t *val)
     jm_object_propval_t array[size];
     for (size_t i = 0; i < size; i++)
     {
-        const json_t *object = json_array_get(val, i);
+        const json_t *object = jm_json_array_get(val, i);
         array[i].object = (json_t *) object;
         nprops += json_object_size(object);
     }
@@ -561,7 +549,7 @@ static int CMP_R(jm_int_cmp_r, int64_t)
 bool
 jm_int_array_unique(const json_t *val)
 {
-    size_t size = json_array_size(val);
+    size_t size = jm_json_array_size(val);
     if (size <= 1)
         return true;
 
@@ -572,7 +560,7 @@ jm_int_array_unique(const json_t *val)
     {
         for (int i = 0; i < size; i++)
         {
-            int64_t ival = json_integer_value(json_array_get(val, i));
+            int64_t ival = jm_json_integer_value(jm_json_array_get(val, i));
             for (int j = 0; j < i; j++)
                 if (ival == array[j])
                     return false;
@@ -583,7 +571,7 @@ jm_int_array_unique(const json_t *val)
 
     // else sort based
     for (int i = 0; i < size; i++)
-        array[i] = json_integer_value(json_array_get(val, i));
+        array[i] = jm_json_integer_value(jm_json_array_get(val, i));
 
     bool duplicate = false;
     qsort_r(array, size, sizeof(int64_t), (jm_cmp_r_fun_t) jm_int_cmp_r, &duplicate);
@@ -697,15 +685,15 @@ jm_set_cst(jm_constant_t *c, const json_t *val)
     {
         case JSON_STRING:
         {
-            const char * s = json_string_value(val);
+            const char * s = jm_json_string_value(val);
             *c = (jm_constant_t) { strlen(s) + 1, { .s = s } };
             break;
         }
         case JSON_INTEGER:
-            *c = (jm_constant_t) { cst_is_integer, { .i = json_integer_value(val) } };
+            *c = (jm_constant_t) { cst_is_integer, { .i = jm_json_integer_value(val) } };
             break;
         case JSON_REAL:
-            *c = (jm_constant_t) { cst_is_float, { .f = json_real_value(val) } };
+            *c = (jm_constant_t) { cst_is_float, { .f = jm_json_real_value(val) } };
             break;
         case JSON_TRUE:
             *c = (jm_constant_t) { cst_is_bool, { .b = true } };
@@ -814,9 +802,9 @@ jm_any_len(json_t *val)
     if (json_is_object(val))
         return json_object_size(val);
     else if (json_is_array(val))
-        return json_array_size(val);
+        return jm_json_array_size(val);
     else if (json_is_string(val))
-        return jm_str_len(json_string_value(val));
+        return jm_json_string_length(val);
     // panic
     return 0;
 }
@@ -2167,7 +2155,7 @@ jm_check_constraint(const json_t * val, jm_constraint_op_t op, const jm_constant
 {
     bool res = false;
 
-    if (!val || json_is_null(val) || json_is_boolean(val))
+    if (!val || jm_json_is_bool_null(val))
     {
         if (rep)
             jm_report_add_entry(rep, "unexpected null or bool type for any constraint", path);
@@ -2180,14 +2168,14 @@ jm_check_constraint(const json_t * val, jm_constraint_op_t op, const jm_constant
         if (json_is_object(val))
             ival = (int64_t) json_object_size(val);
         else if (json_is_array(val))
-            ival = (int64_t) json_array_size(val);
+            ival = (int64_t) jm_json_array_size(val);
         else if (json_is_string(val))
-            ival = (int64_t) mbstowcs(NULL, json_string_value(val), 0);
+            ival = (int64_t) mbstowcs(NULL, jm_json_string_value(val), 0);
         else if (json_is_integer(val))
-            ival = json_integer_value(val);
+            ival = jm_json_integer_value(val);
         else if (json_is_real(val)) {
             // special case
-            double fval = json_real_value(val);
+            double fval = jm_json_real_value(val);
             switch (op) {
                 case op_eq:
                     res = fval == icst;
@@ -2249,7 +2237,7 @@ jm_check_constraint(const json_t * val, jm_constraint_op_t op, const jm_constant
             return false;
         }
 
-        double fval = json_number_value(val);
+        double fval = jm_json_number_value(val);
         switch (op) {
             case op_eq:
                 res = fval == fcst;
@@ -2283,7 +2271,7 @@ jm_check_constraint(const json_t * val, jm_constraint_op_t op, const jm_constant
             return false;
         }
 
-        const char *sval = json_string_value(val);
+        const char *sval = jm_json_string_value(val);
         const char *scst = cst->val.s;
         int sclen = cst->tag;  // size include final 0
 
@@ -2318,13 +2306,6 @@ jm_check_constraint(const json_t * val, jm_constraint_op_t op, const jm_constant
     return false;
 }
 
-
-// MUST BE CONSISTENT WITH "jansson_private.h"
-typedef struct {
-    json_t  json;
-    char    *value;
-    size_t  length;
-} json_string_t;
 
 // call a check function with a string instead of a json objet.
 bool

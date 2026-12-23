@@ -2363,6 +2363,7 @@ def make_language(
         predef: bool = True,
         relib: str|None = None,
         inline: bool = True,
+        jansson_opt: bool = True,
         strcmp: bool = True,
         byte_order: str = "le",
         max_strcmp_cset: int = 64,
@@ -2385,7 +2386,7 @@ def make_language(
         language = CLangJansson(
             debug=debug, with_report=report, with_path=report, with_comment=comment,
             with_predef=predef, relib=relib or "re2",
-            inline=inline, strcmp_opt=strcmp, byte_order=byte_order,
+            inline=inline, jansson_opt=jansson_opt, strcmp_opt=strcmp, byte_order=byte_order,
             max_strcmp_cset=max_strcmp_cset, regex_opt=regex_opt, unique_opt=unique_opt,
             partition_threshold=strcmp_cset_partition_threshold,
         )
@@ -2448,6 +2449,7 @@ def xstatic_compile(
         short_version: bool = False,
         package: str|None = None,
         inline: bool = True,
+        jansson_opt: bool = True,
         predef: bool = True,
         ir_optimize: bool = True,
         strcmp: bool = True,
@@ -2492,6 +2494,7 @@ def xstatic_compile(
     - short_version: in generated code
     - package: namespace to use (Perl module, Pg schema name, Java package)
     - inline: enable function inlining (for C)
+    - jansson_opt: low-level Jansson optimization (for C)
     - predef: enable string content predef checks
     - ir_optimize: enable IR optimizations
     - strcmp: whether to optimize some string comparisons
@@ -2517,7 +2520,7 @@ def xstatic_compile(
     language, package = make_language(
         lang, package=package,
         debug=debug, report=report, comment=comment, predef=predef, relib=relib,
-        inline=inline, strcmp=strcmp, byte_order=byte_order,
+        inline=inline, strcmp=strcmp, byte_order=byte_order, jansson_opt=jansson_opt,
         js_direct=js_direct, js_runtime=js_runtime,
         max_strcmp_cset=max_strcmp_cset, regex_opt=regex_opt, unique_opt=unique_opt,
         strcmp_cset_partition_threshold=strcmp_cset_partition_threshold,
@@ -2582,6 +2585,7 @@ def ir_compile(
         predef: bool = True,
         relib: str|None = None,
         inline: bool = True,
+        jansson_opt: bool = True,
         strcmp: bool = True,
         byte_order: str = "le",
         max_strcmp_cset: int = 64,
@@ -2605,7 +2609,7 @@ def ir_compile(
     language, package = make_language(
         lang, package=package,
         debug=debug, report=report, comment=comment, predef=predef, relib=relib,
-        inline=inline, strcmp=strcmp, byte_order=byte_order,
+        inline=inline, strcmp=strcmp, byte_order=byte_order, jansson_opt=jansson_opt,
         js_direct=js_direct, js_runtime=js_runtime,
         max_strcmp_cset=max_strcmp_cset, regex_opt=regex_opt, unique_opt=unique_opt,
         strcmp_cset_partition_threshold=strcmp_cset_partition_threshold,

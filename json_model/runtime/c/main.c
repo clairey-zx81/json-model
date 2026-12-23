@@ -538,14 +538,14 @@ int main(int argc, char* argv[])
 
                 size_t _, index = 0;
                 json_t *val;
-                json_array_foreach(value, _, val)
+                jm_json_array_foreach(value, _, val)
                 {
                     if (json_is_string(val))
                         // skip string comments
                         continue;
 
                     // else must be an array (size is 0 for non-arrays)
-                    size_t size = json_array_size(val);
+                    size_t size = jm_json_array_size(val);
                     if (!(size == 2 || size == 3))
                     {
                         fprintf(stdout,
@@ -556,8 +556,8 @@ int main(int argc, char* argv[])
                     }
 
                     const json_t
-                        *first = json_array_get(val, 0),
-                        *second = json_array_get(val, 1);
+                        *first = jm_json_array_get(val, 0),
+                        *second = jm_json_array_get(val, 1);
 
                     if (!json_is_boolean(first) || (size == 3 && !json_is_string(second)))
                     {
@@ -568,8 +568,8 @@ int main(int argc, char* argv[])
                         continue;
                     }
 
-                    const char *tname = size == 3 ? json_string_value(second) : name;
-                    const json_t *value = size == 3 ? json_array_get(val, 2) : second;
+                    const char *tname = size == 3 ? jm_json_string_value(second) : name;
+                    const json_t *value = size == 3 ? jm_json_array_get(val, 2) : second;
                     process_mode_t mode = json_is_true(first) ? expect_pass : expect_fail;
 
                     if (!process_value(tname, value, argv[i], index, mode,

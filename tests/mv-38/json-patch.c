@@ -37,7 +37,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must op property
             must_count += 1;
             // .'$Operation'.'|'.0.op
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00646461);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00646461);
             if (unlikely(! res))
                 return false;
             continue;
@@ -47,7 +47,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must path property
             must_count += 1;
             // .'$Operation'.'|'.0.path
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -81,7 +81,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must op property
             must_count += 1;
             // .'$Operation'.'|'.1.op
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000065766f6d6572LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000065766f6d6572LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -91,7 +91,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must path property
             must_count += 1;
             // .'$Operation'.'|'.1.path
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -117,7 +117,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must op property
             must_count += 1;
             // .'$Operation'.'|'.2.op
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x006563616c706572LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x006563616c706572LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -127,7 +127,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must path property
             must_count += 1;
             // .'$Operation'.'|'.2.path
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -161,7 +161,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must op property
             must_count += 1;
             // .'$Operation'.'|'.3.op
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000065766f6dLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x0000000065766f6dLL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -171,7 +171,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must path property
             must_count += 1;
             // .'$Operation'.'|'.3.path
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -181,7 +181,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must from property
             must_count += 1;
             // .'$Operation'.'|'.3.from
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -207,7 +207,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must op property
             must_count += 1;
             // .'$Operation'.'|'.4.op
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000079706f63LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x0000000079706f63LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -217,7 +217,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must path property
             must_count += 1;
             // .'$Operation'.'|'.4.path
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -227,7 +227,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must from property
             must_count += 1;
             // .'$Operation'.'|'.4.from
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -253,7 +253,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must op property
             must_count += 1;
             // .'$Operation'.'|'.5.op
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000074736574LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x0000000074736574LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -263,7 +263,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must path property
             must_count += 1;
             // .'$Operation'.'|'.5.path
-            res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -316,7 +316,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             // .0
             res = json_model_2(arr_0_item, NULL, NULL);

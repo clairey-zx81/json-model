@@ -40,19 +40,19 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_array(val);
     if (likely(res))
     {
-        int64_t size_0 = json_array_size(val);
+        int64_t size_0 = jm_json_array_size(val);
         if (likely(size_0 >= 2))
         {
             // unrolled prefix type check
-            json_t * item_0 = json_array_get(val, 0);
-            json_t * item_1 = json_array_get(val, 1);
+            json_t * item_0 = jm_json_array_get(val, 0);
+            json_t * item_1 = jm_json_array_get(val, 1);
             res = jm_json_is_number(item_0) && jm_json_is_number(item_1);
             // optional remaining items
             if (likely(res))
             {
                 for (int64_t scan_0_idx = 2; scan_0_idx < size_0; scan_0_idx++)
                 {
-                    json_t * item_2 = json_array_get(val, scan_0_idx);
+                    json_t * item_2 = jm_json_array_get(val, scan_0_idx);
                     res = jm_json_is_number(item_2);
                     if (unlikely(! res))
                         break;
@@ -77,7 +77,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             // .'$coord_array'.'@'.0
             res = json_model_3(arr_0_item, NULL, NULL);
@@ -87,7 +87,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_0 = json_array_size(val);
+        int64_t ival_0 = jm_json_array_size(val);
         res = ival_0 >= 2;
     }
     return res;
@@ -103,7 +103,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_1_idx;
         json_t *arr_1_item;
-        json_array_foreach(val, arr_1_idx, arr_1_item)
+        jm_json_array_foreach(val, arr_1_idx, arr_1_item)
         {
             // .'$linear_ring'.'@'.0
             res = json_model_3(arr_1_item, NULL, NULL);
@@ -113,7 +113,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_1 = json_array_size(val);
+        int64_t ival_1 = jm_json_array_size(val);
         res = ival_1 >= 4;
     }
     return res;
@@ -126,21 +126,21 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_array(val);
     if (likely(res))
     {
-        int64_t size_1 = json_array_size(val);
+        int64_t size_1 = jm_json_array_size(val);
         if (likely(size_1 >= 4))
         {
             // unrolled prefix type check
-            json_t * item_3 = json_array_get(val, 0);
-            json_t * item_4 = json_array_get(val, 1);
-            json_t * item_5 = json_array_get(val, 2);
-            json_t * item_6 = json_array_get(val, 3);
+            json_t * item_3 = jm_json_array_get(val, 0);
+            json_t * item_4 = jm_json_array_get(val, 1);
+            json_t * item_5 = jm_json_array_get(val, 2);
+            json_t * item_6 = jm_json_array_get(val, 3);
             res = jm_json_is_number(item_3) && jm_json_is_number(item_4) && jm_json_is_number(item_5) && jm_json_is_number(item_6);
             // optional remaining items
             if (likely(res))
             {
                 for (int64_t scan_1_idx = 4; scan_1_idx < size_1; scan_1_idx++)
                 {
-                    json_t * item_7 = json_array_get(val, scan_1_idx);
+                    json_t * item_7 = jm_json_array_get(val, scan_1_idx);
                     res = jm_json_is_number(item_7);
                     if (unlikely(! res))
                         break;
@@ -172,7 +172,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$Point'.type
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000746e696f50LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000746e696f50LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -219,7 +219,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$MultiPoint'.type
             const char *sval_0;
-            res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x696f5069746c754dLL) && jm_str_eq_3(sval_0 + 8, 0x0000746e));
+            res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x696f5069746c754dLL) && jm_str_eq_3(sval_0 + 8, 0x0000746e));
             if (unlikely(! res))
                 return false;
             continue;
@@ -234,7 +234,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_2_idx;
                 json_t *arr_2_item;
-                json_array_foreach(pval, arr_2_idx, arr_2_item)
+                jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                 {
                     // .'$MultiPoint'.coordinates.0
                     res = json_model_3(arr_2_item, NULL, NULL);
@@ -278,7 +278,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$LineString'.type
             const char *sval_1;
-            res = json_is_string(pval) && ((sval_1 = json_string_value(pval)), jm_str_eq_8(sval_1, 0x69727453656e694cLL) && jm_str_eq_3(sval_1 + 8, 0x0000676e));
+            res = json_is_string(pval) && ((sval_1 = jm_json_string_value(pval)), jm_str_eq_8(sval_1, 0x69727453656e694cLL) && jm_str_eq_3(sval_1 + 8, 0x0000676e));
             if (unlikely(! res))
                 return false;
             continue;
@@ -325,7 +325,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$MultiLineString'.type
             const char *sval_2;
-            res = json_is_string(pval) && ((sval_2 = json_string_value(pval)), jm_str_eq_8(sval_2, 0x6e694c69746c754dLL) && jm_str_eq_8(sval_2 + 8, 0x00676e6972745365LL));
+            res = json_is_string(pval) && ((sval_2 = jm_json_string_value(pval)), jm_str_eq_8(sval_2, 0x6e694c69746c754dLL) && jm_str_eq_8(sval_2 + 8, 0x00676e6972745365LL));
             if (unlikely(! res))
                 return false;
             continue;
@@ -340,7 +340,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
                     // .'$MultiLineString'.coordinates.0
                     res = json_model_4(arr_3_item, NULL, NULL);
@@ -383,7 +383,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$Polygon'.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x006e6f67796c6f50LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x006e6f67796c6f50LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -398,7 +398,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_4_idx;
                 json_t *arr_4_item;
-                json_array_foreach(pval, arr_4_idx, arr_4_item)
+                jm_json_array_foreach(pval, arr_4_idx, arr_4_item)
                 {
                     // .'$Polygon'.coordinates.0
                     res = json_model_5(arr_4_item, NULL, NULL);
@@ -442,7 +442,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$MultiPolygon'.type
             const char *sval_3;
-            res = json_is_string(pval) && ((sval_3 = json_string_value(pval)), jm_str_eq_8(sval_3, 0x6c6f5069746c754dLL) && jm_str_eq_5(sval_3 + 8, 0x000000006e6f6779LL));
+            res = json_is_string(pval) && ((sval_3 = jm_json_string_value(pval)), jm_str_eq_8(sval_3, 0x6c6f5069746c754dLL) && jm_str_eq_5(sval_3 + 8, 0x000000006e6f6779LL));
             if (unlikely(! res))
                 return false;
             continue;
@@ -457,7 +457,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_5_idx;
                 json_t *arr_5_item;
-                json_array_foreach(pval, arr_5_idx, arr_5_item)
+                jm_json_array_foreach(pval, arr_5_idx, arr_5_item)
                 {
                     // .'$MultiPolygon'.coordinates.0
                     res = json_is_array(arr_5_item);
@@ -465,7 +465,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         size_t arr_6_idx;
                         json_t *arr_6_item;
-                        json_array_foreach(arr_5_item, arr_6_idx, arr_6_item)
+                        jm_json_array_foreach(arr_5_item, arr_6_idx, arr_6_item)
                         {
                             // .'$MultiPolygon'.coordinates.0.0
                             res = json_model_5(arr_6_item, NULL, NULL);
@@ -511,7 +511,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must type property
             must_count += 1;
             // .'$geometry'.'|'.0.type
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000746e696f50LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000746e696f50LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -557,7 +557,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             must_count += 1;
             // .'$geometry'.'|'.1.type
             const char *sval_4;
-            res = json_is_string(pval) && ((sval_4 = json_string_value(pval)), jm_str_eq_8(sval_4, 0x696f5069746c754dLL) && jm_str_eq_3(sval_4 + 8, 0x0000746e));
+            res = json_is_string(pval) && ((sval_4 = jm_json_string_value(pval)), jm_str_eq_8(sval_4, 0x696f5069746c754dLL) && jm_str_eq_3(sval_4 + 8, 0x0000746e));
             if (unlikely(! res))
                 return false;
             continue;
@@ -572,7 +572,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_7_idx;
                 json_t *arr_7_item;
-                json_array_foreach(pval, arr_7_idx, arr_7_item)
+                jm_json_array_foreach(pval, arr_7_idx, arr_7_item)
                 {
                     // .'$geometry'.'|'.1.coordinates.0
                     res = json_model_3(arr_7_item, NULL, NULL);
@@ -615,7 +615,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             must_count += 1;
             // .'$geometry'.'|'.2.type
             const char *sval_5;
-            res = json_is_string(pval) && ((sval_5 = json_string_value(pval)), jm_str_eq_8(sval_5, 0x69727453656e694cLL) && jm_str_eq_3(sval_5 + 8, 0x0000676e));
+            res = json_is_string(pval) && ((sval_5 = jm_json_string_value(pval)), jm_str_eq_8(sval_5, 0x69727453656e694cLL) && jm_str_eq_3(sval_5 + 8, 0x0000676e));
             if (unlikely(! res))
                 return false;
             continue;
@@ -661,7 +661,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             must_count += 1;
             // .'$geometry'.'|'.3.type
             const char *sval_6;
-            res = json_is_string(pval) && ((sval_6 = json_string_value(pval)), jm_str_eq_8(sval_6, 0x6e694c69746c754dLL) && jm_str_eq_8(sval_6 + 8, 0x00676e6972745365LL));
+            res = json_is_string(pval) && ((sval_6 = jm_json_string_value(pval)), jm_str_eq_8(sval_6, 0x6e694c69746c754dLL) && jm_str_eq_8(sval_6 + 8, 0x00676e6972745365LL));
             if (unlikely(! res))
                 return false;
             continue;
@@ -676,7 +676,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_8_idx;
                 json_t *arr_8_item;
-                json_array_foreach(pval, arr_8_idx, arr_8_item)
+                jm_json_array_foreach(pval, arr_8_idx, arr_8_item)
                 {
                     // .'$geometry'.'|'.3.coordinates.0
                     res = json_model_4(arr_8_item, NULL, NULL);
@@ -718,7 +718,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must type property
             must_count += 1;
             // .'$geometry'.'|'.4.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x006e6f67796c6f50LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x006e6f67796c6f50LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -733,7 +733,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_9_idx;
                 json_t *arr_9_item;
-                json_array_foreach(pval, arr_9_idx, arr_9_item)
+                jm_json_array_foreach(pval, arr_9_idx, arr_9_item)
                 {
                     // .'$geometry'.'|'.4.coordinates.0
                     res = json_model_5(arr_9_item, NULL, NULL);
@@ -776,7 +776,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             must_count += 1;
             // .'$geometry'.'|'.5.type
             const char *sval_7;
-            res = json_is_string(pval) && ((sval_7 = json_string_value(pval)), jm_str_eq_8(sval_7, 0x6c6f5069746c754dLL) && jm_str_eq_5(sval_7 + 8, 0x000000006e6f6779LL));
+            res = json_is_string(pval) && ((sval_7 = jm_json_string_value(pval)), jm_str_eq_8(sval_7, 0x6c6f5069746c754dLL) && jm_str_eq_5(sval_7 + 8, 0x000000006e6f6779LL));
             if (unlikely(! res))
                 return false;
             continue;
@@ -791,7 +791,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_10_idx;
                 json_t *arr_10_item;
-                json_array_foreach(pval, arr_10_idx, arr_10_item)
+                jm_json_array_foreach(pval, arr_10_idx, arr_10_item)
                 {
                     // .'$geometry'.'|'.5.coordinates.0
                     res = json_is_array(arr_10_item);
@@ -799,7 +799,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         size_t arr_11_idx;
                         json_t *arr_11_item;
-                        json_array_foreach(arr_10_item, arr_11_idx, arr_11_item)
+                        jm_json_array_foreach(arr_10_item, arr_11_idx, arr_11_item)
                         {
                             // .'$geometry'.'|'.5.coordinates.0.0
                             res = json_model_5(arr_11_item, NULL, NULL);
@@ -873,7 +873,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$GeometryCollection'.type
             const char *sval_8;
-            res = json_is_string(pval) && ((sval_8 = json_string_value(pval)), jm_str_eq_8(sval_8, 0x797274656d6f6547LL) && jm_str_eq_8(sval_8 + 8, 0x697463656c6c6f43LL) && jm_str_eq_3(sval_8 + 16, 0x00006e6f));
+            res = json_is_string(pval) && ((sval_8 = jm_json_string_value(pval)), jm_str_eq_8(sval_8, 0x797274656d6f6547LL) && jm_str_eq_8(sval_8 + 8, 0x697463656c6c6f43LL) && jm_str_eq_3(sval_8 + 16, 0x00006e6f));
             if (unlikely(! res))
                 return false;
             continue;
@@ -888,7 +888,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_12_idx;
                 json_t *arr_12_item;
-                json_array_foreach(pval, arr_12_idx, arr_12_item)
+                jm_json_array_foreach(pval, arr_12_idx, arr_12_item)
                 {
                     // .'$GeometryCollection'.geometries.0
                     res = json_model_13(arr_12_item, NULL, NULL);
@@ -931,7 +931,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$Feature'.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0065727574616546LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0065727574616546LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -1004,7 +1004,7 @@ static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$FeatureCollection'.type
             const char *sval_9;
-            res = json_is_string(pval) && ((sval_9 = json_string_value(pval)), jm_str_eq_8(sval_9, 0x4365727574616546LL) && jm_str_eq_8(sval_9 + 8, 0x6f697463656c6c6fLL) && jm_str_eq_2(sval_9 + 16, 0x0000006e));
+            res = json_is_string(pval) && ((sval_9 = jm_json_string_value(pval)), jm_str_eq_8(sval_9, 0x4365727574616546LL) && jm_str_eq_8(sval_9 + 8, 0x6f697463656c6c6fLL) && jm_str_eq_2(sval_9 + 16, 0x0000006e));
             if (unlikely(! res))
                 return false;
             continue;
@@ -1019,7 +1019,7 @@ static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_13_idx;
                 json_t *arr_13_item;
-                json_array_foreach(pval, arr_13_idx, arr_13_item)
+                jm_json_array_foreach(pval, arr_13_idx, arr_13_item)
                 {
                     // .'$FeatureCollection'.features.0
                     res = json_model_15(arr_13_item, NULL, NULL);

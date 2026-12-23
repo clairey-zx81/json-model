@@ -13,7 +13,87 @@
 // JSON library
 #include <jansson.h>
 
-// regular expression engine
+// **must** be compatible/consistent with "jansson_private.h"
+#if !defined(JANSSON_PRIVATE_H)
+typedef struct {
+    json_t  json;
+    char    *value;
+    size_t  length;
+} json_string_t;
+
+typedef struct {
+    json_t  json;
+    size_t size;
+    size_t entries;
+    json_t **table;
+} json_array_t;
+
+typedef struct {
+    json_t json;
+    double value;
+} json_real_t;
+
+typedef struct {
+    json_t json;
+    json_int_t value;
+} json_integer_t;
+#endif  // JANSSON_PRIVATE_H
+
+/*
+ * low level jansson optimizations
+ */
+#if defined(JMC_NO_JANSSON_OPTIMIZE)
+  // consistency check
+  #if defined(JMC_JANSSON_OPTIMIZE)
+    #error cannot set both JMC_JANSSON_OPTIMIZE and JMC_NO_JANSSON_OPTIMIZE
+  #endif
+  #warning not using optimized macros for jansson
+#elif defined(JMC_JANSSON_OPTIMIZE)
+  // ok
+#else // set as default
+   #define JMC_JANSSON_OPTIMIZE
+#endif  // jmc optimization settings
+
+#if defined(JMC_JANSSON_OPTIMIZE)
+
+// assume already checked type, okay with jmc generated code
+#define jm_json_string_value(j) (((json_string_t *) j)->value)
+#define jm_json_string_length(j) (((json_string_t *) j)->length)
+
+#define jm_json_real_value(j) (((json_real_t *) j)->value)
+#define jm_json_integer_value(j) (((json_integer_t *) j)->value)
+#define jm_json_number_value(j)                                     \
+    (j->type == JSON_INTEGER ? (double) jm_json_integer_value(j) :  \
+     j->type == JSON_REAL ? jm_json_real_value(j) :                 \
+     0.0)
+
+#define jm_json_array_size(j) (((json_array_t *) j)->entries)
+#define jm_json_array_get(j, i) (((json_array_t *) j)->table[i])
+#define jm_json_array_foreach(j, i, v)                              \
+    const json_array_t *array = (json_array_t *) j;                 \
+    const size_t size = array->entries;                             \
+    json_t **table = array->table;                                  \
+    for (i = 0; i < size && (v = table[i]); i ++)
+// TODO objects? more invasive, requires hashtable_t
+
+#else  // default to use (slow) functions
+
+#define jm_json_string_value(j) json_string_value(j)
+#define jm_json_string_length(j) strlen(json_string_value(j))
+
+#define jm_json_real_value(j) json_real_value(j)
+#define jm_json_integer_value(j) json_integer_value(j)
+#define jm_json_number_value(j) json_number_value(j)
+
+#define jm_json_array_size(j) json_array_size(j)
+#define jm_json_array_get(j, i) json_array_get(j, i)
+#define jm_json_array_foreach(j, i, v) json_array_foreach(j, i, v)
+
+#endif  // JMC_JANSSON_OPTIMIZE
+
+/*
+ * regular expression engine
+ */
 #if defined(REGEX_ENGINE_PCRE2)
 #  define PCRE2_CODE_UNIT_WIDTH 8
 #  include <pcre2.h>
@@ -117,7 +197,20 @@ jm_json_loose_integer_value(const json_t * val)
     ;
 }
 
-extern bool jm_json_is_scalar(const json_t *);
+static INLINE bool
+jm_json_is_scalar(const json_t *val)
+{
+    const json_type tval = json_typeof(val);
+    return tval >= JSON_STRING;
+}
+
+static INLINE bool
+jm_json_is_bool_null(const json_t *val)
+{
+    const json_type tval = json_typeof(val);
+    return tval >= JSON_TRUE;
+}
+
 extern int jm_json_cmp(const json_t *, const json_t *);
 extern int jm_json_array_cmp(const json_t *, const json_t *);
 extern int jm_json_object_cmp(const json_t *, const json_t *);

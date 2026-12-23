@@ -266,8 +266,9 @@ class CLangJansson(Language):
             with_path: bool = True, with_report: bool = True, with_comment: bool = True,
             with_predef: bool = True, strcmp_opt: bool = True, regex_opt: bool = True,
             unique_opt: bool = True, inline: bool = True, with_hints: bool = True,
-            clamp_ints: bool = True, byte_order: str = "le", max_strcmp_cset: int = 64,
-            partition_threshold: int = 32, relib: str = "pcre2", int_t: str = "int64_t"
+            jansson_opt: bool = True, clamp_ints: bool = True,
+            max_strcmp_cset: int = 64, partition_threshold: int = 32,
+            byte_order: str = "le", relib: str = "pcre2", int_t: str = "int64_t"
         ):
 
         super().__init__(
@@ -296,6 +297,8 @@ class CLangJansson(Language):
         self._strcmp_opt = strcmp_opt
         self._regex_opt = regex_opt
         self._unique_opt = unique_opt
+        # use as prefix to some function calls
+        self._jm = "jm_" if jansson_opt else ""
         self._max_strcmp_cset = max_strcmp_cset
         # NOTE not necessary equal to the one in CodeGenerator
         self._partition_threshold = partition_threshold
@@ -358,7 +361,7 @@ class CLangJansson(Language):
                 is_an_int = (
                     "(" + is_an_int + " || " +
                     f"(json_is_real({var}) && "
-                        f"json_real_value({var}) == (({self._int}) json_real_value({var}))))")
+                        f"{self._jm}json_real_value({var}) == (({self._int}) {self._jm}json_real_value({var}))))")
             return is_an_int
         elif tval is float:
             return self.is_num(var) if loose else f"json_is_real({var})"
@@ -393,7 +396,7 @@ class CLangJansson(Language):
     # FIXME path? reporting?
     def predef(self, var: Var, name: str, path: Var, is_str: bool = False, is_val: bool = False) -> BoolExpr:
         if name in STR_MODEL_PREDEFS and not is_val:
-            val = f"json_string_value({var})"
+            val = f"{self._jm}json_string_value({var})"
         else:
             val = var
         # no content checks
@@ -425,16 +428,16 @@ class CLangJansson(Language):
             else:
                 return f"json_integer_value({var})"
         elif tvar is float:
-            return f"json_real_value({var})"
+            return f"{self._jm}json_real_value({var})"
         elif tvar is Number:  # NOTE this cast from int if necessary
-            return f"json_number_value({var})"
+            return f"{self._jm}json_number_value({var})"
         elif tvar is str:
-            return f"json_string_value({var})"
+            return f"{self._jm}json_string_value({var})"
         else:
             raise Exception(f"unexpected type for value extraction: {tvar.__name__}")
 
     def arr_item_val(self, arr: Var, idx: IntExpr) -> JsonExpr:
-        return f"json_array_get({arr}, {idx})"
+        return f"{self._jm}json_array_get({arr}, {idx})"
 
     def obj_prop_val(self, obj: Var, prop: Expr, is_var: bool = False) -> JsonExpr:
         return f"json_object_get({obj}, {prop})" if is_var else \
@@ -452,7 +455,7 @@ class CLangJansson(Language):
         return f"json_object_size({var})"
 
     def arr_len(self, var: Var) -> IntExpr:
-        return f"json_array_size({var})"
+        return f"{self._jm}json_array_size({var})"
 
     def str_len(self, var: Var) -> IntExpr:
         return f"jm_str_len({var})"
@@ -612,7 +615,7 @@ class CLangJansson(Language):
         return [
             f"size_t {idx};",
             f"json_t *{val};",
-            f"json_array_foreach({arr}, {idx}, {val})"
+            f"{self._jm}json_array_foreach({arr}, {idx}, {val})"
         ] + self.indent(body)
 
     def obj_loop(self, obj: Var, key: Var, val: Var, body: Block) -> Block:

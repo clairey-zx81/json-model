@@ -299,6 +299,10 @@ Generate a statically linked executable.
 
 Generate inline hints.
 
+=item B<--jansson-opt> B<--no-jansson-opt>
+
+Use low-level Jansson optimizations.
+
 =item B<--strcmp-optimize> B<--no-strcmp-optimize>
 
 Whether to optimize string comparisons in some cases.

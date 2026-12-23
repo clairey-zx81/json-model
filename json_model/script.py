@@ -282,6 +282,9 @@ def clang_compile(c_code: str, args):
         cppflags = " ".join(f"-D{d}" for d in args.define) + " " + cppflags
     if args.include:
         cppflags = " ".join(f"-I{i}" for i in args.include) + " " + cppflags
+    if not args.jansson_opt:
+        cppflags += " -DJMC_NO_JANSSON_OPTIMIZE"
+
     ldflags = args.ldflags or \
         (DEFAULT_LDFLAGS_PCRE2 if args.regex_engine == "pcre2" else DEFAULT_LDFLAGS_CRE2)
     if args.library:
@@ -451,6 +454,8 @@ def jmc_script(xargs: list[str]|None = None) -> int:
     arg("--define", "-D", nargs="*", default=[], help="add cpp definitions")
     arg("--inline", default=True, action="store_true", help="enable function inlining")
     arg("--no-inline", dest="inline", action="store_false", help="disable function inlining")
+    arg("--jansson-opt", "-JO", default=True, action="store_true", help="low-level jansson optimizations")
+    arg("--no-jansson-opt", "-nJO", dest="jansson_opt", action="store_false", help="no low-level jansson optimizations")
     arg("--precompiled", action="store_true", default=False, help="use precompiled C runtime")
     arg("--no-precompiled", dest="precompiled", action="store_false", help="do not use precompiled C runtime")
 
@@ -936,6 +941,7 @@ def jmc_script(xargs: list[str]|None = None) -> int:
                 short_version=args.short_version,
                 predef=args.predef,
                 inline=args.inline,
+                jansson_opt=args.jansson_opt,
                 strcmp=args.strcmp_opt,
                 byte_order=args.byte_order,
                 regex_opt=args.regex_opt,
@@ -959,6 +965,7 @@ def jmc_script(xargs: list[str]|None = None) -> int:
                 short_version=args.short_version,
                 predef=args.predef,
                 inline=args.inline,
+                jansson_opt=args.jansson_opt,
                 ir_optimize=args.ir_optimize,
                 strcmp=args.strcmp_opt,
                 byte_order=args.byte_order,
