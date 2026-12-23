@@ -31,7 +31,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must t property
             must_count += 1;
             // .'$table'.t
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000656c626174LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000656c626174LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -68,7 +68,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must t property
             must_count += 1;
             // .'$chair'.t
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x0000007269616863LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000007269616863LL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -136,7 +136,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_0_idx;
                 json_t *arr_0_item;
-                json_array_foreach(pval, arr_0_idx, arr_0_item)
+                jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                 {
                     // .stuff.0
                     res = json_model_4(arr_0_item, NULL, NULL);

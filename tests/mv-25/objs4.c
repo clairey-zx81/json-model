@@ -23,61 +23,61 @@ const size_t check_model_map_size = 1;
 // object .f0
 static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f1
 static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f2
 static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f3
 static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f4
 static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f5
 static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f6
 static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f7
 static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f8
 static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .f9
 static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // check $ (.)

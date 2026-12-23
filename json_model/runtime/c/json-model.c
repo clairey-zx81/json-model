@@ -221,7 +221,7 @@ int
 jm_json_object_cmp(const json_t *v1, const json_t *v2)
 {
     // first, try size
-    size_t s1 = json_object_size(v1), s2 = json_object_size(v2);
+    size_t s1 = jm_json_object_size(v1), s2 = jm_json_object_size(v2);
     if (s1 != s2)
         return s2 - s1;
 
@@ -459,7 +459,7 @@ jm_object_propval_obj_cmp(const jm_object_propval_t *op1, const jm_object_propva
     const json_t *o1 = op1->object, *o2 = op2->object;
 
     // first on size
-    const size_t os1 = json_object_size(o1), os2 = json_object_size(o2);
+    const size_t os1 = jm_json_object_size(o1), os2 = jm_json_object_size(o2);
     if (os1 != os2)
         return os2 - os1;
 
@@ -497,7 +497,7 @@ jm_obj_array_unique(const json_t *val)
     {
         const json_t *object = jm_json_array_get(val, i);
         array[i].object = (json_t *) object;
-        nprops += json_object_size(object);
+        nprops += jm_json_object_size(object);
     }
 
     // shared array of properties and values
@@ -511,7 +511,7 @@ jm_obj_array_unique(const json_t *val)
         json_object_foreach((json_t *)  array[o].object, key, value)
             propval_array[index++] = (jm_propval_t) { key, value };
         // NOTE we could skip this if the order is deterministic
-        qsort(array[o].propvals, json_object_size(array[o].object), sizeof(jm_propval_t), (jm_cmp_fun_t) jm_propval_cmp);
+        qsort(array[o].propvals, jm_json_object_size(array[o].object), sizeof(jm_propval_t), (jm_cmp_fun_t) jm_propval_cmp);
     }
     assert(index == nprops);
 
@@ -800,7 +800,7 @@ size_t
 jm_any_len(json_t *val)
 {
     if (json_is_object(val))
-        return json_object_size(val);
+        return jm_json_object_size(val);
     else if (json_is_array(val))
         return jm_json_array_size(val);
     else if (json_is_string(val))
@@ -2166,7 +2166,7 @@ jm_check_constraint(const json_t * val, jm_constraint_op_t op, const jm_constant
     {
         int64_t icst = cst->val.i, ival = 0;
         if (json_is_object(val))
-            ival = (int64_t) json_object_size(val);
+            ival = (int64_t) jm_json_object_size(val);
         else if (json_is_array(val))
             ival = (int64_t) jm_json_array_size(val);
         else if (json_is_string(val))

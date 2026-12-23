@@ -15,7 +15,7 @@ const size_t check_model_map_size = 2;
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$empty'
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // check $ (.)

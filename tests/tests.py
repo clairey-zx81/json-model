@@ -28,7 +28,7 @@ EXPECT: dict[str, int] = {
     "ref:verrors:schema": 65,
     "ref:models:errors-jsm": 2,
     # chunk 00
-    "mv-00:cmp-opts": {"report": False, "comment": False, "relib": "re"},
+    "mv-00:cmp-opts": {"report": False, "comment": False, "relib": "re", "jansson_opt": False},
     "mv-00:models": 10,
     "mv-00:values": 105,
     # chunk 01

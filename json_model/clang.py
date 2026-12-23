@@ -452,7 +452,7 @@ class CLangJansson(Language):
     # inlined length computation
     #
     def obj_len(self, var: Var) -> IntExpr:
-        return f"json_object_size({var})"
+        return f"{self._jm}json_object_size({var})"
 
     def arr_len(self, var: Var) -> IntExpr:
         return f"{self._jm}json_array_size({var})"

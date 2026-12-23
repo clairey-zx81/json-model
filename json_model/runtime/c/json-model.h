@@ -15,6 +15,19 @@
 
 // **must** be compatible/consistent with "jansson_private.h"
 #if !defined(JANSSON_PRIVATE_H)
+typedef struct hashtable {
+    size_t size;
+    void *buckets;
+    size_t order; /* hashtable has pow(2, order) buckets */
+    void *list;
+    void *ordered_list;
+} hashtable_t;
+
+typedef struct {
+    json_t json;
+    hashtable_t hashtable;
+} json_object_t;
+
 typedef struct {
     json_t  json;
     char    *value;
@@ -63,8 +76,8 @@ typedef struct {
 #define jm_json_real_value(j) (((json_real_t *) j)->value)
 #define jm_json_integer_value(j) (((json_integer_t *) j)->value)
 #define jm_json_number_value(j)                                     \
-    (j->type == JSON_INTEGER ? (double) jm_json_integer_value(j) :  \
-     j->type == JSON_REAL ? jm_json_real_value(j) :                 \
+    (j->type == JSON_REAL ? jm_json_real_value(j) :                 \
+     j->type == JSON_INTEGER ? (double) jm_json_integer_value(j) :  \
      0.0)
 
 #define jm_json_array_size(j) (((json_array_t *) j)->entries)
@@ -74,7 +87,8 @@ typedef struct {
     const size_t size = array->entries;                             \
     json_t **table = array->table;                                  \
     for (i = 0; i < size && (v = table[i]); i ++)
-// TODO objects? more invasive, requires hashtable_t
+
+#define jm_json_object_size(j) (((json_object_t *) j)->hashtable.size)
 
 #else  // default to use (slow) functions
 
@@ -88,6 +102,8 @@ typedef struct {
 #define jm_json_array_size(j) json_array_size(j)
 #define jm_json_array_get(j, i) json_array_get(j, i)
 #define jm_json_array_foreach(j, i, v) json_array_foreach(j, i, v)
+
+#define jm_json_object_size(j) json_object_size(j)
 
 #endif  // JMC_JANSSON_OPTIMIZE
 
