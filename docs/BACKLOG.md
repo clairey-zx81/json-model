@@ -11,6 +11,8 @@
 - [x] bench: use `geo-compat` for benchmarking
 - [x] tests: add tests for `geo-compat` and adjust other tests
 - [x] c-runtime: use inline macro for all relevant functions
+- [ ] spec: edition _rename_ can _move_ using a path target
+- [ ] spec: edition could performe multiples copies at differing depth?
 - [ ] optim: check inlining for `geo`
 - [ ] bench: show count of failed cases if any
 - [ ] front: report compilation performance with some granularity
