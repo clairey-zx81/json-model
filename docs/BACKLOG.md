@@ -12,6 +12,7 @@
 - [x] tests: add tests for `geo-compat` and adjust other tests
 - [x] c-runtime: use inline macro for all relevant functions
 - [x] c-runtime: use force inline with gcc
+- [ ] c-runtime: add checked macros for some jansson functions, under some option
 - [ ] spec: edition _rename_ can _move_ using a path target
 - [ ] spec: edition could performe multiples copies at differing depth?
 - [ ] optim: check inlining for `geo`
