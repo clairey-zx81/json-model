@@ -39,14 +39,14 @@
 // inlining hints
 #if defined(NO_INLINE_HINT)
 #define INLINE
-#else
+#else  // inline variants
 #if defined(__clang__)
 #define INLINE __attribute__((always_inline))
 #elif defined(__GNUC__)
-#define INLINE inline
+#define INLINE __attribute__((always_inline)) inline
 // #elif defined(_MSC_VER)
 #else
-#define INLINE
+#define INLINE inline
 #endif  // clang/gcc/...
 #endif  // NO_INLINE_HINT
 
