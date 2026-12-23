@@ -86,7 +86,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_1_idx;
                 json_t *arr_1_item;
-                json_array_foreach(pval, arr_1_idx, arr_1_item)
+                jm_json_array_foreach(pval, arr_1_idx, arr_1_item)
                 {
                     jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, (path ? &lpath_1 : NULL), NULL };
                     // .'$Schema'.metadata.authors.0
@@ -138,7 +138,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_0_idx;
                 json_t *arr_0_item;
-                json_array_foreach(pval, arr_0_idx, arr_0_item)
+                jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                 {
                     jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, (path ? &lpath_0 : NULL), NULL };
                     // .'$Schema'.types.0
@@ -302,7 +302,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must kind property
             must_count += 1;
             // .'$Atomic'.kind
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000063696d6f7461LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000063696d6f7461LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"atomic\" [.'$Atomic'.kind]", (path ? &lpath_2 : NULL));
@@ -483,7 +483,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_2_idx;
                     json_t *arr_2_item;
-                    json_array_foreach(pval, arr_2_idx, arr_2_item)
+                    jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                     {
                         jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_2 : NULL), NULL };
                         // .'$Atomic'.enumeration.0
@@ -559,7 +559,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must kind property
             must_count += 1;
             // .'$Object'.kind
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00007463656a626fLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00007463656a626fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"object\" [.'$Object'.kind]", (path ? &lpath_3 : NULL));
@@ -603,7 +603,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
                     jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_3 : NULL), NULL };
                     // .'$Object'.content.0
@@ -773,7 +773,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must kind property
             must_count += 1;
             // .'$Array'.kind
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x0000007961727261LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000007961727261LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"array\" [.'$Array'.kind]", (path ? &lpath_5 : NULL));
@@ -900,7 +900,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must kind property
             must_count += 1;
             // .'$Union'.kind
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x0000006e6f696e75LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000006e6f696e75LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"union\" [.'$Union'.kind]", (path ? &lpath_6 : NULL));
@@ -919,7 +919,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_4_idx;
                 json_t *arr_4_item;
-                json_array_foreach(pval, arr_4_idx, arr_4_item)
+                jm_json_array_foreach(pval, arr_4_idx, arr_4_item)
                 {
                     jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_6 : NULL), NULL };
                     // .'$Union'.content.0

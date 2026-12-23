@@ -540,7 +540,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#String'.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000676e69727473LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000676e69727473LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"string\" [.'$tight#String'.type]", (path ? &lpath_4 : NULL));
@@ -696,7 +696,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may pattern property
                 // .'$tight#String'.pattern
-                res = jm_is_valid_regex(json_string_value(pval), false, (path ? &lpath_4 : NULL), rep);
+                res = jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_4 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$tight#String'.pattern]", (path ? &lpath_4 : NULL));
@@ -822,7 +822,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#Array'.type
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x0000007961727261LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000007961727261LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"array\" [.'$tight#Array'.type]", (path ? &lpath_7 : NULL));
@@ -1093,7 +1093,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$tight#schemaArray'.0
@@ -1245,7 +1245,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#Object'.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00007463656a626fLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00007463656a626fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"object\" [.'$tight#Object'.type]", (path ? &lpath_10 : NULL));
@@ -1419,7 +1419,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_1_idx;
                     json_t *arr_1_item;
-                    json_array_foreach(pval, arr_1_idx, arr_1_item)
+                    jm_json_array_foreach(pval, arr_1_idx, arr_1_item)
                     {
                         jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, (path ? &lpath_10 : NULL), NULL };
                         // .'$tight#Object'.required.0
@@ -1543,7 +1543,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#Integer'.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0072656765746e69LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0072656765746e69LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"integer\" [.'$tight#Integer'.type]", (path ? &lpath_15 : NULL));
@@ -1799,7 +1799,7 @@ static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#Number'.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00007265626d756eLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00007265626d756eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"number\" [.'$tight#Number'.type]", (path ? &lpath_18 : NULL));
@@ -2055,7 +2055,7 @@ static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#Bool'.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x006e61656c6f6f62LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x006e61656c6f6f62LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"boolean\" [.'$tight#Bool'.type]", (path ? &lpath_21 : NULL));
@@ -2285,7 +2285,7 @@ static bool json_model_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#Null'.type
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x000000006c6c756eLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x000000006c6c756eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"null\" [.'$tight#Null'.type]", (path ? &lpath_24 : NULL));
@@ -3372,7 +3372,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // .'$tight#enum'.'|'.0
         size_t arr_5_idx;
         json_t *arr_5_item;
-        json_array_foreach(val, arr_5_idx, arr_5_item)
+        jm_json_array_foreach(val, arr_5_idx, arr_5_item)
         {
             jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, path, NULL };
             // .'$tight#enum'.'|'.0.0
@@ -3389,7 +3389,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // .'$tight#enum'.'|'.1
             size_t arr_4_idx;
             json_t *arr_4_item;
-            json_array_foreach(val, arr_4_idx, arr_4_item)
+            jm_json_array_foreach(val, arr_4_idx, arr_4_item)
             {
                 jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, path, NULL };
                 // .'$tight#enum'.'|'.1.0
@@ -3406,7 +3406,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // .'$tight#enum'.'|'.2
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(val, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(val, arr_3_idx, arr_3_item)
                 {
                     jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, path, NULL };
                     // .'$tight#enum'.'|'.2.0
@@ -3423,7 +3423,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     // .'$tight#enum'.'|'.3
                     size_t arr_2_idx;
                     json_t *arr_2_item;
-                    json_array_foreach(val, arr_2_idx, arr_2_item)
+                    jm_json_array_foreach(val, arr_2_idx, arr_2_item)
                     {
                         jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, path, NULL };
                         // .'$tight#enum'.'|'.3.0
@@ -3772,7 +3772,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must $ref property
             must_count += 1;
             // .'$tight#Ref'.'$ref'
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_42 : NULL), rep);
+            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_42 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$tight#Ref'.'$ref']", (path ? &lpath_42 : NULL));
@@ -4034,7 +4034,7 @@ static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_6_idx;
                 json_t *arr_6_item;
-                json_array_foreach(pval, arr_6_idx, arr_6_item)
+                jm_json_array_foreach(pval, arr_6_idx, arr_6_item)
                 {
                     jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_45 : NULL), NULL };
                     // .'$tight#EnumString'.enum.0
@@ -4059,7 +4059,7 @@ static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#EnumString'.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000676e69727473LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000676e69727473LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"string\" [.'$tight#EnumString'.type]", (path ? &lpath_45 : NULL));
@@ -4298,7 +4298,7 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_7_idx;
                 json_t *arr_7_item;
-                json_array_foreach(pval, arr_7_idx, arr_7_item)
+                jm_json_array_foreach(pval, arr_7_idx, arr_7_item)
                 {
                     jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_48 : NULL), NULL };
                     // .'$tight#EnumNum'.enum.0
@@ -4323,7 +4323,7 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#EnumNum'.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00007265626d756eLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00007265626d756eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"number\" [.'$tight#EnumNum'.type]", (path ? &lpath_48 : NULL));
@@ -4562,7 +4562,7 @@ static bool json_model_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_8_idx;
                 json_t *arr_8_item;
-                json_array_foreach(pval, arr_8_idx, arr_8_item)
+                jm_json_array_foreach(pval, arr_8_idx, arr_8_item)
                 {
                     jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_51 : NULL), NULL };
                     // .'$tight#EnumInt'.enum.0
@@ -4587,7 +4587,7 @@ static bool json_model_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#EnumInt'.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0072656765746e69LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0072656765746e69LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"integer\" [.'$tight#EnumInt'.type]", (path ? &lpath_51 : NULL));
@@ -4835,7 +4835,7 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#ConstString'.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000676e69727473LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000676e69727473LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"string\" [.'$tight#ConstString'.type]", (path ? &lpath_54 : NULL));
@@ -5083,7 +5083,7 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#ConstNum'.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00007265626d756eLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00007265626d756eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"number\" [.'$tight#ConstNum'.type]", (path ? &lpath_57 : NULL));
@@ -5331,7 +5331,7 @@ static bool json_model_33(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#ConstInt'.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0072656765746e69LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0072656765746e69LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"integer\" [.'$tight#ConstInt'.type]", (path ? &lpath_60 : NULL));
@@ -5579,7 +5579,7 @@ static bool json_model_34(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must type property
             must_count += 1;
             // .'$tight#ConstBool'.type
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x006e61656c6f6f62LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x006e61656c6f6f62LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"boolean\" [.'$tight#ConstBool'.type]", (path ? &lpath_63 : NULL));

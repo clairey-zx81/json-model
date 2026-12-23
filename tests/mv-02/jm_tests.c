@@ -19,7 +19,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .0
@@ -29,12 +29,12 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.0.'|'.0]", (path ? &arr_0_lpath : NULL));
                 // .0.'|'.1
-                res = json_is_array(arr_0_item) && json_array_size(arr_0_item) == 2;
+                res = json_is_array(arr_0_item) && jm_json_array_size(arr_0_item) == 2;
                 if (likely(res))
                 {
                     jm_path_t lpath_1 = (jm_path_t) { NULL, 0, (path ? &arr_0_lpath : NULL), NULL };
                     // .0.'|'.1.0
-                    res = json_is_boolean(json_array_get(arr_0_item, 0));
+                    res = json_is_boolean(jm_json_array_get(arr_0_item, 0));
                     if (likely(res))
                     {
                         lpath_1 = (jm_path_t) { NULL, 1, (path ? &arr_0_lpath : NULL), NULL };
@@ -50,17 +50,17 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     if (rep) jm_report_add_entry(rep, "not array or unexpected array [.0.'|'.1]", (path ? &arr_0_lpath : NULL));
                     // .0.'|'.2
-                    res = json_is_array(arr_0_item) && json_array_size(arr_0_item) == 3;
+                    res = json_is_array(arr_0_item) && jm_json_array_size(arr_0_item) == 3;
                     if (likely(res))
                     {
                         jm_path_t lpath_0 = (jm_path_t) { NULL, 0, (path ? &arr_0_lpath : NULL), NULL };
                         // .0.'|'.2.0
-                        res = json_is_boolean(json_array_get(arr_0_item, 0));
+                        res = json_is_boolean(jm_json_array_get(arr_0_item, 0));
                         if (likely(res))
                         {
                             lpath_0 = (jm_path_t) { NULL, 1, (path ? &arr_0_lpath : NULL), NULL };
                             // .0.'|'.2.1
-                            res = json_is_string(json_array_get(arr_0_item, 1));
+                            res = json_is_string(jm_json_array_get(arr_0_item, 1));
                             if (likely(res))
                             {
                                 lpath_0 = (jm_path_t) { NULL, 2, (path ? &arr_0_lpath : NULL), NULL };

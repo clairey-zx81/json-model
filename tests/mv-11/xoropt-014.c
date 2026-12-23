@@ -35,7 +35,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .movie.'|'.0.t
-            res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x00007266);
+            res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x00007266);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"fr\" [.movie.'|'.0.t]", (path ? &lpath_1 : NULL));
@@ -99,7 +99,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .movie.'|'.1.t
-            res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x00006e65);
+            res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x00006e65);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"en\" [.movie.'|'.1.t]", (path ? &lpath_2 : NULL));
@@ -163,7 +163,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .movie.'|'.2.t
-            res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x00006564);
+            res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x00006564);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"de\" [.movie.'|'.2.t]", (path ? &lpath_3 : NULL));
@@ -227,7 +227,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .movie.'|'.3.t
-            res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x00007572);
+            res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x00007572);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"ru\" [.movie.'|'.3.t]", (path ? &lpath_4 : NULL));

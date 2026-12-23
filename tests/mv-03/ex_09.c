@@ -122,7 +122,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$map\" [.'$ex08#Ex08'.'|'.0]", path);
         // .'$ex08#Ex08'.'|'.1
-        res = jm_is_valid_url(json_string_value(val), path, rep);
+        res = jm_is_valid_url(jm_json_string_value(val), path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$ex08#Ex08'.'|'.1]", path);

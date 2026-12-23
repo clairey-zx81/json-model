@@ -16,7 +16,7 @@ const size_t check_model_map_size = 3;
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$x1'
-    bool res = json_is_string(val) && jm_str_eq_6(json_string_value(val), 0x0000006569737553LL);
+    bool res = json_is_string(val) && jm_str_eq_6(jm_json_string_value(val), 0x0000006569737553LL);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Susie\" [.'$x1']", path);
@@ -28,7 +28,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$x2'
-    bool res = json_is_string(val) && jm_str_eq_6(json_string_value(val), 0x0000006569737553LL);
+    bool res = json_is_string(val) && jm_str_eq_6(jm_json_string_value(val), 0x0000006569737553LL);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Susie\" [.'$x2']", path);
@@ -57,7 +57,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must a property
             must_count += 1;
             // .a
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x0000006569737553LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000006569737553LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Susie\" [.a]", (path ? &lpath_0 : NULL));
@@ -71,7 +71,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must b property
             must_count += 1;
             // .b
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x0000006569737553LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000006569737553LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Susie\" [.b]", (path ? &lpath_0 : NULL));

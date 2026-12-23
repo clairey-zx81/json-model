@@ -23,7 +23,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$li0'.0
@@ -51,11 +51,11 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_1_idx;
         json_t *arr_1_item;
-        json_array_foreach(val, arr_1_idx, arr_1_item)
+        jm_json_array_foreach(val, arr_1_idx, arr_1_item)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$ls0'.0
-            res = jm_is_valid_url(json_string_value(arr_1_item), (path ? &arr_1_lpath : NULL), rep);
+            res = jm_is_valid_url(jm_json_string_value(arr_1_item), (path ? &arr_1_lpath : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$ls0'.0]", (path ? &arr_1_lpath : NULL));
@@ -79,7 +79,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_2_idx;
         json_t *arr_2_item;
-        json_array_foreach(val, arr_2_idx, arr_2_item)
+        jm_json_array_foreach(val, arr_2_idx, arr_2_item)
         {
             jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, path, NULL };
             // .'$lb0'.0
@@ -107,11 +107,11 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_3_idx;
         json_t *arr_3_item;
-        json_array_foreach(val, arr_3_idx, arr_3_item)
+        jm_json_array_foreach(val, arr_3_idx, arr_3_item)
         {
             jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, path, NULL };
             // .'$lf0'.0
-            res = json_is_real(arr_3_item) && json_real_value(arr_3_item) >= 0.0;
+            res = json_is_real(arr_3_item) && jm_json_real_value(arr_3_item) >= 0.0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0.0 strict float [.'$lf0'.0]", (path ? &arr_3_lpath : NULL));

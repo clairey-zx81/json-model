@@ -23,17 +23,17 @@ const size_t check_model_map_size = 3;
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$r'
-    bool res = json_is_array(val) && json_array_size(val) == 2;
+    bool res = json_is_array(val) && jm_json_array_size(val) == 2;
     if (likely(res))
     {
         jm_path_t lpath_0 = (jm_path_t) { NULL, 0, path, NULL };
         // .'$r'.0
-        res = json_model_5(json_array_get(val, 0), (path ? &lpath_0 : NULL), rep);
+        res = json_model_5(jm_json_array_get(val, 0), (path ? &lpath_0 : NULL), rep);
         if (likely(res))
         {
             lpath_0 = (jm_path_t) { NULL, 1, path, NULL };
             // .'$r'.1
-            res = json_model_5(json_array_get(val, 1), (path ? &lpath_0 : NULL), rep);
+            res = json_model_5(jm_json_array_get(val, 1), (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$s\" [.'$r'.1]", (path ? &lpath_0 : NULL));
@@ -62,7 +62,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$s'
     // "/[a-z]/"
-    bool res = json_is_string(val) && _jm_re_0(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_0(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[a-z]/\" [.'$s']", path);
@@ -109,7 +109,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$r#s'
     // "/[0-9]/"
-    bool res = json_is_string(val) && _jm_re_1(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_1(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[0-9]/\" [.'$r#s']", path);

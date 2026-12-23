@@ -15,10 +15,10 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
     // .'@'
-    bool res = json_is_real(val) && json_real_value(val) >= 0.0;
+    bool res = json_is_real(val) && jm_json_real_value(val) >= 0.0;
     if (likely(res))
     {
-        double fval_0 = json_real_value(val);
+        double fval_0 = jm_json_real_value(val);
         res = fval_0 < 100 && fval_0 >= 0;
         if (unlikely(! res))
         {

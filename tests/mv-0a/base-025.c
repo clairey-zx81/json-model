@@ -18,7 +18,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_object(val);
     if (likely(res))
     {
-        int64_t ival_0 = json_object_size(val);
+        int64_t ival_0 = jm_json_object_size(val);
         res = ival_0 <= 3 && ival_0 >= 2;
         if (unlikely(! res))
         {

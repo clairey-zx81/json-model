@@ -348,7 +348,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may multipleOf property
                         // .'$schema#ObjectSchema'.multipleOf
-                        res = jm_json_is_number(pval) && json_number_value(pval) > 0.0;
+                        res = jm_json_is_number(pval) && jm_json_number_value(pval) > 0.0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 1.0 loose float [.'$schema#ObjectSchema'.multipleOf]", (path ? &lpath_0 : NULL));
@@ -638,7 +638,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         if (likely(res))
                         {
                             // accept any array
-                            int64_t ival_0 = json_array_size(pval);
+                            int64_t ival_0 = jm_json_array_size(pval);
                             res = jm_json_array_is_unique(pval, (path ? &lpath_0 : NULL), rep) && ival_0 >= 1;
                             if (unlikely(! res))
                             {
@@ -755,7 +755,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$schema#schemaArray'.'@'.0
@@ -769,7 +769,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_1 = json_array_size(val);
+        int64_t ival_1 = jm_json_array_size(val);
         res = ival_1 >= 1;
         if (unlikely(! res))
         {
@@ -815,17 +815,17 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_array(val);
     if (likely(res))
     {
-        int64_t size_0 = json_array_size(val);
+        int64_t size_0 = jm_json_array_size(val);
         if (likely(size_0 >= 1))
         {
             // unrolled prefix type check
-            json_t * item_0 = json_array_get(val, 0);
+            json_t * item_0 = jm_json_array_get(val, 0);
             res = json_is_string(item_0);
             if (likely(res))
             {
                 for (int64_t scan_0_idx = 1; scan_0_idx < size_0; scan_0_idx++)
                 {
-                    json_t * item_1 = json_array_get(val, scan_0_idx);
+                    json_t * item_1 = jm_json_array_get(val, scan_0_idx);
                     res = json_is_string(item_1);
                     if (unlikely(! res))
                     {
@@ -868,7 +868,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_1_idx;
         json_t *arr_1_item;
-        json_array_foreach(val, arr_1_idx, arr_1_item)
+        jm_json_array_foreach(val, arr_1_idx, arr_1_item)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$schema#typeArray'.'@'.0
@@ -882,7 +882,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_2 = json_array_size(val);
+        int64_t ival_2 = jm_json_array_size(val);
         res = jm_str_array_is_unique(val, path, rep) && ival_2 >= 1;
         if (unlikely(! res))
         {

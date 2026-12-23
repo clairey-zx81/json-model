@@ -34,7 +34,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$x'
-    bool res = json_is_real(val) && json_real_value(val) == 10.0;
+    bool res = json_is_real(val) && jm_json_real_value(val) == 10.0;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"=10.0\" [.'$x']", path);
@@ -154,7 +154,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must a property
             must_count += 1;
             // .'|'.2.a
-            res = json_is_real(pval) && json_real_value(pval) == 1.0;
+            res = json_is_real(pval) && jm_json_real_value(pval) == 1.0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=1.0\" [.'|'.2.a]", (path ? &lpath_2 : NULL));
@@ -196,7 +196,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must a property
             must_count += 1;
             // .'|'.1.a
-            res = json_is_real(pval) && json_real_value(pval) == 10.0;
+            res = json_is_real(pval) && jm_json_real_value(pval) == 10.0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=10.0\" [.'|'.1.a]", (path ? &lpath_3 : NULL));

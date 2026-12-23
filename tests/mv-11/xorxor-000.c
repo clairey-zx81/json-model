@@ -31,7 +31,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$Xx'.'|'.2]", path);
                 // .'$Xx'.'|'.3
-                res = json_is_real(val) && json_real_value(val) > 0.0;
+                res = json_is_real(val) && jm_json_real_value(val) > 0.0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 1.0 strict float [.'$Xx'.'|'.3]", path);
@@ -65,7 +65,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             size_t arr_0_idx;
             json_t *arr_0_item;
-            json_array_foreach(val, arr_0_idx, arr_0_item)
+            jm_json_array_foreach(val, arr_0_idx, arr_0_item)
             {
                 jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
                 // .'|'.1.0
