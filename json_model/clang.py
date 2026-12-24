@@ -395,26 +395,33 @@ class CLangJansson(Language):
 
     # FIXME path? reporting?
     def predef(self, var: Var, name: str, path: Var, is_str: bool = False, is_val: bool = False) -> BoolExpr:
+        # get the string value
         if name in STR_MODEL_PREDEFS and not is_val:
             val = f"{self._jm}json_string_value({var})"
-        else:
+        else:  # may or may not be a str
             val = var
         # no content checks
         if not self._with_predef and self.str_content_predef(name):
             return self.const(True) if is_str else self.is_a(var, str)
         # callpredef implementations
-        if name == "$REGEX":
-            return f"jm_is_valid_regex({val}, false, {self.path(path)}, {self.rep()})"
-        elif name == "$EXREG":
-            return f"jm_is_valid_regex({val}, true, {self.path(path)}, {self.rep()})"
-        elif name in CLANG_RUNTIME_PREDEFS:
-            return f"{CLANG_RUNTIME_PREDEFS[name]}({val}, {self.path(path)}, {self.rep()})"
-        elif name == "$STRING":
+        if name == "$STRING":  # shortcut
             return self.const(True) if is_str else self.is_a(var, str)
+        # string predefs, and others
+        # alidation functions rely on NULL value returned by json_string_value
+        # we need to check that it is a str if jm_json_string_value is used
+        if name == "$REGEX":
+            check_str = not is_str and self._jm != ""
+            expr = f"jm_is_valid_regex({val}, false, {self.path(path)}, {self.rep()})"
+        elif name == "$EXREG":
+            check_str = not is_str and self._jm != ""
+            expr = f"jm_is_valid_regex({val}, true, {self.path(path)}, {self.rep()})"
+        elif name in CLANG_RUNTIME_PREDEFS:
+            check_str = not is_str and self._jm != ""
+            expr = f"{CLANG_RUNTIME_PREDEFS[name]}({val}, {self.path(path)}, {self.rep()})"
         else:
             check_str = name in STR_MODEL_PREDEFS
-            expr = super().predef(val, name, path, is_str or check_str, True)
-            return self.and_op(self.is_a(var, str), expr) if check_str and not is_str else expr
+            expr = super().predef(val, name, path, check_str, True)
+        return self.and_op(self.is_a(var, str), expr) if check_str else expr
 
     def value(self, var: Var, tvar: type, loose: bool = False) -> Expr:
         """Known type value extraction."""

@@ -46,7 +46,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$schemaArray'.'@'.0
@@ -60,7 +60,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_0 = json_array_size(val);
+        int64_t ival_0 = jm_json_array_size(val);
         res = ival_0 >= 1;
         if (unlikely(! res))
         {
@@ -109,7 +109,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_1_idx;
         json_t *arr_1_item;
-        json_array_foreach(val, arr_1_idx, arr_1_item)
+        jm_json_array_foreach(val, arr_1_idx, arr_1_item)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$typeArray'.'@'.0
@@ -123,7 +123,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_1 = json_array_size(val);
+        int64_t ival_1 = jm_json_array_size(val);
         res = jm_str_array_is_unique(val, path, rep) && ival_1 >= 1;
         if (unlikely(! res))
         {
@@ -336,7 +336,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         // handle may $schema property
                         // .'$ObjectSchema'.'$schema'
                         const char *sval_0;
-                        res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x2f2f3a7370747468LL) && jm_str_eq_8(sval_0 + 8, 0x6863732d6e6f736aLL) && jm_str_eq_8(sval_0 + 16, 0x2f67726f2e616d65LL) && jm_str_eq_8(sval_0 + 24, 0x30322f7466617264LL) && jm_str_eq_8(sval_0 + 32, 0x63732f39302d3931LL) && jm_str_eq_5(sval_0 + 40, 0x00000000616d6568LL));
+                        res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x2f2f3a7370747468LL) && jm_str_eq_8(sval_0 + 8, 0x6863732d6e6f736aLL) && jm_str_eq_8(sval_0 + 16, 0x2f67726f2e616d65LL) && jm_str_eq_8(sval_0 + 24, 0x30322f7466617264LL) && jm_str_eq_8(sval_0 + 32, 0x63732f39302d3931LL) && jm_str_eq_5(sval_0 + 40, 0x00000000616d6568LL));
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"_https://json-schema.org/draft/2019-09/schema\" [.'$ObjectSchema'.'$schema']", (path ? &lpath_0 : NULL));
@@ -586,7 +586,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may multipleOf property
                         // .'$ObjectSchema'.multipleOf
-                        res = jm_json_is_number(pval) && json_number_value(pval) > 0.0;
+                        res = jm_json_is_number(pval) && jm_json_number_value(pval) > 0.0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 1.0 loose float [.'$ObjectSchema'.multipleOf]", (path ? &lpath_0 : NULL));
@@ -682,7 +682,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may minLength property
                         // .'$ObjectSchema'.minLength
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.minLength]", (path ? &lpath_0 : NULL));
@@ -695,7 +695,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may minItems property
                         // .'$ObjectSchema'.minItems
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.minItems]", (path ? &lpath_0 : NULL));
@@ -708,7 +708,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may minProperties property
                         // .'$ObjectSchema'.minProperties
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.minProperties]", (path ? &lpath_0 : NULL));
@@ -721,7 +721,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may minContains property
                         // .'$ObjectSchema'.minContains
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.minContains]", (path ? &lpath_0 : NULL));
@@ -969,7 +969,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may pattern property
                         // .'$ObjectSchema'.pattern
-                        res = jm_is_valid_regex(json_string_value(pval), false, (path ? &lpath_0 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_0 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$ObjectSchema'.pattern]", (path ? &lpath_0 : NULL));
@@ -1063,7 +1063,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may maxLength property
                         // .'$ObjectSchema'.maxLength
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.maxLength]", (path ? &lpath_0 : NULL));
@@ -1076,7 +1076,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may maxItems property
                         // .'$ObjectSchema'.maxItems
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.maxItems]", (path ? &lpath_0 : NULL));
@@ -1089,7 +1089,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may maxProperties property
                         // .'$ObjectSchema'.maxProperties
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.maxProperties]", (path ? &lpath_0 : NULL));
@@ -1115,7 +1115,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may maxContains property
                         // .'$ObjectSchema'.maxContains
-                        res = ((json_is_integer(pval) || (json_is_real(pval) && json_real_value(pval) == ((int64_t) json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
+                        res = ((json_is_integer(pval) || (json_is_real(pval) && jm_json_real_value(pval) == ((int64_t) jm_json_real_value(pval))))) && jm_json_loose_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$ObjectSchema'.maxContains]", (path ? &lpath_0 : NULL));
@@ -1170,7 +1170,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_2_idx;
         json_t *arr_2_item;
-        json_array_foreach(val, arr_2_idx, arr_2_item)
+        jm_json_array_foreach(val, arr_2_idx, arr_2_item)
         {
             jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, path, NULL };
             // .'$stringArray'.'@'.0

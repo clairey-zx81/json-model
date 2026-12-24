@@ -19,12 +19,12 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             // .0
             // "/^hello world!/"
             const char *sval_0;
-            res = json_is_string(arr_0_item) && ((sval_0 = json_string_value(arr_0_item)), jm_str_eq_8(sval_0, 0x6f77206f6c6c6568LL) && jm_str_eq_4(sval_0 + 8, 0x21646c72));
+            res = json_is_string(arr_0_item) && ((sval_0 = jm_json_string_value(arr_0_item)), jm_str_eq_8(sval_0, 0x6f77206f6c6c6568LL) && jm_str_eq_4(sval_0 + 8, 0x21646c72));
             if (unlikely(! res))
                 break;
         }

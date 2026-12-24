@@ -36,7 +36,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must t property
             must_count += 1;
             // .'$a'.t
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000061);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"a\" [.'$a'.t]", (path ? &lpath_0 : NULL));
@@ -149,7 +149,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Nabc'.t.'^'.0]", (path ? &lpath_2 : NULL));
             }
             // .'$Nabc'.t.'^'.1
-            xr_0 = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000061);
+            xr_0 = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
             if (likely(xr_0))
                 xc_0 += 1;
             else
@@ -159,7 +159,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             if (xc_0 <= 1)
             {
                 // .'$Nabc'.t.'^'.2
-                xr_0 = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000062);
+                xr_0 = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000062);
                 if (likely(xr_0))
                     xc_0 += 1;
                 else
@@ -170,7 +170,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             if (xc_0 <= 1)
             {
                 // .'$Nabc'.t.'^'.3
-                xr_0 = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000063);
+                xr_0 = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000063);
                 if (likely(xr_0))
                     xc_0 += 1;
                 else

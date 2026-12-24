@@ -18,7 +18,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_string(val);
     if (likely(res))
     {
-        const char * sval_0 = json_string_value(val);
+        const char * sval_0 = jm_json_string_value(val);
         res = (jm_str_ne_0(sval_0));
     }
     return res;

@@ -13,15 +13,15 @@ const size_t check_model_map_size = 5;
 
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_string(val) && jm_str_eq_1(json_string_value(val), 0x23);
+    return json_is_string(val) && jm_str_eq_1(jm_json_string_value(val), 0x23);
 }
 
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    bool res = json_is_array(val) && json_array_size(val) == 2;
+    bool res = json_is_array(val) && jm_json_array_size(val) == 2;
     if (likely(res))
     {
-        res = json_is_boolean(json_array_get(val, 0));
+        res = json_is_boolean(jm_json_array_get(val, 0));
         if (likely(res))
             res = true;
     }
@@ -37,13 +37,13 @@ static INLINE bool _jm_re_0(const char *s, jm_path_t *path, jm_report_t *rep)
 
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    bool res = json_is_array(val) && json_array_size(val) == 3;
+    bool res = json_is_array(val) && jm_json_array_size(val) == 3;
     if (likely(res))
     {
-        res = json_is_boolean(json_array_get(val, 0));
+        res = json_is_boolean(jm_json_array_get(val, 0));
         if (likely(res))
         {
-            res = json_is_string(json_array_get(val, 1)) && _jm_re_0(json_string_value(json_array_get(val, 1)), NULL, NULL);
+            res = json_is_string(jm_json_array_get(val, 1)) && _jm_re_0(jm_json_string_value(jm_json_array_get(val, 1)), NULL, NULL);
             if (likely(res))
                 res = true;
         }
@@ -63,7 +63,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             res = json_model_5(arr_0_item, NULL, NULL);
             if (unlikely(! res))

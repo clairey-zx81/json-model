@@ -17,7 +17,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // 256 string constants to partition…
     // .
-    return json_is_string(val) && jm_search_cst(&(jm_constant_t) { strlen(json_string_value(val)) + 1, { .s = json_string_value(val) } }, _jm_cst_0, 128);
+    return json_is_string(val) && jm_search_cst(&(jm_constant_t) { strlen(jm_json_string_value(val)) + 1, { .s = jm_json_string_value(val) } }, _jm_cst_0, 128);
 }
 
 jm_check_fun_t check_model_map(const char *pname)

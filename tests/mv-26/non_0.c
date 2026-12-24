@@ -25,7 +25,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'^'.0]", path);
     }
     // .'^'.1
-    xr_0 = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000021);
+    xr_0 = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000021);
     if (likely(xr_0))
         xc_0 += 1;
     else
@@ -35,7 +35,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (xc_0 <= 1)
     {
         // .'^'.2
-        xr_0 = json_is_string(val) && jm_str_eq_6(json_string_value(val), 0x000000646c726f77LL);
+        xr_0 = json_is_string(val) && jm_str_eq_6(jm_json_string_value(val), 0x000000646c726f77LL);
         if (likely(xr_0))
             xc_0 += 1;
         else

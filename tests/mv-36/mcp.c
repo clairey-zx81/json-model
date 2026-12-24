@@ -367,7 +367,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$InitializeRequest'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$InitializeRequest'.jsonrpc]", (path ? &lpath_1 : NULL));
@@ -396,7 +396,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$InitializeRequest'.method
             const char *sval_0;
-            res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x696c616974696e69LL) && jm_str_eq_3(sval_0 + 8, 0x0000657a));
+            res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x696c616974696e69LL) && jm_str_eq_3(sval_0 + 8, 0x0000657a));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_initialize\" [.'$InitializeRequest'.method]", (path ? &lpath_1 : NULL));
@@ -723,7 +723,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$InitializeResponse'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$InitializeResponse'.jsonrpc]", (path ? &lpath_5 : NULL));
@@ -806,7 +806,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$Notification'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$Notification'.jsonrpc]", (path ? &lpath_10 : NULL));
@@ -822,7 +822,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // .'$Notification'.method
             // "/^notifications/"
             const char *sval_1;
-            res = json_is_string(pval) && ((sval_1 = json_string_value(pval)), jm_str_eq_8(sval_1, 0x6163696669746f6eLL) && jm_str_eq_5(sval_1 + 8, 0x000000736e6f6974LL));
+            res = json_is_string(pval) && ((sval_1 = jm_json_string_value(pval)), jm_str_eq_8(sval_1, 0x6163696669746f6eLL) && jm_str_eq_5(sval_1 + 8, 0x000000736e6f6974LL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^notifications/\" [.'$Notification'.method]", (path ? &lpath_10 : NULL));
@@ -873,7 +873,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$ToolsListRequest'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$ToolsListRequest'.jsonrpc]", (path ? &lpath_11 : NULL));
@@ -902,7 +902,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$ToolsListRequest'.method
             const char *sval_2;
-            res = json_is_string(pval) && ((sval_2 = json_string_value(pval)), jm_str_eq_8(sval_2, 0x696c2f736c6f6f74LL) && jm_str_eq_3(sval_2 + 8, 0x00007473));
+            res = json_is_string(pval) && ((sval_2 = jm_json_string_value(pval)), jm_str_eq_8(sval_2, 0x696c2f736c6f6f74LL) && jm_str_eq_3(sval_2 + 8, 0x00007473));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_tools/list\" [.'$ToolsListRequest'.method]", (path ? &lpath_11 : NULL));
@@ -961,7 +961,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_0_idx;
                 json_t *arr_0_item;
-                json_array_foreach(pval, arr_0_idx, arr_0_item)
+                jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                 {
                     jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, (path ? &lpath_13 : NULL), NULL };
                     // .'$ToolsListResponse'.result.tools.'@'.0
@@ -1030,7 +1030,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$ToolsListResponse'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$ToolsListResponse'.jsonrpc]", (path ? &lpath_12 : NULL));
@@ -1113,7 +1113,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$ToolCallRequest'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$ToolCallRequest'.jsonrpc]", (path ? &lpath_14 : NULL));
@@ -1142,7 +1142,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$ToolCallRequest'.method
             const char *sval_3;
-            res = json_is_string(pval) && ((sval_3 = json_string_value(pval)), jm_str_eq_8(sval_3, 0x61632f736c6f6f74LL) && jm_str_eq_3(sval_3 + 8, 0x00006c6c));
+            res = json_is_string(pval) && ((sval_3 = jm_json_string_value(pval)), jm_str_eq_8(sval_3, 0x61632f736c6f6f74LL) && jm_str_eq_3(sval_3 + 8, 0x00006c6c));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_tools/call\" [.'$ToolCallRequest'.method]", (path ? &lpath_14 : NULL));
@@ -1260,7 +1260,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$ToolCallResponse'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$ToolCallResponse'.jsonrpc]", (path ? &lpath_15 : NULL));

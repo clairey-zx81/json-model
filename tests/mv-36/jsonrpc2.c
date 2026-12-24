@@ -77,7 +77,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$Notification'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$Notification'.jsonrpc]", (path ? &lpath_0 : NULL));
@@ -92,7 +92,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$Notification'.method
             // "/./"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/./\" [.'$Notification'.method]", (path ? &lpath_0 : NULL));
@@ -167,7 +167,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$Request'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$Request'.jsonrpc]", (path ? &lpath_1 : NULL));
@@ -182,7 +182,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$Request'.method
             // "/./"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_1 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/./\" [.'$Request'.method]", (path ? &lpath_1 : NULL));
@@ -265,7 +265,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$BatchRequest'.'@'.0
@@ -294,7 +294,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_0 = json_array_size(val);
+        int64_t ival_0 = jm_json_array_size(val);
         res = ival_0 >= 1;
         if (unlikely(! res))
         {
@@ -362,7 +362,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$Response'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$Response'.jsonrpc]", (path ? &lpath_2 : NULL));
@@ -510,7 +510,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must jsonrpc property
             must_count += 1;
             // .'$Error'.jsonrpc
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00302e32);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00302e32);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$Error'.jsonrpc]", (path ? &lpath_3 : NULL));
@@ -583,7 +583,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_1_idx;
         json_t *arr_1_item;
-        json_array_foreach(val, arr_1_idx, arr_1_item)
+        jm_json_array_foreach(val, arr_1_idx, arr_1_item)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$BatchResponse'.'@'.0
@@ -612,7 +612,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_1 = json_array_size(val);
+        int64_t ival_1 = jm_json_array_size(val);
         res = ival_1 >= 1;
         if (unlikely(! res))
         {

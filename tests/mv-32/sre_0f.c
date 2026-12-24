@@ -9,7 +9,7 @@ const size_t check_model_map_size = 1;
 
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_string(val) && jm_str_eq_1(json_string_value(val), 0x2f);
+    return json_is_string(val) && jm_str_eq_1(jm_json_string_value(val), 0x2f);
 }
 
 jm_check_fun_t check_model_map(const char *pname)

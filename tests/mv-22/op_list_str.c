@@ -34,7 +34,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.0.t
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000061);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_a\" [.'|'.0.t]", (path ? &lpath_0 : NULL));

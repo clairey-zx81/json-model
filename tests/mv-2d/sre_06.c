@@ -27,14 +27,14 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         if (jm_str_eq_2(prop, 0x00000061))
         {
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
         }
         else if (likely(jm_str_eq_2(prop, 0x00000062)))
         {
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;

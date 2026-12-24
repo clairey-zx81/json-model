@@ -74,7 +74,7 @@ static bool jm_is_jsonpt(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$a'
-    bool res = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000041);
+    bool res = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000041);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_A\" [.'$a']", path);
@@ -86,7 +86,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$b'
-    bool res = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000041);
+    bool res = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000041);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_A\" [.'$b']", path);
@@ -304,7 +304,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may IP4 property
                         // .predefs.IP4
-                        res = json_is_string(pval) && jm_is_ip4(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_ip4(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$IP4\" [.predefs.IP4]", (path ? &lpath_3 : NULL));
@@ -317,7 +317,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may IP6 property
                         // .predefs.IP6
-                        res = json_is_string(pval) && jm_is_ip6(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_ip6(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$IP6\" [.predefs.IP6]", (path ? &lpath_3 : NULL));
@@ -362,7 +362,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may URL property
                         // .predefs.URL
-                        res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.predefs.URL]", (path ? &lpath_3 : NULL));
@@ -375,7 +375,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may URI property
                         // .predefs.URI
-                        res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.predefs.URI]", (path ? &lpath_3 : NULL));
@@ -388,7 +388,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may ETH property
                         // .predefs.ETH
-                        res = jm_is_valid_eth(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_eth(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$ETH\" [.predefs.ETH]", (path ? &lpath_3 : NULL));
@@ -417,7 +417,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may DURATION property
                         // .predefs.DURATION
-                        res = json_is_string(pval) && jm_is_duration(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_duration(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DURATION\" [.predefs.DURATION]", (path ? &lpath_3 : NULL));
@@ -472,7 +472,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may TIME property
                         // .predefs.TIME
-                        res = jm_is_valid_time(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_time(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$TIME\" [.predefs.TIME]", (path ? &lpath_3 : NULL));
@@ -485,7 +485,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may REGEX property
                         // .predefs.REGEX
-                        res = jm_is_valid_regex(json_string_value(pval), false, (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.predefs.REGEX]", (path ? &lpath_3 : NULL));
@@ -498,7 +498,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may EXREG property
                         // .predefs.EXREG
-                        res = jm_is_valid_regex(json_string_value(pval), true, (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), true, (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$EXREG\" [.predefs.EXREG]", (path ? &lpath_3 : NULL));
@@ -511,7 +511,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may UUID property
                         // .predefs.UUID
-                        res = jm_is_valid_uuid(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_uuid(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$UUID\" [.predefs.UUID]", (path ? &lpath_3 : NULL));
@@ -536,7 +536,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may DATE property
                         // .predefs.DATE
-                        res = jm_is_valid_date(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_date(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DATE\" [.predefs.DATE]", (path ? &lpath_3 : NULL));
@@ -549,7 +549,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may DATETIME property
                         // .predefs.DATETIME
-                        res = jm_is_valid_datetime(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_datetime(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DATETIME\" [.predefs.DATETIME]", (path ? &lpath_3 : NULL));
@@ -562,7 +562,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may EMAIL property
                         // .predefs.EMAIL
-                        res = json_is_string(pval) && jm_is_email(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_email(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$EMAIL\" [.predefs.EMAIL]", (path ? &lpath_3 : NULL));
@@ -649,7 +649,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may JSON property
                         // .predefs.JSON
-                        res = jm_is_valid_json(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_json(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$JSON\" [.predefs.JSON]", (path ? &lpath_3 : NULL));
@@ -662,7 +662,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may JSONPT property
                         // .predefs.JSONPT
-                        res = json_is_string(pval) && jm_is_jsonpt(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_jsonpt(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$JSONPT\" [.predefs.JSONPT]", (path ? &lpath_3 : NULL));
@@ -675,7 +675,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may HOST property
                         // .predefs.HOST
-                        res = json_is_string(pval) && jm_is_host(json_string_value(pval), (path ? &lpath_3 : NULL), rep) && jm_str_len(json_string_value(pval)) <= 255;
+                        res = json_is_string(pval) && jm_is_host(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep) && jm_str_len(jm_json_string_value(pval)) <= 255;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$HOST\" [.predefs.HOST]", (path ? &lpath_3 : NULL));
@@ -773,7 +773,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 // handle may f0 property
                 // .float.f0
-                res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+                res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0.0 strict float [.float.f0]", (path ? &lpath_5 : NULL));
@@ -786,7 +786,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 // handle may f1 property
                 // .float.f1
-                res = json_is_real(pval) && json_real_value(pval) > 0.0;
+                res = json_is_real(pval) && jm_json_real_value(pval) > 0.0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 1.0 strict float [.float.f1]", (path ? &lpath_5 : NULL));
@@ -854,7 +854,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 // handle may f6 property
                 // .float.f6
-                res = json_is_real(pval) && json_real_value(pval) == 3.1415927;
+                res = json_is_real(pval) && jm_json_real_value(pval) == 3.1415927;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"=3.1415927\" [.float.f6]", (path ? &lpath_5 : NULL));
@@ -867,7 +867,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 // handle may f7 property
                 // .float.f7
-                res = json_is_real(pval) && json_real_value(pval) == 1e+100;
+                res = json_is_real(pval) && jm_json_real_value(pval) == 1e+100;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"=1.0E100\" [.float.f7]", (path ? &lpath_5 : NULL));
@@ -880,7 +880,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 // handle may f8 property
                 // .float.f8
-                res = json_is_real(pval) && json_real_value(pval) == -42.1;
+                res = json_is_real(pval) && jm_json_real_value(pval) == -42.1;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"=-42.1\" [.float.f8]", (path ? &lpath_5 : NULL));
@@ -904,7 +904,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
         if (rep) jm_report_add_entry(rep, "not an object [.object.o0]", path);
         return false;
     }
-    if (likely(json_object_size(val) == 0))
+    if (likely(jm_json_object_size(val) == 0))
         return true;
     else
     {
@@ -1289,12 +1289,12 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             if (likely(res))
             {
                 // .or.o1.'|'.0
-                res = jm_is_valid_date(json_string_value(pval), (path ? &lpath_12 : NULL), rep);
+                res = jm_is_valid_date(jm_json_string_value(pval), (path ? &lpath_12 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DATE\" [.or.o1.'|'.0]", (path ? &lpath_12 : NULL));
                     // .or.o1.'|'.1
-                    res = jm_is_valid_time(json_string_value(pval), (path ? &lpath_12 : NULL), rep);
+                    res = jm_is_valid_time(jm_json_string_value(pval), (path ? &lpath_12 : NULL), rep);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$TIME\" [.or.o1.'|'.1]", (path ? &lpath_12 : NULL));
@@ -1330,7 +1330,7 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.or.o2.'|'.0]", (path ? &lpath_12 : NULL));
                 // .or.o2.'|'.1
-                res = jm_is_valid_uuid(json_string_value(pval), (path ? &lpath_12 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_uuid(jm_json_string_value(pval), (path ? &lpath_12 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$UUID\" [.or.o2.'|'.1]", (path ? &lpath_12 : NULL));
@@ -1384,12 +1384,12 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
             if (likely(res))
             {
                 // .and.a0.'&'.0
-                res = jm_is_valid_date(json_string_value(pval), (path ? &lpath_13 : NULL), rep);
+                res = jm_is_valid_date(jm_json_string_value(pval), (path ? &lpath_13 : NULL), rep);
                 if (likely(res))
                 {
                     // .and.a0.'&'.1
                     // "/^2020-/"
-                    res = jm_str_eq_5(json_string_value(pval), 0x0000002d30323032LL);
+                    res = jm_str_eq_5(jm_json_string_value(pval), 0x0000002d30323032LL);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^2020-/\" [.and.a0.'&'.1]", (path ? &lpath_13 : NULL));
@@ -1455,10 +1455,10 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     // handle may cin0 property
                     // .constraints.cin0
                     // .constraints.cin0.'@'
-                    res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+                    res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
                     if (likely(res))
                     {
-                        double fval_0 = json_real_value(pval);
+                        double fval_0 = jm_json_real_value(pval);
                         res = fval_0 == 10;
                         if (unlikely(! res))
                         {
@@ -1486,7 +1486,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         size_t arr_0_idx;
                         json_t *arr_0_item;
-                        json_array_foreach(pval, arr_0_idx, arr_0_item)
+                        jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                         {
                             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, (path ? &lpath_14 : NULL), NULL };
                             // .constraints.cia0.'@'.0
@@ -1500,7 +1500,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     }
                     if (likely(res))
                     {
-                        int64_t ival_0 = json_array_size(pval);
+                        int64_t ival_0 = jm_json_array_size(pval);
                         res = ival_0 == 3;
                         if (unlikely(! res))
                         {
@@ -1536,10 +1536,10 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     // handle may cnn0 property
                     // .constraints.cnn0
                     // .constraints.cnn0.'@'
-                    res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+                    res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
                     if (likely(res))
                     {
-                        double fval_1 = json_real_value(pval);
+                        double fval_1 = jm_json_real_value(pval);
                         res = fval_1 == 42.1;
                         if (unlikely(! res))
                         {
@@ -1620,7 +1620,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (likely(res))
                     {
-                        int64_t ival_4 = jm_str_len(json_string_value(pval));
+                        int64_t ival_4 = jm_str_len(jm_json_string_value(pval));
                         res = ival_4 == 10;
                         if (unlikely(! res))
                         {
@@ -1648,7 +1648,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         size_t arr_1_idx;
                         json_t *arr_1_item;
-                        json_array_foreach(pval, arr_1_idx, arr_1_item)
+                        jm_json_array_foreach(pval, arr_1_idx, arr_1_item)
                         {
                             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, (path ? &lpath_14 : NULL), NULL };
                             // .constraints.cia1.'@'.0
@@ -1662,7 +1662,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     }
                     if (likely(res))
                     {
-                        int64_t ival_5 = json_array_size(pval);
+                        int64_t ival_5 = jm_json_array_size(pval);
                         res = ival_5 != 4 && ival_5 <= 5 && ival_5 >= 2;
                         if (unlikely(! res))
                         {
@@ -1688,7 +1688,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_object(pval);
                     if (likely(res))
                     {
-                        int64_t ival_6 = json_object_size(pval);
+                        int64_t ival_6 = jm_json_object_size(pval);
                         res = ival_6 == 2;
                         if (unlikely(! res))
                         {
@@ -1711,7 +1711,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     if (likely(res))
                     {
                         int64_t ival_7 = json_integer_value(pval);
-                        double fval_4 = json_number_value(pval);
+                        double fval_4 = jm_json_number_value(pval);
                         res = fval_4 != 42.0 && ival_7 <= 99;
                         if (unlikely(! res))
                         {
@@ -1737,7 +1737,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (likely(res))
                     {
-                        const char * sval_1 = json_string_value(pval);
+                        const char * sval_1 = jm_json_string_value(pval);
                         res = jm_str_eq_6(sval_1, 0x0000006569737553LL);
                         if (unlikely(! res))
                         {
@@ -1792,10 +1792,10 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     // handle may cin1 property
                     // .constraints.cin1
                     // .constraints.cin1.'@'
-                    res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+                    res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
                     if (likely(res))
                     {
-                        double fval_5 = json_real_value(pval);
+                        double fval_5 = jm_json_real_value(pval);
                         res = fval_5 != 10 && fval_5 <= 12 && fval_5 >= 8;
                         if (unlikely(! res))
                         {
@@ -1821,7 +1821,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (likely(res))
                     {
-                        int64_t ival_9 = jm_str_len(json_string_value(pval));
+                        int64_t ival_9 = jm_str_len(jm_json_string_value(pval));
                         res = ival_9 != 10 && ival_9 <= 12 && ival_9 >= 8;
                         if (unlikely(! res))
                         {
@@ -1849,7 +1849,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         size_t arr_2_idx;
                         json_t *arr_2_item;
-                        json_array_foreach(pval, arr_2_idx, arr_2_item)
+                        jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                         {
                             jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_14 : NULL), NULL };
                             // .constraints.cia2.'@'.0
@@ -1863,7 +1863,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     }
                     if (likely(res))
                     {
-                        int64_t ival_10 = json_array_size(pval);
+                        int64_t ival_10 = jm_json_array_size(pval);
                         res = ival_10 <= 4 && ival_10 >= 3;
                         if (unlikely(! res))
                         {
@@ -1889,7 +1889,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_object(pval);
                     if (likely(res))
                     {
-                        int64_t ival_11 = json_object_size(pval);
+                        int64_t ival_11 = jm_json_object_size(pval);
                         res = ival_11 != 2 && ival_11 <= 3 && ival_11 >= 1;
                         if (unlikely(! res))
                         {
@@ -1908,10 +1908,10 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     // handle may cnn1 property
                     // .constraints.cnn1
                     // .constraints.cnn1.'@'
-                    res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+                    res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
                     if (likely(res))
                     {
-                        double fval_6 = json_real_value(pval);
+                        double fval_6 = jm_json_real_value(pval);
                         res = fval_6 != 42.5 && fval_6 <= 43.0 && fval_6 >= 42.0;
                         if (unlikely(! res))
                         {
@@ -1937,7 +1937,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (likely(res))
                     {
-                        const char * sval_2 = json_string_value(pval);
+                        const char * sval_2 = jm_json_string_value(pval);
                         res = (jm_str_ne_7(sval_2, 0x0000736562626f48LL)) && strcmp(sval_2, "Z") <= 0 && strcmp(sval_2, "A") >= 0;
                         if (unlikely(! res))
                         {
@@ -1963,10 +1963,10 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     // handle may cin2 property
                     // .constraints.cin2
                     // .constraints.cin2.'@'
-                    res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+                    res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
                     if (likely(res))
                     {
-                        double fval_2 = json_real_value(pval);
+                        double fval_2 = jm_json_real_value(pval);
                         res = fval_2 < 10 && fval_2 > 7;
                         if (unlikely(! res))
                         {
@@ -1992,7 +1992,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (likely(res))
                     {
-                        int64_t ival_1 = jm_str_len(json_string_value(pval));
+                        int64_t ival_1 = jm_str_len(jm_json_string_value(pval));
                         res = ival_1 <= 9 && ival_1 >= 8;
                         if (unlikely(! res))
                         {
@@ -2018,7 +2018,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_object(pval);
                     if (likely(res))
                     {
-                        int64_t ival_2 = json_object_size(pval);
+                        int64_t ival_2 = jm_json_object_size(pval);
                         res = ival_2 <= 4 && ival_2 >= 3;
                         if (unlikely(! res))
                         {
@@ -2050,10 +2050,10 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     // handle may cnn2 property
                     // .constraints.cnn2
                     // .constraints.cnn2.'@'
-                    res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+                    res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
                     if (likely(res))
                     {
-                        double fval_3 = json_real_value(pval);
+                        double fval_3 = jm_json_real_value(pval);
                         res = fval_3 < 43.0 && fval_3 > 42.0;
                         if (unlikely(! res))
                         {
@@ -2079,7 +2079,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (likely(res))
                     {
-                        const char * sval_0 = json_string_value(pval);
+                        const char * sval_0 = jm_json_string_value(pval);
                         res = strcmp(sval_0, "Z") < 0 && strcmp(sval_0, "A") > 0;
                         if (unlikely(! res))
                         {
@@ -2433,7 +2433,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may s2 property
             // .string.s2
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x0000006569737553LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000006569737553LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"Susie\" [.string.s2]", (path ? &lpath_17 : NULL));
@@ -2446,7 +2446,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may s3 property
             // .string.s3
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006e69766c6143LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006e69766c6143LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Calvin\" [.string.s3]", (path ? &lpath_17 : NULL));
@@ -2497,7 +2497,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
                     jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_18 : NULL), NULL };
                     // .array.a0.0
@@ -2526,7 +2526,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_4_idx;
                 json_t *arr_4_item;
-                json_array_foreach(pval, arr_4_idx, arr_4_item)
+                jm_json_array_foreach(pval, arr_4_idx, arr_4_item)
                 {
                     jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_18 : NULL), NULL };
                     // .array.a1.0
@@ -2555,11 +2555,11 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_5_idx;
                 json_t *arr_5_item;
-                json_array_foreach(pval, arr_5_idx, arr_5_item)
+                jm_json_array_foreach(pval, arr_5_idx, arr_5_item)
                 {
                     jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_18 : NULL), NULL };
                     // .array.a2.0
-                    res = jm_is_valid_date(json_string_value(arr_5_item), ((path ? &lpath_18 : NULL) ? &arr_5_lpath : NULL), rep);
+                    res = json_is_string(arr_5_item) && jm_is_valid_date(jm_json_string_value(arr_5_item), ((path ? &lpath_18 : NULL) ? &arr_5_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DATE\" [.array.a2.0]", ((path ? &lpath_18 : NULL) ? &arr_5_lpath : NULL));
@@ -2584,7 +2584,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_6_idx;
                 json_t *arr_6_item;
-                json_array_foreach(pval, arr_6_idx, arr_6_item)
+                jm_json_array_foreach(pval, arr_6_idx, arr_6_item)
                 {
                     jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_18 : NULL), NULL };
                     // .array.a3.0
@@ -2641,7 +2641,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may t0 property
             // .tuple.t0
-            res = json_is_array(pval) && json_array_size(pval) == 0;
+            res = json_is_array(pval) && jm_json_array_size(pval) == 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not array or unexpected array [.tuple.t0]", (path ? &lpath_19 : NULL));
@@ -2660,7 +2660,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_7_idx;
                 json_t *arr_7_item;
-                json_array_foreach(pval, arr_7_idx, arr_7_item)
+                jm_json_array_foreach(pval, arr_7_idx, arr_7_item)
                 {
                     jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_19 : NULL), NULL };
                     // .tuple.t1.'@'.0
@@ -2674,7 +2674,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             if (likely(res))
             {
-                int64_t ival_12 = json_array_size(pval);
+                int64_t ival_12 = jm_json_array_size(pval);
                 res = ival_12 == 1;
                 if (unlikely(! res))
                 {
@@ -2696,17 +2696,17 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may t2 property
             // .tuple.t2
-            res = json_is_array(pval) && json_array_size(pval) == 2;
+            res = json_is_array(pval) && jm_json_array_size(pval) == 2;
             if (likely(res))
             {
                 jm_path_t lpath_20 = (jm_path_t) { NULL, 0, (path ? &lpath_19 : NULL), NULL };
                 // .tuple.t2.0
-                res = json_is_integer(json_array_get(pval, 0)) && json_integer_value(json_array_get(pval, 0)) >= 0;
+                res = json_is_integer(jm_json_array_get(pval, 0)) && json_integer_value(jm_json_array_get(pval, 0)) >= 0;
                 if (likely(res))
                 {
                     lpath_20 = (jm_path_t) { NULL, 1, (path ? &lpath_19 : NULL), NULL };
                     // .tuple.t2.1
-                    res = json_is_integer(json_array_get(pval, 1)) && json_integer_value(json_array_get(pval, 1)) >= 0;
+                    res = json_is_integer(jm_json_array_get(pval, 1)) && json_integer_value(jm_json_array_get(pval, 1)) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.tuple.t2.1]", ((path ? &lpath_19 : NULL) ? &lpath_20 : NULL));
@@ -2729,22 +2729,22 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may t3 property
             // .tuple.t3
-            res = json_is_array(pval) && json_array_size(pval) == 3;
+            res = json_is_array(pval) && jm_json_array_size(pval) == 3;
             if (likely(res))
             {
                 jm_path_t lpath_21 = (jm_path_t) { NULL, 0, (path ? &lpath_19 : NULL), NULL };
                 // .tuple.t3.0
-                res = json_is_boolean(json_array_get(pval, 0));
+                res = json_is_boolean(jm_json_array_get(pval, 0));
                 if (likely(res))
                 {
                     lpath_21 = (jm_path_t) { NULL, 1, (path ? &lpath_19 : NULL), NULL };
                     // .tuple.t3.1
-                    res = json_is_integer(json_array_get(pval, 1)) && json_integer_value(json_array_get(pval, 1)) >= 0;
+                    res = json_is_integer(jm_json_array_get(pval, 1)) && json_integer_value(jm_json_array_get(pval, 1)) >= 0;
                     if (likely(res))
                     {
                         lpath_21 = (jm_path_t) { NULL, 2, (path ? &lpath_19 : NULL), NULL };
                         // .tuple.t3.2
-                        res = json_is_string(json_array_get(pval, 2));
+                        res = json_is_string(jm_json_array_get(pval, 2));
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.tuple.t3.2]", ((path ? &lpath_19 : NULL) ? &lpath_21 : NULL));
@@ -2777,12 +2777,12 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_array(pval);
             if (likely(res))
             {
-                int64_t len_0 = json_array_size(pval);
+                int64_t len_0 = jm_json_array_size(pval);
                 if (len_0 > 0)
                 {
                     lpath_22 = (jm_path_t) { NULL, 0, (path ? &lpath_19 : NULL), NULL };
                     // .tuple.t4.'@'.0
-                    res = json_is_string(json_array_get(pval, 0));
+                    res = json_is_string(jm_json_array_get(pval, 0));
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.tuple.t4.'@'.0]", ((path ? &lpath_19 : NULL) ? &lpath_22 : NULL));
@@ -2794,7 +2794,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         lpath_22 = (jm_path_t) { NULL, idx_0, (path ? &lpath_19 : NULL), NULL };
                         // .tuple.t4.'@'.1
-                        res = json_is_integer(json_array_get(pval, idx_0)) && json_integer_value(json_array_get(pval, idx_0)) >= 0;
+                        res = json_is_integer(jm_json_array_get(pval, idx_0)) && json_integer_value(jm_json_array_get(pval, idx_0)) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 strict int [.tuple.t4.'@'.1]", ((path ? &lpath_19 : NULL) ? &lpath_22 : NULL));
@@ -2805,7 +2805,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             if (likely(res))
             {
-                int64_t ival_13 = json_array_size(pval);
+                int64_t ival_13 = jm_json_array_size(pval);
                 res = ival_13 >= 2;
                 if (unlikely(! res))
                 {
@@ -2969,7 +2969,7 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
             int64_t xc_0 = 0;
             // .xor.x1.'^'.0
             // "/^a/"
-            bool xr_0 = json_is_string(pval) && jm_str_eq_1(json_string_value(pval), 0x61);
+            bool xr_0 = json_is_string(pval) && jm_str_eq_1(jm_json_string_value(pval), 0x61);
             if (likely(xr_0))
                 xc_0 += 1;
             else
@@ -2978,7 +2978,7 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             // .xor.x1.'^'.1
             // "/z$/"
-            xr_0 = json_is_string(pval) && strlen(json_string_value(pval)) >= strlen("z") && strcmp(json_string_value(pval) + strlen(json_string_value(pval)) - strlen("z"), "z") == 0;
+            xr_0 = json_is_string(pval) && strlen(jm_json_string_value(pval)) >= strlen("z") && strcmp(jm_json_string_value(pval) + strlen(jm_json_string_value(pval)) - strlen("z"), "z") == 0;
             if (likely(xr_0))
                 xc_0 += 1;
             else

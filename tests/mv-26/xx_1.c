@@ -30,7 +30,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'^'.0.'^'.0]", path);
     }
     // .'^'.0.'^'.1
-    xr_1 = json_is_string(val) && jm_str_eq_6(json_string_value(val), 0x0000006f6c6c6568LL);
+    xr_1 = json_is_string(val) && jm_str_eq_6(jm_json_string_value(val), 0x0000006f6c6c6568LL);
     if (likely(xr_1))
         xc_1 += 1;
     else
@@ -40,7 +40,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (xc_1 <= 1)
     {
         // .'^'.0.'^'.2
-        xr_1 = json_is_string(val) && jm_str_eq_6(json_string_value(val), 0x000000646c726f77LL);
+        xr_1 = json_is_string(val) && jm_str_eq_6(jm_json_string_value(val), 0x000000646c726f77LL);
         if (likely(xr_1))
             xc_1 += 1;
         else
@@ -51,7 +51,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     if (xc_1 <= 1)
     {
         // .'^'.0.'^'.3
-        xr_1 = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000021);
+        xr_1 = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000021);
         if (likely(xr_1))
             xc_1 += 1;
         else
@@ -70,7 +70,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (rep) jm_report_add_entry(rep, "not one model match [.'^'.0.'^']", path);
     }
     // .'^'.1
-    xr_0 = json_is_string(val) && jm_str_eq_6(json_string_value(val), 0x0000006f6c6c6568LL);
+    xr_0 = json_is_string(val) && jm_str_eq_6(jm_json_string_value(val), 0x0000006f6c6c6568LL);
     if (likely(xr_0))
         xc_0 += 1;
     else

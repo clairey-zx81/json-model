@@ -303,7 +303,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may $schema property
                         // .'$ObjectSchema'.'$schema'
-                        res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.'$ObjectSchema'.'$schema']", (path ? &lpath_0 : NULL));
@@ -835,7 +835,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may pattern property
                         // .'$ObjectSchema'.pattern
-                        res = jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_0 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_0 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$ObjectSchema'.pattern]", (path ? &lpath_0 : NULL));

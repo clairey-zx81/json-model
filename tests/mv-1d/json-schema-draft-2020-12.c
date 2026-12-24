@@ -188,7 +188,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may $schema property
                 // .'$core'.'$schema'
                 const char *sval_0;
-                res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x2f2f3a7370747468LL) && jm_str_eq_8(sval_0 + 8, 0x6863732d6e6f736aLL) && jm_str_eq_8(sval_0 + 16, 0x2f67726f2e616d65LL) && jm_str_eq_8(sval_0 + 24, 0x30322f7466617264LL) && jm_str_eq_8(sval_0 + 32, 0x63732f32312d3032LL) && jm_str_eq_5(sval_0 + 40, 0x00000000616d6568LL));
+                res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x2f2f3a7370747468LL) && jm_str_eq_8(sval_0 + 8, 0x6863732d6e6f736aLL) && jm_str_eq_8(sval_0 + 16, 0x2f67726f2e616d65LL) && jm_str_eq_8(sval_0 + 24, 0x30322f7466617264LL) && jm_str_eq_8(sval_0 + 32, 0x63732f32312d3032LL) && jm_str_eq_5(sval_0 + 40, 0x00000000616d6568LL));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_https://json-schema.org/draft/2020-12/schema\" [.'$core'.'$schema']", (path ? &lpath_0 : NULL));
@@ -545,7 +545,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$simpleTypesArray'.'@'.0
@@ -559,7 +559,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_0 = json_array_size(val);
+        int64_t ival_0 = jm_json_array_size(val);
         res = jm_str_array_is_unique(val, path, rep) && ival_0 >= 1;
         if (unlikely(! res))
         {
@@ -583,7 +583,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_1_idx;
         json_t *arr_1_item;
-        json_array_foreach(val, arr_1_idx, arr_1_item)
+        jm_json_array_foreach(val, arr_1_idx, arr_1_item)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$stringArray'.'@'.0
@@ -614,7 +614,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$nonNegativeInteger'
-    bool res = ((json_is_integer(val) || (json_is_real(val) && json_real_value(val) == ((int64_t) json_real_value(val))))) && jm_json_loose_integer_value(val) >= 0;
+    bool res = ((json_is_integer(val) || (json_is_real(val) && jm_json_real_value(val) == ((int64_t) jm_json_real_value(val))))) && jm_json_loose_integer_value(val) >= 0;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "not a 0 loose int [.'$nonNegativeInteger']", path);
@@ -914,7 +914,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may multipleOf property
                     // .'$validation'.multipleOf
-                    res = jm_json_is_number(pval) && json_number_value(pval) > 0.0;
+                    res = jm_json_is_number(pval) && jm_json_number_value(pval) > 0.0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 1.0 loose float [.'$validation'.multipleOf]", (path ? &lpath_7 : NULL));
@@ -927,7 +927,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may pattern property
                     // .'$validation'.pattern
-                    res = jm_is_valid_regex(json_string_value(pval), false, (path ? &lpath_7 : NULL), rep);
+                    res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_7 : NULL), rep);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$validation'.pattern]", (path ? &lpath_7 : NULL));
@@ -967,7 +967,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_2_idx;
         json_t *arr_2_item;
-        json_array_foreach(val, arr_2_idx, arr_2_item)
+        jm_json_array_foreach(val, arr_2_idx, arr_2_item)
         {
             jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, path, NULL };
             // .'$schemaArray'.'@'.0
@@ -981,7 +981,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_1 = json_array_size(val);
+        int64_t ival_1 = jm_json_array_size(val);
         res = ival_1 >= 1;
         if (unlikely(! res))
         {
@@ -1516,7 +1516,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         // handle may $schema property
                         // .'$ObjectSchema'.'$schema'
                         const char *sval_1;
-                        res = json_is_string(pval) && ((sval_1 = json_string_value(pval)), jm_str_eq_8(sval_1, 0x2f2f3a7370747468LL) && jm_str_eq_8(sval_1 + 8, 0x6863732d6e6f736aLL) && jm_str_eq_8(sval_1 + 16, 0x2f67726f2e616d65LL) && jm_str_eq_8(sval_1 + 24, 0x30322f7466617264LL) && jm_str_eq_8(sval_1 + 32, 0x63732f32312d3032LL) && jm_str_eq_5(sval_1 + 40, 0x00000000616d6568LL));
+                        res = json_is_string(pval) && ((sval_1 = jm_json_string_value(pval)), jm_str_eq_8(sval_1, 0x2f2f3a7370747468LL) && jm_str_eq_8(sval_1 + 8, 0x6863732d6e6f736aLL) && jm_str_eq_8(sval_1 + 16, 0x2f67726f2e616d65LL) && jm_str_eq_8(sval_1 + 24, 0x30322f7466617264LL) && jm_str_eq_8(sval_1 + 32, 0x63732f32312d3032LL) && jm_str_eq_5(sval_1 + 40, 0x00000000616d6568LL));
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"_https://json-schema.org/draft/2020-12/schema\" [.'$ObjectSchema'.'$schema']", (path ? &lpath_13 : NULL));
@@ -1746,7 +1746,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may multipleOf property
                         // .'$ObjectSchema'.multipleOf
-                        res = jm_json_is_number(pval) && json_number_value(pval) > 0.0;
+                        res = jm_json_is_number(pval) && jm_json_number_value(pval) > 0.0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 1.0 loose float [.'$ObjectSchema'.multipleOf]", (path ? &lpath_13 : NULL));
@@ -2121,7 +2121,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may pattern property
                         // .'$ObjectSchema'.pattern
-                        res = jm_is_valid_regex(json_string_value(pval), false, (path ? &lpath_13 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_13 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$ObjectSchema'.pattern]", (path ? &lpath_13 : NULL));

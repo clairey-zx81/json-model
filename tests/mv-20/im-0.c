@@ -16,7 +16,7 @@ const size_t check_model_map_size = 3;
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$a'
-    bool res = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000061);
+    bool res = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000061);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_a\" [.'$a']", path);
@@ -28,7 +28,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$b'
-    bool res = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000062);
+    bool res = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000062);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_b\" [.'$b']", path);
@@ -45,7 +45,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (rep) jm_report_add_entry(rep, "not an object [.]", path);
         return false;
     }
-    if (likely(json_object_size(val) == 0))
+    if (likely(jm_json_object_size(val) == 0))
         return true;
     else
     {

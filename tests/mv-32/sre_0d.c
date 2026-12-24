@@ -25,28 +25,28 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         if (unlikely(jm_str_eq_4(prop, 0x00347165)))
         {
-            res = json_is_string(pval) && jm_str_len(json_string_value(pval)) == 4;
+            res = json_is_string(pval) && jm_str_len(jm_json_string_value(pval)) == 4;
             if (unlikely(! res))
                 return false;
             continue;
         }
         else if (unlikely(jm_str_eq_4(prop, 0x0034656c)))
         {
-            res = json_is_string(pval) && jm_str_len(json_string_value(pval)) <= 4;
+            res = json_is_string(pval) && jm_str_len(jm_json_string_value(pval)) <= 4;
             if (unlikely(! res))
                 return false;
             continue;
         }
         else if (jm_str_eq_4(prop, 0x00346567))
         {
-            res = json_is_string(pval) && jm_str_len(json_string_value(pval)) >= 4;
+            res = json_is_string(pval) && jm_str_len(jm_json_string_value(pval)) >= 4;
             if (unlikely(! res))
                 return false;
             continue;
         }
         else if (likely(jm_str_eq_4(prop, 0x00353373)))
         {
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;

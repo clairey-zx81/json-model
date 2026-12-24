@@ -34,7 +34,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.5.t
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000074);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000074);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"t\" [.'|'.5.t]", (path ? &lpath_0 : NULL));
@@ -49,7 +49,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             must_count += 1;
             // .'|'.5.v
             // "/./s"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/./s\" [.'|'.5.v]", (path ? &lpath_0 : NULL));
@@ -95,7 +95,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.4.t
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000073);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000073);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"s\" [.'|'.4.t]", (path ? &lpath_1 : NULL));
@@ -155,7 +155,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.3.t
-            res = json_is_real(pval) && json_real_value(pval) == 0.0;
+            res = json_is_real(pval) && jm_json_real_value(pval) == 0.0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=0.0\" [.'|'.3.t]", (path ? &lpath_2 : NULL));
@@ -169,7 +169,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must v property
             must_count += 1;
             // .'|'.3.v
-            res = json_is_real(pval) && json_real_value(pval) >= 0.0;
+            res = json_is_real(pval) && jm_json_real_value(pval) >= 0.0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0.0 strict float [.'|'.3.v]", (path ? &lpath_2 : NULL));

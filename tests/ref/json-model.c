@@ -143,7 +143,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Url'
     // "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-    bool res = json_is_string(val) && _jm_re_0(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_0(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^((file|https?)://.+|\\\\./.*|\\\\.\\\\./.*|[^#]*#.*)$/\" [.'$Url']", path);
@@ -261,12 +261,12 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$Identifier'.'&'.0
         // "/^\\w(\\w|-)*$/"
-        res = _jm_re_2(json_string_value(val), path, rep);
+        res = _jm_re_2(jm_json_string_value(val), path, rep);
         if (likely(res))
         {
             // .'$Identifier'.'&'.1
             // "/[^A-Z0-9]/"
-            res = _jm_re_1(json_string_value(val), path, rep);
+            res = _jm_re_1(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[^A-Z0-9]/\" [.'$Identifier'.'&'.1]", path);
@@ -293,7 +293,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$ArrayComment'
     // "/^#/"
-    bool res = json_is_string(val) && jm_str_eq_1(json_string_value(val), 0x23);
+    bool res = json_is_string(val) && jm_str_eq_1(jm_json_string_value(val), 0x23);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^#/\" [.'$ArrayComment']", path);
@@ -403,13 +403,13 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$Ref'.'|'.0
         // "/^\\$($Identifier)$/X"
-        res = _jm_xre_1(json_string_value(val), path, rep);
+        res = _jm_xre_1(jm_json_string_value(val), path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\$($Identifier)$/X\" [.'$Ref'.'|'.0]", path);
             // .'$Ref'.'|'.1
             // "/^\\$($Url)$/X"
-            res = _jm_xre_0(json_string_value(val), path, rep);
+            res = _jm_xre_0(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\$($Url)$/X\" [.'$Ref'.'|'.1]", path);
@@ -442,7 +442,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$ValConst'
     // "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-    bool res = json_is_string(val) && _jm_re_4(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_4(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^=(null|true|false|[-+]?\\\\d+(\\\\.\\\\d+)?([Ee][-+]?\\\\d+)?)$/\" [.'$ValConst']", path);
@@ -462,7 +462,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$StrConst'
     // "/^[A-Za-z0-9_]/"
-    bool res = json_is_string(val) && _jm_re_5(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_5(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[A-Za-z0-9_]/\" [.'$StrConst']", path);
@@ -525,13 +525,13 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$Regex'.'|'.0
         // "/^/($EXREG)/[a-z]*X[a-z]*$/X"
-        res = _jm_xre_3(json_string_value(val), path, rep);
+        res = _jm_xre_3(jm_json_string_value(val), path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^/($EXREG)/[a-z]*X[a-z]*$/X\" [.'$Regex'.'|'.0]", path);
             // .'$Regex'.'|'.1
             // "/^/($REGEX)/[a-z]*$/X"
-            res = _jm_xre_2(json_string_value(val), path, rep);
+            res = _jm_xre_2(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^/($REGEX)/[a-z]*$/X\" [.'$Regex'.'|'.1]", path);
@@ -564,7 +564,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Name'
     // "/^\\..+$/"
-    bool res = json_is_string(val) && _jm_re_6(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_6(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\..+$/\" [.'$Name']", path);
@@ -687,7 +687,7 @@ static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Ref\" [.'$StrModel'.'|'.4]", path);
                         // .'$StrModel'.'|'.5
-                        res = json_is_string(val) && jm_str_eq_0(json_string_value(val));
+                        res = json_is_string(val) && jm_str_eq_0(jm_json_string_value(val));
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\" [.'$StrModel'.'|'.5]", path);
@@ -759,7 +759,7 @@ static bool json_model_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$Array'.0
@@ -917,7 +917,7 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_1_idx;
                 json_t *arr_1_item;
-                json_array_foreach(pval, arr_1_idx, arr_1_item)
+                jm_json_array_foreach(pval, arr_1_idx, arr_1_item)
                 {
                     jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, (path ? &lpath_2 : NULL), NULL };
                     // .'$Or'.'|'.0
@@ -980,7 +980,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_2_idx;
                 json_t *arr_2_item;
-                json_array_foreach(pval, arr_2_idx, arr_2_item)
+                jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                 {
                     jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_3 : NULL), NULL };
                     // .'$And'.'&'.0
@@ -1043,7 +1043,7 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
                     jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_4 : NULL), NULL };
                     // .'$Xor'.'^'.0
@@ -1106,7 +1106,7 @@ static bool json_model_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_4_idx;
                 json_t *arr_4_item;
-                json_array_foreach(pval, arr_4_idx, arr_4_item)
+                jm_json_array_foreach(pval, arr_4_idx, arr_4_item)
                 {
                     jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_5 : NULL), NULL };
                     // .'$Add'.'+'.0
@@ -1155,7 +1155,7 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$Prop'
     // .'$Prop'.'|'.0
     // "/^[?!]/"
-    bool res = json_is_string(val) && _jm_re_9(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_9(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[?!]/\" [.'$Prop'.'|'.0]", path);
@@ -1185,7 +1185,7 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Name\" [.'$Prop'.'|'.5]", path);
                             // .'$Prop'.'|'.6
-                            res = json_is_string(val) && jm_str_eq_0(json_string_value(val));
+                            res = json_is_string(val) && jm_str_eq_0(jm_json_string_value(val));
                             if (unlikely(! res))
                             {
                                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\" [.'$Prop'.'|'.6]", path);
@@ -1361,7 +1361,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_5_idx;
                 json_t *arr_5_item;
-                json_array_foreach(pval, arr_5_idx, arr_5_item)
+                jm_json_array_foreach(pval, arr_5_idx, arr_5_item)
                 {
                     jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_8 : NULL), NULL };
                     // .'$Element'.'|'.4.'+'.0
@@ -1439,7 +1439,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_6_idx;
                 json_t *arr_6_item;
-                json_array_foreach(pval, arr_6_idx, arr_6_item)
+                jm_json_array_foreach(pval, arr_6_idx, arr_6_item)
                 {
                     jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_9 : NULL), NULL };
                     // .'$Element'.'|'.3.'^'.0
@@ -1517,7 +1517,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_7_idx;
                 json_t *arr_7_item;
-                json_array_foreach(pval, arr_7_idx, arr_7_item)
+                jm_json_array_foreach(pval, arr_7_idx, arr_7_item)
                 {
                     jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_10 : NULL), NULL };
                     // .'$Element'.'|'.2.'&'.0
@@ -1595,7 +1595,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_8_idx;
                 json_t *arr_8_item;
-                json_array_foreach(pval, arr_8_idx, arr_8_item)
+                jm_json_array_foreach(pval, arr_8_idx, arr_8_item)
                 {
                     jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_11 : NULL), NULL };
                     // .'$Element'.'|'.1.'|'.0
@@ -2039,7 +2039,7 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = _jm_obj_7(val, path, rep);
     if (likely(res))
     {
-        int64_t ival_0 = json_object_size(val);
+        int64_t ival_0 = jm_json_object_size(val);
         res = ival_0 >= 1;
         if (unlikely(! res))
         {
@@ -2343,7 +2343,7 @@ static bool json_model_37(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle 1 key props
             // .'$Rename'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_20 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_20 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$Rename'.'$Name']", (path ? &lpath_20 : NULL));
@@ -2430,7 +2430,7 @@ static bool json_model_39(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_9_idx;
                     json_t *arr_9_item;
-                    json_array_foreach(pval, arr_9_idx, arr_9_item)
+                    jm_json_array_foreach(pval, arr_9_idx, arr_9_item)
                     {
                         jm_path_t arr_9_lpath = (jm_path_t) { NULL, arr_9_idx, (path ? &lpath_22 : NULL), NULL };
                         // .'$Import'.'<'.'|'.1.0
@@ -2586,7 +2586,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_10_idx;
                     json_t *arr_10_item;
-                    json_array_foreach(pval, arr_10_idx, arr_10_item)
+                    jm_json_array_foreach(pval, arr_10_idx, arr_10_item)
                     {
                         jm_path_t arr_10_lpath = (jm_path_t) { NULL, arr_10_idx, (path ? &lpath_25 : NULL), NULL };
                         // .'$RootOnly'.'%'.'<'.'|'.1.0
@@ -2620,7 +2620,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle 1 key props
             // .'$RootOnly'.'%'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_25 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_25 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$RootOnly'.'%'.'$Name']", (path ? &lpath_25 : NULL));
@@ -2833,7 +2833,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_11_idx;
                     json_t *arr_11_item;
-                    json_array_foreach(pval, arr_11_idx, arr_11_item)
+                    jm_json_array_foreach(pval, arr_11_idx, arr_11_item)
                     {
                         jm_path_t arr_11_lpath = (jm_path_t) { NULL, arr_11_idx, (path ? &lpath_28 : NULL), NULL };
                         // .'$Root'.'|'.5.'%'.'<'.'|'.1.0
@@ -2867,7 +2867,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle 1 key props
             // .'$Root'.'|'.5.'%'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_28 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_28 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$Root'.'|'.5.'%'.'$Name']", (path ? &lpath_28 : NULL));
@@ -3105,7 +3105,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_13_idx;
                     json_t *arr_13_item;
-                    json_array_foreach(pval, arr_13_idx, arr_13_item)
+                    jm_json_array_foreach(pval, arr_13_idx, arr_13_item)
                     {
                         jm_path_t arr_13_lpath = (jm_path_t) { NULL, arr_13_idx, (path ? &lpath_31 : NULL), NULL };
                         // .'$Root'.'|'.4.'%'.'<'.'|'.1.0
@@ -3139,7 +3139,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle 1 key props
             // .'$Root'.'|'.4.'%'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_31 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_31 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$Root'.'|'.4.'%'.'$Name']", (path ? &lpath_31 : NULL));
@@ -3191,7 +3191,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_12_idx;
                 json_t *arr_12_item;
-                json_array_foreach(pval, arr_12_idx, arr_12_item)
+                jm_json_array_foreach(pval, arr_12_idx, arr_12_item)
                 {
                     jm_path_t arr_12_lpath = (jm_path_t) { NULL, arr_12_idx, (path ? &lpath_29 : NULL), NULL };
                     // .'$Root'.'|'.4.'+'.0
@@ -3408,7 +3408,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_15_idx;
                     json_t *arr_15_item;
-                    json_array_foreach(pval, arr_15_idx, arr_15_item)
+                    jm_json_array_foreach(pval, arr_15_idx, arr_15_item)
                     {
                         jm_path_t arr_15_lpath = (jm_path_t) { NULL, arr_15_idx, (path ? &lpath_34 : NULL), NULL };
                         // .'$Root'.'|'.3.'%'.'<'.'|'.1.0
@@ -3442,7 +3442,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle 1 key props
             // .'$Root'.'|'.3.'%'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_34 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_34 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$Root'.'|'.3.'%'.'$Name']", (path ? &lpath_34 : NULL));
@@ -3494,7 +3494,7 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_14_idx;
                 json_t *arr_14_item;
-                json_array_foreach(pval, arr_14_idx, arr_14_item)
+                jm_json_array_foreach(pval, arr_14_idx, arr_14_item)
                 {
                     jm_path_t arr_14_lpath = (jm_path_t) { NULL, arr_14_idx, (path ? &lpath_32 : NULL), NULL };
                     // .'$Root'.'|'.3.'^'.0
@@ -3711,7 +3711,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_17_idx;
                     json_t *arr_17_item;
-                    json_array_foreach(pval, arr_17_idx, arr_17_item)
+                    jm_json_array_foreach(pval, arr_17_idx, arr_17_item)
                     {
                         jm_path_t arr_17_lpath = (jm_path_t) { NULL, arr_17_idx, (path ? &lpath_37 : NULL), NULL };
                         // .'$Root'.'|'.2.'%'.'<'.'|'.1.0
@@ -3745,7 +3745,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle 1 key props
             // .'$Root'.'|'.2.'%'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_37 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_37 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$Root'.'|'.2.'%'.'$Name']", (path ? &lpath_37 : NULL));
@@ -3797,7 +3797,7 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_16_idx;
                 json_t *arr_16_item;
-                json_array_foreach(pval, arr_16_idx, arr_16_item)
+                jm_json_array_foreach(pval, arr_16_idx, arr_16_item)
                 {
                     jm_path_t arr_16_lpath = (jm_path_t) { NULL, arr_16_idx, (path ? &lpath_35 : NULL), NULL };
                     // .'$Root'.'|'.2.'&'.0
@@ -4014,7 +4014,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_19_idx;
                     json_t *arr_19_item;
-                    json_array_foreach(pval, arr_19_idx, arr_19_item)
+                    jm_json_array_foreach(pval, arr_19_idx, arr_19_item)
                     {
                         jm_path_t arr_19_lpath = (jm_path_t) { NULL, arr_19_idx, (path ? &lpath_40 : NULL), NULL };
                         // .'$Root'.'|'.1.'%'.'<'.'|'.1.0
@@ -4048,7 +4048,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle 1 key props
             // .'$Root'.'|'.1.'%'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_40 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_40 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$Root'.'|'.1.'%'.'$Name']", (path ? &lpath_40 : NULL));
@@ -4100,7 +4100,7 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_18_idx;
                 json_t *arr_18_item;
-                json_array_foreach(pval, arr_18_idx, arr_18_item)
+                jm_json_array_foreach(pval, arr_18_idx, arr_18_item)
                 {
                     jm_path_t arr_18_lpath = (jm_path_t) { NULL, arr_18_idx, (path ? &lpath_38 : NULL), NULL };
                     // .'$Root'.'|'.1.'|'.0
@@ -4317,7 +4317,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_20_idx;
                     json_t *arr_20_item;
-                    json_array_foreach(pval, arr_20_idx, arr_20_item)
+                    jm_json_array_foreach(pval, arr_20_idx, arr_20_item)
                     {
                         jm_path_t arr_20_lpath = (jm_path_t) { NULL, arr_20_idx, (path ? &lpath_43 : NULL), NULL };
                         // .'$Root'.'|'.0.'%'.'<'.'|'.1.0
@@ -4351,7 +4351,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle 1 key props
             // .'$Root'.'|'.0.'%'.'$Name'
             // "/^([#|&^+/*@~=$%]|[<>!]=?)$/"
-            res = json_is_string(pval) && _jm_re_10(json_string_value(pval), (path ? &lpath_43 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_10(jm_json_string_value(pval), (path ? &lpath_43 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^([#|&^+/*@~=$%]|[<>!]=?)$/\" [.'$Root'.'|'.0.'%'.'$Name']", (path ? &lpath_43 : NULL));

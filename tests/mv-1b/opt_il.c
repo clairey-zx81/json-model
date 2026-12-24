@@ -16,7 +16,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // JSON_MODEL_LOOSE_INT
     // .
     // .'@'
-    bool res = (json_is_integer(val) || (json_is_real(val) && json_real_value(val) == ((int64_t) json_real_value(val))));
+    bool res = (json_is_integer(val) || (json_is_real(val) && jm_json_real_value(val) == ((int64_t) jm_json_real_value(val))));
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "not a -1 loose int [.'@']", path);

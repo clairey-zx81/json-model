@@ -29,7 +29,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (unlikely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
         {
             must_count += 1;
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -37,7 +37,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         else if (likely(jm_str_eq_6(prop, 0x0000006874726962LL)))
         {
             must_count += 1;
-            res = jm_is_valid_date(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_valid_date(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -49,9 +49,9 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_0_idx;
                 json_t *arr_0_item;
-                json_array_foreach(pval, arr_0_idx, arr_0_item)
+                jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                 {
-                    res = json_is_string(arr_0_item) && _jm_re_0(json_string_value(arr_0_item), NULL, NULL);
+                    res = json_is_string(arr_0_item) && _jm_re_0(jm_json_string_value(arr_0_item), NULL, NULL);
                     if (unlikely(! res))
                         break;
                 }

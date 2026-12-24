@@ -53,21 +53,21 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         if (unlikely(jm_str_eq_2(prop, 0x0000006c)))
         {
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
         }
         else if (jm_str_eq_2(prop, 0x00000075))
         {
-            res = json_is_string(pval) && _jm_re_1(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
         }
         else if (likely(jm_str_eq_2(prop, 0x00000069)))
         {
-            res = json_is_string(pval) && _jm_re_2(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && _jm_re_2(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;

@@ -34,7 +34,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$Qq'.0
@@ -97,17 +97,17 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may t property
             // .o.t
-            res = json_is_array(pval) && json_array_size(pval) == 2;
+            res = json_is_array(pval) && jm_json_array_size(pval) == 2;
             if (likely(res))
             {
                 jm_path_t lpath_2 = (jm_path_t) { NULL, 0, (path ? &lpath_1 : NULL), NULL };
                 // .o.t.0
-                res = json_is_boolean(json_array_get(pval, 0));
+                res = json_is_boolean(jm_json_array_get(pval, 0));
                 if (likely(res))
                 {
                     lpath_2 = (jm_path_t) { NULL, 1, (path ? &lpath_1 : NULL), NULL };
                     // .o.t.1
-                    res = json_is_integer(json_array_get(pval, 1)) && json_integer_value(json_array_get(pval, 1)) >= 0;
+                    res = json_is_integer(jm_json_array_get(pval, 1)) && json_integer_value(jm_json_array_get(pval, 1)) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.o.t.1]", ((path ? &lpath_1 : NULL) ? &lpath_2 : NULL));

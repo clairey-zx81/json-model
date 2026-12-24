@@ -246,7 +246,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$openapi#OpenAPI'.openapi
             // "/^3\\.1\\.\\d+(-.+)?$/"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^3\\\\.1\\\\.\\\\d+(-.+)?$/\" [.'$openapi#OpenAPI'.openapi]", (path ? &lpath_0 : NULL));
@@ -315,7 +315,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may jsonModelVersion property
                 // .'$openapi#OpenAPI'.jsonModelVersion
-                res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OpenAPI'.jsonModelVersion]", (path ? &lpath_0 : NULL));
@@ -336,7 +336,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_0_idx;
                     json_t *arr_0_item;
-                    json_array_foreach(pval, arr_0_idx, arr_0_item)
+                    jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                     {
                         jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, (path ? &lpath_0 : NULL), NULL };
                         // .'$openapi#OpenAPI'.servers.0
@@ -378,7 +378,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_1_idx;
                     json_t *arr_1_item;
-                    json_array_foreach(pval, arr_1_idx, arr_1_item)
+                    jm_json_array_foreach(pval, arr_1_idx, arr_1_item)
                     {
                         jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, (path ? &lpath_0 : NULL), NULL };
                         // .'$openapi#OpenAPI'.security.0
@@ -407,7 +407,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_2_idx;
                     json_t *arr_2_item;
-                    json_array_foreach(pval, arr_2_idx, arr_2_item)
+                    jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                     {
                         jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_0 : NULL), NULL };
                         // .'$openapi#OpenAPI'.tags.0
@@ -625,7 +625,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may url property
             // .'$openapi#Contact'.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#Contact'.url]", (path ? &lpath_3 : NULL));
@@ -745,7 +745,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must url property
             must_count += 1;
             // .'$openapi#License'.'|'.1.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_5 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_5 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#License'.'|'.1.url]", (path ? &lpath_5 : NULL));
@@ -937,7 +937,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must url property
             must_count += 1;
             // .'$openapi#Server'.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_7 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_7 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#Server'.url]", (path ? &lpath_7 : NULL));
@@ -1035,7 +1035,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
                     jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_9 : NULL), NULL };
                     // .'$openapi#ServerVariable'.enum.0
@@ -1783,7 +1783,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_4_idx;
                     json_t *arr_4_item;
-                    json_array_foreach(pval, arr_4_idx, arr_4_item)
+                    jm_json_array_foreach(pval, arr_4_idx, arr_4_item)
                     {
                         jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_22 : NULL), NULL };
                         // .'$openapi#PathItem'.parameters.0
@@ -1825,7 +1825,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may $ref property
                 // .'$openapi#PathItem'.'$ref'
-                res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_22 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.'$openapi#PathItem'.'$ref']", (path ? &lpath_22 : NULL));
@@ -1908,7 +1908,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_5_idx;
                     json_t *arr_5_item;
-                    json_array_foreach(pval, arr_5_idx, arr_5_item)
+                    jm_json_array_foreach(pval, arr_5_idx, arr_5_item)
                     {
                         jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_22 : NULL), NULL };
                         // .'$openapi#PathItem'.servers.0
@@ -2049,7 +2049,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_6_idx;
                     json_t *arr_6_item;
-                    json_array_foreach(pval, arr_6_idx, arr_6_item)
+                    jm_json_array_foreach(pval, arr_6_idx, arr_6_item)
                     {
                         jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.parameters.0
@@ -2122,7 +2122,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_7_idx;
                     json_t *arr_7_item;
-                    json_array_foreach(pval, arr_7_idx, arr_7_item)
+                    jm_json_array_foreach(pval, arr_7_idx, arr_7_item)
                     {
                         jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.tags.0
@@ -2205,7 +2205,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_8_idx;
                     json_t *arr_8_item;
-                    json_array_foreach(pval, arr_8_idx, arr_8_item)
+                    jm_json_array_foreach(pval, arr_8_idx, arr_8_item)
                     {
                         jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.security.0
@@ -2234,7 +2234,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_9_idx;
                     json_t *arr_9_item;
-                    json_array_foreach(pval, arr_9_idx, arr_9_item)
+                    jm_json_array_foreach(pval, arr_9_idx, arr_9_item)
                     {
                         jm_path_t arr_9_lpath = (jm_path_t) { NULL, arr_9_idx, (path ? &lpath_23 : NULL), NULL };
                         // .'$openapi#Operation'.servers.0
@@ -2289,7 +2289,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must url property
             must_count += 1;
             // .'$openapi#ExternalDocumentation'.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_25 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_25 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#ExternalDocumentation'.url]", (path ? &lpath_25 : NULL));
@@ -4347,7 +4347,7 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must type property
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.0.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000079654b697061LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000079654b697061LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? &lpath_52 : NULL));
@@ -4448,7 +4448,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must type property
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.1.type
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000070747468LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x0000000070747468LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? &lpath_53 : NULL));
@@ -4463,7 +4463,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.1.scheme
             // "/bearer/i"
-            res = json_is_string(pval) && _jm_re_3(json_string_value(pval), (path ? &lpath_53 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_3(jm_json_string_value(pval), (path ? &lpath_53 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? &lpath_53 : NULL));
@@ -4539,7 +4539,7 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must type property
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.2.type
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000070747468LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x0000000070747468LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? &lpath_54 : NULL));
@@ -4616,7 +4616,7 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must type property
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.3.type
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000032687475616fLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000032687475616fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? &lpath_55 : NULL));
@@ -4694,7 +4694,7 @@ static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *r
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.4.type
             const char *sval_0;
-            res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x6f4364496e65706fLL) && jm_str_eq_6(sval_0 + 8, 0x0000007463656e6eLL));
+            res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x6f4364496e65706fLL) && jm_str_eq_6(sval_0 + 8, 0x0000007463656e6eLL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? &lpath_56 : NULL));
@@ -4708,7 +4708,7 @@ static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must openIdConnectUrl property
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_56 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_56 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.4.openIdConnectUrl]", (path ? &lpath_56 : NULL));
@@ -4972,7 +4972,7 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must authorizationUrl property
             must_count += 1;
             // .'$openapi#OAuthFlow'.authorizationUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_59 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_59 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.authorizationUrl]", (path ? &lpath_59 : NULL));
@@ -4986,7 +4986,7 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must tokenUrl property
             must_count += 1;
             // .'$openapi#OAuthFlow'.tokenUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_59 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_59 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.tokenUrl]", (path ? &lpath_59 : NULL));
@@ -5013,7 +5013,7 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may refreshUrl property
             // .'$openapi#OAuthFlow'.refreshUrl
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_59 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_59 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$openapi#OAuthFlow'.refreshUrl]", (path ? &lpath_59 : NULL));
@@ -5076,7 +5076,7 @@ static bool json_model_45(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             size_t arr_10_idx;
             json_t *arr_10_item;
-            json_array_foreach(pval, arr_10_idx, arr_10_item)
+            jm_json_array_foreach(pval, arr_10_idx, arr_10_item)
             {
                 jm_path_t arr_10_lpath = (jm_path_t) { NULL, arr_10_idx, (path ? &lpath_61 : NULL), NULL };
                 // .'$openapi#SecurityRequirement'.''.0
@@ -5151,7 +5151,7 @@ static bool json_model_84(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_11_idx;
         json_t *arr_11_item;
-        json_array_foreach(val, arr_11_idx, arr_11_item)
+        jm_json_array_foreach(val, arr_11_idx, arr_11_item)
         {
             jm_path_t arr_11_lpath = (jm_path_t) { NULL, arr_11_idx, path, NULL };
             // .'$openapi#model#Array'.0
@@ -5202,7 +5202,7 @@ static bool json_model_70(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#ArrayComment'
     // "/^#/"
-    bool res = json_is_string(val) && jm_str_eq_1(json_string_value(val), 0x23);
+    bool res = json_is_string(val) && jm_str_eq_1(jm_json_string_value(val), 0x23);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^#/\" [.'$openapi#model#ArrayComment']", path);
@@ -5284,7 +5284,7 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_12_idx;
                 json_t *arr_12_item;
-                json_array_foreach(pval, arr_12_idx, arr_12_item)
+                jm_json_array_foreach(pval, arr_12_idx, arr_12_item)
                 {
                     jm_path_t arr_12_lpath = (jm_path_t) { NULL, arr_12_idx, (path ? &lpath_63 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.4.'+'.0
@@ -5362,7 +5362,7 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_13_idx;
                 json_t *arr_13_item;
-                json_array_foreach(pval, arr_13_idx, arr_13_item)
+                jm_json_array_foreach(pval, arr_13_idx, arr_13_item)
                 {
                     jm_path_t arr_13_lpath = (jm_path_t) { NULL, arr_13_idx, (path ? &lpath_64 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.3.'^'.0
@@ -5440,7 +5440,7 @@ static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_14_idx;
                 json_t *arr_14_item;
-                json_array_foreach(pval, arr_14_idx, arr_14_item)
+                jm_json_array_foreach(pval, arr_14_idx, arr_14_item)
                 {
                     jm_path_t arr_14_lpath = (jm_path_t) { NULL, arr_14_idx, (path ? &lpath_65 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.2.'&'.0
@@ -5518,7 +5518,7 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_15_idx;
                 json_t *arr_15_item;
-                json_array_foreach(pval, arr_15_idx, arr_15_item)
+                jm_json_array_foreach(pval, arr_15_idx, arr_15_item)
                 {
                     jm_path_t arr_15_lpath = (jm_path_t) { NULL, arr_15_idx, (path ? &lpath_66 : NULL), NULL };
                     // .'$openapi#model#Element'.'|'.1.'|'.0
@@ -5825,7 +5825,7 @@ static bool json_model_91(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$openapi#model#Prop'
     // .'$openapi#model#Prop'.'|'.0
     // "/^[?!]/"
-    bool res = json_is_string(val) && _jm_re_7(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_7(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[?!]/\" [.'$openapi#model#Prop'.'|'.0]", path);
@@ -5855,7 +5855,7 @@ static bool json_model_91(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Name\" [.'$openapi#model#Prop'.'|'.5]", path);
                             // .'$openapi#model#Prop'.'|'.6
-                            res = json_is_string(val) && jm_str_eq_0(json_string_value(val));
+                            res = json_is_string(val) && jm_str_eq_0(jm_json_string_value(val));
                             if (unlikely(! res))
                             {
                                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\" [.'$openapi#model#Prop'.'|'.6]", path);
@@ -5971,13 +5971,13 @@ static bool json_model_72(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$openapi#model#Ref'.'|'.0
         // "/^\\$($Identifier)$/X"
-        res = _jm_xre_1(json_string_value(val), path, rep);
+        res = _jm_xre_1(jm_json_string_value(val), path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\$($Identifier)$/X\" [.'$openapi#model#Ref'.'|'.0]", path);
             // .'$openapi#model#Ref'.'|'.1
             // "/^\\$($Url)$/X"
-            res = _jm_xre_0(json_string_value(val), path, rep);
+            res = _jm_xre_0(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\$($Url)$/X\" [.'$openapi#model#Ref'.'|'.1]", path);
@@ -6010,7 +6010,7 @@ static bool json_model_66(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#Url'
     // "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-    bool res = json_is_string(val) && _jm_re_8(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_8(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^((file|https?)://.+|\\\\./.*|\\\\.\\\\./.*|[^#]*#.*)$/\" [.'$openapi#model#Url']", path);
@@ -6039,12 +6039,12 @@ static bool json_model_69(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$openapi#model#Identifier'.'&'.0
         // "/^\\w(\\w|-)*$/"
-        res = _jm_re_10(json_string_value(val), path, rep);
+        res = _jm_re_10(jm_json_string_value(val), path, rep);
         if (likely(res))
         {
             // .'$openapi#model#Identifier'.'&'.1
             // "/[^A-Z0-9]/"
-            res = _jm_re_9(json_string_value(val), path, rep);
+            res = _jm_re_9(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[^A-Z0-9]/\" [.'$openapi#model#Identifier'.'&'.1]", path);
@@ -6078,7 +6078,7 @@ static bool json_model_74(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#StrConst'
     // "/^[A-Za-z0-9_]/"
-    bool res = json_is_string(val) && _jm_re_11(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_11(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[A-Za-z0-9_]/\" [.'$openapi#model#StrConst']", path);
@@ -6141,13 +6141,13 @@ static bool json_model_75(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$openapi#model#Regex'.'|'.0
         // "/^/($EXREG)/[a-z]*X[a-z]*$/X"
-        res = _jm_xre_3(json_string_value(val), path, rep);
+        res = _jm_xre_3(jm_json_string_value(val), path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^/($EXREG)/[a-z]*X[a-z]*$/X\" [.'$openapi#model#Regex'.'|'.0]", path);
             // .'$openapi#model#Regex'.'|'.1
             // "/^/($REGEX)/[a-z]*$/X"
-            res = _jm_xre_2(json_string_value(val), path, rep);
+            res = _jm_xre_2(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^/($REGEX)/[a-z]*$/X\" [.'$openapi#model#Regex'.'|'.1]", path);
@@ -6180,7 +6180,7 @@ static bool json_model_76(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#Name'
     // "/^\\..+$/"
-    bool res = json_is_string(val) && _jm_re_12(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_12(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\..+$/\" [.'$openapi#model#Name']", path);
@@ -6264,7 +6264,7 @@ static bool json_model_80(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Ref\" [.'$openapi#model#StrModel'.'|'.4]", path);
                         // .'$openapi#model#StrModel'.'|'.5
-                        res = json_is_string(val) && jm_str_eq_0(json_string_value(val));
+                        res = json_is_string(val) && jm_str_eq_0(jm_json_string_value(val));
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\" [.'$openapi#model#StrModel'.'|'.5]", path);
@@ -6346,7 +6346,7 @@ static bool json_model_73(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#ValConst'
     // "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-    bool res = json_is_string(val) && _jm_re_13(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_13(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^=(null|true|false|[-+]?\\\\d+(\\\\.\\\\d+)?([Ee][-+]?\\\\d+)?)$/\" [.'$openapi#model#ValConst']", path);

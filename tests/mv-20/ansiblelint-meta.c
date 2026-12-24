@@ -219,7 +219,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$AIXPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00584941);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00584941);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_AIX\" [.'$AIXPlatformModel'.name]", (path ? &lpath_0 : NULL));
@@ -237,7 +237,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_0_idx;
                 json_t *arr_0_item;
-                json_array_foreach(pval, arr_0_idx, arr_0_item)
+                jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                 {
                     jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, (path ? &lpath_0 : NULL), NULL };
                     // .'$AIXPlatformModel'.versions.0
@@ -282,7 +282,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$AlpinePlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000656e69706c41LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000656e69706c41LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Alpine\" [.'$AlpinePlatformModel'.name]", (path ? &lpath_1 : NULL));
@@ -300,11 +300,11 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_1_idx;
                 json_t *arr_1_item;
-                json_array_foreach(pval, arr_1_idx, arr_1_item)
+                jm_json_array_foreach(pval, arr_1_idx, arr_1_item)
                 {
                     jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, (path ? &lpath_1 : NULL), NULL };
                     // .'$AlpinePlatformModel'.versions.0
-                    res = json_is_string(arr_1_item) && jm_str_eq_4(json_string_value(arr_1_item), 0x006c6c61);
+                    res = json_is_string(arr_1_item) && jm_str_eq_4(jm_json_string_value(arr_1_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$AlpinePlatformModel'.versions.0]", ((path ? &lpath_1 : NULL) ? &arr_1_lpath : NULL));
@@ -356,7 +356,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$AmazonLinuxPlatformModel'.name
             const char *sval_0;
-            res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x4c206e6f7a616d41LL) && jm_str_eq_5(sval_0 + 8, 0x0000000078756e69LL));
+            res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x4c206e6f7a616d41LL) && jm_str_eq_5(sval_0 + 8, 0x0000000078756e69LL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Amazon Linux\" [.'$AmazonLinuxPlatformModel'.name]", (path ? &lpath_2 : NULL));
@@ -374,7 +374,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_2_idx;
                 json_t *arr_2_item;
-                json_array_foreach(pval, arr_2_idx, arr_2_item)
+                jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                 {
                     jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_2 : NULL), NULL };
                     // .'$AmazonLinuxPlatformModel'.versions.0
@@ -439,7 +439,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$AmazonPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006e6f7a616d41LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006e6f7a616d41LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Amazon\" [.'$AmazonPlatformModel'.name]", (path ? &lpath_3 : NULL));
@@ -457,7 +457,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
                     jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_3 : NULL), NULL };
                     // .'$AmazonPlatformModel'.versions.0
@@ -503,7 +503,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$ArchLinuxPlatformModel'.name
             const char *sval_1;
-            res = json_is_string(pval) && ((sval_1 = json_string_value(pval)), jm_str_eq_8(sval_1, 0x756e694c68637241LL) && jm_str_eq_2(sval_1 + 8, 0x00000078));
+            res = json_is_string(pval) && ((sval_1 = jm_json_string_value(pval)), jm_str_eq_8(sval_1, 0x756e694c68637241LL) && jm_str_eq_2(sval_1 + 8, 0x00000078));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_ArchLinux\" [.'$ArchLinuxPlatformModel'.name]", (path ? &lpath_4 : NULL));
@@ -521,11 +521,11 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_4_idx;
                 json_t *arr_4_item;
-                json_array_foreach(pval, arr_4_idx, arr_4_item)
+                jm_json_array_foreach(pval, arr_4_idx, arr_4_item)
                 {
                     jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_4 : NULL), NULL };
                     // .'$ArchLinuxPlatformModel'.versions.0
-                    res = json_is_string(arr_4_item) && jm_str_eq_4(json_string_value(arr_4_item), 0x006c6c61);
+                    res = json_is_string(arr_4_item) && jm_str_eq_4(jm_json_string_value(arr_4_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$ArchLinuxPlatformModel'.versions.0]", ((path ? &lpath_4 : NULL) ? &arr_4_lpath : NULL));
@@ -578,7 +578,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$AstraLinuxPlatformModel'.name
             const char *sval_2;
-            res = json_is_string(pval) && ((sval_2 = json_string_value(pval)), jm_str_eq_8(sval_2, 0x694c206172747341LL) && jm_str_eq_4(sval_2 + 8, 0x0078756e));
+            res = json_is_string(pval) && ((sval_2 = jm_json_string_value(pval)), jm_str_eq_8(sval_2, 0x694c206172747341LL) && jm_str_eq_4(sval_2 + 8, 0x0078756e));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Astra Linux\" [.'$AstraLinuxPlatformModel'.name]", (path ? &lpath_5 : NULL));
@@ -596,7 +596,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_5_idx;
                 json_t *arr_5_item;
-                json_array_foreach(pval, arr_5_idx, arr_5_item)
+                jm_json_array_foreach(pval, arr_5_idx, arr_5_item)
                 {
                     jm_path_t arr_5_lpath = (jm_path_t) { NULL, arr_5_idx, (path ? &lpath_5 : NULL), NULL };
                     // .'$AstraLinuxPlatformModel'.versions.0
@@ -642,7 +642,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$ClearLinuxPlatformModel'.name
             const char *sval_3;
-            res = json_is_string(pval) && ((sval_3 = json_string_value(pval)), jm_str_eq_8(sval_3, 0x6e694c7261656c43LL) && jm_str_eq_3(sval_3 + 8, 0x00007875));
+            res = json_is_string(pval) && ((sval_3 = jm_json_string_value(pval)), jm_str_eq_8(sval_3, 0x6e694c7261656c43LL) && jm_str_eq_3(sval_3 + 8, 0x00007875));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_ClearLinux\" [.'$ClearLinuxPlatformModel'.name]", (path ? &lpath_6 : NULL));
@@ -660,11 +660,11 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_6_idx;
                 json_t *arr_6_item;
-                json_array_foreach(pval, arr_6_idx, arr_6_item)
+                jm_json_array_foreach(pval, arr_6_idx, arr_6_item)
                 {
                     jm_path_t arr_6_lpath = (jm_path_t) { NULL, arr_6_idx, (path ? &lpath_6 : NULL), NULL };
                     // .'$ClearLinuxPlatformModel'.versions.0
-                    res = json_is_string(arr_6_item) && jm_str_eq_4(json_string_value(arr_6_item), 0x006c6c61);
+                    res = json_is_string(arr_6_item) && jm_str_eq_4(jm_json_string_value(arr_6_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$ClearLinuxPlatformModel'.versions.0]", ((path ? &lpath_6 : NULL) ? &arr_6_lpath : NULL));
@@ -719,7 +719,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$CumulusPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0073756c756d7543LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0073756c756d7543LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Cumulus\" [.'$CumulusPlatformModel'.name]", (path ? &lpath_7 : NULL));
@@ -737,7 +737,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_7_idx;
                 json_t *arr_7_item;
-                json_array_foreach(pval, arr_7_idx, arr_7_item)
+                jm_json_array_foreach(pval, arr_7_idx, arr_7_item)
                 {
                     jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_7 : NULL), NULL };
                     // .'$CumulusPlatformModel'.versions.0
@@ -800,7 +800,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$DebianPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006e6169626544LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006e6169626544LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Debian\" [.'$DebianPlatformModel'.name]", (path ? &lpath_8 : NULL));
@@ -818,7 +818,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_8_idx;
                 json_t *arr_8_item;
-                json_array_foreach(pval, arr_8_idx, arr_8_item)
+                jm_json_array_foreach(pval, arr_8_idx, arr_8_item)
                 {
                     jm_path_t arr_8_lpath = (jm_path_t) { NULL, arr_8_idx, (path ? &lpath_8 : NULL), NULL };
                     // .'$DebianPlatformModel'.versions.0
@@ -873,7 +873,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$DellOSPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000534f6c6c6544LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000534f6c6c6544LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_DellOS\" [.'$DellOSPlatformModel'.name]", (path ? &lpath_9 : NULL));
@@ -891,7 +891,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_9_idx;
                 json_t *arr_9_item;
-                json_array_foreach(pval, arr_9_idx, arr_9_item)
+                jm_json_array_foreach(pval, arr_9_idx, arr_9_item)
                 {
                     jm_path_t arr_9_lpath = (jm_path_t) { NULL, arr_9_idx, (path ? &lpath_9 : NULL), NULL };
                     // .'$DellOSPlatformModel'.versions.0
@@ -948,7 +948,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$DevuanPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006e6175766544LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006e6175766544LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Devuan\" [.'$DevuanPlatformModel'.name]", (path ? &lpath_10 : NULL));
@@ -966,7 +966,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_10_idx;
                 json_t *arr_10_item;
-                json_array_foreach(pval, arr_10_idx, arr_10_item)
+                jm_json_array_foreach(pval, arr_10_idx, arr_10_item)
                 {
                     jm_path_t arr_10_lpath = (jm_path_t) { NULL, arr_10_idx, (path ? &lpath_10 : NULL), NULL };
                     // .'$DevuanPlatformModel'.versions.0
@@ -1026,7 +1026,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$DragonFlyBSDPlatformModel'.name
             const char *sval_4;
-            res = json_is_string(pval) && ((sval_4 = json_string_value(pval)), jm_str_eq_8(sval_4, 0x6c466e6f67617244LL) && jm_str_eq_5(sval_4 + 8, 0x0000000044534279LL));
+            res = json_is_string(pval) && ((sval_4 = jm_json_string_value(pval)), jm_str_eq_8(sval_4, 0x6c466e6f67617244LL) && jm_str_eq_5(sval_4 + 8, 0x0000000044534279LL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_DragonFlyBSD\" [.'$DragonFlyBSDPlatformModel'.name]", (path ? &lpath_11 : NULL));
@@ -1044,7 +1044,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_11_idx;
                 json_t *arr_11_item;
-                json_array_foreach(pval, arr_11_idx, arr_11_item)
+                jm_json_array_foreach(pval, arr_11_idx, arr_11_item)
                 {
                     jm_path_t arr_11_lpath = (jm_path_t) { NULL, arr_11_idx, (path ? &lpath_11 : NULL), NULL };
                     // .'$DragonFlyBSDPlatformModel'.versions.0
@@ -1102,7 +1102,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$ELPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x00004c45);
+            res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x00004c45);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_EL\" [.'$ELPlatformModel'.name]", (path ? &lpath_12 : NULL));
@@ -1120,7 +1120,7 @@ static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_12_idx;
                 json_t *arr_12_item;
-                json_array_foreach(pval, arr_12_idx, arr_12_item)
+                jm_json_array_foreach(pval, arr_12_idx, arr_12_item)
                 {
                     jm_path_t arr_12_lpath = (jm_path_t) { NULL, arr_12_idx, (path ? &lpath_12 : NULL), NULL };
                     // .'$ELPlatformModel'.versions.0
@@ -1199,7 +1199,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$FedoraPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000061726f646546LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000061726f646546LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Fedora\" [.'$FedoraPlatformModel'.name]", (path ? &lpath_13 : NULL));
@@ -1217,7 +1217,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_13_idx;
                 json_t *arr_13_item;
-                json_array_foreach(pval, arr_13_idx, arr_13_item)
+                jm_json_array_foreach(pval, arr_13_idx, arr_13_item)
                 {
                     jm_path_t arr_13_lpath = (jm_path_t) { NULL, arr_13_idx, (path ? &lpath_13 : NULL), NULL };
                     // .'$FedoraPlatformModel'.versions.0
@@ -1295,7 +1295,7 @@ static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$FreeBSDPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0044534265657246LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0044534265657246LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_FreeBSD\" [.'$FreeBSDPlatformModel'.name]", (path ? &lpath_14 : NULL));
@@ -1313,7 +1313,7 @@ static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_14_idx;
                 json_t *arr_14_item;
-                json_array_foreach(pval, arr_14_idx, arr_14_item)
+                jm_json_array_foreach(pval, arr_14_idx, arr_14_item)
                 {
                     jm_path_t arr_14_lpath = (jm_path_t) { NULL, arr_14_idx, (path ? &lpath_14 : NULL), NULL };
                     // .'$FreeBSDPlatformModel'.versions.0
@@ -1359,7 +1359,7 @@ static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$GenericBSDPlatformModel'.name
             const char *sval_5;
-            res = json_is_string(pval) && ((sval_5 = json_string_value(pval)), jm_str_eq_8(sval_5, 0x42636972656e6547LL) && jm_str_eq_3(sval_5 + 8, 0x00004453));
+            res = json_is_string(pval) && ((sval_5 = jm_json_string_value(pval)), jm_str_eq_8(sval_5, 0x42636972656e6547LL) && jm_str_eq_3(sval_5 + 8, 0x00004453));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_GenericBSD\" [.'$GenericBSDPlatformModel'.name]", (path ? &lpath_15 : NULL));
@@ -1377,11 +1377,11 @@ static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_15_idx;
                 json_t *arr_15_item;
-                json_array_foreach(pval, arr_15_idx, arr_15_item)
+                jm_json_array_foreach(pval, arr_15_idx, arr_15_item)
                 {
                     jm_path_t arr_15_lpath = (jm_path_t) { NULL, arr_15_idx, (path ? &lpath_15 : NULL), NULL };
                     // .'$GenericBSDPlatformModel'.versions.0
-                    res = json_is_string(arr_15_item) && jm_str_eq_4(json_string_value(arr_15_item), 0x006c6c61);
+                    res = json_is_string(arr_15_item) && jm_str_eq_4(jm_json_string_value(arr_15_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$GenericBSDPlatformModel'.versions.0]", ((path ? &lpath_15 : NULL) ? &arr_15_lpath : NULL));
@@ -1423,7 +1423,7 @@ static bool json_model_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$GenericLinuxPlatformModel'.name
             const char *sval_6;
-            res = json_is_string(pval) && ((sval_6 = json_string_value(pval)), jm_str_eq_8(sval_6, 0x4c636972656e6547LL) && jm_str_eq_5(sval_6 + 8, 0x0000000078756e69LL));
+            res = json_is_string(pval) && ((sval_6 = jm_json_string_value(pval)), jm_str_eq_8(sval_6, 0x4c636972656e6547LL) && jm_str_eq_5(sval_6 + 8, 0x0000000078756e69LL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_GenericLinux\" [.'$GenericLinuxPlatformModel'.name]", (path ? &lpath_16 : NULL));
@@ -1441,11 +1441,11 @@ static bool json_model_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_16_idx;
                 json_t *arr_16_item;
-                json_array_foreach(pval, arr_16_idx, arr_16_item)
+                jm_json_array_foreach(pval, arr_16_idx, arr_16_item)
                 {
                     jm_path_t arr_16_lpath = (jm_path_t) { NULL, arr_16_idx, (path ? &lpath_16 : NULL), NULL };
                     // .'$GenericLinuxPlatformModel'.versions.0
-                    res = json_is_string(arr_16_item) && jm_str_eq_4(json_string_value(arr_16_item), 0x006c6c61);
+                    res = json_is_string(arr_16_item) && jm_str_eq_4(jm_json_string_value(arr_16_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$GenericLinuxPlatformModel'.versions.0]", ((path ? &lpath_16 : NULL) ? &arr_16_lpath : NULL));
@@ -1487,7 +1487,7 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$GenericUNIXPlatformModel'.name
             const char *sval_7;
-            res = json_is_string(pval) && ((sval_7 = json_string_value(pval)), jm_str_eq_8(sval_7, 0x55636972656e6547LL) && jm_str_eq_4(sval_7 + 8, 0x0058494e));
+            res = json_is_string(pval) && ((sval_7 = jm_json_string_value(pval)), jm_str_eq_8(sval_7, 0x55636972656e6547LL) && jm_str_eq_4(sval_7 + 8, 0x0058494e));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_GenericUNIX\" [.'$GenericUNIXPlatformModel'.name]", (path ? &lpath_17 : NULL));
@@ -1505,11 +1505,11 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_17_idx;
                 json_t *arr_17_item;
-                json_array_foreach(pval, arr_17_idx, arr_17_item)
+                jm_json_array_foreach(pval, arr_17_idx, arr_17_item)
                 {
                     jm_path_t arr_17_lpath = (jm_path_t) { NULL, arr_17_idx, (path ? &lpath_17 : NULL), NULL };
                     // .'$GenericUNIXPlatformModel'.versions.0
-                    res = json_is_string(arr_17_item) && jm_str_eq_4(json_string_value(arr_17_item), 0x006c6c61);
+                    res = json_is_string(arr_17_item) && jm_str_eq_4(jm_json_string_value(arr_17_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$GenericUNIXPlatformModel'.versions.0]", ((path ? &lpath_17 : NULL) ? &arr_17_lpath : NULL));
@@ -1550,7 +1550,7 @@ static bool json_model_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$GentooPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006f6f746e6547LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006f6f746e6547LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Gentoo\" [.'$GentooPlatformModel'.name]", (path ? &lpath_18 : NULL));
@@ -1568,11 +1568,11 @@ static bool json_model_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_18_idx;
                 json_t *arr_18_item;
-                json_array_foreach(pval, arr_18_idx, arr_18_item)
+                jm_json_array_foreach(pval, arr_18_idx, arr_18_item)
                 {
                     jm_path_t arr_18_lpath = (jm_path_t) { NULL, arr_18_idx, (path ? &lpath_18 : NULL), NULL };
                     // .'$GentooPlatformModel'.versions.0
-                    res = json_is_string(arr_18_item) && jm_str_eq_4(json_string_value(arr_18_item), 0x006c6c61);
+                    res = json_is_string(arr_18_item) && jm_str_eq_4(jm_json_string_value(arr_18_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$GentooPlatformModel'.versions.0]", ((path ? &lpath_18 : NULL) ? &arr_18_lpath : NULL));
@@ -1623,7 +1623,7 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$HardenedBSDPlatformModel'.name
             const char *sval_8;
-            res = json_is_string(pval) && ((sval_8 = json_string_value(pval)), jm_str_eq_8(sval_8, 0x64656e6564726148LL) && jm_str_eq_4(sval_8 + 8, 0x00445342));
+            res = json_is_string(pval) && ((sval_8 = jm_json_string_value(pval)), jm_str_eq_8(sval_8, 0x64656e6564726148LL) && jm_str_eq_4(sval_8 + 8, 0x00445342));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_HardenedBSD\" [.'$HardenedBSDPlatformModel'.name]", (path ? &lpath_19 : NULL));
@@ -1641,7 +1641,7 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_19_idx;
                 json_t *arr_19_item;
-                json_array_foreach(pval, arr_19_idx, arr_19_item)
+                jm_json_array_foreach(pval, arr_19_idx, arr_19_item)
                 {
                     jm_path_t arr_19_lpath = (jm_path_t) { NULL, arr_19_idx, (path ? &lpath_19 : NULL), NULL };
                     // .'$HardenedBSDPlatformModel'.versions.0
@@ -1686,7 +1686,7 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$IOSPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00534f49);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00534f49);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_IOS\" [.'$IOSPlatformModel'.name]", (path ? &lpath_20 : NULL));
@@ -1704,11 +1704,11 @@ static bool json_model_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_20_idx;
                 json_t *arr_20_item;
-                json_array_foreach(pval, arr_20_idx, arr_20_item)
+                jm_json_array_foreach(pval, arr_20_idx, arr_20_item)
                 {
                     jm_path_t arr_20_lpath = (jm_path_t) { NULL, arr_20_idx, (path ? &lpath_20 : NULL), NULL };
                     // .'$IOSPlatformModel'.versions.0
-                    res = json_is_string(arr_20_item) && jm_str_eq_4(json_string_value(arr_20_item), 0x006c6c61);
+                    res = json_is_string(arr_20_item) && jm_str_eq_4(jm_json_string_value(arr_20_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$IOSPlatformModel'.versions.0]", ((path ? &lpath_20 : NULL) ? &arr_20_lpath : NULL));
@@ -1749,7 +1749,7 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$JunosPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000736f6e754aLL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000736f6e754aLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Junos\" [.'$JunosPlatformModel'.name]", (path ? &lpath_21 : NULL));
@@ -1767,11 +1767,11 @@ static bool json_model_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_21_idx;
                 json_t *arr_21_item;
-                json_array_foreach(pval, arr_21_idx, arr_21_item)
+                jm_json_array_foreach(pval, arr_21_idx, arr_21_item)
                 {
                     jm_path_t arr_21_lpath = (jm_path_t) { NULL, arr_21_idx, (path ? &lpath_21 : NULL), NULL };
                     // .'$JunosPlatformModel'.versions.0
-                    res = json_is_string(arr_21_item) && jm_str_eq_4(json_string_value(arr_21_item), 0x006c6c61);
+                    res = json_is_string(arr_21_item) && jm_str_eq_4(jm_json_string_value(arr_21_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$JunosPlatformModel'.versions.0]", ((path ? &lpath_21 : NULL) ? &arr_21_lpath : NULL));
@@ -1828,7 +1828,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$KaliPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000696c614bLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000696c614bLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Kali\" [.'$KaliPlatformModel'.name]", (path ? &lpath_22 : NULL));
@@ -1846,7 +1846,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_22_idx;
                 json_t *arr_22_item;
-                json_array_foreach(pval, arr_22_idx, arr_22_item)
+                jm_json_array_foreach(pval, arr_22_idx, arr_22_item)
                 {
                     jm_path_t arr_22_lpath = (jm_path_t) { NULL, arr_22_idx, (path ? &lpath_22 : NULL), NULL };
                     // .'$KaliPlatformModel'.versions.0
@@ -1907,7 +1907,7 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$MacOSXPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000696c614bLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000696c614bLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Kali\" [.'$MacOSXPlatformModel'.name]", (path ? &lpath_23 : NULL));
@@ -1925,7 +1925,7 @@ static bool json_model_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_23_idx;
                 json_t *arr_23_item;
-                json_array_foreach(pval, arr_23_idx, arr_23_item)
+                jm_json_array_foreach(pval, arr_23_idx, arr_23_item)
                 {
                     jm_path_t arr_23_lpath = (jm_path_t) { NULL, arr_23_idx, (path ? &lpath_23 : NULL), NULL };
                     // .'$MacOSXPlatformModel'.versions.0
@@ -1979,7 +1979,7 @@ static bool json_model_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$MageiaPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000061696567654dLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000061696567654dLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Megeia\" [.'$MageiaPlatformModel'.name]", (path ? &lpath_24 : NULL));
@@ -1997,7 +1997,7 @@ static bool json_model_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_24_idx;
                 json_t *arr_24_item;
-                json_array_foreach(pval, arr_24_idx, arr_24_item)
+                jm_json_array_foreach(pval, arr_24_idx, arr_24_item)
                 {
                     jm_path_t arr_24_lpath = (jm_path_t) { NULL, arr_24_idx, (path ? &lpath_24 : NULL), NULL };
                     // .'$MageiaPlatformModel'.versions.0
@@ -2042,7 +2042,7 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$NXOSPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000534f584eLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000534f584eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_NXOS\" [.'$NXOSPlatformModel'.name]", (path ? &lpath_25 : NULL));
@@ -2060,11 +2060,11 @@ static bool json_model_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_25_idx;
                 json_t *arr_25_item;
-                json_array_foreach(pval, arr_25_idx, arr_25_item)
+                jm_json_array_foreach(pval, arr_25_idx, arr_25_item)
                 {
                     jm_path_t arr_25_lpath = (jm_path_t) { NULL, arr_25_idx, (path ? &lpath_25 : NULL), NULL };
                     // .'$NXOSPlatformModel'.versions.0
-                    res = json_is_string(arr_25_item) && jm_str_eq_4(json_string_value(arr_25_item), 0x006c6c61);
+                    res = json_is_string(arr_25_item) && jm_str_eq_4(jm_json_string_value(arr_25_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$NXOSPlatformModel'.versions.0]", ((path ? &lpath_25 : NULL) ? &arr_25_lpath : NULL));
@@ -2120,7 +2120,7 @@ static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$NetBSDPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000044534274654eLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000044534274654eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_NetBSD\" [.'$NetBSDPlatformModel'.name]", (path ? &lpath_26 : NULL));
@@ -2138,7 +2138,7 @@ static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_26_idx;
                 json_t *arr_26_item;
-                json_array_foreach(pval, arr_26_idx, arr_26_item)
+                jm_json_array_foreach(pval, arr_26_idx, arr_26_item)
                 {
                     jm_path_t arr_26_lpath = (jm_path_t) { NULL, arr_26_idx, (path ? &lpath_26 : NULL), NULL };
                     // .'$NetBSDPlatformModel'.versions.0
@@ -2208,7 +2208,7 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$OpenBSDPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x004453426e65704fLL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x004453426e65704fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_OpenBSD\" [.'$OpenBSDPlatformModel'.name]", (path ? &lpath_27 : NULL));
@@ -2226,7 +2226,7 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_27_idx;
                 json_t *arr_27_item;
-                json_array_foreach(pval, arr_27_idx, arr_27_item)
+                jm_json_array_foreach(pval, arr_27_idx, arr_27_item)
                 {
                     jm_path_t arr_27_lpath = (jm_path_t) { NULL, arr_27_idx, (path ? &lpath_27 : NULL), NULL };
                     // .'$OpenBSDPlatformModel'.versions.0
@@ -2285,7 +2285,7 @@ static bool json_model_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$OpenWrtPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x007472576e65704fLL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x007472576e65704fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_OpenWrt\" [.'$OpenWrtPlatformModel'.name]", (path ? &lpath_28 : NULL));
@@ -2303,7 +2303,7 @@ static bool json_model_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_28_idx;
                 json_t *arr_28_item;
-                json_array_foreach(pval, arr_28_idx, arr_28_item)
+                jm_json_array_foreach(pval, arr_28_idx, arr_28_item)
                 {
                     jm_path_t arr_28_lpath = (jm_path_t) { NULL, arr_28_idx, (path ? &lpath_28 : NULL), NULL };
                     // .'$OpenWrtPlatformModel'.versions.0
@@ -2382,7 +2382,7 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$OracleLinuxPlatformModel'.name
             const char *sval_9;
-            res = json_is_string(pval) && ((sval_9 = json_string_value(pval)), jm_str_eq_8(sval_9, 0x694c656c6361724fLL) && jm_str_eq_4(sval_9 + 8, 0x0078756e));
+            res = json_is_string(pval) && ((sval_9 = jm_json_string_value(pval)), jm_str_eq_8(sval_9, 0x694c656c6361724fLL) && jm_str_eq_4(sval_9 + 8, 0x0078756e));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_OracleLinux\" [.'$OracleLinuxPlatformModel'.name]", (path ? &lpath_29 : NULL));
@@ -2400,7 +2400,7 @@ static bool json_model_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_29_idx;
                 json_t *arr_29_item;
-                json_array_foreach(pval, arr_29_idx, arr_29_item)
+                jm_json_array_foreach(pval, arr_29_idx, arr_29_item)
                 {
                     jm_path_t arr_29_lpath = (jm_path_t) { NULL, arr_29_idx, (path ? &lpath_29 : NULL), NULL };
                     // .'$OracleLinuxPlatformModel'.versions.0
@@ -2456,7 +2456,7 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$PAN-OSPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000534f2d4e4150LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000534f2d4e4150LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_PAN-OS\" [.'$PAN-OSPlatformModel'.name]", (path ? &lpath_30 : NULL));
@@ -2474,7 +2474,7 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_30_idx;
                 json_t *arr_30_item;
-                json_array_foreach(pval, arr_30_idx, arr_30_item)
+                jm_json_array_foreach(pval, arr_30_idx, arr_30_item)
                 {
                     jm_path_t arr_30_lpath = (jm_path_t) { NULL, arr_30_idx, (path ? &lpath_30 : NULL), NULL };
                     // .'$PAN-OSPlatformModel'.versions.0
@@ -2538,7 +2538,7 @@ static bool json_model_33(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$RockyLinuxPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000796b636f52LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000796b636f52LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Rocky\" [.'$RockyLinuxPlatformModel'.name]", (path ? &lpath_31 : NULL));
@@ -2556,7 +2556,7 @@ static bool json_model_33(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_31_idx;
                 json_t *arr_31_item;
-                json_array_foreach(pval, arr_31_idx, arr_31_item)
+                jm_json_array_foreach(pval, arr_31_idx, arr_31_item)
                 {
                     jm_path_t arr_31_lpath = (jm_path_t) { NULL, arr_31_idx, (path ? &lpath_31 : NULL), NULL };
                     // .'$RockyLinuxPlatformModel'.versions.0
@@ -2628,7 +2628,7 @@ static bool json_model_34(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$SLESPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000053454c53LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x0000000053454c53LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_SLES\" [.'$SLESPlatformModel'.name]", (path ? &lpath_32 : NULL));
@@ -2646,7 +2646,7 @@ static bool json_model_34(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_32_idx;
                 json_t *arr_32_item;
-                json_array_foreach(pval, arr_32_idx, arr_32_item)
+                jm_json_array_foreach(pval, arr_32_idx, arr_32_item)
                 {
                     jm_path_t arr_32_lpath = (jm_path_t) { NULL, arr_32_idx, (path ? &lpath_32 : NULL), NULL };
                     // .'$SLESPlatformModel'.versions.0
@@ -2691,7 +2691,7 @@ static bool json_model_35(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$SmartOSPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x00534f7472616d53LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x00534f7472616d53LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_SmartOS\" [.'$SmartOSPlatformModel'.name]", (path ? &lpath_33 : NULL));
@@ -2709,11 +2709,11 @@ static bool json_model_35(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_33_idx;
                 json_t *arr_33_item;
-                json_array_foreach(pval, arr_33_idx, arr_33_item)
+                jm_json_array_foreach(pval, arr_33_idx, arr_33_item)
                 {
                     jm_path_t arr_33_lpath = (jm_path_t) { NULL, arr_33_idx, (path ? &lpath_33 : NULL), NULL };
                     // .'$SmartOSPlatformModel'.versions.0
-                    res = json_is_string(arr_33_item) && jm_str_eq_4(json_string_value(arr_33_item), 0x006c6c61);
+                    res = json_is_string(arr_33_item) && jm_str_eq_4(jm_json_string_value(arr_33_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$SmartOSPlatformModel'.versions.0]", ((path ? &lpath_33 : NULL) ? &arr_33_lpath : NULL));
@@ -2767,7 +2767,7 @@ static bool json_model_36(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$SolarisPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x00736972616c6f53LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x00736972616c6f53LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Solaris\" [.'$SolarisPlatformModel'.name]", (path ? &lpath_34 : NULL));
@@ -2785,7 +2785,7 @@ static bool json_model_36(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_34_idx;
                 json_t *arr_34_item;
-                json_array_foreach(pval, arr_34_idx, arr_34_item)
+                jm_json_array_foreach(pval, arr_34_idx, arr_34_item)
                 {
                     jm_path_t arr_34_lpath = (jm_path_t) { NULL, arr_34_idx, (path ? &lpath_34 : NULL), NULL };
                     // .'$SolarisPlatformModel'.versions.0
@@ -2842,7 +2842,7 @@ static bool json_model_37(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$SynologyPlatformModel'.name
             const char *sval_10;
-            res = json_is_string(pval) && ((sval_10 = json_string_value(pval)), jm_str_eq_8(sval_10, 0x79676f6c6f6e7953LL) && jm_str_eq_0(sval_10 + 8));
+            res = json_is_string(pval) && ((sval_10 = jm_json_string_value(pval)), jm_str_eq_8(sval_10, 0x79676f6c6f6e7953LL) && jm_str_eq_0(sval_10 + 8));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Synology\" [.'$SynologyPlatformModel'.name]", (path ? &lpath_35 : NULL));
@@ -2860,7 +2860,7 @@ static bool json_model_37(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_35_idx;
                 json_t *arr_35_item;
-                json_array_foreach(pval, arr_35_idx, arr_35_item)
+                jm_json_array_foreach(pval, arr_35_idx, arr_35_item)
                 {
                     jm_path_t arr_35_lpath = (jm_path_t) { NULL, arr_35_idx, (path ? &lpath_35 : NULL), NULL };
                     // .'$SynologyPlatformModel'.versions.0
@@ -2916,7 +2916,7 @@ static bool json_model_38(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$TMOSPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000534f4d54LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000534f4d54LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_TMOS\" [.'$TMOSPlatformModel'.name]", (path ? &lpath_36 : NULL));
@@ -2934,7 +2934,7 @@ static bool json_model_38(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_36_idx;
                 json_t *arr_36_item;
-                json_array_foreach(pval, arr_36_idx, arr_36_item)
+                jm_json_array_foreach(pval, arr_36_idx, arr_36_item)
                 {
                     jm_path_t arr_36_lpath = (jm_path_t) { NULL, arr_36_idx, (path ? &lpath_36 : NULL), NULL };
                     // .'$TMOSPlatformModel'.versions.0
@@ -3021,7 +3021,7 @@ static bool json_model_39(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$UbuntuPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000075746e756255LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000075746e756255LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Ubuntu\" [.'$UbuntuPlatformModel'.name]", (path ? &lpath_37 : NULL));
@@ -3039,7 +3039,7 @@ static bool json_model_39(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_37_idx;
                 json_t *arr_37_item;
-                json_array_foreach(pval, arr_37_idx, arr_37_item)
+                jm_json_array_foreach(pval, arr_37_idx, arr_37_item)
                 {
                     jm_path_t arr_37_lpath = (jm_path_t) { NULL, arr_37_idx, (path ? &lpath_37 : NULL), NULL };
                     // .'$UbuntuPlatformModel'.versions.0
@@ -3085,7 +3085,7 @@ static bool json_model_40(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$Void_LinuxPlatformModel'.name
             const char *sval_11;
-            res = json_is_string(pval) && ((sval_11 = json_string_value(pval)), jm_str_eq_8(sval_11, 0x6e694c2064696f56LL) && jm_str_eq_3(sval_11 + 8, 0x00007875));
+            res = json_is_string(pval) && ((sval_11 = jm_json_string_value(pval)), jm_str_eq_8(sval_11, 0x6e694c2064696f56LL) && jm_str_eq_3(sval_11 + 8, 0x00007875));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Void Linux\" [.'$Void_LinuxPlatformModel'.name]", (path ? &lpath_38 : NULL));
@@ -3103,11 +3103,11 @@ static bool json_model_40(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_38_idx;
                 json_t *arr_38_item;
-                json_array_foreach(pval, arr_38_idx, arr_38_item)
+                jm_json_array_foreach(pval, arr_38_idx, arr_38_item)
                 {
                     jm_path_t arr_38_lpath = (jm_path_t) { NULL, arr_38_idx, (path ? &lpath_38 : NULL), NULL };
                     // .'$Void_LinuxPlatformModel'.versions.0
-                    res = json_is_string(arr_38_item) && jm_str_eq_4(json_string_value(arr_38_item), 0x006c6c61);
+                    res = json_is_string(arr_38_item) && jm_str_eq_4(jm_json_string_value(arr_38_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$Void_LinuxPlatformModel'.versions.0]", ((path ? &lpath_38 : NULL) ? &arr_38_lpath : NULL));
@@ -3164,7 +3164,7 @@ static bool json_model_41(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$WindowsPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0073776f646e6957LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0073776f646e6957LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Windows\" [.'$WindowsPlatformModel'.name]", (path ? &lpath_39 : NULL));
@@ -3182,7 +3182,7 @@ static bool json_model_41(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_39_idx;
                 json_t *arr_39_item;
-                json_array_foreach(pval, arr_39_idx, arr_39_item)
+                jm_json_array_foreach(pval, arr_39_idx, arr_39_item)
                 {
                     jm_path_t arr_39_lpath = (jm_path_t) { NULL, arr_39_idx, (path ? &lpath_39 : NULL), NULL };
                     // .'$WindowsPlatformModel'.versions.0
@@ -3227,7 +3227,7 @@ static bool json_model_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$aosPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00736f61);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00736f61);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_aos\" [.'$aosPlatformModel'.name]", (path ? &lpath_40 : NULL));
@@ -3245,11 +3245,11 @@ static bool json_model_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_40_idx;
                 json_t *arr_40_item;
-                json_array_foreach(pval, arr_40_idx, arr_40_item)
+                jm_json_array_foreach(pval, arr_40_idx, arr_40_item)
                 {
                     jm_path_t arr_40_lpath = (jm_path_t) { NULL, arr_40_idx, (path ? &lpath_40 : NULL), NULL };
                     // .'$aosPlatformModel'.versions.0
-                    res = json_is_string(arr_40_item) && jm_str_eq_4(json_string_value(arr_40_item), 0x006c6c61);
+                    res = json_is_string(arr_40_item) && jm_str_eq_4(jm_json_string_value(arr_40_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$aosPlatformModel'.versions.0]", ((path ? &lpath_40 : NULL) ? &arr_40_lpath : NULL));
@@ -3290,7 +3290,7 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$eosPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00736f65);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00736f65);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_eos\" [.'$eosPlatformModel'.name]", (path ? &lpath_41 : NULL));
@@ -3308,11 +3308,11 @@ static bool json_model_43(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_41_idx;
                 json_t *arr_41_item;
-                json_array_foreach(pval, arr_41_idx, arr_41_item)
+                jm_json_array_foreach(pval, arr_41_idx, arr_41_item)
                 {
                     jm_path_t arr_41_lpath = (jm_path_t) { NULL, arr_41_idx, (path ? &lpath_41 : NULL), NULL };
                     // .'$eosPlatformModel'.versions.0
-                    res = json_is_string(arr_41_item) && jm_str_eq_4(json_string_value(arr_41_item), 0x006c6c61);
+                    res = json_is_string(arr_41_item) && jm_str_eq_4(jm_json_string_value(arr_41_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$eosPlatformModel'.versions.0]", ((path ? &lpath_41 : NULL) ? &arr_41_lpath : NULL));
@@ -3368,7 +3368,7 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$macOSPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000534f63616dLL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000534f63616dLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_macOS\" [.'$macOSPlatformModel'.name]", (path ? &lpath_42 : NULL));
@@ -3386,7 +3386,7 @@ static bool json_model_44(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_42_idx;
                 json_t *arr_42_item;
-                json_array_foreach(pval, arr_42_idx, arr_42_item)
+                jm_json_array_foreach(pval, arr_42_idx, arr_42_item)
                 {
                     jm_path_t arr_42_lpath = (jm_path_t) { NULL, arr_42_idx, (path ? &lpath_42 : NULL), NULL };
                     // .'$macOSPlatformModel'.versions.0
@@ -3453,7 +3453,7 @@ static bool json_model_45(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may name property
             // .'$opensusePlatformModel'.name
             const char *sval_12;
-            res = json_is_string(pval) && ((sval_12 = json_string_value(pval)), jm_str_eq_8(sval_12, 0x657375736e65706fLL) && jm_str_eq_0(sval_12 + 8));
+            res = json_is_string(pval) && ((sval_12 = jm_json_string_value(pval)), jm_str_eq_8(sval_12, 0x657375736e65706fLL) && jm_str_eq_0(sval_12 + 8));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_opensuse\" [.'$opensusePlatformModel'.name]", (path ? &lpath_43 : NULL));
@@ -3471,7 +3471,7 @@ static bool json_model_45(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_43_idx;
                 json_t *arr_43_item;
-                json_array_foreach(pval, arr_43_idx, arr_43_item)
+                jm_json_array_foreach(pval, arr_43_idx, arr_43_item)
                 {
                     jm_path_t arr_43_lpath = (jm_path_t) { NULL, arr_43_idx, (path ? &lpath_43 : NULL), NULL };
                     // .'$opensusePlatformModel'.versions.0
@@ -3516,7 +3516,7 @@ static bool json_model_46(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$os10PlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x000000003031736fLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x000000003031736fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_os10\" [.'$os10PlatformModel'.name]", (path ? &lpath_44 : NULL));
@@ -3534,11 +3534,11 @@ static bool json_model_46(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_44_idx;
                 json_t *arr_44_item;
-                json_array_foreach(pval, arr_44_idx, arr_44_item)
+                jm_json_array_foreach(pval, arr_44_idx, arr_44_item)
                 {
                     jm_path_t arr_44_lpath = (jm_path_t) { NULL, arr_44_idx, (path ? &lpath_44 : NULL), NULL };
                     // .'$os10PlatformModel'.versions.0
-                    res = json_is_string(arr_44_item) && jm_str_eq_4(json_string_value(arr_44_item), 0x006c6c61);
+                    res = json_is_string(arr_44_item) && jm_str_eq_4(jm_json_string_value(arr_44_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$os10PlatformModel'.versions.0]", ((path ? &lpath_44 : NULL) ? &arr_44_lpath : NULL));
@@ -3592,7 +3592,7 @@ static bool json_model_47(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$vCenterPlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x007265746e654376LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x007265746e654376LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_vCenter\" [.'$vCenterPlatformModel'.name]", (path ? &lpath_45 : NULL));
@@ -3610,7 +3610,7 @@ static bool json_model_47(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_45_idx;
                 json_t *arr_45_item;
-                json_array_foreach(pval, arr_45_idx, arr_45_item)
+                jm_json_array_foreach(pval, arr_45_idx, arr_45_item)
                 {
                     jm_path_t arr_45_lpath = (jm_path_t) { NULL, arr_45_idx, (path ? &lpath_45 : NULL), NULL };
                     // .'$vCenterPlatformModel'.versions.0
@@ -3668,7 +3668,7 @@ static bool json_model_48(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may name property
             // .'$vSpherePlatformModel'.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0065726568705376LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0065726568705376LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_vSphere\" [.'$vSpherePlatformModel'.name]", (path ? &lpath_46 : NULL));
@@ -3686,7 +3686,7 @@ static bool json_model_48(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_46_idx;
                 json_t *arr_46_item;
-                json_array_foreach(pval, arr_46_idx, arr_46_item)
+                jm_json_array_foreach(pval, arr_46_idx, arr_46_item)
                 {
                     jm_path_t arr_46_lpath = (jm_path_t) { NULL, arr_46_idx, (path ? &lpath_46 : NULL), NULL };
                     // .'$vSpherePlatformModel'.versions.0
@@ -4045,7 +4045,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.46.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0073776f646e6957LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0073776f646e6957LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Windows\" [.'$platforms'.0.'|'.46.name]", (path ? &lpath_47 : NULL));
@@ -4066,7 +4066,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_48_idx;
                 json_t *arr_48_item;
-                json_array_foreach(pval, arr_48_idx, arr_48_item)
+                jm_json_array_foreach(pval, arr_48_idx, arr_48_item)
                 {
                     jm_path_t arr_48_lpath = (jm_path_t) { NULL, arr_48_idx, (path ? &lpath_47 : NULL), NULL };
                     // .'$platforms'.0.'|'.46.versions.0
@@ -4126,7 +4126,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.45.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0065726568705376LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0065726568705376LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_vSphere\" [.'$platforms'.0.'|'.45.name]", (path ? &lpath_48 : NULL));
@@ -4147,7 +4147,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_49_idx;
                 json_t *arr_49_item;
-                json_array_foreach(pval, arr_49_idx, arr_49_item)
+                jm_json_array_foreach(pval, arr_49_idx, arr_49_item)
                 {
                     jm_path_t arr_49_lpath = (jm_path_t) { NULL, arr_49_idx, (path ? &lpath_48 : NULL), NULL };
                     // .'$platforms'.0.'|'.45.versions.0
@@ -4195,7 +4195,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle may name property
             // .'$platforms'.0.'|'.44.name
             const char *sval_13;
-            res = json_is_string(pval) && ((sval_13 = json_string_value(pval)), jm_str_eq_8(sval_13, 0x6e694c2064696f56LL) && jm_str_eq_3(sval_13 + 8, 0x00007875));
+            res = json_is_string(pval) && ((sval_13 = jm_json_string_value(pval)), jm_str_eq_8(sval_13, 0x6e694c2064696f56LL) && jm_str_eq_3(sval_13 + 8, 0x00007875));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Void Linux\" [.'$platforms'.0.'|'.44.name]", (path ? &lpath_49 : NULL));
@@ -4216,11 +4216,11 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_50_idx;
                 json_t *arr_50_item;
-                json_array_foreach(pval, arr_50_idx, arr_50_item)
+                jm_json_array_foreach(pval, arr_50_idx, arr_50_item)
                 {
                     jm_path_t arr_50_lpath = (jm_path_t) { NULL, arr_50_idx, (path ? &lpath_49 : NULL), NULL };
                     // .'$platforms'.0.'|'.44.versions.0
-                    res = json_is_string(arr_50_item) && jm_str_eq_4(json_string_value(arr_50_item), 0x006c6c61);
+                    res = json_is_string(arr_50_item) && jm_str_eq_4(jm_json_string_value(arr_50_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.44.versions.0]", ((path ? &lpath_49 : NULL) ? &arr_50_lpath : NULL));
@@ -4276,7 +4276,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.43.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x007265746e654376LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x007265746e654376LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_vCenter\" [.'$platforms'.0.'|'.43.name]", (path ? &lpath_50 : NULL));
@@ -4297,7 +4297,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_51_idx;
                 json_t *arr_51_item;
-                json_array_foreach(pval, arr_51_idx, arr_51_item)
+                jm_json_array_foreach(pval, arr_51_idx, arr_51_item)
                 {
                     jm_path_t arr_51_lpath = (jm_path_t) { NULL, arr_51_idx, (path ? &lpath_50 : NULL), NULL };
                     // .'$platforms'.0.'|'.43.versions.0
@@ -4386,7 +4386,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.42.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000075746e756255LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000075746e756255LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Ubuntu\" [.'$platforms'.0.'|'.42.name]", (path ? &lpath_51 : NULL));
@@ -4407,7 +4407,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_52_idx;
                 json_t *arr_52_item;
-                json_array_foreach(pval, arr_52_idx, arr_52_item)
+                jm_json_array_foreach(pval, arr_52_idx, arr_52_item)
                 {
                     jm_path_t arr_52_lpath = (jm_path_t) { NULL, arr_52_idx, (path ? &lpath_51 : NULL), NULL };
                     // .'$platforms'.0.'|'.42.versions.0
@@ -4465,7 +4465,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.41.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000534f4d54LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000534f4d54LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_TMOS\" [.'$platforms'.0.'|'.41.name]", (path ? &lpath_52 : NULL));
@@ -4486,7 +4486,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_53_idx;
                 json_t *arr_53_item;
-                json_array_foreach(pval, arr_53_idx, arr_53_item)
+                jm_json_array_foreach(pval, arr_53_idx, arr_53_item)
                 {
                     jm_path_t arr_53_lpath = (jm_path_t) { NULL, arr_53_idx, (path ? &lpath_52 : NULL), NULL };
                     // .'$platforms'.0.'|'.41.versions.0
@@ -4545,7 +4545,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle may name property
             // .'$platforms'.0.'|'.40.name
             const char *sval_14;
-            res = json_is_string(pval) && ((sval_14 = json_string_value(pval)), jm_str_eq_8(sval_14, 0x79676f6c6f6e7953LL) && jm_str_eq_0(sval_14 + 8));
+            res = json_is_string(pval) && ((sval_14 = jm_json_string_value(pval)), jm_str_eq_8(sval_14, 0x79676f6c6f6e7953LL) && jm_str_eq_0(sval_14 + 8));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Synology\" [.'$platforms'.0.'|'.40.name]", (path ? &lpath_53 : NULL));
@@ -4566,7 +4566,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_54_idx;
                 json_t *arr_54_item;
-                json_array_foreach(pval, arr_54_idx, arr_54_item)
+                jm_json_array_foreach(pval, arr_54_idx, arr_54_item)
                 {
                     jm_path_t arr_54_lpath = (jm_path_t) { NULL, arr_54_idx, (path ? &lpath_53 : NULL), NULL };
                     // .'$platforms'.0.'|'.40.versions.0
@@ -4626,7 +4626,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.39.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x00736972616c6f53LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x00736972616c6f53LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Solaris\" [.'$platforms'.0.'|'.39.name]", (path ? &lpath_54 : NULL));
@@ -4647,7 +4647,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_55_idx;
                 json_t *arr_55_item;
-                json_array_foreach(pval, arr_55_idx, arr_55_item)
+                jm_json_array_foreach(pval, arr_55_idx, arr_55_item)
                 {
                     jm_path_t arr_55_lpath = (jm_path_t) { NULL, arr_55_idx, (path ? &lpath_54 : NULL), NULL };
                     // .'$platforms'.0.'|'.39.versions.0
@@ -4694,7 +4694,7 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.38.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x00534f7472616d53LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x00534f7472616d53LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_SmartOS\" [.'$platforms'.0.'|'.38.name]", (path ? &lpath_55 : NULL));
@@ -4715,11 +4715,11 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_56_idx;
                 json_t *arr_56_item;
-                json_array_foreach(pval, arr_56_idx, arr_56_item)
+                jm_json_array_foreach(pval, arr_56_idx, arr_56_item)
                 {
                     jm_path_t arr_56_lpath = (jm_path_t) { NULL, arr_56_idx, (path ? &lpath_55 : NULL), NULL };
                     // .'$platforms'.0.'|'.38.versions.0
-                    res = json_is_string(arr_56_item) && jm_str_eq_4(json_string_value(arr_56_item), 0x006c6c61);
+                    res = json_is_string(arr_56_item) && jm_str_eq_4(jm_json_string_value(arr_56_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.38.versions.0]", ((path ? &lpath_55 : NULL) ? &arr_56_lpath : NULL));
@@ -4789,7 +4789,7 @@ static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may name property
             // .'$platforms'.0.'|'.37.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x0000000053454c53LL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x0000000053454c53LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_SLES\" [.'$platforms'.0.'|'.37.name]", (path ? &lpath_56 : NULL));
@@ -4810,7 +4810,7 @@ static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *re
             {
                 size_t arr_57_idx;
                 json_t *arr_57_item;
-                json_array_foreach(pval, arr_57_idx, arr_57_item)
+                jm_json_array_foreach(pval, arr_57_idx, arr_57_item)
                 {
                     jm_path_t arr_57_lpath = (jm_path_t) { NULL, arr_57_idx, (path ? &lpath_56 : NULL), NULL };
                     // .'$platforms'.0.'|'.37.versions.0
@@ -4876,7 +4876,7 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.36.name
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000796b636f52LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000796b636f52LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Rocky\" [.'$platforms'.0.'|'.36.name]", (path ? &lpath_57 : NULL));
@@ -4897,7 +4897,7 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_58_idx;
                 json_t *arr_58_item;
-                json_array_foreach(pval, arr_58_idx, arr_58_item)
+                jm_json_array_foreach(pval, arr_58_idx, arr_58_item)
                 {
                     jm_path_t arr_58_lpath = (jm_path_t) { NULL, arr_58_idx, (path ? &lpath_57 : NULL), NULL };
                     // .'$platforms'.0.'|'.36.versions.0
@@ -4955,7 +4955,7 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.35.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000534f2d4e4150LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000534f2d4e4150LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_PAN-OS\" [.'$platforms'.0.'|'.35.name]", (path ? &lpath_58 : NULL));
@@ -4976,7 +4976,7 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_59_idx;
                 json_t *arr_59_item;
-                json_array_foreach(pval, arr_59_idx, arr_59_item)
+                jm_json_array_foreach(pval, arr_59_idx, arr_59_item)
                 {
                     jm_path_t arr_59_lpath = (jm_path_t) { NULL, arr_59_idx, (path ? &lpath_58 : NULL), NULL };
                     // .'$platforms'.0.'|'.35.versions.0
@@ -5023,7 +5023,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.34.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x000000003031736fLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x000000003031736fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_os10\" [.'$platforms'.0.'|'.34.name]", (path ? &lpath_59 : NULL));
@@ -5044,11 +5044,11 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_60_idx;
                 json_t *arr_60_item;
-                json_array_foreach(pval, arr_60_idx, arr_60_item)
+                jm_json_array_foreach(pval, arr_60_idx, arr_60_item)
                 {
                     jm_path_t arr_60_lpath = (jm_path_t) { NULL, arr_60_idx, (path ? &lpath_59 : NULL), NULL };
                     // .'$platforms'.0.'|'.34.versions.0
-                    res = json_is_string(arr_60_item) && jm_str_eq_4(json_string_value(arr_60_item), 0x006c6c61);
+                    res = json_is_string(arr_60_item) && jm_str_eq_4(jm_json_string_value(arr_60_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.34.versions.0]", ((path ? &lpath_59 : NULL) ? &arr_60_lpath : NULL));
@@ -5125,7 +5125,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.33.name
             const char *sval_15;
-            res = json_is_string(pval) && ((sval_15 = json_string_value(pval)), jm_str_eq_8(sval_15, 0x694c656c6361724fLL) && jm_str_eq_4(sval_15 + 8, 0x0078756e));
+            res = json_is_string(pval) && ((sval_15 = jm_json_string_value(pval)), jm_str_eq_8(sval_15, 0x694c656c6361724fLL) && jm_str_eq_4(sval_15 + 8, 0x0078756e));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_OracleLinux\" [.'$platforms'.0.'|'.33.name]", (path ? &lpath_60 : NULL));
@@ -5146,7 +5146,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_61_idx;
                 json_t *arr_61_item;
-                json_array_foreach(pval, arr_61_idx, arr_61_item)
+                jm_json_array_foreach(pval, arr_61_idx, arr_61_item)
                 {
                     jm_path_t arr_61_lpath = (jm_path_t) { NULL, arr_61_idx, (path ? &lpath_60 : NULL), NULL };
                     // .'$platforms'.0.'|'.33.versions.0
@@ -5207,7 +5207,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.32.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x007472576e65704fLL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x007472576e65704fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_OpenWrt\" [.'$platforms'.0.'|'.32.name]", (path ? &lpath_61 : NULL));
@@ -5228,7 +5228,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_62_idx;
                 json_t *arr_62_item;
-                json_array_foreach(pval, arr_62_idx, arr_62_item)
+                jm_json_array_foreach(pval, arr_62_idx, arr_62_item)
                 {
                     jm_path_t arr_62_lpath = (jm_path_t) { NULL, arr_62_idx, (path ? &lpath_61 : NULL), NULL };
                     // .'$platforms'.0.'|'.32.versions.0
@@ -5297,7 +5297,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.31.name
             const char *sval_16;
-            res = json_is_string(pval) && ((sval_16 = json_string_value(pval)), jm_str_eq_8(sval_16, 0x657375736e65706fLL) && jm_str_eq_0(sval_16 + 8));
+            res = json_is_string(pval) && ((sval_16 = jm_json_string_value(pval)), jm_str_eq_8(sval_16, 0x657375736e65706fLL) && jm_str_eq_0(sval_16 + 8));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_opensuse\" [.'$platforms'.0.'|'.31.name]", (path ? &lpath_62 : NULL));
@@ -5318,7 +5318,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_63_idx;
                 json_t *arr_63_item;
-                json_array_foreach(pval, arr_63_idx, arr_63_item)
+                jm_json_array_foreach(pval, arr_63_idx, arr_63_item)
                 {
                     jm_path_t arr_63_lpath = (jm_path_t) { NULL, arr_63_idx, (path ? &lpath_62 : NULL), NULL };
                     // .'$platforms'.0.'|'.31.versions.0
@@ -5390,7 +5390,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.30.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x004453426e65704fLL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x004453426e65704fLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_OpenBSD\" [.'$platforms'.0.'|'.30.name]", (path ? &lpath_63 : NULL));
@@ -5411,7 +5411,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_64_idx;
                 json_t *arr_64_item;
-                json_array_foreach(pval, arr_64_idx, arr_64_item)
+                jm_json_array_foreach(pval, arr_64_idx, arr_64_item)
                 {
                     jm_path_t arr_64_lpath = (jm_path_t) { NULL, arr_64_idx, (path ? &lpath_63 : NULL), NULL };
                     // .'$platforms'.0.'|'.30.versions.0
@@ -5458,7 +5458,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.29.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000534f584eLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000534f584eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_NXOS\" [.'$platforms'.0.'|'.29.name]", (path ? &lpath_64 : NULL));
@@ -5479,11 +5479,11 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_65_idx;
                 json_t *arr_65_item;
-                json_array_foreach(pval, arr_65_idx, arr_65_item)
+                jm_json_array_foreach(pval, arr_65_idx, arr_65_item)
                 {
                     jm_path_t arr_65_lpath = (jm_path_t) { NULL, arr_65_idx, (path ? &lpath_64 : NULL), NULL };
                     // .'$platforms'.0.'|'.29.versions.0
-                    res = json_is_string(arr_65_item) && jm_str_eq_4(json_string_value(arr_65_item), 0x006c6c61);
+                    res = json_is_string(arr_65_item) && jm_str_eq_4(jm_json_string_value(arr_65_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.29.versions.0]", ((path ? &lpath_64 : NULL) ? &arr_65_lpath : NULL));
@@ -5535,7 +5535,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.28.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000061696567654dLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000061696567654dLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Megeia\" [.'$platforms'.0.'|'.28.name]", (path ? &lpath_65 : NULL));
@@ -5556,7 +5556,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_66_idx;
                 json_t *arr_66_item;
-                json_array_foreach(pval, arr_66_idx, arr_66_item)
+                jm_json_array_foreach(pval, arr_66_idx, arr_66_item)
                 {
                     jm_path_t arr_66_lpath = (jm_path_t) { NULL, arr_66_idx, (path ? &lpath_65 : NULL), NULL };
                     // .'$platforms'.0.'|'.28.versions.0
@@ -5619,7 +5619,7 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.27.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000696c614bLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000696c614bLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Kali\" [.'$platforms'.0.'|'.27.name]", (path ? &lpath_66 : NULL));
@@ -5640,7 +5640,7 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_67_idx;
                 json_t *arr_67_item;
-                json_array_foreach(pval, arr_67_idx, arr_67_item)
+                jm_json_array_foreach(pval, arr_67_idx, arr_67_item)
                 {
                     jm_path_t arr_67_lpath = (jm_path_t) { NULL, arr_67_idx, (path ? &lpath_66 : NULL), NULL };
                     // .'$platforms'.0.'|'.27.versions.0
@@ -5702,7 +5702,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.26.name
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000534f63616dLL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000534f63616dLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_macOS\" [.'$platforms'.0.'|'.26.name]", (path ? &lpath_67 : NULL));
@@ -5723,7 +5723,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_68_idx;
                 json_t *arr_68_item;
-                json_array_foreach(pval, arr_68_idx, arr_68_item)
+                jm_json_array_foreach(pval, arr_68_idx, arr_68_item)
                 {
                     jm_path_t arr_68_lpath = (jm_path_t) { NULL, arr_68_idx, (path ? &lpath_67 : NULL), NULL };
                     // .'$platforms'.0.'|'.26.versions.0
@@ -5786,7 +5786,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.25.name
-            res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x00000000696c614bLL);
+            res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000696c614bLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Kali\" [.'$platforms'.0.'|'.25.name]", (path ? &lpath_68 : NULL));
@@ -5807,7 +5807,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_69_idx;
                 json_t *arr_69_item;
-                json_array_foreach(pval, arr_69_idx, arr_69_item)
+                jm_json_array_foreach(pval, arr_69_idx, arr_69_item)
                 {
                     jm_path_t arr_69_lpath = (jm_path_t) { NULL, arr_69_idx, (path ? &lpath_68 : NULL), NULL };
                     // .'$platforms'.0.'|'.25.versions.0
@@ -5854,7 +5854,7 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.24.name
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000736f6e754aLL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000736f6e754aLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Junos\" [.'$platforms'.0.'|'.24.name]", (path ? &lpath_69 : NULL));
@@ -5875,11 +5875,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_70_idx;
                 json_t *arr_70_item;
-                json_array_foreach(pval, arr_70_idx, arr_70_item)
+                jm_json_array_foreach(pval, arr_70_idx, arr_70_item)
                 {
                     jm_path_t arr_70_lpath = (jm_path_t) { NULL, arr_70_idx, (path ? &lpath_69 : NULL), NULL };
                     // .'$platforms'.0.'|'.24.versions.0
-                    res = json_is_string(arr_70_item) && jm_str_eq_4(json_string_value(arr_70_item), 0x006c6c61);
+                    res = json_is_string(arr_70_item) && jm_str_eq_4(jm_json_string_value(arr_70_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.24.versions.0]", ((path ? &lpath_69 : NULL) ? &arr_70_lpath : NULL));
@@ -5922,7 +5922,7 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.23.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00534f49);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00534f49);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_IOS\" [.'$platforms'.0.'|'.23.name]", (path ? &lpath_70 : NULL));
@@ -5943,11 +5943,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_71_idx;
                 json_t *arr_71_item;
-                json_array_foreach(pval, arr_71_idx, arr_71_item)
+                jm_json_array_foreach(pval, arr_71_idx, arr_71_item)
                 {
                     jm_path_t arr_71_lpath = (jm_path_t) { NULL, arr_71_idx, (path ? &lpath_70 : NULL), NULL };
                     // .'$platforms'.0.'|'.23.versions.0
-                    res = json_is_string(arr_71_item) && jm_str_eq_4(json_string_value(arr_71_item), 0x006c6c61);
+                    res = json_is_string(arr_71_item) && jm_str_eq_4(jm_json_string_value(arr_71_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.23.versions.0]", ((path ? &lpath_70 : NULL) ? &arr_71_lpath : NULL));
@@ -6000,7 +6000,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.22.name
             const char *sval_17;
-            res = json_is_string(pval) && ((sval_17 = json_string_value(pval)), jm_str_eq_8(sval_17, 0x64656e6564726148LL) && jm_str_eq_4(sval_17 + 8, 0x00445342));
+            res = json_is_string(pval) && ((sval_17 = jm_json_string_value(pval)), jm_str_eq_8(sval_17, 0x64656e6564726148LL) && jm_str_eq_4(sval_17 + 8, 0x00445342));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_HardenedBSD\" [.'$platforms'.0.'|'.22.name]", (path ? &lpath_71 : NULL));
@@ -6021,7 +6021,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_72_idx;
                 json_t *arr_72_item;
-                json_array_foreach(pval, arr_72_idx, arr_72_item)
+                jm_json_array_foreach(pval, arr_72_idx, arr_72_item)
                 {
                     jm_path_t arr_72_lpath = (jm_path_t) { NULL, arr_72_idx, (path ? &lpath_71 : NULL), NULL };
                     // .'$platforms'.0.'|'.22.versions.0
@@ -6068,7 +6068,7 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.21.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006f6f746e6547LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006f6f746e6547LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Gentoo\" [.'$platforms'.0.'|'.21.name]", (path ? &lpath_72 : NULL));
@@ -6089,11 +6089,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_73_idx;
                 json_t *arr_73_item;
-                json_array_foreach(pval, arr_73_idx, arr_73_item)
+                jm_json_array_foreach(pval, arr_73_idx, arr_73_item)
                 {
                     jm_path_t arr_73_lpath = (jm_path_t) { NULL, arr_73_idx, (path ? &lpath_72 : NULL), NULL };
                     // .'$platforms'.0.'|'.21.versions.0
-                    res = json_is_string(arr_73_item) && jm_str_eq_4(json_string_value(arr_73_item), 0x006c6c61);
+                    res = json_is_string(arr_73_item) && jm_str_eq_4(jm_json_string_value(arr_73_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.21.versions.0]", ((path ? &lpath_72 : NULL) ? &arr_73_lpath : NULL));
@@ -6137,7 +6137,7 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.20.name
             const char *sval_18;
-            res = json_is_string(pval) && ((sval_18 = json_string_value(pval)), jm_str_eq_8(sval_18, 0x55636972656e6547LL) && jm_str_eq_4(sval_18 + 8, 0x0058494e));
+            res = json_is_string(pval) && ((sval_18 = jm_json_string_value(pval)), jm_str_eq_8(sval_18, 0x55636972656e6547LL) && jm_str_eq_4(sval_18 + 8, 0x0058494e));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_GenericUNIX\" [.'$platforms'.0.'|'.20.name]", (path ? &lpath_73 : NULL));
@@ -6158,11 +6158,11 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_74_idx;
                 json_t *arr_74_item;
-                json_array_foreach(pval, arr_74_idx, arr_74_item)
+                jm_json_array_foreach(pval, arr_74_idx, arr_74_item)
                 {
                     jm_path_t arr_74_lpath = (jm_path_t) { NULL, arr_74_idx, (path ? &lpath_73 : NULL), NULL };
                     // .'$platforms'.0.'|'.20.versions.0
-                    res = json_is_string(arr_74_item) && jm_str_eq_4(json_string_value(arr_74_item), 0x006c6c61);
+                    res = json_is_string(arr_74_item) && jm_str_eq_4(jm_json_string_value(arr_74_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.20.versions.0]", ((path ? &lpath_73 : NULL) ? &arr_74_lpath : NULL));
@@ -6206,7 +6206,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.19.name
             const char *sval_19;
-            res = json_is_string(pval) && ((sval_19 = json_string_value(pval)), jm_str_eq_8(sval_19, 0x4c636972656e6547LL) && jm_str_eq_5(sval_19 + 8, 0x0000000078756e69LL));
+            res = json_is_string(pval) && ((sval_19 = jm_json_string_value(pval)), jm_str_eq_8(sval_19, 0x4c636972656e6547LL) && jm_str_eq_5(sval_19 + 8, 0x0000000078756e69LL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_GenericLinux\" [.'$platforms'.0.'|'.19.name]", (path ? &lpath_74 : NULL));
@@ -6227,11 +6227,11 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_75_idx;
                 json_t *arr_75_item;
-                json_array_foreach(pval, arr_75_idx, arr_75_item)
+                jm_json_array_foreach(pval, arr_75_idx, arr_75_item)
                 {
                     jm_path_t arr_75_lpath = (jm_path_t) { NULL, arr_75_idx, (path ? &lpath_74 : NULL), NULL };
                     // .'$platforms'.0.'|'.19.versions.0
-                    res = json_is_string(arr_75_item) && jm_str_eq_4(json_string_value(arr_75_item), 0x006c6c61);
+                    res = json_is_string(arr_75_item) && jm_str_eq_4(jm_json_string_value(arr_75_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.19.versions.0]", ((path ? &lpath_74 : NULL) ? &arr_75_lpath : NULL));
@@ -6275,7 +6275,7 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.18.name
             const char *sval_20;
-            res = json_is_string(pval) && ((sval_20 = json_string_value(pval)), jm_str_eq_8(sval_20, 0x42636972656e6547LL) && jm_str_eq_3(sval_20 + 8, 0x00004453));
+            res = json_is_string(pval) && ((sval_20 = jm_json_string_value(pval)), jm_str_eq_8(sval_20, 0x42636972656e6547LL) && jm_str_eq_3(sval_20 + 8, 0x00004453));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_GenericBSD\" [.'$platforms'.0.'|'.18.name]", (path ? &lpath_75 : NULL));
@@ -6296,11 +6296,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_76_idx;
                 json_t *arr_76_item;
-                json_array_foreach(pval, arr_76_idx, arr_76_item)
+                jm_json_array_foreach(pval, arr_76_idx, arr_76_item)
                 {
                     jm_path_t arr_76_lpath = (jm_path_t) { NULL, arr_76_idx, (path ? &lpath_75 : NULL), NULL };
                     // .'$platforms'.0.'|'.18.versions.0
-                    res = json_is_string(arr_76_item) && jm_str_eq_4(json_string_value(arr_76_item), 0x006c6c61);
+                    res = json_is_string(arr_76_item) && jm_str_eq_4(jm_json_string_value(arr_76_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.18.versions.0]", ((path ? &lpath_75 : NULL) ? &arr_76_lpath : NULL));
@@ -6376,7 +6376,7 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.17.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0044534265657246LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0044534265657246LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_FreeBSD\" [.'$platforms'.0.'|'.17.name]", (path ? &lpath_76 : NULL));
@@ -6397,7 +6397,7 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_77_idx;
                 json_t *arr_77_item;
-                json_array_foreach(pval, arr_77_idx, arr_77_item)
+                jm_json_array_foreach(pval, arr_77_idx, arr_77_item)
                 {
                     jm_path_t arr_77_lpath = (jm_path_t) { NULL, arr_77_idx, (path ? &lpath_76 : NULL), NULL };
                     // .'$platforms'.0.'|'.17.versions.0
@@ -6478,7 +6478,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.16.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000061726f646546LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000061726f646546LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Fedora\" [.'$platforms'.0.'|'.16.name]", (path ? &lpath_77 : NULL));
@@ -6499,7 +6499,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_78_idx;
                 json_t *arr_78_item;
-                json_array_foreach(pval, arr_78_idx, arr_78_item)
+                jm_json_array_foreach(pval, arr_78_idx, arr_78_item)
                 {
                     jm_path_t arr_78_lpath = (jm_path_t) { NULL, arr_78_idx, (path ? &lpath_77 : NULL), NULL };
                     // .'$platforms'.0.'|'.16.versions.0
@@ -6546,7 +6546,7 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.15.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00736f65);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00736f65);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_eos\" [.'$platforms'.0.'|'.15.name]", (path ? &lpath_78 : NULL));
@@ -6567,11 +6567,11 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_79_idx;
                 json_t *arr_79_item;
-                json_array_foreach(pval, arr_79_idx, arr_79_item)
+                jm_json_array_foreach(pval, arr_79_idx, arr_79_item)
                 {
                     jm_path_t arr_79_lpath = (jm_path_t) { NULL, arr_79_idx, (path ? &lpath_78 : NULL), NULL };
                     // .'$platforms'.0.'|'.15.versions.0
-                    res = json_is_string(arr_79_item) && jm_str_eq_4(json_string_value(arr_79_item), 0x006c6c61);
+                    res = json_is_string(arr_79_item) && jm_str_eq_4(jm_json_string_value(arr_79_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.15.versions.0]", ((path ? &lpath_78 : NULL) ? &arr_79_lpath : NULL));
@@ -6627,7 +6627,7 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.14.name
-            res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x00004c45);
+            res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x00004c45);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_EL\" [.'$platforms'.0.'|'.14.name]", (path ? &lpath_79 : NULL));
@@ -6648,7 +6648,7 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_80_idx;
                 json_t *arr_80_item;
-                json_array_foreach(pval, arr_80_idx, arr_80_item)
+                jm_json_array_foreach(pval, arr_80_idx, arr_80_item)
                 {
                     jm_path_t arr_80_lpath = (jm_path_t) { NULL, arr_80_idx, (path ? &lpath_79 : NULL), NULL };
                     // .'$platforms'.0.'|'.14.versions.0
@@ -6710,7 +6710,7 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.13.name
             const char *sval_21;
-            res = json_is_string(pval) && ((sval_21 = json_string_value(pval)), jm_str_eq_8(sval_21, 0x6c466e6f67617244LL) && jm_str_eq_5(sval_21 + 8, 0x0000000044534279LL));
+            res = json_is_string(pval) && ((sval_21 = jm_json_string_value(pval)), jm_str_eq_8(sval_21, 0x6c466e6f67617244LL) && jm_str_eq_5(sval_21 + 8, 0x0000000044534279LL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_DragonFlyBSD\" [.'$platforms'.0.'|'.13.name]", (path ? &lpath_80 : NULL));
@@ -6731,7 +6731,7 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_81_idx;
                 json_t *arr_81_item;
-                json_array_foreach(pval, arr_81_idx, arr_81_item)
+                jm_json_array_foreach(pval, arr_81_idx, arr_81_item)
                 {
                     jm_path_t arr_81_lpath = (jm_path_t) { NULL, arr_81_idx, (path ? &lpath_80 : NULL), NULL };
                     // .'$platforms'.0.'|'.13.versions.0
@@ -6790,7 +6790,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.12.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006e6175766544LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006e6175766544LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Devuan\" [.'$platforms'.0.'|'.12.name]", (path ? &lpath_81 : NULL));
@@ -6811,7 +6811,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_82_idx;
                 json_t *arr_82_item;
-                json_array_foreach(pval, arr_82_idx, arr_82_item)
+                jm_json_array_foreach(pval, arr_82_idx, arr_82_item)
                 {
                     jm_path_t arr_82_lpath = (jm_path_t) { NULL, arr_82_idx, (path ? &lpath_81 : NULL), NULL };
                     // .'$platforms'.0.'|'.12.versions.0
@@ -6868,7 +6868,7 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.11.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000534f6c6c6544LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000534f6c6c6544LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_DellOS\" [.'$platforms'.0.'|'.11.name]", (path ? &lpath_82 : NULL));
@@ -6889,7 +6889,7 @@ static INLINE bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_83_idx;
                 json_t *arr_83_item;
-                json_array_foreach(pval, arr_83_idx, arr_83_item)
+                jm_json_array_foreach(pval, arr_83_idx, arr_83_item)
                 {
                     jm_path_t arr_83_lpath = (jm_path_t) { NULL, arr_83_idx, (path ? &lpath_82 : NULL), NULL };
                     // .'$platforms'.0.'|'.11.versions.0
@@ -6954,7 +6954,7 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.10.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006e6169626544LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006e6169626544LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Debian\" [.'$platforms'.0.'|'.10.name]", (path ? &lpath_83 : NULL));
@@ -6975,7 +6975,7 @@ static INLINE bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_84_idx;
                 json_t *arr_84_item;
-                json_array_foreach(pval, arr_84_idx, arr_84_item)
+                jm_json_array_foreach(pval, arr_84_idx, arr_84_item)
                 {
                     jm_path_t arr_84_lpath = (jm_path_t) { NULL, arr_84_idx, (path ? &lpath_83 : NULL), NULL };
                     // .'$platforms'.0.'|'.10.versions.0
@@ -7037,7 +7037,7 @@ static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.9.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000044534274654eLL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000044534274654eLL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_NetBSD\" [.'$platforms'.0.'|'.9.name]", (path ? &lpath_84 : NULL));
@@ -7058,7 +7058,7 @@ static INLINE bool _jm_obj_37(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_85_idx;
                 json_t *arr_85_item;
-                json_array_foreach(pval, arr_85_idx, arr_85_item)
+                jm_json_array_foreach(pval, arr_85_idx, arr_85_item)
                 {
                     jm_path_t arr_85_lpath = (jm_path_t) { NULL, arr_85_idx, (path ? &lpath_84 : NULL), NULL };
                     // .'$platforms'.0.'|'.9.versions.0
@@ -7119,7 +7119,7 @@ static INLINE bool _jm_obj_38(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.8.name
-            res = json_is_string(pval) && jm_str_eq_8(json_string_value(pval), 0x0073756c756d7543LL);
+            res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x0073756c756d7543LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Cumulus\" [.'$platforms'.0.'|'.8.name]", (path ? &lpath_85 : NULL));
@@ -7140,7 +7140,7 @@ static INLINE bool _jm_obj_38(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_86_idx;
                 json_t *arr_86_item;
-                json_array_foreach(pval, arr_86_idx, arr_86_item)
+                jm_json_array_foreach(pval, arr_86_idx, arr_86_item)
                 {
                     jm_path_t arr_86_lpath = (jm_path_t) { NULL, arr_86_idx, (path ? &lpath_85 : NULL), NULL };
                     // .'$platforms'.0.'|'.8.versions.0
@@ -7188,7 +7188,7 @@ static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.7.name
             const char *sval_22;
-            res = json_is_string(pval) && ((sval_22 = json_string_value(pval)), jm_str_eq_8(sval_22, 0x6e694c7261656c43LL) && jm_str_eq_3(sval_22 + 8, 0x00007875));
+            res = json_is_string(pval) && ((sval_22 = jm_json_string_value(pval)), jm_str_eq_8(sval_22, 0x6e694c7261656c43LL) && jm_str_eq_3(sval_22 + 8, 0x00007875));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_ClearLinux\" [.'$platforms'.0.'|'.7.name]", (path ? &lpath_86 : NULL));
@@ -7209,11 +7209,11 @@ static INLINE bool _jm_obj_39(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_87_idx;
                 json_t *arr_87_item;
-                json_array_foreach(pval, arr_87_idx, arr_87_item)
+                jm_json_array_foreach(pval, arr_87_idx, arr_87_item)
                 {
                     jm_path_t arr_87_lpath = (jm_path_t) { NULL, arr_87_idx, (path ? &lpath_86 : NULL), NULL };
                     // .'$platforms'.0.'|'.7.versions.0
-                    res = json_is_string(arr_87_item) && jm_str_eq_4(json_string_value(arr_87_item), 0x006c6c61);
+                    res = json_is_string(arr_87_item) && jm_str_eq_4(jm_json_string_value(arr_87_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.7.versions.0]", ((path ? &lpath_86 : NULL) ? &arr_87_lpath : NULL));
@@ -7268,7 +7268,7 @@ static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.6.name
             const char *sval_23;
-            res = json_is_string(pval) && ((sval_23 = json_string_value(pval)), jm_str_eq_8(sval_23, 0x694c206172747341LL) && jm_str_eq_4(sval_23 + 8, 0x0078756e));
+            res = json_is_string(pval) && ((sval_23 = jm_json_string_value(pval)), jm_str_eq_8(sval_23, 0x694c206172747341LL) && jm_str_eq_4(sval_23 + 8, 0x0078756e));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Astra Linux\" [.'$platforms'.0.'|'.6.name]", (path ? &lpath_87 : NULL));
@@ -7289,7 +7289,7 @@ static INLINE bool _jm_obj_40(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_88_idx;
                 json_t *arr_88_item;
-                json_array_foreach(pval, arr_88_idx, arr_88_item)
+                jm_json_array_foreach(pval, arr_88_idx, arr_88_item)
                 {
                     jm_path_t arr_88_lpath = (jm_path_t) { NULL, arr_88_idx, (path ? &lpath_87 : NULL), NULL };
                     // .'$platforms'.0.'|'.6.versions.0
@@ -7337,7 +7337,7 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.5.name
             const char *sval_24;
-            res = json_is_string(pval) && ((sval_24 = json_string_value(pval)), jm_str_eq_8(sval_24, 0x756e694c68637241LL) && jm_str_eq_2(sval_24 + 8, 0x00000078));
+            res = json_is_string(pval) && ((sval_24 = jm_json_string_value(pval)), jm_str_eq_8(sval_24, 0x756e694c68637241LL) && jm_str_eq_2(sval_24 + 8, 0x00000078));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_ArchLinux\" [.'$platforms'.0.'|'.5.name]", (path ? &lpath_88 : NULL));
@@ -7358,11 +7358,11 @@ static INLINE bool _jm_obj_41(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_89_idx;
                 json_t *arr_89_item;
-                json_array_foreach(pval, arr_89_idx, arr_89_item)
+                jm_json_array_foreach(pval, arr_89_idx, arr_89_item)
                 {
                     jm_path_t arr_89_lpath = (jm_path_t) { NULL, arr_89_idx, (path ? &lpath_88 : NULL), NULL };
                     // .'$platforms'.0.'|'.5.versions.0
-                    res = json_is_string(arr_89_item) && jm_str_eq_4(json_string_value(arr_89_item), 0x006c6c61);
+                    res = json_is_string(arr_89_item) && jm_str_eq_4(jm_json_string_value(arr_89_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.5.versions.0]", ((path ? &lpath_88 : NULL) ? &arr_89_lpath : NULL));
@@ -7405,7 +7405,7 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.4.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00736f61);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00736f61);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_aos\" [.'$platforms'.0.'|'.4.name]", (path ? &lpath_89 : NULL));
@@ -7426,11 +7426,11 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_90_idx;
                 json_t *arr_90_item;
-                json_array_foreach(pval, arr_90_idx, arr_90_item)
+                jm_json_array_foreach(pval, arr_90_idx, arr_90_item)
                 {
                     jm_path_t arr_90_lpath = (jm_path_t) { NULL, arr_90_idx, (path ? &lpath_89 : NULL), NULL };
                     // .'$platforms'.0.'|'.4.versions.0
-                    res = json_is_string(arr_90_item) && jm_str_eq_4(json_string_value(arr_90_item), 0x006c6c61);
+                    res = json_is_string(arr_90_item) && jm_str_eq_4(jm_json_string_value(arr_90_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.4.versions.0]", ((path ? &lpath_89 : NULL) ? &arr_90_lpath : NULL));
@@ -7484,7 +7484,7 @@ static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may name property
             // .'$platforms'.0.'|'.3.name
             const char *sval_25;
-            res = json_is_string(pval) && ((sval_25 = json_string_value(pval)), jm_str_eq_8(sval_25, 0x4c206e6f7a616d41LL) && jm_str_eq_5(sval_25 + 8, 0x0000000078756e69LL));
+            res = json_is_string(pval) && ((sval_25 = jm_json_string_value(pval)), jm_str_eq_8(sval_25, 0x4c206e6f7a616d41LL) && jm_str_eq_5(sval_25 + 8, 0x0000000078756e69LL));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Amazon Linux\" [.'$platforms'.0.'|'.3.name]", (path ? &lpath_90 : NULL));
@@ -7505,7 +7505,7 @@ static INLINE bool _jm_obj_43(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_91_idx;
                 json_t *arr_91_item;
-                json_array_foreach(pval, arr_91_idx, arr_91_item)
+                jm_json_array_foreach(pval, arr_91_idx, arr_91_item)
                 {
                     jm_path_t arr_91_lpath = (jm_path_t) { NULL, arr_91_idx, (path ? &lpath_90 : NULL), NULL };
                     // .'$platforms'.0.'|'.3.versions.0
@@ -7572,7 +7572,7 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.2.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x00006e6f7a616d41LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x00006e6f7a616d41LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Amazon\" [.'$platforms'.0.'|'.2.name]", (path ? &lpath_91 : NULL));
@@ -7593,7 +7593,7 @@ static INLINE bool _jm_obj_44(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_92_idx;
                 json_t *arr_92_item;
-                json_array_foreach(pval, arr_92_idx, arr_92_item)
+                jm_json_array_foreach(pval, arr_92_idx, arr_92_item)
                 {
                     jm_path_t arr_92_lpath = (jm_path_t) { NULL, arr_92_idx, (path ? &lpath_91 : NULL), NULL };
                     // .'$platforms'.0.'|'.2.versions.0
@@ -7640,7 +7640,7 @@ static INLINE bool _jm_obj_45(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.1.name
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000656e69706c41LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000656e69706c41LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Alpine\" [.'$platforms'.0.'|'.1.name]", (path ? &lpath_92 : NULL));
@@ -7661,11 +7661,11 @@ static INLINE bool _jm_obj_45(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_93_idx;
                 json_t *arr_93_item;
-                json_array_foreach(pval, arr_93_idx, arr_93_item)
+                jm_json_array_foreach(pval, arr_93_idx, arr_93_item)
                 {
                     jm_path_t arr_93_lpath = (jm_path_t) { NULL, arr_93_idx, (path ? &lpath_92 : NULL), NULL };
                     // .'$platforms'.0.'|'.1.versions.0
-                    res = json_is_string(arr_93_item) && jm_str_eq_4(json_string_value(arr_93_item), 0x006c6c61);
+                    res = json_is_string(arr_93_item) && jm_str_eq_4(jm_json_string_value(arr_93_item), 0x006c6c61);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_all\" [.'$platforms'.0.'|'.1.versions.0]", ((path ? &lpath_92 : NULL) ? &arr_93_lpath : NULL));
@@ -7718,7 +7718,7 @@ static INLINE bool _jm_obj_46(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may name property
             // .'$platforms'.0.'|'.0.name
-            res = json_is_string(pval) && jm_str_eq_4(json_string_value(pval), 0x00584941);
+            res = json_is_string(pval) && jm_str_eq_4(jm_json_string_value(pval), 0x00584941);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_AIX\" [.'$platforms'.0.'|'.0.name]", (path ? &lpath_93 : NULL));
@@ -7739,7 +7739,7 @@ static INLINE bool _jm_obj_46(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 size_t arr_94_idx;
                 json_t *arr_94_item;
-                json_array_foreach(pval, arr_94_idx, arr_94_item)
+                jm_json_array_foreach(pval, arr_94_idx, arr_94_item)
                 {
                     jm_path_t arr_94_lpath = (jm_path_t) { NULL, arr_94_idx, (path ? &lpath_93 : NULL), NULL };
                     // .'$platforms'.0.'|'.0.versions.0
@@ -7776,7 +7776,7 @@ static bool json_model_50(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_47_idx;
         json_t *arr_47_item;
-        json_array_foreach(val, arr_47_idx, arr_47_item)
+        jm_json_array_foreach(val, arr_47_idx, arr_47_item)
         {
             jm_path_t arr_47_lpath = (jm_path_t) { NULL, arr_47_idx, path, NULL };
             // .'$platforms'.0
@@ -8138,7 +8138,7 @@ static bool json_model_51(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_95_idx;
                     json_t *arr_95_item;
-                    json_array_foreach(pval, arr_95_idx, arr_95_item)
+                    jm_json_array_foreach(pval, arr_95_idx, arr_95_item)
                     {
                         jm_path_t arr_95_lpath = (jm_path_t) { NULL, arr_95_idx, (path ? &lpath_94 : NULL), NULL };
                         // .'$GalaxyInfoModelCollection'.galaxy_tags.0
@@ -8199,7 +8199,7 @@ static bool json_model_51(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may namespace property
                 // .'$GalaxyInfoModelCollection'.namespace
                 // "/^[a-z][-a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_94 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_94 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][-a-z0-9_]+$/\" [.'$GalaxyInfoModelCollection'.namespace]", (path ? &lpath_94 : NULL));
@@ -8226,7 +8226,7 @@ static bool json_model_51(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may role_name property
                 // .'$GalaxyInfoModelCollection'.role_name
                 // "/^[a-z][a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_1(json_string_value(pval), (path ? &lpath_94 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), (path ? &lpath_94 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][a-z0-9_]+$/\" [.'$GalaxyInfoModelCollection'.role_name]", (path ? &lpath_94 : NULL));
@@ -8486,7 +8486,7 @@ static bool json_model_53(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     size_t arr_96_idx;
                     json_t *arr_96_item;
-                    json_array_foreach(pval, arr_96_idx, arr_96_item)
+                    jm_json_array_foreach(pval, arr_96_idx, arr_96_item)
                     {
                         jm_path_t arr_96_lpath = (jm_path_t) { NULL, arr_96_idx, (path ? &lpath_96 : NULL), NULL };
                         // .'$GalaxyInfoModelStandalone'.galaxy_tags.0
@@ -8511,7 +8511,7 @@ static bool json_model_53(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may namespace property
                 // .'$GalaxyInfoModelStandalone'.namespace
                 // "/^[a-z][-a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_96 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_96 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][-a-z0-9_]+$/\" [.'$GalaxyInfoModelStandalone'.namespace]", (path ? &lpath_96 : NULL));
@@ -8525,7 +8525,7 @@ static bool json_model_53(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may role_name property
                 // .'$GalaxyInfoModelStandalone'.role_name
                 // "/^[a-z][a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_1(json_string_value(pval), (path ? &lpath_96 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), (path ? &lpath_96 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][a-z0-9_]+$/\" [.'$GalaxyInfoModelStandalone'.role_name]", (path ? &lpath_96 : NULL));
@@ -8737,7 +8737,7 @@ static INLINE bool _jm_obj_47(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_97_idx;
                     json_t *arr_97_item;
-                    json_array_foreach(pval, arr_97_idx, arr_97_item)
+                    jm_json_array_foreach(pval, arr_97_idx, arr_97_item)
                     {
                         jm_path_t arr_97_lpath = (jm_path_t) { NULL, arr_97_idx, (path ? &lpath_97 : NULL), NULL };
                         // .'$GalaxyInfoModel'.'|'.1.galaxy_tags.0
@@ -8775,7 +8775,7 @@ static INLINE bool _jm_obj_47(const json_t *val, jm_path_t *path, jm_report_t *r
                 // handle may namespace property
                 // .'$GalaxyInfoModel'.'|'.1.namespace
                 // "/^[a-z][-a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_97 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_97 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][-a-z0-9_]+$/\" [.'$GalaxyInfoModel'.'|'.1.namespace]", (path ? &lpath_97 : NULL));
@@ -8789,7 +8789,7 @@ static INLINE bool _jm_obj_47(const json_t *val, jm_path_t *path, jm_report_t *r
                 // handle may role_name property
                 // .'$GalaxyInfoModel'.'|'.1.role_name
                 // "/^[a-z][a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_1(json_string_value(pval), (path ? &lpath_97 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), (path ? &lpath_97 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][a-z0-9_]+$/\" [.'$GalaxyInfoModel'.'|'.1.role_name]", (path ? &lpath_97 : NULL));
@@ -8975,7 +8975,7 @@ static INLINE bool _jm_obj_48(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     size_t arr_98_idx;
                     json_t *arr_98_item;
-                    json_array_foreach(pval, arr_98_idx, arr_98_item)
+                    jm_json_array_foreach(pval, arr_98_idx, arr_98_item)
                     {
                         jm_path_t arr_98_lpath = (jm_path_t) { NULL, arr_98_idx, (path ? &lpath_98 : NULL), NULL };
                         // .'$GalaxyInfoModel'.'|'.2.galaxy_tags.0
@@ -9013,7 +9013,7 @@ static INLINE bool _jm_obj_48(const json_t *val, jm_path_t *path, jm_report_t *r
                 // handle may namespace property
                 // .'$GalaxyInfoModel'.'|'.2.namespace
                 // "/^[a-z][-a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_98 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_98 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][-a-z0-9_]+$/\" [.'$GalaxyInfoModel'.'|'.2.namespace]", (path ? &lpath_98 : NULL));
@@ -9027,7 +9027,7 @@ static INLINE bool _jm_obj_48(const json_t *val, jm_path_t *path, jm_report_t *r
                 // handle may role_name property
                 // .'$GalaxyInfoModel'.'|'.2.role_name
                 // "/^[a-z][a-z0-9_]+$/"
-                res = json_is_string(pval) && _jm_re_1(json_string_value(pval), (path ? &lpath_98 : NULL), rep);
+                res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), (path ? &lpath_98 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z][a-z0-9_]+$/\" [.'$GalaxyInfoModel'.'|'.2.role_name]", (path ? &lpath_98 : NULL));
@@ -9203,12 +9203,12 @@ static bool json_model_55(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_99_idx;
         json_t *arr_99_item;
-        json_array_foreach(val, arr_99_idx, arr_99_item)
+        jm_json_array_foreach(val, arr_99_idx, arr_99_item)
         {
             jm_path_t arr_99_lpath = (jm_path_t) { NULL, arr_99_idx, path, NULL };
             // .'$collections'.0
             // "/^[a-z_]+\\.[a-z_]+$/"
-            res = json_is_string(arr_99_item) && _jm_re_2(json_string_value(arr_99_item), (path ? &arr_99_lpath : NULL), rep);
+            res = json_is_string(arr_99_item) && _jm_re_2(jm_json_string_value(arr_99_item), (path ? &arr_99_lpath : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[a-z_]+\\\\.[a-z_]+$/\" [.'$collections'.0]", (path ? &arr_99_lpath : NULL));
@@ -9243,7 +9243,7 @@ static bool json_model_56(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_100_idx;
                 json_t *arr_100_item;
-                json_array_foreach(val, arr_100_idx, arr_100_item)
+                jm_json_array_foreach(val, arr_100_idx, arr_100_item)
                 {
                     jm_path_t arr_100_lpath = (jm_path_t) { NULL, arr_100_idx, path, NULL };
                     // .'$complex_conditional'.'|'.2.0
@@ -9384,7 +9384,7 @@ static bool json_model_57(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         size_t arr_101_idx;
                         json_t *arr_101_item;
-                        json_array_foreach(pval, arr_101_idx, arr_101_item)
+                        jm_json_array_foreach(pval, arr_101_idx, arr_101_item)
                         {
                             jm_path_t arr_101_lpath = (jm_path_t) { NULL, arr_101_idx, (path ? &lpath_99 : NULL), NULL };
                             // .'$DependencyModelLoose'.tags.'|'.1.0
@@ -9694,7 +9694,7 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_102_idx;
                 json_t *arr_102_item;
-                json_array_foreach(pval, arr_102_idx, arr_102_item)
+                jm_json_array_foreach(pval, arr_102_idx, arr_102_item)
                 {
                     jm_path_t arr_102_lpath = (jm_path_t) { NULL, arr_102_idx, (path ? &lpath_103 : NULL), NULL };
                     // .'$AnsibleMetaObj'.dependencies.0

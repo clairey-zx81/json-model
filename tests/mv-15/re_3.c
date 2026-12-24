@@ -24,7 +24,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
     // "/^((file|https?)://.*|\\./.+|\\.\\./.+)$/"
-    bool res = json_is_string(val) && _jm_re_0(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_0(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^((file|https?)://.*|\\\\./.+|\\\\.\\\\./.+)$/\" [.]", path);

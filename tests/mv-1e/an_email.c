@@ -17,7 +17,7 @@ static bool jm_is_email(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
-    bool res = json_is_string(val) && jm_is_email(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && jm_is_email(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$EMAIL\" [.]", path);

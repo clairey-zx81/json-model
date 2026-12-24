@@ -14,17 +14,17 @@ const size_t check_model_map_size = 1;
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
-    bool res = json_is_array(val) && json_array_size(val) == 2;
+    bool res = json_is_array(val) && jm_json_array_size(val) == 2;
     if (likely(res))
     {
         jm_path_t lpath_0 = (jm_path_t) { NULL, 0, path, NULL };
         // .0
-        res = json_is_boolean(json_array_get(val, 0));
+        res = json_is_boolean(jm_json_array_get(val, 0));
         if (likely(res))
         {
             lpath_0 = (jm_path_t) { NULL, 1, path, NULL };
             // .1
-            res = json_is_integer(json_array_get(val, 1)) && json_integer_value(json_array_get(val, 1)) >= 0;
+            res = json_is_integer(jm_json_array_get(val, 1)) && json_integer_value(jm_json_array_get(val, 1)) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.1]", (path ? &lpath_0 : NULL));

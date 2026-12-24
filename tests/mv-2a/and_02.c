@@ -103,7 +103,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must f property
             must_count += 1;
             // .'&'.0.f
-            res = json_is_real(pval) && json_real_value(pval) > 0.0;
+            res = json_is_real(pval) && jm_json_real_value(pval) > 0.0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1.0 strict float [.'&'.0.f]", (path ? &lpath_1 : NULL));

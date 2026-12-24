@@ -696,7 +696,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may pattern property
                 // .'$tight#String'.pattern
-                res = jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_4 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_4 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$tight#String'.pattern]", (path ? &lpath_4 : NULL));
@@ -3772,7 +3772,7 @@ static bool json_model_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must $ref property
             must_count += 1;
             // .'$tight#Ref'.'$ref'
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_42 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_42 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$tight#Ref'.'$ref']", (path ? &lpath_42 : NULL));

@@ -17,7 +17,7 @@ static bool jm_is_ip6(const char *s, jm_path_t *path, jm_report_t *rep);
 
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_string(val) && (jm_is_host(json_string_value(val), NULL, NULL) && jm_str_len(json_string_value(val)) <= 255 || jm_is_ip4(json_string_value(val), NULL, NULL) || jm_is_ip6(json_string_value(val), NULL, NULL));
+    return json_is_string(val) && (json_is_string(val) && jm_is_host(jm_json_string_value(val), NULL, NULL) && jm_str_len(jm_json_string_value(val)) <= 255 || json_is_string(val) && jm_is_ip4(jm_json_string_value(val), NULL, NULL) || json_is_string(val) && jm_is_ip6(jm_json_string_value(val), NULL, NULL));
 }
 
 jm_check_fun_t check_model_map(const char *pname)

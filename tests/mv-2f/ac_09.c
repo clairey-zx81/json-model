@@ -28,7 +28,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
     {
         if (likely(_jm_re_0(prop, NULL, NULL)))
         {
-            res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x00616c62);
+            res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x00616c62);
             if (unlikely(! res))
                 return false;
         }
@@ -45,9 +45,9 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
-            res = json_is_string(arr_0_item) && jm_str_eq_3(json_string_value(arr_0_item), 0x006f6f66);
+            res = json_is_string(arr_0_item) && jm_str_eq_3(jm_json_string_value(arr_0_item), 0x006f6f66);
             if (unlikely(! res))
                 break;
         }

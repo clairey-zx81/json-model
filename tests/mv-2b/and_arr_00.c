@@ -19,17 +19,17 @@ static INLINE bool _jm_re_0(const char *s, jm_path_t *path, jm_report_t *rep)
 
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_string(val) && _jm_re_0(json_string_value(val), NULL, NULL);
+    return json_is_string(val) && _jm_re_0(jm_json_string_value(val), NULL, NULL);
 }
 
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    bool res = json_is_array(val) && json_array_size(val) == 2;
+    bool res = json_is_array(val) && jm_json_array_size(val) == 2;
     if (likely(res))
     {
-        res = json_model_2(json_array_get(val, 0), NULL, NULL);
+        res = json_model_2(jm_json_array_get(val, 0), NULL, NULL);
         if (likely(res))
-            res = json_model_2(json_array_get(val, 1), NULL, NULL);
+            res = json_model_2(jm_json_array_get(val, 1), NULL, NULL);
     }
     return res;
 }

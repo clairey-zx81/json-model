@@ -44,7 +44,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must id property
             must_count += 1;
             // .'$PersonId'.id
-            res = jm_is_valid_uuid(json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_uuid(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$UUID\" [.'$PersonId'.id]", (path ? &lpath_0 : NULL));
@@ -86,7 +86,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must birth property
             must_count += 1;
             // .'$PersonId'.birth
-            res = jm_is_valid_date(json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_date(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DATE\" [.'$PersonId'.birth]", (path ? &lpath_0 : NULL));
@@ -101,7 +101,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$PersonId'.genre
             // "/^[MFUN]$/"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[MFUN]$/\" [.'$PersonId'.genre]", (path ? &lpath_0 : NULL));
@@ -193,7 +193,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must birth property
             must_count += 1;
             // .'$Person'.birth
-            res = jm_is_valid_date(json_string_value(pval), (path ? &lpath_1 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_date(jm_json_string_value(pval), (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DATE\" [.'$Person'.birth]", (path ? &lpath_1 : NULL));
@@ -208,7 +208,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$Person'.genre
             // "/^[MFUN]$/"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_1 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[MFUN]$/\" [.'$Person'.genre]", (path ? &lpath_1 : NULL));
@@ -292,7 +292,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may birth property
             // .'$PersonDiff'.birth
-            res = jm_is_valid_date(json_string_value(pval), (path ? &lpath_2 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_date(jm_json_string_value(pval), (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DATE\" [.'$PersonDiff'.birth]", (path ? &lpath_2 : NULL));
@@ -306,7 +306,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may genre property
             // .'$PersonDiff'.genre
             // "/^[MFUN]$/"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_2 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[MFUN]$/\" [.'$PersonDiff'.genre]", (path ? &lpath_2 : NULL));

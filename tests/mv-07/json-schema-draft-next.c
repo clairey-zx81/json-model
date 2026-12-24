@@ -191,7 +191,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may $schema property
                 // .'$core'.'$schema'
-                res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.'$core'.'$schema']", (path ? &lpath_0 : NULL));
@@ -930,7 +930,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may pattern property
                     // .'$validation'.pattern
-                    res = jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_7 : NULL), rep);
+                    res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_7 : NULL), rep);
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$validation'.pattern]", (path ? &lpath_7 : NULL));
@@ -1634,7 +1634,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may $schema property
                         // .'$ObjectSchema'.'$schema'
-                        res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_15 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_15 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.'$ObjectSchema'.'$schema']", (path ? &lpath_15 : NULL));
@@ -2252,7 +2252,7 @@ static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may pattern property
                         // .'$ObjectSchema'.pattern
-                        res = jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_15 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_15 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$ObjectSchema'.pattern]", (path ? &lpath_15 : NULL));

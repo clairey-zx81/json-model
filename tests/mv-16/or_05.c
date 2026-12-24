@@ -46,19 +46,19 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'|'.0
         // "/[0-9]/"
-        res = _jm_re_2(json_string_value(val), path, rep);
+        res = _jm_re_2(jm_json_string_value(val), path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[0-9]/\" [.'|'.0]", path);
             // .'|'.1
             // "/[a-z]/"
-            res = _jm_re_1(json_string_value(val), path, rep);
+            res = _jm_re_1(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[a-z]/\" [.'|'.1]", path);
                 // .'|'.2
                 // "/[A-Z]/"
-                res = _jm_re_0(json_string_value(val), path, rep);
+                res = _jm_re_0(jm_json_string_value(val), path, rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[A-Z]/\" [.'|'.2]", path);

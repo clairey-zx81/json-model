@@ -35,13 +35,13 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$Aa'.'|'.1]", path);
             // .'$Aa'.'|'.2
-            res = json_is_real(val) && json_real_value(val) > 0.0;
+            res = json_is_real(val) && jm_json_real_value(val) > 0.0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1.0 strict float [.'$Aa'.'|'.2]", path);
                 // .'$Aa'.'|'.3
                 // "/[a-z]/"
-                res = json_is_string(val) && _jm_re_0(json_string_value(val), path, rep);
+                res = json_is_string(val) && _jm_re_0(jm_json_string_value(val), path, rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[a-z]/\" [.'$Aa'.'|'.3]", path);

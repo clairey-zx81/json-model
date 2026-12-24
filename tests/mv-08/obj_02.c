@@ -55,7 +55,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$ls0'.0
-            res = jm_is_valid_url(jm_json_string_value(arr_1_item), (path ? &arr_1_lpath : NULL), rep);
+            res = json_is_string(arr_1_item) && jm_is_valid_url(jm_json_string_value(arr_1_item), (path ? &arr_1_lpath : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$ls0'.0]", (path ? &arr_1_lpath : NULL));

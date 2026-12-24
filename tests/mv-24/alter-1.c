@@ -27,7 +27,7 @@ const size_t check_model_map_size = 6;
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$g'
-    return json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000067);
+    return json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000067);
 }
 
 static INLINE bool _jm_cst_0_str_test(const char *s)
@@ -62,7 +62,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must t property
             must_count += 1;
             // .'$d'.t
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000064);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000064);
             if (unlikely(! res))
                 return false;
             continue;
@@ -143,7 +143,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'$alternative'.'|'.0.t
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000061);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
             if (unlikely(! res))
                 return false;
             continue;
@@ -223,7 +223,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'$alternative'.'|'.2.t
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000067);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000067);
             if (unlikely(! res))
                 return false;
             continue;

@@ -21,20 +21,20 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // .'|'.0
         // "/^abcdefghij/"
         const char *sval_0;
-        res = ((sval_0 = json_string_value(val)), jm_str_eq_8(sval_0, 0x6867666564636261LL) && jm_str_eq_2(sval_0 + 8, 0x00006a69));
+        res = ((sval_0 = jm_json_string_value(val)), jm_str_eq_8(sval_0, 0x6867666564636261LL) && jm_str_eq_2(sval_0 + 8, 0x00006a69));
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^abcdefghij/\" [.'|'.0]", path);
             // .'|'.1
             // "/^klmnopqrst$/"
             const char *sval_1;
-            res = ((sval_1 = json_string_value(val)), jm_str_eq_8(sval_1, 0x7271706f6e6d6c6bLL) && jm_str_eq_3(sval_1 + 8, 0x00007473));
+            res = ((sval_1 = jm_json_string_value(val)), jm_str_eq_8(sval_1, 0x7271706f6e6d6c6bLL) && jm_str_eq_3(sval_1 + 8, 0x00007473));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^klmnopqrst$/\" [.'|'.1]", path);
                 // .'|'.2
                 // "/qrstuvwxyz$/"
-                res = strlen(json_string_value(val)) >= strlen("qrstuvwxyz") && strcmp(json_string_value(val) + strlen(json_string_value(val)) - strlen("qrstuvwxyz"), "qrstuvwxyz") == 0;
+                res = strlen(jm_json_string_value(val)) >= strlen("qrstuvwxyz") && strcmp(jm_json_string_value(val) + strlen(jm_json_string_value(val)) - strlen("qrstuvwxyz"), "qrstuvwxyz") == 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"/qrstuvwxyz$/\" [.'|'.2]", path);

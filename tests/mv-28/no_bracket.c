@@ -24,7 +24,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
     // "/^[^\\[\\]]*$/"
-    return json_is_string(val) && _jm_re_0(json_string_value(val), NULL, NULL);
+    return json_is_string(val) && _jm_re_0(jm_json_string_value(val), NULL, NULL);
 }
 
 jm_check_fun_t check_model_map(const char *pname)

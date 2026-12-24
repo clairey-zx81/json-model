@@ -30,7 +30,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may c property
             // .'$foo'.c
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000059);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000059);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Y\" [.'$foo'.c]", (path ? &lpath_0 : NULL));

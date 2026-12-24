@@ -284,17 +284,17 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_array(pval);
             if (likely(res))
             {
-                int64_t size_0 = json_array_size(pval);
+                int64_t size_0 = jm_json_array_size(pval);
                 if (likely(size_0 >= 1))
                 {
                     // unrolled prefix type check
-                    json_t * item_0 = json_array_get(pval, 0);
+                    json_t * item_0 = jm_json_array_get(pval, 0);
                     res = json_is_string(item_0);
                     if (likely(res))
                     {
                         for (int64_t scan_0_idx = 1; scan_0_idx < size_0; scan_0_idx++)
                         {
-                            json_t * item_1 = json_array_get(pval, scan_0_idx);
+                            json_t * item_1 = jm_json_array_get(pval, scan_0_idx);
                             res = json_is_string(item_1);
                             if (unlikely(! res))
                             {
@@ -713,7 +713,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (rep) jm_report_add_entry(rep, "not an object [.'$Empty']", path);
         return false;
     }
-    if (likely(json_object_size(val) == 0))
+    if (likely(jm_json_object_size(val) == 0))
         return true;
     else
     {
@@ -1219,17 +1219,17 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_array(pval);
             if (likely(res))
             {
-                int64_t size_1 = json_array_size(pval);
+                int64_t size_1 = jm_json_array_size(pval);
                 if (likely(size_1 >= 1))
                 {
                     // unrolled prefix type check
-                    json_t * item_2 = json_array_get(pval, 0);
+                    json_t * item_2 = jm_json_array_get(pval, 0);
                     res = json_is_string(item_2);
                     if (likely(res))
                     {
                         for (int64_t scan_1_idx = 1; scan_1_idx < size_1; scan_1_idx++)
                         {
-                            json_t * item_3 = json_array_get(pval, scan_1_idx);
+                            json_t * item_3 = jm_json_array_get(pval, scan_1_idx);
                             res = json_is_string(item_3);
                             if (unlikely(! res))
                             {
@@ -2166,17 +2166,17 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_array(pval);
             if (likely(res))
             {
-                int64_t size_2 = json_array_size(pval);
+                int64_t size_2 = jm_json_array_size(pval);
                 if (likely(size_2 >= 1))
                 {
                     // unrolled prefix type check
-                    json_t * item_4 = json_array_get(pval, 0);
+                    json_t * item_4 = jm_json_array_get(pval, 0);
                     res = json_is_string(item_4);
                     if (likely(res))
                     {
                         for (int64_t scan_2_idx = 1; scan_2_idx < size_2; scan_2_idx++)
                         {
-                            json_t * item_5 = json_array_get(pval, scan_2_idx);
+                            json_t * item_5 = jm_json_array_get(pval, scan_2_idx);
                             res = json_is_string(item_5);
                             if (unlikely(! res))
                             {

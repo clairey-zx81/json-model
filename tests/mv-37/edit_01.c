@@ -31,7 +31,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may a property
             // .'$Foo'.a
             // "/^a/"
-            res = json_is_string(pval) && jm_str_eq_1(json_string_value(pval), 0x61);
+            res = json_is_string(pval) && jm_str_eq_1(jm_json_string_value(pval), 0x61);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^a/\" [.'$Foo'.a]", (path ? &lpath_0 : NULL));
@@ -45,7 +45,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle may b property
             // .'$Foo'.b
             // "/^b/"
-            res = json_is_string(pval) && jm_str_eq_1(json_string_value(pval), 0x62);
+            res = json_is_string(pval) && jm_str_eq_1(jm_json_string_value(pval), 0x62);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^b/\" [.'$Foo'.b]", (path ? &lpath_0 : NULL));

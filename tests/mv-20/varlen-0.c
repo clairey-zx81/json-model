@@ -19,12 +19,12 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_array(val);
     if (likely(res))
     {
-        int64_t len_0 = json_array_size(val);
+        int64_t len_0 = jm_json_array_size(val);
         if (len_0 > 0)
         {
             lpath_0 = (jm_path_t) { NULL, 0, path, NULL };
             // .'@'.0
-            res = json_is_integer(json_array_get(val, 0));
+            res = json_is_integer(jm_json_array_get(val, 0));
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a -1 strict int [.'@'.0]", (path ? &lpath_0 : NULL));
@@ -36,7 +36,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 lpath_0 = (jm_path_t) { NULL, 1, path, NULL };
                 // .'@'.1
-                res = json_is_string(json_array_get(val, 1));
+                res = json_is_string(jm_json_array_get(val, 1));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'@'.1]", (path ? &lpath_0 : NULL));
@@ -48,7 +48,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     lpath_0 = (jm_path_t) { NULL, idx_0, path, NULL };
                     // .'@'.2
-                    res = json_is_boolean(json_array_get(val, idx_0));
+                    res = json_is_boolean(jm_json_array_get(val, idx_0));
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a bool [.'@'.2]", (path ? &lpath_0 : NULL));
@@ -60,7 +60,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_0 = json_array_size(val);
+        int64_t ival_0 = jm_json_array_size(val);
         res = ival_0 >= 5;
         if (unlikely(! res))
         {

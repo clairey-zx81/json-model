@@ -56,7 +56,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$neStr'
     // "/./"
-    bool res = json_is_string(val) && _jm_re_0(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_0(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/./\" [.'$neStr']", path);
@@ -74,7 +74,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_0_idx;
         json_t *arr_0_item;
-        json_array_foreach(val, arr_0_idx, arr_0_item)
+        jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$neStrList'.'@'.0
@@ -88,7 +88,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_0 = json_array_size(val);
+        int64_t ival_0 = jm_json_array_size(val);
         res = jm_str_array_is_unique(val, path, rep) && ival_0 >= 1;
         if (unlikely(! res))
         {
@@ -158,7 +158,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         size_t arr_1_idx;
         json_t *arr_1_item;
-        json_array_foreach(val, arr_1_idx, arr_1_item)
+        jm_json_array_foreach(val, arr_1_idx, arr_1_item)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$LicenseList'.'@'.0
@@ -172,7 +172,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     if (likely(res))
     {
-        int64_t ival_1 = json_array_size(val);
+        int64_t ival_1 = jm_json_array_size(val);
         res = jm_str_array_is_unique(val, path, rep) && ival_1 >= 1;
         if (unlikely(! res))
         {
@@ -329,7 +329,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may web property
             // .'$Resources'.bugtracker.web
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_2 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Resources'.bugtracker.web]", (path ? &lpath_2 : NULL));
@@ -342,7 +342,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may mailto property
             // .'$Resources'.bugtracker.mailto
-            res = json_is_string(pval) && jm_is_email(json_string_value(pval), (path ? &lpath_2 : NULL), rep);
+            res = json_is_string(pval) && jm_is_email(jm_json_string_value(pval), (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$EMAIL\" [.'$Resources'.bugtracker.mailto]", (path ? &lpath_2 : NULL));
@@ -382,7 +382,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may url property
             // .'$Resources'.repository.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Resources'.repository.url]", (path ? &lpath_3 : NULL));
@@ -395,7 +395,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may web property
             // .'$Resources'.repository.web
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Resources'.repository.web]", (path ? &lpath_3 : NULL));
@@ -409,7 +409,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle may type property
             // .'$Resources'.repository.type
             // "/./"
-            res = json_is_string(pval) && _jm_re_0(json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/./\" [.'$Resources'.repository.type]", (path ? &lpath_3 : NULL));
@@ -443,7 +443,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may homepage property
             // .'$Resources'.homepage
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_1 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Resources'.homepage]", (path ? &lpath_1 : NULL));
@@ -495,7 +495,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$SemVer'
     // "/^\\d+\\.\\d+\\.\\d+[-_A-Za-z0-9]*$/"
-    bool res = json_is_string(val) && _jm_re_2(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_2(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\d+\\\\.\\\\d+\\\\.\\\\d+[-_A-Za-z0-9]*$/\" [.'$SemVer']", path);
@@ -546,7 +546,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Ops'
     // "/^(<=|<|>=|>|!=|==)$/"
-    bool res = json_is_string(val) && _jm_re_3(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_3(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^(<=|<|>=|>|!=|==)$/\" [.'$Ops']", path);
@@ -565,7 +565,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$VersionRange'
     // "/^\\s*(<=|<|>=|>|!=|==)\\s*(\\d+\\.\\d+\\.\\d+[-_A-Za-z0-9]*)\\s*(,\\s*(<=|<|>=|>|!=|==)\\s*(\\d+\\.\\d+\\.\\d+[-_A-Za-z0-9]*))*\\s*$/"
-    bool res = json_is_string(val) && _jm_re_4(json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_4(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\s*(<=|<|>=|>|!=|==)\\\\s*(\\\\d+\\\\.\\\\d+\\\\.\\\\d+[-_A-Za-z0-9]*)\\\\s*(,\\\\s*(<=|<|>=|>|!=|==)\\\\s*(\\\\d+\\\\.\\\\d+\\\\.\\\\d+[-_A-Za-z0-9]*))*\\\\s*$/\" [.'$VersionRange']", path);
@@ -753,7 +753,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
         jm_path_t lpath_8 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .license.'|'.2.''
-        res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_8 : NULL), rep);
+        res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_8 : NULL), rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.license.'|'.2.'']", (path ? &lpath_8 : NULL));
@@ -783,7 +783,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must version property
             must_count += 1;
             // .'meta-spec'.version
-            res = json_is_string(pval) && jm_str_eq_6(json_string_value(pval), 0x000000302e302e31LL);
+            res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x000000302e302e31LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_1.0.0\" [.'meta-spec'.version]", (path ? &lpath_9 : NULL));
@@ -796,7 +796,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may url property
             // .'meta-spec'.url
-            res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_9 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_9 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'meta-spec'.url]", (path ? &lpath_9 : NULL));
@@ -1065,7 +1065,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may url property
                 // .url
-                res = jm_is_valid_url(json_string_value(pval), (path ? &lpath_7 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_7 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.url]", (path ? &lpath_7 : NULL));

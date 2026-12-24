@@ -17,7 +17,7 @@ const size_t check_model_map_size = 4;
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$t'
-    bool res = json_is_string(val) && jm_str_eq_7(json_string_value(val), 0x000032305f747363LL);
+    bool res = json_is_string(val) && jm_str_eq_7(jm_json_string_value(val), 0x000032305f747363LL);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_02\" [.'$t']", path);
@@ -46,7 +46,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must a property
             must_count += 1;
             // .'$r'.a
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.'$r'.a]", (path ? &lpath_0 : NULL));
@@ -60,7 +60,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must b property
             must_count += 1;
             // .'$r'.b
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.'$r'.b]", (path ? &lpath_0 : NULL));
@@ -74,7 +74,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must c property
             must_count += 1;
             // .'$r'.c
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.'$r'.c]", (path ? &lpath_0 : NULL));
@@ -88,7 +88,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must d property
             must_count += 1;
             // .'$r'.d
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.'$r'.d]", (path ? &lpath_0 : NULL));
@@ -147,7 +147,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must e property
             must_count += 1;
             // .'$z'.e
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000032305f747363LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000032305f747363LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_02\" [.'$z'.e]", (path ? &lpath_1 : NULL));
@@ -161,7 +161,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must f property
             must_count += 1;
             // .'$z'.f
-            res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000032305f747363LL);
+            res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000032305f747363LL);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_02\" [.'$z'.f]", (path ? &lpath_1 : NULL));
@@ -215,7 +215,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle must a property
                 must_count += 1;
                 // .a
-                res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+                res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.a]", (path ? &lpath_2 : NULL));
@@ -229,7 +229,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle must b property
                 must_count += 1;
                 // .b
-                res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+                res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.b]", (path ? &lpath_2 : NULL));
@@ -243,7 +243,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle must c property
                 must_count += 1;
                 // .c
-                res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+                res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.c]", (path ? &lpath_2 : NULL));
@@ -260,7 +260,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle must e property
                 must_count += 1;
                 // .e
-                res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000032305f747363LL);
+                res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000032305f747363LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_02\" [.e]", (path ? &lpath_2 : NULL));
@@ -274,7 +274,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle must f property
                 must_count += 1;
                 // .f
-                res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000032305f747363LL);
+                res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000032305f747363LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_02\" [.f]", (path ? &lpath_2 : NULL));
@@ -288,7 +288,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle must d property
                 must_count += 1;
                 // .d
-                res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x000031305f747363LL);
+                res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x000031305f747363LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_cst_01\" [.d]", (path ? &lpath_2 : NULL));

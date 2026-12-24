@@ -30,7 +30,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Key'
-    bool res = jm_is_valid_url(jm_json_string_value(val), path, rep);
+    bool res = json_is_string(val) && jm_is_valid_url(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Key']", path);
@@ -83,7 +83,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$map\" [.'$Ex08'.'|'.0]", path);
         // .'$Ex08'.'|'.1
-        res = jm_is_valid_url(jm_json_string_value(val), path, rep);
+        res = json_is_string(val) && jm_is_valid_url(jm_json_string_value(val), path, rep);
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Ex08'.'|'.1]", path);

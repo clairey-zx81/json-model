@@ -16,7 +16,7 @@ const size_t check_model_map_size = 3;
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$y'
-    bool res = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000059);
+    bool res = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000059);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Y\" [.'$y']", path);
@@ -28,7 +28,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$x'
-    bool res = json_is_string(val) && jm_str_eq_2(json_string_value(val), 0x00000058);
+    bool res = json_is_string(val) && jm_str_eq_2(jm_json_string_value(val), 0x00000058);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"_X\" [.'$x']", path);
@@ -55,7 +55,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may x property
             // .x
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000058);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000058);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_X\" [.x]", (path ? &lpath_0 : NULL));
@@ -68,7 +68,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may y property
             // .y
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000059);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000059);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"_Y\" [.y]", (path ? &lpath_0 : NULL));

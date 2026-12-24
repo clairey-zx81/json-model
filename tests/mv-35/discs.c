@@ -28,7 +28,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x0000006e);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x0000006e);
             if (unlikely(! res))
                 return false;
             continue;
@@ -59,7 +59,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000062);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000062);
             if (unlikely(! res))
                 return false;
             continue;
@@ -90,7 +90,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000069);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000069);
             if (unlikely(! res))
                 return false;
             continue;
@@ -121,7 +121,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000075);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000075);
             if (unlikely(! res))
                 return false;
             continue;
@@ -152,7 +152,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000066);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000066);
             if (unlikely(! res))
                 return false;
             continue;
@@ -183,7 +183,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000073);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000073);
             if (unlikely(! res))
                 return false;
             continue;
@@ -214,7 +214,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x00000061);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
             if (unlikely(! res))
                 return false;
             continue;
@@ -245,7 +245,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
         if (jm_str_eq_2(prop, 0x00000064))
         {
             must_count += 1;
-            res = json_is_string(pval) && jm_str_eq_2(json_string_value(pval), 0x0000006f);
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x0000006f);
             if (unlikely(! res))
                 return false;
             continue;

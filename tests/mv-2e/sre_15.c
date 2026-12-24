@@ -28,14 +28,14 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             if (jm_str_eq_4(prop, 0x00746f64))
             {
-                res = json_is_string(pval) && _jm_re_0(json_string_value(pval), NULL, NULL);
+                res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), NULL, NULL);
                 if (unlikely(! res))
                     return false;
                 continue;
             }
             else if (jm_str_eq_5(prop, 0x000000002a746f64LL))
             {
-                res = json_is_string(pval) && _jm_re_3(json_string_value(pval), NULL, NULL);
+                res = json_is_string(pval) && _jm_re_3(jm_json_string_value(pval), NULL, NULL);
                 if (unlikely(! res))
                     return false;
                 continue;
@@ -52,28 +52,28 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             if (jm_str_eq_5(prop, 0x0000000069746f64LL))
             {
-                res = json_is_string(pval) && _jm_re_0(json_string_value(pval), NULL, NULL);
+                res = json_is_string(pval) && _jm_re_0(jm_json_string_value(pval), NULL, NULL);
                 if (unlikely(! res))
                     return false;
                 continue;
             }
             else if (jm_str_eq_5(prop, 0x0000000073746f64LL))
             {
-                res = json_is_string(pval) && _jm_re_1(json_string_value(pval), NULL, NULL);
+                res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), NULL, NULL);
                 if (unlikely(! res))
                     return false;
                 continue;
             }
             else if (jm_str_eq_5(prop, 0x000000002b746f64LL))
             {
-                res = json_is_string(pval) && _jm_re_2(json_string_value(pval), NULL, NULL);
+                res = json_is_string(pval) && _jm_re_2(jm_json_string_value(pval), NULL, NULL);
                 if (unlikely(! res))
                     return false;
                 continue;
             }
             else if (jm_str_eq_6(prop, 0x000000732b746f64LL))
             {
-                res = json_is_string(pval) && _jm_re_1(json_string_value(pval), NULL, NULL);
+                res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), NULL, NULL);
                 if (unlikely(! res))
                     return false;
                 continue;

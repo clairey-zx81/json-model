@@ -220,7 +220,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may jsonSchemaDialect property
                 // .'$OpenAPI'.jsonSchemaDialect
-                res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_0 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$OpenAPI'.jsonSchemaDialect]", (path ? &lpath_0 : NULL));
@@ -569,7 +569,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may url property
             // .'$Contact'.url
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Contact'.url]", (path ? &lpath_3 : NULL));
@@ -689,7 +689,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must url property
             must_count += 1;
             // .'$License'.'|'.1.url
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_5 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_5 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$License'.'|'.1.url]", (path ? &lpath_5 : NULL));
@@ -881,7 +881,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must url property
             must_count += 1;
             // .'$Server'.url
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_7 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_7 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$Server'.url]", (path ? &lpath_7 : NULL));
@@ -1769,7 +1769,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may $ref property
                 // .'$PathItem'.'$ref'
-                res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_22 : NULL), rep);
+                res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_22 : NULL), rep);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URI\" [.'$PathItem'.'$ref']", (path ? &lpath_22 : NULL));
@@ -2233,7 +2233,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must url property
             must_count += 1;
             // .'$ExternalDocumentation'.url
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_25 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_25 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$ExternalDocumentation'.url]", (path ? &lpath_25 : NULL));
@@ -5483,7 +5483,7 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may pattern property
                         // .'$Schema'.pattern
-                        res = jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_58 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_58 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$Schema'.pattern]", (path ? &lpath_58 : NULL));
@@ -6247,7 +6247,7 @@ static bool json_model_39(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must openIdConnectUrl property
             must_count += 1;
             // .'$SS-oic'.openIdConnectUrl
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_72 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_72 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$SS-oic'.openIdConnectUrl]", (path ? &lpath_72 : NULL));
@@ -6661,7 +6661,7 @@ static INLINE bool _jm_obj_46(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must openIdConnectUrl property
             must_count += 1;
             // .'$SecurityScheme'.'|'.4.openIdConnectUrl
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_77 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_77 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$SecurityScheme'.'|'.4.openIdConnectUrl]", (path ? &lpath_77 : NULL));
@@ -6925,7 +6925,7 @@ static bool json_model_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must authorizationUrl property
             must_count += 1;
             // .'$OAuthFlow'.authorizationUrl
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_80 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_80 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$OAuthFlow'.authorizationUrl]", (path ? &lpath_80 : NULL));
@@ -6939,7 +6939,7 @@ static bool json_model_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must tokenUrl property
             must_count += 1;
             // .'$OAuthFlow'.tokenUrl
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_80 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_80 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$OAuthFlow'.tokenUrl]", (path ? &lpath_80 : NULL));
@@ -6966,7 +6966,7 @@ static bool json_model_42(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may refreshUrl property
             // .'$OAuthFlow'.refreshUrl
-            res = jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_80 : NULL), rep);
+            res = json_is_string(pval) && jm_is_valid_url(jm_json_string_value(pval), (path ? &lpath_80 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL\" [.'$OAuthFlow'.refreshUrl]", (path ? &lpath_80 : NULL));
@@ -8091,7 +8091,7 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // handle may pattern property
                         // .'$schema#ObjectSchema'.pattern
-                        res = jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_84 : NULL), rep);
+                        res = json_is_string(pval) && jm_is_valid_regex(jm_json_string_value(pval), false, (path ? &lpath_84 : NULL), rep);
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$REGEX\" [.'$schema#ObjectSchema'.pattern]", (path ? &lpath_84 : NULL));

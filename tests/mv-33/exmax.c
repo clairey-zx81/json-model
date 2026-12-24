@@ -17,7 +17,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     // .'|'.0
     // .'|'.0.'@'
-    bool res = (json_is_integer(val) || (json_is_real(val) && json_real_value(val) == ((int64_t) json_real_value(val))));
+    bool res = (json_is_integer(val) || (json_is_real(val) && jm_json_real_value(val) == ((int64_t) jm_json_real_value(val))));
     if (likely(res))
     {
         int64_t ival_0 = jm_json_loose_integer_value(val);
@@ -38,7 +38,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         res = jm_json_is_number(val);
         if (likely(res))
         {
-            double fval_0 = json_number_value(val);
+            double fval_0 = jm_json_number_value(val);
             res = fval_0 < 3.0;
             if (unlikely(! res))
             {

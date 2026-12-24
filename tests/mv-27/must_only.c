@@ -17,7 +17,7 @@ const size_t check_model_map_size = 1;
 // object .mo0
 static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && json_object_size(val) == 0;
+    return json_is_object(val) && jm_json_object_size(val) == 0;
 }
 
 // object .mo1
@@ -26,7 +26,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
     // check close must only props
     if (unlikely(! json_is_object(val)))
         return false;
-    if (unlikely(json_object_size(val) != 1))
+    if (unlikely(jm_json_object_size(val) != 1))
         return false;
     json_t * pval;
     if (unlikely(! ((pval = json_object_get(val, "p10")) != NULL)))
@@ -41,7 +41,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
     // check close must only props
     if (unlikely(! json_is_object(val)))
         return false;
-    if (unlikely(json_object_size(val) != 2))
+    if (unlikely(jm_json_object_size(val) != 2))
         return false;
     json_t * pval;
     if (unlikely(! ((pval = json_object_get(val, "p20")) != NULL)))

@@ -17,13 +17,13 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_array(val);
     if (likely(res))
     {
-        int64_t size_0 = json_array_size(val);
+        int64_t size_0 = jm_json_array_size(val);
         if (likely(size_0 == 3))
         {
             // unrolled prefix type check
-            json_t * item_0 = json_array_get(val, 0);
-            json_t * item_1 = json_array_get(val, 1);
-            json_t * item_2 = json_array_get(val, 2);
+            json_t * item_0 = jm_json_array_get(val, 0);
+            json_t * item_1 = jm_json_array_get(val, 1);
+            json_t * item_2 = jm_json_array_get(val, 2);
             res = json_is_integer(item_0) && json_is_integer(item_1) && json_is_integer(item_2);
             if (unlikely(! res))
             {

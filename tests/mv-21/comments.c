@@ -49,7 +49,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .world
             // "/^!/"
-            res = json_is_string(pval) && jm_str_eq_1(json_string_value(pval), 0x21);
+            res = json_is_string(pval) && jm_str_eq_1(jm_json_string_value(pval), 0x21);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^!/\" [.world]", (path ? &lpath_0 : NULL));

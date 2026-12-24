@@ -41,7 +41,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Compatibility'
     // "/^(<?=)?([3467]|2019|2020|9999)(,(<?=)?([3467]|2019|2020|9999))*$/"
-    return json_is_string(val) && _jm_re_0(json_string_value(val), NULL, NULL);
+    return json_is_string(val) && _jm_re_0(jm_json_string_value(val), NULL, NULL);
 }
 
 static bool _jm_re_1(const char *s, jm_path_t *path, jm_report_t *rep)
@@ -55,7 +55,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Section'
     // "/^[0-9]+(\\.[0-9]+)*$/"
-    return json_is_string(val) && _jm_re_1(json_string_value(val), NULL, NULL);
+    return json_is_string(val) && _jm_re_1(jm_json_string_value(val), NULL, NULL);
 }
 
 // check $Test (.'$Test')
@@ -168,7 +168,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // .'$Specification'.'@'.core
             // .'$Specification'.'@'.core.'|'.0
             // .'$Specification'.'@'.core.'|'.1
-            res = json_is_string(pval) && jm_is_semver(json_string_value(pval), NULL, NULL) || json_model_3(pval, NULL, NULL);
+            res = json_is_string(pval) && jm_is_semver(jm_json_string_value(pval), NULL, NULL) || json_model_3(pval, NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -177,7 +177,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may validation property
             // .'$Specification'.'@'.validation
-            res = json_is_string(pval) && jm_is_semver(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_semver(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -186,7 +186,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may ecma262 property
             // .'$Specification'.'@'.ecma262
-            res = json_is_string(pval) && jm_is_semver(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_semver(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
             continue;
@@ -215,7 +215,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // .'$Specification'.'@'.'/^rfc\\d+$/'
             // .'$Specification'.'@'.'/^rfc\\d+$/'.'|'.0
             // .'$Specification'.'@'.'/^rfc\\d+$/'.'|'.1
-            res = json_is_string(pval) && jm_is_semver(json_string_value(pval), NULL, NULL) || json_model_3(pval, NULL, NULL);
+            res = json_is_string(pval) && jm_is_semver(jm_json_string_value(pval), NULL, NULL) || json_model_3(pval, NULL, NULL);
             if (unlikely(! res))
                 return false;
         }
@@ -223,7 +223,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle 2 re props
             // .'$Specification'.'@'.'/^iso\\d+$/'
-            res = json_is_string(pval) && jm_is_semver(json_string_value(pval), NULL, NULL);
+            res = json_is_string(pval) && jm_is_semver(jm_json_string_value(pval), NULL, NULL);
             if (unlikely(! res))
                 return false;
         }
@@ -241,7 +241,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = _jm_obj_0(val, NULL, NULL);
     if (likely(res))
     {
-        int64_t ival_0 = json_object_size(val);
+        int64_t ival_0 = jm_json_object_size(val);
         res = ival_0 >= 1;
     }
     return res;
@@ -303,7 +303,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_0_idx;
                 json_t *arr_0_item;
-                json_array_foreach(pval, arr_0_idx, arr_0_item)
+                jm_json_array_foreach(pval, arr_0_idx, arr_0_item)
                 {
                     // .'$TestCase'.tests.'@'.0
                     res = json_model_4(arr_0_item, NULL, NULL);
@@ -313,7 +313,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             }
             if (likely(res))
             {
-                int64_t ival_1 = json_array_size(pval);
+                int64_t ival_1 = jm_json_array_size(pval);
                 res = ival_1 >= 1;
             }
             if (unlikely(! res))
@@ -347,7 +347,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_1_idx;
                 json_t *arr_1_item;
-                json_array_foreach(pval, arr_1_idx, arr_1_item)
+                jm_json_array_foreach(pval, arr_1_idx, arr_1_item)
                 {
                     // .'$TestCase'.tags.0
                     res = json_model_5(arr_1_item, NULL, NULL);
@@ -378,7 +378,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_2_idx;
                 json_t *arr_2_item;
-                json_array_foreach(pval, arr_2_idx, arr_2_item)
+                jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                 {
                     // .'$TestCase'.specification.'@'.0
                     res = json_model_6(arr_2_item, NULL, NULL);
@@ -388,7 +388,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
             }
             if (likely(res))
             {
-                int64_t ival_2 = json_array_size(pval);
+                int64_t ival_2 = jm_json_array_size(pval);
                 res = jm_obj_array_is_unique(pval, NULL, NULL) && ival_2 >= 1;
             }
             if (unlikely(! res))
@@ -442,7 +442,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 size_t arr_3_idx;
                 json_t *arr_3_item;
-                json_array_foreach(pval, arr_3_idx, arr_3_item)
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
                     // .tests.0
                     res = json_model_7(arr_3_item, NULL, NULL);

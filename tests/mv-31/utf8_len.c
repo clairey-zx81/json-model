@@ -33,7 +33,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may 0 property
                 // .'0'
-                res = json_is_string(pval) && jm_str_eq_0(json_string_value(pval));
+                res = json_is_string(pval) && jm_str_eq_0(jm_json_string_value(pval));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\" [.'0']", (path ? &lpath_0 : NULL));
@@ -46,7 +46,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may 1 property
                 // .'1'
-                res = json_is_string(pval) && jm_str_eq_3(json_string_value(pval), 0x000080c3);
+                res = json_is_string(pval) && jm_str_eq_3(jm_json_string_value(pval), 0x000080c3);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\" [.'1']", (path ? &lpath_0 : NULL));
@@ -59,7 +59,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may 2 property
                 // .'2'
-                res = json_is_string(pval) && jm_str_eq_5(json_string_value(pval), 0x000000009fc380c3LL);
+                res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x000000009fc380c3LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\" [.'2']", (path ? &lpath_0 : NULL));
@@ -72,7 +72,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may 3 property
                 // .'3'
-                res = json_is_string(pval) && jm_str_eq_7(json_string_value(pval), 0x0000a7c39fc380c3LL);
+                res = json_is_string(pval) && jm_str_eq_7(jm_json_string_value(pval), 0x0000a7c39fc380c3LL);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\\u00e7\" [.'3']", (path ? &lpath_0 : NULL));
@@ -86,7 +86,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may 4 property
                 // .'4'
                 const char *sval_0;
-                res = json_is_string(pval) && ((sval_0 = json_string_value(pval)), jm_str_eq_8(sval_0, 0x94cea7c39fc380c3LL) && jm_str_eq_0(sval_0 + 8));
+                res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x94cea7c39fc380c3LL) && jm_str_eq_0(sval_0 + 8));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\\u00e7\\u0394\" [.'4']", (path ? &lpath_0 : NULL));
@@ -103,7 +103,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may 5 property
                 // .'5'
                 const char *sval_1;
-                res = json_is_string(pval) && ((sval_1 = json_string_value(pval)), jm_str_eq_8(sval_1, 0x94cea7c39fc380c3LL) && jm_str_eq_4(sval_1 + 8, 0x00ac82e2));
+                res = json_is_string(pval) && ((sval_1 = jm_json_string_value(pval)), jm_str_eq_8(sval_1, 0x94cea7c39fc380c3LL) && jm_str_eq_4(sval_1 + 8, 0x00ac82e2));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\\u00e7\\u0394\\u20ac\" [.'5']", (path ? &lpath_0 : NULL));
@@ -117,7 +117,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may 6 property
                 // .'6'
                 const char *sval_2;
-                res = json_is_string(pval) && ((sval_2 = json_string_value(pval)), jm_str_eq_8(sval_2, 0x94cea7c39fc380c3LL) && jm_str_eq_7(sval_2 + 8, 0x0000b3b5e1ac82e2LL));
+                res = json_is_string(pval) && ((sval_2 = jm_json_string_value(pval)), jm_str_eq_8(sval_2, 0x94cea7c39fc380c3LL) && jm_str_eq_7(sval_2 + 8, 0x0000b3b5e1ac82e2LL));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\\u00e7\\u0394\\u20ac\\u1d73\" [.'6']", (path ? &lpath_0 : NULL));
@@ -131,7 +131,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may 7 property
                 // .'7'
                 const char *sval_3;
-                res = json_is_string(pval) && ((sval_3 = json_string_value(pval)), jm_str_eq_8(sval_3, 0x94cea7c39fc380c3LL) && jm_str_eq_8(sval_3 + 8, 0xa7c7b3b5e1ac82e2LL) && jm_str_eq_0(sval_3 + 16));
+                res = json_is_string(pval) && ((sval_3 = jm_json_string_value(pval)), jm_str_eq_8(sval_3, 0x94cea7c39fc380c3LL) && jm_str_eq_8(sval_3 + 8, 0xa7c7b3b5e1ac82e2LL) && jm_str_eq_0(sval_3 + 16));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\\u00e7\\u0394\\u20ac\\u1d73\\u01e7\" [.'7']", (path ? &lpath_0 : NULL));
@@ -145,7 +145,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may 8 property
                 // .'8'
                 const char *sval_4;
-                res = json_is_string(pval) && ((sval_4 = json_string_value(pval)), jm_str_eq_8(sval_4, 0x94cea7c39fc380c3LL) && jm_str_eq_8(sval_4 + 8, 0xa7c7b3b5e1ac82e2LL) && jm_str_eq_4(sval_4 + 16, 0x008f84e2));
+                res = json_is_string(pval) && ((sval_4 = jm_json_string_value(pval)), jm_str_eq_8(sval_4, 0x94cea7c39fc380c3LL) && jm_str_eq_8(sval_4 + 8, 0xa7c7b3b5e1ac82e2LL) && jm_str_eq_4(sval_4 + 16, 0x008f84e2));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\\u00e7\\u0394\\u20ac\\u1d73\\u01e7\\u210f\" [.'8']", (path ? &lpath_0 : NULL));
@@ -159,7 +159,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // handle may 9 property
                 // .'9'
                 const char *sval_5;
-                res = json_is_string(pval) && ((sval_5 = json_string_value(pval)), jm_str_eq_8(sval_5, 0x94cea7c39fc380c3LL) && jm_str_eq_8(sval_5 + 8, 0xa7c7b3b5e1ac82e2LL) && jm_str_eq_6(sval_5 + 16, 0x000000b1c48f84e2LL));
+                res = json_is_string(pval) && ((sval_5 = jm_json_string_value(pval)), jm_str_eq_8(sval_5, 0x94cea7c39fc380c3LL) && jm_str_eq_8(sval_5 + 8, 0xa7c7b3b5e1ac82e2LL) && jm_str_eq_6(sval_5 + 16, 0x000000b1c48f84e2LL));
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"_\\u00c0\\u00df\\u00e7\\u0394\\u20ac\\u1d73\\u01e7\\u210f\\u0131\" [.'9']", (path ? &lpath_0 : NULL));
