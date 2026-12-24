@@ -1,6 +1,7 @@
 {
   "#": "OpenAPI v3.1.1",
   "#.doc": "version 2024-10-24, see [spec](https://spec.openapis.org/oas/v3.1.1)",
+  "#.note": "performance issue (eg Parameter), would be improved with better structuring, suits conditionals.",
   "~": "https://json-model.org/models/json-model",
   "$": {
     "": "https://json-model.org/models/openapi-311",
