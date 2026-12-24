@@ -109,6 +109,7 @@ class Language:
 
         # code generator settings
         self._settings: dict[str, int] = {
+            "mdi": 0,    # max discriminator inline size
             "mot": 8,    # must only threshold
             "mmo": 16,   # may must open threshold
             "moo": 3,    # may only open threshold (max, untested)
@@ -187,6 +188,10 @@ class Language:
     def is_num(self, var: Var) -> BoolExpr:
         """Is JSON variable a number?"""
         raise NotImplementedError("is_num")
+
+    def undef(self) -> Expr:
+        """Special undefined value, distinct from JSON null."""
+        raise NotImplementedError("undef")
 
     def is_def(self, var: Var) -> BoolExpr:
         """Is JSON variable defined?"""
@@ -780,6 +785,10 @@ class Language:
     #
     def _str_map(self, mapping: dict[JsonScalar, str]) -> bool:
         return all(isinstance(k, str) for k in mapping.keys())
+
+    def pfun(self, fun: str) -> Expr:
+        """Return a function pointer."""
+        return fun
 
     def get_cmap(self, name: str, mapping: dict[JsonScalar, str], tag: Var, ttag: type) -> Expr:
         """Return the function associated to the tag value if any."""

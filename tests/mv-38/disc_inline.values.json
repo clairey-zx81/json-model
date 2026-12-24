@@ -1,0 +1,39 @@
+[
+  [ true,  {} ],
+
+  [ true,  {"int": {"t": 0, "a": "Susie"}} ],
+  [ true,  {"int": {"t": 1, "b": "Calvin"}} ],
+  [ true,  {"int": {"t": 2, "c": "Hobbes"}} ],
+  [ false, {"int": {"t": 0}} ],
+  [ false, {"int": {"t": 0, "a": 42}} ],
+  [ false, {"int": {"t": 0, "a": "Susie", "no-such-prop": ""}} ],
+  [ false, {"int": {"t": 1, "a": "bad prop"}} ],
+  [ false, {"int": {"t": 3, "a": "bad tag value"}} ],
+  [ false, {"int": {"t": "bad tag type"}} ],
+  [ false, {"int": {"missing": "tag"}} ],
+  [ false, {"int": {}} ],
+
+  [ true,  {"str": {"t": "a", "a": "Calvin"}} ],
+  [ true,  {"str": {"t": "b", "b": "Susie"}} ],
+  [ true,  {"str": {"t": "c", "c": "Moe"}} ],
+  [ false, {"str": {"t": "d", "d": "no-such-prop"}} ],
+  [ false, {"str": {"t": ""}} ],
+  [ false, {"str": {"t": null}} ],
+
+  [ true,  {"oops": {"t": "a", "a": "Susie"}} ],
+  [ true,  {"oops": {"t": 1, "b": "Susie"}} ],
+  [ true,  {"oops": {"t": null, "c": "Susie"}} ],
+  [ false, {"oops": {"t": 3.1415927, "pi": "Hobbes"}} ],
+
+  [ false, {"un": "expected"} ],
+
+  [ false, null ],
+  [ false, true ],
+  [ false, false ],
+  [ false, -42 ],
+  [ false, 3.1415927 ],
+  [ false, "" ],
+  [ false, "unexpected" ],
+  [ false, [] ],
+  [ false, [1, "expected"] ]
+]

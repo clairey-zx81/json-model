@@ -1055,7 +1055,6 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-
 -- check $Geo (.'$Geo')
 CREATE OR REPLACE FUNCTION json_model_17(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
@@ -1063,13 +1062,27 @@ DECLARE
   res BOOL;
   tag_1 JSONB;
   fun_1 TEXT;
+  vtag_0 TEXT;
 BEGIN
   -- .'$Geo'
   res := JSONB_TYPEOF(val) = 'object';
   IF res THEN
     IF val ? 'type' THEN
       tag_1 := val -> 'type';
-      fun_1 := jm_cmap_get('_jm_map_1', tag_1);
+      IF JSONB_TYPEOF(tag_1) = 'string' THEN
+        vtag_0 := JSON_VALUE(tag_1, '$' RETURNING TEXT);
+        IF vtag_0 = 'GeometryCollection' THEN
+          fun_1 := 'json_model_14';
+        ELSEIF vtag_0 = 'Feature' THEN
+          fun_1 := 'json_model_15';
+        ELSEIF vtag_0 = 'FeatureCollection' THEN
+          fun_1 := 'json_model_16';
+        ELSE
+          fun_1 := NULL;
+        END IF;
+      ELSE
+        fun_1 := NULL;
+      END IF;
       res := fun_1 IS NOT NULL AND jm_call(fun_1, val, NULL, NULL);
     ELSE
       res := FALSE;
@@ -1110,11 +1123,6 @@ INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
   ('_jm_map_0', JSONB '"MultiLineString"', '_jm_obj_3'),
   ('_jm_map_0', JSONB '"Polygon"', '_jm_obj_4'),
   ('_jm_map_0', JSONB '"MultiPolygon"', '_jm_obj_5')
-;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_1', JSONB '"GeometryCollection"', 'json_model_14'),
-  ('_jm_map_1', JSONB '"Feature"', 'json_model_15'),
-  ('_jm_map_1', JSONB '"FeatureCollection"', 'json_model_16')
 ;
 
 --

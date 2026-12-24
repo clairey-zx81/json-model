@@ -305,6 +305,7 @@ class CLangJansson(Language):
         self._byte_order = byte_order
 
         self._settings |= {
+            "mdi": 0,
             "mot": 0,
             "mmo": 0,
             "moo": 3,
@@ -345,6 +346,9 @@ class CLangJansson(Language):
 
     def is_scalar(self, var: Var) -> BoolExpr:
         return f"jm_json_is_scalar({var})"
+
+    def undef(self) -> Expr:
+        return "NULL"
 
     def is_def(self, var: Var) -> BoolExpr:
         return f"{var} != NULL"

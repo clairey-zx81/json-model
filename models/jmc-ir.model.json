@@ -52,6 +52,8 @@
         {"o": "_()", "e": "$Expr"},
         {"o": "not", "e": "$Expr"},
         {"o": "isr"},
+        {"o": "un"},
+        {"o": "pf", "fun": "$Ident"},
         {"o": "_|", "exprs": ["$Expr"]},
         {"o": "_&", "exprs": ["$Expr"]},
         {"o": "pvl", "pvar": "$Expr", "pseg": {"|": ["", -1]}, "is_prop": true, "is_var": true},

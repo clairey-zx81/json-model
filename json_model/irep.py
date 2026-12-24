@@ -133,6 +133,9 @@ class IRep(Language):
     def is_scalar(self, var: Var) -> BoolExpr:
         return _j("is", var=_l(var))
 
+    def undef(self) -> Expr:
+        return _j("un")
+
     def is_def(self, var: Var) -> BoolExpr:
         return _j("id", var=_l(var))
 
@@ -390,6 +393,9 @@ class IRep(Language):
     def sub_fun(self, name: str, body: Block, inline: bool = False) -> Block:
         return [ _j("sfu", name=name, body=_u(body), inline=inline) ]
 
+    def pfun(self, fun: str) -> Expr:
+        return _j("pf", fun=fun)
+
     def def_cmap(self, name: str, mapping: dict[JsonScalar, str]) -> Block:
         return [ _j("dcm", name=name, mapping=_cmap2json(mapping)) ]
 
@@ -457,6 +463,7 @@ def _eval(jv: Jsonable, gen: Language) -> Block|Expr:
             case "ff": return gen.file_footer(exe=jv["exe"])
             case "in": return gen.is_num(var=ev("var"))
             case "is": return gen.is_scalar(var=ev("var"))
+            case "un": return gen.undef()
             case "id": return gen.is_def(var=ev("var"))
             case "isa": return gen.is_a(var=ev("var"), tval=_s2t(jv["tval"]), loose=jv["loose"])
             case "esc": return gen.esc(s=jv["s"])
@@ -581,6 +588,7 @@ def _eval(jv: Jsonable, gen: Language) -> Block|Expr:
             case "dfu": return gen.def_fun(name=jv["name"])
             case "sfu": return gen.sub_fun(name=jv["name"], body=ev("body"), inline=jv["inline"])
             # constant map
+            case "pf": return gen.pfun(fun=ev("fun"))
             case "dcm": return gen.def_cmap(name=jv["name"], mapping=_json2cmap(jv["mapping"]))
             case "scm": return gen.sub_cmap(name=jv["name"], mapping=_json2cmap(jv["mapping"]))
             case "icm": return gen.ini_cmap(name=jv["name"], mapping=_json2cmap(jv["mapping"]))

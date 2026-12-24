@@ -39,6 +39,7 @@ class CodeGenerator:
     - prefix: use this prefix for file-level identifiers.
     - mark: add comment to generated code.
     - map_threshold: whether to inline property name checks (up to threshold) or use a map.
+    - max_disc_inline: inline str or int constant maps (obj discriminator) up to this size
     - map_share: whether to share property maps
     - may_must_open_threshold: max number of optional props to mmop scheme, default 5
     - must_only_threshold: max number of mandatory props for must-only scheme, default 5
@@ -50,6 +51,7 @@ class CodeGenerator:
     - regex_pattern: simplify simple regex patterns (starts with, ends with, equal…)
     - call_shortcut: shortcut function calls if possible
     - disjunction: try to detect disjunctions
+    - max_disc_inline: maximum size for inlining a discriminator
     - all_but_one: detect any but one type
     - missing_basics: detect some missing basics
     - xor_repeats: extract repeated models inside a xor
@@ -69,7 +71,8 @@ class CodeGenerator:
                 array_unrolling_size: int = 8, partition_threshold: int = 0,
                 sort_must: bool = False, sort_may: bool = False, or_must_prop: int = 0,
                 regex_pattern: bool = True, call_shortcut: bool = True,
-                disjunction: bool = True, all_but_one: bool = True, missing_basics: bool = True,
+                disjunction: bool = True, max_disc_inline: int = 0,
+                all_but_one: bool = True, missing_basics: bool = True,
                 xor_repeats: bool = True, xor_is_not: bool = True, homogeneous_list: bool = True,
                 comment: bool = True, execute: bool = True, report: bool = True,
                 path: bool = True, package: str|None = None, debug: bool = False,
@@ -100,6 +103,7 @@ class CodeGenerator:
         self._regex_pattern = regex_pattern
         self._call_shortcut = call_shortcut
         self._disjunction = disjunction
+        self._max_disc_inline = max_disc_inline
         self._all_but_one = all_but_one
         self._missing_basics = missing_basics
         self._xor_repeats = xor_repeats
@@ -729,54 +733,92 @@ class CodeGenerator:
         code = []
 
         isobj = gen.is_a(val, dict)
-        isovar = gen.ident("iso")
+        isovar = gen.ident("iso")  # is object
         isobj_needed = not known or isobj not in known
-
         code += gen.bool_var(isovar, isobj if isobj_needed else True, declare=True)
 
-        # generate disjunction code
+        # disjunction codes
         alt_code: list[Block] = []
+
+        # disjunction code
         for tag_name, tag_type, lalts in disjuncts:
             tag_code: Block = []
-            cmap = gen.ident(self._prefix + "map")
 
             # mapping from tag values to check functions
-            TAG_CHECKS: dict[JsonScalar, str] = {}
+            tag_checks: dict[JsonScalar, str] = {}
             for i in lalts:
-                consts = all_const_props[i]
-                tags = consts[tag_name]
+                consts: dict[str, ConstSet] = all_const_props[i]
+                tags: ConstSet = consts[tag_name]
                 for t in sorted(tags):
-                    TAG_CHECKS[t] = self._paths[tuple(mpath + [i])]
-            self._code.cmap(cmap, TAG_CHECKS)
+                    tag_checks[t] = self._paths[tuple(mpath + [i])]
 
+            # get tag value, either in expr or as a statement
             tag = gen.ident("tag")
             if gen.assign_expr():
                 dtag = gen.json_var(tag, None, declare=True)
-                itag = []
                 etag = gen.obj_has_prop_val(tag, val, tag_name, False)
+                itag = []
             else:
                 dtag = []
-                itag = gen.json_var(tag, gen.obj_prop_val(val, tag_name, False), declare=True)
                 etag = gen.has_prop(val, tag_name)
+                itag = gen.json_var(tag, gen.obj_prop_val(val, tag_name, False), declare=True)
 
+            # decide whether to inline
+            inline = (
+                self._max_disc_inline and
+                len(tag_checks) <= self._max_disc_inline and
+                tag_type in (str, int)
+            )
+
+            # call tag to function resolution
             fun = gen.ident("fun")
-            ifun = gen.fun_var(fun, gen.get_cmap(cmap, TAG_CHECKS, tag, tag_type), True)
-            icall = gen.bool_var(res, gen.check_call(fun, val, vpath, is_ptr=True))
+            if inline:
+
+                # vtag = str(tag)/int(tag)
+                vtag = gen.ident("vtag")  # tag value, either int or str
+                tag_value = gen.value(tag, tag_type, False)
+                vtag_code = (
+                    gen.str_var(vtag, tag_value, declare=True) if tag_type is str else
+                    gen.int_var(vtag, tag_value, declare=True)
+                )
+
+                # build multi-if selector with incoming order
+                conds: Conditionals = []
+                for cst, cfun in tag_checks.items():
+                    test = gen.str_cmp(vtag, "=", gen.const(cst)) if tag_type is str else gen.num_cmp(vtag, "=", gen.const(cst))
+                    conds.append((test, None, gen.fun_var(fun, gen.pfun(cfun), declare=False)))
+
+                # selector code
+                ifun = (
+                    gen.fun_var(fun, None, True) +                                              # declare fun
+                    gen.if_stmt(                                                                # if
+                        gen.is_a(tag, tag_type, None),                                          #   tag type is ok
+                        vtag_code +                                                             # then get tag value
+                        gen.mif_stmt(conds, gen.fun_var(fun, gen.undef(), declare=False)),      #   and set fun
+                        gen.fun_var(fun, gen.undef(), declare=False)                            # else fun is undef
+                    )
+                )
+            else:
+                # create, register and use cmap
+                cmap = gen.ident(self._prefix + "map")
+                self._code.cmap(cmap, tag_checks)
+                ifun = gen.fun_var(fun, gen.get_cmap(cmap, tag_checks, tag, tag_type), True)   # declare fun and assign
+
             tagt = (
-                dtag +
-                gen.if_stmt(
-                    etag,
-                    itag +
-                    ifun +
-                    gen.if_stmt(
-                        gen.is_def(fun),
-                        icall,
-                        gen.bool_var(res, gen.false()) +
-                            gen.report(f"tag <{tag_name}> value not found [{smpath}]", vpath),
+                dtag +                                                                          # declare tag
+                gen.if_stmt(                                                                    # if
+                    etag,                                                                       #   tag exists
+                    itag +                                                                      # then get tag json value (tag)
+                    ifun +                                                                      #      get tag check function (fun)
+                    gen.if_stmt(                                                                #      if
+                        gen.is_def(fun),                                                        #        tag fun
+                        gen.bool_var(res, gen.check_call(fun, val, vpath, is_ptr=True)),        #        res = fun()
+                        gen.bool_var(res, gen.false()) +                                        #      else res = F
+                            gen.report(f"tag <{tag_name}> value not found [{smpath}]", vpath),  #        and report
                         likely=True  # there is a tag
                     ),
-                    gen.bool_var(res, gen.false()) +
-                    gen.report(f"tag prop <{tag_name}> is missing [{smpath}]", vpath),
+                    gen.bool_var(res, gen.false()) +                                            # else res = F
+                    gen.report(f"tag prop <{tag_name}> is missing [{smpath}]", vpath),          #   and report
                     likely=True  # the tag value is valid
                 )
             )
@@ -2432,6 +2474,7 @@ def xstatic_compile(
         prefix: str = "_jm_",
         relib: str|None = None,
         map_threshold: int|None = None,
+        max_disc_inline: int|None = None,
         map_share: bool = False,
         may_must_open_threshold: int|None = None,
         must_only_threshold: int|None = None,
@@ -2477,6 +2520,7 @@ def xstatic_compile(
     - prefix: prefix for generated functions
     - mark: add comment to generated code
     - map_threshold: inline property checks under this threshold.
+    - max_disc_inline: max size for inlining constant maps (object discriminator)
     - map_share: share generated property maps.
     - may_must_open_threshold: mmop scheme if below threshold opt props
     - must_only_threshold: must-only scheme if below threshold mandatory props
@@ -2543,6 +2587,7 @@ def xstatic_compile(
         model._globs, target, fname, prefix=prefix, mark=mark,  # type: ignore
         map_share=map_share,
         map_threshold=target.setting("map", map_threshold),
+        max_disc_inline=target.setting("mdi", max_disc_inline),
         may_must_open_threshold=target.setting("mmo", may_must_open_threshold),
         must_only_threshold=target.setting("mot", must_only_threshold),
         partition_threshold=target.setting("par", partition_threshold),

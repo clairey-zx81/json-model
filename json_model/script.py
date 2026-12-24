@@ -512,6 +512,8 @@ def jmc_script(xargs: list[str]|None = None) -> int:
     # code generation optimizations
     arg("--map-threshold", "-mt", default=None, type=int,
         help="property map vs unrolling threshold, target-dependent default, 0 to force map")
+    arg("--max-disc-inline", "-mdi", default=None, type=int,
+        help="constant map (str or int) inlining up to size, 0 for no inlining")
     arg("--map-share", "-ms", default=False, action="store_true",
         help="property map sharing")
     arg("--no-map-share", "-nms", dest="map_share", action="store_false",
@@ -960,6 +962,7 @@ def jmc_script(xargs: list[str]|None = None) -> int:
                 comment=args.comment,
                 package=args.package,
                 map_threshold=args.map_threshold,
+                max_disc_inline=args.max_disc_inline,
                 map_share=args.map_share,
                 relib=args.regex_engine,
                 short_version=args.short_version,

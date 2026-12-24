@@ -41,6 +41,7 @@ class Python(Language):
         # TODO check actual use to desactivate
         self._setmap_used = True
         self._settings |= {
+            "mdi": 0,
             "mot": 256,
             "mmo": 16,
             "moo": 3,
@@ -52,6 +53,9 @@ class Python(Language):
 
     def is_num(self, var: Var) -> BoolExpr:
         return f"isinstance({var}, (int, float)) and not isinstance({var}, bool)"
+
+    def undef(self) -> Expr:
+        return "UNDEFINED"
 
     def is_def(self, var: Var) -> BoolExpr:
         return f"{var} != UNDEFINED"

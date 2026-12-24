@@ -27,7 +27,6 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static jm_constmap_t _jm_map_1_tab[3];
 static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[16];
@@ -1045,13 +1044,6 @@ static bool json_model_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return must_count == 2;
 }
 
-static INLINE jm_check_fun_t _jm_map_1(json_t *val)
-{
-    jm_constant_t cst;
-    jm_set_cst(&cst, val);
-    return jm_search_constmap(&cst, _jm_map_1_tab, 3);
-}
-
 // check $Geo (.'$Geo')
 static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
@@ -1062,7 +1054,21 @@ static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t * tag_1;
         if (likely((tag_1 = json_object_get(val, "type")) != NULL))
         {
-            jm_check_fun_t fun_1 = _jm_map_1(tag_1);
+            jm_check_fun_t fun_1;
+            if (json_is_string(tag_1))
+            {
+                const char * vtag_0 = jm_json_string_value(tag_1);
+                if (jm_str_eq_8(vtag_0, 0x797274656d6f6547LL) && jm_str_eq_8(vtag_0 + 8, 0x697463656c6c6f43LL) && jm_str_eq_3(vtag_0 + 16, 0x00006e6f))
+                    fun_1 = json_model_14;
+                else if (jm_str_eq_8(vtag_0, 0x0065727574616546LL))
+                    fun_1 = json_model_15;
+                else if (jm_str_eq_8(vtag_0, 0x4365727574616546LL) && jm_str_eq_8(vtag_0 + 8, 0x6f697463656c6c6fLL) && jm_str_eq_2(vtag_0 + 16, 0x0000006e))
+                    fun_1 = json_model_16;
+                else
+                    fun_1 = NULL;
+            }
+            else
+                fun_1 = NULL;
             res = fun_1 != NULL && fun_1(val, NULL, NULL);
         }
         else
@@ -1100,10 +1106,6 @@ const char *check_model_init(void)
         _jm_map_0_tab[4] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Polygon" } }, _jm_obj_4 };
         _jm_map_0_tab[5] = (jm_constmap_t) { (jm_constant_t) { 13, { .s = "MultiPolygon" } }, _jm_obj_5 };
         jm_sort_constmap(_jm_map_0_tab, 6);
-        _jm_map_1_tab[0] = (jm_constmap_t) { (jm_constant_t) { 19, { .s = "GeometryCollection" } }, json_model_14 };
-        _jm_map_1_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Feature" } }, json_model_15 };
-        _jm_map_1_tab[2] = (jm_constmap_t) { (jm_constant_t) { 18, { .s = "FeatureCollection" } }, json_model_16 };
-        jm_sort_constmap(_jm_map_1_tab, 3);
         check_model_map_tab[0] = (jm_propmap_t) { "", json_model_1 };
         check_model_map_tab[1] = (jm_propmap_t) { "position", json_model_3 };
         check_model_map_tab[2] = (jm_propmap_t) { "coord_array", json_model_4 };

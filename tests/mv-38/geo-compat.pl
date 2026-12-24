@@ -33,7 +33,6 @@ sub json_model_13($$$);
 sub json_model_14($$$);
 sub json_model_15($$$);
 sub json_model_16($$$);
-my %_jm_map_1;
 sub json_model_17($$$);
 sub json_model_1($$$);
 my %check_model_map;
@@ -804,7 +803,6 @@ sub json_model_16($$$)
     return 1;
 }
 
-
 # check $Geo (.'$Geo')
 sub json_model_17($$$)
 {
@@ -816,7 +814,31 @@ sub json_model_17($$$)
         my $tag_1;
         if (defined($tag_1 = $$val{"type"}))
         {
-            my $fun_1 = $_jm_map_1{$tag_1};
+            my $fun_1;
+            if (jm_is_string($tag_1))
+            {
+                my $vtag_0 = $tag_1;
+                if ($vtag_0 eq "GeometryCollection")
+                {
+                    $fun_1 = \&json_model_14;
+                }
+                elsif ($vtag_0 eq "Feature")
+                {
+                    $fun_1 = \&json_model_15;
+                }
+                elsif ($vtag_0 eq "FeatureCollection")
+                {
+                    $fun_1 = \&json_model_16;
+                }
+                else
+                {
+                    $fun_1 = undef;
+                }
+            }
+            else
+            {
+                $fun_1 = undef;
+            }
             $res = defined($fun_1) && &$fun_1($val, undef, undef);
         }
         else
@@ -855,11 +877,6 @@ sub check_model_init()
             "Polygon" => \&_jm_obj_4,
             "MultiPolygon" => \&_jm_obj_5,
         );
-        %_jm_map_1 = (
-            "GeometryCollection" => \&json_model_14,
-            "Feature" => \&json_model_15,
-            "FeatureCollection" => \&json_model_16,
-        );
         %check_model_map = (
             "" => \&json_model_1,
             "position" => \&json_model_3,
@@ -887,7 +904,6 @@ sub check_model_free()
     {
         $initialized = 0;
         %_jm_map_0 = ();
-        %_jm_map_1 = ();
         %check_model_map = ();
     }
 }

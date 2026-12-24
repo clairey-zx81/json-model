@@ -59,6 +59,7 @@ class PLpgSQL(Language):
 
         self._json_esc_table = str.maketrans(_ESC_TABLE)
         self._settings |= {  # untested…
+            "mdi": 0,
             "mot": 0,
             "mmo": 0,
             "moo": 3,
@@ -102,6 +103,9 @@ class PLpgSQL(Language):
 
     def is_scalar(self, var: Var) -> BoolExpr:
         return f"JSONB_TYPEOF({var}) IN ('null', 'boolean', 'number', 'string')"
+
+    def undef(self) -> Expr:
+        return "NULL"
 
     def is_def(self, var: Var) -> BoolExpr:
         return f"{var} IS NOT NULL"
@@ -488,6 +492,9 @@ class PLpgSQL(Language):
             f"CREATE OR REPLACE FUNCTION {name}(val JSONB, path TEXT[], rep jm_report_entry[])",
             "RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$",
         ] + self._plbody(body) + ["$$ LANGUAGE PLpgSQL;"]
+
+    def pfun(self, fun: str) -> Expr:
+        return self.esc(fun)
 
     def ini_cmap(self, name: str, mapping: dict[JsonScalar, str]) -> Block:
         sname = self.esc(name)

@@ -22,7 +22,6 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     return checker(val, [], rep)
 
 _jm_map_0: dict[str, str]
-_jm_map_1: dict[str, str]
 check_model_map: PropMap
 
 # check $position (.'$position')
@@ -625,7 +624,6 @@ def json_model_16(val: Jsonable, path: Path, rep: Report) -> bool:
             return False
     return True
 
-
 # check $Geo (.'$Geo')
 def json_model_17(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Geo'
@@ -633,7 +631,19 @@ def json_model_17(val: Jsonable, path: Path, rep: Report) -> bool:
     if res:
         tag_1: Jsonable
         if (tag_1 := val.get("type", UNDEFINED)) != UNDEFINED:
-            fun_1: CheckFun = _jm_map_1.get(tag_1, UNDEFINED) if isinstance(tag_1, str) else UNDEFINED
+            fun_1: CheckFun
+            if isinstance(tag_1, str):
+                vtag_0: str = tag_1
+                if vtag_0 == "GeometryCollection":
+                    fun_1 = json_model_14
+                elif vtag_0 == "Feature":
+                    fun_1 = json_model_15
+                elif vtag_0 == "FeatureCollection":
+                    fun_1 = json_model_16
+                else:
+                    fun_1 = UNDEFINED
+            else:
+                fun_1 = UNDEFINED
             res = fun_1 != UNDEFINED and fun_1(val, None, None)
         else:
             res = False
@@ -663,12 +673,6 @@ def check_model_init():
             "MultiLineString": _jm_obj_3,
             "Polygon": _jm_obj_4,
             "MultiPolygon": _jm_obj_5,
-        }
-        global _jm_map_1
-        _jm_map_1 = {
-            "GeometryCollection": json_model_14,
-            "Feature": json_model_15,
-            "FeatureCollection": json_model_16,
         }
         global check_model_map
         check_model_map = {

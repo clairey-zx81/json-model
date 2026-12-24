@@ -10,7 +10,6 @@ import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
 let _jm_map_0 = new Map()
-let _jm_map_1 = new Map()
 export var check_model_map = new Map()
 
 // check $position (.'$position')
@@ -842,7 +841,6 @@ function json_model_16(val, path, rep)
     return true
 }
 
-
 // check $Geo (.'$Geo')
 function json_model_17(val, path, rep)
 {
@@ -853,7 +851,21 @@ function json_model_17(val, path, rep)
         let tag_1
         if ((tag_1 = val.type) != null)
         {
-            let fun_1 = _jm_map_1.get(tag_1)
+            let fun_1
+            if (typeof tag_1 == 'string')
+            {
+                let vtag_0 = tag_1
+                if (vtag_0 == "GeometryCollection")
+                    fun_1 = json_model_14
+                else if (vtag_0 == "Feature")
+                    fun_1 = json_model_15
+                else if (vtag_0 == "FeatureCollection")
+                    fun_1 = json_model_16
+                else
+                    fun_1 = undefined
+            }
+            else
+                fun_1 = undefined
             res = fun_1 !== undefined && fun_1(val, null, null)
         }
         else
@@ -887,9 +899,6 @@ export function check_model_init()
         _jm_map_0.set("MultiLineString", _jm_obj_3)
         _jm_map_0.set("Polygon", _jm_obj_4)
         _jm_map_0.set("MultiPolygon", _jm_obj_5)
-        _jm_map_1.set("GeometryCollection", json_model_14)
-        _jm_map_1.set("Feature", json_model_15)
-        _jm_map_1.set("FeatureCollection", json_model_16)
         check_model_map.set("", json_model_1)
         check_model_map.set("position", json_model_3)
         check_model_map.set("coord_array", json_model_4)

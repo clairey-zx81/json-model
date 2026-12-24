@@ -67,6 +67,7 @@ class JavaScript(Language):
         self._direct = direct
         self._runtime = runtime
         self._settings |= {
+            "mdi": 0,
             "mot": 256,
             "mmo": 16,
             "moo": 3,
@@ -119,6 +120,9 @@ class JavaScript(Language):
             f"({var} === null || {self.is_num(var)} ||"
             f" {self.is_a(var, bool)} || {self.is_a(var, str)})"
         )
+
+    def undef(self) -> Expr:
+        return "undefined"
 
     def is_def(self, var: Var) -> BoolExpr:
         return f"{var} !== undefined"

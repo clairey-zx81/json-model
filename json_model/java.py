@@ -47,6 +47,7 @@ class Java(Language):
         self._json_esc_table = str.maketrans(_ESC_TABLE)
         self.reindent = True
         self._settings |= {
+            "mdi": 0,
             "mot": 8,
             "mmo": 8,
             "moo": 3,
@@ -119,6 +120,9 @@ class Java(Language):
 
     def is_scalar(self, var: Var) -> BoolExpr:
         return f"json.isScalar({var})"
+
+    def undef(self) -> Expr:
+        return "null"
 
     def is_def(self, var: Var) -> BoolExpr:
         return f"{var} != null"
@@ -469,6 +473,9 @@ class Java(Language):
 
     def def_cmap(self, name: str, mapping: dict[JsonScalar, str]) -> Block:
         return [ f"Map<Object, Checker> {name}_cmap;" ]
+
+    def pfun(self, fun: str) -> Expr:
+        return self._checker(fun)
 
     def ini_cmap(self, name: str, mapping: dict[JsonScalar, str]) -> Block:
         code = [ f"{name}_cmap = new HashMap<Object, Checker>();" ]

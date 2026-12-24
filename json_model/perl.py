@@ -54,6 +54,7 @@ class Perl(Language):
         # TODO check actual use to desactivate
         self._setmap_used = True
         self._settings |= {
+            "mdi": 0,
             "mot": 128,
             "mmo": 16,
             "moo": 3,
@@ -75,6 +76,9 @@ class Perl(Language):
     def is_num(self, var: Var) -> BoolExpr:
         var = f"${var}" if self.is_a_var(var) else var
         return f"jm_is_numeric({var})"
+
+    def undef(self) -> Expr:
+        return "undef"
 
     def is_def(self, var: Var) -> BoolExpr:
         var = f"${var}" if self.is_a_var(var) else var
@@ -428,6 +432,9 @@ class Perl(Language):
         return [ f"${dname} = $+{{{self.esc(sname)}}};" ]
 
     # constants map
+    def pfun(self, fun: str) -> Expr:
+        return f"\\&{fun}"
+
     def get_cmap(self, name: str, mapping: dict[JsonScalar, str], tag: Var, ttag: type) -> Expr:
         return f"${name}{{{self.value(tag, ttag)}}}"
 

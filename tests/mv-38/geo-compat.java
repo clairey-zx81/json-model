@@ -18,7 +18,6 @@ public class geo_compat extends ModelChecker
     static public final String VERSION = "2";
 
     Map<Object, Checker> _jm_map_0_cmap;
-    Map<Object, Checker> _jm_map_1_cmap;
     public Map<String, Checker> geo_compat_map_pmap;
 
     // check $position (.'$position')
@@ -893,7 +892,6 @@ public class geo_compat extends ModelChecker
         return true;
     }
 
-
     // check $Geo (.'$Geo')
     public boolean json_model_17(Object val, Path path, Report rep)
     {
@@ -904,7 +902,21 @@ public class geo_compat extends ModelChecker
             Object tag_1;
             if ((tag_1 = json.objectValue(val, "type")) != null)
             {
-                Checker fun_1 = _jm_map_1_cmap.get(tag_1);
+                Checker fun_1;
+                if (json.isString(tag_1))
+                {
+                    String vtag_0 = json.asString(tag_1);
+                    if (vtag_0.compareTo("GeometryCollection") == 0)
+                        fun_1 = new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} };
+                    else if (vtag_0.compareTo("Feature") == 0)
+                        fun_1 = new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} };
+                    else if (vtag_0.compareTo("FeatureCollection") == 0)
+                        fun_1 = new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_16(o, p, r);} };
+                    else
+                        fun_1 = null;
+                }
+                else
+                    fun_1 = null;
                 res = fun_1 != null && fun_1.call(val, null, null);
             }
             else
@@ -935,10 +947,6 @@ public class geo_compat extends ModelChecker
             _jm_map_0_cmap.put(json.safeJSON("\"MultiLineString\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_3(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"Polygon\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"MultiPolygon\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_5(o, p, r);} });
-            _jm_map_1_cmap = new HashMap<Object, Checker>();
-            _jm_map_1_cmap.put(json.safeJSON("\"GeometryCollection\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
-            _jm_map_1_cmap.put(json.safeJSON("\"Feature\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} });
-            _jm_map_1_cmap.put(json.safeJSON("\"FeatureCollection\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_16(o, p, r);} });
             geo_compat_map_pmap = new HashMap<String, Checker>();
             geo_compat_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
             geo_compat_map_pmap.put("position", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
@@ -970,7 +978,6 @@ public class geo_compat extends ModelChecker
         {
             super.free();
             _jm_map_0_cmap = null;
-            _jm_map_1_cmap = null;
             geo_compat_map_pmap = null;
         }
     }

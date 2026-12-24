@@ -42,6 +42,7 @@ def _getEffect(op: Jsonable, bool_vars: set[str], reporting: bool) -> Effect:
         "co", "rep", "cst", "pl", "isa", "val", "iv", "i+", "hp", "isr", "cr",
         "brk", "apf", "id", "ss", "se", "pre", "no", "esc", "pvl", "scc", "jv",
         "gcm", "hpf", "gpf", "ol", "al", "sl", "nl", "cpv", "cont", "sh", "hv",
+        "un", "pf",
     }
 
     match op["o"]:

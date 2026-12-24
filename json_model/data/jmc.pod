@@ -194,6 +194,10 @@ Maximum number of props to inline property checks in objects.
 
 Whether to share common maps, may result in smaller generated code.
 
+=item B<--max-disc-inline THRESHOLD>
+
+Maximum discriminator inlining threshold for integer or string values.
+
 =item B<--may-must-open-threshold THRESHOLD>
 
 Consider mmo object property scheme if the number of optional properties
