@@ -115,10 +115,6 @@
     "commonParameter": {
       "+": [ { "name": "" }, "$parameterShare" ]
     },
-    "Style": {
-      "#": "serialization styles",
-      "|": [ "matrix", "label", "form", "simple", "spaceDelimited", "pipeDelimited", "deepObject" ]
-    },
     "parameterSchemaOnly": {
       "?explode": true,
       "?allowReserved": true,
@@ -161,7 +157,7 @@
     "Encoding": {
       "?contentType": "",
       "?headers": { "": { "|": [ "$Header", "$Reference" ] }},
-      "?style": "$Style",
+      "?style": { "|": [ "_form", "_spaceDelimited", "_pipeDelimited", "_deepObject" ] },
       "?explode": true,
       "?allowReserved": true,
       "/^x-/": "$ANY"
