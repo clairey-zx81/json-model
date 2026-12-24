@@ -16,7 +16,7 @@
 - [x] front: add `--jansson-opt` (default) and `--no-jansson-opt` to use macros or functions
 - [x] static: implement discriminator inlining for str and int values
 - [x] front: add `--max-disc-inline` (default 0 means no inlining) discriminator inlining limit
-- [ ] langs: set "mdi" default setting depending on languages, currently disabled
+- [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)
 - [ ] spec: edition _rename_ can _move_ using a path target
 - [ ] spec: edition could performe multiples copies at differing depth?
 - [ ] optim: check inlining for `geo`
