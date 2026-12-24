@@ -47,7 +47,7 @@ int jm_clamp_json_integers(char *s, size_t len)
             // skip quoted string and escapes
             p++;  // initial dquote
             while (p < end && *p != '"')
-                p += (*p == '\\') ? 2 : 1;
+                p += (*p == '\\') + 1;
             p++;  // final dquote
         }
         else if (c == '-' || isdigit(c))  // number start
