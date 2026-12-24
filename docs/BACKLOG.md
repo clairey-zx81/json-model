@@ -2,20 +2,6 @@
 
 ## Current Tasks
 
-- [x] dev: check for `main` branch before publishing
-- [x] bench: allow one letter shortcut to `-P` report option
-- [x] bench: show version on errors
-- [x] models: improve `geo` and `geo-easy` with bounded `bbox`
-- [x] models: name `geo` root object to ease imports
-- [x] models: add `geo-compat` model not check position max length
-- [x] bench: use `geo-compat` for benchmarking
-- [x] tests: add tests for `geo-compat` and adjust other tests
-- [x] c-runtime: use inline macro for all relevant functions
-- [x] c-runtime: use force inline with gcc
-- [x] c-runtime: add checked macros for some jansson functions (str, int, real, arr, obj)
-- [x] front: add `--jansson-opt` (default) and `--no-jansson-opt` to use macros or functions
-- [x] static: implement discriminator inlining for str and int values
-- [x] front: add `--max-disc-inline` (default 0 means no inlining) discriminator inlining limit
 - [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)
 - [ ] spec: edition _rename_ can _move_ using a path target
 - [ ] spec: edition could performe multiples copies at differing depth?

@@ -1,5 +1,22 @@
 # JSON Model Compiler Versions
 
+## 2.1.2 on 2026-12-24
+
+- dev: check for `main` branch before publishing
+- bench: allow one letter shortcut to `-P` report option
+- bench: show version on errors
+- models: improve `geo` and `geo-easy` with bounded `bbox`
+- models: name `geo` root object to ease imports
+- models: add `geo-compat` model not check position max length
+- bench: use `geo-compat` for benchmarking
+- tests: add tests for `geo-compat` and adjust other tests
+- c-runtime: use inline macro for all relevant functions
+- c-runtime: use force inline with gcc
+- c-runtime: add checked macros for some jansson functions (str, int, real, arr, obj)
+- front: add `--jansson-opt` (default) and `--no-jansson-opt` to use macros or functions
+- static: implement discriminator inlining for str and int values
+- front: add `--max-disc-inline` (default 0 means no inlining) discriminator inlining limit
+
 ## 2.1.1 on 2026-12-21
 
 - docs: move docs to a sub directory
