@@ -48,6 +48,7 @@
         {"o": "cu", "val": "$Expr", "path": "$Expr", "titem": "$Type"},
         {"o": "ct", "val": "$Expr", "path": "$Expr", "op": "$Op", "vop": "$SIFCst"},
         {"o": "sc", "e1": "$Expr", "op": "$Op", "e2": "$Expr"},
+        {"o": "+i", "e1": "$Expr", "e2": "$Expr"},
         {"o": "nc", "e1": "$Expr", "op": "$Op", "e2": "$Expr", "hexa": true, "is_int": true},
         {"o": "_()", "e": "$Expr"},
         {"o": "not", "e": "$Expr"},

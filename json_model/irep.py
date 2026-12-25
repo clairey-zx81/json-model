@@ -228,6 +228,9 @@ class IRep(Language):
         ) -> BoolExpr:
         return _j("nc", e1=_l(e1), op=op, e2=_l(e2), hexa=hexa, is_int=is_int)
 
+    def iadd(self, e1: NumExpr, e2: NumExpr) -> NumExpr:
+        return _j("+i", e1=_l(e1), e2=_l(e2))
+
     def nope(self) -> Block:
         return [ _j("no") ]
 
@@ -279,7 +282,7 @@ class IRep(Language):
     def and_op(self, *exprs: BoolExpr) -> BoolExpr:
         return _j("&", exprs=_u(exprs))
 
-    def iand_op(self, res: Var, e: BoolExpr) -> Block:
+    def iand_op(self, res: Var, e: IntExpr) -> Block:
         return [ _j("i&", res=_l(res), e=_l(e)) ]
 
     def or_op(self, *exprs: BoolExpr) -> BoolExpr:
@@ -505,6 +508,7 @@ def _eval(jv: Jsonable, gen: Language) -> Block|Expr:
             case "nc": return gen.num_cmp(
                 e1=ev("e1"), op=jv["op"], e2=ev("e2"), hexa=jv["hexa"], is_int=jv["is_int"]
             )
+            case "+i": return gen.iadd(e1=ev("e1"), e2=ev("e2"))
             case "()": return gen.paren(e=ev("e"))
             case "not": return gen.not_op(e=ev("e"))
             case "&": return gen.and_op(*[ _eval(e, gen) for e in jv["exprs"] ])

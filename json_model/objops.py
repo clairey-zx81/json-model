@@ -222,15 +222,29 @@ def _prefix_of(p: str, ls: list[str]) -> bool:
     """Whether prefix p appears in ls."""
     return any(s.startswith(p) for s in ls)
 
+# NOTE is there a < n² algorithm?
 def _prefix_in(lp: list[str]) -> bool:
     """Whether prefixes overlap."""
     # log.debug(f"_prefix_in: {lp}")
     for i, p in enumerate(lp):
         for j, q in enumerate(lp):
             if i != j:
-                if p.startswith(q) or q.startswith(p):
+                if p.startswith(q): # or q.startswith(p):
                     return True
     return False
+
+def all_distinct_props(props: list[str]) -> bool:
+    """Return whether properties (_xxx or regex) are distinct."""
+    prefixes, regexes, names = _prefixes_and_strings(props)
+    if not prefixes:
+        return True
+    # check for prefix/name interactions
+    for p in prefixes:
+        for n in names:
+            if n.startswith(p):
+                return False
+    # check for prefix/prefix interaction
+    return not _prefix_in(prefixes)
 
 def _intersectable(lp1: list[str], lp2: list[str]) -> bool:
     """Whether properties can be intersected, i.e. no cross interactions."""

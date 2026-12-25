@@ -3,7 +3,7 @@
 ## Current Tasks
 
 - [x] iropt: fix stupid bug with global/local variables
-- [ ] static: implement or-bag code generation approach
+- [x] static: implement or-bag code generation approach
 - [ ] static: decide when to enable or-bag
 - [ ] gen: move hexa hint to const
 - [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)

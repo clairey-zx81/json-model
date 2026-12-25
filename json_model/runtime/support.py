@@ -28,8 +28,10 @@ def _path(path: Path) -> str:
     if path is None:
         return ""
 
-    def esc(item: str|int) -> str:
-        if isinstance(item, int):
+    def esc(item: str|int|None) -> str:
+        if item is None:
+            return "*"
+        elif isinstance(item, int):
             return str(item)
         elif item.isidentifier():
             return item

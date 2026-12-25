@@ -514,6 +514,10 @@ def jmc_script(xargs: list[str]|None = None) -> int:
         help="property map vs unrolling threshold, target-dependent default, 0 to force map")
     arg("--max-disc-inline", "-mdi", default=None, type=int,
         help="constant map (str or int) inlining up to size, 0 for no inlining")
+    arg("--or-bag", "-ob", default=False, action="store_true",
+        help="enable or-bag code generation for closed objects")
+    arg("--no-or-bag", "-nob", dest="or_bag", action="store_false",
+        help="disable or-bag code generation for closed objects")
     arg("--map-share", "-ms", default=False, action="store_true",
         help="property map sharing")
     arg("--no-map-share", "-nms", dest="map_share", action="store_false",
@@ -984,6 +988,7 @@ def jmc_script(xargs: list[str]|None = None) -> int:
                 sort_may=args.sort_may,
                 call_shortcut=args.call_shortcut,
                 disjunction=args.disjunction,
+                or_bag=args.or_bag,
                 all_but_one=args.all_but_one,
                 missing_basics=args.missing_basics,
                 xor_repeats=args.xor_repeats,

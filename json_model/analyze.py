@@ -4,9 +4,11 @@
 import functools
 import re
 import json
+import copy
 
 from .mtypes import UnknownModel, ModelPath, ModelType, ModelFilter, ModelObject, ModelArray, NullType, TopType
-from .utils import log, is_regex, is_a_simple_object
+from .utils import log, is_regex, is_a_simple_object, constant_values, model_eq
+from .objops import all_distinct_props
 from .predefs import CONST_RE, STR_MODEL_PREDEFS, BOOL_MODEL_PREDEFS, INT_MODEL_PREDEFS, FLOAT_MODEL_PREDEFS
 from .recurse import recModel, allFlt, noRwt
 from .model import JsonModel
@@ -624,6 +626,175 @@ def distinct_prop_objects(jm, models: ModelArray) -> list[str|None]:
                     distinct_prop.append((prop, best == len(models) - 1))
                     break
         else:
+            # check for monotype constants
             distinct_prop.append(None)
     assert len(distinct_prop) == len(models)
     return distinct_prop
+
+# prop -> model, compatibles, musts
+type PropModels = dict[str, tuple[JsonModel, list[int], list[int]]]
+# value -> compatibles, musts
+type ConstCases = dict[str|int, tuple[list[int], list[int]]]
+# prop -> type, { value -> compatibles, musts }
+type PropConsts = dict[str, tuple[type, ConstCases]]
+# prop -> model, compatibles
+type MiscModels = dict[str, tuple[JsonModel, list[int]]]
+
+# prop -> [ (is_must, model) ]
+type _CollectedPropModels = dict[str, list[None|tuple[bool, JsonModel]]]
+
+def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
+        None|tuple[PropModels, PropConsts, MiscModels]:
+    """Extract an or-bag object description."""
+    # log.debug(f"or-bag on {model}")
+    if not isinstance(model, dict) or "|" not in model:
+        return None
+    models: list[JsonModel] = model["|"]
+    if len(models) <= 1 or len(models) > 31:  # TODO 63
+        log.debug(f"or-bag too large at {mpath}: {len(models)}")
+        return None
+    lpath = mpath + ["|"]
+
+    # first pass, collect properties and their models
+    # model: {"": [ { "|": [ null, [ true, "$Model" ] ] } ] }
+    # property -> [(is_must, model) | null]
+    # all simple property names are prefixed with "_" to avoid colisions with $/
+    pmap: _CollectedPropModels = {}
+
+    for idx, mod in enumerate(models):
+        # must be a simple object, possibly following references
+        if jm._isRef(mod):
+            mod = jm.resolveRef(mod, lpath)._model
+        if not is_a_simple_object(mod):
+            log.debug(f"or-bag not an object at {lpath + [idx]}")
+            return None
+        # first, collect normalized props and their models
+        for prop, pmod in mod.items():
+            # skip comments
+            if prop.startswith("#"):
+                continue
+            # normalize property string
+            if prop == "" or prop[0] in "$/":
+                name = prop
+            elif prop[0] in "!_?":
+                name = "_" + prop[1:]
+            else:
+                name = "_" + prop
+            # create array
+            if name not in pmap:
+                pmap[name] = [ None ] * len(models)
+            # refs, regs and open
+            if prop == "" or prop[0] in "$/":
+                # skip {"": "$NONE"} just in case, but should have been optimized out?
+                if prop == "" and (not isinstance(mod, str) or mod == "$NONE"):
+                    continue
+                # TODO follow reference for constants or list of constants?
+                pmap[name][idx] = (False, pmod)
+            # normalize property name
+            elif prop[0] in "_!":
+                pmap[name][idx] = (True, pmod)
+            elif prop[0] == "?":
+                pmap[name][idx] = (False, pmod)
+            else:
+                pmap[name][idx] = (True, pmod)
+
+    # log.debug(f"or-bag pmap={pmap}")
+
+    # second pass, build result or give up
+    # no open object support for now
+    if "" in pmap:
+        log.debug(f"or-bag open object at {lpath}")
+        return None
+
+    # no refs property support for now
+    if any(p.startswith("$") for p in pmap):
+        log.debug(f"or-bag refs property at {lpath}")
+        return None
+
+    # detect property regex overlaps, eg /^f/ and _foo
+    if not all_distinct_props(list(pmap)):
+        log.debug(f"or-bag property interaction at {lpath}")
+        return None
+
+    # extract regex props
+    miscs: MiscModels = {}
+    for prop, must_mod in pmap.items():
+        if prop.startswith("/"):
+            pmodel, found, which = None, False, []
+            for i in range(len(must_mod)):
+                if pmap[prop][i] is None:
+                    pass
+                elif not found:
+                    pmodel, found = must_mod[i][1], True
+                elif not model_eq(must_mod[i][1], pmodel):
+                    log.debug(f"or-bag incompatible regex prop {prop} at {lpath + [i]}")
+                    return None
+                which.append(i)
+            assert found
+            miscs[prop] = (copy.deepcopy(pmodel), which)
+
+    # name -> model, compatibles, musts
+    props_models: PropModels = {}
+    # name -> type, { values -> (compatibles, musts) }
+    props_consts: PropConsts = {}
+    # border line case
+    empty_values: int = 0
+
+    for prop, must_mod in pmap.items():
+        if not prop.startswith("_"):
+            continue
+        name = prop[1:]
+        pmodels = [ mm[1] for mm in must_mod if mm is not None ]
+        # TODO handle $NONE?
+        if all(model_eq(m, pmodels[0]) for m in pmodels[1:]):  # same model?
+            compatibles, musts = [], []
+            for i, mm in enumerate(must_mod):
+                if mm is not None:
+                    compatibles.append(i)
+                    if mm[0]:
+                        musts.append(i)
+            props_models[name] = (copy.deepcopy(pmodels[0]), compatibles, musts)
+        else:  # try for same-type int|str constant values
+            const_type: None|type = None
+            const_cases: ConstCases = {}
+            for i, mm in enumerate(must_mod):
+                ipath = lpath + [i]
+                if must_mod is None:
+                    continue
+                pmu, pmo = mm
+                is_cst, consts = constant_values(pmo, ipath)
+                if not is_cst:
+                    log.debug(f"or-bag non constants values for {prop} at {ipath}")
+                    return None
+                if not consts:  # empty set means $NONE
+                    continue
+                vtypes = set(type(c) for c in consts)
+                if len(vtypes) > 1:
+                    log.debug(f"or-bag multiple type values for {prop} at {ipath}")
+                    return None
+                assert len(vtypes) == 1
+                if const_type is None:  # set expected type on first case
+                    const_type = vtypes.pop()
+                    if const_type not in (int, str):
+                        log.debug(f"or-bag unexpected const type {const_type} for {prop} at {ipath}")
+                        return None
+                elif const_type is not vtypes.pop():
+                    log.debug(f"or-bag incompatible const type for {prop} at {ipath}")
+                    return None
+                # ok, record values
+                for cval in consts:
+                    assert isinstance(cval, (int, str)), "int or str constant"
+                    if cval not in const_cases:
+                        const_cases[cval] = ([], [])
+                    const_cases[cval][0].append(i)
+                    if pmu:
+                        const_cases[cval][1].append(i)
+            if const_type is not None:
+                props_consts[name] = (const_type, const_cases)
+            else:
+                empty_values += 1
+
+    # sanity check, all properties are accounted for
+    assert len(pmap) == len(props_models) + len(props_consts) + empty_values + len(miscs), "all props"
+
+    return props_models, props_consts, miscs
