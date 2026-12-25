@@ -9,188 +9,109 @@ const require = createRequire(import.meta.url);
 import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
-let _jm_map_0 = new Map()
 export var check_model_map = new Map()
 const jm_is_jsonpt_re = new runtime.RX("^(/([^~]|~0|~1)*)*$", "s")
-
-// object .'$Operation'.'|'.0
-function _jm_obj_0(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! (val.op !== undefined))
-        return false
-    pval = val.op
-    // .'$Operation'.'|'.0.op
-    let res = typeof pval == 'string' && pval == "add"
-    if (! res)
-        return false
-    if (! (val.path !== undefined))
-        return false
-    pval = val.path
-    // .'$Operation'.'|'.0.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-    if (! res)
-        return false
-    return val.value !== undefined
-}
-
-// object .'$Operation'.'|'.1
-function _jm_obj_1(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! (val.op !== undefined))
-        return false
-    pval = val.op
-    // .'$Operation'.'|'.1.op
-    let res = typeof pval == 'string' && pval == "remove"
-    if (! res)
-        return false
-    if (! (val.path !== undefined))
-        return false
-    pval = val.path
-    // .'$Operation'.'|'.1.path
-    return typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-}
-
-// object .'$Operation'.'|'.2
-function _jm_obj_2(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! (val.op !== undefined))
-        return false
-    pval = val.op
-    // .'$Operation'.'|'.2.op
-    let res = typeof pval == 'string' && pval == "replace"
-    if (! res)
-        return false
-    if (! (val.path !== undefined))
-        return false
-    pval = val.path
-    // .'$Operation'.'|'.2.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-    if (! res)
-        return false
-    return val.value !== undefined
-}
-
-// object .'$Operation'.'|'.3
-function _jm_obj_3(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! (val.op !== undefined))
-        return false
-    pval = val.op
-    // .'$Operation'.'|'.3.op
-    let res = typeof pval == 'string' && pval == "move"
-    if (! res)
-        return false
-    if (! (val.path !== undefined))
-        return false
-    pval = val.path
-    // .'$Operation'.'|'.3.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-    if (! res)
-        return false
-    if (! (val.from !== undefined))
-        return false
-    pval = val.from
-    // .'$Operation'.'|'.3.from
-    return typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-}
-
-// object .'$Operation'.'|'.4
-function _jm_obj_4(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! (val.op !== undefined))
-        return false
-    pval = val.op
-    // .'$Operation'.'|'.4.op
-    let res = typeof pval == 'string' && pval == "copy"
-    if (! res)
-        return false
-    if (! (val.path !== undefined))
-        return false
-    pval = val.path
-    // .'$Operation'.'|'.4.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-    if (! res)
-        return false
-    if (! (val.from !== undefined))
-        return false
-    pval = val.from
-    // .'$Operation'.'|'.4.from
-    return typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-}
-
-// object .'$Operation'.'|'.5
-function _jm_obj_5(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! (val.op !== undefined))
-        return false
-    pval = val.op
-    // .'$Operation'.'|'.5.op
-    let res = typeof pval == 'string' && pval == "test"
-    if (! res)
-        return false
-    if (! (val.path !== undefined))
-        return false
-    pval = val.path
-    // .'$Operation'.'|'.5.path
-    res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-    if (! res)
-        return false
-    return val.value !== undefined
-}
-
 
 // check $Operation (.'$Operation')
 function json_model_2(val, path, rep)
 {
+    let res
     // .'$Operation'
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        let tag_0
-        if ((tag_0 = val.op) != null)
+        // .'$Operation'.'|'
+        res = true
+        let compats = 63
+        let shared_must = 0
+        let must_0 = 0
+        let must_1 = 0
+        let must_2 = 0
+        let must_3 = 0
+        let must_4 = 0
+        let must_5 = 0
+        for (const [prop, pval] of Object.entries(val))
         {
-            let fun_0 = _jm_map_0.get(tag_0)
-            res = fun_0 !== undefined && fun_0(val, null, null)
+            if (prop == "path")
+            {
+                // .'$Operation'.'|'.*.path
+                res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
+                shared_must += 1
+            }
+            else if (prop == "value")
+            {
+                // .'$Operation'.'|'.*.value
+                res = true
+                compats &= 0x25
+                must_0 += 1
+                must_2 += 1
+                must_5 += 1
+            }
+            else if (prop == "from")
+            {
+                // .'$Operation'.'|'.*.from
+                res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
+                compats &= 0x18
+                must_3 += 1
+                must_4 += 1
+            }
+            else if (prop == "op")
+            {
+                // .'$Operation'.'|'.*.op
+                if (typeof pval == 'string')
+                {
+                    let tpval = pval
+                    if (tpval == "add")
+                    {
+                        compats &= 0x1
+                        must_0 += 1
+                    }
+                    else if (tpval == "remove")
+                    {
+                        compats &= 0x2
+                        must_1 += 1
+                    }
+                    else if (tpval == "replace")
+                    {
+                        compats &= 0x4
+                        must_2 += 1
+                    }
+                    else if (tpval == "move")
+                    {
+                        compats &= 0x8
+                        must_3 += 1
+                    }
+                    else if (tpval == "copy")
+                    {
+                        compats &= 0x10
+                        must_4 += 1
+                    }
+                    else if (tpval == "test")
+                    {
+                        compats &= 0x20
+                        must_5 += 1
+                    }
+                    else
+                        // unexpected value
+                        res = false
+                }
+                else
+                    // unexpected value type
+                    res = false
+            }
+            else
+                // closed
+                res = false
+            if (compats == 0x0)
+                res = false
+            if (! res)
+                break
         }
-        else
-            res = false
+        if (res)
+            // must checks
+            res = (compats & 0x1) != 0 && (shared_must + must_0) == 3 || (compats & 0x2) != 0 && (shared_must + must_1) == 2 || (compats & 0x4) != 0 && (shared_must + must_2) == 3 || (compats & 0x8) != 0 && (shared_must + must_3) == 3 || (compats & 0x10) != 0 && (shared_must + must_4) == 3 || (compats & 0x20) != 0 && (shared_must + must_5) == 3
     }
+    else
+        res = false
     return res
 }
 
@@ -225,12 +146,6 @@ export function check_model_init()
     {
         initialized = true;
         runtime.jm_set_rx(RegExp)
-        _jm_map_0.set("add", _jm_obj_0)
-        _jm_map_0.set("remove", _jm_obj_1)
-        _jm_map_0.set("replace", _jm_obj_2)
-        _jm_map_0.set("move", _jm_obj_3)
-        _jm_map_0.set("copy", _jm_obj_4)
-        _jm_map_0.set("test", _jm_obj_5)
         check_model_map.set("", json_model_1)
         check_model_map.set("Operation", json_model_2)
     }

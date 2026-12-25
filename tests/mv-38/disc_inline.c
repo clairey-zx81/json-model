@@ -6,307 +6,187 @@
 #include <json-model.h>
 #define JSON_MODEL_VERSION "2"
 
+static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[5];
 const size_t check_model_map_size = 5;
 
-// object .'$Int'.'|'.0
-static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$Int'.'|'.0.t
-            res = json_is_integer(pval) && json_integer_value(pval) == 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000061)))
-        {
-            // handle must a property
-            must_count += 1;
-            // .'$Int'.'|'.0.a
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-// object .'$Int'.'|'.1
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$Int'.'|'.1.t
-            res = json_is_integer(pval) && json_integer_value(pval) == 1;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000062)))
-        {
-            // handle must b property
-            must_count += 1;
-            // .'$Int'.'|'.1.b
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-// object .'$Int'.'|'.2
-static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$Int'.'|'.2.t
-            res = json_is_integer(pval) && json_integer_value(pval) == 2;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000063)))
-        {
-            // handle must c property
-            must_count += 1;
-            // .'$Int'.'|'.2.c
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
 // check $Int (.'$Int')
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // .'$Int'
-    bool res = json_is_object(val);
-    if (likely(res))
+    if (likely(json_is_object(val)))
     {
-        json_t * tag_0;
-        if (likely((tag_0 = json_object_get(val, "t")) != NULL))
+        // .'$Int'.'|'
+        res = true;
+        int64_t compats = 7;
+        int64_t must_0 = 0;
+        int64_t must_1 = 0;
+        int64_t must_2 = 0;
+        const char *prop;
+        json_t *pval;
+        json_object_foreach((json_t *) val, prop, pval)
         {
-            jm_check_fun_t fun_0;
-            if (json_is_integer(tag_0))
+            if (unlikely(jm_str_eq_2(prop, 0x00000061)))
             {
-                int64_t vtag_0 = json_integer_value(tag_0);
-                if (vtag_0 == 0)
-                    fun_0 = _jm_obj_0;
-                else if (vtag_0 == 1)
-                    fun_0 = _jm_obj_1;
-                else if (vtag_0 == 2)
-                    fun_0 = _jm_obj_2;
+                // .'$Int'.'|'.*.a
+                res = json_is_string(pval);
+                compats &= 0x1;
+                must_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_2(prop, 0x00000062)))
+            {
+                // .'$Int'.'|'.*.b
+                res = json_is_string(pval);
+                compats &= 0x2;
+                must_1 += 1;
+            }
+            else if (jm_str_eq_2(prop, 0x00000063))
+            {
+                // .'$Int'.'|'.*.c
+                res = json_is_string(pval);
+                compats &= 0x4;
+                must_2 += 1;
+            }
+            else if (likely(jm_str_eq_2(prop, 0x00000074)))
+            {
+                // .'$Int'.'|'.*.t
+                if (json_is_integer(pval))
+                {
+                    int64_t tpval = json_integer_value(pval);
+                    if (tpval == 0)
+                    {
+                        compats &= 0x1;
+                        must_0 += 1;
+                    }
+                    else if (tpval == 1)
+                    {
+                        compats &= 0x2;
+                        must_1 += 1;
+                    }
+                    else if (tpval == 2)
+                    {
+                        compats &= 0x4;
+                        must_2 += 1;
+                    }
+                    else
+                        // unexpected value
+                        res = false;
+                }
                 else
-                    fun_0 = NULL;
+                    // unexpected value type
+                    res = false;
             }
             else
-                fun_0 = NULL;
-            res = fun_0 != NULL && fun_0(val, NULL, NULL);
+                // closed
+                res = false;
+            if (unlikely(compats == 0x0))
+                res = false;
+            if (unlikely(! res))
+                break;
         }
-        else
-            res = false;
+        if (res)
+            // must checks
+            res = (compats & 0x1) && must_0 == 2 || (compats & 0x2) && must_1 == 2 || (compats & 0x4) && must_2 == 2;
     }
+    else
+        res = false;
     return res;
-}
-
-// object .'$Str'.'|'.0
-static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$Str'.'|'.0.t
-            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000061)))
-        {
-            // handle must a property
-            must_count += 1;
-            // .'$Str'.'|'.0.a
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-// object .'$Str'.'|'.1
-static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$Str'.'|'.1.t
-            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000062);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000062)))
-        {
-            // handle must b property
-            must_count += 1;
-            // .'$Str'.'|'.1.b
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-// object .'$Str'.'|'.2
-static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$Str'.'|'.2.t
-            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000063);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000063)))
-        {
-            // handle must c property
-            must_count += 1;
-            // .'$Str'.'|'.2.c
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
 }
 
 // check $Str (.'$Str')
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // .'$Str'
-    bool res = json_is_object(val);
-    if (likely(res))
+    if (likely(json_is_object(val)))
     {
-        json_t * tag_1;
-        if (likely((tag_1 = json_object_get(val, "t")) != NULL))
+        // .'$Str'.'|'
+        res = true;
+        int64_t compats = 7;
+        int64_t must_0 = 0;
+        int64_t must_1 = 0;
+        int64_t must_2 = 0;
+        const char *prop;
+        json_t *pval;
+        json_object_foreach((json_t *) val, prop, pval)
         {
-            jm_check_fun_t fun_1;
-            if (json_is_string(tag_1))
+            if (unlikely(jm_str_eq_2(prop, 0x00000061)))
             {
-                const char * vtag_1 = jm_json_string_value(tag_1);
-                if (jm_str_eq_2(vtag_1, 0x00000061))
-                    fun_1 = _jm_obj_3;
-                else if (jm_str_eq_2(vtag_1, 0x00000062))
-                    fun_1 = _jm_obj_4;
-                else if (jm_str_eq_2(vtag_1, 0x00000063))
-                    fun_1 = _jm_obj_5;
+                // .'$Str'.'|'.*.a
+                res = json_is_string(pval);
+                compats &= 0x1;
+                must_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_2(prop, 0x00000062)))
+            {
+                // .'$Str'.'|'.*.b
+                res = json_is_string(pval);
+                compats &= 0x2;
+                must_1 += 1;
+            }
+            else if (jm_str_eq_2(prop, 0x00000063))
+            {
+                // .'$Str'.'|'.*.c
+                res = json_is_string(pval);
+                compats &= 0x4;
+                must_2 += 1;
+            }
+            else if (likely(jm_str_eq_2(prop, 0x00000074)))
+            {
+                // .'$Str'.'|'.*.t
+                if (json_is_string(pval))
+                {
+                    const char * tpval = jm_json_string_value(pval);
+                    if (jm_str_eq_2(tpval, 0x00000061))
+                    {
+                        compats &= 0x1;
+                        must_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval, 0x00000062))
+                    {
+                        compats &= 0x2;
+                        must_1 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval, 0x00000063))
+                    {
+                        compats &= 0x4;
+                        must_2 += 1;
+                    }
+                    else
+                        // unexpected value
+                        res = false;
+                }
                 else
-                    fun_1 = NULL;
+                    // unexpected value type
+                    res = false;
             }
             else
-                fun_1 = NULL;
-            res = fun_1 != NULL && fun_1(val, NULL, NULL);
+                // closed
+                res = false;
+            if (unlikely(compats == 0x0))
+                res = false;
+            if (unlikely(! res))
+                break;
         }
-        else
-            res = false;
+        if (res)
+            // must checks
+            res = (compats & 0x1) && must_0 == 2 || (compats & 0x2) && must_1 == 2 || (compats & 0x4) && must_2 == 2;
     }
+    else
+        res = false;
     return res;
 }
 
 // object .'$Oops'.'|'.2
-static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -341,7 +221,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Oops'.'|'.1
-static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -376,7 +256,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Oops'.'|'.0
-static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // value known to be an object
     bool res;
@@ -418,7 +298,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$Oops'.'|'.0
     // .'$Oops'.'|'.1
     // .'$Oops'.'|'.2
-    return json_is_object(val) && (_jm_obj_8(val, NULL, NULL) || _jm_obj_7(val, NULL, NULL) || _jm_obj_6(val, NULL, NULL));
+    return json_is_object(val) && (_jm_obj_2(val, NULL, NULL) || _jm_obj_1(val, NULL, NULL) || _jm_obj_0(val, NULL, NULL));
 }
 
 // check $Root (.'$Root')

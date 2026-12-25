@@ -19,200 +19,178 @@ public class disc_inline extends ModelChecker
 
     public Map<String, Checker> disc_inline_map_pmap;
 
-    // object .'$Int'.'|'.0
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Int'.'|'.0.t
-        boolean res = json.isInteger(pval) && json.asLong(pval) == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-            return false;
-        // .'$Int'.'|'.0.a
-        return json.isString(pval);
-    }
-
-    // object .'$Int'.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Int'.'|'.1.t
-        boolean res = json.isInteger(pval) && json.asLong(pval) == 1;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "b")) != null))
-            return false;
-        // .'$Int'.'|'.1.b
-        return json.isString(pval);
-    }
-
-    // object .'$Int'.'|'.2
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Int'.'|'.2.t
-        boolean res = json.isInteger(pval) && json.asLong(pval) == 2;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "c")) != null))
-            return false;
-        // .'$Int'.'|'.2.c
-        return json.isString(pval);
-    }
-
     // check $Int (.'$Int')
     public boolean json_model_2(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$Int'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            Object tag_0;
-            if ((tag_0 = json.objectValue(val, "t")) != null)
+            // .'$Int'.'|'
+            res = true;
+            long compats = 7;
+            long must_0 = 0;
+            long must_1 = 0;
+            long must_2 = 0;
+            Iterator<String> prop_loop = json.objectIterator(val);
+            while (prop_loop.hasNext())
             {
-                Checker fun_0;
-                if (json.isInteger(tag_0))
+                String prop = prop_loop.next();
+                Object pval = json.objectValue(val, prop);
+                if (prop.compareTo("a") == 0)
                 {
-                    long vtag_0 = json.asLong(tag_0);
-                    if (vtag_0 == 0)
-                        fun_0 = new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} };
-                    else if (vtag_0 == 1)
-                        fun_0 = new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} };
-                    else if (vtag_0 == 2)
-                        fun_0 = new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_2(o, p, r);} };
+                    // .'$Int'.'|'.*.a
+                    res = json.isString(pval);
+                    compats &= 0x1;
+                    must_0 += 1;
+                }
+                else if (prop.compareTo("b") == 0)
+                {
+                    // .'$Int'.'|'.*.b
+                    res = json.isString(pval);
+                    compats &= 0x2;
+                    must_1 += 1;
+                }
+                else if (prop.compareTo("c") == 0)
+                {
+                    // .'$Int'.'|'.*.c
+                    res = json.isString(pval);
+                    compats &= 0x4;
+                    must_2 += 1;
+                }
+                else if (prop.compareTo("t") == 0)
+                {
+                    // .'$Int'.'|'.*.t
+                    if (json.isInteger(pval))
+                    {
+                        long tpval = json.asLong(pval);
+                        if (tpval == 0)
+                        {
+                            compats &= 0x1;
+                            must_0 += 1;
+                        }
+                        else if (tpval == 1)
+                        {
+                            compats &= 0x2;
+                            must_1 += 1;
+                        }
+                        else if (tpval == 2)
+                        {
+                            compats &= 0x4;
+                            must_2 += 1;
+                        }
+                        else
+                            // unexpected value
+                            res = false;
+                    }
                     else
-                        fun_0 = null;
+                        // unexpected value type
+                        res = false;
                 }
                 else
-                    fun_0 = null;
-                res = fun_0 != null && fun_0.call(val, null, null);
+                    // closed
+                    res = false;
+                if (compats == 0x0)
+                    res = false;
+                if (! res)
+                    break;
             }
-            else
-                res = false;
+            if (res)
+                // must checks
+                res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 2;
         }
+        else
+            res = false;
         return res;
-    }
-
-    // object .'$Str'.'|'.0
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Str'.'|'.0.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("a") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-            return false;
-        // .'$Str'.'|'.0.a
-        return json.isString(pval);
-    }
-
-    // object .'$Str'.'|'.1
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Str'.'|'.1.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("b") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "b")) != null))
-            return false;
-        // .'$Str'.'|'.1.b
-        return json.isString(pval);
-    }
-
-    // object .'$Str'.'|'.2
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Str'.'|'.2.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("c") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "c")) != null))
-            return false;
-        // .'$Str'.'|'.2.c
-        return json.isString(pval);
     }
 
     // check $Str (.'$Str')
     public boolean json_model_3(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$Str'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            Object tag_1;
-            if ((tag_1 = json.objectValue(val, "t")) != null)
+            // .'$Str'.'|'
+            res = true;
+            long compats = 7;
+            long must_0 = 0;
+            long must_1 = 0;
+            long must_2 = 0;
+            Iterator<String> prop_loop = json.objectIterator(val);
+            while (prop_loop.hasNext())
             {
-                Checker fun_1;
-                if (json.isString(tag_1))
+                String prop = prop_loop.next();
+                Object pval = json.objectValue(val, prop);
+                if (prop.compareTo("a") == 0)
                 {
-                    String vtag_1 = json.asString(tag_1);
-                    if (vtag_1.compareTo("a") == 0)
-                        fun_1 = new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_3(o, p, r);} };
-                    else if (vtag_1.compareTo("b") == 0)
-                        fun_1 = new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} };
-                    else if (vtag_1.compareTo("c") == 0)
-                        fun_1 = new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_5(o, p, r);} };
+                    // .'$Str'.'|'.*.a
+                    res = json.isString(pval);
+                    compats &= 0x1;
+                    must_0 += 1;
+                }
+                else if (prop.compareTo("b") == 0)
+                {
+                    // .'$Str'.'|'.*.b
+                    res = json.isString(pval);
+                    compats &= 0x2;
+                    must_1 += 1;
+                }
+                else if (prop.compareTo("c") == 0)
+                {
+                    // .'$Str'.'|'.*.c
+                    res = json.isString(pval);
+                    compats &= 0x4;
+                    must_2 += 1;
+                }
+                else if (prop.compareTo("t") == 0)
+                {
+                    // .'$Str'.'|'.*.t
+                    if (json.isString(pval))
+                    {
+                        String tpval = json.asString(pval);
+                        if (tpval.compareTo("a") == 0)
+                        {
+                            compats &= 0x1;
+                            must_0 += 1;
+                        }
+                        else if (tpval.compareTo("b") == 0)
+                        {
+                            compats &= 0x2;
+                            must_1 += 1;
+                        }
+                        else if (tpval.compareTo("c") == 0)
+                        {
+                            compats &= 0x4;
+                            must_2 += 1;
+                        }
+                        else
+                            // unexpected value
+                            res = false;
+                    }
                     else
-                        fun_1 = null;
+                        // unexpected value type
+                        res = false;
                 }
                 else
-                    fun_1 = null;
-                res = fun_1 != null && fun_1.call(val, null, null);
+                    // closed
+                    res = false;
+                if (compats == 0x0)
+                    res = false;
+                if (! res)
+                    break;
             }
-            else
-                res = false;
+            if (res)
+                // must checks
+                res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 2;
         }
+        else
+            res = false;
         return res;
     }
 
     // object .'$Oops'.'|'.2
-    public boolean _jm_obj_6(Object val, Path path, Report rep)
+    public boolean _jm_obj_0(Object val, Path path, Report rep)
     {
         // check close must only props
         // value known to be an object
@@ -232,7 +210,7 @@ public class disc_inline extends ModelChecker
     }
 
     // object .'$Oops'.'|'.1
-    public boolean _jm_obj_7(Object val, Path path, Report rep)
+    public boolean _jm_obj_1(Object val, Path path, Report rep)
     {
         // check close must only props
         // value known to be an object
@@ -252,7 +230,7 @@ public class disc_inline extends ModelChecker
     }
 
     // object .'$Oops'.'|'.0
-    public boolean _jm_obj_8(Object val, Path path, Report rep)
+    public boolean _jm_obj_2(Object val, Path path, Report rep)
     {
         // check close must only props
         // value known to be an object
@@ -281,14 +259,14 @@ public class disc_inline extends ModelChecker
         {
             if (json.objectHasProp(val, "a"))
                 // .'$Oops'.'|'.0
-                res = _jm_obj_8(val, null, null);
+                res = _jm_obj_2(val, null, null);
             else
             {
                 if (json.objectHasProp(val, "b"))
                     // .'$Oops'.'|'.1
-                    res = _jm_obj_7(val, null, null);
+                    res = _jm_obj_1(val, null, null);
                 else
-                    res = json.objectHasProp(val, "c") && _jm_obj_6(val, null, null);
+                    res = json.objectHasProp(val, "c") && _jm_obj_0(val, null, null);
             }
         }
         return res;

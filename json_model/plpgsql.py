@@ -212,6 +212,13 @@ class PLpgSQL(Language):
             return f"({e1}::NUMERIC % {e2}) = 0.0"
         return super().num_cmp(e1, op, e2, hexa, is_int)
 
+    def iand_op(self, res: Var, e: IntExpr) -> Block:
+        try:
+            e = hex(int(e))
+        except:
+            pass
+        return [ f"{res} = {res} & {e};" ]
+
     #
     # inlined length computation
     #

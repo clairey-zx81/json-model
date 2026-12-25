@@ -17,174 +17,112 @@ public class json_patch extends ModelChecker
 {
     static public final String VERSION = "2";
 
-    Map<Object, Checker> _jm_map_0_cmap;
     public Map<String, Checker> json_patch_map_pmap;
     public Pattern jm_is_jsonpt_pat = null;
-
-    // object .'$Operation'.'|'.0
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 3)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "op")) != null))
-            return false;
-        // .'$Operation'.'|'.0.op
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("add") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "path")) != null))
-            return false;
-        // .'$Operation'.'|'.0.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-        if (! res)
-            return false;
-        return json.objectHasProp(val, "value");
-    }
-
-    // object .'$Operation'.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "op")) != null))
-            return false;
-        // .'$Operation'.'|'.1.op
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("remove") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "path")) != null))
-            return false;
-        // .'$Operation'.'|'.1.path
-        return json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-    }
-
-    // object .'$Operation'.'|'.2
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 3)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "op")) != null))
-            return false;
-        // .'$Operation'.'|'.2.op
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("replace") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "path")) != null))
-            return false;
-        // .'$Operation'.'|'.2.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-        if (! res)
-            return false;
-        return json.objectHasProp(val, "value");
-    }
-
-    // object .'$Operation'.'|'.3
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 3)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "op")) != null))
-            return false;
-        // .'$Operation'.'|'.3.op
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("move") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "path")) != null))
-            return false;
-        // .'$Operation'.'|'.3.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "from")) != null))
-            return false;
-        // .'$Operation'.'|'.3.from
-        return json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-    }
-
-    // object .'$Operation'.'|'.4
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 3)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "op")) != null))
-            return false;
-        // .'$Operation'.'|'.4.op
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("copy") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "path")) != null))
-            return false;
-        // .'$Operation'.'|'.4.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "from")) != null))
-            return false;
-        // .'$Operation'.'|'.4.from
-        return json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-    }
-
-    // object .'$Operation'.'|'.5
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 3)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "op")) != null))
-            return false;
-        // .'$Operation'.'|'.5.op
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("test") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "path")) != null))
-            return false;
-        // .'$Operation'.'|'.5.path
-        res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-        if (! res)
-            return false;
-        return json.objectHasProp(val, "value");
-    }
-
 
     // check $Operation (.'$Operation')
     public boolean json_model_2(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$Operation'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            Object tag_0;
-            if ((tag_0 = json.objectValue(val, "op")) != null)
+            // .'$Operation'.'|'
+            res = true;
+            long compats = 63;
+            long shared_must = 0;
+            long must_0 = 0;
+            long must_1 = 0;
+            long must_2 = 0;
+            long must_3 = 0;
+            long must_4 = 0;
+            long must_5 = 0;
+            Iterator<String> prop_loop = json.objectIterator(val);
+            while (prop_loop.hasNext())
             {
-                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                res = fun_0 != null && fun_0.call(val, null, null);
+                String prop = prop_loop.next();
+                Object pval = json.objectValue(val, prop);
+                if (prop.compareTo("path") == 0)
+                {
+                    // .'$Operation'.'|'.*.path
+                    res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
+                    shared_must += 1;
+                }
+                else if (prop.compareTo("value") == 0)
+                {
+                    // .'$Operation'.'|'.*.value
+                    res = true;
+                    compats &= 0x25;
+                    must_0 += 1;
+                    must_2 += 1;
+                    must_5 += 1;
+                }
+                else if (prop.compareTo("from") == 0)
+                {
+                    // .'$Operation'.'|'.*.from
+                    res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
+                    compats &= 0x18;
+                    must_3 += 1;
+                    must_4 += 1;
+                }
+                else if (prop.compareTo("op") == 0)
+                {
+                    // .'$Operation'.'|'.*.op
+                    if (json.isString(pval))
+                    {
+                        String tpval = json.asString(pval);
+                        if (tpval.compareTo("add") == 0)
+                        {
+                            compats &= 0x1;
+                            must_0 += 1;
+                        }
+                        else if (tpval.compareTo("remove") == 0)
+                        {
+                            compats &= 0x2;
+                            must_1 += 1;
+                        }
+                        else if (tpval.compareTo("replace") == 0)
+                        {
+                            compats &= 0x4;
+                            must_2 += 1;
+                        }
+                        else if (tpval.compareTo("move") == 0)
+                        {
+                            compats &= 0x8;
+                            must_3 += 1;
+                        }
+                        else if (tpval.compareTo("copy") == 0)
+                        {
+                            compats &= 0x10;
+                            must_4 += 1;
+                        }
+                        else if (tpval.compareTo("test") == 0)
+                        {
+                            compats &= 0x20;
+                            must_5 += 1;
+                        }
+                        else
+                            // unexpected value
+                            res = false;
+                    }
+                    else
+                        // unexpected value type
+                        res = false;
+                }
+                else
+                    // closed
+                    res = false;
+                if (compats == 0x0)
+                    res = false;
+                if (! res)
+                    break;
             }
-            else
-                res = false;
+            if (res)
+                // must checks
+                res = (compats & 0x1) != 0 && (shared_must + must_0) == 3 || (compats & 0x2) != 0 && (shared_must + must_1) == 2 || (compats & 0x4) != 0 && (shared_must + must_2) == 3 || (compats & 0x8) != 0 && (shared_must + must_3) == 3 || (compats & 0x10) != 0 && (shared_must + must_4) == 3 || (compats & 0x20) != 0 && (shared_must + must_5) == 3;
         }
+        else
+            res = false;
         return res;
     }
 
@@ -221,13 +159,6 @@ public class json_patch extends ModelChecker
         if (!initialized)
         {
             try {
-            _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"add\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"remove\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"replace\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_2(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"move\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_3(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"copy\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"test\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_5(o, p, r);} });
             json_patch_map_pmap = new HashMap<String, Checker>();
             json_patch_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
             json_patch_map_pmap.put("Operation", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
@@ -245,7 +176,6 @@ public class json_patch extends ModelChecker
         if (initialized)
         {
             super.free();
-            _jm_map_0_cmap = null;
             json_patch_map_pmap = null;
             jm_is_jsonpt_pat = null;
         }
