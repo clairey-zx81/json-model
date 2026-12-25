@@ -9,16 +9,18 @@ from .utils import log
 from .language import Block
 from .mtypes import Jsonable, JsonScalar, Number, TestHint, Conditionals, TopType, NullType
 from .runtime import Path, Report
+from .runtime.support import _path as json_path
 
 type Sequence = list[Jsonable]
 # read, write, true, false
 type Effect = tuple[set[str], set[str], dict[str, bool]]
 type Effects = list[Effect]
+type OPath = list[str|int]
 
 # NOTE there are quite a few implicit assumptions:
 # - variables names are used once, without aliases or shadowing
 # - early returns do not have an impact
-def _getEffect(op: Jsonable, bool_vars: set[str], reporting: bool) -> Effect:
+def _getEffect(op: Jsonable, bool_vars: set[str], reporting: bool, opath: OPath) -> Effect:
 
     read: set[str] = set()
     write: set[str] = set()
@@ -42,8 +44,10 @@ def _getEffect(op: Jsonable, bool_vars: set[str], reporting: bool) -> Effect:
         "co", "rep", "cst", "pl", "isa", "val", "iv", "i+", "hp", "isr", "cr",
         "brk", "apf", "id", "ss", "se", "pre", "no", "esc", "pvl", "scc", "jv",
         "gcm", "hpf", "gpf", "ol", "al", "sl", "nl", "cpv", "cont", "sh", "hv",
-        "un", "pf",
+        "un", "pf", "i&",
     }
+
+    lpath: OPath = opath + [ op["o"] ]
 
     match op["o"]:
         # declaration/assignment
@@ -63,46 +67,53 @@ def _getEffect(op: Jsonable, bool_vars: set[str], reporting: bool) -> Effect:
                 del value[var]
         # expressions
         case "ret":
-            read, write, value = _getEffect(op["res"], bool_vars, reporting)
+            read, write, value = _getEffect(op["res"], bool_vars, reporting, lpath)
         case "not":
-            read, write, value = _getEffect(op["e"], bool_vars, reporting)
+            read, write, value = _getEffect(op["e"], bool_vars, reporting, lpath)
+        # case "i&":  # int assign
+        #     read, write, value = _getEffect(op["res"], bool_vars, reporting)
+        #     r, w, v = _getEffect(op["e"], bool_vars, reporting)
+        #     read |= r; write |= w; value.update(v)
         case "iv"|"cc"|"pv"|"fv"|"Fv"|"sv":
-            read, write, value = _getEffect(op["val"], bool_vars, reporting)
+            read, write, value = _getEffect(op["val"], bool_vars, reporting, lpath)
         case "sc"|"nc":
-            read, write, value = _getEffect(op["e1"], bool_vars, reporting)
-            r, w, v = _getEffect(op["e2"], bool_vars, reporting)
+            read, write, value = _getEffect(op["e1"], bool_vars, reporting, lpath)
+            r, w, v = _getEffect(op["e2"], bool_vars, reporting, lpath)
             read |= r; write |= w; value.update(v)
         case "gv":
             read |= {op["var"]}
         case "&"|"|":
-            for e in op["exprs"]:
-                r, w, v = _getEffect(e, bool_vars, reporting)
+            for i, e in enumerate(op["exprs"]):
+                r, w, v = _getEffect(e, bool_vars, reporting, lpath + [i])
                 read |= r; write |= w; value.update(v)
         # statements
         case "if":
-            read, write, value = _getEffect(op["cond"], bool_vars, reporting)
-            r, w, v = _optimSeq(op["true"], bool_vars, reporting)
+            read, write, value = _getEffect(op["cond"], bool_vars, reporting, lpath + ["cond"])
+            r, w, v = _optimSeq(op["true"], bool_vars, reporting, lpath + ["true"])
             read |= r; write |= w
-            r, w, v = _optimSeq(op["false"], bool_vars, reporting)
+            r, w, v = _optimSeq(op["false"], bool_vars, reporting, lpath + ["false"])
             read |= r; write |= w
             for var in write:
                 if var in value:
                     del value[var]
         case "ifs":
-            for tup in op["cond_true"]:
-                cond, likely, true = tup
-                r, w, v = _getEffect(cond, bool_vars, reporting)
+            for i, (cond, likely, true) in enumerate(op["cond_true"]):
+                r, w, v = _getEffect(cond, bool_vars, reporting, lpath + [i, "cond"])
                 read |= r; write |= w
-                r, w, v = _optimSeq(true, bool_vars, reporting)
+                r, w, v = _optimSeq(true, bool_vars, reporting, lpath + [i, "true"])
                 read |= r; write |= w
-            r, w, v = _optimSeq(op["false"], bool_vars, reporting)
+            r, w, v = _optimSeq(op["false"], bool_vars, reporting, lpath + ["false"])
             read |= r; write |= w
+            for var in write:
+                if var in value:
+                    del value[var]
         case "oL"|"aL"|"iL":
-            read, write, value = _optimSeq(op["body"], bool_vars, reporting)
+            read, write, value = _optimSeq(op["body"], bool_vars, reporting, lpath + ["body"])
         case _:
             if op["o"] not in NO_BOOL_EFFECT:
                 raise Exception(f"missing effect computation on operation {op['o']}")
 
+    # log.warning(f"op at {json_path(lpath)} r={read} w={write} v={value}")
     return read, write, value
 
 def _isOp(op: Jsonable, o: str) -> bool:
@@ -350,10 +361,10 @@ def bvar_is_used(op: Jsonable, var: str) -> bool:
     return bvar_uses(op, var) != 0
 
 # FIXME full simplification should require several passes
-def _optimSeq(seq: Sequence, bool_vars: set[str], reporting: bool) -> Effect:
+def _optimSeq(seq: Sequence, bool_vars: set[str], reporting: bool, opath: OPath) -> Effect:
     """Optimize instruction sequence if/then patterns on boolean variables in place."""
 
-    effects: Effects = [ _getEffect(op, bool_vars, reporting) for op in seq ]
+    effects: Effects = [ _getEffect(op, bool_vars, reporting, opath + [i]) for i, op in enumerate(seq) ]
     assert len(effects) == len(seq)
 
     cum_read, cum_write, cum_value = set(), set(), {}
@@ -374,6 +385,9 @@ def _optimSeq(seq: Sequence, bool_vars: set[str], reporting: bool) -> Effect:
     prev_var, prev_idx, prev_direct = None, 0, True
 
     for i, (op, (read, write, value)) in enumerate(list(zip(seq, effects))):
+
+        lpath: OPath = opath + [i]
+        # log.warning(f"seq at {json_path(lpath)} {op['o']} r={cum_read} w={cum_write} v={cum_value}")
 
         # update cumulative analysis
         cum_read |= read
@@ -401,6 +415,7 @@ def _optimSeq(seq: Sequence, bool_vars: set[str], reporting: bool) -> Effect:
 
             if var in cum_value:
                 # drop if
+                log.debug(f"drop if at {lpath}")
                 nseq = op["true" if direct == cum_value[var] else "false"]
                 op.clear()
                 op.update(o="seq", seq=nseq)
@@ -417,6 +432,7 @@ def _optimSeq(seq: Sequence, bool_vars: set[str], reporting: bool) -> Effect:
             # possibly merge
             cur_var, cur_direct, cur_idx = var, direct, i
             if prev_var == cur_var:  # merge!
+                log.debug(f"merge at {lpath}")
                 assert prev_idx != cur_idx
                 # update sequence
                 if cur_direct == prev_direct:
@@ -452,28 +468,31 @@ def _optimSeq(seq: Sequence, bool_vars: set[str], reporting: bool) -> Effect:
     # SIMPLER IF
     #
 
-    assign: Jsonable|None = None
-    for op in seq:
+    the_assign: Jsonable|None = None
+    for i, op in enumerate(seq):
+
+        lpath: OPath = opath + [i]
 
         if _noOp(op, reporting):
             continue
 
         # constant bool assignment
         if _isBoolAssign(op, reporting) and _isBool(op["val"]) is not None:
-            assign = op
+            the_assign = op
             continue
 
         # V = C ; if (!? V) ...
-        if assign and _isOp(op, "if"):
+        if the_assign and _isOp(op, "if"):
             inverted = _isOp(op["cond"], "not")
             same_var = assign["var"] == (op["cond"]["e"] if inverted else op["cond"])
             vv = _isBool(assign["val"])  # ???
             if same_var and vv is not None:
+                log.debug(f"v=c;if(!?v) at {lpath}: {op}")
                 if vv and inverted or not vv and not inverted:
                     op["cond"] = {"o": "cst", "c": False}
                 else:
                     op["cond"] = {"o": "cst", "c": True}
-        assign = None
+        the_assign = None
 
         # simplify "if (C) .../..."
         if _isOp(op, "if") and _isOp(op["cond"], "cst"):
@@ -1088,8 +1107,10 @@ def elimDeadCode(code: Jsonable, reporting: bool) -> int:
                 else:
                     break
             if ret:
-                changes += 1
-                return list(filter(lambda o: _isOps(o, {"co", "ret", "seq", "ign"}), code))
+                ncode = list(filter(lambda o: _isOps(o, {"co", "ret", "seq", "ign"}), code))
+                if len(ncode) != len(code):
+                    changes += 1
+                    return ncode
         return code
 
     recurseIR(code, _goIR, edcRwt)
@@ -1236,7 +1257,7 @@ def optimizeIR(
             changed |= partialEval(ins, reporting) > 0
         # sequence optimizations
         if if_optim:
-            _optimSeq(ins["body"], set(), reporting=reporting)
+            _optimSeq(ins["body"], set(), reporting, [])
             changed = True  # FIXME
         if shortcuts:  # call shortcuts
             changes = callShortcuts(ins, shortcuts)
