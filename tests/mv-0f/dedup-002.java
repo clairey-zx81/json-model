@@ -25,10 +25,9 @@ public class dedup_002 extends ModelChecker
         boolean res;
         // .
         // remove duplicate xor list
-        boolean is_0;
         res = true;
         // .'^'.1
-        is_0 = json.isInteger(val) && json.asLong(val) >= 0;
+        boolean is_0 = json.isInteger(val) && json.asLong(val) >= 0;
         if (! is_0)
         {
             if (rep != null) rep.addEntry("not a 0 strict int [.'^'.1]", path);
@@ -55,7 +54,14 @@ public class dedup_002 extends ModelChecker
             res = ! is_0;
         }
         res = false;
-        if (rep != null) rep.addEntry("not one model match [.'^']", path);
+        if (res)
+        {
+            if (rep != null) rep.clearEntries();
+        }
+        else
+        {
+            if (rep != null) rep.addEntry("not one model match [.'^']", path);
+        }
         return res;
     }
 

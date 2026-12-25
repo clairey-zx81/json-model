@@ -63,17 +63,22 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res;
     // .
     // remove duplicate xor list
-    bool is_0;
     res = true;
     // .'^'.1
-    is_0 = _jm_obj_0(val, path, rep);
+    bool is_0 = _jm_obj_0(val, path, rep);
     if (unlikely(! is_0))
     {
         if (rep) jm_report_add_entry(rep, "unexpected element [.'^'.1]", path);
     }
-    res = ! is_0;
     res = false;
-    if (rep) jm_report_add_entry(rep, "not one model match [.'^']", path);
+    if (likely(res))
+    {
+        if (rep) jm_report_free_entries(rep);
+    }
+    else
+    {
+        if (rep) jm_report_add_entry(rep, "not one model match [.'^']", path);
+    }
     return res;
 }
 

@@ -17,10 +17,9 @@ function json_model_1(val, path, rep)
     let res
     // .
     // remove duplicate xor list
-    let is_0
     res = true
     // .'^'.1
-    is_0 = typeof val == 'number' && Number.isInteger(val) && val >= 0
+    let is_0 = typeof val == 'number' && Number.isInteger(val) && val >= 0
     if (! is_0)
         rep !== null && rep.push(["not a 0 strict int [.'^'.1]", path])
     res = ! is_0
@@ -41,7 +40,12 @@ function json_model_1(val, path, rep)
         res = ! is_0
     }
     res = false
-    rep !== null && rep.push(["not one model match [.'^']", path])
+    if (res)
+    {
+        if (rep !== null) rep.length = 0
+    }
+    else
+        rep !== null && rep.push(["not one model match [.'^']", path])
     return res
 }
 
