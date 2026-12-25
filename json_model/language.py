@@ -32,7 +32,7 @@ class Language:
             debug: bool = False,
             short_version: bool = False,
             # operators, separators, types…
-            eq: str = "==", ne: str = "!=",
+            eq: str = "==", ne: str = "!=", iand: str = "&", iadd: str = "+",
             ge: str = ">=", gt: str = ">", le: str = "<=", lt: str = "<",
             not_op: str = "not", and_op: str = "and", or_op: str = "or", mod_op: str = "%",
             eoi: str = "", isep: str = "\n", indent: str = "    ",
@@ -73,6 +73,9 @@ class Language:
         self._le = le
         self._lt = lt
         self._mod = mod_op
+        # integer operators
+        self._iand = iand
+        self._iadd = iadd
         # logical operators
         self._not = not_op
         self._and = and_op
@@ -448,9 +451,15 @@ class Language:
     def num_cmp(self, e1: NumExpr, op: str, e2: NumExpr,
                 hexa: bool = False, is_int: bool = False) -> BoolExpr:
         """Numerical comparison."""
-        assert op in ("=", "!=", "<", "<=", ">=", ">", ".mo")
-        if hexa and isinstance(e2, int):
-            e2 = hex(e2)
+        assert op in ("=", "!=", "<", "<=", ">=", ">", ".mo", "&")
+        if hexa:
+            if isinstance(e2, int):
+                e2 = hex(e2)
+            else:
+                try:
+                    e2 = hex(int(e2))
+                except:
+                    pass
         if op == "=":
             return f"{e1} {self._eq} {e2}"
         elif op == "!=":
@@ -465,6 +474,8 @@ class Language:
             return f"{e1} {self._gt} {e2}"
         elif op == ".mo":
             return f"({e1} {self._mod} {e2}) {self._eq} {0 if is_int else 0.0}"
+        elif op == "&":
+            return f"({e1} {self._iand} {e2}) {self._ne} 0"
         else:
             raise Exception(f"num_cmp unexpected op {op}")
 
@@ -490,6 +501,9 @@ class Language:
     def get_prop_fun(self, prop: str, mapname: str) -> Expr:
         """get check function for property."""
         raise NotImplementedError("has_prop_fun")
+
+    def iadd(self, e1: NumExpr, e2: NumExpr) -> NumExpr:
+        return f"{e1} {self._iadd} {e2}"
 
     #
     # for JSON values
@@ -572,9 +586,13 @@ class Language:
         # the value is just as a length helper
         return self.str_var(var, None, declare)
 
-    def iand_op(self, res: Var, e: BoolExpr) -> Block:
-        """And-update boolean variable."""
-        return [ "{var} &= {e}{self._eoi}" ]
+    def iand_op(self, res: Var, e: IntExpr) -> Block:
+        """And-update int variable."""
+        try:
+            e = hex(int(e))
+        except:
+            pass
+        return [ f"{res} &= {e}{self._eoi}" ]
 
     def inc_var(self, var: Var) -> Block:
         """Increment integer variable."""

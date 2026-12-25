@@ -571,6 +571,12 @@ class CLangJansson(Language):
         ) -> BoolExpr:
         if op == ".mo" and not is_int:
             return f"jm_float_modulo({e1}, {e2}) == 0.0"
+        elif op == "&":
+            try:  # try forcing hexa
+                e2 = hex(int(e2))
+            except:
+                pass
+            return f"({e1} & {e2})"
         return super().num_cmp(e1, op, e2, hexa, is_int)
 
     #

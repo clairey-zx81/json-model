@@ -11,7 +11,7 @@ from .utils import is_a_simple_object, partition, is_base_model, resolve_model, 
 from .utils import log, tname
 from .predefs import MODEL_PREDEFS, STR_MODEL_PREDEFS
 from .runtime.support import _path as json_path
-from .analyze import ultimate_type, disjunct_analyse, distinct_prop_objects, ultimate_model
+from .analyze import ultimate_type, disjunct_analyse, distinct_prop_objects, ultimate_model, or_bag_analyze
 from .model import JsonModel
 from .language import Language, Code, Block, BoolExpr, PathExpr, PropMap, JsonExpr, StrExpr, Var
 from .irep import IRep, evaluate, ir_evaluate
@@ -51,6 +51,7 @@ class CodeGenerator:
     - regex_pattern: simplify simple regex patterns (starts with, ends with, equal…)
     - call_shortcut: shortcut function calls if possible
     - disjunction: try to detect disjunctions
+    - or_bag: try or-bag code generation optimization for closed objects
     - max_disc_inline: maximum size for inlining a discriminator
     - all_but_one: detect any but one type
     - missing_basics: detect some missing basics
@@ -65,7 +66,7 @@ class CodeGenerator:
     def __init__(
                 self, globs: Symbols, language: Language, fname: str = "check_model", *,
                 prefix: str = "", mark: str|None = None,
-                map_threshold: int = 3, map_share: bool = False,
+                map_threshold: int = 3, map_share: bool = False, or_bag: bool = True,
                 may_must_open_threshold: int = 5, must_only_threshold: int = 5,
                 may_only_open_threshold: int = 3,
                 array_unrolling_size: int = 8, partition_threshold: int = 0,
@@ -103,6 +104,7 @@ class CodeGenerator:
         self._regex_pattern = regex_pattern
         self._call_shortcut = call_shortcut
         self._disjunction = disjunction
+        self._or_bag = or_bag
         self._max_disc_inline = max_disc_inline
         self._all_but_one = all_but_one
         self._missing_basics = missing_basics
@@ -459,7 +461,7 @@ class CodeGenerator:
                 likely=True
             )
         )
-        
+
 
     def _compileConstraint(
                 self, jm: JsonModel, model: ModelType, mpath: ModelPath,
@@ -685,6 +687,177 @@ class CodeGenerator:
         )
 
         return code
+
+    def _is_or_bag(
+                self, jm: JsonModel, model: ModelType, mpath: ModelPath,
+                res: str, val: str, vpath: str, known: set[BoolExpr]|None = None,
+            ) -> Block|None:
+        """Generate optimized or-bag check, return None if failed."""
+
+        assert isinstance(model, dict) and "|" in model and isinstance(model["|"], list)
+        ncases = len(model["|"])
+        assert ncases > 1  # or should have been simplified
+
+        if not self._or_bag:
+            return None
+
+        if not (orbag := or_bag_analyze(jm, model, mpath)):
+            return None
+        log.debug(f"orbag={orbag}")
+
+        pmodels, pconsts, pmiscs = orbag
+        smpath = json_path(mpath)
+        gen = self._lang
+
+        # TODO filter out inefficient cases?
+        # compute test density: must = 1, may = 0.5, others = 0.5, also count values
+
+        # local variables
+        compats = "compats"                             # int bitfield
+        musts = "shared_must"                           # int counter
+        cases = [ f"must_{i}" for i in range(ncases) ]  # int counters
+        pname = "prop"                                  # prop name
+        pval = "pval"                                   # prop value
+
+        needed: set[str] = set()                        # needed scalar variables
+        must_cases = [ 0 ] * ncases                     # expected #musts
+
+        def mask(indexes: list[int]) -> int:
+            return sum(1 << i for i in indexes)
+
+        def update_compats_musts(icompat: list[int], imust: list[intr]) -> Block:
+            code: Block = []
+            if len(icompat) != ncases:
+                needed.add(compats)
+                code += gen.iand_op(compats, gen.const(mask(icompat)))
+            # else property is compatible with all cases
+            if len(imust) == ncases:
+                needed.add(musts)
+                for i in range(ncases):
+                    must_cases[i] += 1
+                code += gen.inc_var(musts)
+            else:  # partial or only may prop
+                for i in imust:
+                    must_cases[i] += 1
+                    mvar = cases[i]
+                    needed.add(mvar)
+                    code += gen.inc_var(mvar)
+            return code
+
+        # build multi-if on property
+        # etests: int = 0  # expected tests
+        ntests: int = len(pmodels) + len(pconsts) + len(pmiscs)  # total tests
+        conds: Conditionals = []
+        cond_idx, max_cond_idx = 0, ntests
+
+        def hint(cond: int, max_cond: int) -> bool|None:
+            return (
+                True if cond == max_cond else \
+                None if cond == max_cond - 1 else \
+                False
+            )
+
+        # order?
+        for prop, (pmodel, pcompat, pmust) in pmodels.items():
+            cond_idx += 1
+            # TODO vpath
+            valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
+            valcode += update_compats_musts(pcompat, pmust)
+            conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
+
+        # TODO merge similar const cases
+        # TODO report on reject
+        for prop, (vtype, const_cases) in pconsts.items():
+            cond_idx += 1
+            assert vtype in (str, int)
+            tpval = "tpval"  # ident?
+            valcode: Block = []
+            if vtype is str:
+                valcode += gen.str_var(tpval, gen.value(pval, str), declare=True)
+            else:
+                valcode += gen.int_var(tpval, gen.value(pval, int), declare=True)
+            # for each values
+            vconds: Conditionals = []
+            for cval, (ccompat, cmust) in const_cases.items():
+                test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
+                       gen.num_cmp(tpval, "=", gen.const(cval))
+                vconds.append((test, None, update_compats_musts(ccompat, cmust)))
+
+            valcode += gen.mif_stmt(vconds, gen.lcom("unexpected value") + gen.bool_var(res, gen.const(False), declare=False))
+
+            valcode = (
+                gen.lcom(json_path(mpath + [None, prop])) +  # // path
+                gen.if_stmt(                                 # if
+                    gen.is_a(pval, vtype),                   #   val type is okay
+                    valcode,                                 # then check values...
+                    gen.lcom("unexpected value type") +
+                    gen.bool_var(res, gen.const(False))      # else res = F
+                )
+            )
+
+            conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
+
+        for prop, (pmodel, pcompat) in pmiscs.items():
+            cond_idx += 1
+            assert isinstance(prop, str) and prop.startswith("/")
+            test = self._regExpr(jm, prop, pname, mpath, True)
+            valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
+            valcode += update_compats_musts(pcompat, [])
+            conds.append((test, hint(cond_idx, max_cond_idx), valcode))
+
+        body: Block = gen.mif_stmt(conds, gen.lcom("closed") + gen.bool_var(res, gen.const(False)))
+
+        # exit body if no compatible or not res
+        body += (
+            gen.if_stmt(                                              # if
+                gen.num_cmp(compats, "=", gen.const(0), hexa=True),   #   compats == 0
+                gen.bool_var(res, gen.const(False)),                  # then res = F
+                likely=False,
+            ) +
+            gen.if_stmt(gen.not_op(res), gen.brk(), likely=False)                   # if !res break
+        )
+
+        # code declarations for an object
+        code: Block = (
+            gen.lcom(smpath) +                                        # // path
+            gen.bool_var(res, gen.const(True), declare=False)         # res = False
+        )
+        if compats in needed:
+            # TODO show const as hexadecimal
+            code += gen.int_var(compats, gen.const(2 ** ncases - 1), declare=True)  # compats = 0xff
+        # counters
+        for mu in [musts] + cases:
+            if mu in needed:
+                code += gen.int_var(mu, gen.const(0), declare=True)
+
+        # loop over properties
+        code += gen.obj_loop(val, pname, pval, body)
+
+        # check musts after loop
+        muchecks: list[BoolExpr] = []
+        for i in range(ncases):
+            if must_cases[i]:
+                mvar = cases[i]
+                if musts in needed:
+                    mval = gen.paren(gen.iadd(gen.get_value(musts, int), gen.get_value(mvar, int)))
+                else:
+                    mval = gen.get_value(mvar, int)
+                muchecks.append(
+                    gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True),
+                               gen.num_cmp(mval, "=", gen.const(must_cases[i])))
+                )
+        if muchecks:
+            code += gen.if_stmt(res, gen.lcom("must checks") + gen.bool_var(res, gen.or_op(*muchecks)))
+
+        # check for object
+        return (
+            gen.if_stmt(                              # if
+                gen.is_a(val, dict),                  #   val is obj
+                code,                                 # then checks...
+                gen.bool_var(res, gen.const(False)),  # else res = F
+                likely=True,
+            )
+        )
 
     def _is_disjunction(
                 self, jm: JsonModel, model: ModelType, mpath: ModelPath,
@@ -1647,7 +1820,12 @@ class CodeGenerator:
 
         # discriminant optimization for list of objects, None if fails or disabled
         tmp: ModelType = {"|": models}
-        if dcode := self._is_disjunction(jm, tmp, mpath, res, val, vpath, known):
+
+        if dcode := self._is_or_bag(jm, tmp, mpath, res, val, vpath, known):
+            pass
+        elif dcode := self._is_disjunction(jm, tmp, mpath, res, val, vpath, known):
+            pass
+        if dcode:
             if need_if:
                 return code + gen.if_stmt(gen.not_op(res), dcode)
             else:
@@ -2501,6 +2679,7 @@ def xstatic_compile(
         unique_opt: bool = True,
         call_shortcut: bool = True,
         disjunction: bool = True,
+        or_bag: bool = True,
         all_but_one: bool = True,
         missing_basics: bool = True,
         xor_repeats: bool = True,
@@ -2548,6 +2727,7 @@ def xstatic_compile(
     - max_strcmp_cset: max size for direct str constant set
     - call_shortcut: shortcut function calls when possible
     - disjunction: try to detect disjunctions
+    - or_bag: try or-bag code generation
     - all_but_one: detect any but one type
     - missing_basics: detect some missing basics
     - xor_repeats: extract repeated models inside a xor
@@ -2594,7 +2774,7 @@ def xstatic_compile(
         array_unrolling_size=target.setting("aun", array_unrolling_size),
         or_must_prop=target.setting("omu", or_must_prop),
         may_only_open_threshold=target.setting("moo", may_only_open_threshold),
-        sort_must=sort_must, sort_may=sort_may,
+        sort_must=sort_must, sort_may=sort_may, or_bag=or_bag,
         regex_pattern=regex_pattern, call_shortcut=call_shortcut,
         disjunction=disjunction, all_but_one=all_but_one, missing_basics=missing_basics,
         xor_repeats=xor_repeats, xor_is_not=xor_is_not, homogeneous_list=homogeneous_list,
