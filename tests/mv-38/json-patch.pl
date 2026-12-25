@@ -12,166 +12,117 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
-sub _jm_obj_2($$$);
-sub _jm_obj_3($$$);
-sub _jm_obj_4($$$);
-sub _jm_obj_5($$$);
-my %_jm_map_0;
 sub json_model_2($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-# object .'$Operation'.'|'.0
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"op"};
-    $pval = $$val{"op"};
-    # .'$Operation'.'|'.0.op
-    my $res = jm_is_string($pval) && $pval eq "add";
-    return 0 unless $res;
-    return 0 unless exists $$val{"path"};
-    $pval = $$val{"path"};
-    # .'$Operation'.'|'.0.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-    return 0 unless $res;
-    return exists $$val{"value"};
-}
-
-# object .'$Operation'.'|'.1
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"op"};
-    $pval = $$val{"op"};
-    # .'$Operation'.'|'.1.op
-    my $res = jm_is_string($pval) && $pval eq "remove";
-    return 0 unless $res;
-    return 0 unless exists $$val{"path"};
-    $pval = $$val{"path"};
-    # .'$Operation'.'|'.1.path
-    return jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-}
-
-# object .'$Operation'.'|'.2
-sub _jm_obj_2($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"op"};
-    $pval = $$val{"op"};
-    # .'$Operation'.'|'.2.op
-    my $res = jm_is_string($pval) && $pval eq "replace";
-    return 0 unless $res;
-    return 0 unless exists $$val{"path"};
-    $pval = $$val{"path"};
-    # .'$Operation'.'|'.2.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-    return 0 unless $res;
-    return exists $$val{"value"};
-}
-
-# object .'$Operation'.'|'.3
-sub _jm_obj_3($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"op"};
-    $pval = $$val{"op"};
-    # .'$Operation'.'|'.3.op
-    my $res = jm_is_string($pval) && $pval eq "move";
-    return 0 unless $res;
-    return 0 unless exists $$val{"path"};
-    $pval = $$val{"path"};
-    # .'$Operation'.'|'.3.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-    return 0 unless $res;
-    return 0 unless exists $$val{"from"};
-    $pval = $$val{"from"};
-    # .'$Operation'.'|'.3.from
-    return jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-}
-
-# object .'$Operation'.'|'.4
-sub _jm_obj_4($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"op"};
-    $pval = $$val{"op"};
-    # .'$Operation'.'|'.4.op
-    my $res = jm_is_string($pval) && $pval eq "copy";
-    return 0 unless $res;
-    return 0 unless exists $$val{"path"};
-    $pval = $$val{"path"};
-    # .'$Operation'.'|'.4.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-    return 0 unless $res;
-    return 0 unless exists $$val{"from"};
-    $pval = $$val{"from"};
-    # .'$Operation'.'|'.4.from
-    return jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-}
-
-# object .'$Operation'.'|'.5
-sub _jm_obj_5($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"op"};
-    $pval = $$val{"op"};
-    # .'$Operation'.'|'.5.op
-    my $res = jm_is_string($pval) && $pval eq "test";
-    return 0 unless $res;
-    return 0 unless exists $$val{"path"};
-    $pval = $$val{"path"};
-    # .'$Operation'.'|'.5.path
-    $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-    return 0 unless $res;
-    return exists $$val{"value"};
-}
-
 
 # check $Operation (.'$Operation')
 sub json_model_2($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$Operation'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"op"}))
+        # .'$Operation'.'|'
+        $res = 1;
+        my $compats = 63;
+        my $shared_must = 0;
+        my $must_0 = 0;
+        my $must_1 = 0;
+        my $must_2 = 0;
+        my $must_3 = 0;
+        my $must_4 = 0;
+        my $must_5 = 0;
+        scalar keys %$val;
+        for my $prop (sort keys %$val)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            $res = defined($fun_0) && &$fun_0($val, undef, undef);
+            my $pval = $$val{$prop};
+            if ($prop eq "path")
+            {
+                # .'$Operation'.'|'.*.path
+                $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
+                $shared_must++;
+            }
+            elsif ($prop eq "value")
+            {
+                # .'$Operation'.'|'.*.value
+                $res = 1;
+                $compats &= 0x25;
+                $must_0++;
+                $must_2++;
+                $must_5++;
+            }
+            elsif ($prop eq "from")
+            {
+                # .'$Operation'.'|'.*.from
+                $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
+                $compats &= 0x18;
+                $must_3++;
+                $must_4++;
+            }
+            elsif ($prop eq "op")
+            {
+                # .'$Operation'.'|'.*.op
+                if (jm_is_string($pval))
+                {
+                    my $tpval = $pval;
+                    if ($tpval eq "add")
+                    {
+                        $compats &= 0x1;
+                        $must_0++;
+                    }
+                    elsif ($tpval eq "remove")
+                    {
+                        $compats &= 0x2;
+                        $must_1++;
+                    }
+                    elsif ($tpval eq "replace")
+                    {
+                        $compats &= 0x4;
+                        $must_2++;
+                    }
+                    elsif ($tpval eq "move")
+                    {
+                        $compats &= 0x8;
+                        $must_3++;
+                    }
+                    elsif ($tpval eq "copy")
+                    {
+                        $compats &= 0x10;
+                        $must_4++;
+                    }
+                    elsif ($tpval eq "test")
+                    {
+                        $compats &= 0x20;
+                        $must_5++;
+                    }
+                    else
+                    {
+                        # unexpected value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            else
+            {
+                # closed
+                $res = 0;
+            }
+            $res = 0 if $compats == 0x0;
+            last unless $res;
         }
-        else
-        {
-            $res = 0;
-        }
+        $res = ($compats & 0x1) && ($shared_must + $must_0) == 3 || ($compats & 0x2) && ($shared_must + $must_1) == 2 || ($compats & 0x4) && ($shared_must + $must_2) == 3 || ($compats & 0x8) && ($shared_must + $must_3) == 3 || ($compats & 0x10) && ($shared_must + $must_4) == 3 || ($compats & 0x20) && ($shared_must + $must_5) == 3 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
     }
     return $res;
 }
@@ -212,14 +163,6 @@ sub check_model_init()
     if (!$initialized)
     {
         $initialized = 1;
-        %_jm_map_0 = (
-            "add" => \&_jm_obj_0,
-            "remove" => \&_jm_obj_1,
-            "replace" => \&_jm_obj_2,
-            "move" => \&_jm_obj_3,
-            "copy" => \&_jm_obj_4,
-            "test" => \&_jm_obj_5,
-        );
         %check_model_map = (
             "" => \&json_model_1,
             "Operation" => \&json_model_2,
@@ -232,7 +175,6 @@ sub check_model_free()
     if ($initialized)
     {
         $initialized = 0;
-        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

@@ -12,230 +12,198 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
+sub json_model_2($$$);
+sub json_model_3($$$);
 sub _jm_obj_0($$$);
 sub _jm_obj_1($$$);
 sub _jm_obj_2($$$);
-sub json_model_2($$$);
-sub _jm_obj_3($$$);
-sub _jm_obj_4($$$);
-sub _jm_obj_5($$$);
-sub json_model_3($$$);
-sub _jm_obj_6($$$);
-sub _jm_obj_7($$$);
-sub _jm_obj_8($$$);
 sub json_model_4($$$);
 sub json_model_5($$$);
 sub json_model_1($$$);
 my %check_model_map;
 
-# object .'$Int'.'|'.0
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Int'.'|'.0.t
-    my $res = jm_is_integer($pval) && $pval == 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    # .'$Int'.'|'.0.a
-    return jm_is_string($pval);
-}
-
-# object .'$Int'.'|'.1
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Int'.'|'.1.t
-    my $res = jm_is_integer($pval) && $pval == 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"b"};
-    $pval = $$val{"b"};
-    # .'$Int'.'|'.1.b
-    return jm_is_string($pval);
-}
-
-# object .'$Int'.'|'.2
-sub _jm_obj_2($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Int'.'|'.2.t
-    my $res = jm_is_integer($pval) && $pval == 2;
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    # .'$Int'.'|'.2.c
-    return jm_is_string($pval);
-}
-
 # check $Int (.'$Int')
 sub json_model_2($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$Int'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"t"}))
+        # .'$Int'.'|'
+        $res = 1;
+        my $compats = 7;
+        my $must_0 = 0;
+        my $must_1 = 0;
+        my $must_2 = 0;
+        scalar keys %$val;
+        for my $prop (sort keys %$val)
         {
-            my $fun_0;
-            if (jm_is_integer($tag_0))
+            my $pval = $$val{$prop};
+            if ($prop eq "a")
             {
-                my $vtag_0 = $tag_0;
-                if ($vtag_0 == 0)
+                # .'$Int'.'|'.*.a
+                $res = jm_is_string($pval);
+                $compats &= 0x1;
+                $must_0++;
+            }
+            elsif ($prop eq "b")
+            {
+                # .'$Int'.'|'.*.b
+                $res = jm_is_string($pval);
+                $compats &= 0x2;
+                $must_1++;
+            }
+            elsif ($prop eq "c")
+            {
+                # .'$Int'.'|'.*.c
+                $res = jm_is_string($pval);
+                $compats &= 0x4;
+                $must_2++;
+            }
+            elsif ($prop eq "t")
+            {
+                # .'$Int'.'|'.*.t
+                if (jm_is_integer($pval))
                 {
-                    $fun_0 = \&_jm_obj_0;
-                }
-                elsif ($vtag_0 == 1)
-                {
-                    $fun_0 = \&_jm_obj_1;
-                }
-                elsif ($vtag_0 == 2)
-                {
-                    $fun_0 = \&_jm_obj_2;
+                    my $tpval = $pval;
+                    if ($tpval == 0)
+                    {
+                        $compats &= 0x1;
+                        $must_0++;
+                    }
+                    elsif ($tpval == 1)
+                    {
+                        $compats &= 0x2;
+                        $must_1++;
+                    }
+                    elsif ($tpval == 2)
+                    {
+                        $compats &= 0x4;
+                        $must_2++;
+                    }
+                    else
+                    {
+                        # unexpected value
+                        $res = 0;
+                    }
                 }
                 else
                 {
-                    $fun_0 = undef;
+                    # unexpected value type
+                    $res = 0;
                 }
             }
             else
             {
-                $fun_0 = undef;
+                # closed
+                $res = 0;
             }
-            $res = defined($fun_0) && &$fun_0($val, undef, undef);
+            $res = 0 if $compats == 0x0;
+            last unless $res;
         }
-        else
-        {
-            $res = 0;
-        }
+        $res = ($compats & 0x1) && $must_0 == 2 || ($compats & 0x2) && $must_1 == 2 || ($compats & 0x4) && $must_2 == 2 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
     }
     return $res;
-}
-
-# object .'$Str'.'|'.0
-sub _jm_obj_3($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Str'.'|'.0.t
-    my $res = jm_is_string($pval) && $pval eq "a";
-    return 0 unless $res;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    # .'$Str'.'|'.0.a
-    return jm_is_string($pval);
-}
-
-# object .'$Str'.'|'.1
-sub _jm_obj_4($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Str'.'|'.1.t
-    my $res = jm_is_string($pval) && $pval eq "b";
-    return 0 unless $res;
-    return 0 unless exists $$val{"b"};
-    $pval = $$val{"b"};
-    # .'$Str'.'|'.1.b
-    return jm_is_string($pval);
-}
-
-# object .'$Str'.'|'.2
-sub _jm_obj_5($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Str'.'|'.2.t
-    my $res = jm_is_string($pval) && $pval eq "c";
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    # .'$Str'.'|'.2.c
-    return jm_is_string($pval);
 }
 
 # check $Str (.'$Str')
 sub json_model_3($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$Str'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_1;
-        if (defined($tag_1 = $$val{"t"}))
+        # .'$Str'.'|'
+        $res = 1;
+        my $compats = 7;
+        my $must_0 = 0;
+        my $must_1 = 0;
+        my $must_2 = 0;
+        scalar keys %$val;
+        for my $prop (sort keys %$val)
         {
-            my $fun_1;
-            if (jm_is_string($tag_1))
+            my $pval = $$val{$prop};
+            if ($prop eq "a")
             {
-                my $vtag_1 = $tag_1;
-                if ($vtag_1 eq "a")
+                # .'$Str'.'|'.*.a
+                $res = jm_is_string($pval);
+                $compats &= 0x1;
+                $must_0++;
+            }
+            elsif ($prop eq "b")
+            {
+                # .'$Str'.'|'.*.b
+                $res = jm_is_string($pval);
+                $compats &= 0x2;
+                $must_1++;
+            }
+            elsif ($prop eq "c")
+            {
+                # .'$Str'.'|'.*.c
+                $res = jm_is_string($pval);
+                $compats &= 0x4;
+                $must_2++;
+            }
+            elsif ($prop eq "t")
+            {
+                # .'$Str'.'|'.*.t
+                if (jm_is_string($pval))
                 {
-                    $fun_1 = \&_jm_obj_3;
-                }
-                elsif ($vtag_1 eq "b")
-                {
-                    $fun_1 = \&_jm_obj_4;
-                }
-                elsif ($vtag_1 eq "c")
-                {
-                    $fun_1 = \&_jm_obj_5;
+                    my $tpval = $pval;
+                    if ($tpval eq "a")
+                    {
+                        $compats &= 0x1;
+                        $must_0++;
+                    }
+                    elsif ($tpval eq "b")
+                    {
+                        $compats &= 0x2;
+                        $must_1++;
+                    }
+                    elsif ($tpval eq "c")
+                    {
+                        $compats &= 0x4;
+                        $must_2++;
+                    }
+                    else
+                    {
+                        # unexpected value
+                        $res = 0;
+                    }
                 }
                 else
                 {
-                    $fun_1 = undef;
+                    # unexpected value type
+                    $res = 0;
                 }
             }
             else
             {
-                $fun_1 = undef;
+                # closed
+                $res = 0;
             }
-            $res = defined($fun_1) && &$fun_1($val, undef, undef);
+            $res = 0 if $compats == 0x0;
+            last unless $res;
         }
-        else
-        {
-            $res = 0;
-        }
+        $res = ($compats & 0x1) && $must_0 == 2 || ($compats & 0x2) && $must_1 == 2 || ($compats & 0x4) && $must_2 == 2 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
     }
     return $res;
 }
 
 # object .'$Oops'.'|'.2
-sub _jm_obj_6($$$)
+sub _jm_obj_0($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -254,7 +222,7 @@ sub _jm_obj_6($$$)
 }
 
 # object .'$Oops'.'|'.1
-sub _jm_obj_7($$$)
+sub _jm_obj_1($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -273,7 +241,7 @@ sub _jm_obj_7($$$)
 }
 
 # object .'$Oops'.'|'.0
-sub _jm_obj_8($$$)
+sub _jm_obj_2($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -303,18 +271,18 @@ sub json_model_4($$$)
         if (exists $$val{"a"})
         {
             # .'$Oops'.'|'.0
-            $res = _jm_obj_8($val, undef, undef);
+            $res = _jm_obj_2($val, undef, undef);
         }
         else
         {
             if (exists $$val{"b"})
             {
                 # .'$Oops'.'|'.1
-                $res = _jm_obj_7($val, undef, undef);
+                $res = _jm_obj_1($val, undef, undef);
             }
             else
             {
-                $res = exists $$val{"c"} && _jm_obj_6($val, undef, undef);
+                $res = exists $$val{"c"} && _jm_obj_0($val, undef, undef);
             }
         }
     }

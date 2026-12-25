@@ -125,6 +125,12 @@ class Perl(Language):
         ve1: Expr = self._val(e1)
         if op == ".mo" and not is_int:
             return f"jm_float_modulo({ve1}, {e2}) == 0.0"
+        elif op == "&":
+            try:
+                e2 = hex(int(e2))
+            except:
+                pass
+            return f"({ve1} & {e2})"
         # use defaults
         return super().num_cmp(ve1, op, e2, hexa, is_int)
 
@@ -144,6 +150,9 @@ class Perl(Language):
             return f"{e1} gt {e2}"
         else:
             raise Exception(f"unexpected string comparison operator: {op}")
+
+    def iand_op(self, res: Var, e: IntExpr) -> Block:
+        return [ "$" + super().iand_op(res, e)[0] ]  # ;-)
 
     def predef(self, var: Var, name: str, path: Var, is_str: bool = False, is_val: bool = False) -> BoolExpr:
         if not self._with_predef and self.str_content_predef(name):

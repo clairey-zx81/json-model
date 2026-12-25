@@ -21,158 +21,83 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     checker = check_model_map[name]
     return checker(val, [], rep)
 
-_jm_map_0: dict[str, str]
 check_model_map: PropMap
 jm_is_jsonpt_reco: object
 jm_is_jsonpt: RegexFun
 
-# object .'$Operation'.'|'.0
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.0.op
-    res: bool = isinstance(pval, str) and pval == "add"
-    if not res:
-        return False
-    if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.0.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-    if not res:
-        return False
-    return "value" in val
-
-# object .'$Operation'.'|'.1
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 2:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.1.op
-    res: bool = isinstance(pval, str) and pval == "remove"
-    if not res:
-        return False
-    if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.1.path
-    return isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-
-# object .'$Operation'.'|'.2
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.2.op
-    res: bool = isinstance(pval, str) and pval == "replace"
-    if not res:
-        return False
-    if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.2.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-    if not res:
-        return False
-    return "value" in val
-
-# object .'$Operation'.'|'.3
-def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.3.op
-    res: bool = isinstance(pval, str) and pval == "move"
-    if not res:
-        return False
-    if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.3.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-    if not res:
-        return False
-    if not ((pval := val.get("from", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.3.from
-    return isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-
-# object .'$Operation'.'|'.4
-def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.4.op
-    res: bool = isinstance(pval, str) and pval == "copy"
-    if not res:
-        return False
-    if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.4.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-    if not res:
-        return False
-    if not ((pval := val.get("from", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.4.from
-    return isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-
-# object .'$Operation'.'|'.5
-def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("op", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.5.op
-    res: bool = isinstance(pval, str) and pval == "test"
-    if not res:
-        return False
-    if not ((pval := val.get("path", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$Operation'.'|'.5.path
-    res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-    if not res:
-        return False
-    return "value" in val
-
-
 # check $Operation (.'$Operation')
 def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$Operation'
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("op", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            res = fun_0 != UNDEFINED and fun_0(val, None, None)
-        else:
-            res = False
+    if isinstance(val, dict):
+        # .'$Operation'.'|'
+        res = True
+        compats: int = 63
+        shared_must: int = 0
+        must_0: int = 0
+        must_1: int = 0
+        must_2: int = 0
+        must_3: int = 0
+        must_4: int = 0
+        must_5: int = 0
+        for prop, pval in val.items():
+            if prop == "path":
+                # .'$Operation'.'|'.*.path
+                res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
+                shared_must += 1
+            elif prop == "value":
+                # .'$Operation'.'|'.*.value
+                res = True
+                compats &= 0x25
+                must_0 += 1
+                must_2 += 1
+                must_5 += 1
+            elif prop == "from":
+                # .'$Operation'.'|'.*.from
+                res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
+                compats &= 0x18
+                must_3 += 1
+                must_4 += 1
+            elif prop == "op":
+                # .'$Operation'.'|'.*.op
+                if isinstance(pval, str):
+                    tpval: str = pval
+                    if tpval == "add":
+                        compats &= 0x1
+                        must_0 += 1
+                    elif tpval == "remove":
+                        compats &= 0x2
+                        must_1 += 1
+                    elif tpval == "replace":
+                        compats &= 0x4
+                        must_2 += 1
+                    elif tpval == "move":
+                        compats &= 0x8
+                        must_3 += 1
+                    elif tpval == "copy":
+                        compats &= 0x10
+                        must_4 += 1
+                    elif tpval == "test":
+                        compats &= 0x20
+                        must_5 += 1
+                    else:
+                        # unexpected value
+                        res = False
+                else:
+                    # unexpected value type
+                    res = False
+            else:
+                # closed
+                res = False
+            if compats == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats & 0x1) != 0 and (shared_must + must_0) == 3 or (compats & 0x2) != 0 and (shared_must + must_1) == 2 or (compats & 0x4) != 0 and (shared_must + must_2) == 3 or (compats & 0x8) != 0 and (shared_must + must_3) == 3 or (compats & 0x10) != 0 and (shared_must + must_4) == 3 or (compats & 0x20) != 0 and (shared_must + must_5) == 3
+    else:
+        res = False
     return res
 
 # check $ (.)
@@ -197,15 +122,6 @@ def check_model_init():
     global initialized
     if not initialized:
         initialized = True
-        global _jm_map_0
-        _jm_map_0 = {
-            "add": _jm_obj_0,
-            "remove": _jm_obj_1,
-            "replace": _jm_obj_2,
-            "move": _jm_obj_3,
-            "copy": _jm_obj_4,
-            "test": _jm_obj_5,
-        }
         global check_model_map
         check_model_map = {
             "": json_model_1,
