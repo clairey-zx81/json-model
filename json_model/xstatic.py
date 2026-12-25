@@ -696,9 +696,8 @@ class CodeGenerator:
 
         assert isinstance(model, dict) and "|" in model and isinstance(model["|"], list)
         ncases = len(model["|"])
-        assert ncases > 1  # or should have been simplified
 
-        if not self._or_bag:
+        if not self._or_bag or ncases <= 1:
             return None
 
         if not (orbag := or_bag_analyze(jm, model, mpath)):
