@@ -704,7 +704,7 @@ class CodeGenerator:
             return None
         log.debug(f"orbag={orbag}")
 
-        pmodels, pconsts, pmiscs = orbag
+        pmodels, pconsts, pmiscs, must_cases = orbag
         smpath = json_path(mpath)
         gen = self._lang
 
@@ -719,7 +719,6 @@ class CodeGenerator:
         pval = "pval"                                   # prop value
 
         needed: set[str] = set()                        # needed scalar variables
-        must_cases = [ 0 ] * ncases                     # expected #musts
 
         def mask(indexes: list[int]) -> int:
             return sum(1 << i for i in indexes)
@@ -732,12 +731,9 @@ class CodeGenerator:
             # else property is compatible with all cases
             if len(imust) == ncases:
                 needed.add(musts)
-                for i in range(ncases):
-                    must_cases[i] += 1
                 code += gen.inc_var(musts)
             else:  # partial or only may prop
                 for i in imust:
-                    must_cases[i] += 1
                     mvar = cases[i]
                     needed.add(mvar)
                     code += gen.inc_var(mvar)
@@ -782,7 +778,7 @@ class CodeGenerator:
                        gen.num_cmp(tpval, "=", gen.const(cval))
                 vconds.append((test, None, update_compats_musts(ccompat, cmust)))
 
-            valcode += gen.mif_stmt(vconds, gen.lcom("unexpected value") + gen.bool_var(res, gen.const(False), declare=False))
+            valcode += gen.mif_stmt(vconds, gen.lcom("unexpected value") + gen.bool_var(res, gen.const(False)))
 
             valcode = (
                 gen.lcom(json_path(mpath + [None, prop])) +  # // path

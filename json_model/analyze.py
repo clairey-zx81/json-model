@@ -639,12 +639,13 @@ type ConstCases = dict[str|int, tuple[list[int], list[int]]]
 type PropConsts = dict[str, tuple[type, ConstCases]]
 # prop -> model, compatibles
 type MiscModels = dict[str, tuple[JsonModel, list[int]]]
+type MustCounts = list[int]
 
 # prop -> [ (is_must, model) ]
 type _CollectedPropModels = dict[str, list[None|tuple[bool, JsonModel]]]
 
 def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
-        None|tuple[PropModels, PropConsts, MiscModels]:
+        None|tuple[PropModels, PropConsts, MiscModels, MustCounts]:
     """Extract an or-bag object description."""
     # log.debug(f"or-bag on {model}")
     if not isinstance(model, dict) or "|" not in model:
@@ -660,6 +661,7 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
     # property -> [(is_must, model) | null]
     # all simple property names are prefixed with "_" to avoid colisions with $/
     pmap: _CollectedPropModels = {}
+    must_counts: MustCounts = [ 0 ] * len(models)
 
     for idx, mod in enumerate(models):
         # must be a simple object, possibly following references
@@ -693,10 +695,12 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
             # normalize property name
             elif prop[0] in "_!":
                 pmap[name][idx] = (True, pmod)
+                must_counts[idx] += 1
             elif prop[0] == "?":
                 pmap[name][idx] = (False, pmod)
             else:
                 pmap[name][idx] = (True, pmod)
+                must_counts[idx] += 1
 
     # log.debug(f"or-bag pmap={pmap}")
 
@@ -797,4 +801,4 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
     # sanity check, all properties are accounted for
     assert len(pmap) == len(props_models) + len(props_consts) + empty_values + len(miscs), "all props"
 
-    return props_models, props_consts, miscs
+    return props_models, props_consts, miscs, must_counts
