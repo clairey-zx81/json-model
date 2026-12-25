@@ -2,6 +2,10 @@
 
 ## Current Tasks
 
+- [x] iropt: fix stupid bug with global/local variables
+- [ ] static: implement or-bag code generation approach
+- [ ] static: decide when to enable or-bag
+- [ ] gen: move hexa hint to const
 - [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)
 - [ ] spec: edition _rename_ can _move_ using a path target
 - [ ] spec: edition could performe multiples copies at differing depth?
