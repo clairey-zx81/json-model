@@ -1,0 +1,82 @@
+{
+  "description": "distinct mandatory props",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "const": "A"
+        },
+        "v": {
+          "type": "string"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t",
+        "v"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "enum": [
+            "B",
+            "C"
+          ]
+        },
+        "v": {
+          "type": "string"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t",
+        "w"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "const": "D"
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "u": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "z",
+        "k",
+        "u"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
