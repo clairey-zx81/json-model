@@ -253,6 +253,10 @@ Maximum size of simple array unrolling.
 
 Whether to try to detect disjunctions, aka discriminating properties.
 
+=item B<--or-bag> B<--no-or-bag>
+
+Whether to try or-bag code generation.
+
 =item B<--all-but-one> B<--no-all-but-one>
 
 Whether to detect and simplify all but one type checks.
