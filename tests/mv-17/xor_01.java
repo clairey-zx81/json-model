@@ -58,17 +58,22 @@ public class xor_01 extends ModelChecker
         boolean res;
         // .
         // remove duplicate xor list
-        boolean is_0;
         res = true;
         // .'^'.1
-        is_0 = _jm_obj_0(val, path, rep);
+        boolean is_0 = _jm_obj_0(val, path, rep);
         if (! is_0)
         {
             if (rep != null) rep.addEntry("unexpected element [.'^'.1]", path);
         }
-        res = ! is_0;
         res = false;
-        if (rep != null) rep.addEntry("not one model match [.'^']", path);
+        if (res)
+        {
+            if (rep != null) rep.clearEntries();
+        }
+        else
+        {
+            if (rep != null) rep.addEntry("not one model match [.'^']", path);
+        }
         return res;
     }
 

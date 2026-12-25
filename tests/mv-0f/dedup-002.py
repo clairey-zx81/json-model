@@ -28,10 +28,9 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .
     # remove duplicate xor list
-    is_0: bool
     res = True
     # .'^'.1
-    is_0 = isinstance(val, int) and not isinstance(val, bool) and val >= 0
+    is_0: bool = isinstance(val, int) and not isinstance(val, bool) and val >= 0
     if not is_0:
         rep is None or rep.append(("not a 0 strict int [.'^'.1]", path))
     res = not is_0
@@ -48,7 +47,10 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
             rep is None or rep.append(("unexpected value for model \"\" [.'^'.7]", path))
         res = not is_0
     res = False
-    rep is None or rep.append(("not one model match [.'^']", path))
+    if res:
+        rep is None or rep.clear()
+    else:
+        rep is None or rep.append(("not one model match [.'^']", path))
     return res
 
 

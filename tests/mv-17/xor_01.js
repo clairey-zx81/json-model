@@ -51,15 +51,18 @@ function json_model_1(val, path, rep)
     let res
     // .
     // remove duplicate xor list
-    let is_0
     res = true
     // .'^'.1
-    is_0 = _jm_obj_0(val, path, rep)
+    let is_0 = _jm_obj_0(val, path, rep)
     if (! is_0)
         rep !== null && rep.push(["unexpected element [.'^'.1]", path])
-    res = ! is_0
     res = false
-    rep !== null && rep.push(["not one model match [.'^']", path])
+    if (res)
+    {
+        if (rep !== null) rep.length = 0
+    }
+    else
+        rep !== null && rep.push(["not one model match [.'^']", path])
     return res
 }
 

@@ -58,14 +58,19 @@ sub json_model_1($$$)
     my $res;
     # .
     # remove duplicate xor list
-    my $is_0;
     $res = 1;
     # .'^'.1
-    $is_0 = _jm_obj_0($val, $path, $rep);
+    my $is_0 = _jm_obj_0($val, $path, $rep);
     push @$rep, ["unexpected element [.'^'.1]", $path] if defined $rep and not $is_0;
-    $res = ! $is_0;
     $res = 0;
-    push @$rep, ["not one model match [.'^']", $path] if defined $rep;
+    if ($res)
+    {
+        @$rep = () if defined $rep;
+    }
+    else
+    {
+        push @$rep, ["not one model match [.'^']", $path] if defined $rep;
+    }
     return $res;
 }
 
