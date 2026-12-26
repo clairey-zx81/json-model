@@ -11,9 +11,11 @@
 - [x] c-backend: clamp ints late just in case
 - [x] static: fix and improve or-bag compats/musts checks
 - [x] static: separate shared must check in or-bag tail in some cases
+- [ ] front: add compilation options as comments to generated code
+- [ ] front: add --clamp-ints on compiler input
 - [ ] static: devise per-language cost model to compare disjunct vs or-bag vs others
 - [ ] static: decide when to enable or-bag
-- [ ] static: sort props by must / may / others
+- [ ] static: or-bag sort props by must / may / others
 - [ ] gen: move hexa hint to const
 - [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)
 - [ ] spec: edition _rename_ can _move_ using a path target
