@@ -781,7 +781,11 @@ class CodeGenerator:
                        gen.num_cmp(tpval, "=", gen.const(cval))
                 vconds.append((test, None, update_compats_musts(ccompat, cmust)))
 
-            valcode += gen.mif_stmt(vconds, gen.lcom("unexpected value") + gen.bool_var(res, gen.const(False)))
+            valcode += gen.mif_stmt(                         # ifs
+                vconds,                                      #   conds then code
+                gen.lcom("unexpected const value") +         # else // ...
+                gen.bool_var(res, gen.const(False))          #   res = F
+            )
 
             valcode = (
                 gen.lcom(json_path(mpath + [None, prop])) +  # // path
