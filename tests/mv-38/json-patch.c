@@ -112,7 +112,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         }
         if (res)
             // must checks
-            res = (compats_0 & 0x1) && (shared_must_0 + must_0_0) == 3 || (compats_0 & 0x2) && (shared_must_0 + must_1_0) == 2 || (compats_0 & 0x4) && (shared_must_0 + must_2_0) == 3 || (compats_0 & 0x8) && (shared_must_0 + must_3_0) == 3 || (compats_0 & 0x10) && (shared_must_0 + must_4_0) == 3 || (compats_0 & 0x20) && (shared_must_0 + must_5_0) == 3;
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 2 || (compats_0 & 0x2) && must_1_0 == 1 || (compats_0 & 0x4) && must_2_0 == 2 || (compats_0 & 0x8) && must_3_0 == 2 || (compats_0 & 0x10) && must_4_0 == 2 || (compats_0 & 0x20) && must_5_0 == 2);
     }
     else
         res = false;

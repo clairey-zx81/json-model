@@ -54,7 +54,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (shared_must_0 + must_0_0) == 2 or (shared_must_0 + must_1_0) == 2
+            res = shared_must_0 == 1 and (must_0_0 == 1 or must_1_0 == 1)
     else:
         res = False
     return res

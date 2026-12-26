@@ -108,7 +108,7 @@ function json_model_2(val, path, rep)
         }
         if (res)
             // must checks
-            res = (compats_0 & 0x1) != 0 && (shared_must_0 + must_0_0) == 3 || (compats_0 & 0x2) != 0 && (shared_must_0 + must_1_0) == 2 || (compats_0 & 0x4) != 0 && (shared_must_0 + must_2_0) == 3 || (compats_0 & 0x8) != 0 && (shared_must_0 + must_3_0) == 3 || (compats_0 & 0x10) != 0 && (shared_must_0 + must_4_0) == 3 || (compats_0 & 0x20) != 0 && (shared_must_0 + must_5_0) == 3
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2 || (compats_0 & 0x10) != 0 && must_4_0 == 2 || (compats_0 & 0x20) != 0 && must_5_0 == 2)
     }
     else
         res = false

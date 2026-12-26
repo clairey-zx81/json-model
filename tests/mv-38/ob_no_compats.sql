@@ -47,7 +47,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := (shared_must_0 + must_0_0) = 2 OR (shared_must_0 + must_1_0) = 2;
+      res := shared_must_0 = 1 AND (must_0_0 = 1 OR must_1_0 = 1);
     END IF;
   ELSE
     res := FALSE;

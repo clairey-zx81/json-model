@@ -58,7 +58,7 @@ sub json_model_1($$$)
             }
             last unless $res;
         }
-        $res = ($shared_must_0 + $must_0_0) == 2 || ($shared_must_0 + $must_1_0) == 2 if $res;
+        $res = $shared_must_0 == 1 && ($must_0_0 == 1 || $must_1_0 == 1) if $res;
         # must checks
     }
     else

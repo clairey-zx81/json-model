@@ -719,6 +719,8 @@ class CodeGenerator:
         pval = gen.ident("pval")                                   # prop value
 
         needed: set[str] = set()                                   # needed scalar variables
+        shared_must_props: set[str] = set()                        # needed by all
+        value_dependent_shared_must: bool = False                  # avoid special case
 
         # compute a bitfield max from indices
         def mask(indexes: list[int]) -> int:
@@ -761,6 +763,8 @@ class CodeGenerator:
             # TODO vpath
             valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
             valcode += update_compats_musts(pcompat, pmust)
+            if len(pmust) == ncases:
+                shared_must_props.add(prop)
             conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
 
         # TODO merge similar const cases
@@ -779,6 +783,8 @@ class CodeGenerator:
             for cval, (ccompat, cmust) in const_cases.items():
                 test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
                        gen.num_cmp(tpval, "=", gen.const(cval))
+                if len(cmust) == ncases:
+                    value_dependent_shared_must = True
                 vconds.append((test, None, update_compats_musts(ccompat, cmust)))
 
             valcode += gen.mif_stmt(                         # ifs
@@ -841,18 +847,31 @@ class CodeGenerator:
 
         # check musts after loop
         muchecks: list[BoolExpr] = []
+        smexpr: None|BoolExpr = None
         if (musts in needed and
                 must_cases[0] != 0 and
                 all(must_cases[i] == must_cases[0] for i in range(1, ncases)) and
                 not any(cases[i] in needed for i in range(ncases))):
             # fast all-shared case
-            mexpr = gen.num_cmp(gen.get_value(musts, int), "=", gen.const(must_cases[0]))
-            if compats in needed:
-                muchecks.append(gen.and_op(gen.num_cmp(compats, "!=", gen.const(0), hexa=True), mexpr))
-            else:
-                muchecks.append(mexpr)
+            # NOTE compats != 0 else res would be already False
+            muchecks.append(gen.num_cmp(gen.get_value(musts, int), "=", gen.const(must_cases[0])))
+        elif musts in needed and shared_must_props and not value_dependent_shared_must:
+            # separate shared must
+            n_shared_must = len(shared_must_props)
+            smexpr = gen.num_cmp(gen.get_value(musts, int), "=", gen.const(n_shared_must))
+            # from others
+            for i in range(ncases):
+                n_musts_i = must_cases[i] - n_shared_must
+                if n_musts_i > 0:
+                    mvar = cases[i]
+                    assert mvar in needed
+                    mexpr = gen.num_cmp(gen.get_value(mvar, int), "=", gen.const(n_musts_i))
+                    if compats in needed:
+                        muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True), mexpr))
+                    else:
+                        muchecks.append(mexpr)
         else:
-            # check for each case, could probably be optimized further
+            # check for each case independently, with guards against var availability
             for i in range(ncases):
                 if must_cases[i]:
                     mvar = cases[i]
@@ -868,8 +887,15 @@ class CodeGenerator:
                         muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True), mexpr))
                     else:
                         muchecks.append(mexpr)
-        if muchecks:
-            code += gen.if_stmt(res, gen.lcom("must checks") + gen.bool_var(res, gen.or_op(*muchecks)))
+        # generate final check code
+        if muchecks or smexpr:
+            if muchecks:
+                check = gen.or_op(*muchecks)
+                if smexpr:
+                    check = gen.and_op(smexpr, check)
+            else:
+                check = smexpr
+            code += gen.if_stmt(res, gen.lcom("must checks") + gen.bool_var(res, check))
 
         # check for object
         return (
