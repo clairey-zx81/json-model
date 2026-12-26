@@ -712,17 +712,19 @@ class CodeGenerator:
         # compute test density: must = 1, may = 0.5, others = 0.5, also count values
 
         # local variables
-        compats = "compats"                             # int bitfield
-        musts = "shared_must"                           # int counter
-        cases = [ f"must_{i}" for i in range(ncases) ]  # int counters
-        pname = "prop"                                  # prop name
-        pval = "pval"                                   # prop value
+        compats = gen.ident("compats")                             # int bitfield
+        musts = gen.ident("shared_must")                           # int counter
+        cases = [ gen.ident(f"must_{i}") for i in range(ncases) ]  # int counters
+        pname = gen.ident("prop")                                  # prop name
+        pval = gen.ident("pval")                                   # prop value
 
-        needed: set[str] = set()                        # needed scalar variables
+        needed: set[str] = set()                                   # needed scalar variables
 
+        # compute a bitfield max from indices
         def mask(indexes: list[int]) -> int:
             return sum(1 << i for i in indexes)
 
+        # generate code to update compatibility and must count for some indices
         def update_compats_musts(icompat: list[int], imust: list[intr]) -> Block:
             code: Block = []
             if len(icompat) != ncases:
@@ -745,6 +747,7 @@ class CodeGenerator:
         conds: Conditionals = []
         cond_idx, max_cond_idx = 0, ntests
 
+        # provide "likely" hints
         def hint(cond: int, max_cond: int) -> bool|None:
             return (
                 True if cond == max_cond else \
@@ -765,7 +768,7 @@ class CodeGenerator:
         for prop, (vtype, const_cases) in pconsts.items():
             cond_idx += 1
             assert vtype in (str, int)
-            tpval = "tpval"  # ident?
+            tpval = gen.ident("tpval")  # extracted value
             valcode: Block = []
             if vtype is str:
                 valcode += gen.str_var(tpval, gen.value(pval, str), declare=True)
@@ -796,20 +799,23 @@ class CodeGenerator:
             cond_idx += 1
             assert isinstance(prop, str) and prop.startswith("/")
             test = self._regExpr(jm, prop, pname, mpath, True)
-            valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
-            valcode += update_compats_musts(pcompat, [])
-            conds.append((test, hint(cond_idx, max_cond_idx), valcode))
+            valcode: Block = (
+                self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known) +
+                # skip if res: compats/musts ignored on prop value rejection
+                update_compats_musts(pcompat, [])
+            )
+            conds.append((test, hint(cond_idx, max_cond_idx), valcode))  # if prop ok then checks
 
         body: Block = gen.mif_stmt(conds, gen.lcom("closed") + gen.bool_var(res, gen.const(False)))
 
         # exit body if no compatible or not res
         body += (
-            gen.if_stmt(                                              # if
-                gen.num_cmp(compats, "=", gen.const(0), hexa=True),   #   compats == 0
-                gen.bool_var(res, gen.const(False)),                  # then res = F
+            gen.if_stmt(                                                 # if
+                gen.num_cmp(compats, "=", gen.const(0), hexa=True),      #   compats == 0
+                gen.bool_var(res, gen.const(False)),                     # then res = F
                 likely=False,
             ) +
-            gen.if_stmt(gen.not_op(res), gen.brk(), likely=False)                   # if !res break
+            gen.if_stmt(gen.not_op(res), gen.brk(), likely=False)        # if !res break
         )
 
         # code declarations for an object

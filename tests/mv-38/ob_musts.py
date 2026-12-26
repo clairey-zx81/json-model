@@ -31,51 +31,51 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     if isinstance(val, dict):
         # .'|'
         res = True
-        compats: int = 7
-        must_0: int = 0
-        must_1: int = 0
-        must_2: int = 0
-        for prop, pval in val.items():
-            if prop == "v":
+        compats_0: int = 7
+        must_0_0: int = 0
+        must_1_0: int = 0
+        must_2_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "v":
                 # .'|'.*.v
-                res = isinstance(pval, str)
-                compats &= 0x3
-                must_0 += 1
-            elif prop == "w":
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x3
+                must_0_0 += 1
+            elif prop_0 == "w":
                 # .'|'.*.w
-                res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-                compats &= 0x3
-                must_1 += 1
-            elif prop == "z":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x3
+                must_1_0 += 1
+            elif prop_0 == "z":
                 # .'|'.*.z
-                res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-                compats &= 0x5
-                must_2 += 1
-            elif prop == "k":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x5
+                must_2_0 += 1
+            elif prop_0 == "k":
                 # .'|'.*.k
-                res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-                compats &= 0x6
-                must_2 += 1
-            elif prop == "u":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x6
+                must_2_0 += 1
+            elif prop_0 == "u":
                 # .'|'.*.u
-                res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-                compats &= 0x4
-                must_2 += 1
-            elif prop == "t":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x4
+                must_2_0 += 1
+            elif prop_0 == "t":
                 # .'|'.*.t
-                if isinstance(pval, str):
-                    tpval: str = pval
-                    if tpval == "A":
-                        compats &= 0x1
-                        must_0 += 1
-                    elif tpval == "B":
-                        compats &= 0x2
-                        must_1 += 1
-                    elif tpval == "C":
-                        compats &= 0x2
-                        must_1 += 1
-                    elif tpval == "D":
-                        compats &= 0x4
+                if isinstance(pval_0, str):
+                    tpval_0: str = pval_0
+                    if tpval_0 == "A":
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif tpval_0 == "B":
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == "C":
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == "D":
+                        compats_0 &= 0x4
                     else:
                         # unexpected value
                         res = False
@@ -85,13 +85,13 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
             else:
                 # closed
                 res = False
-            if compats == 0x0:
+            if compats_0 == 0x0:
                 res = False
             if not res:
                 break
         if res:
             # must checks
-            res = (compats & 0x1) != 0 and must_0 == 2 or (compats & 0x2) != 0 and must_1 == 2 or (compats & 0x4) != 0 and must_2 == 3
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 3
     else:
         res = False
     return res

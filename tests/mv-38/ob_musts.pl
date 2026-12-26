@@ -26,73 +26,73 @@ sub json_model_1($$$)
     {
         # .'|'
         $res = 1;
-        my $compats = 7;
-        my $must_0 = 0;
-        my $must_1 = 0;
-        my $must_2 = 0;
+        my $compats_0 = 7;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
         scalar keys %$val;
-        for my $prop (sort keys %$val)
+        for my $prop_0 (sort keys %$val)
         {
-            my $pval = $$val{$prop};
-            if ($prop eq "v")
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "v")
             {
                 # .'|'.*.v
-                $res = jm_is_string($pval);
-                $compats &= 0x3;
-                $must_0++;
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x3;
+                $must_0_0++;
             }
-            elsif ($prop eq "w")
+            elsif ($prop_0 eq "w")
             {
                 # .'|'.*.w
-                $res = jm_is_integer($pval) && $pval >= 1;
-                $compats &= 0x3;
-                $must_1++;
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x3;
+                $must_1_0++;
             }
-            elsif ($prop eq "z")
+            elsif ($prop_0 eq "z")
             {
                 # .'|'.*.z
-                $res = jm_is_integer($pval) && $pval >= 1;
-                $compats &= 0x5;
-                $must_2++;
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x5;
+                $must_2_0++;
             }
-            elsif ($prop eq "k")
+            elsif ($prop_0 eq "k")
             {
                 # .'|'.*.k
-                $res = jm_is_integer($pval) && $pval >= 1;
-                $compats &= 0x6;
-                $must_2++;
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x6;
+                $must_2_0++;
             }
-            elsif ($prop eq "u")
+            elsif ($prop_0 eq "u")
             {
                 # .'|'.*.u
-                $res = jm_is_integer($pval) && $pval >= 1;
-                $compats &= 0x4;
-                $must_2++;
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x4;
+                $must_2_0++;
             }
-            elsif ($prop eq "t")
+            elsif ($prop_0 eq "t")
             {
                 # .'|'.*.t
-                if (jm_is_string($pval))
+                if (jm_is_string($pval_0))
                 {
-                    my $tpval = $pval;
-                    if ($tpval eq "A")
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 eq "A")
                     {
-                        $compats &= 0x1;
-                        $must_0++;
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
                     }
-                    elsif ($tpval eq "B")
+                    elsif ($tpval_0 eq "B")
                     {
-                        $compats &= 0x2;
-                        $must_1++;
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
                     }
-                    elsif ($tpval eq "C")
+                    elsif ($tpval_0 eq "C")
                     {
-                        $compats &= 0x2;
-                        $must_1++;
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
                     }
-                    elsif ($tpval eq "D")
+                    elsif ($tpval_0 eq "D")
                     {
-                        $compats &= 0x4;
+                        $compats_0 &= 0x4;
                     }
                     else
                     {
@@ -111,10 +111,10 @@ sub json_model_1($$$)
                 # closed
                 $res = 0;
             }
-            $res = 0 if $compats == 0x0;
+            $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = ($compats & 0x1) && $must_0 == 2 || ($compats & 0x2) && $must_1 == 2 || ($compats & 0x4) && $must_2 == 3 if $res;
+        $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 || ($compats_0 & 0x4) && $must_2_0 == 3 if $res;
         # must checks
     }
     else

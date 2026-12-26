@@ -26,55 +26,55 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$Int'.'|'
         res = true;
-        int64_t compats = 7;
-        int64_t must_0 = 0;
-        int64_t must_1 = 0;
-        int64_t must_2 = 0;
-        const char *prop;
-        json_t *pval;
-        json_object_foreach((json_t *) val, prop, pval)
+        int64_t compats_0 = 7;
+        int64_t must_0_0 = 0;
+        int64_t must_1_0 = 0;
+        int64_t must_2_0 = 0;
+        const char *prop_0;
+        json_t *pval_0;
+        json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (unlikely(jm_str_eq_2(prop, 0x00000061)))
+            if (unlikely(jm_str_eq_2(prop_0, 0x00000061)))
             {
                 // .'$Int'.'|'.*.a
-                res = json_is_string(pval);
-                compats &= 0x1;
-                must_0 += 1;
+                res = json_is_string(pval_0);
+                compats_0 &= 0x1;
+                must_0_0 += 1;
             }
-            else if (unlikely(jm_str_eq_2(prop, 0x00000062)))
+            else if (unlikely(jm_str_eq_2(prop_0, 0x00000062)))
             {
                 // .'$Int'.'|'.*.b
-                res = json_is_string(pval);
-                compats &= 0x2;
-                must_1 += 1;
+                res = json_is_string(pval_0);
+                compats_0 &= 0x2;
+                must_1_0 += 1;
             }
-            else if (jm_str_eq_2(prop, 0x00000063))
+            else if (jm_str_eq_2(prop_0, 0x00000063))
             {
                 // .'$Int'.'|'.*.c
-                res = json_is_string(pval);
-                compats &= 0x4;
-                must_2 += 1;
+                res = json_is_string(pval_0);
+                compats_0 &= 0x4;
+                must_2_0 += 1;
             }
-            else if (likely(jm_str_eq_2(prop, 0x00000074)))
+            else if (likely(jm_str_eq_2(prop_0, 0x00000074)))
             {
                 // .'$Int'.'|'.*.t
-                if (json_is_integer(pval))
+                if (json_is_integer(pval_0))
                 {
-                    int64_t tpval = json_integer_value(pval);
-                    if (tpval == 0)
+                    int64_t tpval_0 = json_integer_value(pval_0);
+                    if (tpval_0 == 0)
                     {
-                        compats &= 0x1;
-                        must_0 += 1;
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
                     }
-                    else if (tpval == 1)
+                    else if (tpval_0 == 1)
                     {
-                        compats &= 0x2;
-                        must_1 += 1;
+                        compats_0 &= 0x2;
+                        must_1_0 += 1;
                     }
-                    else if (tpval == 2)
+                    else if (tpval_0 == 2)
                     {
-                        compats &= 0x4;
-                        must_2 += 1;
+                        compats_0 &= 0x4;
+                        must_2_0 += 1;
                     }
                     else
                         // unexpected value
@@ -87,14 +87,14 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             else
                 // closed
                 res = false;
-            if (unlikely(compats == 0x0))
+            if (unlikely(compats_0 == 0x0))
                 res = false;
             if (unlikely(! res))
                 break;
         }
         if (res)
             // must checks
-            res = (compats & 0x1) && must_0 == 2 || (compats & 0x2) && must_1 == 2 || (compats & 0x4) && must_2 == 2;
+            res = (compats_0 & 0x1) && must_0_0 == 2 || (compats_0 & 0x2) && must_1_0 == 2 || (compats_0 & 0x4) && must_2_0 == 2;
     }
     else
         res = false;
@@ -110,55 +110,55 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$Str'.'|'
         res = true;
-        int64_t compats = 7;
-        int64_t must_0 = 0;
-        int64_t must_1 = 0;
-        int64_t must_2 = 0;
-        const char *prop;
-        json_t *pval;
-        json_object_foreach((json_t *) val, prop, pval)
+        int64_t compats_1 = 7;
+        int64_t must_0_1 = 0;
+        int64_t must_1_1 = 0;
+        int64_t must_2_1 = 0;
+        const char *prop_1;
+        json_t *pval_1;
+        json_object_foreach((json_t *) val, prop_1, pval_1)
         {
-            if (unlikely(jm_str_eq_2(prop, 0x00000061)))
+            if (unlikely(jm_str_eq_2(prop_1, 0x00000061)))
             {
                 // .'$Str'.'|'.*.a
-                res = json_is_string(pval);
-                compats &= 0x1;
-                must_0 += 1;
+                res = json_is_string(pval_1);
+                compats_1 &= 0x1;
+                must_0_1 += 1;
             }
-            else if (unlikely(jm_str_eq_2(prop, 0x00000062)))
+            else if (unlikely(jm_str_eq_2(prop_1, 0x00000062)))
             {
                 // .'$Str'.'|'.*.b
-                res = json_is_string(pval);
-                compats &= 0x2;
-                must_1 += 1;
+                res = json_is_string(pval_1);
+                compats_1 &= 0x2;
+                must_1_1 += 1;
             }
-            else if (jm_str_eq_2(prop, 0x00000063))
+            else if (jm_str_eq_2(prop_1, 0x00000063))
             {
                 // .'$Str'.'|'.*.c
-                res = json_is_string(pval);
-                compats &= 0x4;
-                must_2 += 1;
+                res = json_is_string(pval_1);
+                compats_1 &= 0x4;
+                must_2_1 += 1;
             }
-            else if (likely(jm_str_eq_2(prop, 0x00000074)))
+            else if (likely(jm_str_eq_2(prop_1, 0x00000074)))
             {
                 // .'$Str'.'|'.*.t
-                if (json_is_string(pval))
+                if (json_is_string(pval_1))
                 {
-                    const char * tpval = jm_json_string_value(pval);
-                    if (jm_str_eq_2(tpval, 0x00000061))
+                    const char * tpval_1 = jm_json_string_value(pval_1);
+                    if (jm_str_eq_2(tpval_1, 0x00000061))
                     {
-                        compats &= 0x1;
-                        must_0 += 1;
+                        compats_1 &= 0x1;
+                        must_0_1 += 1;
                     }
-                    else if (jm_str_eq_2(tpval, 0x00000062))
+                    else if (jm_str_eq_2(tpval_1, 0x00000062))
                     {
-                        compats &= 0x2;
-                        must_1 += 1;
+                        compats_1 &= 0x2;
+                        must_1_1 += 1;
                     }
-                    else if (jm_str_eq_2(tpval, 0x00000063))
+                    else if (jm_str_eq_2(tpval_1, 0x00000063))
                     {
-                        compats &= 0x4;
-                        must_2 += 1;
+                        compats_1 &= 0x4;
+                        must_2_1 += 1;
                     }
                     else
                         // unexpected value
@@ -171,14 +171,14 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             else
                 // closed
                 res = false;
-            if (unlikely(compats == 0x0))
+            if (unlikely(compats_1 == 0x0))
                 res = false;
             if (unlikely(! res))
                 break;
         }
         if (res)
             // must checks
-            res = (compats & 0x1) && must_0 == 2 || (compats & 0x2) && must_1 == 2 || (compats & 0x4) && must_2 == 2;
+            res = (compats_1 & 0x1) && must_0_1 == 2 || (compats_1 & 0x2) && must_1_1 == 2 || (compats_1 & 0x4) && must_2_1 == 2;
     }
     else
         res = false;

@@ -21,70 +21,70 @@ function json_model_1(val, path, rep)
     {
         // .'|'
         res = true
-        let compats = 7
-        let must_0 = 0
-        let must_1 = 0
-        let must_2 = 0
-        for (const [prop, pval] of Object.entries(val))
+        let compats_0 = 7
+        let must_0_0 = 0
+        let must_1_0 = 0
+        let must_2_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop == "v")
+            if (prop_0 == "v")
             {
                 // .'|'.*.v
-                res = typeof pval == 'string'
-                compats &= 0x3
-                must_0 += 1
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x3
+                must_0_0 += 1
             }
-            else if (prop == "w")
+            else if (prop_0 == "w")
             {
                 // .'|'.*.w
-                res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-                compats &= 0x3
-                must_1 += 1
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x3
+                must_1_0 += 1
             }
-            else if (prop == "z")
+            else if (prop_0 == "z")
             {
                 // .'|'.*.z
-                res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-                compats &= 0x5
-                must_2 += 1
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x5
+                must_2_0 += 1
             }
-            else if (prop == "k")
+            else if (prop_0 == "k")
             {
                 // .'|'.*.k
-                res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-                compats &= 0x6
-                must_2 += 1
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x6
+                must_2_0 += 1
             }
-            else if (prop == "u")
+            else if (prop_0 == "u")
             {
                 // .'|'.*.u
-                res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-                compats &= 0x4
-                must_2 += 1
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x4
+                must_2_0 += 1
             }
-            else if (prop == "t")
+            else if (prop_0 == "t")
             {
                 // .'|'.*.t
-                if (typeof pval == 'string')
+                if (typeof pval_0 == 'string')
                 {
-                    let tpval = pval
-                    if (tpval == "A")
+                    let tpval_0 = pval_0
+                    if (tpval_0 == "A")
                     {
-                        compats &= 0x1
-                        must_0 += 1
+                        compats_0 &= 0x1
+                        must_0_0 += 1
                     }
-                    else if (tpval == "B")
+                    else if (tpval_0 == "B")
                     {
-                        compats &= 0x2
-                        must_1 += 1
+                        compats_0 &= 0x2
+                        must_1_0 += 1
                     }
-                    else if (tpval == "C")
+                    else if (tpval_0 == "C")
                     {
-                        compats &= 0x2
-                        must_1 += 1
+                        compats_0 &= 0x2
+                        must_1_0 += 1
                     }
-                    else if (tpval == "D")
-                        compats &= 0x4
+                    else if (tpval_0 == "D")
+                        compats_0 &= 0x4
                     else
                         // unexpected value
                         res = false
@@ -96,14 +96,14 @@ function json_model_1(val, path, rep)
             else
                 // closed
                 res = false
-            if (compats == 0x0)
+            if (compats_0 == 0x0)
                 res = false
             if (! res)
                 break
         }
         if (res)
             // must checks
-            res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 3
+            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 3
     }
     else
         res = false

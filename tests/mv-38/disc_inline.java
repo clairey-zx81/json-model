@@ -28,56 +28,56 @@ public class disc_inline extends ModelChecker
         {
             // .'$Int'.'|'
             res = true;
-            long compats = 7;
-            long must_0 = 0;
-            long must_1 = 0;
-            long must_2 = 0;
-            Iterator<String> prop_loop = json.objectIterator(val);
-            while (prop_loop.hasNext())
+            long compats_0 = 7;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            long must_2_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                String prop = prop_loop.next();
-                Object pval = json.objectValue(val, prop);
-                if (prop.compareTo("a") == 0)
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("a") == 0)
                 {
                     // .'$Int'.'|'.*.a
-                    res = json.isString(pval);
-                    compats &= 0x1;
-                    must_0 += 1;
+                    res = json.isString(pval_0);
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
                 }
-                else if (prop.compareTo("b") == 0)
+                else if (prop_0.compareTo("b") == 0)
                 {
                     // .'$Int'.'|'.*.b
-                    res = json.isString(pval);
-                    compats &= 0x2;
-                    must_1 += 1;
+                    res = json.isString(pval_0);
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
                 }
-                else if (prop.compareTo("c") == 0)
+                else if (prop_0.compareTo("c") == 0)
                 {
                     // .'$Int'.'|'.*.c
-                    res = json.isString(pval);
-                    compats &= 0x4;
-                    must_2 += 1;
+                    res = json.isString(pval_0);
+                    compats_0 &= 0x4;
+                    must_2_0 += 1;
                 }
-                else if (prop.compareTo("t") == 0)
+                else if (prop_0.compareTo("t") == 0)
                 {
                     // .'$Int'.'|'.*.t
-                    if (json.isInteger(pval))
+                    if (json.isInteger(pval_0))
                     {
-                        long tpval = json.asLong(pval);
-                        if (tpval == 0)
+                        long tpval_0 = json.asLong(pval_0);
+                        if (tpval_0 == 0)
                         {
-                            compats &= 0x1;
-                            must_0 += 1;
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
                         }
-                        else if (tpval == 1)
+                        else if (tpval_0 == 1)
                         {
-                            compats &= 0x2;
-                            must_1 += 1;
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
                         }
-                        else if (tpval == 2)
+                        else if (tpval_0 == 2)
                         {
-                            compats &= 0x4;
-                            must_2 += 1;
+                            compats_0 &= 0x4;
+                            must_2_0 += 1;
                         }
                         else
                             // unexpected value
@@ -90,14 +90,14 @@ public class disc_inline extends ModelChecker
                 else
                     // closed
                     res = false;
-                if (compats == 0x0)
+                if (compats_0 == 0x0)
                     res = false;
                 if (! res)
                     break;
             }
             if (res)
                 // must checks
-                res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 2;
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2;
         }
         else
             res = false;
@@ -113,56 +113,56 @@ public class disc_inline extends ModelChecker
         {
             // .'$Str'.'|'
             res = true;
-            long compats = 7;
-            long must_0 = 0;
-            long must_1 = 0;
-            long must_2 = 0;
-            Iterator<String> prop_loop = json.objectIterator(val);
-            while (prop_loop.hasNext())
+            long compats_1 = 7;
+            long must_0_1 = 0;
+            long must_1_1 = 0;
+            long must_2_1 = 0;
+            Iterator<String> prop_1_loop = json.objectIterator(val);
+            while (prop_1_loop.hasNext())
             {
-                String prop = prop_loop.next();
-                Object pval = json.objectValue(val, prop);
-                if (prop.compareTo("a") == 0)
+                String prop_1 = prop_1_loop.next();
+                Object pval_1 = json.objectValue(val, prop_1);
+                if (prop_1.compareTo("a") == 0)
                 {
                     // .'$Str'.'|'.*.a
-                    res = json.isString(pval);
-                    compats &= 0x1;
-                    must_0 += 1;
+                    res = json.isString(pval_1);
+                    compats_1 &= 0x1;
+                    must_0_1 += 1;
                 }
-                else if (prop.compareTo("b") == 0)
+                else if (prop_1.compareTo("b") == 0)
                 {
                     // .'$Str'.'|'.*.b
-                    res = json.isString(pval);
-                    compats &= 0x2;
-                    must_1 += 1;
+                    res = json.isString(pval_1);
+                    compats_1 &= 0x2;
+                    must_1_1 += 1;
                 }
-                else if (prop.compareTo("c") == 0)
+                else if (prop_1.compareTo("c") == 0)
                 {
                     // .'$Str'.'|'.*.c
-                    res = json.isString(pval);
-                    compats &= 0x4;
-                    must_2 += 1;
+                    res = json.isString(pval_1);
+                    compats_1 &= 0x4;
+                    must_2_1 += 1;
                 }
-                else if (prop.compareTo("t") == 0)
+                else if (prop_1.compareTo("t") == 0)
                 {
                     // .'$Str'.'|'.*.t
-                    if (json.isString(pval))
+                    if (json.isString(pval_1))
                     {
-                        String tpval = json.asString(pval);
-                        if (tpval.compareTo("a") == 0)
+                        String tpval_1 = json.asString(pval_1);
+                        if (tpval_1.compareTo("a") == 0)
                         {
-                            compats &= 0x1;
-                            must_0 += 1;
+                            compats_1 &= 0x1;
+                            must_0_1 += 1;
                         }
-                        else if (tpval.compareTo("b") == 0)
+                        else if (tpval_1.compareTo("b") == 0)
                         {
-                            compats &= 0x2;
-                            must_1 += 1;
+                            compats_1 &= 0x2;
+                            must_1_1 += 1;
                         }
-                        else if (tpval.compareTo("c") == 0)
+                        else if (tpval_1.compareTo("c") == 0)
                         {
-                            compats &= 0x4;
-                            must_2 += 1;
+                            compats_1 &= 0x4;
+                            must_2_1 += 1;
                         }
                         else
                             // unexpected value
@@ -175,14 +175,14 @@ public class disc_inline extends ModelChecker
                 else
                     // closed
                     res = false;
-                if (compats == 0x0)
+                if (compats_1 == 0x0)
                     res = false;
                 if (! res)
                     break;
             }
             if (res)
                 // must checks
-                res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 2;
+                res = (compats_1 & 0x1) != 0 && must_0_1 == 2 || (compats_1 & 0x2) != 0 && must_1_1 == 2 || (compats_1 & 0x4) != 0 && must_2_1 == 2;
         }
         else
             res = false;

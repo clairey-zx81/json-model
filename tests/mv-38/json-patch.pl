@@ -26,76 +26,76 @@ sub json_model_2($$$)
     {
         # .'$Operation'.'|'
         $res = 1;
-        my $compats = 63;
-        my $shared_must = 0;
-        my $must_0 = 0;
-        my $must_1 = 0;
-        my $must_2 = 0;
-        my $must_3 = 0;
-        my $must_4 = 0;
-        my $must_5 = 0;
+        my $compats_0 = 63;
+        my $shared_must_0 = 0;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
+        my $must_3_0 = 0;
+        my $must_4_0 = 0;
+        my $must_5_0 = 0;
         scalar keys %$val;
-        for my $prop (sort keys %$val)
+        for my $prop_0 (sort keys %$val)
         {
-            my $pval = $$val{$prop};
-            if ($prop eq "path")
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "path")
             {
                 # .'$Operation'.'|'.*.path
-                $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-                $shared_must++;
+                $res = jm_is_string($pval_0) && jm_is_jsonpt($pval_0, undef, undef);
+                $shared_must_0++;
             }
-            elsif ($prop eq "value")
+            elsif ($prop_0 eq "value")
             {
                 # .'$Operation'.'|'.*.value
                 $res = 1;
-                $compats &= 0x25;
-                $must_0++;
-                $must_2++;
-                $must_5++;
+                $compats_0 &= 0x25;
+                $must_0_0++;
+                $must_2_0++;
+                $must_5_0++;
             }
-            elsif ($prop eq "from")
+            elsif ($prop_0 eq "from")
             {
                 # .'$Operation'.'|'.*.from
-                $res = jm_is_string($pval) && jm_is_jsonpt($pval, undef, undef);
-                $compats &= 0x18;
-                $must_3++;
-                $must_4++;
+                $res = jm_is_string($pval_0) && jm_is_jsonpt($pval_0, undef, undef);
+                $compats_0 &= 0x18;
+                $must_3_0++;
+                $must_4_0++;
             }
-            elsif ($prop eq "op")
+            elsif ($prop_0 eq "op")
             {
                 # .'$Operation'.'|'.*.op
-                if (jm_is_string($pval))
+                if (jm_is_string($pval_0))
                 {
-                    my $tpval = $pval;
-                    if ($tpval eq "add")
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 eq "add")
                     {
-                        $compats &= 0x1;
-                        $must_0++;
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
                     }
-                    elsif ($tpval eq "remove")
+                    elsif ($tpval_0 eq "remove")
                     {
-                        $compats &= 0x2;
-                        $must_1++;
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
                     }
-                    elsif ($tpval eq "replace")
+                    elsif ($tpval_0 eq "replace")
                     {
-                        $compats &= 0x4;
-                        $must_2++;
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
                     }
-                    elsif ($tpval eq "move")
+                    elsif ($tpval_0 eq "move")
                     {
-                        $compats &= 0x8;
-                        $must_3++;
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
                     }
-                    elsif ($tpval eq "copy")
+                    elsif ($tpval_0 eq "copy")
                     {
-                        $compats &= 0x10;
-                        $must_4++;
+                        $compats_0 &= 0x10;
+                        $must_4_0++;
                     }
-                    elsif ($tpval eq "test")
+                    elsif ($tpval_0 eq "test")
                     {
-                        $compats &= 0x20;
-                        $must_5++;
+                        $compats_0 &= 0x20;
+                        $must_5_0++;
                     }
                     else
                     {
@@ -114,10 +114,10 @@ sub json_model_2($$$)
                 # closed
                 $res = 0;
             }
-            $res = 0 if $compats == 0x0;
+            $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = ($compats & 0x1) && ($shared_must + $must_0) == 3 || ($compats & 0x2) && ($shared_must + $must_1) == 2 || ($compats & 0x4) && ($shared_must + $must_2) == 3 || ($compats & 0x8) && ($shared_must + $must_3) == 3 || ($compats & 0x10) && ($shared_must + $must_4) == 3 || ($compats & 0x20) && ($shared_must + $must_5) == 3 if $res;
+        $res = ($compats_0 & 0x1) && ($shared_must_0 + $must_0_0) == 3 || ($compats_0 & 0x2) && ($shared_must_0 + $must_1_0) == 2 || ($compats_0 & 0x4) && ($shared_must_0 + $must_2_0) == 3 || ($compats_0 & 0x8) && ($shared_must_0 + $must_3_0) == 3 || ($compats_0 & 0x10) && ($shared_must_0 + $must_4_0) == 3 || ($compats_0 & 0x20) && ($shared_must_0 + $must_5_0) == 3 if $res;
         # must checks
     }
     else

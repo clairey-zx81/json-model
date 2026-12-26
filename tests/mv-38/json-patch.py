@@ -32,54 +32,54 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
     if isinstance(val, dict):
         # .'$Operation'.'|'
         res = True
-        compats: int = 63
-        shared_must: int = 0
-        must_0: int = 0
-        must_1: int = 0
-        must_2: int = 0
-        must_3: int = 0
-        must_4: int = 0
-        must_5: int = 0
-        for prop, pval in val.items():
-            if prop == "path":
+        compats_0: int = 63
+        shared_must_0: int = 0
+        must_0_0: int = 0
+        must_1_0: int = 0
+        must_2_0: int = 0
+        must_3_0: int = 0
+        must_4_0: int = 0
+        must_5_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "path":
                 # .'$Operation'.'|'.*.path
-                res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-                shared_must += 1
-            elif prop == "value":
+                res = isinstance(pval_0, str) and jm_is_jsonpt(pval_0, None, None)
+                shared_must_0 += 1
+            elif prop_0 == "value":
                 # .'$Operation'.'|'.*.value
                 res = True
-                compats &= 0x25
-                must_0 += 1
-                must_2 += 1
-                must_5 += 1
-            elif prop == "from":
+                compats_0 &= 0x25
+                must_0_0 += 1
+                must_2_0 += 1
+                must_5_0 += 1
+            elif prop_0 == "from":
                 # .'$Operation'.'|'.*.from
-                res = isinstance(pval, str) and jm_is_jsonpt(pval, None, None)
-                compats &= 0x18
-                must_3 += 1
-                must_4 += 1
-            elif prop == "op":
+                res = isinstance(pval_0, str) and jm_is_jsonpt(pval_0, None, None)
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "op":
                 # .'$Operation'.'|'.*.op
-                if isinstance(pval, str):
-                    tpval: str = pval
-                    if tpval == "add":
-                        compats &= 0x1
-                        must_0 += 1
-                    elif tpval == "remove":
-                        compats &= 0x2
-                        must_1 += 1
-                    elif tpval == "replace":
-                        compats &= 0x4
-                        must_2 += 1
-                    elif tpval == "move":
-                        compats &= 0x8
-                        must_3 += 1
-                    elif tpval == "copy":
-                        compats &= 0x10
-                        must_4 += 1
-                    elif tpval == "test":
-                        compats &= 0x20
-                        must_5 += 1
+                if isinstance(pval_0, str):
+                    tpval_0: str = pval_0
+                    if tpval_0 == "add":
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif tpval_0 == "remove":
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == "replace":
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    elif tpval_0 == "move":
+                        compats_0 &= 0x8
+                        must_3_0 += 1
+                    elif tpval_0 == "copy":
+                        compats_0 &= 0x10
+                        must_4_0 += 1
+                    elif tpval_0 == "test":
+                        compats_0 &= 0x20
+                        must_5_0 += 1
                     else:
                         # unexpected value
                         res = False
@@ -89,13 +89,13 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
             else:
                 # closed
                 res = False
-            if compats == 0x0:
+            if compats_0 == 0x0:
                 res = False
             if not res:
                 break
         if res:
             # must checks
-            res = (compats & 0x1) != 0 and (shared_must + must_0) == 3 or (compats & 0x2) != 0 and (shared_must + must_1) == 2 or (compats & 0x4) != 0 and (shared_must + must_2) == 3 or (compats & 0x8) != 0 and (shared_must + must_3) == 3 or (compats & 0x10) != 0 and (shared_must + must_4) == 3 or (compats & 0x20) != 0 and (shared_must + must_5) == 3
+            res = (compats_0 & 0x1) != 0 and (shared_must_0 + must_0_0) == 3 or (compats_0 & 0x2) != 0 and (shared_must_0 + must_1_0) == 2 or (compats_0 & 0x4) != 0 and (shared_must_0 + must_2_0) == 3 or (compats_0 & 0x8) != 0 and (shared_must_0 + must_3_0) == 3 or (compats_0 & 0x10) != 0 and (shared_must_0 + must_4_0) == 3 or (compats_0 & 0x20) != 0 and (shared_must_0 + must_5_0) == 3
     else:
         res = False
     return res

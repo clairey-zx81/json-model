@@ -29,77 +29,77 @@ public class json_patch extends ModelChecker
         {
             // .'$Operation'.'|'
             res = true;
-            long compats = 63;
-            long shared_must = 0;
-            long must_0 = 0;
-            long must_1 = 0;
-            long must_2 = 0;
-            long must_3 = 0;
-            long must_4 = 0;
-            long must_5 = 0;
-            Iterator<String> prop_loop = json.objectIterator(val);
-            while (prop_loop.hasNext())
+            long compats_0 = 63;
+            long shared_must_0 = 0;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            long must_2_0 = 0;
+            long must_3_0 = 0;
+            long must_4_0 = 0;
+            long must_5_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                String prop = prop_loop.next();
-                Object pval = json.objectValue(val, prop);
-                if (prop.compareTo("path") == 0)
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("path") == 0)
                 {
                     // .'$Operation'.'|'.*.path
-                    res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-                    shared_must += 1;
+                    res = json.isString(pval_0) && jm_is_jsonpt(json.asString(pval_0), null, null);
+                    shared_must_0 += 1;
                 }
-                else if (prop.compareTo("value") == 0)
+                else if (prop_0.compareTo("value") == 0)
                 {
                     // .'$Operation'.'|'.*.value
                     res = true;
-                    compats &= 0x25;
-                    must_0 += 1;
-                    must_2 += 1;
-                    must_5 += 1;
+                    compats_0 &= 0x25;
+                    must_0_0 += 1;
+                    must_2_0 += 1;
+                    must_5_0 += 1;
                 }
-                else if (prop.compareTo("from") == 0)
+                else if (prop_0.compareTo("from") == 0)
                 {
                     // .'$Operation'.'|'.*.from
-                    res = json.isString(pval) && jm_is_jsonpt(json.asString(pval), null, null);
-                    compats &= 0x18;
-                    must_3 += 1;
-                    must_4 += 1;
+                    res = json.isString(pval_0) && jm_is_jsonpt(json.asString(pval_0), null, null);
+                    compats_0 &= 0x18;
+                    must_3_0 += 1;
+                    must_4_0 += 1;
                 }
-                else if (prop.compareTo("op") == 0)
+                else if (prop_0.compareTo("op") == 0)
                 {
                     // .'$Operation'.'|'.*.op
-                    if (json.isString(pval))
+                    if (json.isString(pval_0))
                     {
-                        String tpval = json.asString(pval);
-                        if (tpval.compareTo("add") == 0)
+                        String tpval_0 = json.asString(pval_0);
+                        if (tpval_0.compareTo("add") == 0)
                         {
-                            compats &= 0x1;
-                            must_0 += 1;
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
                         }
-                        else if (tpval.compareTo("remove") == 0)
+                        else if (tpval_0.compareTo("remove") == 0)
                         {
-                            compats &= 0x2;
-                            must_1 += 1;
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
                         }
-                        else if (tpval.compareTo("replace") == 0)
+                        else if (tpval_0.compareTo("replace") == 0)
                         {
-                            compats &= 0x4;
-                            must_2 += 1;
+                            compats_0 &= 0x4;
+                            must_2_0 += 1;
                         }
-                        else if (tpval.compareTo("move") == 0)
+                        else if (tpval_0.compareTo("move") == 0)
                         {
-                            compats &= 0x8;
-                            must_3 += 1;
+                            compats_0 &= 0x8;
+                            must_3_0 += 1;
                         }
-                        else if (tpval.compareTo("copy") == 0)
+                        else if (tpval_0.compareTo("copy") == 0)
                         {
-                            compats &= 0x10;
-                            must_4 += 1;
+                            compats_0 &= 0x10;
+                            must_4_0 += 1;
                         }
-                        else if (tpval.compareTo("test") == 0)
+                        else if (tpval_0.compareTo("test") == 0)
                         {
-                            compats &= 0x20;
-                            must_5 += 1;
+                            compats_0 &= 0x20;
+                            must_5_0 += 1;
                         }
                         else
                             // unexpected value
@@ -112,14 +112,14 @@ public class json_patch extends ModelChecker
                 else
                     // closed
                     res = false;
-                if (compats == 0x0)
+                if (compats_0 == 0x0)
                     res = false;
                 if (! res)
                     break;
             }
             if (res)
                 // must checks
-                res = (compats & 0x1) != 0 && (shared_must + must_0) == 3 || (compats & 0x2) != 0 && (shared_must + must_1) == 2 || (compats & 0x4) != 0 && (shared_must + must_2) == 3 || (compats & 0x8) != 0 && (shared_must + must_3) == 3 || (compats & 0x10) != 0 && (shared_must + must_4) == 3 || (compats & 0x20) != 0 && (shared_must + must_5) == 3;
+                res = (compats_0 & 0x1) != 0 && (shared_must_0 + must_0_0) == 3 || (compats_0 & 0x2) != 0 && (shared_must_0 + must_1_0) == 2 || (compats_0 & 0x4) != 0 && (shared_must_0 + must_2_0) == 3 || (compats_0 & 0x8) != 0 && (shared_must_0 + must_3_0) == 3 || (compats_0 & 0x10) != 0 && (shared_must_0 + must_4_0) == 3 || (compats_0 & 0x20) != 0 && (shared_must_0 + must_5_0) == 3;
         }
         else
             res = false;
