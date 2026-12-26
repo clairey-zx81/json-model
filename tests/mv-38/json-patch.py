@@ -81,7 +81,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                         compats_0 &= 0x20
                         must_5_0 += 1
                     else:
-                        # unexpected value
+                        # unexpected const value
                         res = False
                 else:
                     # unexpected value type

@@ -84,7 +84,7 @@ sub json_model_2($$$)
                     }
                     else
                     {
-                        # unexpected value
+                        # unexpected const value
                         $res = 0;
                     }
                 }
@@ -174,7 +174,7 @@ sub json_model_3($$$)
                     }
                     else
                     {
-                        # unexpected value
+                        # unexpected const value
                         $res = 0;
                     }
                 }

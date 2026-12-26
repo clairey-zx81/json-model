@@ -56,7 +56,7 @@ BEGIN
             compats_0 = compats_0 & 0x4;
             must_2_0 := must_2_0 + 1;
           ELSE
-            -- unexpected value
+            -- unexpected const value
             res := FALSE;
           END IF;
         ELSE
@@ -136,7 +136,7 @@ BEGIN
             compats_1 = compats_1 & 0x4;
             must_2_1 := must_2_1 + 1;
           ELSE
-            -- unexpected value
+            -- unexpected const value
             res := FALSE;
           END IF;
         ELSE

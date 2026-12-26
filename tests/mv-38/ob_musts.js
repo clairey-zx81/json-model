@@ -86,7 +86,7 @@ function json_model_1(val, path, rep)
                     else if (tpval_0 == "D")
                         compats_0 &= 0x4
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false
                 }
                 else

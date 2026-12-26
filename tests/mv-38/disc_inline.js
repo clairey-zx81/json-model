@@ -69,7 +69,7 @@ function json_model_2(val, path, rep)
                         must_2_0 += 1
                     }
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false
                 }
                 else
@@ -151,7 +151,7 @@ function json_model_3(val, path, rep)
                         must_2_1 += 1
                     }
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false
                 }
                 else

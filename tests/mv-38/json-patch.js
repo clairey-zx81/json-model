@@ -91,7 +91,7 @@ function json_model_2(val, path, rep)
                         must_5_0 += 1
                     }
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false
                 }
                 else

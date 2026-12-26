@@ -60,7 +60,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // .'$Int'.'|'.*.t
                 if (json_is_integer(pval_0))
                 {
-                    int64_t tpval_0 = json_integer_value(pval_0);
+                    int64_t tpval_0 = jm_json_integer_value(pval_0);
                     if (tpval_0 == 0)
                     {
                         compats_0 &= 0x1;
@@ -77,7 +77,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         must_2_0 += 1;
                     }
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false;
                 }
                 else
@@ -161,7 +161,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         must_2_1 += 1;
                     }
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false;
                 }
                 else
@@ -235,7 +235,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'$Oops'.'|'.1.t
-            res = json_is_integer(pval) && json_integer_value(pval) == 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) == 1;
             if (unlikely(! res))
                 return false;
             continue;

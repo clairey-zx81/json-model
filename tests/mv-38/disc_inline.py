@@ -64,7 +64,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                         compats_0 &= 0x4
                         must_2_0 += 1
                     else:
-                        # unexpected value
+                        # unexpected const value
                         res = False
                 else:
                     # unexpected value type
@@ -124,7 +124,7 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
                         compats_1 &= 0x4
                         must_2_1 += 1
                     else:
-                        # unexpected value
+                        # unexpected const value
                         res = False
                 else:
                     # unexpected value type
