@@ -83,7 +83,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must si property
             must_count += 1;
             // .'$strict'.si
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$strict'.si]", (path ? &lpath_1 : NULL));
@@ -130,7 +130,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must li property
             must_count += 1;
             // .'$combined'.li
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$combined'.li]", (path ? &lpath_2 : NULL));
@@ -144,7 +144,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must si property
             must_count += 1;
             // .'$combined'.si
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$combined'.si]", (path ? &lpath_2 : NULL));

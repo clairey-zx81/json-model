@@ -17,7 +17,7 @@ const size_t check_model_map_size = 3;
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$Pp'
-    bool res = json_is_integer(val) && json_integer_value(val) >= 0;
+    bool res = json_is_integer(val) && jm_json_integer_value(val) >= 0;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Pp']", path);
@@ -107,7 +107,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     lpath_2 = (jm_path_t) { NULL, 1, (path ? &lpath_1 : NULL), NULL };
                     // .o.t.1
-                    res = json_is_integer(jm_json_array_get(pval, 1)) && json_integer_value(jm_json_array_get(pval, 1)) >= 0;
+                    res = json_is_integer(jm_json_array_get(pval, 1)) && jm_json_integer_value(jm_json_array_get(pval, 1)) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.o.t.1]", ((path ? &lpath_1 : NULL) ? &lpath_2 : NULL));

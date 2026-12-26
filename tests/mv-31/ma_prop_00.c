@@ -30,7 +30,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may pretty_long_property_name property
             // .pretty_long_property_name
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.pretty_long_property_name]", (path ? &lpath_0 : NULL));
@@ -43,7 +43,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may zulu property
             // .zulu
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.zulu]", (path ? &lpath_0 : NULL));
@@ -56,7 +56,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may XXX property
             // .XXX
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.XXX]", (path ? &lpath_0 : NULL));
@@ -69,7 +69,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may Susie property
             // .Susie
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.Susie]", (path ? &lpath_0 : NULL));
@@ -82,7 +82,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may last property
             // .last
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.last]", (path ? &lpath_0 : NULL));

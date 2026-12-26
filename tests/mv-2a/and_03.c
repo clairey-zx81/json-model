@@ -57,7 +57,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may i property
             // .i
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.i]", (path ? &lpath_0 : NULL));
@@ -105,7 +105,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle 4 re props
             // .'/^xi/'
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'/^xi/']", (path ? &lpath_0 : NULL));

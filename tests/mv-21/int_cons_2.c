@@ -16,7 +16,7 @@ const size_t check_model_map_size = 3;
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$forty-two'
-    bool res = json_is_integer(val) && json_integer_value(val) == 42;
+    bool res = json_is_integer(val) && jm_json_integer_value(val) == 42;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"=42\" [.'$forty-two']", path);
@@ -28,7 +28,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$positif'
-    bool res = json_is_integer(val) && json_integer_value(val) >= 0;
+    bool res = json_is_integer(val) && jm_json_integer_value(val) >= 0;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$positif']", path);

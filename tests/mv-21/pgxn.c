@@ -513,7 +513,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"$SemVer\" [.'$Version'.'|'.0]", path);
         // .'$Version'.'|'.1
-        res = json_is_integer(val) && json_integer_value(val) == 0;
+        res = json_is_integer(val) && jm_json_integer_value(val) == 0;
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "unexpected value for model \"=0\" [.'$Version'.'|'.1]", path);

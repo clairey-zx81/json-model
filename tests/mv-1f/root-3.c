@@ -105,7 +105,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must id property
             must_count += 1;
             // .'$foo#root#root#Root'.id
-            res = json_is_integer(pval) && json_integer_value(pval) == 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) == 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=1\" [.'$foo#root#root#Root'.id]", (path ? &lpath_1 : NULL));

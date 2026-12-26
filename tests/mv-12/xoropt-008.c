@@ -38,7 +38,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, (path ? &lpath_0 : NULL), NULL };
                     // .'|'.2.a.0
-                    res = json_is_integer(arr_0_item) && json_integer_value(arr_0_item) >= 0;
+                    res = json_is_integer(arr_0_item) && jm_json_integer_value(arr_0_item) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'|'.2.a.0]", ((path ? &lpath_0 : NULL) ? &arr_0_lpath : NULL));

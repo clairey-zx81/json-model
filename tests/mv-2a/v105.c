@@ -19,10 +19,10 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'&'.0
         // .'&'.0.'@'
-        res = json_is_integer(val) && json_integer_value(val) >= 1;
+        res = json_is_integer(val) && jm_json_integer_value(val) >= 1;
         if (likely(res))
         {
-            int64_t ival_2 = json_integer_value(val);
+            int64_t ival_2 = jm_json_integer_value(val);
             res = (ival_2 % 7) == 0;
             if (unlikely(! res))
             {
@@ -37,10 +37,10 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // .'&'.1
             // .'&'.1.'@'
-            res = json_is_integer(val) && json_integer_value(val) >= 1;
+            res = json_is_integer(val) && jm_json_integer_value(val) >= 1;
             if (likely(res))
             {
-                int64_t ival_1 = json_integer_value(val);
+                int64_t ival_1 = jm_json_integer_value(val);
                 res = (ival_1 % 3) == 0;
                 if (unlikely(! res))
                 {
@@ -55,10 +55,10 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // .'&'.2
                 // .'&'.2.'@'
-                res = json_is_integer(val) && json_integer_value(val) >= 1;
+                res = json_is_integer(val) && jm_json_integer_value(val) >= 1;
                 if (likely(res))
                 {
-                    int64_t ival_0 = json_integer_value(val);
+                    int64_t ival_0 = jm_json_integer_value(val);
                     res = (ival_0 % 5) == 0;
                     if (unlikely(! res))
                     {

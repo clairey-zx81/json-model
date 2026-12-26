@@ -14,7 +14,7 @@ const size_t check_model_map_size = 1;
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .
-    bool res = json_is_boolean(val) && json_boolean_value(val) == false;
+    bool res = json_is_boolean(val) && jm_json_boolean_value(val) == false;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"=false\" [.]", path);

@@ -40,7 +40,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must v property
             must_count += 1;
             // .'$oA'.v
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$oA'.v]", (path ? &lpath_0 : NULL));
@@ -112,7 +112,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must v property
             must_count += 1;
             // .'$oB'.v
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$oB'.v]", (path ? &lpath_1 : NULL));
@@ -215,7 +215,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must v property
             must_count += 1;
             // .'$oL'.v
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$oL'.v]", (path ? &lpath_2 : NULL));
@@ -287,7 +287,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must v property
             must_count += 1;
             // .'$oX'.v
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$oX'.v]", (path ? &lpath_3 : NULL));

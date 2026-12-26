@@ -654,7 +654,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may minLength property
                 // .'$tight#String'.minLength
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$tight#String'.minLength]", (path ? &lpath_4 : NULL));
@@ -709,7 +709,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may maxLength property
                 // .'$tight#String'.maxLength
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$tight#String'.maxLength]", (path ? &lpath_4 : NULL));
@@ -988,7 +988,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may minItems property
                     // .'$tight#Array'.minItems
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$tight#Array'.minItems]", (path ? &lpath_7 : NULL));
@@ -1056,7 +1056,7 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may maxItems property
                     // .'$tight#Array'.maxItems
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$tight#Array'.maxItems]", (path ? &lpath_7 : NULL));

@@ -24,7 +24,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             lpath_0 = (jm_path_t) { NULL, 1, path, NULL };
             // .1
-            res = json_is_integer(jm_json_array_get(val, 1)) && json_integer_value(jm_json_array_get(val, 1)) >= 0;
+            res = json_is_integer(jm_json_array_get(val, 1)) && jm_json_integer_value(jm_json_array_get(val, 1)) >= 0;
             if (likely(res))
             {
                 lpath_0 = (jm_path_t) { NULL, 2, path, NULL };

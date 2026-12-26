@@ -16,7 +16,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // JSON_MODEL_SIGNED_INT
     // .
     // .'@'
-    bool res = json_is_integer(val) && json_integer_value(val) >= 1;
+    bool res = json_is_integer(val) && jm_json_integer_value(val) >= 1;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'@']", path);

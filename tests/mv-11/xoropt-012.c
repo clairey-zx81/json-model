@@ -46,7 +46,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$f'
-    bool res = json_is_boolean(val) && json_boolean_value(val) == false;
+    bool res = json_is_boolean(val) && jm_json_boolean_value(val) == false;
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"=false\" [.'$f']", path);
@@ -70,7 +70,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must a property
             must_count += 1;
             // .'|'.4.a
-            res = json_is_boolean(pval) && json_boolean_value(pval) == false;
+            res = json_is_boolean(pval) && jm_json_boolean_value(pval) == false;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=false\" [.'|'.4.a]", (path ? &lpath_0 : NULL));
@@ -112,7 +112,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must a property
             must_count += 1;
             // .'|'.3.a
-            res = json_is_boolean(pval) && json_boolean_value(pval) == true;
+            res = json_is_boolean(pval) && jm_json_boolean_value(pval) == true;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=true\" [.'|'.3.a]", (path ? &lpath_1 : NULL));
