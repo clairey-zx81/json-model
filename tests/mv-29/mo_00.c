@@ -16,10 +16,10 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // even positive integers
     // .
     // .'@'
-    bool res = json_is_integer(val) && json_integer_value(val) >= 1;
+    bool res = json_is_integer(val) && jm_json_integer_value(val) >= 1;
     if (likely(res))
     {
-        int64_t ival_0 = json_integer_value(val);
+        int64_t ival_0 = jm_json_integer_value(val);
         res = (ival_0 % 2) == 0;
         if (unlikely(! res))
         {

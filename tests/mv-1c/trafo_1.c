@@ -32,7 +32,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must ua property
             must_count += 1;
             // .'$un'.ua
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$un'.ua]", (path ? &lpath_0 : NULL));
@@ -46,7 +46,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must ub property
             must_count += 1;
             // .'$un'.ub
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$un'.ub]", (path ? &lpath_0 : NULL));

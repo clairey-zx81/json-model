@@ -27,7 +27,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (unlikely(jm_str_eq_2(prop, 0x00000061)))
             // handle may a property
             // .'$Oa'.a
-            return json_is_integer(pval) && json_integer_value(pval) >= 0;
+            return json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
         // accept any other props
     }
     return true;
@@ -46,7 +46,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (unlikely(jm_str_eq_2(prop, 0x00000062)))
             // handle may b property
             // .'$Ob'.b
-            return json_is_integer(pval) && json_integer_value(pval) >= 0;
+            return json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
         // accept any other props
     }
     return true;
@@ -68,7 +68,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may a property
             // .'$merge'.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
                 return false;
             may_count += 1;
@@ -80,7 +80,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may b property
             // .'$merge'.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
                 return false;
             may_count += 1;
@@ -110,7 +110,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must c property
             must_count += 1;
             // .'$nomerge'.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
                 return false;
             continue;

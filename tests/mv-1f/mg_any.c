@@ -40,7 +40,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must a property
             must_count += 1;
             // .a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.a]", (path ? &lpath_0 : NULL));
@@ -54,7 +54,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must b property
             must_count += 1;
             // .b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.b]", (path ? &lpath_0 : NULL));
@@ -67,7 +67,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may c property
             // .c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.c]", (path ? &lpath_0 : NULL));
@@ -80,7 +80,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle 1 key props
             // .'$DATE'
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$DATE']", (path ? &lpath_0 : NULL));
@@ -91,7 +91,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle 1 re props
             // .'/foo/'
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'/foo/']", (path ? &lpath_0 : NULL));

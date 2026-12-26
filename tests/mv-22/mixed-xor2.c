@@ -51,7 +51,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must cal property
             must_count += 1;
             // .'$cs'.'|'.0.cal
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$cs'.'|'.0.cal]", (path ? &lpath_0 : NULL));
@@ -115,7 +115,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must sus property
             must_count += 1;
             // .'$cs'.'|'.1.sus
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$cs'.'|'.1.sus]", (path ? &lpath_1 : NULL));
@@ -218,7 +218,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must moe property
             must_count += 1;
             // .'|'.0.moe
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.0.moe]", (path ? &lpath_2 : NULL));
@@ -282,7 +282,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must hob property
             must_count += 1;
             // .'|'.1.hob
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.1.hob]", (path ? &lpath_3 : NULL));

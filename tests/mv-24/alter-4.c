@@ -121,7 +121,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
     // .'$alternative'.'|'.2
     // .'$alternative'.'|'.3
-    return res || json_is_integer(val) && json_integer_value(val) >= 0 || json_is_boolean(val);
+    return res || json_is_integer(val) && jm_json_integer_value(val) >= 0 || json_is_boolean(val);
 }
 
 // check $ (.)

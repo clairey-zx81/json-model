@@ -8396,7 +8396,7 @@ static bool json_model_53(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must standalone property
             must_count += 1;
             // .'$GalaxyInfoModelStandalone'.standalone
-            res = json_is_boolean(pval) && json_boolean_value(pval) == true;
+            res = json_is_boolean(pval) && jm_json_boolean_value(pval) == true;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=true\" [.'$GalaxyInfoModelStandalone'.standalone]", (path ? &lpath_96 : NULL));
@@ -8663,7 +8663,7 @@ static INLINE bool _jm_obj_47(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must standalone property
             must_count += 1;
             // .'$GalaxyInfoModel'.'|'.1.standalone
-            res = json_is_boolean(pval) && json_boolean_value(pval) == false;
+            res = json_is_boolean(pval) && jm_json_boolean_value(pval) == false;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=false\" [.'$GalaxyInfoModel'.'|'.1.standalone]", (path ? &lpath_97 : NULL));

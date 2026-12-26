@@ -8,7 +8,7 @@ const size_t check_model_map_size = 1;
 
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_integer(val) && json_integer_value(val) == 42;
+    return json_is_integer(val) && jm_json_integer_value(val) == 42;
 }
 
 jm_check_fun_t check_model_map(const char *pname)

@@ -31,7 +31,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'.in'
-            bool arr_0_inres = json_is_integer(arr_0_item) && json_integer_value(arr_0_item) == 1;
+            bool arr_0_inres = json_is_integer(arr_0_item) && jm_json_integer_value(arr_0_item) == 1;
             if (likely(arr_0_inres))
                 arr_0_inlen += 1;
             else

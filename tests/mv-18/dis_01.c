@@ -34,7 +34,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must tag property
             must_count += 1;
             // .'|'.0.tag
-            res = json_is_integer(pval) && json_integer_value(pval) == 18;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) == 18;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=18\" [.'|'.0.tag]", (path ? &lpath_0 : NULL));
@@ -98,7 +98,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must tag property
             must_count += 1;
             // .'|'.1.tag
-            res = json_is_integer(pval) && json_integer_value(pval) == 42;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) == 42;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=42\" [.'|'.1.tag]", (path ? &lpath_1 : NULL));
@@ -162,7 +162,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must tag property
             must_count += 1;
             // .'|'.2.tag
-            res = json_is_integer(pval) && json_integer_value(pval) == 1024;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) == 1024;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=1024\" [.'|'.2.tag]", (path ? &lpath_2 : NULL));

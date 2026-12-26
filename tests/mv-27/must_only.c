@@ -32,7 +32,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
     if (unlikely(! ((pval = json_object_get(val, "p10")) != NULL)))
         return false;
     // .mo1.p10
-    return json_is_integer(pval) && json_integer_value(pval) >= 0;
+    return json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
 }
 
 // object .mo2
@@ -47,13 +47,13 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
     if (unlikely(! ((pval = json_object_get(val, "p20")) != NULL)))
         return false;
     // .mo2.p20
-    bool res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+    bool res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
     if (unlikely(! res))
         return false;
     if (unlikely(! ((pval = json_object_get(val, "p21")) != NULL)))
         return false;
     // .mo2.p21
-    return json_is_integer(pval) && json_integer_value(pval) >= 0;
+    return json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
 }
 
 // object .mo3
@@ -72,7 +72,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must p30 property
             must_count += 1;
             // .mo3.p30
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
                 return false;
             continue;
@@ -82,7 +82,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must p31 property
             must_count += 1;
             // .mo3.p31
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
                 return false;
             continue;
@@ -92,7 +92,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must p32 property
             must_count += 1;
             // .mo3.p32
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
                 return false;
             continue;

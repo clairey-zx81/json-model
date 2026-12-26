@@ -1547,7 +1547,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     // handle may commandLogSize property
                     // .gui.commandLogSize
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.gui.commandLogSize]", (path ? &lpath_8 : NULL));
@@ -1579,7 +1579,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     // handle may scrollHeight property
                     // .gui.scrollHeight
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 1 strict int [.gui.scrollHeight]", (path ? &lpath_8 : NULL));
@@ -1908,7 +1908,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may refreshInterval property
             // .refresher.refreshInterval
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.refresher.refreshInterval]", (path ? &lpath_14 : NULL));
@@ -1921,7 +1921,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may fetchInterval property
             // .refresher.fetchInterval
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.refresher.fetchInterval]", (path ? &lpath_14 : NULL));
@@ -1976,7 +1976,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may days property
             // .update.days
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.update.days]", (path ? &lpath_15 : NULL));
@@ -2430,7 +2430,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may diffContextSize property
                     // .git.diffContextSize
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.git.diffContextSize]", (path ? &lpath_16 : NULL));

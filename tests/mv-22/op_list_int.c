@@ -37,7 +37,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.0.t
-            res = json_is_integer(pval) && json_integer_value(pval) == 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) == 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=0\" [.'|'.0.t]", (path ? &lpath_0 : NULL));
@@ -51,7 +51,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must z property
             must_count += 1;
             // .'|'.0.z
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.0.z]", (path ? &lpath_0 : NULL));
@@ -102,7 +102,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.1.t
-            res = jm_json_is_scalar(pval) && json_is_integer(pval) && jm_search_cst(&(jm_constant_t) { cst_is_integer, { .i = json_integer_value(pval) } }, _jm_cst_0, 4);
+            res = jm_json_is_scalar(pval) && json_is_integer(pval) && jm_search_cst(&(jm_constant_t) { cst_is_integer, { .i = jm_json_integer_value(pval) } }, _jm_cst_0, 4);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "value not in enum [.'|'.1.t.'|']", (path ? &lpath_1 : NULL));
@@ -116,7 +116,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must p property
             must_count += 1;
             // .'|'.1.p
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.1.p]", (path ? &lpath_1 : NULL));
@@ -167,7 +167,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.2.t
-            res = jm_json_is_scalar(pval) && json_is_integer(pval) && jm_search_cst(&(jm_constant_t) { cst_is_integer, { .i = json_integer_value(pval) } }, _jm_cst_1, 5);
+            res = jm_json_is_scalar(pval) && json_is_integer(pval) && jm_search_cst(&(jm_constant_t) { cst_is_integer, { .i = jm_json_integer_value(pval) } }, _jm_cst_1, 5);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "value not in enum [.'|'.2.t.'|']", (path ? &lpath_2 : NULL));
@@ -181,7 +181,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must i property
             must_count += 1;
             // .'|'.2.i
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.2.i]", (path ? &lpath_2 : NULL));
@@ -231,7 +231,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must t property
             must_count += 1;
             // .'|'.3.t
-            res = json_is_integer(pval) && json_integer_value(pval) == 10;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) == 10;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"=10\" [.'|'.3.t]", (path ? &lpath_3 : NULL));
@@ -245,7 +245,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must d property
             must_count += 1;
             // .'|'.3.d
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.3.d]", (path ? &lpath_3 : NULL));

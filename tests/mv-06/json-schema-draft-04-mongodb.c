@@ -178,7 +178,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may maxLength property
                     // .'$schema#ObjectSchema'.maxLength
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$schema#ObjectSchema'.maxLength]", (path ? &lpath_0 : NULL));
@@ -191,7 +191,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may minLength property
                     // .'$schema#ObjectSchema'.minLength
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$schema#ObjectSchema'.minLength]", (path ? &lpath_0 : NULL));
@@ -204,7 +204,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may maxItems property
                     // .'$schema#ObjectSchema'.maxItems
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$schema#ObjectSchema'.maxItems]", (path ? &lpath_0 : NULL));
@@ -217,7 +217,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may minItems property
                     // .'$schema#ObjectSchema'.minItems
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$schema#ObjectSchema'.minItems]", (path ? &lpath_0 : NULL));
@@ -298,7 +298,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may maxProperties property
                     // .'$schema#ObjectSchema'.maxProperties
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$schema#ObjectSchema'.maxProperties]", (path ? &lpath_0 : NULL));
@@ -311,7 +311,7 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     // handle may minProperties property
                     // .'$schema#ObjectSchema'.minProperties
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$schema#ObjectSchema'.minProperties]", (path ? &lpath_0 : NULL));

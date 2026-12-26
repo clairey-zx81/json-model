@@ -16,7 +16,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *arr_0_item;
         jm_json_array_foreach(val, arr_0_idx, arr_0_item)
         {
-            res = json_is_integer(arr_0_item) && json_integer_value(arr_0_item) >= 0;
+            res = json_is_integer(arr_0_item) && jm_json_integer_value(arr_0_item) >= 0;
             if (unlikely(! res))
                 break;
         }

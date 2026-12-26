@@ -332,7 +332,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may minLength property
                 // .'$Atomic'.minLength
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Atomic'.minLength]", (path ? &lpath_2 : NULL));
@@ -345,7 +345,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may maxLength property
                 // .'$Atomic'.maxLength
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Atomic'.maxLength]", (path ? &lpath_2 : NULL));
@@ -439,7 +439,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may length property
                 // .'$Atomic'.length
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Atomic'.length]", (path ? &lpath_2 : NULL));
@@ -452,7 +452,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may totalDigits property
                 // .'$Atomic'.totalDigits
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Atomic'.totalDigits]", (path ? &lpath_2 : NULL));
@@ -465,7 +465,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may fractionDigits property
                 // .'$Atomic'.fractionDigits
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Atomic'.fractionDigits]", (path ? &lpath_2 : NULL));
@@ -825,7 +825,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may minLength property
             // .'$Array'.minLength
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Array'.minLength]", (path ? &lpath_5 : NULL));
@@ -838,7 +838,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may maxLength property
             // .'$Array'.maxLength
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$Array'.maxLength]", (path ? &lpath_5 : NULL));

@@ -115,7 +115,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must a property
             must_count += 1;
             // .'$ab'.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$ab'.a]", (path ? &lpath_0 : NULL));
@@ -129,7 +129,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must b property
             must_count += 1;
             // .'$ab'.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$ab'.b]", (path ? &lpath_0 : NULL));
@@ -180,7 +180,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must c property
             must_count += 1;
             // .'$cd'.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$cd'.c]", (path ? &lpath_1 : NULL));
@@ -194,7 +194,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must d property
             must_count += 1;
             // .'$cd'.d
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'$cd'.d]", (path ? &lpath_1 : NULL));
@@ -262,7 +262,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may U32 property
                         // .predefs.U32
-                        res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                        res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$U32\" [.predefs.U32]", (path ? &lpath_3 : NULL));
@@ -343,7 +343,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                     {
                         // handle may U64 property
                         // .predefs.U64
-                        res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                        res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"$U64\" [.predefs.U64]", (path ? &lpath_3 : NULL));
@@ -933,7 +933,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must a property
             must_count += 1;
             // .object.o1.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.object.o1.a]", (path ? &lpath_7 : NULL));
@@ -947,7 +947,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must b property
             must_count += 1;
             // .object.o1.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.object.o1.b]", (path ? &lpath_7 : NULL));
@@ -961,7 +961,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must c property
             must_count += 1;
             // .object.o1.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.object.o1.c]", (path ? &lpath_7 : NULL));
@@ -1013,7 +1013,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may a property
             // .object.o2.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.object.o2.a]", (path ? &lpath_8 : NULL));
@@ -1046,7 +1046,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle 1 re props
             // .object.o3.'/^a/'
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.object.o3.'/^a/']", (path ? &lpath_9 : NULL));
@@ -1112,7 +1112,7 @@ static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *re
         jm_path_t lpath_11 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .object.o5.''
-        res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+        res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
         if (unlikely(! res))
         {
             if (rep) jm_report_add_entry(rep, "not a 0 strict int [.object.o5.'']", (path ? &lpath_11 : NULL));
@@ -1325,7 +1325,7 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle may o2 property
             // .or.o2
             // .or.o2.'|'.0
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.or.o2.'|'.0]", (path ? &lpath_12 : NULL));
@@ -1441,7 +1441,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may cii0 property
                     // .constraints.cii0
-                    res = json_is_integer(pval) && json_integer_value(pval) == 10;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) == 10;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"=10\" [.constraints.cii0]", (path ? &lpath_14 : NULL));
@@ -1490,7 +1490,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                         {
                             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, (path ? &lpath_14 : NULL), NULL };
                             // .constraints.cia0.'@'.0
-                            res = json_is_integer(arr_0_item) && json_integer_value(arr_0_item) >= 0;
+                            res = json_is_integer(arr_0_item) && jm_json_integer_value(arr_0_item) >= 0;
                             if (unlikely(! res))
                             {
                                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.constraints.cia0.'@'.0]", ((path ? &lpath_14 : NULL) ? &arr_0_lpath : NULL));
@@ -1522,7 +1522,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may cni0 property
                     // .constraints.cni0
-                    res = json_is_integer(pval) && json_integer_value(pval) == 42;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) == 42;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"=42\" [.constraints.cni0]", (path ? &lpath_14 : NULL));
@@ -1594,7 +1594,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_integer(pval);
                     if (likely(res))
                     {
-                        int64_t ival_3 = json_integer_value(pval);
+                        int64_t ival_3 = jm_json_integer_value(pval);
                         res = ival_3 != 10 && ival_3 <= 12 && ival_3 >= 8;
                         if (unlikely(! res))
                         {
@@ -1652,7 +1652,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                         {
                             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, (path ? &lpath_14 : NULL), NULL };
                             // .constraints.cia1.'@'.0
-                            res = json_is_integer(arr_1_item) && json_integer_value(arr_1_item) >= 0;
+                            res = json_is_integer(arr_1_item) && jm_json_integer_value(arr_1_item) >= 0;
                             if (unlikely(! res))
                             {
                                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.constraints.cia1.'@'.0]", ((path ? &lpath_14 : NULL) ? &arr_1_lpath : NULL));
@@ -1707,10 +1707,10 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     // handle may cni1 property
                     // .constraints.cni1
                     // .constraints.cni1.'@'
-                    res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
                     if (likely(res))
                     {
-                        int64_t ival_7 = json_integer_value(pval);
+                        int64_t ival_7 = jm_json_integer_value(pval);
                         double fval_4 = jm_json_number_value(pval);
                         res = fval_4 != 42.0 && ival_7 <= 99;
                         if (unlikely(! res))
@@ -1769,7 +1769,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_integer(pval);
                     if (likely(res))
                     {
-                        int64_t ival_8 = json_integer_value(pval);
+                        int64_t ival_8 = jm_json_integer_value(pval);
                         res = ival_8 <= 9 && ival_8 >= 8;
                         if (unlikely(! res))
                         {
@@ -1853,7 +1853,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                         {
                             jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_14 : NULL), NULL };
                             // .constraints.cia2.'@'.0
-                            res = json_is_integer(arr_2_item) && json_integer_value(arr_2_item) >= 0;
+                            res = json_is_integer(arr_2_item) && jm_json_integer_value(arr_2_item) >= 0;
                             if (unlikely(! res))
                             {
                                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.constraints.cia2.'@'.0]", ((path ? &lpath_14 : NULL) ? &arr_2_lpath : NULL));
@@ -2036,7 +2036,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may cni2 property
                     // .constraints.cni2
-                    res = json_is_integer(pval) && json_integer_value(pval) == 42;
+                    res = json_is_integer(pval) && jm_json_integer_value(pval) == 42;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"=42\" [.constraints.cni2]", (path ? &lpath_14 : NULL));
@@ -2169,7 +2169,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may b3 property
                 // .bool.b3
-                res = json_is_boolean(pval) && json_boolean_value(pval) == true;
+                res = json_is_boolean(pval) && jm_json_boolean_value(pval) == true;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"=true\" [.bool.b3]", (path ? &lpath_15 : NULL));
@@ -2182,7 +2182,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may b4 property
                 // .bool.b4
-                res = json_is_boolean(pval) && json_boolean_value(pval) == false;
+                res = json_is_boolean(pval) && jm_json_boolean_value(pval) == false;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"=false\" [.bool.b4]", (path ? &lpath_15 : NULL));
@@ -2195,7 +2195,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may b5 property
                 // .bool.b5
-                res = jm_json_is_scalar(pval) && json_is_boolean(pval) && jm_search_cst(&(jm_constant_t) { cst_is_bool, { .b = json_boolean_value(pval) } }, _jm_cst_0, 2);
+                res = jm_json_is_scalar(pval) && json_is_boolean(pval) && jm_search_cst(&(jm_constant_t) { cst_is_bool, { .b = jm_json_boolean_value(pval) } }, _jm_cst_0, 2);
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "value not in enum [.bool.b5.'|']", (path ? &lpath_15 : NULL));
@@ -2232,7 +2232,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may i0 property
                 // .int.i0
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 0 strict int [.int.i0]", (path ? &lpath_16 : NULL));
@@ -2245,7 +2245,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may i1 property
                 // .int.i1
-                res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 1 strict int [.int.i1]", (path ? &lpath_16 : NULL));
@@ -2326,7 +2326,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may i7 property
                 // .int.i7
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$U32\" [.int.i7]", (path ? &lpath_16 : NULL));
@@ -2339,7 +2339,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may i8 property
                 // .int.i8
-                res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"$U64\" [.int.i8]", (path ? &lpath_16 : NULL));
@@ -2352,7 +2352,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may i9 property
                 // .int.i9
-                res = json_is_integer(pval) && json_integer_value(pval) == 42;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) == 42;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"=42\" [.int.i9]", (path ? &lpath_16 : NULL));
@@ -2365,7 +2365,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may ia property
                 // .int.ia
-                res = json_is_integer(pval) && json_integer_value(pval) == -42;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) == -42;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"=-42\" [.int.ia]", (path ? &lpath_16 : NULL));
@@ -2501,7 +2501,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_18 : NULL), NULL };
                     // .array.a0.0
-                    res = json_is_integer(arr_3_item) && json_integer_value(arr_3_item) >= 0;
+                    res = json_is_integer(arr_3_item) && jm_json_integer_value(arr_3_item) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.array.a0.0]", ((path ? &lpath_18 : NULL) ? &arr_3_lpath : NULL));
@@ -2664,7 +2664,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     jm_path_t arr_7_lpath = (jm_path_t) { NULL, arr_7_idx, (path ? &lpath_19 : NULL), NULL };
                     // .tuple.t1.'@'.0
-                    res = json_is_integer(arr_7_item) && json_integer_value(arr_7_item) >= 0;
+                    res = json_is_integer(arr_7_item) && jm_json_integer_value(arr_7_item) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.tuple.t1.'@'.0]", ((path ? &lpath_19 : NULL) ? &arr_7_lpath : NULL));
@@ -2701,12 +2701,12 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 jm_path_t lpath_20 = (jm_path_t) { NULL, 0, (path ? &lpath_19 : NULL), NULL };
                 // .tuple.t2.0
-                res = json_is_integer(jm_json_array_get(pval, 0)) && json_integer_value(jm_json_array_get(pval, 0)) >= 0;
+                res = json_is_integer(jm_json_array_get(pval, 0)) && jm_json_integer_value(jm_json_array_get(pval, 0)) >= 0;
                 if (likely(res))
                 {
                     lpath_20 = (jm_path_t) { NULL, 1, (path ? &lpath_19 : NULL), NULL };
                     // .tuple.t2.1
-                    res = json_is_integer(jm_json_array_get(pval, 1)) && json_integer_value(jm_json_array_get(pval, 1)) >= 0;
+                    res = json_is_integer(jm_json_array_get(pval, 1)) && jm_json_integer_value(jm_json_array_get(pval, 1)) >= 0;
                     if (unlikely(! res))
                     {
                         if (rep) jm_report_add_entry(rep, "not a 0 strict int [.tuple.t2.1]", ((path ? &lpath_19 : NULL) ? &lpath_20 : NULL));
@@ -2739,7 +2739,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     lpath_21 = (jm_path_t) { NULL, 1, (path ? &lpath_19 : NULL), NULL };
                     // .tuple.t3.1
-                    res = json_is_integer(jm_json_array_get(pval, 1)) && json_integer_value(jm_json_array_get(pval, 1)) >= 0;
+                    res = json_is_integer(jm_json_array_get(pval, 1)) && jm_json_integer_value(jm_json_array_get(pval, 1)) >= 0;
                     if (likely(res))
                     {
                         lpath_21 = (jm_path_t) { NULL, 2, (path ? &lpath_19 : NULL), NULL };
@@ -2794,7 +2794,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         lpath_22 = (jm_path_t) { NULL, idx_0, (path ? &lpath_19 : NULL), NULL };
                         // .tuple.t4.'@'.1
-                        res = json_is_integer(jm_json_array_get(pval, idx_0)) && json_integer_value(jm_json_array_get(pval, idx_0)) >= 0;
+                        res = json_is_integer(jm_json_array_get(pval, idx_0)) && jm_json_integer_value(jm_json_array_get(pval, idx_0)) >= 0;
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "not a 0 strict int [.tuple.t4.'@'.1]", ((path ? &lpath_19 : NULL) ? &lpath_22 : NULL));
@@ -2865,7 +2865,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may e0 property
             // .enum.e0
-            res = jm_json_is_scalar(pval) && json_is_boolean(pval) && jm_search_cst(&(jm_constant_t) { cst_is_bool, { .b = json_boolean_value(pval) } }, _jm_cst_2, 2);
+            res = jm_json_is_scalar(pval) && json_is_boolean(pval) && jm_search_cst(&(jm_constant_t) { cst_is_bool, { .b = jm_json_boolean_value(pval) } }, _jm_cst_2, 2);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "value not in enum [.enum.e0.'|']", (path ? &lpath_23 : NULL));
@@ -2878,7 +2878,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may e1 property
             // .enum.e1
-            res = jm_json_is_scalar(pval) && json_is_integer(pval) && jm_search_cst(&(jm_constant_t) { cst_is_integer, { .i = json_integer_value(pval) } }, _jm_cst_3, 3);
+            res = jm_json_is_scalar(pval) && json_is_integer(pval) && jm_search_cst(&(jm_constant_t) { cst_is_integer, { .i = jm_json_integer_value(pval) } }, _jm_cst_3, 3);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "value not in enum [.enum.e1.'|']", (path ? &lpath_23 : NULL));
@@ -3013,7 +3013,7 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
                 if (rep) jm_report_add_entry(rep, "not a -1 strict int [.xor.x2.'^'.0]", (path ? &lpath_24 : NULL));
             }
             // .xor.x2.'^'.1
-            xr_1 = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            xr_1 = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (likely(xr_1))
                 xc_1 += 1;
             else
@@ -3039,7 +3039,7 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
             // .xor.x3
             // not-case xor list
             // .xor.x3.'^'.1
-            bool is_0 = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            bool is_0 = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! is_0))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.xor.x3.'^'.1]", (path ? &lpath_24 : NULL));
@@ -3083,7 +3083,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m0.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m0.a]", (path ? &lpath_26 : NULL));
@@ -3096,7 +3096,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may b property
             // .merge.m0.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m0.b]", (path ? &lpath_26 : NULL));
@@ -3142,7 +3142,7 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m1.'|'.1.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m1.'|'.1.a]", (path ? &lpath_27 : NULL));
@@ -3156,7 +3156,7 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must c property
             must_count += 1;
             // .merge.m1.'|'.1.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m1.'|'.1.c]", (path ? &lpath_27 : NULL));
@@ -3206,7 +3206,7 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m1.'|'.0.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m1.'|'.0.a]", (path ? &lpath_28 : NULL));
@@ -3220,7 +3220,7 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must b property
             must_count += 1;
             // .merge.m1.'|'.0.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m1.'|'.0.b]", (path ? &lpath_28 : NULL));
@@ -3270,7 +3270,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m2.'|'.1.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m2.'|'.1.a]", (path ? &lpath_29 : NULL));
@@ -3284,7 +3284,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must c property
             must_count += 1;
             // .merge.m2.'|'.1.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m2.'|'.1.c]", (path ? &lpath_29 : NULL));
@@ -3334,7 +3334,7 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m2.'|'.0.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m2.'|'.0.a]", (path ? &lpath_30 : NULL));
@@ -3348,7 +3348,7 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must b property
             must_count += 1;
             // .merge.m2.'|'.0.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m2.'|'.0.b]", (path ? &lpath_30 : NULL));
@@ -3398,7 +3398,7 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must b property
             must_count += 1;
             // .merge.m3.'|'.3.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.3.b]", (path ? &lpath_31 : NULL));
@@ -3412,7 +3412,7 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must d property
             must_count += 1;
             // .merge.m3.'|'.3.d
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.3.d]", (path ? &lpath_31 : NULL));
@@ -3462,7 +3462,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must b property
             must_count += 1;
             // .merge.m3.'|'.2.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.2.b]", (path ? &lpath_32 : NULL));
@@ -3476,7 +3476,7 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must c property
             must_count += 1;
             // .merge.m3.'|'.2.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.2.c]", (path ? &lpath_32 : NULL));
@@ -3526,7 +3526,7 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m3.'|'.1.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.1.a]", (path ? &lpath_33 : NULL));
@@ -3540,7 +3540,7 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must d property
             must_count += 1;
             // .merge.m3.'|'.1.d
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.1.d]", (path ? &lpath_33 : NULL));
@@ -3590,7 +3590,7 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m3.'|'.0.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.0.a]", (path ? &lpath_34 : NULL));
@@ -3604,7 +3604,7 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must c property
             must_count += 1;
             // .merge.m3.'|'.0.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.0.c]", (path ? &lpath_34 : NULL));
@@ -3654,7 +3654,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must a property
             must_count += 1;
             // .merge.m4.a
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.a]", (path ? &lpath_35 : NULL));
@@ -3668,7 +3668,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must b property
             must_count += 1;
             // .merge.m4.b
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.b]", (path ? &lpath_35 : NULL));
@@ -3682,7 +3682,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must c property
             must_count += 1;
             // .merge.m4.c
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.c]", (path ? &lpath_35 : NULL));
@@ -3696,7 +3696,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must d property
             must_count += 1;
             // .merge.m4.d
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.d]", (path ? &lpath_35 : NULL));

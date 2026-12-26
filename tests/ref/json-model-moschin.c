@@ -1238,7 +1238,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle may .mo property
             // .'$Model#Element'.'|'.0.'.mo'
             // .'$Model#Element'.'|'.0.'.mo'.'|'.0
-            res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$Model#Element'.'|'.0.'.mo'.'|'.0]", (path ? &lpath_5 : NULL));
@@ -3527,7 +3527,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
                 // handle may .mo property
                 // .'$Model#Root'.'|'.0.'.mo'
                 // .'$Model#Root'.'|'.0.'.mo'.'|'.0
-                res = json_is_integer(pval) && json_integer_value(pval) >= 1;
+                res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
                 if (unlikely(! res))
                 {
                     if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$Model#Root'.'|'.0.'.mo'.'|'.0]", (path ? &lpath_21 : NULL));
