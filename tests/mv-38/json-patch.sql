@@ -75,7 +75,7 @@ BEGIN
             compats_0 = compats_0 & 0x20;
             must_5_0 := must_5_0 + 1;
           ELSE
-            -- unexpected value
+            -- unexpected const value
             res := FALSE;
           END IF;
         ELSE

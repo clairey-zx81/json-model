@@ -69,7 +69,7 @@ BEGIN
           ELSEIF tpval_0 = 'D' THEN
             compats_0 = compats_0 & 0x4;
           ELSE
-            -- unexpected value
+            -- unexpected const value
             res := FALSE;
           END IF;
         ELSE

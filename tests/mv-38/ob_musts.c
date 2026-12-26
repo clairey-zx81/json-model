@@ -38,28 +38,28 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             else if (unlikely(jm_str_eq_2(prop_0, 0x00000077)))
             {
                 // .'|'.*.w
-                res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 1;
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 compats_0 &= 0x3;
                 must_1_0 += 1;
             }
             else if (unlikely(jm_str_eq_2(prop_0, 0x0000007a)))
             {
                 // .'|'.*.z
-                res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 1;
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 compats_0 &= 0x5;
                 must_2_0 += 1;
             }
             else if (unlikely(jm_str_eq_2(prop_0, 0x0000006b)))
             {
                 // .'|'.*.k
-                res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 1;
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 compats_0 &= 0x6;
                 must_2_0 += 1;
             }
             else if (jm_str_eq_2(prop_0, 0x00000075))
             {
                 // .'|'.*.u
-                res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 1;
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 compats_0 &= 0x4;
                 must_2_0 += 1;
             }
@@ -87,7 +87,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     else if (jm_str_eq_2(tpval_0, 0x00000044))
                         compats_0 &= 0x4;
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false;
                 }
                 else

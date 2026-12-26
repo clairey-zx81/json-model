@@ -812,15 +812,16 @@ class CodeGenerator:
 
         body: Block = gen.mif_stmt(conds, gen.lcom("closed") + gen.bool_var(res, gen.const(False)))
 
-        # exit body if no compatible or not res
-        body += (
-            gen.if_stmt(                                                 # if
+        # exit property loop if no compatible
+        if compats in needed:
+            body += gen.if_stmt(                                         # if
                 gen.num_cmp(compats, "=", gen.const(0), hexa=True),      #   compats == 0
                 gen.bool_var(res, gen.const(False)),                     # then res = F
                 likely=False,
-            ) +
-            gen.if_stmt(gen.not_op(res), gen.brk(), likely=False)        # if !res break
-        )
+            )
+
+        # or not res
+        body += gen.if_stmt(gen.not_op(res), gen.brk(), likely=False)        # if !res break
 
         # code declarations for an object
         code: Block = (
@@ -840,17 +841,33 @@ class CodeGenerator:
 
         # check musts after loop
         muchecks: list[BoolExpr] = []
-        for i in range(ncases):
-            if must_cases[i]:
-                mvar = cases[i]
-                if musts in needed:
-                    mval = gen.paren(gen.iadd(gen.get_value(musts, int), gen.get_value(mvar, int)))
-                else:
-                    mval = gen.get_value(mvar, int)
-                muchecks.append(
-                    gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True),
-                               gen.num_cmp(mval, "=", gen.const(must_cases[i])))
-                )
+        if (musts in needed and
+                must_cases[0] != 0 and
+                all(must_cases[i] == must_cases[0] for i in range(1, ncases)) and
+                not any(cases[i] in needed for i in range(ncases))):
+            # fast all-shared case
+            mexpr = gen.num_cmp(gen.get_value(musts, int), "=", gen.const(must_cases[0]))
+            if compats in needed:
+                muchecks.append(gen.and_op(gen.num_cmp(compats, "!=", gen.const(0), hexa=True), mexpr))
+            else:
+                muchecks.append(mexpr)
+        else:
+            # check for each case, could probably be optimized further
+            for i in range(ncases):
+                if must_cases[i]:
+                    mvar = cases[i]
+                    if musts in needed:
+                        if mvar in needed:
+                            mval = gen.paren(gen.iadd(gen.get_value(musts, int), gen.get_value(mvar, int)))
+                        else:
+                            mval = gen.get_value(musts, int)
+                    else:
+                        mval = gen.get_value(mvar, int)
+                    mexpr = gen.num_cmp(mval, "=", gen.const(must_cases[i]))
+                    if compats in needed:
+                        muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True), mexpr))
+                    else:
+                        muchecks.append(mexpr)
         if muchecks:
             code += gen.if_stmt(res, gen.lcom("must checks") + gen.bool_var(res, gen.or_op(*muchecks)))
 

@@ -97,7 +97,7 @@ public class ob_musts extends ModelChecker
                         else if (tpval_0.compareTo("D") == 0)
                             compats_0 &= 0x4;
                         else
-                            // unexpected value
+                            // unexpected const value
                             res = false;
                     }
                     else

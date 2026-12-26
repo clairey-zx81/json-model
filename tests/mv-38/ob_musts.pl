@@ -96,7 +96,7 @@ sub json_model_1($$$)
                     }
                     else
                     {
-                        # unexpected value
+                        # unexpected const value
                         $res = 0;
                     }
                 }

@@ -80,7 +80,7 @@ public class disc_inline extends ModelChecker
                             must_2_0 += 1;
                         }
                         else
-                            // unexpected value
+                            // unexpected const value
                             res = false;
                     }
                     else
@@ -165,7 +165,7 @@ public class disc_inline extends ModelChecker
                             must_2_1 += 1;
                         }
                         else
-                            // unexpected value
+                            // unexpected const value
                             res = false;
                     }
                     else

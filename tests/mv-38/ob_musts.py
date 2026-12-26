@@ -77,7 +77,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     elif tpval_0 == "D":
                         compats_0 &= 0x4
                     else:
-                        # unexpected value
+                        # unexpected const value
                         res = False
                 else:
                     # unexpected value type

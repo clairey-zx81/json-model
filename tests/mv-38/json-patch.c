@@ -95,7 +95,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         must_5_0 += 1;
                     }
                     else
-                        // unexpected value
+                        // unexpected const value
                         res = false;
                 }
                 else

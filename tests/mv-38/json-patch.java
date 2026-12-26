@@ -102,7 +102,7 @@ public class json_patch extends ModelChecker
                             must_5_0 += 1;
                         }
                         else
-                            // unexpected value
+                            // unexpected const value
                             res = false;
                     }
                     else
