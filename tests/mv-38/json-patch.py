@@ -95,7 +95,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (compats_0 & 0x1) != 0 and (shared_must_0 + must_0_0) == 3 or (compats_0 & 0x2) != 0 and (shared_must_0 + must_1_0) == 2 or (compats_0 & 0x4) != 0 and (shared_must_0 + must_2_0) == 3 or (compats_0 & 0x8) != 0 and (shared_must_0 + must_3_0) == 3 or (compats_0 & 0x10) != 0 and (shared_must_0 + must_4_0) == 3 or (compats_0 & 0x20) != 0 and (shared_must_0 + must_5_0) == 3
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2 or (compats_0 & 0x10) != 0 and must_4_0 == 2 or (compats_0 & 0x20) != 0 and must_5_0 == 2)
     else:
         res = False
     return res

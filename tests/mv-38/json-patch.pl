@@ -117,7 +117,7 @@ sub json_model_2($$$)
             $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = ($compats_0 & 0x1) && ($shared_must_0 + $must_0_0) == 3 || ($compats_0 & 0x2) && ($shared_must_0 + $must_1_0) == 2 || ($compats_0 & 0x4) && ($shared_must_0 + $must_2_0) == 3 || ($compats_0 & 0x8) && ($shared_must_0 + $must_3_0) == 3 || ($compats_0 & 0x10) && ($shared_must_0 + $must_4_0) == 3 || ($compats_0 & 0x20) && ($shared_must_0 + $must_5_0) == 3 if $res;
+        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 2 || ($compats_0 & 0x8) && $must_3_0 == 2 || ($compats_0 & 0x10) && $must_4_0 == 2 || ($compats_0 & 0x20) && $must_5_0 == 2) if $res;
         # must checks
     }
     else

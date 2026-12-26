@@ -52,7 +52,7 @@ function json_model_1(val, path, rep)
         }
         if (res)
             // must checks
-            res = (shared_must_0 + must_0_0) == 2 || (shared_must_0 + must_1_0) == 2
+            res = shared_must_0 == 1 && (must_0_0 == 1 || must_1_0 == 1)
     }
     else
         res = false
