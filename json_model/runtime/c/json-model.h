@@ -69,7 +69,7 @@ typedef struct {
 
 #if defined(JMC_JANSSON_OPTIMIZE)
 
-// assume already checked type, okay with jmc generated code
+// assume already checked type, must be okay with jmc generated code
 #define jm_json_string_value(j) (((json_string_t *) j)->value)
 #define jm_json_string_length(j) (((json_string_t *) j)->length)
 
@@ -89,6 +89,7 @@ typedef struct {
     for (i = 0; i < size && (v = table[i]); i ++)
 
 #define jm_json_object_size(j) (((json_object_t *) j)->hashtable.size)
+#define jm_json_boolean_value(j) (j->type == JSON_TRUE)
 
 #else  // default to use (slow) functions
 
@@ -104,6 +105,7 @@ typedef struct {
 #define jm_json_array_foreach(j, i, v) json_array_foreach(j, i, v)
 
 #define jm_json_object_size(j) json_object_size(j)
+#define jm_json_boolean_value(j) json_boolean_value(j)
 
 #endif  // JMC_JANSSON_OPTIMIZE
 
