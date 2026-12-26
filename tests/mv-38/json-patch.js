@@ -21,74 +21,74 @@ function json_model_2(val, path, rep)
     {
         // .'$Operation'.'|'
         res = true
-        let compats = 63
-        let shared_must = 0
-        let must_0 = 0
-        let must_1 = 0
-        let must_2 = 0
-        let must_3 = 0
-        let must_4 = 0
-        let must_5 = 0
-        for (const [prop, pval] of Object.entries(val))
+        let compats_0 = 63
+        let shared_must_0 = 0
+        let must_0_0 = 0
+        let must_1_0 = 0
+        let must_2_0 = 0
+        let must_3_0 = 0
+        let must_4_0 = 0
+        let must_5_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop == "path")
+            if (prop_0 == "path")
             {
                 // .'$Operation'.'|'.*.path
-                res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-                shared_must += 1
+                res = typeof pval_0 == 'string' && jm_is_jsonpt(pval_0, null, null)
+                shared_must_0 += 1
             }
-            else if (prop == "value")
+            else if (prop_0 == "value")
             {
                 // .'$Operation'.'|'.*.value
                 res = true
-                compats &= 0x25
-                must_0 += 1
-                must_2 += 1
-                must_5 += 1
+                compats_0 &= 0x25
+                must_0_0 += 1
+                must_2_0 += 1
+                must_5_0 += 1
             }
-            else if (prop == "from")
+            else if (prop_0 == "from")
             {
                 // .'$Operation'.'|'.*.from
-                res = typeof pval == 'string' && jm_is_jsonpt(pval, null, null)
-                compats &= 0x18
-                must_3 += 1
-                must_4 += 1
+                res = typeof pval_0 == 'string' && jm_is_jsonpt(pval_0, null, null)
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
             }
-            else if (prop == "op")
+            else if (prop_0 == "op")
             {
                 // .'$Operation'.'|'.*.op
-                if (typeof pval == 'string')
+                if (typeof pval_0 == 'string')
                 {
-                    let tpval = pval
-                    if (tpval == "add")
+                    let tpval_0 = pval_0
+                    if (tpval_0 == "add")
                     {
-                        compats &= 0x1
-                        must_0 += 1
+                        compats_0 &= 0x1
+                        must_0_0 += 1
                     }
-                    else if (tpval == "remove")
+                    else if (tpval_0 == "remove")
                     {
-                        compats &= 0x2
-                        must_1 += 1
+                        compats_0 &= 0x2
+                        must_1_0 += 1
                     }
-                    else if (tpval == "replace")
+                    else if (tpval_0 == "replace")
                     {
-                        compats &= 0x4
-                        must_2 += 1
+                        compats_0 &= 0x4
+                        must_2_0 += 1
                     }
-                    else if (tpval == "move")
+                    else if (tpval_0 == "move")
                     {
-                        compats &= 0x8
-                        must_3 += 1
+                        compats_0 &= 0x8
+                        must_3_0 += 1
                     }
-                    else if (tpval == "copy")
+                    else if (tpval_0 == "copy")
                     {
-                        compats &= 0x10
-                        must_4 += 1
+                        compats_0 &= 0x10
+                        must_4_0 += 1
                     }
-                    else if (tpval == "test")
+                    else if (tpval_0 == "test")
                     {
-                        compats &= 0x20
-                        must_5 += 1
+                        compats_0 &= 0x20
+                        must_5_0 += 1
                     }
                     else
                         // unexpected value
@@ -101,14 +101,14 @@ function json_model_2(val, path, rep)
             else
                 // closed
                 res = false
-            if (compats == 0x0)
+            if (compats_0 == 0x0)
                 res = false
             if (! res)
                 break
         }
         if (res)
             // must checks
-            res = (compats & 0x1) != 0 && (shared_must + must_0) == 3 || (compats & 0x2) != 0 && (shared_must + must_1) == 2 || (compats & 0x4) != 0 && (shared_must + must_2) == 3 || (compats & 0x8) != 0 && (shared_must + must_3) == 3 || (compats & 0x10) != 0 && (shared_must + must_4) == 3 || (compats & 0x20) != 0 && (shared_must + must_5) == 3
+            res = (compats_0 & 0x1) != 0 && (shared_must_0 + must_0_0) == 3 || (compats_0 & 0x2) != 0 && (shared_must_0 + must_1_0) == 2 || (compats_0 & 0x4) != 0 && (shared_must_0 + must_2_0) == 3 || (compats_0 & 0x8) != 0 && (shared_must_0 + must_3_0) == 3 || (compats_0 & 0x10) != 0 && (shared_must_0 + must_4_0) == 3 || (compats_0 & 0x20) != 0 && (shared_must_0 + must_5_0) == 3
     }
     else
         res = false

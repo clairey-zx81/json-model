@@ -29,73 +29,73 @@ public class ob_musts extends ModelChecker
         {
             // .'|'
             res = true;
-            long compats = 7;
-            long must_0 = 0;
-            long must_1 = 0;
-            long must_2 = 0;
-            Iterator<String> prop_loop = json.objectIterator(val);
-            while (prop_loop.hasNext())
+            long compats_0 = 7;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            long must_2_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                String prop = prop_loop.next();
-                Object pval = json.objectValue(val, prop);
-                if (prop.compareTo("v") == 0)
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("v") == 0)
                 {
                     // .'|'.*.v
-                    res = json.isString(pval);
-                    compats &= 0x3;
-                    must_0 += 1;
+                    res = json.isString(pval_0);
+                    compats_0 &= 0x3;
+                    must_0_0 += 1;
                 }
-                else if (prop.compareTo("w") == 0)
+                else if (prop_0.compareTo("w") == 0)
                 {
                     // .'|'.*.w
-                    res = json.isInteger(pval) && json.asLong(pval) >= 1;
-                    compats &= 0x3;
-                    must_1 += 1;
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x3;
+                    must_1_0 += 1;
                 }
-                else if (prop.compareTo("z") == 0)
+                else if (prop_0.compareTo("z") == 0)
                 {
                     // .'|'.*.z
-                    res = json.isInteger(pval) && json.asLong(pval) >= 1;
-                    compats &= 0x5;
-                    must_2 += 1;
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x5;
+                    must_2_0 += 1;
                 }
-                else if (prop.compareTo("k") == 0)
+                else if (prop_0.compareTo("k") == 0)
                 {
                     // .'|'.*.k
-                    res = json.isInteger(pval) && json.asLong(pval) >= 1;
-                    compats &= 0x6;
-                    must_2 += 1;
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x6;
+                    must_2_0 += 1;
                 }
-                else if (prop.compareTo("u") == 0)
+                else if (prop_0.compareTo("u") == 0)
                 {
                     // .'|'.*.u
-                    res = json.isInteger(pval) && json.asLong(pval) >= 1;
-                    compats &= 0x4;
-                    must_2 += 1;
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x4;
+                    must_2_0 += 1;
                 }
-                else if (prop.compareTo("t") == 0)
+                else if (prop_0.compareTo("t") == 0)
                 {
                     // .'|'.*.t
-                    if (json.isString(pval))
+                    if (json.isString(pval_0))
                     {
-                        String tpval = json.asString(pval);
-                        if (tpval.compareTo("A") == 0)
+                        String tpval_0 = json.asString(pval_0);
+                        if (tpval_0.compareTo("A") == 0)
                         {
-                            compats &= 0x1;
-                            must_0 += 1;
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
                         }
-                        else if (tpval.compareTo("B") == 0)
+                        else if (tpval_0.compareTo("B") == 0)
                         {
-                            compats &= 0x2;
-                            must_1 += 1;
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
                         }
-                        else if (tpval.compareTo("C") == 0)
+                        else if (tpval_0.compareTo("C") == 0)
                         {
-                            compats &= 0x2;
-                            must_1 += 1;
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
                         }
-                        else if (tpval.compareTo("D") == 0)
-                            compats &= 0x4;
+                        else if (tpval_0.compareTo("D") == 0)
+                            compats_0 &= 0x4;
                         else
                             // unexpected value
                             res = false;
@@ -107,14 +107,14 @@ public class ob_musts extends ModelChecker
                 else
                     // closed
                     res = false;
-                if (compats == 0x0)
+                if (compats_0 == 0x0)
                     res = false;
                 if (! res)
                     break;
             }
             if (res)
                 // must checks
-                res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 3;
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 3;
         }
         else
             res = false;

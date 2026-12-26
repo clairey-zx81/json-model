@@ -20,53 +20,53 @@ function json_model_2(val, path, rep)
     {
         // .'$Int'.'|'
         res = true
-        let compats = 7
-        let must_0 = 0
-        let must_1 = 0
-        let must_2 = 0
-        for (const [prop, pval] of Object.entries(val))
+        let compats_0 = 7
+        let must_0_0 = 0
+        let must_1_0 = 0
+        let must_2_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop == "a")
+            if (prop_0 == "a")
             {
                 // .'$Int'.'|'.*.a
-                res = typeof pval == 'string'
-                compats &= 0x1
-                must_0 += 1
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x1
+                must_0_0 += 1
             }
-            else if (prop == "b")
+            else if (prop_0 == "b")
             {
                 // .'$Int'.'|'.*.b
-                res = typeof pval == 'string'
-                compats &= 0x2
-                must_1 += 1
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x2
+                must_1_0 += 1
             }
-            else if (prop == "c")
+            else if (prop_0 == "c")
             {
                 // .'$Int'.'|'.*.c
-                res = typeof pval == 'string'
-                compats &= 0x4
-                must_2 += 1
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x4
+                must_2_0 += 1
             }
-            else if (prop == "t")
+            else if (prop_0 == "t")
             {
                 // .'$Int'.'|'.*.t
-                if (typeof pval == 'number' && Number.isInteger(pval))
+                if (typeof pval_0 == 'number' && Number.isInteger(pval_0))
                 {
-                    let tpval = pval
-                    if (tpval == 0)
+                    let tpval_0 = pval_0
+                    if (tpval_0 == 0)
                     {
-                        compats &= 0x1
-                        must_0 += 1
+                        compats_0 &= 0x1
+                        must_0_0 += 1
                     }
-                    else if (tpval == 1)
+                    else if (tpval_0 == 1)
                     {
-                        compats &= 0x2
-                        must_1 += 1
+                        compats_0 &= 0x2
+                        must_1_0 += 1
                     }
-                    else if (tpval == 2)
+                    else if (tpval_0 == 2)
                     {
-                        compats &= 0x4
-                        must_2 += 1
+                        compats_0 &= 0x4
+                        must_2_0 += 1
                     }
                     else
                         // unexpected value
@@ -79,14 +79,14 @@ function json_model_2(val, path, rep)
             else
                 // closed
                 res = false
-            if (compats == 0x0)
+            if (compats_0 == 0x0)
                 res = false
             if (! res)
                 break
         }
         if (res)
             // must checks
-            res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 2
+            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2
     }
     else
         res = false
@@ -102,53 +102,53 @@ function json_model_3(val, path, rep)
     {
         // .'$Str'.'|'
         res = true
-        let compats = 7
-        let must_0 = 0
-        let must_1 = 0
-        let must_2 = 0
-        for (const [prop, pval] of Object.entries(val))
+        let compats_1 = 7
+        let must_0_1 = 0
+        let must_1_1 = 0
+        let must_2_1 = 0
+        for (const [prop_1, pval_1] of Object.entries(val))
         {
-            if (prop == "a")
+            if (prop_1 == "a")
             {
                 // .'$Str'.'|'.*.a
-                res = typeof pval == 'string'
-                compats &= 0x1
-                must_0 += 1
+                res = typeof pval_1 == 'string'
+                compats_1 &= 0x1
+                must_0_1 += 1
             }
-            else if (prop == "b")
+            else if (prop_1 == "b")
             {
                 // .'$Str'.'|'.*.b
-                res = typeof pval == 'string'
-                compats &= 0x2
-                must_1 += 1
+                res = typeof pval_1 == 'string'
+                compats_1 &= 0x2
+                must_1_1 += 1
             }
-            else if (prop == "c")
+            else if (prop_1 == "c")
             {
                 // .'$Str'.'|'.*.c
-                res = typeof pval == 'string'
-                compats &= 0x4
-                must_2 += 1
+                res = typeof pval_1 == 'string'
+                compats_1 &= 0x4
+                must_2_1 += 1
             }
-            else if (prop == "t")
+            else if (prop_1 == "t")
             {
                 // .'$Str'.'|'.*.t
-                if (typeof pval == 'string')
+                if (typeof pval_1 == 'string')
                 {
-                    let tpval = pval
-                    if (tpval == "a")
+                    let tpval_1 = pval_1
+                    if (tpval_1 == "a")
                     {
-                        compats &= 0x1
-                        must_0 += 1
+                        compats_1 &= 0x1
+                        must_0_1 += 1
                     }
-                    else if (tpval == "b")
+                    else if (tpval_1 == "b")
                     {
-                        compats &= 0x2
-                        must_1 += 1
+                        compats_1 &= 0x2
+                        must_1_1 += 1
                     }
-                    else if (tpval == "c")
+                    else if (tpval_1 == "c")
                     {
-                        compats &= 0x4
-                        must_2 += 1
+                        compats_1 &= 0x4
+                        must_2_1 += 1
                     }
                     else
                         // unexpected value
@@ -161,14 +161,14 @@ function json_model_3(val, path, rep)
             else
                 // closed
                 res = false
-            if (compats == 0x0)
+            if (compats_1 == 0x0)
                 res = false
             if (! res)
                 break
         }
         if (res)
             // must checks
-            res = (compats & 0x1) != 0 && must_0 == 2 || (compats & 0x2) != 0 && must_1 == 2 || (compats & 0x4) != 0 && must_2 == 2
+            res = (compats_1 & 0x1) != 0 && must_0_1 == 2 || (compats_1 & 0x2) != 0 && must_1_1 == 2 || (compats_1 & 0x4) != 0 && must_2_1 == 2
     }
     else
         res = false

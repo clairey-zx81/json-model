@@ -10,70 +10,70 @@ CREATE OR REPLACE FUNCTION json_model_2(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  compats INT;
-  shared_must INT;
-  must_0 INT;
-  must_1 INT;
-  must_2 INT;
-  must_3 INT;
-  must_4 INT;
-  must_5 INT;
-  prop TEXT;
-  pval JSONB;
-  tpval TEXT;
+  compats_0 INT;
+  shared_must_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  must_2_0 INT;
+  must_3_0 INT;
+  must_4_0 INT;
+  must_5_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
+  tpval_0 TEXT;
 BEGIN
   -- .'$Operation'
   IF JSONB_TYPEOF(val) = 'object' THEN
     -- .'$Operation'.'|'
     res := TRUE;
-    compats := 63;
-    shared_must := 0;
-    must_0 := 0;
-    must_1 := 0;
-    must_2 := 0;
-    must_3 := 0;
-    must_4 := 0;
-    must_5 := 0;
-    FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop = 'path' THEN
+    compats_0 := 63;
+    shared_must_0 := 0;
+    must_0_0 := 0;
+    must_1_0 := 0;
+    must_2_0 := 0;
+    must_3_0 := 0;
+    must_4_0 := 0;
+    must_5_0 := 0;
+    FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_0 = 'path' THEN
         -- .'$Operation'.'|'.*.path
-        res := JSONB_TYPEOF(pval) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL);
-        shared_must := shared_must + 1;
-      ELSEIF prop = 'value' THEN
+        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+        shared_must_0 := shared_must_0 + 1;
+      ELSEIF prop_0 = 'value' THEN
         -- .'$Operation'.'|'.*.value
         res := TRUE;
-        compats = compats & 0x25;
-        must_0 := must_0 + 1;
-        must_2 := must_2 + 1;
-        must_5 := must_5 + 1;
-      ELSEIF prop = 'from' THEN
+        compats_0 = compats_0 & 0x25;
+        must_0_0 := must_0_0 + 1;
+        must_2_0 := must_2_0 + 1;
+        must_5_0 := must_5_0 + 1;
+      ELSEIF prop_0 = 'from' THEN
         -- .'$Operation'.'|'.*.from
-        res := JSONB_TYPEOF(pval) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL);
-        compats = compats & 0x18;
-        must_3 := must_3 + 1;
-        must_4 := must_4 + 1;
-      ELSEIF prop = 'op' THEN
+        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+        compats_0 = compats_0 & 0x18;
+        must_3_0 := must_3_0 + 1;
+        must_4_0 := must_4_0 + 1;
+      ELSEIF prop_0 = 'op' THEN
         -- .'$Operation'.'|'.*.op
-        IF JSONB_TYPEOF(pval) = 'string' THEN
-          tpval := JSON_VALUE(pval, '$' RETURNING TEXT);
-          IF tpval = 'add' THEN
-            compats = compats & 0x1;
-            must_0 := must_0 + 1;
-          ELSEIF tpval = 'remove' THEN
-            compats = compats & 0x2;
-            must_1 := must_1 + 1;
-          ELSEIF tpval = 'replace' THEN
-            compats = compats & 0x4;
-            must_2 := must_2 + 1;
-          ELSEIF tpval = 'move' THEN
-            compats = compats & 0x8;
-            must_3 := must_3 + 1;
-          ELSEIF tpval = 'copy' THEN
-            compats = compats & 0x10;
-            must_4 := must_4 + 1;
-          ELSEIF tpval = 'test' THEN
-            compats = compats & 0x20;
-            must_5 := must_5 + 1;
+        IF JSONB_TYPEOF(pval_0) = 'string' THEN
+          tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
+          IF tpval_0 = 'add' THEN
+            compats_0 = compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF tpval_0 = 'remove' THEN
+            compats_0 = compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSEIF tpval_0 = 'replace' THEN
+            compats_0 = compats_0 & 0x4;
+            must_2_0 := must_2_0 + 1;
+          ELSEIF tpval_0 = 'move' THEN
+            compats_0 = compats_0 & 0x8;
+            must_3_0 := must_3_0 + 1;
+          ELSEIF tpval_0 = 'copy' THEN
+            compats_0 = compats_0 & 0x10;
+            must_4_0 := must_4_0 + 1;
+          ELSEIF tpval_0 = 'test' THEN
+            compats_0 = compats_0 & 0x20;
+            must_5_0 := must_5_0 + 1;
           ELSE
             -- unexpected value
             res := FALSE;
@@ -86,7 +86,7 @@ BEGIN
         -- closed
         res := FALSE;
       END IF;
-      IF compats = 0x0 THEN
+      IF compats_0 = 0x0 THEN
         res := FALSE;
       END IF;
       IF NOT res THEN
@@ -95,7 +95,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := (compats & 0x1) <> 0 AND (shared_must + must_0) = 3 OR (compats & 0x2) <> 0 AND (shared_must + must_1) = 2 OR (compats & 0x4) <> 0 AND (shared_must + must_2) = 3 OR (compats & 0x8) <> 0 AND (shared_must + must_3) = 3 OR (compats & 0x10) <> 0 AND (shared_must + must_4) = 3 OR (compats & 0x20) <> 0 AND (shared_must + must_5) = 3;
+      res := (compats_0 & 0x1) <> 0 AND (shared_must_0 + must_0_0) = 3 OR (compats_0 & 0x2) <> 0 AND (shared_must_0 + must_1_0) = 2 OR (compats_0 & 0x4) <> 0 AND (shared_must_0 + must_2_0) = 3 OR (compats_0 & 0x8) <> 0 AND (shared_must_0 + must_3_0) = 3 OR (compats_0 & 0x10) <> 0 AND (shared_must_0 + must_4_0) = 3 OR (compats_0 & 0x20) <> 0 AND (shared_must_0 + must_5_0) = 3;
     END IF;
   ELSE
     res := FALSE;
