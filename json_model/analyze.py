@@ -763,7 +763,7 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
             const_cases: ConstCases = {}
             for i, mm in enumerate(must_mod):
                 ipath = lpath + [i]
-                if must_mod is None:
+                if mm is None:  # no stuff for this case
                     continue
                 pmu, pmo = mm
                 is_cst, consts = constant_values(pmo, ipath)
