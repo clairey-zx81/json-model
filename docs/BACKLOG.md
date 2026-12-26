@@ -5,6 +5,8 @@
 - [x] iropt: fix stupid bug with global/local variables
 - [x] static: implement or-bag code generation approach
 - [x] static: fix or-bag variable name collisions for python
+- [x] c-runtime: provide faster boolean value extraction
+- [x] c-backend: use faster int and boolean value extraction
 - [ ] static: decide when to enable or-bag
 - [ ] static: sort props by must / may / others
 - [ ] gen: move hexa hint to const

@@ -432,12 +432,12 @@ class CLangJansson(Language):
         if tvar is type(None):
             return "NULL"
         elif tvar is bool:
-            return f"json_boolean_value({var})"
+            return f"{self._jm}json_boolean_value({var})"
         elif tvar is int:
             if loose:
                 return f"jm_json_loose_integer_value({var})"
             else:
-                return f"json_integer_value({var})"
+                return f"{self._jm}json_integer_value({var})"
         elif tvar is float:
             return f"{self._jm}json_real_value({var})"
         elif tvar is Number:  # NOTE this cast from int if necessary
