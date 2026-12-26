@@ -10,6 +10,7 @@
 - [x] c-backend: ensure that int constants have an LL suffix
 - [x] c-backend: clamp ints late just in case
 - [x] static: fix and improve or-bag compats/musts checks
+- [ ] static: separate shared must check in or-bag tail
 - [ ] static: decide when to enable or-bag
 - [ ] static: sort props by must / may / others
 - [ ] gen: move hexa hint to const
