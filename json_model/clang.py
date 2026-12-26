@@ -403,13 +403,17 @@ class CLangJansson(Language):
                     c = INT64_MIN
                 elif c > INT64_MAX:
                     c = INT64_MAX
-            cs = super().const(c)
-            if c > INT32_MAX or c < INT32_MIN:
-                if c == INT64_MIN:  # specials
-                    cs = "INT64_MIN"
-                elif c == INT64_MAX:
-                    cs = "INT64_MAX"
-                else:
+            if c == INT64_MIN:  # special C constants
+                cs = "INT64_MIN"
+            elif c == INT32_MIN:
+                cs = "INT32_MIN"
+            elif c == INT64_MAX:
+                cs = "INT64_MAX"
+            elif c == INT32_MAX:
+                cs = "INT32_MAX"
+            else:
+                cs = super().const(c)
+                if c > INT32_MAX or c < INT32_MIN:
                     cs += "LL"
             return cs
         else:

@@ -1,0 +1,20 @@
+[
+  [ true,  {"t": 1, "a": 2} ],
+  [ true,  {"t": 1, "b": 3} ],
+  [ true,  {"t": 1, "a": 2, "b": 3} ],
+  [ false, {"t": 42} ],
+  [ false, {"a": 18} ],
+  [ false, {"b": 81} ],
+  [ false, {} ],
+  [ false, {"un": "expected"} ],
+  [ false, {"t": 1, "a": 2, "no-such-prop": 42} ],
+  [ false, null ],
+  [ false, true ],
+  [ false, false ],
+  [ false, -42 ],
+  [ false, 3.1415927 ],
+  [ false, "" ],
+  [ false, "unexpected" ],
+  [ false, [] ],
+  [ false, [1, "expected"] ]
+]
