@@ -1,0 +1,49 @@
+{
+  "description": "or-bag with compatibility not needed",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "a": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t",
+        "a"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "a": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t",
+        "b"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

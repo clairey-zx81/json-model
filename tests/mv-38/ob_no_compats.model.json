@@ -1,0 +1,7 @@
+{
+  "#": "or-bag with compatibility not needed",
+  "|": [
+    {"_t": 1, "_a": 1, "?b": 1},
+    {"_t": 1, "?a": 1, "_b": 1}
+  ]
+}
