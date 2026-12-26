@@ -33,6 +33,12 @@ CLANG_RUNTIME_PREDEFS: dict[str, str] = {
     # regex FIXME "$EMAIL",
 }
 
+# constants
+INT32_MAX: int = (1 << 31) - 1
+INT32_MIN: int = -INT32_MAX - 1
+INT64_MAX: int = (1 << 63) - 1
+INT64_MIN: int = -INT64_MAX - 1
+
 #
 # Attempt at optimizing string equality tests with chuncked comparisons,
 # avoiding a function call and a loop. It is unclear whether it is a good idea.
@@ -391,6 +397,21 @@ class CLangJansson(Language):
             return self.json_cst(c)
         elif isinstance(c, str):
             return '"' + c.translate(self._json_esc_table) + '"'
+        elif isinstance(c, int):
+            if self._clamp_ints:  # probably a little late to catch these
+                if c < INT64_MIN:
+                    c = INT64_MIN
+                elif c > INT64_MAX:
+                    c = INT64_MAX
+            cs = super().const(c)
+            if c > INT32_MAX or c < INT32_MIN:
+                if c == INT64_MIN:  # specials
+                    cs = "INT64_MIN"
+                elif c == INT64_MAX:
+                    cs = "INT64_MAX"
+                else:
+                    cs += "LL"
+            return cs
         else:
             return super().const(c)
 
