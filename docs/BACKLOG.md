@@ -7,6 +7,8 @@
 - [x] static: fix or-bag variable name collisions for python
 - [x] c-runtime: provide faster boolean value extraction
 - [x] c-backend: use faster int and boolean value extraction
+- [x] c-backend: ensure that int constants have an LL suffix
+- [x] c-backend: clamp ints late just in case
 - [ ] static: decide when to enable or-bag
 - [ ] static: sort props by must / may / others
 - [ ] gen: move hexa hint to const

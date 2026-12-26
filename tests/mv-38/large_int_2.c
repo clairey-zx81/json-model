@@ -19,8 +19,8 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_integer(val);
     if (likely(res))
     {
-        int64_t ival_0 = json_integer_value(val);
-        res = ival_0 <= 9223372036854775807 && ival_0 >= -9223372036854775808;
+        int64_t ival_0 = jm_json_integer_value(val);
+        res = ival_0 <= INT64_MAX && ival_0 >= INT64_MIN;
     }
     return res;
 }
