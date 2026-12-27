@@ -297,13 +297,13 @@ EXPECT: dict[str, int] = {
     "jsts-files-validation": 69,
     "jsts-files-annotation": 7,
     # tests json models of json schema versions
-    "draft-3:jsts": 179,
-    "draft-4:jsts": 194,
-    "draft-6:jsts": 263,
-    "draft-7:jsts": 304,
-    "draft-2019:jsts": 417,
-    "draft-2020:jsts": 431,
-    "draft-9999:jsts": 421,  # next
+    "draft-3:jsts": 190,
+    "draft-4:jsts": 213,
+    "draft-6:jsts": 286,
+    "draft-7:jsts": 327,
+    "draft-2019:jsts": 448,
+    "draft-2020:jsts": 464,
+    "draft-9999:jsts": 452,  # next
 }
 
 #
