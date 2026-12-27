@@ -337,6 +337,8 @@ DIR_WITH_EXTENSIONS: set[str] = { "mv-29", "mv-2a", "mv-35" }
 # LOCAL FIXTURES
 #
 # test sub directories
+N_MODEL_DIRS = 59
+
 MODEL_DIRS_PATH: list[pathlib.Path] = [
     pathlib.Path("./ref")
 ] + sorted(pathlib.Path(".").glob("mv-*"))
@@ -353,6 +355,9 @@ MODEL_FILES_PATH: list[pathlib.Path] = reduce(
 )
 
 MODEL_NAMES: list[str] = [ str(p)[:-len(MODEL_JSON)] for p in MODEL_FILES_PATH ]
+
+def test_directories():
+    assert len(MODEL_DIRS) == N_MODEL_DIRS
 
 @pytest.fixture(params=MODEL_DIRS)
 def directory(request):
