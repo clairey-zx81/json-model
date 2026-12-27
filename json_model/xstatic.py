@@ -709,7 +709,9 @@ class CodeGenerator:
         gen = self._lang
 
         # XXX
+        open_model = None
         if open_models:
+            open_model = open_models[list(open_models)[0]]
             log.warning(f"or-bag open models WIP")
             return None
 
@@ -728,11 +730,11 @@ class CodeGenerator:
         value_dependent_shared_must: bool = False                  # avoid special case
 
         # compute a bitfield max from indices
-        def mask(indexes: list[int]) -> int:
-            return sum(1 << i for i in indexes)
+        def mask(indices: set[int]) -> int:
+            return sum(1 << i for i in indices)
 
         # generate code to update compatibility and must count for some indices
-        def update_compats_musts(icompat: list[int], imust: list[intr]) -> Block:
+        def update_compats_musts(icompat: set[int], imust: set[int]) -> Block:
             code: Block = []
             if len(icompat) != ncases:
                 needed.add(compats)
@@ -762,7 +764,7 @@ class CodeGenerator:
                 False
             )
 
-        # order?
+        # TODO order? must, then length, then alpha?
         for prop, (pmodel, pcompat, pmust) in pmodels.items():
             cond_idx += 1
             # TODO vpath

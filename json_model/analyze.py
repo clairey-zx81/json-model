@@ -632,13 +632,15 @@ def distinct_prop_objects(jm, models: ModelArray) -> list[str|None]:
     return distinct_prop
 
 # prop -> model, compatibles, musts
-type PropModels = dict[str, tuple[JsonModel, list[int], list[int]]]
+type Indices = set[int]
+type PropModels = dict[str, tuple[JsonModel, Indices, Indices]]
 # value -> compatibles, musts
-type ConstCases = dict[str|int, tuple[list[int], list[int]]]
+type ConstCases = dict[str|int, tuple[Indices, Indices]]
 # prop -> type, { value -> compatibles, musts }
 type PropConsts = dict[str, tuple[type, ConstCases]]
 # prop -> model, compatibles
-type MiscModels = dict[str, tuple[JsonModel, list[int]]]
+type MiscModels = dict[str, tuple[JsonModel, Indices]]
+# case -> expected musts
 type MustCounts = list[int]
 # case -> model
 type OpenModels = dict[int, JsonModel]
@@ -731,7 +733,7 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
     miscs: MiscModels = {}
     for prop, must_mod in pmap.items():
         if prop.startswith("/"):
-            pmodel, found, which = None, False, []
+            pmodel, found, which = None, False, set()
             for i in range(len(must_mod)):
                 if pmap[prop][i] is None:
                     pass
@@ -740,7 +742,7 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
                 elif not model_eq(must_mod[i][1], pmodel):
                     log.debug(f"or-bag incompatible regex prop {prop} at {lpath + [i]}")
                     return None
-                which.append(i)
+                which.add(i)
             assert found
             miscs[prop] = (copy.deepcopy(pmodel), which)
 
@@ -758,12 +760,12 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
         pmodels = [ mm[1] for mm in must_mod if mm is not None ]
         # TODO handle $NONE?
         if all(model_eq(m, pmodels[0]) for m in pmodels[1:]):  # same model?
-            compatibles, musts = [], []
+            compatibles, musts = set(), set()
             for i, mm in enumerate(must_mod):
                 if mm is not None:
-                    compatibles.append(i)
+                    compatibles.add(i)
                     if mm[0]:
-                        musts.append(i)
+                        musts.add(i)
             props_models[name] = (copy.deepcopy(pmodels[0]), compatibles, musts)
         else:  # try for same-type int|str constant values
             const_type: None|type = None
@@ -796,10 +798,10 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
                 for cval in consts:
                     assert isinstance(cval, (int, str)), "int or str constant"
                     if cval not in const_cases:
-                        const_cases[cval] = ([], [])
-                    const_cases[cval][0].append(i)
+                        const_cases[cval] = (set(), set())
+                    const_cases[cval][0].add(i)
                     if pmu:
-                        const_cases[cval][1].append(i)
+                        const_cases[cval][1].add(i)
             if const_type is not None:
                 props_consts[name] = (const_type, const_cases)
             else:
