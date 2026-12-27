@@ -859,6 +859,7 @@ class CodeGenerator:
             # separate shared must
             n_shared_must = len(shared_must_props)
             smexpr = gen.num_cmp(gen.get_value(musts, int), "=", gen.const(n_shared_must))
+            no_must_check: list[int] = []
             # from others
             for i in range(ncases):
                 n_musts_i = must_cases[i] - n_shared_must
@@ -870,6 +871,12 @@ class CodeGenerator:
                         muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True), mexpr))
                     else:
                         muchecks.append(mexpr)
+                else:
+                    # we may still need to check for this case
+                    no_must_check.append(i)
+            if muchecks and no_must_check and needed[compats]:
+                muchecks.insert(0, gen.num_cmp(compats, "&", mask(no_must_check), hexa=True))
+            del no_must_check, n_shared_must
         else:
             # check for each case independently, with guards against var availability
             for i in range(ncases):
