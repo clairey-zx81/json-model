@@ -1874,17 +1874,18 @@ class CodeGenerator:
             return code + self._gen_report(res, f"unexpected type [{smpath}]", vpath)
 
         # discriminant optimization for list of objects, None if fails or disabled
-        tmp: ModelType = {"|": models}
 
-        if dcode := self._is_or_bag(jm, tmp, mpath, res, val, vpath, known):
-            pass
-        elif dcode := self._is_disjunction(jm, tmp, mpath, res, val, vpath, known):
-            pass
-        if dcode:
+        tmp: ModelType = {"|": models}
+        opt_code = (
+            self._is_disjunction(jm, tmp, mpath, res, val, vpath, known) or
+            self._is_or_bag(jm, tmp, mpath, res, val, vpath, known)
+        )
+        if opt_code:
             if need_if:
-                return code + gen.if_stmt(gen.not_op(res), dcode)
+                return code + gen.if_stmt(gen.not_op(res), opt_code)
             else:
-                return code + dcode
+                return code + opt_code
+        del opt_code, tmp
 
         # homogeneous typed list shortcut
         same, expected = all_model_type(models, mpath)
