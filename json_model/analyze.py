@@ -640,12 +640,14 @@ type PropConsts = dict[str, tuple[type, ConstCases]]
 # prop -> model, compatibles
 type MiscModels = dict[str, tuple[JsonModel, list[int]]]
 type MustCounts = list[int]
+# case -> model
+type OpenModels = dict[int, JsonModel]
 
 # prop -> [ (is_must, model) ]
 type _CollectedPropModels = dict[str, list[None|tuple[bool, JsonModel]]]
 
 def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
-        None|tuple[PropModels, PropConsts, MiscModels, MustCounts]:
+        None|tuple[PropModels, PropConsts, MiscModels, MustCounts, OpenModels]:
     """Extract an or-bag object description."""
     # log.debug(f"or-bag on {model}")
     if not isinstance(model, dict) or "|" not in model:
@@ -687,8 +689,8 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
                 pmap[name] = [ None ] * len(models)
             # refs, regs and open
             if prop == "" or prop[0] in "$/":
-                # skip {"": "$NONE"} just in case, but should have been optimized out?
-                if prop == "" and (not isinstance(mod, str) or mod == "$NONE"):
+                # skip {"": "$NONE"} just in case
+                if prop == "" and isinstance(mod, str) and mod == "$NONE":
                     continue
                 # TODO follow reference for constants or list of constants?
                 pmap[name][idx] = (False, pmod)
@@ -705,10 +707,15 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
     # log.debug(f"or-bag pmap={pmap}")
 
     # second pass, build result or give up
-    # no open object support for now
+    open_models: OpenModels = {}
+    # open object support
     if "" in pmap:
-        log.debug(f"or-bag open object at {lpath}")
-        return None
+        open_models = { idx: val[1] for idx, val in enumerate(pmap[""]) if val is not None }
+        del pmap[""]
+        # same models?
+        if not all(model_eq(open_models[i], open_models[0]) for i in range(1, len(open_models))):
+            log.debug(f"or-bag incompatible open objects at {lpath}")
+            return None
 
     # no refs property support for now
     if any(p.startswith("$") for p in pmap):
@@ -801,4 +808,4 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
     # sanity check, all properties are accounted for
     assert len(pmap) == len(props_models) + len(props_consts) + empty_values + len(miscs), "all props"
 
-    return props_models, props_consts, miscs, must_counts
+    return props_models, props_consts, miscs, must_counts, open_models

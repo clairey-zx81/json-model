@@ -704,9 +704,14 @@ class CodeGenerator:
             return None
         log.debug(f"orbag={orbag}")
 
-        pmodels, pconsts, pmiscs, must_cases = orbag
+        pmodels, pconsts, pmiscs, must_cases, open_models = orbag
         smpath = json_path(mpath)
         gen = self._lang
+
+        # XXX
+        if open_models:
+            log.warning(f"or-bag open models WIP")
+            return None
 
         # TODO filter out inefficient cases?
         # compute test density: must = 1, may = 0.5, others = 0.5, also count values
