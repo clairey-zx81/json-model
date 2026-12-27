@@ -874,7 +874,7 @@ class CodeGenerator:
                 else:
                     # we may still need to check for this case
                     no_must_check.append(i)
-            if muchecks and no_must_check and needed[compats]:
+            if muchecks and no_must_check and compats in needed:
                 muchecks.insert(0, gen.num_cmp(compats, "&", mask(no_must_check), hexa=True))
             del no_must_check, n_shared_must
         else:

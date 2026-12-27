@@ -1,0 +1,78 @@
+{
+  "description": "check for must optimizations",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "u": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t",
+        "u"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "u": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t",
+        "v"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

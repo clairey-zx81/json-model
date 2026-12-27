@@ -11,172 +11,212 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
+// object .'$Int'.'|'.0
+function _jm_obj_0(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("t"))
+        return false
+    pval = val["t"]
+    // .'$Int'.'|'.0.t
+    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 0
+    if (! res)
+        return false
+    if (! val.hasOwnProperty("a"))
+        return false
+    pval = val["a"]
+    // .'$Int'.'|'.0.a
+    return typeof pval == 'string'
+}
+
+// object .'$Int'.'|'.1
+function _jm_obj_1(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("t"))
+        return false
+    pval = val["t"]
+    // .'$Int'.'|'.1.t
+    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 1
+    if (! res)
+        return false
+    if (! val.hasOwnProperty("b"))
+        return false
+    pval = val["b"]
+    // .'$Int'.'|'.1.b
+    return typeof pval == 'string'
+}
+
+// object .'$Int'.'|'.2
+function _jm_obj_2(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("t"))
+        return false
+    pval = val["t"]
+    // .'$Int'.'|'.2.t
+    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 2
+    if (! res)
+        return false
+    if (! val.hasOwnProperty("c"))
+        return false
+    pval = val["c"]
+    // .'$Int'.'|'.2.c
+    return typeof pval == 'string'
+}
+
 // check $Int (.'$Int')
 function json_model_2(val, path, rep)
 {
-    let res
     // .'$Int'
-    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
+    if (res)
     {
-        // .'$Int'.'|'
-        res = true
-        let compats_0 = 7
-        let must_0_0 = 0
-        let must_1_0 = 0
-        let must_2_0 = 0
-        for (const [prop_0, pval_0] of Object.entries(val))
+        let tag_0
+        if ((tag_0 = val["t"]) != null)
         {
-            if (prop_0 == "a")
+            let fun_0
+            if (typeof tag_0 == 'number' && Number.isInteger(tag_0))
             {
-                // .'$Int'.'|'.*.a
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x1
-                must_0_0 += 1
-            }
-            else if (prop_0 == "b")
-            {
-                // .'$Int'.'|'.*.b
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x2
-                must_1_0 += 1
-            }
-            else if (prop_0 == "c")
-            {
-                // .'$Int'.'|'.*.c
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x4
-                must_2_0 += 1
-            }
-            else if (prop_0 == "t")
-            {
-                // .'$Int'.'|'.*.t
-                if (typeof pval_0 == 'number' && Number.isInteger(pval_0))
-                {
-                    let tpval_0 = pval_0
-                    if (tpval_0 == 0)
-                    {
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    }
-                    else if (tpval_0 == 1)
-                    {
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    }
-                    else if (tpval_0 == 2)
-                    {
-                        compats_0 &= 0x4
-                        must_2_0 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
+                let vtag_0 = tag_0
+                if (vtag_0 == 0)
+                    fun_0 = _jm_obj_0
+                else if (vtag_0 == 1)
+                    fun_0 = _jm_obj_1
+                else if (vtag_0 == 2)
+                    fun_0 = _jm_obj_2
                 else
-                    // unexpected value type
-                    res = false
+                    fun_0 = undefined
             }
             else
-                // closed
-                res = false
-            if (compats_0 == 0x0)
-                res = false
-            if (! res)
-                break
+                fun_0 = undefined
+            res = fun_0 !== undefined && fun_0(val, null, null)
         }
-        if (res)
-            // must checks
-            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2
+        else
+            res = false
     }
-    else
-        res = false
     return res
+}
+
+// object .'$Str'.'|'.0
+function _jm_obj_3(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("t"))
+        return false
+    pval = val["t"]
+    // .'$Str'.'|'.0.t
+    let res = typeof pval == 'string' && pval == "a"
+    if (! res)
+        return false
+    if (! val.hasOwnProperty("a"))
+        return false
+    pval = val["a"]
+    // .'$Str'.'|'.0.a
+    return typeof pval == 'string'
+}
+
+// object .'$Str'.'|'.1
+function _jm_obj_4(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("t"))
+        return false
+    pval = val["t"]
+    // .'$Str'.'|'.1.t
+    let res = typeof pval == 'string' && pval == "b"
+    if (! res)
+        return false
+    if (! val.hasOwnProperty("b"))
+        return false
+    pval = val["b"]
+    // .'$Str'.'|'.1.b
+    return typeof pval == 'string'
+}
+
+// object .'$Str'.'|'.2
+function _jm_obj_5(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("t"))
+        return false
+    pval = val["t"]
+    // .'$Str'.'|'.2.t
+    let res = typeof pval == 'string' && pval == "c"
+    if (! res)
+        return false
+    if (! val.hasOwnProperty("c"))
+        return false
+    pval = val["c"]
+    // .'$Str'.'|'.2.c
+    return typeof pval == 'string'
 }
 
 // check $Str (.'$Str')
 function json_model_3(val, path, rep)
 {
-    let res
     // .'$Str'
-    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
+    if (res)
     {
-        // .'$Str'.'|'
-        res = true
-        let compats_1 = 7
-        let must_0_1 = 0
-        let must_1_1 = 0
-        let must_2_1 = 0
-        for (const [prop_1, pval_1] of Object.entries(val))
+        let tag_1
+        if ((tag_1 = val["t"]) != null)
         {
-            if (prop_1 == "a")
+            let fun_1
+            if (typeof tag_1 == 'string')
             {
-                // .'$Str'.'|'.*.a
-                res = typeof pval_1 == 'string'
-                compats_1 &= 0x1
-                must_0_1 += 1
-            }
-            else if (prop_1 == "b")
-            {
-                // .'$Str'.'|'.*.b
-                res = typeof pval_1 == 'string'
-                compats_1 &= 0x2
-                must_1_1 += 1
-            }
-            else if (prop_1 == "c")
-            {
-                // .'$Str'.'|'.*.c
-                res = typeof pval_1 == 'string'
-                compats_1 &= 0x4
-                must_2_1 += 1
-            }
-            else if (prop_1 == "t")
-            {
-                // .'$Str'.'|'.*.t
-                if (typeof pval_1 == 'string')
-                {
-                    let tpval_1 = pval_1
-                    if (tpval_1 == "a")
-                    {
-                        compats_1 &= 0x1
-                        must_0_1 += 1
-                    }
-                    else if (tpval_1 == "b")
-                    {
-                        compats_1 &= 0x2
-                        must_1_1 += 1
-                    }
-                    else if (tpval_1 == "c")
-                    {
-                        compats_1 &= 0x4
-                        must_2_1 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
+                let vtag_1 = tag_1
+                if (vtag_1 == "a")
+                    fun_1 = _jm_obj_3
+                else if (vtag_1 == "b")
+                    fun_1 = _jm_obj_4
+                else if (vtag_1 == "c")
+                    fun_1 = _jm_obj_5
                 else
-                    // unexpected value type
-                    res = false
+                    fun_1 = undefined
             }
             else
-                // closed
-                res = false
-            if (compats_1 == 0x0)
-                res = false
-            if (! res)
-                break
+                fun_1 = undefined
+            res = fun_1 !== undefined && fun_1(val, null, null)
         }
-        if (res)
-            // must checks
-            res = (compats_1 & 0x1) != 0 && must_0_1 == 2 || (compats_1 & 0x2) != 0 && must_1_1 == 2 || (compats_1 & 0x4) != 0 && must_2_1 == 2
+        else
+            res = false
     }
-    else
-        res = false
     return res
 }
 
 // object .'$Oops'.'|'.2
-function _jm_obj_0(val, path, rep)
+function _jm_obj_6(val, path, rep)
 {
     // check close must only props
     // value known to be an object
@@ -198,7 +238,7 @@ function _jm_obj_0(val, path, rep)
 }
 
 // object .'$Oops'.'|'.1
-function _jm_obj_1(val, path, rep)
+function _jm_obj_7(val, path, rep)
 {
     // check close must only props
     // value known to be an object
@@ -220,7 +260,7 @@ function _jm_obj_1(val, path, rep)
 }
 
 // object .'$Oops'.'|'.0
-function _jm_obj_2(val, path, rep)
+function _jm_obj_8(val, path, rep)
 {
     // check close must only props
     // value known to be an object
@@ -251,14 +291,14 @@ function json_model_4(val, path, rep)
     {
         if (val.hasOwnProperty("a"))
             // .'$Oops'.'|'.0
-            res = _jm_obj_2(val, null, null)
+            res = _jm_obj_8(val, null, null)
         else
         {
             if (val.hasOwnProperty("b"))
                 // .'$Oops'.'|'.1
-                res = _jm_obj_1(val, null, null)
+                res = _jm_obj_7(val, null, null)
             else
-                res = val.hasOwnProperty("c") && _jm_obj_0(val, null, null)
+                res = val.hasOwnProperty("c") && _jm_obj_6(val, null, null)
         }
     }
     return res
