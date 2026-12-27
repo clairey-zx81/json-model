@@ -11,6 +11,9 @@
 - [x] c-backend: clamp ints late just in case
 - [x] static: fix and improve or-bag compats/musts checks
 - [x] static: separate shared must check in or-bag tail in some cases
+- [ ] static: extend or-bag to accept fully open objects
+- [ ] static: extend or-bag to accept partially open objects
+- [ ] static: extend or-bag to accept typed fully open objects
 - [ ] front: add compilation options as comments to generated code
 - [ ] front: add --clamp-ints on compiler input
 - [ ] static: devise per-language cost model to compare disjunct vs or-bag vs others

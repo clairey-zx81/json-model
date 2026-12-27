@@ -1,0 +1,7 @@
+{
+  "#": "or-bag with partially open objects",
+  "|": [
+    {"t": 1, "?u": 1, "?v": 1},
+    {"u": 1, "": "$ANY"}
+  ]
+}

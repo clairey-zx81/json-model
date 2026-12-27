@@ -1,0 +1,31 @@
+{
+  "description": "or-bag for fully open objects",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "u": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "u"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}
