@@ -23,24 +23,11 @@ sub _jm_obj_0($$$)
     my ($val, $path, $rep) = @_;
     # check open must/may only props
     # value known to be an object
-    my $lpath;
     my $pval;
-    unless (exists $$val{"u"})
-    {
-        push @$rep, ["missing mandatory prop <u> [.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "u"] : undef;
+    return 0 unless exists $$val{"u"};
     $pval = $$val{"u"};
     # .'|'.1.u
-    my $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.'|'.1.u]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <u> [.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
+    return jm_is_integer($pval) && $pval >= 1;
 }
 
 # object .'|'.0
@@ -54,19 +41,13 @@ sub _jm_obj_1($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_0 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "t")
         {
             # handle must t property
             $must_count++;
             # .'|'.0.t
             $res = jm_is_integer($pval) && $pval >= 1;
-            unless ($res)
-            {
-                push @$rep, ["not a 1 strict int [.'|'.0.t]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'|'.0.t]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         if ($prop eq "u")
@@ -74,12 +55,7 @@ sub _jm_obj_1($$$)
             # handle may u property
             # .'|'.0.u
             $res = jm_is_integer($pval) && $pval >= 1;
-            unless ($res)
-            {
-                push @$rep, ["not a 1 strict int [.'|'.0.u]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'|'.0.u]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
         elsif ($prop eq "v")
@@ -87,26 +63,12 @@ sub _jm_obj_1($$$)
             # handle may v property
             # .'|'.0.v
             $res = jm_is_integer($pval) && $pval >= 1;
-            unless ($res)
-            {
-                push @$rep, ["not a 1 strict int [.'|'.0.v]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'|'.0.v]", defined $path ? $lpath_0 : undef] if defined $rep;
-                return 0;
-            }
+            return 0 unless $res;
             next;
         }
-        push @$rep, ["unexpected prop [.'|'.0]", defined $path ? $lpath_0 : undef] if defined $rep;
         return 0;
     }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <t> [.'|'.0]", $path] if defined $rep and not exists $$val{"t"};
-        }
-        return 0;
-    }
-    return 1;
+    return $must_count == 1;
 }
 
 # check $ (.)
@@ -115,32 +77,9 @@ sub json_model_1($$$)
     my ($val, $path, $rep) = @_;
     # or-bag with partially open objects
     # .
-    my $res = jm_is_object($val);
-    if ($res)
-    {
-        # .'|'.0
-        $res = _jm_obj_1($val, $path, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected element [.'|'.0]", $path] if defined $rep;
-            # .'|'.1
-            $res = _jm_obj_0($val, $path, $rep);
-            push @$rep, ["unexpected element [.'|'.1]", $path] if defined $rep and not $res;
-        }
-        if ($res)
-        {
-            @$rep = () if defined $rep;
-        }
-        else
-        {
-            push @$rep, ["no model matched [.'|']", $path] if defined $rep;
-        }
-    }
-    else
-    {
-        push @$rep, ["unexpected type [.'|']", $path] if defined $rep;
-    }
-    return $res;
+    # .'|'.0
+    # .'|'.1
+    return jm_is_object($val) && (_jm_obj_1($val, undef, undef) || _jm_obj_0($val, undef, undef));
 }
 
 

@@ -24,23 +24,11 @@ public class ob_partial_open extends ModelChecker
     {
         // check open must/may only props
         // value known to be an object
-        Path lpath;
         Object pval;
         if (! ((pval = json.objectValue(val, "u")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <u> [.'|'.1]", path);
             return false;
-        }
-        lpath = new Path("u", path);
         // .'|'.1.u
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.'|'.1.u]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <u> [.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
+        return json.isInteger(pval) && json.asLong(pval) >= 1;
     }
 
     // object .'|'.0
@@ -54,7 +42,6 @@ public class ob_partial_open extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_0 = new Path(prop, path);
             if (prop.compareTo("t") == 0)
             {
                 // handle must t property
@@ -62,11 +49,7 @@ public class ob_partial_open extends ModelChecker
                 // .'|'.0.t
                 res = json.isInteger(pval) && json.asLong(pval) >= 1;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a 1 strict int [.'|'.0.t]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'|'.0.t]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
             if (prop.compareTo("u") == 0)
@@ -75,11 +58,7 @@ public class ob_partial_open extends ModelChecker
                 // .'|'.0.u
                 res = json.isInteger(pval) && json.asLong(pval) >= 1;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a 1 strict int [.'|'.0.u]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'|'.0.u]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
             else if (prop.compareTo("v") == 0)
@@ -88,28 +67,12 @@ public class ob_partial_open extends ModelChecker
                 // .'|'.0.v
                 res = json.isInteger(pval) && json.asLong(pval) >= 1;
                 if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a 1 strict int [.'|'.0.v]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'|'.0.v]", (path != null ? lpath_0 : null));
                     return false;
-                }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'|'.0]", (path != null ? lpath_0 : null));
             return false;
         }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "t"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <t> [.'|'.0]", path);
-                }
-            }
-            return false;
-        }
-        return true;
+        return must_count == 1;
     }
 
     // check $ (.)
@@ -117,35 +80,9 @@ public class ob_partial_open extends ModelChecker
     {
         // or-bag with partially open objects
         // .
-        boolean res = json.isObject(val);
-        if (res)
-        {
-            // .'|'.0
-            res = _jm_obj_1(val, path, rep);
-            if (! res)
-            {
-                if (rep != null) rep.addEntry("unexpected element [.'|'.0]", path);
-                // .'|'.1
-                res = _jm_obj_0(val, path, rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected element [.'|'.1]", path);
-                }
-            }
-            if (res)
-            {
-                if (rep != null) rep.clearEntries();
-            }
-            else
-            {
-                if (rep != null) rep.addEntry("no model matched [.'|']", path);
-            }
-        }
-        else
-        {
-            if (rep != null) rep.addEntry("unexpected type [.'|']", path);
-        }
-        return res;
+        // .'|'.0
+        // .'|'.1
+        return json.isObject(val) && (_jm_obj_1(val, null, null) || _jm_obj_0(val, null, null));
     }
 
 

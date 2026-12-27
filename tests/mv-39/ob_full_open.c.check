@@ -5,15 +5,15 @@ ob_full_open.values.json[3]: PASS
 ob_full_open.values.json[4]: PASS
 ob_full_open.values.json[5]: PASS
 ob_full_open.values.json[6]: PASS
-ob_full_open.values.json[7]: FAIL (.: no model matched [.'|']; .: unexpected element [.'|'.1]; .u: invalid mandatory prop value [.'|'.1.u]; .u: not a 1 strict int [.'|'.1.u]; .: unexpected element [.'|'.0]; .t: invalid mandatory prop value [.'|'.0.t]; .t: not a 1 strict int [.'|'.0.t])
-ob_full_open.values.json[8]: FAIL (.: no model matched [.'|']; .: unexpected element [.'|'.1]; .: missing mandatory prop <u> [.'|'.1.'']; .: unexpected element [.'|'.0]; .: missing mandatory prop <t> [.'|'.0.''])
-ob_full_open.values.json[9]: FAIL (.: no model matched [.'|']; .: unexpected element [.'|'.1]; .: missing mandatory prop <u> [.'|'.1.'']; .: unexpected element [.'|'.0]; .: missing mandatory prop <t> [.'|'.0.''])
-ob_full_open.values.json[10]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[11]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[12]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[13]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[14]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[15]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[16]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[17]: FAIL (.: unexpected type [.'|'])
-ob_full_open.values.json[18]: FAIL (.: unexpected type [.'|'])
+ob_full_open.values.json[7]: FAIL
+ob_full_open.values.json[8]: FAIL
+ob_full_open.values.json[9]: FAIL
+ob_full_open.values.json[10]: FAIL
+ob_full_open.values.json[11]: FAIL
+ob_full_open.values.json[12]: FAIL
+ob_full_open.values.json[13]: FAIL
+ob_full_open.values.json[14]: FAIL
+ob_full_open.values.json[15]: FAIL
+ob_full_open.values.json[16]: FAIL
+ob_full_open.values.json[17]: FAIL
+ob_full_open.values.json[18]: FAIL

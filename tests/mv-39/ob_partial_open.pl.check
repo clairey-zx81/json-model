@@ -1,24 +1,24 @@
 ob_partial_open.values.json[0]: PASS
-ob_partial_open.values.json[1]: FAIL (.no: unexpected prop [.'|'.0]; .: unexpected element [.'|'.0]; .: missing mandatory prop <u> [.'|'.1]; .: unexpected element [.'|'.1]; .: no model matched [.'|'])
+ob_partial_open.values.json[1]: FAIL
 ob_partial_open.values.json[2]: PASS
 ob_partial_open.values.json[3]: PASS
-ob_partial_open.values.json[4]: FAIL (.no: unexpected prop [.'|'.0]; .: unexpected element [.'|'.0]; .: missing mandatory prop <u> [.'|'.1]; .: unexpected element [.'|'.1]; .: no model matched [.'|'])
+ob_partial_open.values.json[4]: FAIL
 ob_partial_open.values.json[5]: PASS
 ob_partial_open.values.json[6]: PASS
 ob_partial_open.values.json[7]: PASS
 ob_partial_open.values.json[8]: PASS
 ob_partial_open.values.json[9]: PASS
-ob_partial_open.values.json[10]: FAIL (.: missing mandatory prop <t> [.'|'.0]; .: unexpected element [.'|'.0]; .: missing mandatory prop <u> [.'|'.1]; .: unexpected element [.'|'.1]; .: no model matched [.'|'])
-ob_partial_open.values.json[11]: FAIL (.no: unexpected prop [.'|'.0]; .: unexpected element [.'|'.0]; .: missing mandatory prop <u> [.'|'.1]; .: unexpected element [.'|'.1]; .: no model matched [.'|'])
-ob_partial_open.values.json[12]: FAIL (.t: not a 1 strict int [.'|'.0.t]; .t: invalid mandatory prop value [.'|'.0.t]; .: unexpected element [.'|'.0]; .: missing mandatory prop <u> [.'|'.1]; .: unexpected element [.'|'.1]; .: no model matched [.'|'])
-ob_partial_open.values.json[13]: FAIL (.t: not a 1 strict int [.'|'.0.t]; .t: invalid mandatory prop value [.'|'.0.t]; .: unexpected element [.'|'.0]; .: missing mandatory prop <u> [.'|'.1]; .: unexpected element [.'|'.1]; .: no model matched [.'|'])
-ob_partial_open.values.json[14]: FAIL (.u: not a 1 strict int [.'|'.0.u]; .u: invalid optional prop value [.'|'.0.u]; .: unexpected element [.'|'.0]; .u: not a 1 strict int [.'|'.1.u]; .u: unexpected value for mandatory prop <u> [.'|'.1]; .: unexpected element [.'|'.1]; .: no model matched [.'|'])
-ob_partial_open.values.json[15]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[16]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[17]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[18]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[19]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[20]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[21]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[22]: FAIL (.: unexpected type [.'|'])
-ob_partial_open.values.json[23]: FAIL (.: unexpected type [.'|'])
+ob_partial_open.values.json[10]: FAIL
+ob_partial_open.values.json[11]: FAIL
+ob_partial_open.values.json[12]: FAIL
+ob_partial_open.values.json[13]: FAIL
+ob_partial_open.values.json[14]: FAIL
+ob_partial_open.values.json[15]: FAIL
+ob_partial_open.values.json[16]: FAIL
+ob_partial_open.values.json[17]: FAIL
+ob_partial_open.values.json[18]: FAIL
+ob_partial_open.values.json[19]: FAIL
+ob_partial_open.values.json[20]: FAIL
+ob_partial_open.values.json[21]: FAIL
+ob_partial_open.values.json[22]: FAIL
+ob_partial_open.values.json[23]: FAIL

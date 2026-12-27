@@ -27,59 +27,29 @@ check_model_map: PropMap
 def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     # value known to be an object
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("u", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <u> [.'|'.1]", path))
         return False
-    lpath = (path + [ "u" ]) if path is not None else None
     # .'|'.1.u
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.'|'.1.u]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <u> [.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
+    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
 
 # object .'|'.0
 def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     # value known to be an object
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <t> [.'|'.0]", path))
         return False
-    lpath = (path + [ "t" ]) if path is not None else None
     # .'|'.0.t
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.'|'.0.t]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <t> [.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
+    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # or-bag for fully open objects
     # .
-    res: bool = isinstance(val, dict)
-    if res:
-        # .'|'.0
-        res = _jm_obj_1(val, path, rep)
-        if not res:
-            rep is None or rep.append(("unexpected element [.'|'.0]", path))
-            # .'|'.1
-            res = _jm_obj_0(val, path, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'|'.1]", path))
-        if res:
-            rep is None or rep.clear()
-        else:
-            rep is None or rep.append(("no model matched [.'|']", path))
-    else:
-        rep is None or rep.append(("unexpected type [.'|']", path))
-    return res
+    # .'|'.0
+    # .'|'.1
+    return isinstance(val, dict) and (_jm_obj_1(val, None, None) or _jm_obj_0(val, None, None))
 
 
 # initialization guard

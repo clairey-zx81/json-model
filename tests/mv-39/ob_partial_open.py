@@ -27,19 +27,11 @@ check_model_map: PropMap
 def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
     # check open must/may only props
     # value known to be an object
-    lpath: Path
     pval: Jsonable
     if not ((pval := val.get("u", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <u> [.'|'.1]", path))
         return False
-    lpath = (path + [ "u" ]) if path is not None else None
     # .'|'.1.u
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.'|'.1.u]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <u> [.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
+    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
 
 # object .'|'.0
 def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
@@ -47,15 +39,12 @@ def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_0: Path = (path + [ prop ]) if path is not None else None
         if prop == "t":
             # handle must t property
             must_count += 1
             # .'|'.0.t
             res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
             if not res:
-                rep is None or rep.append(("not a 1 strict int [.'|'.0.t]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'|'.0.t]", lpath_0 if path is not None else None))
                 return False
             continue
         if prop == "u":
@@ -63,8 +52,6 @@ def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'|'.0.u
             res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
             if not res:
-                rep is None or rep.append(("not a 1 strict int [.'|'.0.u]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'|'.0.u]", lpath_0 if path is not None else None))
                 return False
             continue
         elif prop == "v":
@@ -72,40 +59,18 @@ def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'|'.0.v
             res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
             if not res:
-                rep is None or rep.append(("not a 1 strict int [.'|'.0.v]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'|'.0.v]", lpath_0 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'|'.0]", lpath_0 if path is not None else None))
         return False
-    if must_count != 1:
-        if rep is not None:
-            if not "t" in val:
-                rep is None or rep.append(("missing mandatory prop <t> [.'|'.0]", path))
-        return False
-    return True
+    return must_count == 1
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # or-bag with partially open objects
     # .
-    res: bool = isinstance(val, dict)
-    if res:
-        # .'|'.0
-        res = _jm_obj_1(val, path, rep)
-        if not res:
-            rep is None or rep.append(("unexpected element [.'|'.0]", path))
-            # .'|'.1
-            res = _jm_obj_0(val, path, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'|'.1]", path))
-        if res:
-            rep is None or rep.clear()
-        else:
-            rep is None or rep.append(("no model matched [.'|']", path))
-    else:
-        rep is None or rep.append(("unexpected type [.'|']", path))
-    return res
+    # .'|'.0
+    # .'|'.1
+    return isinstance(val, dict) and (_jm_obj_1(val, None, None) or _jm_obj_0(val, None, None))
 
 
 # initialization guard

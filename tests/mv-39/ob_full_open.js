@@ -16,24 +16,12 @@ function _jm_obj_0(val, path, rep)
 {
     // check open must/may only props
     // value known to be an object
-    let lpath
     let pval
     if (! val.hasOwnProperty("u"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <u> [.'|'.1]", path])
         return false
-    }
-    lpath = path ? path.concat(["u"]) : null
     pval = val["u"]
     // .'|'.1.u
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.'|'.1.u]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <u> [.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
+    return typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
 }
 
 // object .'|'.0
@@ -41,24 +29,12 @@ function _jm_obj_1(val, path, rep)
 {
     // check open must/may only props
     // value known to be an object
-    let lpath
     let pval
     if (! val.hasOwnProperty("t"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <t> [.'|'.0]", path])
         return false
-    }
-    lpath = path ? path.concat(["t"]) : null
     pval = val["t"]
     // .'|'.0.t
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.'|'.0.t]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <t> [.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
+    return typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
 }
 
 // check $ (.)
@@ -66,29 +42,9 @@ function json_model_1(val, path, rep)
 {
     // or-bag for fully open objects
     // .
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
-    {
-        // .'|'.0
-        res = _jm_obj_1(val, path, rep)
-        if (! res)
-        {
-            rep !== null && rep.push(["unexpected element [.'|'.0]", path])
-            // .'|'.1
-            res = _jm_obj_0(val, path, rep)
-            if (! res)
-                rep !== null && rep.push(["unexpected element [.'|'.1]", path])
-        }
-        if (res)
-        {
-            if (rep !== null) rep.length = 0
-        }
-        else
-            rep !== null && rep.push(["no model matched [.'|']", path])
-    }
-    else
-        rep !== null && rep.push(["unexpected type [.'|']", path])
-    return res
+    // .'|'.0
+    // .'|'.1
+    return val !== null && typeof val == 'object' && !Array.isArray(val) && (_jm_obj_1(val, null, null) || _jm_obj_0(val, null, null))
 }
 
 
