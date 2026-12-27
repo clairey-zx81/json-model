@@ -23,54 +23,53 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
 
 check_model_map: PropMap
 
-# object .'|'.1
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check open must/may only props
-    # value known to be an object
-    pval: Jsonable
-    if not ((pval := val.get("u", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'|'.1.u
-    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-
-# object .'|'.0
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        if prop == "t":
-            # handle must t property
-            must_count += 1
-            # .'|'.0.t
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-            if not res:
-                return False
-            continue
-        if prop == "u":
-            # handle may u property
-            # .'|'.0.u
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-            if not res:
-                return False
-            continue
-        elif prop == "v":
-            # handle may v property
-            # .'|'.0.v
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-            if not res:
-                return False
-            continue
-        return False
-    return must_count == 1
-
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # or-bag with partially open objects
     # .
-    # .'|'.0
-    # .'|'.1
-    return isinstance(val, dict) and (_jm_obj_1(val, None, None) or _jm_obj_0(val, None, None))
+    if isinstance(val, dict):
+        # .'|'
+        res = True
+        compats_0: int = 3
+        must_0_0: int = 0
+        must_1_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "t":
+                # .'|'.*.t
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if res:
+                    must_0_0 += 1
+                else:
+                    compats_0 &= 0x2
+                    res = True
+            elif prop_0 == "u":
+                # .'|'.*.u
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if res:
+                    must_1_0 += 1
+                else:
+                    compats_0 = 0x0
+                    res = True
+            elif prop_0 == "v":
+                # .'|'.*.v
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if not res:
+                    compats_0 &= 0x2
+                    res = True
+            else:
+                # unexpected prop
+                compats_0 &= 0x2
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1
+    else:
+        res = False
+    return res
 
 
 # initialization guard

@@ -1,0 +1,50 @@
+{
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "const": 1
+        },
+        "u": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "t": {
+          "const": 2
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "u": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  ]
+}

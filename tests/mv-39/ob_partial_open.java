@@ -19,70 +19,73 @@ public class ob_partial_open extends ModelChecker
 
     public Map<String, Checker> ob_partial_open_map_pmap;
 
-    // object .'|'.1
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check open must/may only props
-        // value known to be an object
-        Object pval;
-        if (! ((pval = json.objectValue(val, "u")) != null))
-            return false;
-        // .'|'.1.u
-        return json.isInteger(pval) && json.asLong(pval) >= 1;
-    }
-
-    // object .'|'.0
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            if (prop.compareTo("t") == 0)
-            {
-                // handle must t property
-                must_count += 1;
-                // .'|'.0.t
-                res = json.isInteger(pval) && json.asLong(pval) >= 1;
-                if (! res)
-                    return false;
-                continue;
-            }
-            if (prop.compareTo("u") == 0)
-            {
-                // handle may u property
-                // .'|'.0.u
-                res = json.isInteger(pval) && json.asLong(pval) >= 1;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("v") == 0)
-            {
-                // handle may v property
-                // .'|'.0.v
-                res = json.isInteger(pval) && json.asLong(pval) >= 1;
-                if (! res)
-                    return false;
-                continue;
-            }
-            return false;
-        }
-        return must_count == 1;
-    }
-
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
     {
+        boolean res;
         // or-bag with partially open objects
         // .
-        // .'|'.0
-        // .'|'.1
-        return json.isObject(val) && (_jm_obj_1(val, null, null) || _jm_obj_0(val, null, null));
+        if (json.isObject(val))
+        {
+            // .'|'
+            res = true;
+            long compats_0 = 3;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
+            {
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("t") == 0)
+                {
+                    // .'|'.*.t
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        must_0_0 += 1;
+                    else
+                    {
+                        compats_0 &= 0x2;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        must_1_0 += 1;
+                    else
+                    {
+                        compats_0 = 0x0;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("v") == 0)
+                {
+                    // .'|'.*.v
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (! res)
+                    {
+                        compats_0 &= 0x2;
+                        res = true;
+                    }
+                }
+                else
+                    // unexpected prop
+                    compats_0 &= 0x2;
+                if (compats_0 == 0x0)
+                    res = false;
+                if (! res)
+                    break;
+            }
+            if (res)
+                // must checks
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1;
+        }
+        else
+            res = false;
+        return res;
     }
 
 

@@ -11,68 +11,70 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
-// object .'|'.1
-function _jm_obj_0(val, path, rep)
-{
-    // check open must/may only props
-    // value known to be an object
-    let pval
-    if (! val.hasOwnProperty("u"))
-        return false
-    pval = val["u"]
-    // .'|'.1.u
-    return typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-}
-
-// object .'|'.0
-function _jm_obj_1(val, path, rep)
-{
-    // value known to be an object
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        if (prop == "t")
-        {
-            // handle must t property
-            must_count += 1
-            // .'|'.0.t
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-            if (! res)
-                return false
-            continue
-        }
-        if (prop == "u")
-        {
-            // handle may u property
-            // .'|'.0.u
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "v")
-        {
-            // handle may v property
-            // .'|'.0.v
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-            if (! res)
-                return false
-            continue
-        }
-        return false
-    }
-    return must_count == 1
-}
-
 // check $ (.)
 function json_model_1(val, path, rep)
 {
+    let res
     // or-bag with partially open objects
     // .
-    // .'|'.0
-    // .'|'.1
-    return val !== null && typeof val == 'object' && !Array.isArray(val) && (_jm_obj_1(val, null, null) || _jm_obj_0(val, null, null))
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    {
+        // .'|'
+        res = true
+        let compats_0 = 3
+        let must_0_0 = 0
+        let must_1_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
+        {
+            if (prop_0 == "t")
+            {
+                // .'|'.*.t
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                if (res)
+                    must_0_0 += 1
+                else
+                {
+                    compats_0 &= 0x2
+                    res = true
+                }
+            }
+            else if (prop_0 == "u")
+            {
+                // .'|'.*.u
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                if (res)
+                    must_1_0 += 1
+                else
+                {
+                    compats_0 = 0x0
+                    res = true
+                }
+            }
+            else if (prop_0 == "v")
+            {
+                // .'|'.*.v
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                if (! res)
+                {
+                    compats_0 &= 0x2
+                    res = true
+                }
+            }
+            else
+                // unexpected prop
+                compats_0 &= 0x2
+            if (compats_0 == 0x0)
+                res = false
+            if (! res)
+                break
+        }
+        if (res)
+            // must checks
+            res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1
+    }
+    else
+        res = false
+    return res
 }
 
 

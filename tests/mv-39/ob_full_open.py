@@ -23,33 +23,47 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
 
 check_model_map: PropMap
 
-# object .'|'.1
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check open must/may only props
-    # value known to be an object
-    pval: Jsonable
-    if not ((pval := val.get("u", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'|'.1.u
-    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-
-# object .'|'.0
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check open must/may only props
-    # value known to be an object
-    pval: Jsonable
-    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'|'.0.t
-    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # or-bag for fully open objects
     # .
-    # .'|'.0
-    # .'|'.1
-    return isinstance(val, dict) and (_jm_obj_1(val, None, None) or _jm_obj_0(val, None, None))
+    if isinstance(val, dict):
+        # .'|'
+        res = True
+        compats_0: int = 3
+        must_0_0: int = 0
+        must_1_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "t":
+                # .'|'.*.t
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if res:
+                    must_0_0 += 1
+                else:
+                    compats_0 &= 0x2
+                    res = True
+            elif prop_0 == "u":
+                # .'|'.*.u
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if res:
+                    must_1_0 += 1
+                else:
+                    compats_0 &= 0x1
+                    res = True
+            else:
+                # unexpected prop
+                pass
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1
+    else:
+        res = False
+    return res
 
 
 # initialization guard

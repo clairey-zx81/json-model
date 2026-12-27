@@ -1,0 +1,275 @@
+{
+  "description": "a bag of objects with commonalities",
+  "anyOf": [
+    {
+      "type": "object",
+      "patternProperties": {
+        "^x-": true
+      },
+      "properties": {
+        "t": {
+          "const": "a"
+        },
+        "a": {
+          "type": "string"
+        },
+        "v": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "c": {
+          "type": "boolean"
+        },
+        "e": {
+          "type": "object",
+          "properties": {
+            "foo": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "foo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "t",
+        "a"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "patternProperties": {
+        "^x-": true
+      },
+      "properties": {
+        "t": {
+          "const": "a"
+        },
+        "a": {
+          "type": "string"
+        },
+        "v": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "c": {
+          "type": "boolean"
+        },
+        "f": {
+          "type": "object",
+          "properties": {
+            "bla": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bla"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "t",
+        "a"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "patternProperties": {
+        "^x-": true
+      },
+      "properties": {
+        "t": {
+          "const": "b"
+        },
+        "a": {
+          "type": "string"
+        },
+        "v": {
+          "enum": [
+            "x",
+            "w",
+            "u"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "c": {
+          "type": "boolean"
+        },
+        "e": {
+          "type": "object",
+          "properties": {
+            "foo": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "foo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "t",
+        "a"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "patternProperties": {
+        "^x-": true
+      },
+      "properties": {
+        "t": {
+          "const": "b"
+        },
+        "a": {
+          "type": "string"
+        },
+        "v": {
+          "enum": [
+            "x",
+            "w",
+            "u"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "c": {
+          "type": "boolean"
+        },
+        "f": {
+          "type": "object",
+          "properties": {
+            "bla": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bla"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "t",
+        "a"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "patternProperties": {
+        "^x-": true
+      },
+      "properties": {
+        "t": {
+          "const": "c"
+        },
+        "a": {
+          "type": "string"
+        },
+        "v": {
+          "enum": [
+            "t",
+            "y",
+            "u"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "c": {
+          "type": "boolean"
+        },
+        "e": {
+          "type": "object",
+          "properties": {
+            "foo": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "foo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "t",
+        "a"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "patternProperties": {
+        "^x-": true
+      },
+      "properties": {
+        "t": {
+          "const": "c"
+        },
+        "a": {
+          "type": "string"
+        },
+        "v": {
+          "enum": [
+            "t",
+            "y",
+            "u"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "c": {
+          "type": "boolean"
+        },
+        "f": {
+          "type": "object",
+          "properties": {
+            "bla": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bla"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "t",
+        "a"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

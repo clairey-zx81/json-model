@@ -1,5 +1,6 @@
 # experimental static (ecstatic?) compiler
 
+import copy
 import re
 import json
 from functools import reduce
@@ -708,12 +709,12 @@ class CodeGenerator:
         smpath = json_path(mpath)
         gen = self._lang
 
-        # XXX
         open_model = None
         if open_models:
             open_model = open_models[list(open_models)[0]]
-            log.warning(f"or-bag open models WIP")
-            return None
+            if isinstance(open_model, str) and open_model != "$ANY":
+                log.debug(f"or-bag only any open model at {smpath}")
+                return None
 
         # TODO filter out inefficient cases?
         # compute test density: must = 1, may = 0.5, others = 0.5, also count values
@@ -764,16 +765,33 @@ class CodeGenerator:
                 False
             )
 
+        #
+        # typed props
+        #
         # TODO order? must, then length, then alpha?
         for prop, (pmodel, pcompat, pmust) in pmodels.items():
             cond_idx += 1
             # TODO vpath
             valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
-            valcode += update_compats_musts(pcompat, pmust)
+            if open_models:
+                # compatibility extends to open cases
+                # non compatibility only allows other open cases
+                valcode += gen.if_stmt(                                        # if
+                    res,                                                       #    res
+                    update_compats_musts(pcompat | set(open_models), pmust),   # then update self + other opens
+                    update_compats_musts(set(open_models) - pcompat, set()) +  # else updates other opens
+                    gen.bool_var(res, gen.const(True))                         #   and reset res
+                )
+            else:
+                valcode += update_compats_musts(pcompat, pmust)
+            # record this as fully shared if appropriate
             if len(pmust) == ncases:
                 shared_must_props.add(prop)
             conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
 
+        #
+        # const props
+        #
         # TODO merge similar const cases
         # TODO report on reject
         for prop, (vtype, const_cases) in pconsts.items():
@@ -787,43 +805,70 @@ class CodeGenerator:
                 valcode += gen.int_var(tpval, gen.value(pval, int), declare=True)
             # for each values
             vconds: Conditionals = []
+            # which cases are compatibles with expected constant values for prop
+            vcompats: set[int] = set()
+            for _, (ccompat, _) in const_cases.items():
+                vcompats |= ccompat
+            # remaining open cases **not** covered by constant values on prop
+            open_others = set(open_models) - vcompats
+            # now generate code on each constants
             for cval, (ccompat, cmust) in const_cases.items():
                 test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
                        gen.num_cmp(tpval, "=", gen.const(cval))
                 if len(cmust) == ncases:
                     value_dependent_shared_must = True
-                vconds.append((test, None, update_compats_musts(ccompat, cmust)))
+                vconds.append((test, None, update_compats_musts(ccompat | open_others, cmust)))
 
-            valcode += gen.mif_stmt(                         # ifs
-                vconds,                                      #   conds then code
-                gen.lcom("unexpected const value") +         # else // ...
-                gen.bool_var(res, gen.const(False))          #   res = F
-            )
+            # else final branch for non expected constants or type
+            final = gen.iand_op(compats, gen.const(mask(open_others))) if open_models else \
+                    gen.bool_var(res, gen.const(False))
+
+            # ifs conds then code else final
+            valcode += gen.mif_stmt(vconds,  gen.lcom("unexpected const value") + final)
+
+            # same else final branch for non expected type
 
             valcode = (
                 gen.lcom(json_path(mpath + [None, prop])) +  # // path
                 gen.if_stmt(                                 # if
                     gen.is_a(pval, vtype),                   #   val type is okay
                     valcode,                                 # then check values...
-                    gen.lcom("unexpected value type") +
-                    gen.bool_var(res, gen.const(False))      # else res = F
+                    gen.lcom("unexpected value type") +      # else ...
+                    copy.deepcopy(final)
                 )
             )
 
+            # TODO FIXME open model
             conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
 
         for prop, (pmodel, pcompat) in pmiscs.items():
             cond_idx += 1
             assert isinstance(prop, str) and prop.startswith("/")
             test = self._regExpr(jm, prop, pname, mpath, True)
-            valcode: Block = (
-                self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known) +
+            valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
+
+            if open_models:
+                valcode += gen.if_stmt(
+                    res,
+                    update_compats_musts(pcompat | set(open_objects), set()),
+                    update_compats_musts(set(open_objects) - pcompat, set()) +
+                    gen.bool_var(res, gen.const(True))
+                )
+            else:
                 # skip if res: compats/musts ignored on prop value rejection
-                update_compats_musts(pcompat, [])
-            )
+                update_compats_musts(pcompat, set())
+            # TODO FIXME open model
             conds.append((test, hint(cond_idx, max_cond_idx), valcode))  # if prop ok then checks
 
-        body: Block = gen.mif_stmt(conds, gen.lcom("closed") + gen.bool_var(res, gen.const(False)))
+        # final else branch for unexpected props
+        if open_models:  # allowed for open objects
+            final = gen.lcom("unexpected prop") + update_compats_musts(set(open_models), set())
+        else:  # closed
+            final = gen.lcom("closed") + gen.bool_var(res, gen.const(False))
+
+        body: Block = gen.mif_stmt(conds, final)
+
+        # TODO detect early exit on open objects?
 
         # exit property loop if no compatible
         if compats in needed:
@@ -866,7 +911,7 @@ class CodeGenerator:
             # separate shared must
             n_shared_must = len(shared_must_props)
             smexpr = gen.num_cmp(gen.get_value(musts, int), "=", gen.const(n_shared_must))
-            no_must_check: list[int] = []
+            no_must_check: set[int] = set()
             # from others
             for i in range(ncases):
                 n_musts_i = must_cases[i] - n_shared_must
@@ -880,12 +925,13 @@ class CodeGenerator:
                         muchecks.append(mexpr)
                 else:
                     # we may still need to check for this case
-                    no_must_check.append(i)
+                    no_must_check.add(i)
             if muchecks and no_must_check and compats in needed:
                 muchecks.insert(0, gen.num_cmp(compats, "&", mask(no_must_check), hexa=True))
             del no_must_check, n_shared_must
         else:
             # check for each case independently, with guards against var availability
+            no_must_check: set[int] = set()
             for i in range(ncases):
                 if must_cases[i]:
                     mvar = cases[i]
@@ -901,6 +947,11 @@ class CodeGenerator:
                         muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True), mexpr))
                     else:
                         muchecks.append(mexpr)
+                else:
+                    no_must_check.add(i)
+            if muchecks and no_must_check and compats in needed:
+                muchecks.insert(0, gen.num_cmp(compats, "&", mask(no_must_check), hexa=True))
+            del no_must_check
         # generate final check code
         if muchecks or smexpr:
             if muchecks:

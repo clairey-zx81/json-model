@@ -31,43 +31,43 @@ BEGIN
       IF prop_0 = 'v' THEN
         -- .'|'.*.v
         res := JSONB_TYPEOF(pval_0) = 'string';
-        compats_0 = compats_0 & 0x3;
+        compats_0 := compats_0 & 0x3;
         must_0_0 := must_0_0 + 1;
       ELSEIF prop_0 = 'w' THEN
         -- .'|'.*.w
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 = compats_0 & 0x3;
+        compats_0 := compats_0 & 0x3;
         must_1_0 := must_1_0 + 1;
       ELSEIF prop_0 = 'z' THEN
         -- .'|'.*.z
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 = compats_0 & 0x5;
+        compats_0 := compats_0 & 0x5;
         must_2_0 := must_2_0 + 1;
       ELSEIF prop_0 = 'k' THEN
         -- .'|'.*.k
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 = compats_0 & 0x6;
+        compats_0 := compats_0 & 0x6;
         must_2_0 := must_2_0 + 1;
       ELSEIF prop_0 = 'u' THEN
         -- .'|'.*.u
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 = compats_0 & 0x4;
+        compats_0 := compats_0 & 0x4;
         must_2_0 := must_2_0 + 1;
       ELSEIF prop_0 = 't' THEN
         -- .'|'.*.t
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'A' THEN
-            compats_0 = compats_0 & 0x1;
+            compats_0 := compats_0 & 0x1;
             must_0_0 := must_0_0 + 1;
           ELSEIF tpval_0 = 'B' THEN
-            compats_0 = compats_0 & 0x2;
+            compats_0 := compats_0 & 0x2;
             must_1_0 := must_1_0 + 1;
           ELSEIF tpval_0 = 'C' THEN
-            compats_0 = compats_0 & 0x2;
+            compats_0 := compats_0 & 0x2;
             must_1_0 := must_1_0 + 1;
           ELSEIF tpval_0 = 'D' THEN
-            compats_0 = compats_0 & 0x4;
+            compats_0 := compats_0 & 0x4;
           ELSE
             -- unexpected const value
             res := FALSE;

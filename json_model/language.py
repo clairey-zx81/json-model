@@ -33,7 +33,7 @@ class Language:
             short_version: bool = False,
             # operators, separators, types…
             eq: str = "==", ne: str = "!=", iand: str = "&", iadd: str = "+",
-            ge: str = ">=", gt: str = ">", le: str = "<=", lt: str = "<",
+            ge: str = ">=", gt: str = ">", le: str = "<=", lt: str = "<", assign: str = "=",
             not_op: str = "not", and_op: str = "and", or_op: str = "or", mod_op: str = "%",
             eoi: str = "", isep: str = "\n", indent: str = "    ",
             lcom: str = "#", relib: str = "re2", predefs: set[str] = set(),
@@ -80,6 +80,7 @@ class Language:
         self._not = not_op
         self._and = and_op
         self._or = or_op
+        self._assign = assign
         # instructions and blocks
         self._eoi = eoi
         self._isep = isep
@@ -589,10 +590,13 @@ class Language:
     def iand_op(self, res: Var, e: IntExpr) -> Block:
         """And-update int variable."""
         try:
-            e = hex(int(e))
+            se = hex(int(e))
         except:
-            pass
-        return [ f"{res} &= {e}{self._eoi}" ]
+            se = e
+        if se == "0x0":
+            return [ f"{res} {self._assign} {se}{self._eoi}" ]
+        else:
+            return [ f"{res} &= {se}{self._eoi}" ]
 
     def inc_var(self, var: Var) -> Block:
         """Increment integer variable."""

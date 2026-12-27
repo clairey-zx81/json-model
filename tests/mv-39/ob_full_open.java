@@ -19,38 +19,64 @@ public class ob_full_open extends ModelChecker
 
     public Map<String, Checker> ob_full_open_map_pmap;
 
-    // object .'|'.1
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check open must/may only props
-        // value known to be an object
-        Object pval;
-        if (! ((pval = json.objectValue(val, "u")) != null))
-            return false;
-        // .'|'.1.u
-        return json.isInteger(pval) && json.asLong(pval) >= 1;
-    }
-
-    // object .'|'.0
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check open must/may only props
-        // value known to be an object
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'|'.0.t
-        return json.isInteger(pval) && json.asLong(pval) >= 1;
-    }
-
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
     {
+        boolean res;
         // or-bag for fully open objects
         // .
-        // .'|'.0
-        // .'|'.1
-        return json.isObject(val) && (_jm_obj_1(val, null, null) || _jm_obj_0(val, null, null));
+        if (json.isObject(val))
+        {
+            // .'|'
+            res = true;
+            long compats_0 = 3;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
+            {
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("t") == 0)
+                {
+                    // .'|'.*.t
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        must_0_0 += 1;
+                    else
+                    {
+                        compats_0 &= 0x2;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        must_1_0 += 1;
+                    else
+                    {
+                        compats_0 &= 0x1;
+                        res = true;
+                    }
+                }
+                else
+                {
+                    // unexpected prop
+                }
+                if (compats_0 == 0x0)
+                    res = false;
+                if (! res)
+                    break;
+            }
+            if (res)
+                // must checks
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1;
+        }
+        else
+            res = false;
+        return res;
     }
 
 

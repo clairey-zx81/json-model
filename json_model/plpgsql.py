@@ -46,7 +46,7 @@ class PLpgSQL(Language):
             "PLpgSQL",
              with_path=with_path, with_report=with_report, with_comment=with_comment,
              with_package=with_package, with_predef=with_predef,
-             eq="=", ne="<>", indent="  ",
+             eq="=", ne="<>", indent="  ", assign=":=",
              not_op="NOT", and_op="AND", or_op="OR", lcom="--",
              true="TRUE", false="FALSE", null="NULL",
              int_t="INT", bool_t="BOOL", check_t="TEXT", json_t="JSONB",
@@ -214,10 +214,13 @@ class PLpgSQL(Language):
 
     def iand_op(self, res: Var, e: IntExpr) -> Block:
         try:
-            e = hex(int(e))
+            se = hex(int(e))
         except:
-            pass
-        return [ f"{res} = {res} & {e};" ]
+            se = e
+        if se == "0x0":
+            return [ f"{res} := {se};" ]
+        else:
+            return [ f"{res} := {res} & {se};" ]
 
     #
     # inlined length computation

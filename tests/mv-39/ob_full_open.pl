@@ -12,46 +12,71 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-# object .'|'.1
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check open must/may only props
-    # value known to be an object
-    my $pval;
-    return 0 unless exists $$val{"u"};
-    $pval = $$val{"u"};
-    # .'|'.1.u
-    return jm_is_integer($pval) && $pval >= 1;
-}
-
-# object .'|'.0
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check open must/may only props
-    # value known to be an object
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'|'.0.t
-    return jm_is_integer($pval) && $pval >= 1;
-}
 
 # check $ (.)
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # or-bag for fully open objects
     # .
-    # .'|'.0
-    # .'|'.1
-    return jm_is_object($val) && (_jm_obj_1($val, undef, undef) || _jm_obj_0($val, undef, undef));
+    if (jm_is_object($val))
+    {
+        # .'|'
+        $res = 1;
+        my $compats_0 = 3;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
+        {
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
+            {
+                # .'|'.*.t
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                if ($res)
+                {
+                    $must_0_0++;
+                }
+                else
+                {
+                    $compats_0 &= 0x2;
+                    $res = 1;
+                }
+            }
+            elsif ($prop_0 eq "u")
+            {
+                # .'|'.*.u
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                if ($res)
+                {
+                    $must_1_0++;
+                }
+                else
+                {
+                    $compats_0 &= 0x1;
+                    $res = 1;
+                }
+            }
+            else
+            {
+                # unexpected prop
+                ;
+            }
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
+        }
+        $res = ($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
+    }
+    return $res;
 }
 
 

@@ -12,74 +12,81 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-# object .'|'.1
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check open must/may only props
-    # value known to be an object
-    my $pval;
-    return 0 unless exists $$val{"u"};
-    $pval = $$val{"u"};
-    # .'|'.1.u
-    return jm_is_integer($pval) && $pval >= 1;
-}
-
-# object .'|'.0
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        if ($prop eq "t")
-        {
-            # handle must t property
-            $must_count++;
-            # .'|'.0.t
-            $res = jm_is_integer($pval) && $pval >= 1;
-            return 0 unless $res;
-            next;
-        }
-        if ($prop eq "u")
-        {
-            # handle may u property
-            # .'|'.0.u
-            $res = jm_is_integer($pval) && $pval >= 1;
-            return 0 unless $res;
-            next;
-        }
-        elsif ($prop eq "v")
-        {
-            # handle may v property
-            # .'|'.0.v
-            $res = jm_is_integer($pval) && $pval >= 1;
-            return 0 unless $res;
-            next;
-        }
-        return 0;
-    }
-    return $must_count == 1;
-}
 
 # check $ (.)
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # or-bag with partially open objects
     # .
-    # .'|'.0
-    # .'|'.1
-    return jm_is_object($val) && (_jm_obj_1($val, undef, undef) || _jm_obj_0($val, undef, undef));
+    if (jm_is_object($val))
+    {
+        # .'|'
+        $res = 1;
+        my $compats_0 = 3;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
+        {
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
+            {
+                # .'|'.*.t
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                if ($res)
+                {
+                    $must_0_0++;
+                }
+                else
+                {
+                    $compats_0 &= 0x2;
+                    $res = 1;
+                }
+            }
+            elsif ($prop_0 eq "u")
+            {
+                # .'|'.*.u
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                if ($res)
+                {
+                    $must_1_0++;
+                }
+                else
+                {
+                    $compats_0 = 0x0;
+                    $res = 1;
+                }
+            }
+            elsif ($prop_0 eq "v")
+            {
+                # .'|'.*.v
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                unless ($res)
+                {
+                    $compats_0 &= 0x2;
+                    $res = 1;
+                }
+            }
+            else
+            {
+                # unexpected prop
+                $compats_0 &= 0x2;
+            }
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
+        }
+        $res = ($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
+    }
+    return $res;
 }
 
 

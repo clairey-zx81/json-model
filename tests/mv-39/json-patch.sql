@@ -42,14 +42,14 @@ BEGIN
       ELSEIF prop_0 = 'value' THEN
         -- .'$Operation'.'|'.*.value
         res := TRUE;
-        compats_0 = compats_0 & 0x25;
+        compats_0 := compats_0 & 0x25;
         must_0_0 := must_0_0 + 1;
         must_2_0 := must_2_0 + 1;
         must_5_0 := must_5_0 + 1;
       ELSEIF prop_0 = 'from' THEN
         -- .'$Operation'.'|'.*.from
         res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
-        compats_0 = compats_0 & 0x18;
+        compats_0 := compats_0 & 0x18;
         must_3_0 := must_3_0 + 1;
         must_4_0 := must_4_0 + 1;
       ELSEIF prop_0 = 'op' THEN
@@ -57,22 +57,22 @@ BEGIN
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'add' THEN
-            compats_0 = compats_0 & 0x1;
+            compats_0 := compats_0 & 0x1;
             must_0_0 := must_0_0 + 1;
           ELSEIF tpval_0 = 'remove' THEN
-            compats_0 = compats_0 & 0x2;
+            compats_0 := compats_0 & 0x2;
             must_1_0 := must_1_0 + 1;
           ELSEIF tpval_0 = 'replace' THEN
-            compats_0 = compats_0 & 0x4;
+            compats_0 := compats_0 & 0x4;
             must_2_0 := must_2_0 + 1;
           ELSEIF tpval_0 = 'move' THEN
-            compats_0 = compats_0 & 0x8;
+            compats_0 := compats_0 & 0x8;
             must_3_0 := must_3_0 + 1;
           ELSEIF tpval_0 = 'copy' THEN
-            compats_0 = compats_0 & 0x10;
+            compats_0 := compats_0 & 0x10;
             must_4_0 := must_4_0 + 1;
           ELSEIF tpval_0 = 'test' THEN
-            compats_0 = compats_0 & 0x20;
+            compats_0 := compats_0 & 0x20;
             must_5_0 := must_5_0 + 1;
           ELSE
             -- unexpected const value
