@@ -128,9 +128,9 @@
     "inStyles": {
       "#": "in and styles consistency (4.8.12.3)",
       "|": [
-        { "in": "_path", "?style": [ "_matrix", "_label", "_simple" ] },
+        { "in": "_path", "?style": {"|": [ "_matrix", "_label", "_simple" ]} },
         { "in": "_header", "?style": "_simple" },
-        { "in": "_query", "?style": [ "_form", "_spaceDelimited", "_pipeDelimited", "_deepObject" ] },
+        { "in": "_query", "?style": {"|": [ "_form", "_spaceDelimited", "_pipeDelimited", "_deepObject" ]} },
         { "in": "_cookie", "?style": "_form" }
       ]
     },
