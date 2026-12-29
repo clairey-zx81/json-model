@@ -41,7 +41,8 @@
       ]
     },
     "Server": {
-      "url": "$URL",
+      "#.url": "spec: URL, or relative URL, possibly with variable substitution",
+      "url": "/./",
       "?description": "",
       "?variables": { "": "$ServerVariable" },
       "/^x-/": "$ANY"
