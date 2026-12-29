@@ -4,6 +4,8 @@
   "~": "https://json-model.org/models/json-model",
   "$": {
     "": "https://json-model.org/models/openapi-311",
+    "#.ext": "could be used as inherited",
+    "Extension": { "/^x-/": "$ANY" },
     "OpenAPI": {
       "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
       "info": "$Info",
@@ -41,10 +43,10 @@
       ]
     },
     "Server": {
-      "#.url": "spec: URL, or relative URL, possibly with variable substitution",
-      "url": "/./",
-      "?description": "",
+      "#.url": "spec: URL, or relative URL, possibly with variable substitution (aka URL template)",
+      "url": "",
       "?variables": { "": "$ServerVariable" },
+      "?description": "",
       "/^x-/": "$ANY"
     },
     "ServerVariable": {
@@ -82,7 +84,7 @@
       "?head": "$Operation",
       "?patch": "$Operation",
       "?trace": "$Operation",
-      "?servers": [ "$Operation" ],
+      "?servers": [ "$Server" ],
       "?parameters": [ { "|": [ "$Parameter", "$Reference" ] } ],
       "/^x-/": "$ANY"
     },
@@ -243,6 +245,7 @@
       "?wrapped": true,
       "/^x-/": "$ANY"
     },
+    "#.ss": "Security Scheme Object (4.8.27)",
     "SS-apikey": {
       "type": "_apiKey",
       "name": "",
@@ -251,6 +254,9 @@
     "SS-http": {
       "type": "_http",
       "scheme": ""
+    },
+    "SS-mtls": {
+      "type": "_mutualTLS"
     },
     "SS-http-bearer": {
       "type": "_http",
@@ -267,26 +273,27 @@
     },
     "SecurityScheme": {
       "+": [
-        { "|": [ "$SS-apikey", "$SS-http-bearer", "$SS-http", "$SS-oauth2", "$SS-oic", "$Extension" ] },
-        { "?description": "" }
+        { "|": [ "$SS-apikey", "$SS-http-bearer", "$SS-http", "$SS-mtls", "$SS-oauth2", "$SS-oic" ] },
+        { "?description": "" },
+        "$Extension"
       ]
     },
-    "OAuthFlows": {
-      "?implicit": "$OAuthFlow",
-      "?password": "$OAuthFlow",
-      "?clientCredentials": "$OAuthFlow",
-      "?authorizationCode": "$OAuthFlow",
-      "/^x-/": "$ANY"
-    },
-    "OAuthFlow": {
-      "authorizationUrl": "$URL",
-      "tokenUrl": "$URL",
+    "#.oauth": "OAuth Flows Object (4.8.28)",
+    "commonOAuthFlow": {
       "?refreshUrl": "$URL",
       "scopes": { "": "" },
       "/^x-/": "$ANY"
     },
-    "SecurityRequirement": { "": [ "" ] },
-    "Extension": { "/^x-/": "$ANY" }
+    "oAuthAuth": { "authorizationUrl": "$URL" },
+    "oAuthTok": { "tokenUrl": "$URL" },
+    "OAuthFlows": {
+      "?implicit": { "+": [ "$oAuthAuth", "$commonOAuthFlow" ] },
+      "?password": { "+": [ "$oAuthTok", "$commonOAuthFlow" ] },
+      "?clientCredentials": { "+": [ "$oAuthTok", "$commonOAuthFlow" ] },
+      "?authorizationCode": { "+": [ "$oAuthAuth", "$oAuthTok", "$commonOAuthFlow" ] },
+      "/^x-/": "$ANY"
+    },
+    "SecurityRequirement": { "": [ "" ] }
   },
   "@": "$OpenAPI"
 }

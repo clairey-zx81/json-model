@@ -9,6 +9,10 @@
     "$#": {
       "/": ["schema", "Schema"],
       "*": {"Schema": "$ANY"}
+    },
+    "$Reference": {
+      "#": "forcibly open object",
+      "*": { "": "$ANY" }
     }
   },
   "@": "$OpenAPI"
