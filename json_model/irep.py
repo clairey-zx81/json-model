@@ -613,7 +613,16 @@ def _eval(jv: Jsonable, gen: Language) -> Block|Expr:
             case _: raise Exception(f"unexpected op code: {op}")
     elif isinstance(jv, list):
         # list of instructions (Block) fall here
-        return functools.reduce(lambda x, i: x + _eval(i, gen), jv, [])
+        # return functools.reduce(lambda x, i: x + _eval(i, gen), jv, [])
+        try:
+            reduced = []
+            for i, x in enumerate(jv):
+                reduced += _eval(x, gen)
+            return reduced
+        except Exception as e:
+            log.debug(f"exception at {i} on {x}")
+            log.error(f"reduce error {e}")
+            raise
     elif isinstance(jv, str) and jv == "":
         return [ "" ]
     else:
