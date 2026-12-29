@@ -850,8 +850,8 @@ class CodeGenerator:
             if open_models:
                 valcode += gen.if_stmt(
                     res,
-                    update_compats_musts(pcompat | set(open_objects), set()),
-                    update_compats_musts(set(open_objects) - pcompat, set()) +
+                    update_compats_musts(pcompat | set(open_models), set()),
+                    update_compats_musts(set(open_models) - pcompat, set()) +
                     gen.bool_var(res, gen.const(True))
                 )
             else:
