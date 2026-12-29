@@ -438,6 +438,10 @@ def main(jm_fun, jm_map, jmc_version):
     ap.add_argument("--test", "-t", action="store_true", help="assume test vector JSON files")
     ap.add_argument("--jsonl", "-L", action="store_true", default=False, help="assume JSONL files")
     ap.add_argument("--parse", action="store_true", default=False, help="show jsonl parse time")
+    ap.add_argument("--multiline", "--multi-line", "-ml", action="store_true", default=False,
+                    help="indent error location messages")
+    ap.add_argument("--no-multiline", "--no-multi-line", "-nml", dest="multiline", action="store_false",
+                    help="do not indent error location messages")
     ap.add_argument("values", nargs="*", help="JSON files")
     args = ap.parse_args()
 
@@ -583,7 +587,9 @@ def main(jm_fun, jm_map, jmc_version):
                 elif valid:
                     print(f"{fn}{info}: PASS")
                 elif reasons:
-                    msg = "; ".join(f"{_path(p)}: {m}" for m, p in reversed(reasons))
+                    msg = ("\n    " if args.multiline else ";").join(f"{_path(p)}: {m}" for m, p in reversed(reasons))
+                    if args.multiline:
+                        msg = f"\n    {msg}\n"
                     print(f"{fn}{info}: FAIL ({msg})")
                 else:
                     print(f"{fn}{info}: FAIL")
