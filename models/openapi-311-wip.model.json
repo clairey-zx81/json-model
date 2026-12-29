@@ -105,15 +105,12 @@
       "url": "$URL",
       "/^x-/": "$ANY"
     },
-    "parameterShare": {
+    "stuffShare": {
+      "#": "use for parameters and headers",
       "?description": "",
       "?required": true,
       "?deprecated": true,
-      "?allowEmptyValue": true,
       "/^x-/": "$ANY"
-    },
-    "commonParameter": {
-      "+": [ { "name": "" }, "$parameterShare" ]
     },
     "parameterSchemaOnly": {
       "?explode": true,
@@ -126,7 +123,7 @@
       "?content": { "": "$MediaType" }
     },
     "inStyles": {
-      "#": "in and styles consistency (4.8.12.3)",
+      "#": "parameter in and styles consistency (4.8.12.3)",
       "|": [
         { "in": "_path", "?style": {"|": [ "_matrix", "_label", "_simple" ]} },
         { "in": "_header", "?style": "_simple" },
@@ -135,9 +132,11 @@
       ]
     },
     "Parameter": {
+      "#.note": "expands to 8 overlapping cases: 4 in * 2 schema/content",
       "+": [
+        { "name": "", "?allowEmptyValue": true },
+        "$stuffShare",
         "$inStyles",
-        "$commonParameter",
         { "|": [ "$parameterSchemaOnly", "$parameterContentOnly" ] }
       ]
     },
@@ -199,9 +198,10 @@
       ]
     },
     "Header": {
-      "#": "more or less a parameter but without name and in",
+      "#": "more or less a parameter but without name, in and allowEmptyValue",
       "+": [
-        "$parameterShare",
+        "$stuffShare",
+        { "?style": "_simple" },
         { "|": [ "$parameterSchemaOnly", "$parameterContentOnly" ] }
       ]
     },
