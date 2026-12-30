@@ -7,8 +7,12 @@
   "%": {
     "<": "$https://json-model.org/models/openapi-31-wip",
     "$#": {
-      "/": ["schema", "Schema"],
-      "*": { "Schema": {"|": [ true, {"": "$ANY"} ] } }
+      "#": "drop link definition",
+      "/": "schema"
+    },
+    "$Schema": {
+      "#": "overwrite previous definition",
+      "|": [ true, {"": "$ANY"} ]
     },
     "$Reference": {
       "#": "forcibly open object",
