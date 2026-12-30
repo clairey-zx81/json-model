@@ -8,7 +8,7 @@
     "<": "$https://json-model.org/models/openapi-31-wip",
     "$#": {
       "/": ["schema", "Schema"],
-      "*": { "Schema": {"|": [ true, {"": "$ANY"} ] }
+      "*": { "Schema": {"|": [ true, {"": "$ANY"} ] } }
     },
     "$Reference": {
       "#": "forcibly open object",
