@@ -123,7 +123,7 @@
       "?examples": { "": { "|": [ "$Example", "$Reference" ] }}
     },
     "parameterContentOnly": {
-      "?content": { "": "$MediaType" }
+      "?content": { "@": { "": "$MediaType" }, "=": 1 }
     },
     "inStyles": {
       "#": "parameter in and styles consistency (4.8.12.3)",
@@ -165,9 +165,17 @@
       "/^x-/": "$ANY"
     },
     "Responses": {
-      "/^[1-5](\\d\\d|XX)$/": { "|": [ "$Response", "$Reference" ] },
-      "?default": { "|": [ "$Response", "$Reference" ] },
-      "/^x-/": "$ANY"
+      "&": [
+        {
+          "/^[1-5](\\d\\d|XX)$/": { "|": [ "$Response", "$Reference" ] },
+          "?default": { "|": [ "$Response", "$Reference" ] },
+          "/^x-/": "$ANY"
+        },
+        {
+          "#": "cannot have extensions alone",
+          "^": [ "$ANY", { "/^x-/": "$ANY" } ]
+        }
+      ]
     },
     "Response": {
       "?description": "",
