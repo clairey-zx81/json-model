@@ -17,7 +17,8 @@
     "$Reference": {
       "#": "forcibly open object",
       "*": { "": "$ANY" }
-    }
+    },
+    "$Server.url": "/^[^ ]*$/"
   },
   "@": "$OpenAPI"
 }
