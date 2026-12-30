@@ -1,14 +1,14 @@
 {
-  "#": "JSON Model for OpenAPI 3.1.1 wip compat",
+  "#": "JSON Model for OpenAPI 3.1 wip compat",
   "~": "https://json-model.org/models/json-model",
   "$": {
-    "": "https://json-model.org/models/openapi-311-wip-compat"
+    "": "https://json-model.org/models/openapi-31-wip-compat"
   },
   "%": {
-    "<": "$https://json-model.org/models/openapi-311-wip",
+    "<": "$https://json-model.org/models/openapi-31-wip",
     "$#": {
       "/": ["schema", "Schema"],
-      "*": {"Schema": "$ANY"}
+      "*": { "Schema": {"|": [ true, {"": "$ANY"} ] }
     },
     "$Reference": {
       "#": "forcibly open object",
