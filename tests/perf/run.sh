@@ -209,10 +209,10 @@ for dir ; do
   #
   jsu_opts="--quiet --id --fix --no-strict --no-reporting --loose"
 
-  # skip custom OpenAPI model as the schema does not check sub-schemas, for fairer comparison
-  # this means that a large chunk of the schema is not really checked (or 80% rejections)
+  # use custom "compatibility" OpenAPI model which skips sub-schemas and add leniency,
+  # so that it works with provided values and for fairer performance comparison.
   # also some test values use u64 max which is not compatible with jansson
-  [ $name = "openapi" ] && jsu_opts+=" --no-id --no-fix" jmc_c_run_opts+=" --clamp-ints"
+  [ $name = "openapi" ] && jsu_opts+=" --no-fix" jmc_c_run_opts+=" --clamp-ints"
 
   # always take the fuzzy version for JSON Schema Draft-04 meta schema (or 87% rejections)
   # WIP testing with geojson for performance fairness
