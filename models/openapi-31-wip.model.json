@@ -6,24 +6,47 @@
     "": "https://json-model.org/models/openapi-31",
     "#.ext": "could be used as inherited",
     "Extension": { "/^x-/": "$ANY" },
+    "openapiMust": {
+      "#": "3.1 at lease one of these is required",
+      "#.todo": "use some other trick?",
+      "|": [
+        {
+          "paths": "$Paths",
+          "?webhooks": { "": "$PathItem" },
+          "?components": "$Components"
+        },
+        {
+          "?paths": "$Paths",
+          "webhooks": { "": "$PathItem" },
+          "?components": "$Components"
+        },
+        {
+          "?paths": "$Paths",
+          "?webhooks": { "": "$PathItem" },
+          "components": "$Components"
+        }
+      ]
+    },
     "OpenAPI": {
-      "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
-      "info": "$Info",
-      "?jsonSchemaDialect": "$URL",
-      "?servers": [ "$Server" ],
-      "?paths": "$Paths",
-      "?webhooks": { "": "$PathItem" },
-      "?components": "$Components",
-      "?security": [ "$SecurityRequirement" ],
-      "?tags": [ "$Tag" ],
-      "?externalDocs": "$ExternalDocumentation",
-      "/^x-/": "$ANY"
+      "+": [
+        {
+          "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
+          "info": "$Info",
+          "?jsonSchemaDialect": "$URL",
+          "?servers": [ "$Server" ],
+          "?security": [ "$SecurityRequirement" ],
+          "?tags": [ "$Tag" ],
+          "?externalDocs": "$ExternalDocumentation",
+          "/^x-/": "$ANY"
+        },
+        "$openapiMust"
+      ]
     },
     "Info": {
       "title": "",
       "?summary": "",
       "?description": "",
-      "?termsOfService": "",
+      "?termsOfService": "$URI",
       "?contact": "$Contact",
       "?license": "$License",
       "version": "",
@@ -32,7 +55,7 @@
     "Contact": {
       "?name": "",
       "?url": "$URL",
-      "?email": "",
+      "?email": "$EMAIL",
       "/^x-/": "$ANY"
     },
     "License": {
@@ -44,7 +67,7 @@
     },
     "Server": {
       "#.url": "spec: URL, or relative URL, possibly with variable substitution (aka URL template)",
-      "url": "",
+      "url": "/^[^ ]+$/",
       "?variables": { "": "$ServerVariable" },
       "?description": "",
       "/^x-/": "$ANY"
@@ -116,14 +139,14 @@
       "/^x-/": "$ANY"
     },
     "parameterSchemaOnly": {
+      "schema": "$Schema",
       "?explode": true,
       "?allowReserved": true,
-      "?schema": "$Schema",
       "?example": "$ANY",
       "?examples": { "": { "|": [ "$Example", "$Reference" ] }}
     },
     "parameterContentOnly": {
-      "?content": { "@": { "": "$MediaType" }, "=": 1 }
+      "content": { "@": { "": "$MediaType" }, "=": 1 }
     },
     "inStyles": {
       "#": "parameter in and styles consistency (4.8.12.3)",
@@ -223,7 +246,7 @@
       "/^x-/": "$ANY"
     },
     "Reference": {
-      "_$ref": "",
+      "_$ref": "$URL_REL",
       "?summary": "",
       "?description": ""
     },
