@@ -587,7 +587,7 @@ def main(jm_fun, jm_map, jmc_version):
                 elif valid:
                     print(f"{fn}{info}: PASS")
                 elif reasons:
-                    msg = ("\n    " if args.multiline else ";").join(f"{_path(p)}: {m}" for m, p in reversed(reasons))
+                    msg = ("\n    " if args.multiline else "; ").join(f"{_path(p)}: {m}" for m, p in reversed(reasons))
                     if args.multiline:
                         msg = f"\n    {msg}\n"
                     print(f"{fn}{info}: FAIL ({msg})")
