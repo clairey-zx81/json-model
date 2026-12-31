@@ -1,5 +1,24 @@
 # JSON Model Compiler Versions
 
+## 2.1.3 on 2026-12-30
+
+- iropt: fix stupid bug with global/local variables
+- static: implement or-bag code generation approach
+- static: fix or-bag variable name collisions for python
+- c-runtime: provide faster boolean value extraction
+- c-backend: use faster int and boolean value extraction
+- c-backend: ensure that int constants have an LL suffix
+- c-backend: clamp ints late just in case
+- static: fix and improve or-bag compats/musts checks
+- static: separate shared must check in or-bag tail in some cases
+- backends: add assign language operator
+- backends: optimize "&= 0" as "= 0"
+- static: extend or-bag to accept fully or partially open objects
+- models: add openapi wip compat models, improve openapi wip model
+- py-runtime: add `--multiline` option to prettyprint error location reports
+- models: move openapi-311 as openapi-31
+- front: enable or-bag by default (for testing)
+
 ## 2.1.2 on 2026-12-24
 
 - dev: check for `main` branch before publishing

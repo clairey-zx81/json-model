@@ -2,22 +2,6 @@
 
 ## Current Tasks
 
-- [x] iropt: fix stupid bug with global/local variables
-- [x] static: implement or-bag code generation approach
-- [x] static: fix or-bag variable name collisions for python
-- [x] c-runtime: provide faster boolean value extraction
-- [x] c-backend: use faster int and boolean value extraction
-- [x] c-backend: ensure that int constants have an LL suffix
-- [x] c-backend: clamp ints late just in case
-- [x] static: fix and improve or-bag compats/musts checks
-- [x] static: separate shared must check in or-bag tail in some cases
-- [x] backends: add assign language operator
-- [x] backends: optimize "&= 0" as "= 0"
-- [x] static: extend or-bag to accept fully or partially open objects
-- [x] models: add openapi wip compat models, improve openapi wip model
-- [x] py-runtime: add `--multiline` option to prettyprint error location reports
-- [x] models: move openapi-311 as openapi-31
-- [x] front: enable or-bag by default (for testing)
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
 - [ ] static: extend or-bag to accept _typed_ fully open objects
