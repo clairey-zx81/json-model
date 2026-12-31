@@ -153,9 +153,7 @@ It should be noted that benchmarking conditions are quite different compared to 
    - All tests for one schema are measured together: this reduces measure overheads,
      is less favorable to cache effects, and makes it impossible to investigate
      individual test figures.
-5. The runs also measure parse times, which is an interesting comparison point because
-   use cases really need json validation to be in the same order of magnitude than
-   parsing.
-6. Performance runs uses multiple dockers through github actions:
-   Runners assigned to the job were not always homogeneous with older scripts, which
-   resulted in unstable reports, but now seem to be identical.
+5. The runs also measure parse times, which is an interesting comparison point because use cases
+   really need json validation to be in the same order of magnitude than parsing.
+6. The runs relie on Azure VMs, care must be taken they they are homogeneous and comparable between
+   runs.
