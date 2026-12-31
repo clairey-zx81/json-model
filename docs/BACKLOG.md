@@ -17,13 +17,13 @@
 - [x] models: add openapi wip compat models, improve openapi wip model
 - [x] py-runtime: add `--multiline` option to prettyprint error location reports
 - [x] models: move openapi-311 as openapi-31
+- [x] front: enable or-bag by default (for testing)
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
 - [ ] static: extend or-bag to accept _typed_ fully open objects
 - [ ] front: add compilation options as comments to generated code
 - [ ] front: add --clamp-ints on compiler input
 - [ ] static: devise per-language cost model to compare disjunct vs or-bag vs others
-- [ ] static: decide when to enable or-bag
 - [ ] static: or-bag sort props by must / may / others
 - [ ] gen: move hexa hint to const
 - [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)
