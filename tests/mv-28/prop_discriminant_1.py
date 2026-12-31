@@ -23,215 +23,98 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
 
 check_model_map: PropMap
 
-# object .'|'.4
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        if prop == "b":
-            # handle must b property
-            must_count += 1
-            # .'|'.4.b
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "c":
-            # handle must c property
-            must_count += 1
-            # .'|'.4.c
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "d":
-            # handle must d property
-            must_count += 1
-            # .'|'.4.d
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "e":
-            # handle must e property
-            must_count += 1
-            # .'|'.4.e
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        if prop == "r":
-            # handle may r property
-            # .'|'.4.r
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        return False
-    return must_count == 4
-
-# object .'|'.3
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        if prop == "a":
-            # handle must a property
-            must_count += 1
-            # .'|'.3.a
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "e":
-            # handle must e property
-            must_count += 1
-            # .'|'.3.e
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        if prop == "s":
-            # handle may s property
-            # .'|'.3.s
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "q":
-            # handle may q property
-            # .'|'.3.q
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        return False
-    return must_count == 2
-
-# object .'|'.2
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        if prop == "a":
-            # handle must a property
-            must_count += 1
-            # .'|'.2.a
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "d":
-            # handle must d property
-            must_count += 1
-            # .'|'.2.d
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        if prop == "u":
-            # handle may u property
-            # .'|'.2.u
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "x":
-            # handle may x property
-            # .'|'.2.x
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        return False
-    return must_count == 2
-
-# object .'|'.1
-def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        if prop == "a":
-            # handle must a property
-            must_count += 1
-            # .'|'.1.a
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "c":
-            # handle must c property
-            must_count += 1
-            # .'|'.1.c
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        if prop == "v":
-            # handle may v property
-            # .'|'.1.v
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "z":
-            # handle may z property
-            # .'|'.1.z
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        return False
-    return must_count == 2
-
-# object .'|'.0
-def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        if prop == "a":
-            # handle must a property
-            must_count += 1
-            # .'|'.0.a
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "b":
-            # handle must b property
-            must_count += 1
-            # .'|'.0.b
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        if prop == "z":
-            # handle may z property
-            # .'|'.0.z
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        elif prop == "w":
-            # handle may w property
-            # .'|'.0.w
-            res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-            if not res:
-                return False
-            continue
-        return False
-    return must_count == 2
-
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # objects with partial incompatible mandatory properties
     # .
-    return isinstance(val, dict) and ("b" in val and _jm_obj_4(val, None, None) or "c" in val and _jm_obj_3(val, None, None) or "d" in val and _jm_obj_2(val, None, None) or "e" in val and _jm_obj_1(val, None, None) or "b" in val and _jm_obj_0(val, None, None))
+    if isinstance(val, dict):
+        # .'|'
+        res = True
+        compats_0: int = 31
+        must_0_0: int = 0
+        must_1_0: int = 0
+        must_2_0: int = 0
+        must_3_0: int = 0
+        must_4_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "a":
+                # .'|'.*.a
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0xf
+                must_0_0 += 1
+                must_1_0 += 1
+                must_2_0 += 1
+                must_3_0 += 1
+            elif prop_0 == "b":
+                # .'|'.*.b
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x11
+                must_0_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "z":
+                # .'|'.*.z
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x3
+            elif prop_0 == "w":
+                # .'|'.*.w
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x1
+            elif prop_0 == "c":
+                # .'|'.*.c
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x12
+                must_1_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "v":
+                # .'|'.*.v
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x2
+            elif prop_0 == "d":
+                # .'|'.*.d
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x14
+                must_2_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "u":
+                # .'|'.*.u
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x4
+            elif prop_0 == "x":
+                # .'|'.*.x
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x4
+            elif prop_0 == "e":
+                # .'|'.*.e
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "s":
+                # .'|'.*.s
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x8
+            elif prop_0 == "q":
+                # .'|'.*.q
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x8
+            elif prop_0 == "r":
+                # .'|'.*.r
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x10
+            else:
+                # closed
+                res = False
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2 or (compats_0 & 0x10) != 0 and must_4_0 == 4
+    else:
+        res = False
+    return res
 
 
 # initialization guard

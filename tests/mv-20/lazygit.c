@@ -17,44 +17,44 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_2_str_test(const char *);
-static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static jm_constmap_t _jm_map_0_tab[4];
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_3_str_test(const char *);
-static bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
 #define _jm_re_1(s, p, r) jm_re_dot(s)
-static bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_4_str_test(const char *);
 static INLINE bool _jm_cst_5_str_test(const char *);
-static bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_6_str_test(const char *);
 static INLINE bool _jm_cst_7_str_test(const char *);
 static INLINE bool _jm_cst_8_str_test(const char *);
-static bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_9_str_test(const char *);
-static bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_10_str_test(const char *);
-static bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_11_str_test(const char *);
+static bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_12_str_test(const char *);
 static INLINE bool _jm_cst_13_str_test(const char *);
-static bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_14_str_test(const char *);
+static bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -62,16 +62,14 @@ static bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_re_2_re2 = NULL;
 static int _jm_re_2_nn = 0;
 static bool _jm_re_2(const char *s, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_15_str_test(const char *);
-static bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[10];
 const size_t check_model_map_size = 10;
@@ -307,52 +305,6 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-// object .'$Prompts'.'|'.0.suggestions.'|'.1
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$Prompts'.'|'.0.suggestions.'|'.1]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_1 = (jm_path_t) { prop, 0, path, NULL };
-        if (likely(jm_str_eq_8(prop, 0x00646e616d6d6f63LL)))
-        {
-            // handle must command property
-            must_count += 1;
-            // .'$Prompts'.'|'.0.suggestions.'|'.1.command
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.1.command]", (path ? &lpath_1 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.suggestions.'|'.1.command]", (path ? &lpath_1 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.0.suggestions.'|'.1]", (path ? &lpath_1 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "command") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <command> [.'$Prompts'.'|'.0.suggestions.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
 static INLINE bool _jm_cst_2_str_test(const char *s)
 {
     return
@@ -364,52 +316,6 @@ static INLINE bool _jm_cst_2_str_test(const char *s)
         || jm_str_eq_8(s, 0x736568636e617262LL) && jm_str_eq_0(s + 8)  // "branches"
         || jm_str_eq_8(s, 0x724265746f6d6572LL) && jm_str_eq_7(s + 8, 0x0000736568636e61LL)  // "remoteBranches"
     ;
-}
-
-// object .'$Prompts'.'|'.0.suggestions.'|'.0
-static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$Prompts'.'|'.0.suggestions.'|'.0]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_2 = (jm_path_t) { prop, 0, path, NULL };
-        if (likely(jm_str_eq_7(prop, 0x0000746573657270LL)))
-        {
-            // handle must preset property
-            must_count += 1;
-            // .'$Prompts'.'|'.0.suggestions.'|'.0.preset
-            res = json_is_string(pval) && _jm_cst_2_str_test(json_string_value(pval));
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.0.preset.'|']", (path ? &lpath_2 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.suggestions.'|'.0.preset]", (path ? &lpath_2 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.0.suggestions.'|'.0]", (path ? &lpath_2 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "preset") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <preset> [.'$Prompts'.'|'.0.suggestions.'|'.0]", path);
-            }
-        }
-        return false;
-    }
-    return true;
 }
 
 // object .'$Prompts'.'|'.0
@@ -486,32 +392,70 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
         {
             // handle may suggestions property
             // .'$Prompts'.'|'.0.suggestions
-            res = json_is_object(pval);
-            if (likely(res))
+            if (likely(json_is_object(pval)))
             {
-                // .'$Prompts'.'|'.0.suggestions.'|'.0
-                res = _jm_obj_2(pval, (path ? &lpath_0 : NULL), rep);
-                if (unlikely(! res))
+                // .'$Prompts'.'|'.0.suggestions.'|'
+                res = true;
+                int64_t compats_0 = 3;
+                int64_t must_0_0 = 0;
+                int64_t must_1_0 = 0;
+                const char *prop_0;
+                json_t *pval_0;
+                json_object_foreach((json_t *) pval, prop_0, pval_0)
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Prompts'.'|'.0.suggestions.'|'.0]", (path ? &lpath_0 : NULL));
-                    // .'$Prompts'.'|'.0.suggestions.'|'.1
-                    res = _jm_obj_1(pval, (path ? &lpath_0 : NULL), rep);
+                    if (jm_str_eq_7(prop_0, 0x0000746573657270LL))
+                    {
+                        // .'$Prompts'.'|'.0.suggestions.'|'.*.preset
+                        res = json_is_string(pval_0) && _jm_cst_2_str_test(json_string_value(pval_0));
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path ? &lpath_0 : NULL));
+                        }
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
+                    }
+                    else if (likely(jm_str_eq_8(prop_0, 0x00646e616d6d6f63LL)))
+                    {
+                        // .'$Prompts'.'|'.0.suggestions.'|'.*.command
+                        res = json_is_string(pval_0);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path ? &lpath_0 : NULL));
+                        }
+                        compats_0 &= 0x2;
+                        must_1_0 += 1;
+                    }
+                    else
+                    {
+                        // closed
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                    }
+                    if (unlikely(compats_0 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no option left  [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                    }
+                    if (unlikely(! res))
+                        break;
+                }
+                if (res)
+                {
+                    // must checks
+                    res = (compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1;
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$Prompts'.'|'.0.suggestions.'|'.1]", (path ? &lpath_0 : NULL));
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
                     }
-                }
-                if (likely(res))
-                {
-                    if (rep) jm_report_free_entries(rep);
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "no model matched [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
                 }
             }
             else
             {
+                res = false;
                 if (rep) jm_report_add_entry(rep, "unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
             }
             if (unlikely(! res))
@@ -547,7 +491,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.1
-static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -560,7 +504,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_3 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_1 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -569,8 +513,8 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x006d7269666e6f63LL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -580,11 +524,11 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must title property
             must_count += 1;
             // .'$Prompts'.'|'.1.title
-            res = json_model_6(pval, (path ? &lpath_3 : NULL), rep);
+            res = json_model_6(pval, (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -594,11 +538,11 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must key property
             must_count += 1;
             // .'$Prompts'.'|'.1.key
-            res = json_model_7(pval, (path ? &lpath_3 : NULL), rep);
+            res = json_model_7(pval, (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -610,13 +554,13 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.1.body]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.1.body]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.1]", (path ? &lpath_3 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.1]", (path ? &lpath_1 : NULL));
         return false;
     }
     if (unlikely(must_count != 3))
@@ -642,7 +586,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.2.options.'@'.0
-static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -655,17 +599,17 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_5 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_3 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_6(prop, 0x00000065756c6176LL))
         {
             // handle must value property
             must_count += 1;
             // .'$Prompts'.'|'.2.options.'@'.0.value
-            res = json_model_8(pval, (path ? &lpath_5 : NULL), rep);
+            res = json_model_8(pval, (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_3 : NULL));
                 return false;
             }
             continue;
@@ -677,8 +621,8 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_3 : NULL));
                 return false;
             }
             continue;
@@ -690,13 +634,13 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_3 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path ? &lpath_5 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path ? &lpath_3 : NULL));
         return false;
     }
     if (unlikely(must_count != 1))
@@ -714,7 +658,7 @@ static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.2
-static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -727,7 +671,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_4 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_2 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -736,8 +680,8 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000756e656dLL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menu\" [.'$Prompts'.'|'.2.type]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.type]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menu\" [.'$Prompts'.'|'.2.type]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.type]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
@@ -747,11 +691,11 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must title property
             must_count += 1;
             // .'$Prompts'.'|'.2.title
-            res = json_model_6(pval, (path ? &lpath_4 : NULL), rep);
+            res = json_model_6(pval, (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.2.title]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.title]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.2.title]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.title]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
@@ -761,11 +705,11 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must key property
             must_count += 1;
             // .'$Prompts'.'|'.2.key
-            res = json_model_7(pval, (path ? &lpath_4 : NULL), rep);
+            res = json_model_7(pval, (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.2.key]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.key]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.2.key]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.key]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
@@ -783,36 +727,36 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
                 json_t *arr_2_item;
                 jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
                 {
-                    jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_4 : NULL), NULL };
+                    jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_2 : NULL), NULL };
                     // .'$Prompts'.'|'.2.options.'@'.0
-                    res = _jm_obj_5(arr_2_item, ((path ? &lpath_4 : NULL) ? &arr_2_lpath : NULL), rep);
+                    res = _jm_obj_3(arr_2_item, ((path ? &lpath_2 : NULL) ? &arr_2_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path ? &lpath_4 : NULL) ? &arr_2_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path ? &lpath_2 : NULL) ? &arr_2_lpath : NULL));
                         break;
                     }
                 }
             }
             if (likely(res))
             {
-                res = jm_obj_array_is_unique(pval, (path ? &lpath_4 : NULL), rep);
+                res = jm_obj_array_is_unique(pval, (path ? &lpath_2 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "constraints failed [.'$Prompts'.'|'.2.options]", (path ? &lpath_4 : NULL));
+                    if (rep) jm_report_add_entry(rep, "constraints failed [.'$Prompts'.'|'.2.options]", (path ? &lpath_2 : NULL));
                 }
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Prompts'.'|'.2.options.'@']", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Prompts'.'|'.2.options.'@']", (path ? &lpath_2 : NULL));
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2]", (path ? &lpath_4 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2]", (path ? &lpath_2 : NULL));
         return false;
     }
     if (unlikely(must_count != 4))
@@ -842,7 +786,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.3
-static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -855,7 +799,7 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_6 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_4 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -865,8 +809,8 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x6d6f7246756e656dLL) && jm_str_eq_8(sval_0 + 8, 0x00646e616d6d6f43LL));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -876,11 +820,11 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must title property
             must_count += 1;
             // .'$Prompts'.'|'.3.title
-            res = json_model_6(pval, (path ? &lpath_6 : NULL), rep);
+            res = json_model_6(pval, (path ? &lpath_4 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -890,11 +834,11 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must key property
             must_count += 1;
             // .'$Prompts'.'|'.3.key
-            res = json_model_7(pval, (path ? &lpath_6 : NULL), rep);
+            res = json_model_7(pval, (path ? &lpath_4 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -907,8 +851,8 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -920,8 +864,8 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -933,8 +877,8 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -946,13 +890,13 @@ static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.3]", (path ? &lpath_6 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.3]", (path ? &lpath_4 : NULL));
         return false;
     }
     if (unlikely(must_count != 4))
@@ -1030,7 +974,7 @@ static INLINE bool _jm_cst_3_str_test(const char *s)
 }
 
 // object .gui.commitLength
-static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1042,7 +986,7 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_9 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_7 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(jm_str_eq_5(prop, 0x00000000776f6873LL)))
         {
             // handle may show property
@@ -1050,13 +994,13 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.gui.commitLength.show]", (path ? &lpath_9 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.commitLength.show]", (path ? &lpath_9 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.gui.commitLength.show]", (path ? &lpath_7 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.commitLength.show]", (path ? &lpath_7 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.commitLength]", (path ? &lpath_9 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.commitLength]", (path ? &lpath_7 : NULL));
         return false;
     }
     return true;
@@ -1064,7 +1008,7 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
 
 
 // object .gui.branchColors
-static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1076,21 +1020,21 @@ static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_10 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_8 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(_jm_re_1(prop, path, rep)))
         {
             // handle 1 re props
             // .gui.branchColors.'/./'
-            res = json_model_2(pval, (path ? &lpath_10 : NULL), rep);
+            res = json_model_2(pval, (path ? &lpath_8 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$color\" [.gui.branchColors.'/./']", (path ? &lpath_10 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$color\" [.gui.branchColors.'/./']", (path ? &lpath_8 : NULL));
                 return false;
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.branchColors]", (path ? &lpath_10 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.branchColors]", (path ? &lpath_8 : NULL));
             return false;
         }
     }
@@ -1122,7 +1066,7 @@ static INLINE bool _jm_cst_5_str_test(const char *s)
 }
 
 // object .gui.theme
-static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1134,7 +1078,7 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_11 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_9 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_0 = *((uint32_t *) (prop));
         if (hash_0 <= 0x656c6573)
         {
@@ -1142,11 +1086,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may inactiveBorderColor property
                 // .gui.theme.inactiveBorderColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.inactiveBorderColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.inactiveBorderColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1155,11 +1099,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may selectedLineBgColor property
                 // .gui.theme.selectedLineBgColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.selectedLineBgColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.selectedLineBgColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1168,11 +1112,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may selectedRangeBgColor property
                 // .gui.theme.selectedRangeBgColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.selectedRangeBgColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.selectedRangeBgColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1181,11 +1125,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may defaultFgColor property
                 // .gui.theme.defaultFgColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.defaultFgColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.defaultFgColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1197,11 +1141,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may activeBorderColor property
                 // .gui.theme.activeBorderColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.activeBorderColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.activeBorderColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1210,11 +1154,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may searchingActiveBorderColor property
                 // .gui.theme.searchingActiveBorderColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.searchingActiveBorderColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.searchingActiveBorderColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1223,11 +1167,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may optionsTextColor property
                 // .gui.theme.optionsTextColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.optionsTextColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.optionsTextColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1236,11 +1180,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may cherryPickedCommitBgColor property
                 // .gui.theme.cherryPickedCommitBgColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1249,11 +1193,11 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may cherryPickedCommitFgColor property
                 // .gui.theme.cherryPickedCommitFgColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
@@ -1262,17 +1206,17 @@ static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may unstagedChangesColor property
                 // .gui.theme.unstagedChangesColor
-                res = json_model_3(pval, (path ? &lpath_11 : NULL), rep);
+                res = json_model_3(pval, (path ? &lpath_9 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", (path ? &lpath_11 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.unstagedChangesColor]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", (path ? &lpath_9 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme.unstagedChangesColor]", (path ? &lpath_9 : NULL));
                     return false;
                 }
                 continue;
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.theme]", (path ? &lpath_11 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.theme]", (path ? &lpath_9 : NULL));
         return false;
     }
     return true;
@@ -1306,7 +1250,7 @@ static INLINE bool _jm_cst_8_str_test(const char *s)
 }
 
 // object .gui.authorColors
-static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1318,21 +1262,21 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_12 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_10 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(_jm_re_1(prop, path, rep)))
         {
             // handle 1 re props
             // .gui.authorColors.'/./'
-            res = json_model_2(pval, (path ? &lpath_12 : NULL), rep);
+            res = json_model_2(pval, (path ? &lpath_10 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$color\" [.gui.authorColors.'/./']", (path ? &lpath_12 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$color\" [.gui.authorColors.'/./']", (path ? &lpath_10 : NULL));
                 return false;
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.authorColors]", (path ? &lpath_12 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.gui.authorColors]", (path ? &lpath_10 : NULL));
             return false;
         }
     }
@@ -1340,7 +1284,7 @@ static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .gui
-static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1352,7 +1296,7 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_8 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_6 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_1 = *((uint32_t *) (prop));
         if (hash_1 <= 0x6e69616d)
         {
@@ -1365,8 +1309,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval) && _jm_cst_4_str_test(json_string_value(pval));
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.windowSize.'|']", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.windowSize]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.windowSize.'|']", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.windowSize]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1383,16 +1327,16 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                         res = fval_0 <= 1.0;
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "constraints failed [.gui.sidePanelWidth]", (path ? &lpath_8 : NULL));
+                            if (rep) jm_report_add_entry(rep, "constraints failed [.gui.sidePanelWidth]", (path ? &lpath_6 : NULL));
                         }
                     }
                     else
                     {
-                        if (rep) jm_report_add_entry(rep, "not a 0.0 strict float [.gui.sidePanelWidth.'@']", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a 0.0 strict float [.gui.sidePanelWidth.'@']", (path ? &lpath_6 : NULL));
                     }
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.sidePanelWidth]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.sidePanelWidth]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1404,8 +1348,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.expandFocusedSidePanel]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.expandFocusedSidePanel]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.expandFocusedSidePanel]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.expandFocusedSidePanel]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1417,8 +1361,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval) && _jm_cst_5_str_test(json_string_value(pval));
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.language.'|']", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.language]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.language.'|']", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.language]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1430,8 +1374,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.gui.timeFormat]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.timeFormat]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.gui.timeFormat]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.timeFormat]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1440,11 +1384,11 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     // handle may theme property
                     // .gui.theme
-                    res = _jm_obj_10(pval, (path ? &lpath_8 : NULL), rep);
+                    res = _jm_obj_8(pval, (path ? &lpath_6 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.theme]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.theme]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.theme]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1456,8 +1400,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval) && _jm_cst_6_str_test(json_string_value(pval));
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.nerdFontsVersion.'|']", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.nerdFontsVersion]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.nerdFontsVersion.'|']", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.nerdFontsVersion]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1469,8 +1413,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval) && _jm_cst_7_str_test(json_string_value(pval));
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.splitDiff.'|']", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.splitDiff]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.splitDiff.'|']", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.splitDiff]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1482,8 +1426,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval) && _jm_cst_8_str_test(json_string_value(pval));
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.border.'|']", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.border]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.border.'|']", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.border]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1495,8 +1439,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.animateExplosion]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.animateExplosion]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.animateExplosion]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.animateExplosion]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1505,11 +1449,11 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     // handle may authorColors property
                     // .gui.authorColors
-                    res = _jm_obj_11(pval, (path ? &lpath_8 : NULL), rep);
+                    res = _jm_obj_9(pval, (path ? &lpath_6 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.authorColors]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.authorColors]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.authorColors]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.authorColors]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1524,8 +1468,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval) && _jm_cst_3_str_test(json_string_value(pval));
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.mainPanelSplitMode.'|']", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.mainPanelSplitMode]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "value not in enum [.gui.mainPanelSplitMode.'|']", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.mainPanelSplitMode]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1534,11 +1478,11 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     // handle may commitLength property
                     // .gui.commitLength
-                    res = _jm_obj_8(pval, (path ? &lpath_8 : NULL), rep);
+                    res = _jm_obj_6(pval, (path ? &lpath_6 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.commitLength]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.commitLength]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.commitLength]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.commitLength]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1550,8 +1494,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a 0 strict int [.gui.commandLogSize]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.commandLogSize]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a 0 strict int [.gui.commandLogSize]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.commandLogSize]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1560,11 +1504,11 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                 {
                     // handle may branchColors property
                     // .gui.branchColors
-                    res = _jm_obj_9(pval, (path ? &lpath_8 : NULL), rep);
+                    res = _jm_obj_7(pval, (path ? &lpath_6 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.branchColors]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.branchColors]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.gui.branchColors]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.branchColors]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1582,8 +1526,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a 1 strict int [.gui.scrollHeight]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.scrollHeight]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a 1 strict int [.gui.scrollHeight]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.scrollHeight]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1595,8 +1539,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.scrollPastBottom]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.scrollPastBottom]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.scrollPastBottom]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.scrollPastBottom]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1608,8 +1552,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_string(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.gui.shortTimeFormat]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.shortTimeFormat]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.gui.shortTimeFormat]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.shortTimeFormat]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1621,8 +1565,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.mouseEvents]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.mouseEvents]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.mouseEvents]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.mouseEvents]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1634,8 +1578,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.skipDiscardChangeWarning]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.skipDiscardChangeWarning]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.skipDiscardChangeWarning]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.skipDiscardChangeWarning]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1647,8 +1591,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.skipStashWarning]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.skipStashWarning]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.skipStashWarning]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.skipStashWarning]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1660,8 +1604,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.skipRewordInEditorWarning]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.skipRewordInEditorWarning]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.skipRewordInEditorWarning]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.skipRewordInEditorWarning]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1676,8 +1620,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showFileTree]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showFileTree]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showFileTree]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showFileTree]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1689,8 +1633,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showListFooter]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showListFooter]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showListFooter]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showListFooter]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1702,8 +1646,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showRandomTip]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showRandomTip]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showRandomTip]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showRandomTip]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1715,8 +1659,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showBranchCommitHash]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showBranchCommitHash]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showBranchCommitHash]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showBranchCommitHash]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1728,8 +1672,8 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showBottomLine]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showBottomLine]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showBottomLine]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showBottomLine]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
@@ -1741,15 +1685,15 @@ static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *re
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showCommandLog]", (path ? &lpath_8 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showCommandLog]", (path ? &lpath_8 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.gui.showCommandLog]", (path ? &lpath_6 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui.showCommandLog]", (path ? &lpath_6 : NULL));
                         return false;
                     }
                     continue;
                 }
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.gui]", (path ? &lpath_8 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.gui]", (path ? &lpath_6 : NULL));
         return false;
     }
     return true;
@@ -1773,7 +1717,7 @@ static INLINE bool _jm_cst_9_str_test(const char *s)
 }
 
 // object .os
-static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1785,7 +1729,7 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_13 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_11 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_2 = *((uint32_t *) (prop));
         if (hash_2 <= 0x6e65706f)
         {
@@ -1796,8 +1740,8 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.open]", (path ? &lpath_13 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.open]", (path ? &lpath_13 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.open]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.open]", (path ? &lpath_11 : NULL));
                     return false;
                 }
                 continue;
@@ -1809,8 +1753,8 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.openLink]", (path ? &lpath_13 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.openLink]", (path ? &lpath_13 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.openLink]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.openLink]", (path ? &lpath_11 : NULL));
                     return false;
                 }
                 continue;
@@ -1825,8 +1769,8 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.copyToClipboardCmd]", (path ? &lpath_13 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.copyToClipboardCmd]", (path ? &lpath_13 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.copyToClipboardCmd]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.copyToClipboardCmd]", (path ? &lpath_11 : NULL));
                     return false;
                 }
                 continue;
@@ -1838,8 +1782,8 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval) && _jm_cst_9_str_test(json_string_value(pval));
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "value not in enum [.os.editPreset.'|']", (path ? &lpath_13 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.editPreset]", (path ? &lpath_13 : NULL));
+                    if (rep) jm_report_add_entry(rep, "value not in enum [.os.editPreset.'|']", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.editPreset]", (path ? &lpath_11 : NULL));
                     return false;
                 }
                 continue;
@@ -1851,8 +1795,8 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.edit]", (path ? &lpath_13 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.edit]", (path ? &lpath_13 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.edit]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.edit]", (path ? &lpath_11 : NULL));
                     return false;
                 }
                 continue;
@@ -1864,8 +1808,8 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.editAtLine]", (path ? &lpath_13 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.editAtLine]", (path ? &lpath_13 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.editAtLine]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.editAtLine]", (path ? &lpath_11 : NULL));
                     return false;
                 }
                 continue;
@@ -1877,21 +1821,21 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.editAtLineAndWait]", (path ? &lpath_13 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.editAtLineAndWait]", (path ? &lpath_13 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.os.editAtLineAndWait]", (path ? &lpath_11 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os.editAtLineAndWait]", (path ? &lpath_11 : NULL));
                     return false;
                 }
                 continue;
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.os]", (path ? &lpath_13 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.os]", (path ? &lpath_11 : NULL));
         return false;
     }
     return true;
 }
 
 // object .refresher
-static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1903,7 +1847,7 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_14 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_12 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_8(prop, 0x4968736572666572LL) && jm_str_eq_8(prop + 8, 0x006c61767265746eLL))
         {
             // handle may refreshInterval property
@@ -1911,8 +1855,8 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.refresher.refreshInterval]", (path ? &lpath_14 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.refresher.refreshInterval]", (path ? &lpath_14 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.refresher.refreshInterval]", (path ? &lpath_12 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.refresher.refreshInterval]", (path ? &lpath_12 : NULL));
                 return false;
             }
             continue;
@@ -1924,13 +1868,13 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.refresher.fetchInterval]", (path ? &lpath_14 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.refresher.fetchInterval]", (path ? &lpath_14 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.refresher.fetchInterval]", (path ? &lpath_12 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.refresher.fetchInterval]", (path ? &lpath_12 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.refresher]", (path ? &lpath_14 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.refresher]", (path ? &lpath_12 : NULL));
         return false;
     }
     return true;
@@ -1946,7 +1890,7 @@ static INLINE bool _jm_cst_10_str_test(const char *s)
 }
 
 // object .update
-static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -1958,7 +1902,7 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_15 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_13 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_7(prop, 0x0000646f6874656dLL))
         {
             // handle may method property
@@ -1966,8 +1910,8 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_10_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.update.method.'|']", (path ? &lpath_15 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.update.method]", (path ? &lpath_15 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.update.method.'|']", (path ? &lpath_13 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.update.method]", (path ? &lpath_13 : NULL));
                 return false;
             }
             continue;
@@ -1979,13 +1923,13 @@ static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.update.days]", (path ? &lpath_15 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.update.days]", (path ? &lpath_15 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.update.days]", (path ? &lpath_13 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.update.days]", (path ? &lpath_13 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.update]", (path ? &lpath_15 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.update]", (path ? &lpath_13 : NULL));
         return false;
     }
     return true;
@@ -2000,7 +1944,7 @@ static INLINE bool _jm_cst_11_str_test(const char *s)
 }
 
 // object .git.paging
-static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2012,7 +1956,7 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_17 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_15 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x677241726f6c6f63LL) && jm_str_eq_0(prop + 8)))
         {
             // handle may colorArg property
@@ -2020,8 +1964,8 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_11_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.git.paging.colorArg.'|']", (path ? &lpath_17 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging.colorArg]", (path ? &lpath_17 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.git.paging.colorArg.'|']", (path ? &lpath_15 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging.colorArg]", (path ? &lpath_15 : NULL));
                 return false;
             }
             continue;
@@ -2033,8 +1977,8 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.git.paging.useConfig]", (path ? &lpath_17 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging.useConfig]", (path ? &lpath_17 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.git.paging.useConfig]", (path ? &lpath_15 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging.useConfig]", (path ? &lpath_15 : NULL));
                 return false;
             }
             continue;
@@ -2051,28 +1995,28 @@ static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = (jm_str_ne_0(sval_1));
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "constraints failed [.git.paging.pager]", (path ? &lpath_17 : NULL));
+                    if (rep) jm_report_add_entry(rep, "constraints failed [.git.paging.pager]", (path ? &lpath_15 : NULL));
                 }
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.paging.pager.'@']", (path ? &lpath_17 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.paging.pager.'@']", (path ? &lpath_15 : NULL));
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging.pager]", (path ? &lpath_17 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging.pager]", (path ? &lpath_15 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.paging]", (path ? &lpath_17 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.paging]", (path ? &lpath_15 : NULL));
         return false;
     }
     return true;
 }
 
 // object .git.merging
-static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2084,7 +2028,7 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_18 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_16 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_8(prop, 0x6f436c61756e616dLL) && jm_str_eq_5(prop + 8, 0x0000000074696d6dLL))
         {
             // handle may manualCommit property
@@ -2092,8 +2036,8 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.git.merging.manualCommit]", (path ? &lpath_18 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.merging.manualCommit]", (path ? &lpath_18 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.git.merging.manualCommit]", (path ? &lpath_16 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.merging.manualCommit]", (path ? &lpath_16 : NULL));
                 return false;
             }
             continue;
@@ -2105,20 +2049,20 @@ static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.merging.args]", (path ? &lpath_18 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.merging.args]", (path ? &lpath_18 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.merging.args]", (path ? &lpath_16 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.merging.args]", (path ? &lpath_16 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.merging]", (path ? &lpath_18 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.merging]", (path ? &lpath_16 : NULL));
         return false;
     }
     return true;
 }
 
 // object .git.commit
-static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2130,7 +2074,7 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_19 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_17 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(jm_str_eq_8(prop, 0x0066664f6e676973LL)))
         {
             // handle may signOff property
@@ -2138,20 +2082,20 @@ static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.git.commit.signOff]", (path ? &lpath_19 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.commit.signOff]", (path ? &lpath_19 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.git.commit.signOff]", (path ? &lpath_17 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.commit.signOff]", (path ? &lpath_17 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.commit]", (path ? &lpath_19 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.commit]", (path ? &lpath_17 : NULL));
         return false;
     }
     return true;
 }
 
 // object .git.commitPrefixes.'/./'
-static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2164,17 +2108,17 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_21 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_19 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_8(prop, 0x006e726574746170LL))
         {
             // handle must pattern property
             must_count += 1;
             // .git.commitPrefixes.'/./'.pattern
-            res = json_model_8(pval, (path ? &lpath_21 : NULL), rep);
+            res = json_model_8(pval, (path ? &lpath_19 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.git.commitPrefixes.'/./'.pattern]", (path ? &lpath_21 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.git.commitPrefixes.'/./'.pattern]", (path ? &lpath_21 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.git.commitPrefixes.'/./'.pattern]", (path ? &lpath_19 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.git.commitPrefixes.'/./'.pattern]", (path ? &lpath_19 : NULL));
                 return false;
             }
             continue;
@@ -2184,16 +2128,16 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
             // handle must replace property
             must_count += 1;
             // .git.commitPrefixes.'/./'.replace
-            res = json_model_8(pval, (path ? &lpath_21 : NULL), rep);
+            res = json_model_8(pval, (path ? &lpath_19 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.git.commitPrefixes.'/./'.replace]", (path ? &lpath_21 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.git.commitPrefixes.'/./'.replace]", (path ? &lpath_21 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.git.commitPrefixes.'/./'.replace]", (path ? &lpath_19 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.git.commitPrefixes.'/./'.replace]", (path ? &lpath_19 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.commitPrefixes.'/./']", (path ? &lpath_21 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.commitPrefixes.'/./']", (path ? &lpath_19 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -2215,7 +2159,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // object .git.commitPrefixes
-static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2227,21 +2171,21 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_20 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_18 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(_jm_re_1(prop, path, rep)))
         {
             // handle 1 re props
             // .git.commitPrefixes.'/./'
-            res = _jm_obj_20(pval, (path ? &lpath_20 : NULL), rep);
+            res = _jm_obj_18(pval, (path ? &lpath_18 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.git.commitPrefixes.'/./']", (path ? &lpath_20 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.git.commitPrefixes.'/./']", (path ? &lpath_18 : NULL));
                 return false;
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.git.commitPrefixes]", (path ? &lpath_20 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.git.commitPrefixes]", (path ? &lpath_18 : NULL));
             return false;
         }
     }
@@ -2268,7 +2212,7 @@ static INLINE bool _jm_cst_13_str_test(const char *s)
 }
 
 // object .git.log
-static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2280,7 +2224,7 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_22 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_20 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_6(prop, 0x000000726564726fLL)))
         {
             // handle may order property
@@ -2288,8 +2232,8 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_12_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.git.log.order.'|']", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log.order]", (path ? &lpath_22 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.git.log.order.'|']", (path ? &lpath_20 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log.order]", (path ? &lpath_20 : NULL));
                 return false;
             }
             continue;
@@ -2301,8 +2245,8 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_13_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.git.log.showGraph.'|']", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log.showGraph]", (path ? &lpath_22 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.git.log.showGraph.'|']", (path ? &lpath_20 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log.showGraph]", (path ? &lpath_20 : NULL));
                 return false;
             }
             continue;
@@ -2314,20 +2258,20 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.git.log.showWholeGraph]", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log.showWholeGraph]", (path ? &lpath_22 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.git.log.showWholeGraph]", (path ? &lpath_20 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log.showWholeGraph]", (path ? &lpath_20 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.log]", (path ? &lpath_22 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.git.log]", (path ? &lpath_20 : NULL));
         return false;
     }
     return true;
 }
 
 // object .git
-static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2339,7 +2283,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_16 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_14 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_3 = *((uint32_t *) (prop));
         if (hash_3 <= 0x69676170)
         {
@@ -2349,11 +2293,11 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may log property
                     // .git.log
-                    res = _jm_obj_21(pval, (path ? &lpath_16 : NULL), rep);
+                    res = _jm_obj_19(pval, (path ? &lpath_14 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.log]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.log]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.log]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2365,8 +2309,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.git.fetchAll]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.fetchAll]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.git.fetchAll]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.fetchAll]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2378,8 +2322,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.allBranchesLogCmd]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.allBranchesLogCmd]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.allBranchesLogCmd]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.allBranchesLogCmd]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2391,8 +2335,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.git.disableForcePushing]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.disableForcePushing]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.git.disableForcePushing]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.disableForcePushing]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2404,11 +2348,11 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may paging property
                     // .git.paging
-                    res = _jm_obj_16(pval, (path ? &lpath_16 : NULL), rep);
+                    res = _jm_obj_14(pval, (path ? &lpath_14 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.paging]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.paging]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.paging]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2417,11 +2361,11 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may merging property
                     // .git.merging
-                    res = _jm_obj_17(pval, (path ? &lpath_16 : NULL), rep);
+                    res = _jm_obj_15(pval, (path ? &lpath_14 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.merging]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.merging]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.merging]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.merging]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2433,8 +2377,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a 0 strict int [.git.diffContextSize]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.diffContextSize]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a 0 strict int [.git.diffContextSize]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.diffContextSize]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2449,11 +2393,11 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may commit property
                     // .git.commit
-                    res = _jm_obj_18(pval, (path ? &lpath_16 : NULL), rep);
+                    res = _jm_obj_16(pval, (path ? &lpath_14 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.commit]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.commit]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.commit]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.commit]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2462,11 +2406,11 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may mainBranches property
                     // .git.mainBranches
-                    res = json_model_9(pval, (path ? &lpath_16 : NULL), rep);
+                    res = json_model_9(pval, (path ? &lpath_14 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$stringArray\" [.git.mainBranches]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.mainBranches]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$stringArray\" [.git.mainBranches]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.mainBranches]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2478,8 +2422,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.branchLogCmd]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.branchLogCmd]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.branchLogCmd]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.branchLogCmd]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2488,11 +2432,11 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may commitPrefixes property
                     // .git.commitPrefixes
-                    res = _jm_obj_19(pval, (path ? &lpath_16 : NULL), rep);
+                    res = _jm_obj_17(pval, (path ? &lpath_14 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.commitPrefixes]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.commitPrefixes]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.git.commitPrefixes]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.commitPrefixes]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2507,8 +2451,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_string(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.skipHookPrefix]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.skipHookPrefix]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.git.skipHookPrefix]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.skipHookPrefix]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2520,8 +2464,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.git.autoFetch]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.autoFetch]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.git.autoFetch]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.autoFetch]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2533,8 +2477,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.git.autoRefresh]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.autoRefresh]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.git.autoRefresh]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.autoRefresh]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2546,8 +2490,8 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.git.overrideGpg]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.overrideGpg]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.git.overrideGpg]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.overrideGpg]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
@@ -2559,15 +2503,15 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
                     res = json_is_boolean(pval);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "not a bool [.git.parseEmoji]", (path ? &lpath_16 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.parseEmoji]", (path ? &lpath_16 : NULL));
+                        if (rep) jm_report_add_entry(rep, "not a bool [.git.parseEmoji]", (path ? &lpath_14 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git.parseEmoji]", (path ? &lpath_14 : NULL));
                         return false;
                     }
                     continue;
                 }
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.git]", (path ? &lpath_16 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.git]", (path ? &lpath_14 : NULL));
         return false;
     }
     return true;
@@ -2584,7 +2528,7 @@ static INLINE bool _jm_cst_14_str_test(const char *s)
 }
 
 // object .keybinding.universal
-static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -2596,7 +2540,7 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_24 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_22 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_4 = *((uint32_t *) (prop));
         if (hash_4 <= 0x6f726373)
         {
@@ -2608,11 +2552,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may select property
                         // .keybinding.universal.select
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.select]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.select]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.select]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.select]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2621,11 +2565,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may confirm property
                         // .keybinding.universal.confirm
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.confirm]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.confirm]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.confirm]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.confirm]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2634,11 +2578,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may new property
                         // .keybinding.universal.new
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.new]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.new]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.new]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.new]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2647,11 +2591,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may executeCustomCommand property
                         // .keybinding.universal.executeCustomCommand
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.executeCustomCommand]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.executeCustomCommand]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.executeCustomCommand]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.executeCustomCommand]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2660,11 +2604,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may createRebaseOptionsMenu property
                         // .keybinding.universal.createRebaseOptionsMenu
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.createRebaseOptionsMenu]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.createRebaseOptionsMenu]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.createRebaseOptionsMenu]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.createRebaseOptionsMenu]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2673,11 +2617,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may createPatchOptionsMenu property
                         // .keybinding.universal.createPatchOptionsMenu
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.createPatchOptionsMenu]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.createPatchOptionsMenu]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.createPatchOptionsMenu]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.createPatchOptionsMenu]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2686,11 +2630,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may diffingMenu property
                         // .keybinding.universal.diffingMenu
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.diffingMenu]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.diffingMenu]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.diffingMenu]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.diffingMenu]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2699,11 +2643,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may diffingMenu-alt property
                         // .keybinding.universal.'diffingMenu-alt'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'diffingMenu-alt']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'diffingMenu-alt']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'diffingMenu-alt']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'diffingMenu-alt']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2715,11 +2659,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may togglePanel property
                         // .keybinding.universal.togglePanel
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.togglePanel]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.togglePanel]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.togglePanel]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.togglePanel]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2731,8 +2675,8 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                         res = json_is_null(pval);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "not null [.keybinding.universal.optionMenu]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.optionMenu]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "not null [.keybinding.universal.optionMenu]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.optionMenu]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2741,11 +2685,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may optionMenu-alt1 property
                         // .keybinding.universal.'optionMenu-alt1'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'optionMenu-alt1']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'optionMenu-alt1']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'optionMenu-alt1']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'optionMenu-alt1']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2754,11 +2698,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may pushFiles property
                         // .keybinding.universal.pushFiles
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.pushFiles]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.pushFiles]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.pushFiles]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.pushFiles]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2767,11 +2711,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may toggleWhitespaceInDiffView property
                         // .keybinding.universal.toggleWhitespaceInDiffView
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.toggleWhitespaceInDiffView]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.toggleWhitespaceInDiffView]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.toggleWhitespaceInDiffView]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.toggleWhitespaceInDiffView]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2786,11 +2730,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may goInto property
                         // .keybinding.universal.goInto
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.goInto]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.goInto]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.goInto]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.goInto]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2799,11 +2743,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may openRecentRepos property
                         // .keybinding.universal.openRecentRepos
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.openRecentRepos]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.openRecentRepos]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.openRecentRepos]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.openRecentRepos]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2812,11 +2756,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may remove property
                         // .keybinding.universal.remove
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.remove]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.remove]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.remove]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.remove]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2825,11 +2769,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may openFile property
                         // .keybinding.universal.openFile
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.openFile]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.openFile]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.openFile]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.openFile]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2838,11 +2782,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may pullFiles property
                         // .keybinding.universal.pullFiles
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.pullFiles]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.pullFiles]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.pullFiles]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.pullFiles]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2851,11 +2795,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may undo property
                         // .keybinding.universal.undo
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.undo]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.undo]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.undo]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.undo]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2864,11 +2808,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may redo property
                         // .keybinding.universal.redo
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.redo]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.redo]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.redo]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.redo]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2877,11 +2821,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may submitEditorText property
                         // .keybinding.universal.submitEditorText
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.submitEditorText]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.submitEditorText]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.submitEditorText]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.submitEditorText]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2893,11 +2837,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollLeft property
                         // .keybinding.universal.scrollLeft
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollLeft]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollLeft]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollLeft]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollLeft]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2906,11 +2850,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollRight property
                         // .keybinding.universal.scrollRight
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollRight]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollRight]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollRight]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollRight]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2919,11 +2863,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollUpMain property
                         // .keybinding.universal.scrollUpMain
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollUpMain]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollUpMain]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollUpMain]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollUpMain]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2932,11 +2876,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollDownMain property
                         // .keybinding.universal.scrollDownMain
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollDownMain]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollDownMain]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.scrollDownMain]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.scrollDownMain]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2945,11 +2889,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollUpMain-alt1 property
                         // .keybinding.universal.'scrollUpMain-alt1'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollUpMain-alt1']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollUpMain-alt1']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollUpMain-alt1']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollUpMain-alt1']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2958,11 +2902,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollDownMain-alt1 property
                         // .keybinding.universal.'scrollDownMain-alt1'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollDownMain-alt1']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollDownMain-alt1']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollDownMain-alt1']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollDownMain-alt1']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2971,11 +2915,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollUpMain-alt2 property
                         // .keybinding.universal.'scrollUpMain-alt2'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollUpMain-alt2']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollUpMain-alt2']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollUpMain-alt2']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollUpMain-alt2']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -2984,11 +2928,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may scrollDownMain-alt2 property
                         // .keybinding.universal.'scrollDownMain-alt2'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollDownMain-alt2']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollDownMain-alt2']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'scrollDownMain-alt2']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'scrollDownMain-alt2']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3006,11 +2950,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may gotoTop property
                         // .keybinding.universal.gotoTop
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.gotoTop]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.gotoTop]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.gotoTop]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.gotoTop]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3019,11 +2963,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may gotoBottom property
                         // .keybinding.universal.gotoBottom
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.gotoBottom]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.gotoBottom]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.gotoBottom]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.gotoBottom]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3035,8 +2979,8 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                         res = json_is_array(pval);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "not array or unexpected array [.keybinding.universal.jumpToBlock]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.jumpToBlock]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "not array or unexpected array [.keybinding.universal.jumpToBlock]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.jumpToBlock]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3045,11 +2989,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may edit property
                         // .keybinding.universal.edit
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.edit]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.edit]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.edit]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.edit]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3058,11 +3002,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may refresh property
                         // .keybinding.universal.refresh
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.refresh]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.refresh]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.refresh]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.refresh]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3071,11 +3015,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may extrasMenu property
                         // .keybinding.universal.extrasMenu
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.extrasMenu]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.extrasMenu]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.extrasMenu]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.extrasMenu]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3084,11 +3028,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may increaseContextInDiffView property
                         // .keybinding.universal.increaseContextInDiffView
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.increaseContextInDiffView]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.increaseContextInDiffView]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.increaseContextInDiffView]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.increaseContextInDiffView]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3097,11 +3041,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may decreaseContextInDiffView property
                         // .keybinding.universal.decreaseContextInDiffView
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.decreaseContextInDiffView]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.decreaseContextInDiffView]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.decreaseContextInDiffView]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.decreaseContextInDiffView]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3113,11 +3057,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may quit property
                         // .keybinding.universal.quit
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.quit]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.quit]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.quit]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.quit]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3126,11 +3070,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may quit-alt1 property
                         // .keybinding.universal.'quit-alt1'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'quit-alt1']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'quit-alt1']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'quit-alt1']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'quit-alt1']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3139,11 +3083,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may quitWithoutChangingDirectory property
                         // .keybinding.universal.quitWithoutChangingDirectory
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.quitWithoutChangingDirectory]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.quitWithoutChangingDirectory]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.quitWithoutChangingDirectory]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.quitWithoutChangingDirectory]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3152,11 +3096,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may filteringMenu property
                         // .keybinding.universal.filteringMenu
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.filteringMenu]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.filteringMenu]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.filteringMenu]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.filteringMenu]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3171,11 +3115,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may return property
                         // .keybinding.universal.return
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.return]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.return]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.return]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.return]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3184,11 +3128,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextItem property
                         // .keybinding.universal.nextItem
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextItem]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextItem]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextItem]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextItem]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3197,11 +3141,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextItem-alt property
                         // .keybinding.universal.'nextItem-alt'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'nextItem-alt']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'nextItem-alt']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'nextItem-alt']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'nextItem-alt']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3210,11 +3154,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextPage property
                         // .keybinding.universal.nextPage
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextPage]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextPage]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextPage]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextPage]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3223,11 +3167,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextBlock property
                         // .keybinding.universal.nextBlock
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextBlock]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextBlock]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextBlock]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextBlock]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3236,11 +3180,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextBlock-alt property
                         // .keybinding.universal.'nextBlock-alt'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'nextBlock-alt']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'nextBlock-alt']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'nextBlock-alt']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'nextBlock-alt']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3249,11 +3193,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextMatch property
                         // .keybinding.universal.nextMatch
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextMatch]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextMatch]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextMatch]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextMatch]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3262,11 +3206,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextTab property
                         // .keybinding.universal.nextTab
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextTab]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextTab]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextTab]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextTab]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3275,11 +3219,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may nextScreenMode property
                         // .keybinding.universal.nextScreenMode
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextScreenMode]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextScreenMode]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.nextScreenMode]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.nextScreenMode]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3291,11 +3235,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevItem property
                         // .keybinding.universal.prevItem
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevItem]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevItem]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevItem]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevItem]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3304,11 +3248,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevItem-alt property
                         // .keybinding.universal.'prevItem-alt'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'prevItem-alt']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'prevItem-alt']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'prevItem-alt']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'prevItem-alt']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3317,11 +3261,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevPage property
                         // .keybinding.universal.prevPage
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevPage]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevPage]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevPage]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevPage]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3330,11 +3274,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevBlock property
                         // .keybinding.universal.prevBlock
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevBlock]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevBlock]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevBlock]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevBlock]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3343,11 +3287,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevBlock-alt property
                         // .keybinding.universal.'prevBlock-alt'
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'prevBlock-alt']", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'prevBlock-alt']", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.'prevBlock-alt']", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.'prevBlock-alt']", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3356,11 +3300,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevMatch property
                         // .keybinding.universal.prevMatch
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevMatch]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevMatch]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevMatch]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevMatch]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3369,11 +3313,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevTab property
                         // .keybinding.universal.prevTab
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevTab]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevTab]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevTab]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevTab]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3382,11 +3326,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may prevScreenMode property
                         // .keybinding.universal.prevScreenMode
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevScreenMode]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevScreenMode]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.prevScreenMode]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.prevScreenMode]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3395,11 +3339,11 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         // handle may copyToClipboard property
                         // .keybinding.universal.copyToClipboard
-                        res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
+                        res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.copyToClipboard]", (path ? &lpath_24 : NULL));
-                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.copyToClipboard]", (path ? &lpath_24 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.universal.copyToClipboard]", (path ? &lpath_22 : NULL));
+                            if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal.copyToClipboard]", (path ? &lpath_22 : NULL));
                             return false;
                         }
                         continue;
@@ -3407,14 +3351,14 @@ static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *r
                 }
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.universal]", (path ? &lpath_24 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.universal]", (path ? &lpath_22 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.status
-static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3426,16 +3370,16 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_25 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_23 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_8(prop, 0x726f466b63656863LL) && jm_str_eq_7(prop + 8, 0x0000657461647055LL))
         {
             // handle may checkForUpdate property
             // .keybinding.status.checkForUpdate
-            res = json_model_4(pval, (path ? &lpath_25 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_23 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.status.checkForUpdate]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", (path ? &lpath_23 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.status.checkForUpdate]", (path ? &lpath_23 : NULL));
                 return false;
             }
             continue;
@@ -3444,23 +3388,23 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may recentRepos property
             // .keybinding.status.recentRepos
-            res = json_model_4(pval, (path ? &lpath_25 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_23 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.status.recentRepos]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", (path ? &lpath_23 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.status.recentRepos]", (path ? &lpath_23 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.status]", (path ? &lpath_25 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.status]", (path ? &lpath_23 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.branches
-static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3472,7 +3416,7 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_26 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_24 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_5 = *((uint32_t *) (prop));
         if (hash_5 <= 0x63746566)
         {
@@ -3480,11 +3424,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may createPullRequest property
                 // .keybinding.branches.createPullRequest
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.createPullRequest]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.createPullRequest]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.createPullRequest]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.createPullRequest]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3493,11 +3437,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may checkoutBranchByName property
                 // .keybinding.branches.checkoutBranchByName
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.checkoutBranchByName]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.checkoutBranchByName]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.checkoutBranchByName]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.checkoutBranchByName]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3506,11 +3450,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may forceCheckoutBranch property
                 // .keybinding.branches.forceCheckoutBranch
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.forceCheckoutBranch]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.forceCheckoutBranch]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.forceCheckoutBranch]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.forceCheckoutBranch]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3519,11 +3463,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may rebaseBranch property
                 // .keybinding.branches.rebaseBranch
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.rebaseBranch]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.rebaseBranch]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.rebaseBranch]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.rebaseBranch]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3532,11 +3476,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may renameBranch property
                 // .keybinding.branches.renameBranch
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.renameBranch]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.renameBranch]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.renameBranch]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.renameBranch]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3545,11 +3489,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may createTag property
                 // .keybinding.branches.createTag
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.createTag]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.createTag]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.createTag]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.createTag]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3558,11 +3502,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may setUpstream property
                 // .keybinding.branches.setUpstream
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.setUpstream]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.setUpstream]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.setUpstream]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.setUpstream]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3571,11 +3515,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may fetchRemote property
                 // .keybinding.branches.fetchRemote
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.fetchRemote]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.fetchRemote]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.fetchRemote]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.fetchRemote]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3587,11 +3531,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may viewPullRequestOptions property
                 // .keybinding.branches.viewPullRequestOptions
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.viewPullRequestOptions]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.viewPullRequestOptions]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.viewPullRequestOptions]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.viewPullRequestOptions]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3600,11 +3544,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may mergeIntoCurrentBranch property
                 // .keybinding.branches.mergeIntoCurrentBranch
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.mergeIntoCurrentBranch]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.mergeIntoCurrentBranch]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.mergeIntoCurrentBranch]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.mergeIntoCurrentBranch]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3613,11 +3557,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may viewGitFlowOptions property
                 // .keybinding.branches.viewGitFlowOptions
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.viewGitFlowOptions]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.viewGitFlowOptions]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.viewGitFlowOptions]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.viewGitFlowOptions]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3626,11 +3570,11 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may fastForward property
                 // .keybinding.branches.fastForward
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.fastForward]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.fastForward]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.fastForward]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.fastForward]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
@@ -3639,24 +3583,24 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may pushTag property
                 // .keybinding.branches.pushTag
-                res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.pushTag]", (path ? &lpath_26 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.pushTag]", (path ? &lpath_26 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.branches.pushTag]", (path ? &lpath_24 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches.pushTag]", (path ? &lpath_24 : NULL));
                     return false;
                 }
                 continue;
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.branches]", (path ? &lpath_26 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.branches]", (path ? &lpath_24 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.stash
-static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3668,16 +3612,16 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_27 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_25 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_8(prop, 0x6873617453706f70LL) && jm_str_eq_0(prop + 8))
         {
             // handle may popStash property
             // .keybinding.stash.popStash
-            res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_25 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.stash.popStash]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.stash.popStash]", (path ? &lpath_25 : NULL));
                 return false;
             }
             continue;
@@ -3686,23 +3630,23 @@ static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may renameStash property
             // .keybinding.stash.renameStash
-            res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_25 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.stash.renameStash]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", (path ? &lpath_25 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.stash.renameStash]", (path ? &lpath_25 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.stash]", (path ? &lpath_27 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.stash]", (path ? &lpath_25 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.main
-static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3714,16 +3658,16 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_28 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_26 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x7244656c67676f74LL) && jm_str_eq_8(prop + 8, 0x7463656c65536761LL) && jm_str_eq_0(prop + 16)))
         {
             // handle may toggleDragSelect property
             // .keybinding.main.toggleDragSelect
-            res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.toggleDragSelect]", (path ? &lpath_28 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.toggleDragSelect]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -3732,11 +3676,11 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may toggleDragSelect-alt property
             // .keybinding.main.'toggleDragSelect-alt'
-            res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", (path ? &lpath_28 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -3745,11 +3689,11 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may toggleSelectHunk property
             // .keybinding.main.toggleSelectHunk
-            res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.toggleSelectHunk]", (path ? &lpath_28 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.toggleSelectHunk]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
@@ -3758,23 +3702,23 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may pickBothHunks property
             // .keybinding.main.pickBothHunks
-            res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.pickBothHunks]", (path ? &lpath_28 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", (path ? &lpath_26 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main.pickBothHunks]", (path ? &lpath_26 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.main]", (path ? &lpath_28 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.main]", (path ? &lpath_26 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.files
-static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3786,7 +3730,7 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_29 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_27 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_6 = *((uint32_t *) (prop));
         if (hash_6 <= 0x6d6d6f63)
         {
@@ -3794,11 +3738,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may commitChanges property
                 // .keybinding.files.commitChanges
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.commitChanges]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.commitChanges]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.commitChanges]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.commitChanges]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3807,11 +3751,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may commitChangesWithoutHook property
                 // .keybinding.files.commitChangesWithoutHook
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithoutHook]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.commitChangesWithoutHook]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithoutHook]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.commitChangesWithoutHook]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3820,11 +3764,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may commitChangesWithEditor property
                 // .keybinding.files.commitChangesWithEditor
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithEditor]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.commitChangesWithEditor]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithEditor]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.commitChangesWithEditor]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3833,11 +3777,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may toggleStagedAll property
                 // .keybinding.files.toggleStagedAll
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.toggleStagedAll]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.toggleStagedAll]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.toggleStagedAll]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.toggleStagedAll]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3846,11 +3790,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may fetch property
                 // .keybinding.files.fetch
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.fetch]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.fetch]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.fetch]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.fetch]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3859,11 +3803,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may toggleTreeView property
                 // .keybinding.files.toggleTreeView
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.toggleTreeView]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.toggleTreeView]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.toggleTreeView]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.toggleTreeView]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3875,11 +3819,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may amendLastCommit property
                 // .keybinding.files.amendLastCommit
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.amendLastCommit]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.amendLastCommit]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.amendLastCommit]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.amendLastCommit]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3888,11 +3832,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may ignoreFile property
                 // .keybinding.files.ignoreFile
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.ignoreFile]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.ignoreFile]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.ignoreFile]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.ignoreFile]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3901,11 +3845,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may refreshFiles property
                 // .keybinding.files.refreshFiles
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.refreshFiles]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.refreshFiles]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.refreshFiles]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.refreshFiles]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3914,11 +3858,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may stashAllChanges property
                 // .keybinding.files.stashAllChanges
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.stashAllChanges]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.stashAllChanges]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.stashAllChanges]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.stashAllChanges]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3927,11 +3871,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may viewStashOptions property
                 // .keybinding.files.viewStashOptions
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.viewStashOptions]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.viewStashOptions]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.viewStashOptions]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.viewStashOptions]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3940,11 +3884,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may viewResetOptions property
                 // .keybinding.files.viewResetOptions
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.viewResetOptions]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.viewResetOptions]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.viewResetOptions]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.viewResetOptions]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3953,11 +3897,11 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may openMergeTool property
                 // .keybinding.files.openMergeTool
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.openMergeTool]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.openMergeTool]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.openMergeTool]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.openMergeTool]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
@@ -3966,24 +3910,24 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may openStatusFilter property
                 // .keybinding.files.openStatusFilter
-                res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
+                res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.openStatusFilter]", (path ? &lpath_29 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.openStatusFilter]", (path ? &lpath_29 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.files.openStatusFilter]", (path ? &lpath_27 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files.openStatusFilter]", (path ? &lpath_27 : NULL));
                     return false;
                 }
                 continue;
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.files]", (path ? &lpath_29 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.files]", (path ? &lpath_27 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.commits
-static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3995,7 +3939,7 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_30 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_28 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_7 = *((uint32_t *) (prop));
         if (hash_7 <= 0x65766572)
         {
@@ -4005,11 +3949,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may renameCommit property
                     // .keybinding.commits.renameCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.renameCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.renameCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.renameCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.renameCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4018,11 +3962,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may renameCommitWithEditor property
                     // .keybinding.commits.renameCommitWithEditor
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.renameCommitWithEditor]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.renameCommitWithEditor]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.renameCommitWithEditor]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.renameCommitWithEditor]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4031,11 +3975,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may createFixupCommit property
                     // .keybinding.commits.createFixupCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.createFixupCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.createFixupCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.createFixupCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.createFixupCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4044,11 +3988,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may tagCommit property
                     // .keybinding.commits.tagCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.tagCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.tagCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.tagCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.tagCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4060,11 +4004,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may squashDown property
                     // .keybinding.commits.squashDown
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.squashDown]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.squashDown]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.squashDown]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.squashDown]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4073,11 +4017,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may squashAboveCommits property
                     // .keybinding.commits.squashAboveCommits
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.squashAboveCommits]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.squashAboveCommits]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.squashAboveCommits]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.squashAboveCommits]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4086,11 +4030,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may revertCommit property
                     // .keybinding.commits.revertCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.revertCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.revertCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.revertCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.revertCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4099,11 +4043,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may checkoutCommit property
                     // .keybinding.commits.checkoutCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.checkoutCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.checkoutCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.checkoutCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.checkoutCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4112,11 +4056,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may resetCherryPick property
                     // .keybinding.commits.resetCherryPick
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.resetCherryPick]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.resetCherryPick]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.resetCherryPick]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.resetCherryPick]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4131,11 +4075,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may markCommitAsFixup property
                     // .keybinding.commits.markCommitAsFixup
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.markCommitAsFixup]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.markCommitAsFixup]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.markCommitAsFixup]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.markCommitAsFixup]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4144,11 +4088,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may moveDownCommit property
                     // .keybinding.commits.moveDownCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.moveDownCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.moveDownCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.moveDownCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.moveDownCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4157,11 +4101,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may moveUpCommit property
                     // .keybinding.commits.moveUpCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.moveUpCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.moveUpCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.moveUpCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.moveUpCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4170,11 +4114,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may pickCommit property
                     // .keybinding.commits.pickCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.pickCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.pickCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.pickCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.pickCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4186,11 +4130,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may viewResetOptions property
                     // .keybinding.commits.viewResetOptions
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.viewResetOptions]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.viewResetOptions]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.viewResetOptions]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.viewResetOptions]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4199,11 +4143,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may amendToCommit property
                     // .keybinding.commits.amendToCommit
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.amendToCommit]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.amendToCommit]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.amendToCommit]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.amendToCommit]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4212,11 +4156,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may cherryPickCopy property
                     // .keybinding.commits.cherryPickCopy
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.cherryPickCopy]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.cherryPickCopy]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.cherryPickCopy]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.cherryPickCopy]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4225,11 +4169,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may cherryPickCopyRange property
                     // .keybinding.commits.cherryPickCopyRange
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.cherryPickCopyRange]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.cherryPickCopyRange]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.cherryPickCopyRange]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.cherryPickCopyRange]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4238,11 +4182,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may pasteCommits property
                     // .keybinding.commits.pasteCommits
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.pasteCommits]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.pasteCommits]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.pasteCommits]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.pasteCommits]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4251,11 +4195,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may copyCommitMessageToClipboard property
                     // .keybinding.commits.copyCommitMessageToClipboard
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.copyCommitMessageToClipboard]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.copyCommitMessageToClipboard]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.copyCommitMessageToClipboard]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.copyCommitMessageToClipboard]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4264,11 +4208,11 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may openLogMenu property
                     // .keybinding.commits.openLogMenu
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.openLogMenu]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.openLogMenu]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.openLogMenu]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.openLogMenu]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
@@ -4277,25 +4221,25 @@ static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *r
                 {
                     // handle may viewBisectOptions property
                     // .keybinding.commits.viewBisectOptions
-                    res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
+                    res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.viewBisectOptions]", (path ? &lpath_30 : NULL));
-                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.viewBisectOptions]", (path ? &lpath_30 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commits.viewBisectOptions]", (path ? &lpath_28 : NULL));
+                        if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits.viewBisectOptions]", (path ? &lpath_28 : NULL));
                         return false;
                     }
                     continue;
                 }
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.commits]", (path ? &lpath_30 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.commits]", (path ? &lpath_28 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.commitFiles
-static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4307,28 +4251,28 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_31 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_29 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(jm_str_eq_8(prop, 0x74756f6b63656863LL) && jm_str_eq_8(prop + 8, 0x694674696d6d6f43LL) && jm_str_eq_3(prop + 16, 0x0000656c)))
         {
             // handle may checkoutCommitFile property
             // .keybinding.commitFiles.checkoutCommitFile
-            res = json_model_4(pval, (path ? &lpath_31 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", (path ? &lpath_31 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", (path ? &lpath_31 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", (path ? &lpath_29 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", (path ? &lpath_29 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.commitFiles]", (path ? &lpath_31 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.commitFiles]", (path ? &lpath_29 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding.submodules
-static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4340,16 +4284,16 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_32 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_30 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000074696e69LL)))
         {
             // handle may init property
             // .keybinding.submodules.init
-            res = json_model_4(pval, (path ? &lpath_32 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", (path ? &lpath_32 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules.init]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", (path ? &lpath_30 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules.init]", (path ? &lpath_30 : NULL));
                 return false;
             }
             continue;
@@ -4358,11 +4302,11 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may update property
             // .keybinding.submodules.update
-            res = json_model_4(pval, (path ? &lpath_32 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", (path ? &lpath_32 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules.update]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", (path ? &lpath_30 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules.update]", (path ? &lpath_30 : NULL));
                 return false;
             }
             continue;
@@ -4371,23 +4315,23 @@ static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may bulkMenu property
             // .keybinding.submodules.bulkMenu
-            res = json_model_4(pval, (path ? &lpath_32 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", (path ? &lpath_32 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules.bulkMenu]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", (path ? &lpath_30 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules.bulkMenu]", (path ? &lpath_30 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.submodules]", (path ? &lpath_32 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding.submodules]", (path ? &lpath_30 : NULL));
         return false;
     }
     return true;
 }
 
 // object .keybinding
-static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4399,7 +4343,7 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_23 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_21 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_8 = *((uint32_t *) (prop));
         if (hash_8 <= 0x6d6d6f63)
         {
@@ -4407,11 +4351,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may files property
                 // .keybinding.files
-                res = _jm_obj_28(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_26(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.files]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.files]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.files]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4420,11 +4364,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may commits property
                 // .keybinding.commits
-                res = _jm_obj_29(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_27(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.commits]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.commits]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commits]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4433,11 +4377,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may commitFiles property
                 // .keybinding.commitFiles
-                res = _jm_obj_30(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_28(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.commitFiles]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commitFiles]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.commitFiles]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.commitFiles]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4446,11 +4390,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may submodules property
                 // .keybinding.submodules
-                res = _jm_obj_31(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_29(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.submodules]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.submodules]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.submodules]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4462,11 +4406,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may universal property
                 // .keybinding.universal
-                res = _jm_obj_23(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_21(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.universal]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.universal]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.universal]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4475,11 +4419,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may status property
                 // .keybinding.status
-                res = _jm_obj_24(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_22(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.status]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.status]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.status]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.status]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4488,11 +4432,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may branches property
                 // .keybinding.branches
-                res = _jm_obj_25(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_23(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.branches]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.branches]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.branches]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4501,11 +4445,11 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may stash property
                 // .keybinding.stash
-                res = _jm_obj_26(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_24(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.stash]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.stash]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.stash]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.stash]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
@@ -4514,17 +4458,17 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may main property
                 // .keybinding.main
-                res = _jm_obj_27(pval, (path ? &lpath_23 : NULL), rep);
+                res = _jm_obj_25(pval, (path ? &lpath_21 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.main]", (path ? &lpath_23 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main]", (path ? &lpath_23 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding.main]", (path ? &lpath_21 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding.main]", (path ? &lpath_21 : NULL));
                     return false;
                 }
                 continue;
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding]", (path ? &lpath_23 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.keybinding]", (path ? &lpath_21 : NULL));
         return false;
     }
     return true;
@@ -4537,7 +4481,7 @@ static bool _jm_re_2(const char *s, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .services
-static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4549,22 +4493,22 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_33 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_31 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(_jm_re_1(prop, path, rep)))
         {
             // handle 1 re props
             // .services.'/./'
             // "/^[^:]+:[^:]+$/"
-            res = json_is_string(pval) && _jm_re_2(jm_json_string_value(pval), (path ? &lpath_33 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_2(jm_json_string_value(pval), (path ? &lpath_31 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", (path ? &lpath_33 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", (path ? &lpath_31 : NULL));
                 return false;
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected prop [.services]", (path ? &lpath_33 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected prop [.services]", (path ? &lpath_31 : NULL));
             return false;
         }
     }
@@ -4591,7 +4535,7 @@ static INLINE bool _jm_cst_15_str_test(const char *s)
 }
 
 // object .customCommands.'@'.0.after
-static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4603,7 +4547,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_35 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_33 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(jm_str_eq_8(prop, 0x726f466b63656863LL) && jm_str_eq_8(prop + 8, 0x7463696c666e6f43LL) && jm_str_eq_2(prop + 16, 0x00000073)))
         {
             // handle may checkForConflicts property
@@ -4611,20 +4555,20 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.after.checkForConflicts]", (path ? &lpath_35 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.after.checkForConflicts]", (path ? &lpath_33 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", (path ? &lpath_33 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.customCommands.'@'.0.after]", (path ? &lpath_35 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.customCommands.'@'.0.after]", (path ? &lpath_33 : NULL));
         return false;
     }
     return true;
 }
 
 // object .customCommands.'@'.0
-static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_31(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -4637,17 +4581,17 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_34 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_32 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_4(prop, 0x0079656b)))
         {
             // handle must key property
             must_count += 1;
             // .customCommands.'@'.0.key
-            res = json_model_4(pval, (path ? &lpath_34 : NULL), rep);
+            res = json_model_4(pval, (path ? &lpath_32 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.customCommands.'@'.0.key]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.customCommands.'@'.0.key]", (path ? &lpath_32 : NULL));
                 return false;
             }
             continue;
@@ -4660,8 +4604,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.customCommands.'@'.0.command]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.customCommands.'@'.0.command]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.customCommands.'@'.0.command]", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.customCommands.'@'.0.command]", (path ? &lpath_32 : NULL));
                 return false;
             }
             continue;
@@ -4674,8 +4618,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_string(pval) && _jm_cst_15_str_test(json_string_value(pval));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.customCommands.'@'.0.context.'|']", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.customCommands.'@'.0.context]", (path ? &lpath_34 : NULL));
+                if (rep) jm_report_add_entry(rep, "value not in enum [.customCommands.'@'.0.context.'|']", (path ? &lpath_32 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.customCommands.'@'.0.context]", (path ? &lpath_32 : NULL));
                 return false;
             }
             continue;
@@ -4690,8 +4634,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", (path ? &lpath_34 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.loadingText]", (path ? &lpath_34 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", (path ? &lpath_32 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.loadingText]", (path ? &lpath_32 : NULL));
                     return false;
                 }
                 continue;
@@ -4703,8 +4647,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_string(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.customCommands.'@'.0.description]", (path ? &lpath_34 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.description]", (path ? &lpath_34 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.customCommands.'@'.0.description]", (path ? &lpath_32 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.description]", (path ? &lpath_32 : NULL));
                     return false;
                 }
                 continue;
@@ -4716,8 +4660,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.stream]", (path ? &lpath_34 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.stream]", (path ? &lpath_34 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.stream]", (path ? &lpath_32 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.stream]", (path ? &lpath_32 : NULL));
                     return false;
                 }
                 continue;
@@ -4732,8 +4676,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.subprocess]", (path ? &lpath_34 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.subprocess]", (path ? &lpath_34 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.subprocess]", (path ? &lpath_32 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.subprocess]", (path ? &lpath_32 : NULL));
                     return false;
                 }
                 continue;
@@ -4749,20 +4693,20 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
                     json_t *arr_4_item;
                     jm_json_array_foreach(pval, arr_4_idx, arr_4_item)
                     {
-                        jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_34 : NULL), NULL };
+                        jm_path_t arr_4_lpath = (jm_path_t) { NULL, arr_4_idx, (path ? &lpath_32 : NULL), NULL };
                         // .customCommands.'@'.0.prompts.0
-                        res = json_model_10(arr_4_item, ((path ? &lpath_34 : NULL) ? &arr_4_lpath : NULL), rep);
+                        res = json_model_10(arr_4_item, ((path ? &lpath_32 : NULL) ? &arr_4_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", ((path ? &lpath_34 : NULL) ? &arr_4_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", ((path ? &lpath_32 : NULL) ? &arr_4_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.customCommands.'@'.0.prompts]", (path ? &lpath_34 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.prompts]", (path ? &lpath_34 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.customCommands.'@'.0.prompts]", (path ? &lpath_32 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.prompts]", (path ? &lpath_32 : NULL));
                     return false;
                 }
                 continue;
@@ -4774,8 +4718,8 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.showOutput]", (path ? &lpath_34 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.showOutput]", (path ? &lpath_34 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.customCommands.'@'.0.showOutput]", (path ? &lpath_32 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.showOutput]", (path ? &lpath_32 : NULL));
                     return false;
                 }
                 continue;
@@ -4784,17 +4728,17 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
             {
                 // handle may after property
                 // .customCommands.'@'.0.after
-                res = _jm_obj_34(pval, (path ? &lpath_34 : NULL), rep);
+                res = _jm_obj_32(pval, (path ? &lpath_32 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.customCommands.'@'.0.after]", (path ? &lpath_34 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.after]", (path ? &lpath_34 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.customCommands.'@'.0.after]", (path ? &lpath_32 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands.'@'.0.after]", (path ? &lpath_32 : NULL));
                     return false;
                 }
                 continue;
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.customCommands.'@'.0]", (path ? &lpath_34 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.customCommands.'@'.0]", (path ? &lpath_32 : NULL));
         return false;
     }
     if (unlikely(must_count != 3))
@@ -4834,7 +4778,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_7 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_5 = (jm_path_t) { prop, 0, path, NULL };
         uint32_t hash_10 = (*((uint32_t *) (prop))) & 0xffffff;
         if (hash_10 <= 0x6e6f63)
         {
@@ -4842,11 +4786,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may gui property
                 // .gui
-                res = _jm_obj_7(pval, (path ? &lpath_7 : NULL), rep);
+                res = _jm_obj_5(pval, (path ? &lpath_5 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.gui]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.gui]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.gui]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4855,11 +4799,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may os property
                 // .os
-                res = _jm_obj_12(pval, (path ? &lpath_7 : NULL), rep);
+                res = _jm_obj_10(pval, (path ? &lpath_5 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.os]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.os]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.os]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4868,11 +4812,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may refresher property
                 // .refresher
-                res = _jm_obj_13(pval, (path ? &lpath_7 : NULL), rep);
+                res = _jm_obj_11(pval, (path ? &lpath_5 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.refresher]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.refresher]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.refresher]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.refresher]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4881,11 +4825,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may update property
                 // .update
-                res = _jm_obj_14(pval, (path ? &lpath_7 : NULL), rep);
+                res = _jm_obj_12(pval, (path ? &lpath_5 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.update]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.update]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.update]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.update]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4897,8 +4841,8 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.confirmOnQuit]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.confirmOnQuit]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.confirmOnQuit]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.confirmOnQuit]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4910,8 +4854,8 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.quitOnTopLevelReturn]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.quitOnTopLevelReturn]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.quitOnTopLevelReturn]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.quitOnTopLevelReturn]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4923,11 +4867,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may git property
                 // .git
-                res = _jm_obj_15(pval, (path ? &lpath_7 : NULL), rep);
+                res = _jm_obj_13(pval, (path ? &lpath_5 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.git]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.git]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.git]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4939,8 +4883,8 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.disableStartupPopups]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.disableStartupPopups]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.disableStartupPopups]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.disableStartupPopups]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4952,8 +4896,8 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_string(pval) && _jm_cst_14_str_test(json_string_value(pval));
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "value not in enum [.notARepository.'|']", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.notARepository]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "value not in enum [.notARepository.'|']", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.notARepository]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4965,8 +4909,8 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_boolean(pval);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "not a bool [.promptToReturnFromSubprocess]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.promptToReturnFromSubprocess]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not a bool [.promptToReturnFromSubprocess]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.promptToReturnFromSubprocess]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4975,11 +4919,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may keybinding property
                 // .keybinding
-                res = _jm_obj_22(pval, (path ? &lpath_7 : NULL), rep);
+                res = _jm_obj_20(pval, (path ? &lpath_5 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.keybinding]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.keybinding]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -4988,11 +4932,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // handle may services property
                 // .services
-                res = _jm_obj_32(pval, (path ? &lpath_7 : NULL), rep);
+                res = _jm_obj_30(pval, (path ? &lpath_5 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.services]", (path ? &lpath_7 : NULL));
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.services]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.services]", (path ? &lpath_5 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.services]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
@@ -5009,37 +4953,37 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     json_t *arr_3_item;
                     jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                     {
-                        jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_7 : NULL), NULL };
+                        jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_5 : NULL), NULL };
                         // .customCommands.'@'.0
-                        res = _jm_obj_33(arr_3_item, ((path ? &lpath_7 : NULL) ? &arr_3_lpath : NULL), rep);
+                        res = _jm_obj_31(arr_3_item, ((path ? &lpath_5 : NULL) ? &arr_3_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected element [.customCommands.'@'.0]", ((path ? &lpath_7 : NULL) ? &arr_3_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected element [.customCommands.'@'.0]", ((path ? &lpath_5 : NULL) ? &arr_3_lpath : NULL));
                             break;
                         }
                     }
                 }
                 if (likely(res))
                 {
-                    res = jm_obj_array_is_unique(pval, (path ? &lpath_7 : NULL), rep);
+                    res = jm_obj_array_is_unique(pval, (path ? &lpath_5 : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "constraints failed [.customCommands]", (path ? &lpath_7 : NULL));
+                        if (rep) jm_report_add_entry(rep, "constraints failed [.customCommands]", (path ? &lpath_5 : NULL));
                     }
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.customCommands.'@']", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.customCommands.'@']", (path ? &lpath_5 : NULL));
                 }
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands]", (path ? &lpath_7 : NULL));
+                    if (rep) jm_report_add_entry(rep, "invalid optional prop value [.customCommands]", (path ? &lpath_5 : NULL));
                     return false;
                 }
                 continue;
             }
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.]", (path ? &lpath_7 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.]", (path ? &lpath_5 : NULL));
         return false;
     }
     return true;
@@ -5059,9 +5003,9 @@ const char *check_model_init(void)
         initialized = true;
         jm_version_string = JSON_MODEL_VERSION;
         _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 6, { .s = "input" } }, _jm_obj_0 };
-        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "confirm" } }, _jm_obj_3 };
-        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 5, { .s = "menu" } }, _jm_obj_4 };
-        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 16, { .s = "menuFromCommand" } }, _jm_obj_6 };
+        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "confirm" } }, _jm_obj_1 };
+        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 5, { .s = "menu" } }, _jm_obj_2 };
+        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 16, { .s = "menuFromCommand" } }, _jm_obj_4 };
         jm_sort_constmap(_jm_map_0_tab, 4);
         const char * _jm_re_2_rx = "^[^:]+:[^:]+$";
         _jm_re_2_re2 = cre2_new(_jm_re_2_rx, strlen(_jm_re_2_rx), NULL);

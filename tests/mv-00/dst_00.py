@@ -19,39 +19,36 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
 
 check_model_map: PropMap
 
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 2:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, str)
-
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 2:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    res: bool = isinstance(val, dict)
-    if res:
-        if "b" in val:
-            res = _jm_obj_1(val, None, None)
-        else:
-            res = "c" in val and _jm_obj_0(val, None, None)
+    res: bool
+    if isinstance(val, dict):
+        res = True
+        compats_0: int = 3
+        shared_must_0: int = 0
+        must_0_0: int = 0
+        must_1_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "a":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                shared_must_0 += 1
+            elif prop_0 == "b":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x1
+                must_0_0 += 1
+            elif prop_0 == "c":
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x2
+                must_1_0 += 1
+            else:
+                res = False
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
+    else:
+        res = False
     return res
 
 

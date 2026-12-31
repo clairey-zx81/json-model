@@ -35,10 +35,10 @@ public class lazygit extends ModelChecker
     Set<Object> _jm_cst_11_set;
     Set<Object> _jm_cst_12_set;
     Map<String, Checker> _jm_f_19_map_pmap;
+    Map<String, Checker> _jm_obj_8_map_pmap;
     Map<String, Checker> _jm_obj_10_map_pmap;
+    Map<String, Checker> _jm_obj_11_map_pmap;
     Map<String, Checker> _jm_obj_12_map_pmap;
-    Map<String, Checker> _jm_obj_13_map_pmap;
-    Map<String, Checker> _jm_obj_14_map_pmap;
     Set<Object> _jm_cst_13_set;
     Set<Object> _jm_cst_14_set;
     public Pattern _jm_re_2_pat = null;
@@ -249,72 +249,6 @@ public class lazygit extends ModelChecker
         return res;
     }
 
-    // object .'$Prompts'.'|'.0.suggestions.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Prompts'.'|'.0.suggestions.'|'.1]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 1)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Prompts'.'|'.0.suggestions.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "command")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <command> [.'$Prompts'.'|'.0.suggestions.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("command", path);
-        // .'$Prompts'.'|'.0.suggestions.'|'.1.command
-        boolean res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.1.command]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <command> [.'$Prompts'.'|'.0.suggestions.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-
-    // object .'$Prompts'.'|'.0.suggestions.'|'.0
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Prompts'.'|'.0.suggestions.'|'.0]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 1)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$Prompts'.'|'.0.suggestions.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "preset")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <preset> [.'$Prompts'.'|'.0.suggestions.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("preset", path);
-        // .'$Prompts'.'|'.0.suggestions.'|'.0.preset
-        boolean res = json.isScalar(pval) && _jm_cst_2_set.contains(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.0.preset.'|']", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <preset> [.'$Prompts'.'|'.0.suggestions.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
 
     // object .'$Prompts'.'|'.0
     public boolean _jm_obj_0(Object val, Path path, Report rep)
@@ -391,43 +325,71 @@ public class lazygit extends ModelChecker
             {
                 // handle may suggestions property
                 // .'$Prompts'.'|'.0.suggestions
-                res = json.isObject(pval);
-                if (res)
+                if (json.isObject(pval))
                 {
-                    if (json.objectHasProp(pval, "preset"))
+                    // .'$Prompts'.'|'.0.suggestions.'|'
+                    res = true;
+                    long compats_0 = 3;
+                    long must_0_0 = 0;
+                    long must_1_0 = 0;
+                    Iterator<String> prop_0_loop = json.objectIterator(pval);
+                    while (prop_0_loop.hasNext())
                     {
-                        // .'$Prompts'.'|'.0.suggestions.'|'.0
-                        res = _jm_obj_2(pval, (path != null ? lpath_0 : null), rep);
-                        if (! res)
+                        String prop_0 = prop_0_loop.next();
+                        Object pval_0 = json.objectValue(pval, prop_0);
+                        if (prop_0.compareTo("preset") == 0)
                         {
-                            if (rep != null) rep.addEntry("unexpected element [.'$Prompts'.'|'.0.suggestions.'|'.0]", (path != null ? lpath_0 : null));
-                        }
-                    }
-                    else
-                    {
-                        if (json.objectHasProp(pval, "command"))
-                        {
-                            // .'$Prompts'.'|'.0.suggestions.'|'.1
-                            res = _jm_obj_1(pval, (path != null ? lpath_0 : null), rep);
+                            // .'$Prompts'.'|'.0.suggestions.'|'.*.preset
+                            res = json.isScalar(pval_0) && _jm_cst_2_set.contains(pval_0);
                             if (! res)
                             {
-                                if (rep != null) rep.addEntry("unexpected element [.'$Prompts'.'|'.0.suggestions.'|'.1]", (path != null ? lpath_0 : null));
+                                if (rep != null) rep.addEntry("value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path != null ? lpath_0 : null));
                             }
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
+                        }
+                        else if (prop_0.compareTo("command") == 0)
+                        {
+                            // .'$Prompts'.'|'.0.suggestions.'|'.*.command
+                            res = json.isString(pval_0);
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path != null ? lpath_0 : null));
+                            }
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
                         }
                         else
+                        {
+                            // closed
                             res = false;
+                            if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                        }
+                        if (compats_0 == 0x0)
+                        {
+                            res = false;
+                            if (rep != null) rep.addEntry("no option left  [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                        }
+                        if (! res)
+                            break;
                     }
                     if (res)
                     {
-                        if (rep != null) rep.clearEntries();
+                        // must checks
+                        res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1;
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                        }
                     }
                     else
                     {
-                        if (rep != null) rep.addEntry("no model matched [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                        if (rep != null) rep.addEntry("unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
                     }
                 }
                 else
                 {
+                    res = false;
                     if (rep != null) rep.addEntry("unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
                 }
                 if (! res)
@@ -463,7 +425,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.1
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
+    public boolean _jm_obj_1(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -559,7 +521,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.2.options.'@'.0
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
+    public boolean _jm_obj_3(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -632,7 +594,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.2
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
+    public boolean _jm_obj_2(Object val, Path path, Report rep)
     {
         // check close must only props
         if (! json.isObject(val))
@@ -708,7 +670,7 @@ public class lazygit extends ModelChecker
                 Object arr_2_item = arr_2_item_loop.next();
                 Path arr_2_lpath = new Path(arr_2_idx, (path != null ? lpath : null));
                 // .'$Prompts'.'|'.2.options.'@'.0
-                res = _jm_obj_5(arr_2_item, ((path != null ? lpath : null) != null ? arr_2_lpath : null), rep);
+                res = _jm_obj_3(arr_2_item, ((path != null ? lpath : null) != null ? arr_2_lpath : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path != null ? lpath : null) != null ? arr_2_lpath : null));
@@ -737,7 +699,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.3
-    public boolean _jm_obj_6(Object val, Path path, Report rep)
+    public boolean _jm_obj_4(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -923,7 +885,7 @@ public class lazygit extends ModelChecker
 
 
     // object .customCommands.'@'.0.after
-    public boolean _jm_obj_8(Object val, Path path, Report rep)
+    public boolean _jm_obj_6(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -957,7 +919,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .customCommands.'@'.0
-    public boolean _jm_obj_7(Object val, Path path, Report rep)
+    public boolean _jm_obj_5(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -1114,7 +1076,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may after property
                 // .customCommands.'@'.0.after
-                res = _jm_obj_8(pval, (path != null ? lpath_5 : null), rep);
+                res = _jm_obj_6(pval, (path != null ? lpath_5 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.customCommands.'@'.0.after]", (path != null ? lpath_5 : null));
@@ -1164,7 +1126,7 @@ public class lazygit extends ModelChecker
                 Object arr_3_item = arr_3_item_loop.next();
                 Path arr_3_lpath = new Path(arr_3_idx, path);
                 // .customCommands.'@'.0
-                res = _jm_obj_7(arr_3_item, (path != null ? arr_3_lpath : null), rep);
+                res = _jm_obj_5(arr_3_item, (path != null ? arr_3_lpath : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.customCommands.'@'.0]", (path != null ? arr_3_lpath : null));
@@ -1288,7 +1250,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .git.commitPrefixes.'/./'
-    public boolean _jm_obj_9(Object val, Path path, Report rep)
+    public boolean _jm_obj_7(Object val, Path path, Report rep)
     {
         // check close must only props
         if (! json.isObject(val))
@@ -1354,7 +1316,7 @@ public class lazygit extends ModelChecker
             {
                 // handle 1 re props
                 // .git.commitPrefixes.'/./'
-                res = _jm_obj_9(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_7(pval, (path != null ? lpath_9 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.git.commitPrefixes.'/./']", (path != null ? lpath_9 : null));
@@ -2257,7 +2219,7 @@ public class lazygit extends ModelChecker
         return true;
     }
 
-    // check _jm_obj_10_map_jumpToBlock (.keybinding.universal.jumpToBlock)
+    // check _jm_obj_8_map_jumpToBlock (.keybinding.universal.jumpToBlock)
     public boolean _jm_f_49(Object val, Path path, Report rep)
     {
         // .keybinding.universal.jumpToBlock
@@ -2269,7 +2231,7 @@ public class lazygit extends ModelChecker
         return res;
     }
 
-    // check _jm_obj_10_map_optionMenu (.keybinding.universal.optionMenu)
+    // check _jm_obj_8_map_optionMenu (.keybinding.universal.optionMenu)
     public boolean _jm_f_50(Object val, Path path, Report rep)
     {
         // .keybinding.universal.optionMenu
@@ -2283,7 +2245,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.universal
-    public boolean _jm_obj_10(Object val, Path path, Report rep)
+    public boolean _jm_obj_8(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2297,7 +2259,7 @@ public class lazygit extends ModelChecker
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
             Path lpath_19 = new Path(prop, path);
-            if ((pfun = _jm_obj_10_map_pmap.get(prop)) != null)
+            if ((pfun = _jm_obj_8_map_pmap.get(prop)) != null)
             {
                 // handle 59 may props
                 if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_19 : null), rep)))
@@ -2314,7 +2276,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .keybinding.status
-    public boolean _jm_obj_11(Object val, Path path, Report rep)
+    public boolean _jm_obj_9(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2362,7 +2324,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.files
-    public boolean _jm_obj_12(Object val, Path path, Report rep)
+    public boolean _jm_obj_10(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2376,7 +2338,7 @@ public class lazygit extends ModelChecker
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
             Path lpath_21 = new Path(prop, path);
-            if ((pfun = _jm_obj_12_map_pmap.get(prop)) != null)
+            if ((pfun = _jm_obj_10_map_pmap.get(prop)) != null)
             {
                 // handle 14 may props
                 if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_21 : null), rep)))
@@ -2394,7 +2356,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.branches
-    public boolean _jm_obj_13(Object val, Path path, Report rep)
+    public boolean _jm_obj_11(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2408,7 +2370,7 @@ public class lazygit extends ModelChecker
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
             Path lpath_22 = new Path(prop, path);
-            if ((pfun = _jm_obj_13_map_pmap.get(prop)) != null)
+            if ((pfun = _jm_obj_11_map_pmap.get(prop)) != null)
             {
                 // handle 13 may props
                 if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_22 : null), rep)))
@@ -2426,7 +2388,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.commits
-    public boolean _jm_obj_14(Object val, Path path, Report rep)
+    public boolean _jm_obj_12(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2440,7 +2402,7 @@ public class lazygit extends ModelChecker
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
             Path lpath_23 = new Path(prop, path);
-            if ((pfun = _jm_obj_14_map_pmap.get(prop)) != null)
+            if ((pfun = _jm_obj_12_map_pmap.get(prop)) != null)
             {
                 // handle 21 may props
                 if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_23 : null), rep)))
@@ -2457,7 +2419,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .keybinding.stash
-    public boolean _jm_obj_15(Object val, Path path, Report rep)
+    public boolean _jm_obj_13(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2504,7 +2466,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .keybinding.commitFiles
-    public boolean _jm_obj_16(Object val, Path path, Report rep)
+    public boolean _jm_obj_14(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2538,7 +2500,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .keybinding.main
-    public boolean _jm_obj_17(Object val, Path path, Report rep)
+    public boolean _jm_obj_15(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2611,7 +2573,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .keybinding.submodules
-    public boolean _jm_obj_18(Object val, Path path, Report rep)
+    public boolean _jm_obj_16(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2690,7 +2652,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may universal property
                 // .keybinding.universal
-                res = _jm_obj_10(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_8(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.universal]", (path != null ? lpath_18 : null));
@@ -2703,7 +2665,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may status property
                 // .keybinding.status
-                res = _jm_obj_11(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_9(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.status]", (path != null ? lpath_18 : null));
@@ -2716,7 +2678,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may files property
                 // .keybinding.files
-                res = _jm_obj_12(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_10(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.files]", (path != null ? lpath_18 : null));
@@ -2729,7 +2691,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may branches property
                 // .keybinding.branches
-                res = _jm_obj_13(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_11(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.branches]", (path != null ? lpath_18 : null));
@@ -2742,7 +2704,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may commits property
                 // .keybinding.commits
-                res = _jm_obj_14(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_12(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.commits]", (path != null ? lpath_18 : null));
@@ -2755,7 +2717,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may stash property
                 // .keybinding.stash
-                res = _jm_obj_15(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_13(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.stash]", (path != null ? lpath_18 : null));
@@ -2768,7 +2730,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may commitFiles property
                 // .keybinding.commitFiles
-                res = _jm_obj_16(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_14(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.commitFiles]", (path != null ? lpath_18 : null));
@@ -2781,7 +2743,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may main property
                 // .keybinding.main
-                res = _jm_obj_17(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_15(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.main]", (path != null ? lpath_18 : null));
@@ -2794,7 +2756,7 @@ public class lazygit extends ModelChecker
             {
                 // handle may submodules property
                 // .keybinding.submodules
-                res = _jm_obj_18(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_16(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.keybinding.submodules]", (path != null ? lpath_18 : null));
@@ -3169,9 +3131,9 @@ public class lazygit extends ModelChecker
             _jm_cst_2_set.add(json.safeJSON("\"tags\""));
             _jm_map_0_cmap = new HashMap<Object, Checker>();
             _jm_map_0_cmap.put(json.safeJSON("\"input\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"confirm\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_3(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"menu\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"menuFromCommand\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_6(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"confirm\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"menu\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_2(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"menuFromCommand\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
             _jm_cst_3_set = new HashSet<Object>();
             _jm_cst_3_set.add(json.safeJSON("\"status\""));
             _jm_cst_3_set.add(json.safeJSON("\"files\""));
@@ -3275,117 +3237,117 @@ public class lazygit extends ModelChecker
             _jm_f_19_map_pmap.put("theme", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_45(o, p, r);} });
             _jm_f_19_map_pmap.put("timeFormat", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_46(o, p, r);} });
             _jm_f_19_map_pmap.put("windowSize", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_47(o, p, r);} });
+            _jm_obj_8_map_pmap = new HashMap<String, Checker>();
+            _jm_obj_8_map_pmap.put("confirm", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("copyToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("createPatchOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("createRebaseOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("decreaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("diffingMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("diffingMenu-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("edit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("executeCustomCommand", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("extrasMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("filteringMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("goInto", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("gotoBottom", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("gotoTop", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("increaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("jumpToBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_49(o, p, r);} });
+            _jm_obj_8_map_pmap.put("new", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("nextTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("openFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("openRecentRepos", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("optionMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_50(o, p, r);} });
+            _jm_obj_8_map_pmap.put("optionMenu-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("prevTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("pullFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("pushFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("quit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("quit-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("quitWithoutChangingDirectory", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("redo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("refresh", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("remove", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("return", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollDownMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollDownMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollDownMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollLeft", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollRight", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollUpMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollUpMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("scrollUpMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("select", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("submitEditorText", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("togglePanel", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("toggleWhitespaceInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_8_map_pmap.put("undo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             _jm_obj_10_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_10_map_pmap.put("confirm", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("copyToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("createPatchOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("createRebaseOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("decreaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("diffingMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("diffingMenu-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("edit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("executeCustomCommand", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("extrasMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("filteringMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("goInto", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("gotoBottom", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("gotoTop", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("increaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("jumpToBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_49(o, p, r);} });
-            _jm_obj_10_map_pmap.put("new", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("nextTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("openFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("openRecentRepos", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("optionMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_50(o, p, r);} });
-            _jm_obj_10_map_pmap.put("optionMenu-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("prevTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("pullFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("pushFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("quit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("quit-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("quitWithoutChangingDirectory", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("redo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("refresh", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("remove", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("return", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollDownMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollDownMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollDownMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollLeft", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollRight", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollUpMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollUpMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("scrollUpMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("select", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("submitEditorText", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("togglePanel", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("toggleWhitespaceInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("undo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("amendLastCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("commitChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("commitChangesWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("commitChangesWithoutHook", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("fetch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("ignoreFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("openMergeTool", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("openStatusFilter", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("refreshFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("stashAllChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("toggleStagedAll", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("toggleTreeView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("viewResetOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_10_map_pmap.put("viewStashOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap = new HashMap<String, Checker>();
+            _jm_obj_11_map_pmap.put("checkoutBranchByName", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("createPullRequest", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("createTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("fastForward", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("fetchRemote", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("forceCheckoutBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("mergeIntoCurrentBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("pushTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("rebaseBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("renameBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("setUpstream", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("viewGitFlowOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("viewPullRequestOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             _jm_obj_12_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_12_map_pmap.put("amendLastCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("commitChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("commitChangesWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("commitChangesWithoutHook", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("fetch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("ignoreFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("openMergeTool", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("openStatusFilter", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("refreshFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("stashAllChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("toggleStagedAll", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("toggleTreeView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("amendToCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("checkoutCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("cherryPickCopy", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("cherryPickCopyRange", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("copyCommitMessageToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("createFixupCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("markCommitAsFixup", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("moveDownCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("moveUpCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("openLogMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("pasteCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("pickCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("renameCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("renameCommitWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("resetCherryPick", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("revertCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("squashAboveCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("squashDown", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("tagCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("viewBisectOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             _jm_obj_12_map_pmap.put("viewResetOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("viewStashOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_13_map_pmap.put("checkoutBranchByName", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("createPullRequest", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("createTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("fastForward", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("fetchRemote", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("forceCheckoutBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("mergeIntoCurrentBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("pushTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("rebaseBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("renameBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("setUpstream", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("viewGitFlowOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_13_map_pmap.put("viewPullRequestOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_14_map_pmap.put("amendToCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("checkoutCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("cherryPickCopy", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("cherryPickCopyRange", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("copyCommitMessageToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("createFixupCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("markCommitAsFixup", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("moveDownCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("moveUpCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("openLogMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("pasteCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("pickCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("renameCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("renameCommitWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("resetCherryPick", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("revertCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("squashAboveCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("squashDown", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("tagCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("viewBisectOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_14_map_pmap.put("viewResetOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             _jm_cst_13_set = new HashSet<Object>();
             _jm_cst_13_set.add(json.safeJSON("\"prompt\""));
             _jm_cst_13_set.add(json.safeJSON("\"create\""));
@@ -3464,10 +3426,10 @@ public class lazygit extends ModelChecker
             _jm_cst_11_set = null;
             _jm_cst_12_set = null;
             _jm_f_19_map_pmap = null;
+            _jm_obj_8_map_pmap = null;
             _jm_obj_10_map_pmap = null;
+            _jm_obj_11_map_pmap = null;
             _jm_obj_12_map_pmap = null;
-            _jm_obj_13_map_pmap = null;
-            _jm_obj_14_map_pmap = null;
             _jm_cst_13_set = null;
             _jm_cst_14_set = null;
             _jm_re_2_pat = null;

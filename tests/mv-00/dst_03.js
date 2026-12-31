@@ -7,37 +7,41 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
-function _jm_obj_0(val, path, rep)
-{
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("c"))
-        return false
-    pval = val["c"]
-    return typeof pval == 'string'
-}
-
-function _jm_obj_1(val, path, rep)
-{
-    if (Object.keys(val).length != 1)
-        return false
-    let pval
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    return typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-}
-
 function json_model_1(val, path, rep)
 {
-    return val !== null && typeof val == 'object' && !Array.isArray(val) && (_jm_obj_1(val, null, null) || val.hasOwnProperty("c") && _jm_obj_0(val, null, null))
+    let res
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    {
+        res = true
+        let compats_0 = 3
+        let shared_must_0 = 0
+        let must_1_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
+        {
+            if (prop_0 == "a")
+            {
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                shared_must_0 += 1
+            }
+            else if (prop_0 == "c")
+            {
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x2
+                must_1_0 += 1
+            }
+            else
+                res = false
+            if (compats_0 == 0x0)
+                res = false
+            if (! res)
+                break
+        }
+        if (res)
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 || (compats_0 & 0x2) != 0 && must_1_0 == 1)
+    }
+    else
+        res = false
+    return res
 }
 
 

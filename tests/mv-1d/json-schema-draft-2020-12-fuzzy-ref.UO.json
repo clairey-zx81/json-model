@@ -251,7 +251,7 @@
         },
         "?$recursiveAnchor": "",
         "?$recursiveRef": "",
-        "#": "JsonModel 19"
+        "#": "JsonModel 21"
       },
       "fuzzy": {
         "": "$ANY",
@@ -514,7 +514,7 @@
         },
         "?$recursiveAnchor": "",
         "?$recursiveRef": "",
-        "#": "JsonModel 19"
+        "#": "JsonModel 21"
       },
       "fuzzy": {
         "": "$ANY",
@@ -1006,6 +1006,10 @@
     "#": "JsonModel 18 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
+    "": "$ANY",
+    "#": "JsonModel 20"
+  },
+  {
     "?definitions": {
       "": "$Schema"
     },
@@ -1019,10 +1023,6 @@
     },
     "?$recursiveAnchor": "",
     "?$recursiveRef": "",
-    "#": "JsonModel 19"
-  },
-  {
-    "": "$ANY",
-    "#": "JsonModel 20"
+    "#": "JsonModel 21"
   }
 ]

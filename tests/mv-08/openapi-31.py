@@ -25,186 +25,242 @@ _jm_re_0_reco: object
 _jm_re_0: RegexFun
 _jm_re_1_reco: object
 _jm_re_1: RegexFun
-json_model_10_map: PropMap
-json_model_11_map: PropMap
-_jm_cst_0: set[str]
-_jm_cst_1: set[str]
-_jm_cst_2: set[str]
-_jm_cst_3: set[str]
 _jm_re_2_reco: object
 _jm_re_2: RegexFun
-json_model_32_map: PropMap
+json_model_12_map: PropMap
+json_model_13_map: PropMap
+_jm_cst_0: set[str]
+_jm_cst_1: set[str]
+_jm_map_0: dict[str, str]
+_jm_cst_2: set[str]
+_jm_cst_3: set[str]
 _jm_cst_4: set[str]
+_jm_cst_5: set[str]
+_jm_map_1: dict[str, str]
+_jm_cst_6: set[str]
 _jm_re_3_reco: object
 _jm_re_3: RegexFun
-_jm_cst_5: set[str]
-_jm_map_0: dict[str, str]
-_jm_cst_6: set[str]
-json_model_59_map: PropMap
+json_model_33_map: PropMap
+_jm_cst_7: set[str]
+_jm_re_4_reco: object
+_jm_re_4: RegexFun
+_jm_cst_8: set[str]
+_jm_map_2: dict[str, str]
+_jm_cst_9: set[str]
+json_model_62_map: PropMap
 check_model_map: PropMap
+jm_is_url_rel_reco: object
+jm_is_url_rel: RegexFun
 
+# check $Extension (.'$Extension')
+def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
+    # .'$Extension'
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Extension']", path))
+        return False
+    for prop, pval in val.items():
+        lpath_0: Path = (path + [ prop ]) if path is not None else None
+        if not prop.startswith("x-"):
+            rep is None or rep.append(("unexpected prop [.'$Extension']", lpath_0 if path is not None else None))
+            return False
+    return True
 
-# object .'$OpenAPI'.webhooks
+# object .'$openapiMust'.'|'.*.webhooks
 def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$OpenAPI'.webhooks]", path))
+        rep is None or rep.append(("not an object [.'$openapiMust'.'|'.*.webhooks]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_1: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$OpenAPI'.webhooks.''
-        res = json_model_10(pval, lpath_1 if path is not None else None, rep)
+        # .'$openapiMust'.'|'.*.webhooks.''
+        res = json_model_12(pval, lpath_1 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$OpenAPI'.webhooks.'']", lpath_1 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$openapiMust'.'|'.*.webhooks.'']", lpath_1 if path is not None else None))
+            return False
+    return True
+
+# check $openapiMust (.'$openapiMust')
+def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
+    # 3.1 at lease one of these is required
+    # .'$openapiMust'
+    if isinstance(val, dict):
+        # .'$openapiMust'.'|'
+        res = True
+        must_0_0: int = 0
+        must_1_0: int = 0
+        must_2_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "paths":
+                # .'$openapiMust'.'|'.*.paths
+                res = json_model_11(pval_0, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Paths\" [.'$openapiMust'.'|'.*.paths]", path))
+                must_0_0 += 1
+            elif prop_0 == "webhooks":
+                # .'$openapiMust'.'|'.*.webhooks
+                res = _jm_obj_0(pval_0, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$openapiMust'.'|'.*.webhooks]", path))
+                must_1_0 += 1
+            elif prop_0 == "components":
+                # .'$openapiMust'.'|'.*.components
+                res = json_model_10(pval_0, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Components\" [.'$openapiMust'.'|'.*.components]", path))
+                must_2_0 += 1
+            else:
+                # closed
+                res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'$openapiMust'.'|']", path))
+            if not res:
+                break
+        if res:
+            # must checks
+            res = must_0_0 == 1 or must_1_0 == 1 or must_2_0 == 1
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$openapiMust'.'|']", path))
+        else:
+            rep is None or rep.append(("unexpected object [.'$openapiMust'.'|']", path))
+    else:
+        res = False
+        rep is None or rep.append(("unexpected type [.'$openapiMust'.'|']", path))
+    return res
+
+
+# object .'$OpenAPI'.'|'.*.webhooks
+def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OpenAPI'.'|'.*.webhooks]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_2: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$OpenAPI'.'|'.*.webhooks.''
+        res = json_model_12(pval, lpath_2 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$OpenAPI'.'|'.*.webhooks.'']", lpath_2 if path is not None else None))
             return False
     return True
 
 # check $OpenAPI (.'$OpenAPI')
-def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$OpenAPI'
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$OpenAPI']", path))
-        return False
+def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_0: Path = (path + [ prop ]) if path is not None else None
-        if prop == "openapi":
-            # handle must openapi property
-            must_count += 1
-            # .'$OpenAPI'.openapi
-            # "/^3\\.1\\.\\d+(-.+)?$/"
-            res = isinstance(pval, str) and _jm_re_0(pval, lpath_0 if path is not None else None, rep)
+    # .'$OpenAPI'
+    if isinstance(val, dict):
+        # .'$OpenAPI'.'|'
+        res = True
+        shared_must_1: int = 0
+        must_0_1: int = 0
+        must_1_1: int = 0
+        must_2_1: int = 0
+        for prop_1, pval_1 in val.items():
+            if prop_1 == "openapi":
+                # .'$OpenAPI'.'|'.*.openapi
+                # "/^3\\.1\\.\\d+(-.+)?$/"
+                res = isinstance(pval_1, str) and _jm_re_0(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"/^3\\\\.1\\\\.\\\\d+(-.+)?$/\" [.'$OpenAPI'.'|'.*.openapi]", path))
+                shared_must_1 += 1
+            elif prop_1 == "info":
+                # .'$OpenAPI'.'|'.*.info
+                res = json_model_5(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Info\" [.'$OpenAPI'.'|'.*.info]", path))
+                shared_must_1 += 1
+            elif prop_1 == "paths":
+                # .'$OpenAPI'.'|'.*.paths
+                res = json_model_11(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Paths\" [.'$OpenAPI'.'|'.*.paths]", path))
+                must_0_1 += 1
+            elif prop_1 == "jsonSchemaDialect":
+                # .'$OpenAPI'.'|'.*.jsonSchemaDialect
+                res = is_valid_url(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OpenAPI'.'|'.*.jsonSchemaDialect]", path))
+            elif prop_1 == "servers":
+                # .'$OpenAPI'.'|'.*.servers
+                res = isinstance(pval_1, list)
+                if res:
+                    for arr_0_idx, arr_0_item in enumerate(pval_1):
+                        arr_0_lpath: Path = (path + [ arr_0_idx ]) if path is not None else None
+                        # .'$OpenAPI'.'|'.*.servers.0
+                        res = json_model_8(arr_0_item, arr_0_lpath if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"$Server\" [.'$OpenAPI'.'|'.*.servers.0]", arr_0_lpath if path is not None else None))
+                            break
+                if not res:
+                    rep is None or rep.append(("not array or unexpected array [.'$OpenAPI'.'|'.*.servers]", path))
+            elif prop_1 == "security":
+                # .'$OpenAPI'.'|'.*.security
+                res = isinstance(pval_1, list)
+                if res:
+                    for arr_1_idx, arr_1_item in enumerate(pval_1):
+                        arr_1_lpath: Path = (path + [ arr_1_idx ]) if path is not None else None
+                        # .'$OpenAPI'.'|'.*.security.0
+                        res = json_model_47(arr_1_item, arr_1_lpath if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"$SecurityRequirement\" [.'$OpenAPI'.'|'.*.security.0]", arr_1_lpath if path is not None else None))
+                            break
+                if not res:
+                    rep is None or rep.append(("not array or unexpected array [.'$OpenAPI'.'|'.*.security]", path))
+            elif prop_1 == "tags":
+                # .'$OpenAPI'.'|'.*.tags
+                res = isinstance(pval_1, list)
+                if res:
+                    for arr_2_idx, arr_2_item in enumerate(pval_1):
+                        arr_2_lpath: Path = (path + [ arr_2_idx ]) if path is not None else None
+                        # .'$OpenAPI'.'|'.*.tags.0
+                        res = json_model_30(arr_2_item, arr_2_lpath if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"$Tag\" [.'$OpenAPI'.'|'.*.tags.0]", arr_2_lpath if path is not None else None))
+                            break
+                if not res:
+                    rep is None or rep.append(("not array or unexpected array [.'$OpenAPI'.'|'.*.tags]", path))
+            elif prop_1 == "externalDocs":
+                # .'$OpenAPI'.'|'.*.externalDocs
+                res = json_model_14(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$ExternalDocumentation\" [.'$OpenAPI'.'|'.*.externalDocs]", path))
+            elif prop_1 == "webhooks":
+                # .'$OpenAPI'.'|'.*.webhooks
+                res = _jm_obj_1(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$OpenAPI'.'|'.*.webhooks]", path))
+                must_1_1 += 1
+            elif prop_1 == "components":
+                # .'$OpenAPI'.'|'.*.components
+                res = json_model_10(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Components\" [.'$OpenAPI'.'|'.*.components]", path))
+                must_2_1 += 1
+            elif prop_1.startswith("x-"):
+                # .'$OpenAPI'.'|'.*.'/^x-/'
+                res = True
+            else:
+                # closed
+                res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'$OpenAPI'.'|']", path))
             if not res:
-                rep is None or rep.append(("unexpected value for model \"/^3\\\\.1\\\\.\\\\d+(-.+)?$/\" [.'$OpenAPI'.openapi]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$OpenAPI'.openapi]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "info":
-            # handle must info property
-            must_count += 1
-            # .'$OpenAPI'.info
-            res = json_model_3(pval, lpath_0 if path is not None else None, rep)
+                break
+        if res:
+            # must checks
+            res = shared_must_1 == 2 and (must_0_1 == 1 or must_1_1 == 1 or must_2_1 == 1)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Info\" [.'$OpenAPI'.info]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$OpenAPI'.info]", lpath_0 if path is not None else None))
-                return False
-            continue
-        if prop == "jsonSchemaDialect":
-            # handle may jsonSchemaDialect property
-            # .'$OpenAPI'.jsonSchemaDialect
-            res = is_valid_url(pval, lpath_0 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OpenAPI'.jsonSchemaDialect]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.jsonSchemaDialect]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "servers":
-            # handle may servers property
-            # .'$OpenAPI'.servers
-            res = isinstance(pval, list)
-            if res:
-                for arr_0_idx, arr_0_item in enumerate(pval):
-                    arr_0_lpath: Path = ((lpath_0 if path is not None else None) + [ arr_0_idx ]) if (lpath_0 if path is not None else None) is not None else None
-                    # .'$OpenAPI'.servers.0
-                    res = json_model_6(arr_0_item, arr_0_lpath if (lpath_0 if path is not None else None) is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$Server\" [.'$OpenAPI'.servers.0]", arr_0_lpath if (lpath_0 if path is not None else None) is not None else None))
-                        break
-            if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$OpenAPI'.servers]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.servers]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "paths":
-            # handle may paths property
-            # .'$OpenAPI'.paths
-            res = json_model_9(pval, lpath_0 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Paths\" [.'$OpenAPI'.paths]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.paths]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "webhooks":
-            # handle may webhooks property
-            # .'$OpenAPI'.webhooks
-            res = _jm_obj_0(pval, lpath_0 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$OpenAPI'.webhooks]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.webhooks]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "components":
-            # handle may components property
-            # .'$OpenAPI'.components
-            res = json_model_8(pval, lpath_0 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Components\" [.'$OpenAPI'.components]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.components]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "security":
-            # handle may security property
-            # .'$OpenAPI'.security
-            res = isinstance(pval, list)
-            if res:
-                for arr_1_idx, arr_1_item in enumerate(pval):
-                    arr_1_lpath: Path = ((lpath_0 if path is not None else None) + [ arr_1_idx ]) if (lpath_0 if path is not None else None) is not None else None
-                    # .'$OpenAPI'.security.0
-                    res = json_model_43(arr_1_item, arr_1_lpath if (lpath_0 if path is not None else None) is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$SecurityRequirement\" [.'$OpenAPI'.security.0]", arr_1_lpath if (lpath_0 if path is not None else None) is not None else None))
-                        break
-            if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$OpenAPI'.security]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.security]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "tags":
-            # handle may tags property
-            # .'$OpenAPI'.tags
-            res = isinstance(pval, list)
-            if res:
-                for arr_2_idx, arr_2_item in enumerate(pval):
-                    arr_2_lpath: Path = ((lpath_0 if path is not None else None) + [ arr_2_idx ]) if (lpath_0 if path is not None else None) is not None else None
-                    # .'$OpenAPI'.tags.0
-                    res = json_model_29(arr_2_item, arr_2_lpath if (lpath_0 if path is not None else None) is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$Tag\" [.'$OpenAPI'.tags.0]", arr_2_lpath if (lpath_0 if path is not None else None) is not None else None))
-                        break
-            if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$OpenAPI'.tags]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.tags]", lpath_0 if path is not None else None))
-                return False
-            continue
-        elif prop == "externalDocs":
-            # handle may externalDocs property
-            # .'$OpenAPI'.externalDocs
-            res = json_model_12(pval, lpath_0 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$ExternalDocumentation\" [.'$OpenAPI'.externalDocs]", lpath_0 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OpenAPI'.externalDocs]", lpath_0 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$OpenAPI'.'/^x-/'
-            res = True
+                rep is None or rep.append(("failed mandatory prop check [.'$OpenAPI'.'|']", path))
         else:
-            rep is None or rep.append(("unexpected prop [.'$OpenAPI']", lpath_0 if path is not None else None))
-            return False
-    if must_count != 2:
-        if rep is not None:
-            if not "info" in val:
-                rep is None or rep.append(("missing mandatory prop <info> [.'$OpenAPI']", path))
-            if not "openapi" in val:
-                rep is None or rep.append(("missing mandatory prop <openapi> [.'$OpenAPI']", path))
-        return False
-    return True
+            rep is None or rep.append(("unexpected object [.'$OpenAPI'.'|']", path))
+    else:
+        res = False
+        rep is None or rep.append(("unexpected type [.'$OpenAPI'.'|']", path))
+    return res
 
 # check $Info (.'$Info')
-def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Info'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Info']", path))
@@ -212,15 +268,15 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_2: Path = (path + [ prop ]) if path is not None else None
+        lpath_3: Path = (path + [ prop ]) if path is not None else None
         if prop == "title":
             # handle must title property
             must_count += 1
             # .'$Info'.title
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.title]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Info'.title]", lpath_2 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.title]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Info'.title]", lpath_3 if path is not None else None))
                 return False
             continue
         elif prop == "version":
@@ -229,8 +285,8 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Info'.version
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.version]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Info'.version]", lpath_2 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.version]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Info'.version]", lpath_3 if path is not None else None))
                 return False
             continue
         if prop == "summary":
@@ -238,8 +294,8 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Info'.summary
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.summary]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Info'.summary]", lpath_2 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.summary]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Info'.summary]", lpath_3 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -247,35 +303,35 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Info'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.description]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Info'.description]", lpath_2 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.description]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Info'.description]", lpath_3 if path is not None else None))
                 return False
             continue
         elif prop == "termsOfService":
             # handle may termsOfService property
             # .'$Info'.termsOfService
-            res = isinstance(pval, str)
+            res = is_valid_url(pval, lpath_3 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Info'.termsOfService]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Info'.termsOfService]", lpath_2 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URI\" [.'$Info'.termsOfService]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Info'.termsOfService]", lpath_3 if path is not None else None))
                 return False
             continue
         elif prop == "contact":
             # handle may contact property
             # .'$Info'.contact
-            res = json_model_4(pval, lpath_2 if path is not None else None, rep)
+            res = json_model_6(pval, lpath_3 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Contact\" [.'$Info'.contact]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Info'.contact]", lpath_2 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Contact\" [.'$Info'.contact]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Info'.contact]", lpath_3 if path is not None else None))
                 return False
             continue
         elif prop == "license":
             # handle may license property
             # .'$Info'.license
-            res = json_model_5(pval, lpath_2 if path is not None else None, rep)
+            res = json_model_7(pval, lpath_3 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$License\" [.'$Info'.license]", lpath_2 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Info'.license]", lpath_2 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$License\" [.'$Info'.license]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Info'.license]", lpath_3 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -283,7 +339,7 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Info'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Info']", lpath_2 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Info']", lpath_3 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -295,39 +351,39 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $Contact (.'$Contact')
-def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Contact'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Contact']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_3: Path = (path + [ prop ]) if path is not None else None
+        lpath_4: Path = (path + [ prop ]) if path is not None else None
         if prop == "name":
             # handle may name property
             # .'$Contact'.name
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Contact'.name]", lpath_3 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Contact'.name]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Contact'.name]", lpath_4 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Contact'.name]", lpath_4 if path is not None else None))
                 return False
             continue
         elif prop == "url":
             # handle may url property
             # .'$Contact'.url
-            res = is_valid_url(pval, lpath_3 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_4 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$Contact'.url]", lpath_3 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Contact'.url]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$Contact'.url]", lpath_4 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Contact'.url]", lpath_4 if path is not None else None))
                 return False
             continue
         elif prop == "email":
             # handle may email property
             # .'$Contact'.email
-            res = isinstance(pval, str)
+            res = is_valid_email(pval, lpath_4 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Contact'.email]", lpath_3 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Contact'.email]", lpath_3 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$EMAIL\" [.'$Contact'.email]", lpath_4 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Contact'.email]", lpath_4 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -335,171 +391,86 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Contact'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Contact']", lpath_3 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Contact']", lpath_4 if path is not None else None))
             return False
     return True
 
-
-# object .'$License'.'|'.2
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_4: Path = (path + [ prop ]) if path is not None else None
-        if prop == "name":
-            # handle must name property
-            must_count += 1
-            # .'$License'.'|'.2.name
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$License'.'|'.2.name]", lpath_4 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$License'.'|'.2.name]", lpath_4 if path is not None else None))
-                return False
-            continue
-        if _jm_re_1(prop, path, rep):
-            # handle 1 re props
-            # .'$License'.'|'.2.'/^x\\-.*$/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$License'.'|'.2]", lpath_4 if path is not None else None))
-            return False
-    if must_count != 1:
-        if rep is not None:
-            if not "name" in val:
-                rep is None or rep.append(("missing mandatory prop <name> [.'$License'.'|'.2]", path))
-        return False
-    return True
-
-# object .'$License'.'|'.1
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_5: Path = (path + [ prop ]) if path is not None else None
-        if prop == "name":
-            # handle must name property
-            must_count += 1
-            # .'$License'.'|'.1.name
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$License'.'|'.1.name]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$License'.'|'.1.name]", lpath_5 if path is not None else None))
-                return False
-            continue
-        elif prop == "url":
-            # handle must url property
-            must_count += 1
-            # .'$License'.'|'.1.url
-            res = is_valid_url(pval, lpath_5 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$License'.'|'.1.url]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$License'.'|'.1.url]", lpath_5 if path is not None else None))
-                return False
-            continue
-        if _jm_re_1(prop, path, rep):
-            # handle 1 re props
-            # .'$License'.'|'.1.'/^x\\-.*$/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$License'.'|'.1]", lpath_5 if path is not None else None))
-            return False
-    if must_count != 2:
-        if rep is not None:
-            if not "name" in val:
-                rep is None or rep.append(("missing mandatory prop <name> [.'$License'.'|'.1]", path))
-            if not "url" in val:
-                rep is None or rep.append(("missing mandatory prop <url> [.'$License'.'|'.1]", path))
-        return False
-    return True
-
-# object .'$License'.'|'.0
-def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_6: Path = (path + [ prop ]) if path is not None else None
-        if prop == "name":
-            # handle must name property
-            must_count += 1
-            # .'$License'.'|'.0.name
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$License'.'|'.0.name]", lpath_6 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$License'.'|'.0.name]", lpath_6 if path is not None else None))
-                return False
-            continue
-        elif prop == "identifier":
-            # handle must identifier property
-            must_count += 1
-            # .'$License'.'|'.0.identifier
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$License'.'|'.0.identifier]", lpath_6 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$License'.'|'.0.identifier]", lpath_6 if path is not None else None))
-                return False
-            continue
-        if _jm_re_1(prop, path, rep):
-            # handle 1 re props
-            # .'$License'.'|'.0.'/^x\\-.*$/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$License'.'|'.0]", lpath_6 if path is not None else None))
-            return False
-    if must_count != 2:
-        if rep is not None:
-            if not "identifier" in val:
-                rep is None or rep.append(("missing mandatory prop <identifier> [.'$License'.'|'.0]", path))
-            if not "name" in val:
-                rep is None or rep.append(("missing mandatory prop <name> [.'$License'.'|'.0]", path))
-        return False
-    return True
 
 # check $License (.'$License')
-def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$License'
-    res: bool = isinstance(val, dict)
-    if res:
-        # .'$License'.'|'.0
-        res = _jm_obj_3(val, path, rep)
-        if not res:
-            rep is None or rep.append(("unexpected element [.'$License'.'|'.0]", path))
-            # .'$License'.'|'.1
-            res = _jm_obj_2(val, path, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$License'.'|'.1]", path))
-                # .'$License'.'|'.2
-                res = _jm_obj_1(val, path, rep)
+    if isinstance(val, dict):
+        # .'$License'.'|'
+        res = True
+        compats_2: int = 7
+        shared_must_2: int = 0
+        must_0_2: int = 0
+        must_1_2: int = 0
+        for prop_2, pval_2 in val.items():
+            if prop_2 == "name":
+                # .'$License'.'|'.*.name
+                res = isinstance(pval_2, str)
                 if not res:
-                    rep is None or rep.append(("unexpected element [.'$License'.'|'.2]", path))
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$License'.'|'.*.name]", path))
+                shared_must_2 += 1
+            elif prop_2 == "identifier":
+                # .'$License'.'|'.*.identifier
+                res = isinstance(pval_2, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$License'.'|'.*.identifier]", path))
+                compats_2 &= 0x1
+                must_0_2 += 1
+            elif prop_2 == "url":
+                # .'$License'.'|'.*.url
+                res = is_valid_url(pval_2, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$URL\" [.'$License'.'|'.*.url]", path))
+                compats_2 &= 0x2
+                must_1_2 += 1
+            elif _jm_re_1(prop_2, path, rep):
+                # .'$License'.'|'.*.'/^x\\-.*$/'
+                res = True
+            else:
+                # closed
+                res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'$License'.'|']", path))
+            if compats_2 == 0x0:
+                res = False
+                rep is None or rep.append(("no option left  [.'$License'.'|']", path))
+            if not res:
+                break
         if res:
-            rep is None or rep.clear()
+            # must checks
+            res = shared_must_2 == 1 and ((compats_2 & 0x4) != 0 or (compats_2 & 0x1) != 0 and must_0_2 == 1 or (compats_2 & 0x2) != 0 and must_1_2 == 1)
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$License'.'|']", path))
         else:
-            rep is None or rep.append(("no model matched [.'$License'.'|']", path))
+            rep is None or rep.append(("unexpected object [.'$License'.'|']", path))
     else:
+        res = False
         rep is None or rep.append(("unexpected type [.'$License'.'|']", path))
     return res
 
+
 # object .'$Server'.variables
-def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Server'.variables]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_8: Path = (path + [ prop ]) if path is not None else None
+        lpath_6: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Server'.variables.''
-        res = json_model_7(pval, lpath_8 if path is not None else None, rep)
+        res = json_model_9(pval, lpath_6 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$ServerVariable\" [.'$Server'.variables.'']", lpath_8 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$ServerVariable\" [.'$Server'.variables.'']", lpath_6 if path is not None else None))
             return False
     return True
 
 # check $Server (.'$Server')
-def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_8(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Server'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Server']", path))
@@ -507,33 +478,34 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_7: Path = (path + [ prop ]) if path is not None else None
+        lpath_5: Path = (path + [ prop ]) if path is not None else None
         if prop == "url":
             # handle must url property
             must_count += 1
             # .'$Server'.url
-            res = is_valid_url(pval, lpath_7 if path is not None else None, rep)
+            # "/^[^ ]+$/"
+            res = isinstance(pval, str) and _jm_re_2(pval, lpath_5 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$Server'.url]", lpath_7 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Server'.url]", lpath_7 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"/^[^ ]+$/\" [.'$Server'.url]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Server'.url]", lpath_5 if path is not None else None))
                 return False
             continue
-        if prop == "description":
+        if prop == "variables":
+            # handle may variables property
+            # .'$Server'.variables
+            res = _jm_obj_2(pval, lpath_5 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$Server'.variables]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Server'.variables]", lpath_5 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
             # handle may description property
             # .'$Server'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Server'.description]", lpath_7 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Server'.description]", lpath_7 if path is not None else None))
-                return False
-            continue
-        elif prop == "variables":
-            # handle may variables property
-            # .'$Server'.variables
-            res = _jm_obj_4(pval, lpath_7 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$Server'.variables]", lpath_7 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Server'.variables]", lpath_7 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Server'.description]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Server'.description]", lpath_5 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -541,7 +513,7 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Server'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Server']", lpath_7 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Server']", lpath_5 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -551,7 +523,7 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $ServerVariable (.'$ServerVariable')
-def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$ServerVariable'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$ServerVariable']", path))
@@ -559,15 +531,15 @@ def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_9: Path = (path + [ prop ]) if path is not None else None
+        lpath_7: Path = (path + [ prop ]) if path is not None else None
         if prop == "default":
             # handle must default property
             must_count += 1
             # .'$ServerVariable'.default
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$ServerVariable'.default]", lpath_9 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$ServerVariable'.default]", lpath_9 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$ServerVariable'.default]", lpath_7 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$ServerVariable'.default]", lpath_7 if path is not None else None))
                 return False
             continue
         if prop == "enum":
@@ -576,15 +548,15 @@ def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_3_idx, arr_3_item in enumerate(pval):
-                    arr_3_lpath: Path = ((lpath_9 if path is not None else None) + [ arr_3_idx ]) if (lpath_9 if path is not None else None) is not None else None
+                    arr_3_lpath: Path = ((lpath_7 if path is not None else None) + [ arr_3_idx ]) if (lpath_7 if path is not None else None) is not None else None
                     # .'$ServerVariable'.enum.0
                     res = isinstance(arr_3_item, str)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"\" [.'$ServerVariable'.enum.0]", arr_3_lpath if (lpath_9 if path is not None else None) is not None else None))
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$ServerVariable'.enum.0]", arr_3_lpath if (lpath_7 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$ServerVariable'.enum]", lpath_9 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$ServerVariable'.enum]", lpath_9 if path is not None else None))
+                rep is None or rep.append(("not array or unexpected array [.'$ServerVariable'.enum]", lpath_7 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$ServerVariable'.enum]", lpath_7 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -592,8 +564,8 @@ def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$ServerVariable'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$ServerVariable'.description]", lpath_9 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$ServerVariable'.description]", lpath_9 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$ServerVariable'.description]", lpath_7 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$ServerVariable'.description]", lpath_7 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -601,7 +573,7 @@ def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$ServerVariable'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$ServerVariable']", lpath_9 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$ServerVariable']", lpath_7 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -611,343 +583,569 @@ def json_model_7(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$Components'.schemas
-def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Components'.schemas]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_11: Path = (path + [ prop ]) if path is not None else None
+        lpath_9: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Components'.schemas.''
-        res = json_model_32(pval, lpath_11 if path is not None else None, rep)
+        res = json_model_33(pval, lpath_9 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Components'.schemas.'']", lpath_11 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Components'.schemas.'']", lpath_9 if path is not None else None))
             return False
     return True
 
-# object .'$Components'.responses
+# object .'$Components'.responses.''.'|'.*.headers
+def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Components'.responses.''.'|'.*.headers]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_11: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Components'.responses.''.'|'.*.headers.''
+        # .'$Components'.responses.''.'|'.*.headers.''.'|'.0
+        res = json_model_29(pval, lpath_11 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Components'.responses.''.'|'.*.headers.''.'|'.0]", lpath_11 if path is not None else None))
+            # .'$Components'.responses.''.'|'.*.headers.''.'|'.1
+            res = json_model_31(pval, lpath_11 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.responses.''.'|'.*.headers.''.'|'.1]", lpath_11 if path is not None else None))
+        if res:
+            rep is None or rep.clear()
+        else:
+            rep is None or rep.append(("no model matched [.'$Components'.responses.''.'|'.*.headers.''.'|']", lpath_11 if path is not None else None))
+            return False
+    return True
+
+# object .'$Components'.responses.''.'|'.*.content
 def _jm_obj_6(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.responses]", path))
+        rep is None or rep.append(("not an object [.'$Components'.responses.''.'|'.*.content]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_12: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.responses.''
-        # .'$Components'.responses.''.'|'.0
-        res = json_model_23(pval, lpath_12 if path is not None else None, rep)
+        # .'$Components'.responses.''.'|'.*.content.''
+        res = json_model_21(pval, lpath_12 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Response\" [.'$Components'.responses.''.'|'.0]", lpath_12 if path is not None else None))
-            # .'$Components'.responses.''.'|'.1
-            res = json_model_30(pval, lpath_12 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.responses.''.'|'.1]", lpath_12 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
-        else:
-            rep is None or rep.append(("no model matched [.'$Components'.responses.''.'|']", lpath_12 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Components'.responses.''.'|'.*.content.'']", lpath_12 if path is not None else None))
             return False
     return True
 
-# object .'$Components'.parameters
+# object .'$Components'.responses.''.'|'.*.links
 def _jm_obj_7(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.parameters]", path))
+        rep is None or rep.append(("not an object [.'$Components'.responses.''.'|'.*.links]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_13: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.parameters.''
-        # .'$Components'.parameters.''.'|'.0
-        res = json_model_18(pval, lpath_13 if path is not None else None, rep)
+        # .'$Components'.responses.''.'|'.*.links.''
+        # .'$Components'.responses.''.'|'.*.links.''.'|'.0
+        res = json_model_28(pval, lpath_13 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Parameter\" [.'$Components'.parameters.''.'|'.0]", lpath_13 if path is not None else None))
-            # .'$Components'.parameters.''.'|'.1
-            res = json_model_30(pval, lpath_13 if path is not None else None, rep)
+            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$Components'.responses.''.'|'.*.links.''.'|'.0]", lpath_13 if path is not None else None))
+            # .'$Components'.responses.''.'|'.*.links.''.'|'.1
+            res = json_model_31(pval, lpath_13 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.parameters.''.'|'.1]", lpath_13 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.responses.''.'|'.*.links.''.'|'.1]", lpath_13 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Components'.parameters.''.'|']", lpath_13 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Components'.responses.''.'|'.*.links.''.'|']", lpath_13 if path is not None else None))
             return False
     return True
 
-# object .'$Components'.examples
+# object .'$Components'.responses
+def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Components'.responses]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_10: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Components'.responses.''
+        if isinstance(pval, dict):
+            # .'$Components'.responses.''.'|'
+            res = True
+            compats_3: int = 3
+            must_1_3: int = 0
+            for prop_3, pval_3 in pval.items():
+                if prop_3 == "description":
+                    # .'$Components'.responses.''.'|'.*.description
+                    res = isinstance(pval_3, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.description]", lpath_10 if path is not None else None))
+                elif prop_3 == "headers":
+                    # .'$Components'.responses.''.'|'.*.headers
+                    res = _jm_obj_5(pval_3, lpath_10 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected element [.'$Components'.responses.''.'|'.*.headers]", lpath_10 if path is not None else None))
+                    compats_3 &= 0x1
+                elif prop_3 == "content":
+                    # .'$Components'.responses.''.'|'.*.content
+                    res = _jm_obj_6(pval_3, lpath_10 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected element [.'$Components'.responses.''.'|'.*.content]", lpath_10 if path is not None else None))
+                    compats_3 &= 0x1
+                elif prop_3 == "links":
+                    # .'$Components'.responses.''.'|'.*.links
+                    res = _jm_obj_7(pval_3, lpath_10 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected element [.'$Components'.responses.''.'|'.*.links]", lpath_10 if path is not None else None))
+                    compats_3 &= 0x1
+                elif prop_3 == "$ref":
+                    # .'$Components'.responses.''.'|'.*.'$ref'
+                    res = isinstance(pval_3, str) and jm_is_url_rel(pval_3, lpath_10 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Components'.responses.''.'|'.*.'$ref']", lpath_10 if path is not None else None))
+                    compats_3 &= 0x2
+                    must_1_3 += 1
+                elif prop_3 == "summary":
+                    # .'$Components'.responses.''.'|'.*.summary
+                    res = isinstance(pval_3, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.summary]", lpath_10 if path is not None else None))
+                    compats_3 &= 0x2
+                elif prop_3.startswith("x-"):
+                    # .'$Components'.responses.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Components'.responses.''.'|']", lpath_10 if path is not None else None))
+                if compats_3 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Components'.responses.''.'|']", lpath_10 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_3 & 0x1) != 0 or (compats_3 & 0x2) != 0 and must_1_3 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Components'.responses.''.'|']", lpath_10 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Components'.responses.''.'|']", lpath_10 if path is not None else None))
+        else:
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Components'.responses.''.'|']", lpath_10 if path is not None else None))
+        if not res:
+            return False
+    return True
+
+# object .'$Components'.parameters
 def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.examples]", path))
+        rep is None or rep.append(("not an object [.'$Components'.parameters]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_14: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.examples.''
-        # .'$Components'.examples.''.'|'.0
-        res = json_model_25(pval, lpath_14 if path is not None else None, rep)
+        # .'$Components'.parameters.''
+        # .'$Components'.parameters.''.'|'.0
+        res = json_model_19(pval, lpath_14 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Example\" [.'$Components'.examples.''.'|'.0]", lpath_14 if path is not None else None))
-            # .'$Components'.examples.''.'|'.1
-            res = json_model_30(pval, lpath_14 if path is not None else None, rep)
+            rep is None or rep.append(("unexpected value for model \"$Parameter\" [.'$Components'.parameters.''.'|'.0]", lpath_14 if path is not None else None))
+            # .'$Components'.parameters.''.'|'.1
+            res = json_model_31(pval, lpath_14 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.examples.''.'|'.1]", lpath_14 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.parameters.''.'|'.1]", lpath_14 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Components'.examples.''.'|']", lpath_14 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Components'.parameters.''.'|']", lpath_14 if path is not None else None))
             return False
     return True
 
-# object .'$Components'.requestBodies
+# object .'$Components'.examples
 def _jm_obj_9(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.requestBodies]", path))
+        rep is None or rep.append(("not an object [.'$Components'.examples]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_15: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.requestBodies.''
-        # .'$Components'.requestBodies.''.'|'.0
-        res = json_model_19(pval, lpath_15 if path is not None else None, rep)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"$RequestBody\" [.'$Components'.requestBodies.''.'|'.0]", lpath_15 if path is not None else None))
-            # .'$Components'.requestBodies.''.'|'.1
-            res = json_model_30(pval, lpath_15 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.requestBodies.''.'|'.1]", lpath_15 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
+        # .'$Components'.examples.''
+        if isinstance(pval, dict):
+            # .'$Components'.examples.''.'|'
+            res = True
+            compats_4: int = 3
+            must_1_4: int = 0
+            for prop_4, pval_4 in pval.items():
+                if prop_4 == "summary":
+                    # .'$Components'.examples.''.'|'.*.summary
+                    res = isinstance(pval_4, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Components'.examples.''.'|'.*.summary]", lpath_15 if path is not None else None))
+                elif prop_4 == "description":
+                    # .'$Components'.examples.''.'|'.*.description
+                    res = isinstance(pval_4, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Components'.examples.''.'|'.*.description]", lpath_15 if path is not None else None))
+                elif prop_4 == "value":
+                    # .'$Components'.examples.''.'|'.*.value
+                    res = True
+                    compats_4 &= 0x1
+                elif prop_4 == "externalValue":
+                    # .'$Components'.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_4, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Components'.examples.''.'|'.*.externalValue]", lpath_15 if path is not None else None))
+                    compats_4 &= 0x1
+                elif prop_4 == "$ref":
+                    # .'$Components'.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_4, str) and jm_is_url_rel(pval_4, lpath_15 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Components'.examples.''.'|'.*.'$ref']", lpath_15 if path is not None else None))
+                    compats_4 &= 0x2
+                    must_1_4 += 1
+                elif prop_4.startswith("x-"):
+                    # .'$Components'.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Components'.examples.''.'|']", lpath_15 if path is not None else None))
+                if compats_4 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Components'.examples.''.'|']", lpath_15 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_4 & 0x1) != 0 or (compats_4 & 0x2) != 0 and must_1_4 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Components'.examples.''.'|']", lpath_15 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Components'.examples.''.'|']", lpath_15 if path is not None else None))
         else:
-            rep is None or rep.append(("no model matched [.'$Components'.requestBodies.''.'|']", lpath_15 if path is not None else None))
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Components'.examples.''.'|']", lpath_15 if path is not None else None))
+        if not res:
             return False
     return True
 
-# object .'$Components'.headers
-def _jm_obj_10(val: Jsonable, path: Path, rep: Report) -> bool:
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.headers]", path))
-        return False
-    res: bool
-    for prop, pval in val.items():
-        lpath_16: Path = (path + [ prop ]) if path is not None else None
-        # handle other props
-        # .'$Components'.headers.''
-        # .'$Components'.headers.''.'|'.0
-        res = json_model_28(pval, lpath_16 if path is not None else None, rep)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Components'.headers.''.'|'.0]", lpath_16 if path is not None else None))
-            # .'$Components'.headers.''.'|'.1
-            res = json_model_30(pval, lpath_16 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.headers.''.'|'.1]", lpath_16 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
-        else:
-            rep is None or rep.append(("no model matched [.'$Components'.headers.''.'|']", lpath_16 if path is not None else None))
-            return False
-    return True
-
-# object .'$Components'.securitySchemes
+# object .'$Components'.requestBodies.''.'|'.*.content
 def _jm_obj_11(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.securitySchemes]", path))
+        rep is None or rep.append(("not an object [.'$Components'.requestBodies.''.'|'.*.content]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_17: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.securitySchemes.''
-        # .'$Components'.securitySchemes.''.'|'.0
-        res = json_model_40(pval, lpath_17 if path is not None else None, rep)
+        # .'$Components'.requestBodies.''.'|'.*.content.''
+        res = json_model_21(pval, lpath_17 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$SecurityScheme\" [.'$Components'.securitySchemes.''.'|'.0]", lpath_17 if path is not None else None))
-            # .'$Components'.securitySchemes.''.'|'.1
-            res = json_model_30(pval, lpath_17 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.securitySchemes.''.'|'.1]", lpath_17 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
-        else:
-            rep is None or rep.append(("no model matched [.'$Components'.securitySchemes.''.'|']", lpath_17 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Components'.requestBodies.''.'|'.*.content.'']", lpath_17 if path is not None else None))
             return False
     return True
 
-# object .'$Components'.links
+# object .'$Components'.requestBodies
+def _jm_obj_10(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Components'.requestBodies]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_16: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Components'.requestBodies.''
+        if isinstance(pval, dict):
+            # .'$Components'.requestBodies.''.'|'
+            res = True
+            compats_5: int = 3
+            must_1_5: int = 0
+            for prop_5, pval_5 in pval.items():
+                if prop_5 == "description":
+                    # .'$Components'.requestBodies.''.'|'.*.description
+                    res = isinstance(pval_5, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.description]", lpath_16 if path is not None else None))
+                elif prop_5 == "content":
+                    # .'$Components'.requestBodies.''.'|'.*.content
+                    res = _jm_obj_11(pval_5, lpath_16 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected element [.'$Components'.requestBodies.''.'|'.*.content]", lpath_16 if path is not None else None))
+                    compats_5 &= 0x1
+                elif prop_5 == "required":
+                    # .'$Components'.requestBodies.''.'|'.*.required
+                    res = isinstance(pval_5, bool)
+                    if not res:
+                        rep is None or rep.append(("not a bool [.'$Components'.requestBodies.''.'|'.*.required]", lpath_16 if path is not None else None))
+                    compats_5 &= 0x1
+                elif prop_5 == "$ref":
+                    # .'$Components'.requestBodies.''.'|'.*.'$ref'
+                    res = isinstance(pval_5, str) and jm_is_url_rel(pval_5, lpath_16 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Components'.requestBodies.''.'|'.*.'$ref']", lpath_16 if path is not None else None))
+                    compats_5 &= 0x2
+                    must_1_5 += 1
+                elif prop_5 == "summary":
+                    # .'$Components'.requestBodies.''.'|'.*.summary
+                    res = isinstance(pval_5, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.summary]", lpath_16 if path is not None else None))
+                    compats_5 &= 0x2
+                elif prop_5.startswith("x-"):
+                    # .'$Components'.requestBodies.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Components'.requestBodies.''.'|']", lpath_16 if path is not None else None))
+                if compats_5 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Components'.requestBodies.''.'|']", lpath_16 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_5 & 0x1) != 0 or (compats_5 & 0x2) != 0 and must_1_5 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Components'.requestBodies.''.'|']", lpath_16 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Components'.requestBodies.''.'|']", lpath_16 if path is not None else None))
+        else:
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Components'.requestBodies.''.'|']", lpath_16 if path is not None else None))
+        if not res:
+            return False
+    return True
+
+# object .'$Components'.headers
 def _jm_obj_12(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.links]", path))
+        rep is None or rep.append(("not an object [.'$Components'.headers]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_18: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.links.''
-        # .'$Components'.links.''.'|'.0
-        res = json_model_27(pval, lpath_18 if path is not None else None, rep)
+        # .'$Components'.headers.''
+        # .'$Components'.headers.''.'|'.0
+        res = json_model_29(pval, lpath_18 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$Components'.links.''.'|'.0]", lpath_18 if path is not None else None))
-            # .'$Components'.links.''.'|'.1
-            res = json_model_30(pval, lpath_18 if path is not None else None, rep)
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Components'.headers.''.'|'.0]", lpath_18 if path is not None else None))
+            # .'$Components'.headers.''.'|'.1
+            res = json_model_31(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.links.''.'|'.1]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.headers.''.'|'.1]", lpath_18 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Components'.links.''.'|']", lpath_18 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Components'.headers.''.'|']", lpath_18 if path is not None else None))
             return False
     return True
 
-# object .'$Components'.callbacks
+# object .'$Components'.securitySchemes
 def _jm_obj_13(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.callbacks]", path))
+        rep is None or rep.append(("not an object [.'$Components'.securitySchemes]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_19: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.callbacks.''
-        # .'$Components'.callbacks.''.'|'.0
-        res = json_model_24(pval, lpath_19 if path is not None else None, rep)
+        # .'$Components'.securitySchemes.''
+        # .'$Components'.securitySchemes.''.'|'.0
+        res = json_model_42(pval, lpath_19 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Callback\" [.'$Components'.callbacks.''.'|'.0]", lpath_19 if path is not None else None))
-            # .'$Components'.callbacks.''.'|'.1
-            res = json_model_30(pval, lpath_19 if path is not None else None, rep)
+            rep is None or rep.append(("unexpected value for model \"$SecurityScheme\" [.'$Components'.securitySchemes.''.'|'.0]", lpath_19 if path is not None else None))
+            # .'$Components'.securitySchemes.''.'|'.1
+            res = json_model_31(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.callbacks.''.'|'.1]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.securitySchemes.''.'|'.1]", lpath_19 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Components'.callbacks.''.'|']", lpath_19 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Components'.securitySchemes.''.'|']", lpath_19 if path is not None else None))
             return False
     return True
 
-# object .'$Components'.pathItems
+# object .'$Components'.links
 def _jm_obj_14(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Components'.pathItems]", path))
+        rep is None or rep.append(("not an object [.'$Components'.links]", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_20: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Components'.pathItems.''
-        # .'$Components'.pathItems.''.'|'.0
-        res = json_model_10(pval, lpath_20 if path is not None else None, rep)
+        # .'$Components'.links.''
+        # .'$Components'.links.''.'|'.0
+        res = json_model_28(pval, lpath_20 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$Components'.pathItems.''.'|'.0]", lpath_20 if path is not None else None))
-            # .'$Components'.pathItems.''.'|'.1
-            res = json_model_30(pval, lpath_20 if path is not None else None, rep)
+            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$Components'.links.''.'|'.0]", lpath_20 if path is not None else None))
+            # .'$Components'.links.''.'|'.1
+            res = json_model_31(pval, lpath_20 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.pathItems.''.'|'.1]", lpath_20 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.links.''.'|'.1]", lpath_20 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Components'.pathItems.''.'|']", lpath_20 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Components'.links.''.'|']", lpath_20 if path is not None else None))
+            return False
+    return True
+
+# object .'$Components'.callbacks
+def _jm_obj_15(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Components'.callbacks]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_21: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Components'.callbacks.''
+        # .'$Components'.callbacks.''.'|'.0
+        res = json_model_25(pval, lpath_21 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$Callback\" [.'$Components'.callbacks.''.'|'.0]", lpath_21 if path is not None else None))
+            # .'$Components'.callbacks.''.'|'.1
+            res = json_model_31(pval, lpath_21 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.callbacks.''.'|'.1]", lpath_21 if path is not None else None))
+        if res:
+            rep is None or rep.clear()
+        else:
+            rep is None or rep.append(("no model matched [.'$Components'.callbacks.''.'|']", lpath_21 if path is not None else None))
+            return False
+    return True
+
+# object .'$Components'.pathItems
+def _jm_obj_16(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Components'.pathItems]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_22: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Components'.pathItems.''
+        # .'$Components'.pathItems.''.'|'.0
+        res = json_model_12(pval, lpath_22 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$Components'.pathItems.''.'|'.0]", lpath_22 if path is not None else None))
+            # .'$Components'.pathItems.''.'|'.1
+            res = json_model_31(pval, lpath_22 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Components'.pathItems.''.'|'.1]", lpath_22 if path is not None else None))
+        if res:
+            rep is None or rep.clear()
+        else:
+            rep is None or rep.append(("no model matched [.'$Components'.pathItems.''.'|']", lpath_22 if path is not None else None))
             return False
     return True
 
 # check $Components (.'$Components')
-def json_model_8(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_10(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Components'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Components']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_10: Path = (path + [ prop ]) if path is not None else None
+        lpath_8: Path = (path + [ prop ]) if path is not None else None
         if prop == "schemas":
             # handle may schemas property
             # .'$Components'.schemas
-            res = _jm_obj_5(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_3(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.schemas]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.schemas]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.schemas]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.schemas]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "responses":
             # handle may responses property
             # .'$Components'.responses
-            res = _jm_obj_6(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_4(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.responses]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.responses]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.responses]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.responses]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "parameters":
             # handle may parameters property
             # .'$Components'.parameters
-            res = _jm_obj_7(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_8(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.parameters]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.parameters]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.parameters]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.parameters]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "examples":
             # handle may examples property
             # .'$Components'.examples
-            res = _jm_obj_8(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_9(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.examples]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.examples]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.examples]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.examples]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "requestBodies":
             # handle may requestBodies property
             # .'$Components'.requestBodies
-            res = _jm_obj_9(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_10(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.requestBodies]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.requestBodies]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.requestBodies]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.requestBodies]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "headers":
             # handle may headers property
             # .'$Components'.headers
-            res = _jm_obj_10(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_12(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.headers]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.headers]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.headers]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.headers]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "securitySchemes":
             # handle may securitySchemes property
             # .'$Components'.securitySchemes
-            res = _jm_obj_11(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_13(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.securitySchemes]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.securitySchemes]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.securitySchemes]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.securitySchemes]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "links":
             # handle may links property
             # .'$Components'.links
-            res = _jm_obj_12(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_14(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.links]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.links]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.links]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.links]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "callbacks":
             # handle may callbacks property
             # .'$Components'.callbacks
-            res = _jm_obj_13(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_15(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.callbacks]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.callbacks]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.callbacks]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.callbacks]", lpath_8 if path is not None else None))
                 return False
             continue
         elif prop == "pathItems":
             # handle may pathItems property
             # .'$Components'.pathItems
-            res = _jm_obj_14(pval, lpath_10 if path is not None else None, rep)
+            res = _jm_obj_16(pval, lpath_8 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Components'.pathItems]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Components'.pathItems]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Components'.pathItems]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Components'.pathItems]", lpath_8 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -955,36 +1153,36 @@ def json_model_8(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Components'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Components']", lpath_10 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Components']", lpath_8 if path is not None else None))
             return False
     return True
 
 # check $Paths (.'$Paths')
-def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_11(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Paths'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Paths']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_21: Path = (path + [ prop ]) if path is not None else None
+        lpath_23: Path = (path + [ prop ]) if path is not None else None
         if prop.startswith("/"):
             # handle 2 re props
             # .'$Paths'.'/^//'
-            res = json_model_10(pval, lpath_21 if path is not None else None, rep)
+            res = json_model_12(pval, lpath_23 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$Paths'.'/^//']", lpath_21 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$Paths'.'/^//']", lpath_23 if path is not None else None))
                 return False
         elif prop.startswith("x-"):
             # handle 2 re props
             # .'$Paths'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Paths']", lpath_21 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Paths']", lpath_23 if path is not None else None))
             return False
     return True
 
-# check json_model_10_map_$ref (.'$PathItem'.'$ref')
+# check json_model_12_map_$ref (.'$PathItem'.'$ref')
 def _jm_f_0(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$PathItem'.'$ref'
     res: bool = is_valid_url(val, path, rep)
@@ -992,7 +1190,7 @@ def _jm_f_0(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"$URI\" [.'$PathItem'.'$ref']", path))
     return res
 
-# check json_model_10_map_description (.'$PathItem'.description)
+# check json_model_12_map_description (.'$PathItem'.description)
 def _jm_f_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$PathItem'.description
     res: bool = isinstance(val, str)
@@ -1000,7 +1198,7 @@ def _jm_f_1(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$PathItem'.description]", path))
     return res
 
-# check json_model_10_map_parameters (.'$PathItem'.parameters)
+# check json_model_12_map_parameters (.'$PathItem'.parameters)
 def _jm_f_2(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$PathItem'.parameters
     res: bool = isinstance(val, list)
@@ -1009,11 +1207,11 @@ def _jm_f_2(val: Jsonable, path: Path, rep: Report) -> bool:
             arr_4_lpath: Path = (path + [ arr_4_idx ]) if path is not None else None
             # .'$PathItem'.parameters.0
             # .'$PathItem'.parameters.0.'|'.0
-            res = json_model_18(arr_4_item, arr_4_lpath if path is not None else None, rep)
+            res = json_model_19(arr_4_item, arr_4_lpath if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$Parameter\" [.'$PathItem'.parameters.0.'|'.0]", arr_4_lpath if path is not None else None))
                 # .'$PathItem'.parameters.0.'|'.1
-                res = json_model_30(arr_4_item, arr_4_lpath if path is not None else None, rep)
+                res = json_model_31(arr_4_item, arr_4_lpath if path is not None else None, rep)
                 if not res:
                     rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$PathItem'.parameters.0.'|'.1]", arr_4_lpath if path is not None else None))
             if res:
@@ -1025,7 +1223,7 @@ def _jm_f_2(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$PathItem'.parameters]", path))
     return res
 
-# check json_model_10_map_servers (.'$PathItem'.servers)
+# check json_model_12_map_servers (.'$PathItem'.servers)
 def _jm_f_3(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$PathItem'.servers
     res: bool = isinstance(val, list)
@@ -1033,15 +1231,15 @@ def _jm_f_3(val: Jsonable, path: Path, rep: Report) -> bool:
         for arr_5_idx, arr_5_item in enumerate(val):
             arr_5_lpath: Path = (path + [ arr_5_idx ]) if path is not None else None
             # .'$PathItem'.servers.0
-            res = json_model_11(arr_5_item, arr_5_lpath if path is not None else None, rep)
+            res = json_model_8(arr_5_item, arr_5_lpath if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Operation\" [.'$PathItem'.servers.0]", arr_5_lpath if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Server\" [.'$PathItem'.servers.0]", arr_5_lpath if path is not None else None))
                 break
     if not res:
         rep is None or rep.append(("not array or unexpected array [.'$PathItem'.servers]", path))
     return res
 
-# check json_model_10_map_summary (.'$PathItem'.summary)
+# check json_model_12_map_summary (.'$PathItem'.summary)
 def _jm_f_4(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$PathItem'.summary
     res: bool = isinstance(val, str)
@@ -1051,26 +1249,26 @@ def _jm_f_4(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # check $PathItem (.'$PathItem')
-def json_model_10(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$PathItem'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$PathItem']", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_22: Path = (path + [ prop ]) if path is not None else None
-        if pfun := json_model_10_map.get(prop):
+        lpath_24: Path = (path + [ prop ]) if path is not None else None
+        if pfun := json_model_12_map.get(prop):
             # handle 13 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_22 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.'$PathItem']", lpath_22 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_24 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.'$PathItem']", lpath_24 if path is not None else None))
                 return False
             continue
         if not prop.startswith("x-"):
-            rep is None or rep.append(("unexpected prop [.'$PathItem']", lpath_22 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$PathItem']", lpath_24 if path is not None else None))
             return False
     return True
 
-# check json_model_11_map_callbacks (.'$Operation'.callbacks)
+# check json_model_13_map_callbacks (.'$Operation'.callbacks)
 def _jm_f_5(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.callbacks
     if not isinstance(val, dict):
@@ -1078,25 +1276,25 @@ def _jm_f_5(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_24: Path = (path + [ prop ]) if path is not None else None
+        lpath_26: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Operation'.callbacks.''
         # .'$Operation'.callbacks.''.'|'.0
-        res = json_model_24(pval, lpath_24 if path is not None else None, rep)
+        res = json_model_25(pval, lpath_26 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Callback\" [.'$Operation'.callbacks.''.'|'.0]", lpath_24 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Callback\" [.'$Operation'.callbacks.''.'|'.0]", lpath_26 if path is not None else None))
             # .'$Operation'.callbacks.''.'|'.1
-            res = json_model_30(pval, lpath_24 if path is not None else None, rep)
+            res = json_model_31(pval, lpath_26 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Operation'.callbacks.''.'|'.1]", lpath_24 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Operation'.callbacks.''.'|'.1]", lpath_26 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Operation'.callbacks.''.'|']", lpath_24 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Operation'.callbacks.''.'|']", lpath_26 if path is not None else None))
             return False
     return True
 
-# check json_model_11_map_deprecated (.'$Operation'.deprecated)
+# check json_model_13_map_deprecated (.'$Operation'.deprecated)
 def _jm_f_6(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.deprecated
     res: bool = isinstance(val, bool)
@@ -1104,7 +1302,7 @@ def _jm_f_6(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a bool [.'$Operation'.deprecated]", path))
     return res
 
-# check json_model_11_map_description (.'$Operation'.description)
+# check json_model_13_map_description (.'$Operation'.description)
 def _jm_f_7(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.description
     res: bool = isinstance(val, str)
@@ -1112,7 +1310,7 @@ def _jm_f_7(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Operation'.description]", path))
     return res
 
-# check json_model_11_map_operationId (.'$Operation'.operationId)
+# check json_model_13_map_operationId (.'$Operation'.operationId)
 def _jm_f_8(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.operationId
     res: bool = isinstance(val, str)
@@ -1120,7 +1318,7 @@ def _jm_f_8(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Operation'.operationId]", path))
     return res
 
-# check json_model_11_map_parameters (.'$Operation'.parameters)
+# check json_model_13_map_parameters (.'$Operation'.parameters)
 def _jm_f_9(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.parameters
     res: bool = isinstance(val, list)
@@ -1129,11 +1327,11 @@ def _jm_f_9(val: Jsonable, path: Path, rep: Report) -> bool:
             arr_6_lpath: Path = (path + [ arr_6_idx ]) if path is not None else None
             # .'$Operation'.parameters.0
             # .'$Operation'.parameters.0.'|'.0
-            res = json_model_18(arr_6_item, arr_6_lpath if path is not None else None, rep)
+            res = json_model_19(arr_6_item, arr_6_lpath if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$Parameter\" [.'$Operation'.parameters.0.'|'.0]", arr_6_lpath if path is not None else None))
                 # .'$Operation'.parameters.0.'|'.1
-                res = json_model_30(arr_6_item, arr_6_lpath if path is not None else None, rep)
+                res = json_model_31(arr_6_item, arr_6_lpath if path is not None else None, rep)
                 if not res:
                     rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Operation'.parameters.0.'|'.1]", arr_6_lpath if path is not None else None))
             if res:
@@ -1145,24 +1343,87 @@ def _jm_f_9(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$Operation'.parameters]", path))
     return res
 
-# check json_model_11_map_requestBody (.'$Operation'.requestBody)
-def _jm_f_10(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$Operation'.requestBody
-    # .'$Operation'.requestBody.'|'.0
-    res: bool = json_model_19(val, path, rep)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"$RequestBody\" [.'$Operation'.requestBody.'|'.0]", path))
-        # .'$Operation'.requestBody.'|'.1
-        res = json_model_30(val, path, rep)
+# object .'$Operation'.requestBody.'|'.*.content
+def _jm_obj_17(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Operation'.requestBody.'|'.*.content]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_27: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Operation'.requestBody.'|'.*.content.''
+        res = json_model_21(pval, lpath_27 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Operation'.requestBody.'|'.1]", path))
-    if res:
-        rep is None or rep.clear()
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Operation'.requestBody.'|'.*.content.'']", lpath_27 if path is not None else None))
+            return False
+    return True
+
+# check json_model_13_map_requestBody (.'$Operation'.requestBody)
+def _jm_f_10(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
+    # .'$Operation'.requestBody
+    if isinstance(val, dict):
+        # .'$Operation'.requestBody.'|'
+        res = True
+        compats_6: int = 3
+        must_1_6: int = 0
+        for prop_6, pval_6 in val.items():
+            if prop_6 == "description":
+                # .'$Operation'.requestBody.'|'.*.description
+                res = isinstance(pval_6, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.description]", path))
+            elif prop_6 == "content":
+                # .'$Operation'.requestBody.'|'.*.content
+                res = _jm_obj_17(pval_6, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$Operation'.requestBody.'|'.*.content]", path))
+                compats_6 &= 0x1
+            elif prop_6 == "required":
+                # .'$Operation'.requestBody.'|'.*.required
+                res = isinstance(pval_6, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$Operation'.requestBody.'|'.*.required]", path))
+                compats_6 &= 0x1
+            elif prop_6 == "$ref":
+                # .'$Operation'.requestBody.'|'.*.'$ref'
+                res = isinstance(pval_6, str) and jm_is_url_rel(pval_6, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Operation'.requestBody.'|'.*.'$ref']", path))
+                compats_6 &= 0x2
+                must_1_6 += 1
+            elif prop_6 == "summary":
+                # .'$Operation'.requestBody.'|'.*.summary
+                res = isinstance(pval_6, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.summary]", path))
+                compats_6 &= 0x2
+            elif prop_6.startswith("x-"):
+                # .'$Operation'.requestBody.'|'.*.'/^x-/'
+                res = True
+            else:
+                # closed
+                res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'$Operation'.requestBody.'|']", path))
+            if compats_6 == 0x0:
+                res = False
+                rep is None or rep.append(("no option left  [.'$Operation'.requestBody.'|']", path))
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_6 & 0x1) != 0 or (compats_6 & 0x2) != 0 and must_1_6 == 1
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$Operation'.requestBody.'|']", path))
+        else:
+            rep is None or rep.append(("unexpected object [.'$Operation'.requestBody.'|']", path))
     else:
-        rep is None or rep.append(("no model matched [.'$Operation'.requestBody.'|']", path))
+        res = False
+        rep is None or rep.append(("unexpected type [.'$Operation'.requestBody.'|']", path))
     return res
 
-# check json_model_11_map_security (.'$Operation'.security)
+# check json_model_13_map_security (.'$Operation'.security)
 def _jm_f_11(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.security
     res: bool = isinstance(val, list)
@@ -1170,7 +1431,7 @@ def _jm_f_11(val: Jsonable, path: Path, rep: Report) -> bool:
         for arr_7_idx, arr_7_item in enumerate(val):
             arr_7_lpath: Path = (path + [ arr_7_idx ]) if path is not None else None
             # .'$Operation'.security.0
-            res = json_model_43(arr_7_item, arr_7_lpath if path is not None else None, rep)
+            res = json_model_47(arr_7_item, arr_7_lpath if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$SecurityRequirement\" [.'$Operation'.security.0]", arr_7_lpath if path is not None else None))
                 break
@@ -1178,7 +1439,7 @@ def _jm_f_11(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$Operation'.security]", path))
     return res
 
-# check json_model_11_map_servers (.'$Operation'.servers)
+# check json_model_13_map_servers (.'$Operation'.servers)
 def _jm_f_12(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.servers
     res: bool = isinstance(val, list)
@@ -1186,7 +1447,7 @@ def _jm_f_12(val: Jsonable, path: Path, rep: Report) -> bool:
         for arr_8_idx, arr_8_item in enumerate(val):
             arr_8_lpath: Path = (path + [ arr_8_idx ]) if path is not None else None
             # .'$Operation'.servers.0
-            res = json_model_6(arr_8_item, arr_8_lpath if path is not None else None, rep)
+            res = json_model_8(arr_8_item, arr_8_lpath if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$Server\" [.'$Operation'.servers.0]", arr_8_lpath if path is not None else None))
                 break
@@ -1194,7 +1455,7 @@ def _jm_f_12(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$Operation'.servers]", path))
     return res
 
-# check json_model_11_map_summary (.'$Operation'.summary)
+# check json_model_13_map_summary (.'$Operation'.summary)
 def _jm_f_13(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.summary
     res: bool = isinstance(val, str)
@@ -1202,7 +1463,7 @@ def _jm_f_13(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Operation'.summary]", path))
     return res
 
-# check json_model_11_map_tags (.'$Operation'.tags)
+# check json_model_13_map_tags (.'$Operation'.tags)
 def _jm_f_14(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'.tags
     res: bool = isinstance(val, list)
@@ -1220,27 +1481,27 @@ def _jm_f_14(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # check $Operation (.'$Operation')
-def json_model_11(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_13(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Operation'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Operation']", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_23: Path = (path + [ prop ]) if path is not None else None
-        if pfun := json_model_11_map.get(prop):
+        lpath_25: Path = (path + [ prop ]) if path is not None else None
+        if pfun := json_model_13_map.get(prop):
             # handle 12 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_23 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.'$Operation']", lpath_23 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_25 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.'$Operation']", lpath_25 if path is not None else None))
                 return False
             continue
         if not prop.startswith("x-"):
-            rep is None or rep.append(("unexpected prop [.'$Operation']", lpath_23 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Operation']", lpath_25 if path is not None else None))
             return False
     return True
 
 # check $ExternalDocumentation (.'$ExternalDocumentation')
-def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_14(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$ExternalDocumentation'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$ExternalDocumentation']", path))
@@ -1248,15 +1509,15 @@ def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_25: Path = (path + [ prop ]) if path is not None else None
+        lpath_28: Path = (path + [ prop ]) if path is not None else None
         if prop == "url":
             # handle must url property
             must_count += 1
             # .'$ExternalDocumentation'.url
-            res = is_valid_url(pval, lpath_25 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_28 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$ExternalDocumentation'.url]", lpath_25 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$ExternalDocumentation'.url]", lpath_25 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$ExternalDocumentation'.url]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$ExternalDocumentation'.url]", lpath_28 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -1264,8 +1525,8 @@ def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$ExternalDocumentation'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$ExternalDocumentation'.description]", lpath_25 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$ExternalDocumentation'.description]", lpath_25 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$ExternalDocumentation'.description]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$ExternalDocumentation'.description]", lpath_28 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -1273,7 +1534,7 @@ def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$ExternalDocumentation'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$ExternalDocumentation']", lpath_25 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$ExternalDocumentation']", lpath_28 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -1282,175 +1543,118 @@ def json_model_12(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     return True
 
-# check $parameterShare (.'$parameterShare')
-def json_model_13(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$parameterShare'
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$parameterShare']", path))
-        return False
-    res: bool
-    for prop, pval in val.items():
-        lpath_26: Path = (path + [ prop ]) if path is not None else None
-        if prop == "description":
-            # handle may description property
-            # .'$parameterShare'.description
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$parameterShare'.description]", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterShare'.description]", lpath_26 if path is not None else None))
-                return False
-            continue
-        elif prop == "required":
-            # handle may required property
-            # .'$parameterShare'.required
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$parameterShare'.required]", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterShare'.required]", lpath_26 if path is not None else None))
-                return False
-            continue
-        elif prop == "deprecated":
-            # handle may deprecated property
-            # .'$parameterShare'.deprecated
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$parameterShare'.deprecated]", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterShare'.deprecated]", lpath_26 if path is not None else None))
-                return False
-            continue
-        elif prop == "allowEmptyValue":
-            # handle may allowEmptyValue property
-            # .'$parameterShare'.allowEmptyValue
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$parameterShare'.allowEmptyValue]", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterShare'.allowEmptyValue]", lpath_26 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$parameterShare'.'/^x-/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$parameterShare']", lpath_26 if path is not None else None))
-            return False
-    return True
-
-
-# check $commonParameter (.'$commonParameter')
-def json_model_14(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$commonParameter'
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$commonParameter']", path))
-        return False
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_27: Path = (path + [ prop ]) if path is not None else None
-        if prop == "name":
-            # handle must name property
-            must_count += 1
-            # .'$commonParameter'.name
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$commonParameter'.name]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$commonParameter'.name]", lpath_27 if path is not None else None))
-                return False
-            continue
-        elif prop == "in":
-            # handle must in property
-            must_count += 1
-            # .'$commonParameter'.in
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_0
-            if not res:
-                rep is None or rep.append(("value not in enum [.'$commonParameter'.in.'|']", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$commonParameter'.in]", lpath_27 if path is not None else None))
-                return False
-            continue
-        if prop == "description":
-            # handle may description property
-            # .'$commonParameter'.description
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$commonParameter'.description]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$commonParameter'.description]", lpath_27 if path is not None else None))
-                return False
-            continue
-        elif prop == "required":
-            # handle may required property
-            # .'$commonParameter'.required
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$commonParameter'.required]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$commonParameter'.required]", lpath_27 if path is not None else None))
-                return False
-            continue
-        elif prop == "deprecated":
-            # handle may deprecated property
-            # .'$commonParameter'.deprecated
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$commonParameter'.deprecated]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$commonParameter'.deprecated]", lpath_27 if path is not None else None))
-                return False
-            continue
-        elif prop == "allowEmptyValue":
-            # handle may allowEmptyValue property
-            # .'$commonParameter'.allowEmptyValue
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$commonParameter'.allowEmptyValue]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$commonParameter'.allowEmptyValue]", lpath_27 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$commonParameter'.'/^x-/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$commonParameter']", lpath_27 if path is not None else None))
-            return False
-    if must_count != 2:
-        if rep is not None:
-            if not "in" in val:
-                rep is None or rep.append(("missing mandatory prop <in> [.'$commonParameter']", path))
-            if not "name" in val:
-                rep is None or rep.append(("missing mandatory prop <name> [.'$commonParameter']", path))
-        return False
-    return True
-
-
-# check $Style (.'$Style')
+# check $stuffShare (.'$stuffShare')
 def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
-    # serialization styles
-    # .'$Style'
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_1
-    if not res:
-        rep is None or rep.append(("value not in enum [.'$Style'.'|']", path))
-    return res
+    # use for parameters and headers
+    # .'$stuffShare'
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$stuffShare']", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_29: Path = (path + [ prop ]) if path is not None else None
+        if prop == "description":
+            # handle may description property
+            # .'$stuffShare'.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$stuffShare'.description]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$stuffShare'.description]", lpath_29 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$stuffShare'.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$stuffShare'.required]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$stuffShare'.required]", lpath_29 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$stuffShare'.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$stuffShare'.deprecated]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$stuffShare'.deprecated]", lpath_29 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$stuffShare'.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$stuffShare']", lpath_29 if path is not None else None))
+            return False
+    return True
 
 # object .'$parameterSchemaOnly'.examples
-def _jm_obj_15(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_18(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$parameterSchemaOnly'.examples]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_29: Path = (path + [ prop ]) if path is not None else None
+        lpath_31: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$parameterSchemaOnly'.examples.''
-        # .'$parameterSchemaOnly'.examples.''.'|'.0
-        res = json_model_25(pval, lpath_29 if path is not None else None, rep)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"$Example\" [.'$parameterSchemaOnly'.examples.''.'|'.0]", lpath_29 if path is not None else None))
-            # .'$parameterSchemaOnly'.examples.''.'|'.1
-            res = json_model_30(pval, lpath_29 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$parameterSchemaOnly'.examples.''.'|'.1]", lpath_29 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
+        if isinstance(pval, dict):
+            # .'$parameterSchemaOnly'.examples.''.'|'
+            res = True
+            compats_7: int = 3
+            must_1_7: int = 0
+            for prop_7, pval_7 in pval.items():
+                if prop_7 == "summary":
+                    # .'$parameterSchemaOnly'.examples.''.'|'.*.summary
+                    res = isinstance(pval_7, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$parameterSchemaOnly'.examples.''.'|'.*.summary]", lpath_31 if path is not None else None))
+                elif prop_7 == "description":
+                    # .'$parameterSchemaOnly'.examples.''.'|'.*.description
+                    res = isinstance(pval_7, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$parameterSchemaOnly'.examples.''.'|'.*.description]", lpath_31 if path is not None else None))
+                elif prop_7 == "value":
+                    # .'$parameterSchemaOnly'.examples.''.'|'.*.value
+                    res = True
+                    compats_7 &= 0x1
+                elif prop_7 == "externalValue":
+                    # .'$parameterSchemaOnly'.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_7, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$parameterSchemaOnly'.examples.''.'|'.*.externalValue]", lpath_31 if path is not None else None))
+                    compats_7 &= 0x1
+                elif prop_7 == "$ref":
+                    # .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_7, str) and jm_is_url_rel(pval_7, lpath_31 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$parameterSchemaOnly'.examples.''.'|'.*.'$ref']", lpath_31 if path is not None else None))
+                    compats_7 &= 0x2
+                    must_1_7 += 1
+                elif prop_7.startswith("x-"):
+                    # .'$parameterSchemaOnly'.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$parameterSchemaOnly'.examples.''.'|']", lpath_31 if path is not None else None))
+                if compats_7 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$parameterSchemaOnly'.examples.''.'|']", lpath_31 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_7 & 0x1) != 0 or (compats_7 & 0x2) != 0 and must_1_7 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$parameterSchemaOnly'.examples.''.'|']", lpath_31 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$parameterSchemaOnly'.examples.''.'|']", lpath_31 if path is not None else None))
         else:
-            rep is None or rep.append(("no model matched [.'$parameterSchemaOnly'.examples.''.'|']", lpath_29 if path is not None else None))
+            res = False
+            rep is None or rep.append(("unexpected type [.'$parameterSchemaOnly'.examples.''.'|']", lpath_31 if path is not None else None))
+        if not res:
             return False
     return True
 
@@ -1461,24 +1665,26 @@ def json_model_16(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not an object [.'$parameterSchemaOnly']", path))
         return False
     res: bool
+    must_count: int = 0
     for prop, pval in val.items():
-        lpath_28: Path = (path + [ prop ]) if path is not None else None
-        if prop == "style":
-            # handle may style property
-            # .'$parameterSchemaOnly'.style
-            res = json_model_15(pval, lpath_28 if path is not None else None, rep)
+        lpath_30: Path = (path + [ prop ]) if path is not None else None
+        if prop == "schema":
+            # handle must schema property
+            must_count += 1
+            # .'$parameterSchemaOnly'.schema
+            res = json_model_33(pval, lpath_30 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Style\" [.'$parameterSchemaOnly'.style]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.style]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$parameterSchemaOnly'.schema]", lpath_30 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$parameterSchemaOnly'.schema]", lpath_30 if path is not None else None))
                 return False
             continue
-        elif prop == "explode":
+        if prop == "explode":
             # handle may explode property
             # .'$parameterSchemaOnly'.explode
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$parameterSchemaOnly'.explode]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.explode]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$parameterSchemaOnly'.explode]", lpath_30 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.explode]", lpath_30 if path is not None else None))
                 return False
             continue
         elif prop == "allowReserved":
@@ -1486,17 +1692,8 @@ def json_model_16(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$parameterSchemaOnly'.allowReserved
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$parameterSchemaOnly'.allowReserved]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.allowReserved]", lpath_28 if path is not None else None))
-                return False
-            continue
-        elif prop == "schema":
-            # handle may schema property
-            # .'$parameterSchemaOnly'.schema
-            res = json_model_32(pval, lpath_28 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$parameterSchemaOnly'.schema]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.schema]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$parameterSchemaOnly'.allowReserved]", lpath_30 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.allowReserved]", lpath_30 if path is not None else None))
                 return False
             continue
         elif prop == "example":
@@ -1507,219 +1704,365 @@ def json_model_16(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "examples":
             # handle may examples property
             # .'$parameterSchemaOnly'.examples
-            res = _jm_obj_15(pval, lpath_28 if path is not None else None, rep)
+            res = _jm_obj_18(pval, lpath_30 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$parameterSchemaOnly'.examples]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.examples]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$parameterSchemaOnly'.examples]", lpath_30 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$parameterSchemaOnly'.examples]", lpath_30 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$parameterSchemaOnly']", lpath_28 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.'$parameterSchemaOnly']", lpath_30 if path is not None else None))
+        return False
+    if must_count != 1:
+        if rep is not None:
+            if not "schema" in val:
+                rep is None or rep.append(("missing mandatory prop <schema> [.'$parameterSchemaOnly']", path))
         return False
     return True
 
-# object .'$parameterContentOnly'.content
-def _jm_obj_16(val: Jsonable, path: Path, rep: Report) -> bool:
+# object .'$parameterContentOnly'.content.'@'
+def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$parameterContentOnly'.content]", path))
+        rep is None or rep.append(("not an object [.'$parameterContentOnly'.content.'@']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_31: Path = (path + [ prop ]) if path is not None else None
+        lpath_32: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$parameterContentOnly'.content.''
-        res = json_model_20(pval, lpath_31 if path is not None else None, rep)
+        # .'$parameterContentOnly'.content.'@'.''
+        res = json_model_21(pval, lpath_32 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$parameterContentOnly'.content.'']", lpath_31 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$parameterContentOnly'.content.'@'.'']", lpath_32 if path is not None else None))
             return False
     return True
 
 # check $parameterContentOnly (.'$parameterContentOnly')
 def json_model_17(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$parameterContentOnly'
+    # check close must only props
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$parameterContentOnly']", path))
         return False
-    res: bool
-    for prop, pval in val.items():
-        lpath_30: Path = (path + [ prop ]) if path is not None else None
-        if prop == "content":
-            # handle may content property
-            # .'$parameterContentOnly'.content
-            res = _jm_obj_16(pval, lpath_30 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$parameterContentOnly'.content]", lpath_30 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$parameterContentOnly'.content]", lpath_30 if path is not None else None))
-                return False
-            continue
-        rep is None or rep.append(("unexpected prop [.'$parameterContentOnly']", lpath_30 if path is not None else None))
+    if len(val) != 1:
+        rep is None or rep.append(("bad property count [.'$parameterContentOnly']", path))
         return False
-    return True
-
-
-# object .'$Parameter'.'|'.1.content
-def _jm_obj_18(val: Jsonable, path: Path, rep: Report) -> bool:
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Parameter'.'|'.1.content]", path))
+    lpath: Path
+    pval: Jsonable
+    if not ((pval := val.get("content", UNDEFINED)) != UNDEFINED):
+        rep is None or rep.append(("missing mandatory prop <content> [.'$parameterContentOnly']", path))
         return False
-    res: bool
-    for prop, pval in val.items():
-        lpath_33: Path = (path + [ prop ]) if path is not None else None
-        # handle other props
-        # .'$Parameter'.'|'.1.content.''
-        res = json_model_20(pval, lpath_33 if path is not None else None, rep)
+    lpath = (path + [ "content" ]) if path is not None else None
+    # .'$parameterContentOnly'.content
+    # .'$parameterContentOnly'.content.'@'
+    res: bool = _jm_obj_19(pval, lpath if path is not None else None, rep)
+    if res:
+        ival_0: int = len(pval)
+        res = ival_0 == 1
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Parameter'.'|'.1.content.'']", lpath_33 if path is not None else None))
-            return False
+            rep is None or rep.append(("constraints failed [.'$parameterContentOnly'.content]", lpath if path is not None else None))
+    else:
+        rep is None or rep.append(("unexpected element [.'$parameterContentOnly'.content.'@']", lpath if path is not None else None))
+    if not res:
+        rep is None or rep.append(("unexpected value for mandatory prop <content> [.'$parameterContentOnly']", lpath if path is not None else None))
+        return False
     return True
 
-# object .'$Parameter'.'|'.1
-def _jm_obj_17(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
+
+# object .'$inStyles'.'|'.0
+def _jm_obj_20(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$inStyles'.'|'.0]", path))
+        return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_32: Path = (path + [ prop ]) if path is not None else None
-        if prop == "name":
-            # handle must name property
-            must_count += 1
-            # .'$Parameter'.'|'.1.name
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.1.name]", lpath_32 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.1.name]", lpath_32 if path is not None else None))
-                return False
-            continue
-        elif prop == "in":
+        lpath_33: Path = (path + [ prop ]) if path is not None else None
+        if prop == "in":
             # handle must in property
             must_count += 1
-            # .'$Parameter'.'|'.1.in
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_2
+            # .'$inStyles'.'|'.0.in
+            res = isinstance(pval, str) and pval == "path"
             if not res:
-                rep is None or rep.append(("value not in enum [.'$Parameter'.'|'.1.in.'|']", lpath_32 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.1.in]", lpath_32 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_path\" [.'$inStyles'.'|'.0.in]", lpath_33 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$inStyles'.'|'.0.in]", lpath_33 if path is not None else None))
                 return False
             continue
-        if prop == "description":
-            # handle may description property
-            # .'$Parameter'.'|'.1.description
-            res = isinstance(pval, str)
+        if prop == "style":
+            # handle may style property
+            # .'$inStyles'.'|'.0.style
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_0
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.1.description]", lpath_32 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.description]", lpath_32 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.'$inStyles'.'|'.0.style.'|']", lpath_33 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$inStyles'.'|'.0.style]", lpath_33 if path is not None else None))
                 return False
             continue
-        elif prop == "required":
-            # handle may required property
-            # .'$Parameter'.'|'.1.required
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.1.required]", lpath_32 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.required]", lpath_32 if path is not None else None))
-                return False
-            continue
-        elif prop == "deprecated":
-            # handle may deprecated property
-            # .'$Parameter'.'|'.1.deprecated
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.1.deprecated]", lpath_32 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.deprecated]", lpath_32 if path is not None else None))
-                return False
-            continue
-        elif prop == "allowEmptyValue":
-            # handle may allowEmptyValue property
-            # .'$Parameter'.'|'.1.allowEmptyValue
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.1.allowEmptyValue]", lpath_32 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.allowEmptyValue]", lpath_32 if path is not None else None))
-                return False
-            continue
-        elif prop == "content":
-            # handle may content property
-            # .'$Parameter'.'|'.1.content
-            res = _jm_obj_18(pval, lpath_32 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.1.content]", lpath_32 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.content]", lpath_32 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$Parameter'.'|'.1.'/^x-/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.1]", lpath_32 if path is not None else None))
-            return False
-    if must_count != 2:
+        rep is None or rep.append(("unexpected prop [.'$inStyles'.'|'.0]", lpath_33 if path is not None else None))
+        return False
+    if must_count != 1:
         if rep is not None:
             if not "in" in val:
-                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.1]", path))
-            if not "name" in val:
-                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.1]", path))
+                rep is None or rep.append(("missing mandatory prop <in> [.'$inStyles'.'|'.0]", path))
+        return False
+    return True
+
+# object .'$inStyles'.'|'.1
+def _jm_obj_21(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$inStyles'.'|'.1]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_34: Path = (path + [ prop ]) if path is not None else None
+        if prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$inStyles'.'|'.1.in
+            res = isinstance(pval, str) and pval == "header"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_header\" [.'$inStyles'.'|'.1.in]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$inStyles'.'|'.1.in]", lpath_34 if path is not None else None))
+                return False
+            continue
+        if prop == "style":
+            # handle may style property
+            # .'$inStyles'.'|'.1.style
+            res = isinstance(pval, str) and pval == "simple"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_simple\" [.'$inStyles'.'|'.1.style]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$inStyles'.'|'.1.style]", lpath_34 if path is not None else None))
+                return False
+            continue
+        rep is None or rep.append(("unexpected prop [.'$inStyles'.'|'.1]", lpath_34 if path is not None else None))
+        return False
+    if must_count != 1:
+        if rep is not None:
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$inStyles'.'|'.1]", path))
         return False
     return True
 
 
+# object .'$inStyles'.'|'.2
+def _jm_obj_22(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$inStyles'.'|'.2]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_35: Path = (path + [ prop ]) if path is not None else None
+        if prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$inStyles'.'|'.2.in
+            res = isinstance(pval, str) and pval == "query"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_query\" [.'$inStyles'.'|'.2.in]", lpath_35 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$inStyles'.'|'.2.in]", lpath_35 if path is not None else None))
+                return False
+            continue
+        if prop == "style":
+            # handle may style property
+            # .'$inStyles'.'|'.2.style
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_1
+            if not res:
+                rep is None or rep.append(("value not in enum [.'$inStyles'.'|'.2.style.'|']", lpath_35 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$inStyles'.'|'.2.style]", lpath_35 if path is not None else None))
+                return False
+            continue
+        rep is None or rep.append(("unexpected prop [.'$inStyles'.'|'.2]", lpath_35 if path is not None else None))
+        return False
+    if must_count != 1:
+        if rep is not None:
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$inStyles'.'|'.2]", path))
+        return False
+    return True
+
+# object .'$inStyles'.'|'.3
+def _jm_obj_23(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$inStyles'.'|'.3]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_36: Path = (path + [ prop ]) if path is not None else None
+        if prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$inStyles'.'|'.3.in
+            res = isinstance(pval, str) and pval == "cookie"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_cookie\" [.'$inStyles'.'|'.3.in]", lpath_36 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$inStyles'.'|'.3.in]", lpath_36 if path is not None else None))
+                return False
+            continue
+        if prop == "style":
+            # handle may style property
+            # .'$inStyles'.'|'.3.style
+            res = isinstance(pval, str) and (pval == "form")
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_form\" [.'$inStyles'.'|'.3.style]", lpath_36 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$inStyles'.'|'.3.style]", lpath_36 if path is not None else None))
+                return False
+            continue
+        rep is None or rep.append(("unexpected prop [.'$inStyles'.'|'.3]", lpath_36 if path is not None else None))
+        return False
+    if must_count != 1:
+        if rep is not None:
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$inStyles'.'|'.3]", path))
+        return False
+    return True
+
+
+# check $inStyles (.'$inStyles')
+def json_model_18(val: Jsonable, path: Path, rep: Report) -> bool:
+    # parameter in and styles consistency (4.8.12.3)
+    # .'$inStyles'
+    res: bool = isinstance(val, dict)
+    if res:
+        tag_0: Jsonable
+        if (tag_0 := val.get("in", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
+            if fun_0 != UNDEFINED:
+                res = fun_0(val, path, rep)
+            else:
+                res = False
+                rep is None or rep.append(("tag <in> value not found [.'$inStyles'.'|']", path))
+        else:
+            res = False
+            rep is None or rep.append(("tag prop <in> is missing [.'$inStyles'.'|']", path))
+    else:
+        rep is None or rep.append(("value is not an object [.'$inStyles'.'|']", path))
+    return res
+
+
 # object .'$Parameter'.'|'.0.examples
-def _jm_obj_20(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_25(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Parameter'.'|'.0.examples]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_35: Path = (path + [ prop ]) if path is not None else None
+        lpath_38: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Parameter'.'|'.0.examples.''
-        # .'$Parameter'.'|'.0.examples.''.'|'.0
-        res = json_model_25(pval, lpath_35 if path is not None else None, rep)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"$Example\" [.'$Parameter'.'|'.0.examples.''.'|'.0]", lpath_35 if path is not None else None))
-            # .'$Parameter'.'|'.0.examples.''.'|'.1
-            res = json_model_30(pval, lpath_35 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Parameter'.'|'.0.examples.''.'|'.1]", lpath_35 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
+        if isinstance(pval, dict):
+            # .'$Parameter'.'|'.0.examples.''.'|'
+            res = True
+            compats_8: int = 3
+            must_1_8: int = 0
+            for prop_8, pval_8 in pval.items():
+                if prop_8 == "summary":
+                    # .'$Parameter'.'|'.0.examples.''.'|'.*.summary
+                    res = isinstance(pval_8, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.0.examples.''.'|'.*.summary]", lpath_38 if path is not None else None))
+                elif prop_8 == "description":
+                    # .'$Parameter'.'|'.0.examples.''.'|'.*.description
+                    res = isinstance(pval_8, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.0.examples.''.'|'.*.description]", lpath_38 if path is not None else None))
+                elif prop_8 == "value":
+                    # .'$Parameter'.'|'.0.examples.''.'|'.*.value
+                    res = True
+                    compats_8 &= 0x1
+                elif prop_8 == "externalValue":
+                    # .'$Parameter'.'|'.0.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_8, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.0.examples.''.'|'.*.externalValue]", lpath_38 if path is not None else None))
+                    compats_8 &= 0x1
+                elif prop_8 == "$ref":
+                    # .'$Parameter'.'|'.0.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_8, str) and jm_is_url_rel(pval_8, lpath_38 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.0.examples.''.'|'.*.'$ref']", lpath_38 if path is not None else None))
+                    compats_8 &= 0x2
+                    must_1_8 += 1
+                elif prop_8.startswith("x-"):
+                    # .'$Parameter'.'|'.0.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Parameter'.'|'.0.examples.''.'|']", lpath_38 if path is not None else None))
+                if compats_8 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Parameter'.'|'.0.examples.''.'|']", lpath_38 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_8 & 0x1) != 0 or (compats_8 & 0x2) != 0 and must_1_8 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Parameter'.'|'.0.examples.''.'|']", lpath_38 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Parameter'.'|'.0.examples.''.'|']", lpath_38 if path is not None else None))
         else:
-            rep is None or rep.append(("no model matched [.'$Parameter'.'|'.0.examples.''.'|']", lpath_35 if path is not None else None))
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Parameter'.'|'.0.examples.''.'|']", lpath_38 if path is not None else None))
+        if not res:
             return False
     return True
 
 # object .'$Parameter'.'|'.0
-def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
+def _jm_obj_24(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.0]", path))
+        return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_34: Path = (path + [ prop ]) if path is not None else None
+        lpath_37: Path = (path + [ prop ]) if path is not None else None
         if prop == "name":
             # handle must name property
             must_count += 1
             # .'$Parameter'.'|'.0.name
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.0.name]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.0.name]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.0.name]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.0.name]", lpath_37 if path is not None else None))
                 return False
             continue
         elif prop == "in":
             # handle must in property
             must_count += 1
             # .'$Parameter'.'|'.0.in
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_3
+            res = isinstance(pval, str) and pval == "path"
             if not res:
-                rep is None or rep.append(("value not in enum [.'$Parameter'.'|'.0.in.'|']", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.0.in]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_path\" [.'$Parameter'.'|'.0.in]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.0.in]", lpath_37 if path is not None else None))
                 return False
             continue
-        if prop == "description":
+        elif prop == "schema":
+            # handle must schema property
+            must_count += 1
+            # .'$Parameter'.'|'.0.schema
+            res = json_model_33(pval, lpath_37 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Parameter'.'|'.0.schema]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.0.schema]", lpath_37 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.0.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.allowEmptyValue]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.allowEmptyValue]", lpath_37 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
             # handle may description property
             # .'$Parameter'.'|'.0.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.0.description]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.description]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.0.description]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.description]", lpath_37 if path is not None else None))
                 return False
             continue
         elif prop == "required":
@@ -1727,8 +2070,8 @@ def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Parameter'.'|'.0.required
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.required]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.required]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.required]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.required]", lpath_37 if path is not None else None))
                 return False
             continue
         elif prop == "deprecated":
@@ -1736,26 +2079,17 @@ def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Parameter'.'|'.0.deprecated
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.deprecated]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.deprecated]", lpath_34 if path is not None else None))
-                return False
-            continue
-        elif prop == "allowEmptyValue":
-            # handle may allowEmptyValue property
-            # .'$Parameter'.'|'.0.allowEmptyValue
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.allowEmptyValue]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.allowEmptyValue]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.deprecated]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.deprecated]", lpath_37 if path is not None else None))
                 return False
             continue
         elif prop == "style":
             # handle may style property
             # .'$Parameter'.'|'.0.style
-            res = json_model_15(pval, lpath_34 if path is not None else None, rep)
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_2
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Style\" [.'$Parameter'.'|'.0.style]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.style]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.'$Parameter'.'|'.0.style.'|']", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.style]", lpath_37 if path is not None else None))
                 return False
             continue
         elif prop == "explode":
@@ -1763,8 +2097,8 @@ def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Parameter'.'|'.0.explode
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.explode]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.explode]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.explode]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.explode]", lpath_37 if path is not None else None))
                 return False
             continue
         elif prop == "allowReserved":
@@ -1772,17 +2106,8 @@ def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Parameter'.'|'.0.allowReserved
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.allowReserved]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.allowReserved]", lpath_34 if path is not None else None))
-                return False
-            continue
-        elif prop == "schema":
-            # handle may schema property
-            # .'$Parameter'.'|'.0.schema
-            res = json_model_32(pval, lpath_34 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Parameter'.'|'.0.schema]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.schema]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.0.allowReserved]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.allowReserved]", lpath_37 if path is not None else None))
                 return False
             continue
         elif prop == "example":
@@ -1793,10 +2118,10 @@ def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "examples":
             # handle may examples property
             # .'$Parameter'.'|'.0.examples
-            res = _jm_obj_20(pval, lpath_34 if path is not None else None, rep)
+            res = _jm_obj_25(pval, lpath_37 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.0.examples]", lpath_34 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.examples]", lpath_34 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.0.examples]", lpath_37 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.0.examples]", lpath_37 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -1804,79 +2129,1210 @@ def _jm_obj_19(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Parameter'.'|'.0.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.0]", lpath_34 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.0]", lpath_37 if path is not None else None))
             return False
-    if must_count != 2:
+    if must_count != 3:
         if rep is not None:
             if not "in" in val:
                 rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.0]", path))
             if not "name" in val:
                 rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.0]", path))
+            if not "schema" in val:
+                rep is None or rep.append(("missing mandatory prop <schema> [.'$Parameter'.'|'.0]", path))
         return False
     return True
 
+# object .'$Parameter'.'|'.1.content.'@'
+def _jm_obj_27(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.1.content.'@']", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_40: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Parameter'.'|'.1.content.'@'.''
+        res = json_model_21(pval, lpath_40 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Parameter'.'|'.1.content.'@'.'']", lpath_40 if path is not None else None))
+            return False
+    return True
+
+
+# object .'$Parameter'.'|'.1
+def _jm_obj_26(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.1]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_39: Path = (path + [ prop ]) if path is not None else None
+        if prop == "name":
+            # handle must name property
+            must_count += 1
+            # .'$Parameter'.'|'.1.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.1.name]", lpath_39 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.1.name]", lpath_39 if path is not None else None))
+                return False
+            continue
+        elif prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$Parameter'.'|'.1.in
+            res = isinstance(pval, str) and pval == "path"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_path\" [.'$Parameter'.'|'.1.in]", lpath_39 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.1.in]", lpath_39 if path is not None else None))
+                return False
+            continue
+        elif prop == "content":
+            # handle must content property
+            must_count += 1
+            # .'$Parameter'.'|'.1.content
+            # .'$Parameter'.'|'.1.content.'@'
+            res = _jm_obj_27(pval, lpath_39 if path is not None else None, rep)
+            if res:
+                ival_1: int = len(pval)
+                res = ival_1 == 1
+                if not res:
+                    rep is None or rep.append(("constraints failed [.'$Parameter'.'|'.1.content]", lpath_39 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.1.content.'@']", lpath_39 if path is not None else None))
+            if not res:
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.1.content]", lpath_39 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.1.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.1.allowEmptyValue]", lpath_39 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.allowEmptyValue]", lpath_39 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
+            # handle may description property
+            # .'$Parameter'.'|'.1.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.1.description]", lpath_39 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.description]", lpath_39 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$Parameter'.'|'.1.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.1.required]", lpath_39 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.required]", lpath_39 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$Parameter'.'|'.1.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.1.deprecated]", lpath_39 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.deprecated]", lpath_39 if path is not None else None))
+                return False
+            continue
+        elif prop == "style":
+            # handle may style property
+            # .'$Parameter'.'|'.1.style
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_3
+            if not res:
+                rep is None or rep.append(("value not in enum [.'$Parameter'.'|'.1.style.'|']", lpath_39 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.1.style]", lpath_39 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$Parameter'.'|'.1.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.1]", lpath_39 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not "content" in val:
+                rep is None or rep.append(("missing mandatory prop <content> [.'$Parameter'.'|'.1]", path))
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.1]", path))
+            if not "name" in val:
+                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.1]", path))
+        return False
+    return True
+
+# object .'$Parameter'.'|'.2.examples
+def _jm_obj_29(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.2.examples]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_42: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Parameter'.'|'.2.examples.''
+        if isinstance(pval, dict):
+            # .'$Parameter'.'|'.2.examples.''.'|'
+            res = True
+            compats_9: int = 3
+            must_1_9: int = 0
+            for prop_9, pval_9 in pval.items():
+                if prop_9 == "summary":
+                    # .'$Parameter'.'|'.2.examples.''.'|'.*.summary
+                    res = isinstance(pval_9, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.2.examples.''.'|'.*.summary]", lpath_42 if path is not None else None))
+                elif prop_9 == "description":
+                    # .'$Parameter'.'|'.2.examples.''.'|'.*.description
+                    res = isinstance(pval_9, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.2.examples.''.'|'.*.description]", lpath_42 if path is not None else None))
+                elif prop_9 == "value":
+                    # .'$Parameter'.'|'.2.examples.''.'|'.*.value
+                    res = True
+                    compats_9 &= 0x1
+                elif prop_9 == "externalValue":
+                    # .'$Parameter'.'|'.2.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_9, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.2.examples.''.'|'.*.externalValue]", lpath_42 if path is not None else None))
+                    compats_9 &= 0x1
+                elif prop_9 == "$ref":
+                    # .'$Parameter'.'|'.2.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_9, str) and jm_is_url_rel(pval_9, lpath_42 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.2.examples.''.'|'.*.'$ref']", lpath_42 if path is not None else None))
+                    compats_9 &= 0x2
+                    must_1_9 += 1
+                elif prop_9.startswith("x-"):
+                    # .'$Parameter'.'|'.2.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Parameter'.'|'.2.examples.''.'|']", lpath_42 if path is not None else None))
+                if compats_9 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Parameter'.'|'.2.examples.''.'|']", lpath_42 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_9 & 0x1) != 0 or (compats_9 & 0x2) != 0 and must_1_9 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Parameter'.'|'.2.examples.''.'|']", lpath_42 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Parameter'.'|'.2.examples.''.'|']", lpath_42 if path is not None else None))
+        else:
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Parameter'.'|'.2.examples.''.'|']", lpath_42 if path is not None else None))
+        if not res:
+            return False
+    return True
+
+# object .'$Parameter'.'|'.2
+def _jm_obj_28(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.2]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_41: Path = (path + [ prop ]) if path is not None else None
+        if prop == "name":
+            # handle must name property
+            must_count += 1
+            # .'$Parameter'.'|'.2.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.2.name]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.2.name]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$Parameter'.'|'.2.in
+            res = isinstance(pval, str) and pval == "header"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_header\" [.'$Parameter'.'|'.2.in]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.2.in]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "schema":
+            # handle must schema property
+            must_count += 1
+            # .'$Parameter'.'|'.2.schema
+            res = json_model_33(pval, lpath_41 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Parameter'.'|'.2.schema]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.2.schema]", lpath_41 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.2.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.2.allowEmptyValue]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.allowEmptyValue]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
+            # handle may description property
+            # .'$Parameter'.'|'.2.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.2.description]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.description]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$Parameter'.'|'.2.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.2.required]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.required]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$Parameter'.'|'.2.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.2.deprecated]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.deprecated]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "style":
+            # handle may style property
+            # .'$Parameter'.'|'.2.style
+            res = isinstance(pval, str) and pval == "simple"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_simple\" [.'$Parameter'.'|'.2.style]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.style]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "explode":
+            # handle may explode property
+            # .'$Parameter'.'|'.2.explode
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.2.explode]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.explode]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "allowReserved":
+            # handle may allowReserved property
+            # .'$Parameter'.'|'.2.allowReserved
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.2.allowReserved]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.allowReserved]", lpath_41 if path is not None else None))
+                return False
+            continue
+        elif prop == "example":
+            # handle may example property
+            # .'$Parameter'.'|'.2.example
+            res = True
+            continue
+        elif prop == "examples":
+            # handle may examples property
+            # .'$Parameter'.'|'.2.examples
+            res = _jm_obj_29(pval, lpath_41 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.2.examples]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.2.examples]", lpath_41 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$Parameter'.'|'.2.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.2]", lpath_41 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.2]", path))
+            if not "name" in val:
+                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.2]", path))
+            if not "schema" in val:
+                rep is None or rep.append(("missing mandatory prop <schema> [.'$Parameter'.'|'.2]", path))
+        return False
+    return True
+
+# object .'$Parameter'.'|'.3.content.'@'
+def _jm_obj_31(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.3.content.'@']", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_44: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Parameter'.'|'.3.content.'@'.''
+        res = json_model_21(pval, lpath_44 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Parameter'.'|'.3.content.'@'.'']", lpath_44 if path is not None else None))
+            return False
+    return True
+
+# object .'$Parameter'.'|'.3
+def _jm_obj_30(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.3]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_43: Path = (path + [ prop ]) if path is not None else None
+        if prop == "name":
+            # handle must name property
+            must_count += 1
+            # .'$Parameter'.'|'.3.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.3.name]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.3.name]", lpath_43 if path is not None else None))
+                return False
+            continue
+        elif prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$Parameter'.'|'.3.in
+            res = isinstance(pval, str) and pval == "header"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_header\" [.'$Parameter'.'|'.3.in]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.3.in]", lpath_43 if path is not None else None))
+                return False
+            continue
+        elif prop == "content":
+            # handle must content property
+            must_count += 1
+            # .'$Parameter'.'|'.3.content
+            # .'$Parameter'.'|'.3.content.'@'
+            res = _jm_obj_31(pval, lpath_43 if path is not None else None, rep)
+            if res:
+                ival_2: int = len(pval)
+                res = ival_2 == 1
+                if not res:
+                    rep is None or rep.append(("constraints failed [.'$Parameter'.'|'.3.content]", lpath_43 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.3.content.'@']", lpath_43 if path is not None else None))
+            if not res:
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.3.content]", lpath_43 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.3.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.3.allowEmptyValue]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.3.allowEmptyValue]", lpath_43 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
+            # handle may description property
+            # .'$Parameter'.'|'.3.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.3.description]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.3.description]", lpath_43 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$Parameter'.'|'.3.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.3.required]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.3.required]", lpath_43 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$Parameter'.'|'.3.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.3.deprecated]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.3.deprecated]", lpath_43 if path is not None else None))
+                return False
+            continue
+        elif prop == "style":
+            # handle may style property
+            # .'$Parameter'.'|'.3.style
+            res = isinstance(pval, str) and pval == "simple"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_simple\" [.'$Parameter'.'|'.3.style]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.3.style]", lpath_43 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$Parameter'.'|'.3.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.3]", lpath_43 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not "content" in val:
+                rep is None or rep.append(("missing mandatory prop <content> [.'$Parameter'.'|'.3]", path))
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.3]", path))
+            if not "name" in val:
+                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.3]", path))
+        return False
+    return True
+
+
+# object .'$Parameter'.'|'.4.examples
+def _jm_obj_33(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.4.examples]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_46: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Parameter'.'|'.4.examples.''
+        if isinstance(pval, dict):
+            # .'$Parameter'.'|'.4.examples.''.'|'
+            res = True
+            compats_10: int = 3
+            must_1_10: int = 0
+            for prop_10, pval_10 in pval.items():
+                if prop_10 == "summary":
+                    # .'$Parameter'.'|'.4.examples.''.'|'.*.summary
+                    res = isinstance(pval_10, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.4.examples.''.'|'.*.summary]", lpath_46 if path is not None else None))
+                elif prop_10 == "description":
+                    # .'$Parameter'.'|'.4.examples.''.'|'.*.description
+                    res = isinstance(pval_10, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.4.examples.''.'|'.*.description]", lpath_46 if path is not None else None))
+                elif prop_10 == "value":
+                    # .'$Parameter'.'|'.4.examples.''.'|'.*.value
+                    res = True
+                    compats_10 &= 0x1
+                elif prop_10 == "externalValue":
+                    # .'$Parameter'.'|'.4.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_10, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.4.examples.''.'|'.*.externalValue]", lpath_46 if path is not None else None))
+                    compats_10 &= 0x1
+                elif prop_10 == "$ref":
+                    # .'$Parameter'.'|'.4.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_10, str) and jm_is_url_rel(pval_10, lpath_46 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.4.examples.''.'|'.*.'$ref']", lpath_46 if path is not None else None))
+                    compats_10 &= 0x2
+                    must_1_10 += 1
+                elif prop_10.startswith("x-"):
+                    # .'$Parameter'.'|'.4.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Parameter'.'|'.4.examples.''.'|']", lpath_46 if path is not None else None))
+                if compats_10 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Parameter'.'|'.4.examples.''.'|']", lpath_46 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_10 & 0x1) != 0 or (compats_10 & 0x2) != 0 and must_1_10 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Parameter'.'|'.4.examples.''.'|']", lpath_46 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Parameter'.'|'.4.examples.''.'|']", lpath_46 if path is not None else None))
+        else:
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Parameter'.'|'.4.examples.''.'|']", lpath_46 if path is not None else None))
+        if not res:
+            return False
+    return True
+
+# object .'$Parameter'.'|'.4
+def _jm_obj_32(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.4]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_45: Path = (path + [ prop ]) if path is not None else None
+        if prop == "name":
+            # handle must name property
+            must_count += 1
+            # .'$Parameter'.'|'.4.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.4.name]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.4.name]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$Parameter'.'|'.4.in
+            res = isinstance(pval, str) and pval == "query"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_query\" [.'$Parameter'.'|'.4.in]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.4.in]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "schema":
+            # handle must schema property
+            must_count += 1
+            # .'$Parameter'.'|'.4.schema
+            res = json_model_33(pval, lpath_45 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Parameter'.'|'.4.schema]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.4.schema]", lpath_45 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.4.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.4.allowEmptyValue]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.allowEmptyValue]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
+            # handle may description property
+            # .'$Parameter'.'|'.4.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.4.description]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.description]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$Parameter'.'|'.4.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.4.required]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.required]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$Parameter'.'|'.4.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.4.deprecated]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.deprecated]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "style":
+            # handle may style property
+            # .'$Parameter'.'|'.4.style
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_4
+            if not res:
+                rep is None or rep.append(("value not in enum [.'$Parameter'.'|'.4.style.'|']", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.style]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "explode":
+            # handle may explode property
+            # .'$Parameter'.'|'.4.explode
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.4.explode]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.explode]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "allowReserved":
+            # handle may allowReserved property
+            # .'$Parameter'.'|'.4.allowReserved
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.4.allowReserved]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.allowReserved]", lpath_45 if path is not None else None))
+                return False
+            continue
+        elif prop == "example":
+            # handle may example property
+            # .'$Parameter'.'|'.4.example
+            res = True
+            continue
+        elif prop == "examples":
+            # handle may examples property
+            # .'$Parameter'.'|'.4.examples
+            res = _jm_obj_33(pval, lpath_45 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.4.examples]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.4.examples]", lpath_45 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$Parameter'.'|'.4.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.4]", lpath_45 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.4]", path))
+            if not "name" in val:
+                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.4]", path))
+            if not "schema" in val:
+                rep is None or rep.append(("missing mandatory prop <schema> [.'$Parameter'.'|'.4]", path))
+        return False
+    return True
+
+# object .'$Parameter'.'|'.5.content.'@'
+def _jm_obj_35(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.5.content.'@']", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_48: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Parameter'.'|'.5.content.'@'.''
+        res = json_model_21(pval, lpath_48 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Parameter'.'|'.5.content.'@'.'']", lpath_48 if path is not None else None))
+            return False
+    return True
+
+
+# object .'$Parameter'.'|'.5
+def _jm_obj_34(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.5]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_47: Path = (path + [ prop ]) if path is not None else None
+        if prop == "name":
+            # handle must name property
+            must_count += 1
+            # .'$Parameter'.'|'.5.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.5.name]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.5.name]", lpath_47 if path is not None else None))
+                return False
+            continue
+        elif prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$Parameter'.'|'.5.in
+            res = isinstance(pval, str) and pval == "query"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_query\" [.'$Parameter'.'|'.5.in]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.5.in]", lpath_47 if path is not None else None))
+                return False
+            continue
+        elif prop == "content":
+            # handle must content property
+            must_count += 1
+            # .'$Parameter'.'|'.5.content
+            # .'$Parameter'.'|'.5.content.'@'
+            res = _jm_obj_35(pval, lpath_47 if path is not None else None, rep)
+            if res:
+                ival_3: int = len(pval)
+                res = ival_3 == 1
+                if not res:
+                    rep is None or rep.append(("constraints failed [.'$Parameter'.'|'.5.content]", lpath_47 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.5.content.'@']", lpath_47 if path is not None else None))
+            if not res:
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.5.content]", lpath_47 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.5.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.5.allowEmptyValue]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.5.allowEmptyValue]", lpath_47 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
+            # handle may description property
+            # .'$Parameter'.'|'.5.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.5.description]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.5.description]", lpath_47 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$Parameter'.'|'.5.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.5.required]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.5.required]", lpath_47 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$Parameter'.'|'.5.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.5.deprecated]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.5.deprecated]", lpath_47 if path is not None else None))
+                return False
+            continue
+        elif prop == "style":
+            # handle may style property
+            # .'$Parameter'.'|'.5.style
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_5
+            if not res:
+                rep is None or rep.append(("value not in enum [.'$Parameter'.'|'.5.style.'|']", lpath_47 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.5.style]", lpath_47 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$Parameter'.'|'.5.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.5]", lpath_47 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not "content" in val:
+                rep is None or rep.append(("missing mandatory prop <content> [.'$Parameter'.'|'.5]", path))
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.5]", path))
+            if not "name" in val:
+                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.5]", path))
+        return False
+    return True
+
+# object .'$Parameter'.'|'.6.examples
+def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.6.examples]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_50: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Parameter'.'|'.6.examples.''
+        if isinstance(pval, dict):
+            # .'$Parameter'.'|'.6.examples.''.'|'
+            res = True
+            compats_11: int = 3
+            must_1_11: int = 0
+            for prop_11, pval_11 in pval.items():
+                if prop_11 == "summary":
+                    # .'$Parameter'.'|'.6.examples.''.'|'.*.summary
+                    res = isinstance(pval_11, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.6.examples.''.'|'.*.summary]", lpath_50 if path is not None else None))
+                elif prop_11 == "description":
+                    # .'$Parameter'.'|'.6.examples.''.'|'.*.description
+                    res = isinstance(pval_11, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.6.examples.''.'|'.*.description]", lpath_50 if path is not None else None))
+                elif prop_11 == "value":
+                    # .'$Parameter'.'|'.6.examples.''.'|'.*.value
+                    res = True
+                    compats_11 &= 0x1
+                elif prop_11 == "externalValue":
+                    # .'$Parameter'.'|'.6.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_11, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.6.examples.''.'|'.*.externalValue]", lpath_50 if path is not None else None))
+                    compats_11 &= 0x1
+                elif prop_11 == "$ref":
+                    # .'$Parameter'.'|'.6.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_11, str) and jm_is_url_rel(pval_11, lpath_50 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.6.examples.''.'|'.*.'$ref']", lpath_50 if path is not None else None))
+                    compats_11 &= 0x2
+                    must_1_11 += 1
+                elif prop_11.startswith("x-"):
+                    # .'$Parameter'.'|'.6.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Parameter'.'|'.6.examples.''.'|']", lpath_50 if path is not None else None))
+                if compats_11 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Parameter'.'|'.6.examples.''.'|']", lpath_50 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_11 & 0x1) != 0 or (compats_11 & 0x2) != 0 and must_1_11 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Parameter'.'|'.6.examples.''.'|']", lpath_50 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Parameter'.'|'.6.examples.''.'|']", lpath_50 if path is not None else None))
+        else:
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Parameter'.'|'.6.examples.''.'|']", lpath_50 if path is not None else None))
+        if not res:
+            return False
+    return True
+
+# object .'$Parameter'.'|'.6
+def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.6]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_49: Path = (path + [ prop ]) if path is not None else None
+        if prop == "name":
+            # handle must name property
+            must_count += 1
+            # .'$Parameter'.'|'.6.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.6.name]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.6.name]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$Parameter'.'|'.6.in
+            res = isinstance(pval, str) and pval == "cookie"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_cookie\" [.'$Parameter'.'|'.6.in]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.6.in]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "schema":
+            # handle must schema property
+            must_count += 1
+            # .'$Parameter'.'|'.6.schema
+            res = json_model_33(pval, lpath_49 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Parameter'.'|'.6.schema]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.6.schema]", lpath_49 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.6.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.6.allowEmptyValue]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.allowEmptyValue]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
+            # handle may description property
+            # .'$Parameter'.'|'.6.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.6.description]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.description]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$Parameter'.'|'.6.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.6.required]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.required]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$Parameter'.'|'.6.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.6.deprecated]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.deprecated]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "style":
+            # handle may style property
+            # .'$Parameter'.'|'.6.style
+            res = isinstance(pval, str) and (pval == "form")
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_form\" [.'$Parameter'.'|'.6.style]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.style]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "explode":
+            # handle may explode property
+            # .'$Parameter'.'|'.6.explode
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.6.explode]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.explode]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "allowReserved":
+            # handle may allowReserved property
+            # .'$Parameter'.'|'.6.allowReserved
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.6.allowReserved]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.allowReserved]", lpath_49 if path is not None else None))
+                return False
+            continue
+        elif prop == "example":
+            # handle may example property
+            # .'$Parameter'.'|'.6.example
+            res = True
+            continue
+        elif prop == "examples":
+            # handle may examples property
+            # .'$Parameter'.'|'.6.examples
+            res = _jm_obj_37(pval, lpath_49 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.6.examples]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.6.examples]", lpath_49 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$Parameter'.'|'.6.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.6]", lpath_49 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.6]", path))
+            if not "name" in val:
+                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.6]", path))
+            if not "schema" in val:
+                rep is None or rep.append(("missing mandatory prop <schema> [.'$Parameter'.'|'.6]", path))
+        return False
+    return True
+
+# object .'$Parameter'.'|'.7.content.'@'
+def _jm_obj_39(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.7.content.'@']", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_52: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Parameter'.'|'.7.content.'@'.''
+        res = json_model_21(pval, lpath_52 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Parameter'.'|'.7.content.'@'.'']", lpath_52 if path is not None else None))
+            return False
+    return True
+
+# object .'$Parameter'.'|'.7
+def _jm_obj_38(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Parameter'.'|'.7]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_51: Path = (path + [ prop ]) if path is not None else None
+        if prop == "name":
+            # handle must name property
+            must_count += 1
+            # .'$Parameter'.'|'.7.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.7.name]", lpath_51 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.7.name]", lpath_51 if path is not None else None))
+                return False
+            continue
+        elif prop == "in":
+            # handle must in property
+            must_count += 1
+            # .'$Parameter'.'|'.7.in
+            res = isinstance(pval, str) and pval == "cookie"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_cookie\" [.'$Parameter'.'|'.7.in]", lpath_51 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.7.in]", lpath_51 if path is not None else None))
+                return False
+            continue
+        elif prop == "content":
+            # handle must content property
+            must_count += 1
+            # .'$Parameter'.'|'.7.content
+            # .'$Parameter'.'|'.7.content.'@'
+            res = _jm_obj_39(pval, lpath_51 if path is not None else None, rep)
+            if res:
+                ival_4: int = len(pval)
+                res = ival_4 == 1
+                if not res:
+                    rep is None or rep.append(("constraints failed [.'$Parameter'.'|'.7.content]", lpath_51 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.7.content.'@']", lpath_51 if path is not None else None))
+            if not res:
+                rep is None or rep.append(("invalid mandatory prop value [.'$Parameter'.'|'.7.content]", lpath_51 if path is not None else None))
+                return False
+            continue
+        if prop == "allowEmptyValue":
+            # handle may allowEmptyValue property
+            # .'$Parameter'.'|'.7.allowEmptyValue
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.7.allowEmptyValue]", lpath_51 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.7.allowEmptyValue]", lpath_51 if path is not None else None))
+                return False
+            continue
+        elif prop == "description":
+            # handle may description property
+            # .'$Parameter'.'|'.7.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Parameter'.'|'.7.description]", lpath_51 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.7.description]", lpath_51 if path is not None else None))
+                return False
+            continue
+        elif prop == "required":
+            # handle may required property
+            # .'$Parameter'.'|'.7.required
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.7.required]", lpath_51 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.7.required]", lpath_51 if path is not None else None))
+                return False
+            continue
+        elif prop == "deprecated":
+            # handle may deprecated property
+            # .'$Parameter'.'|'.7.deprecated
+            res = isinstance(pval, bool)
+            if not res:
+                rep is None or rep.append(("not a bool [.'$Parameter'.'|'.7.deprecated]", lpath_51 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.7.deprecated]", lpath_51 if path is not None else None))
+                return False
+            continue
+        elif prop == "style":
+            # handle may style property
+            # .'$Parameter'.'|'.7.style
+            res = isinstance(pval, str) and (pval == "form")
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_form\" [.'$Parameter'.'|'.7.style]", lpath_51 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Parameter'.'|'.7.style]", lpath_51 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$Parameter'.'|'.7.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Parameter'.'|'.7]", lpath_51 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not "content" in val:
+                rep is None or rep.append(("missing mandatory prop <content> [.'$Parameter'.'|'.7]", path))
+            if not "in" in val:
+                rep is None or rep.append(("missing mandatory prop <in> [.'$Parameter'.'|'.7]", path))
+            if not "name" in val:
+                rep is None or rep.append(("missing mandatory prop <name> [.'$Parameter'.'|'.7]", path))
+        return False
+    return True
+
+
 # check $Parameter (.'$Parameter')
-def json_model_18(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_19(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Parameter'
     res: bool = isinstance(val, dict)
     if res:
-        # .'$Parameter'.'|'.0
-        res = _jm_obj_19(val, path, rep)
-        if not res:
-            rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.0]", path))
-            # .'$Parameter'.'|'.1
-            res = _jm_obj_17(val, path, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.1]", path))
-        if res:
-            rep is None or rep.clear()
+        tag_1: Jsonable
+        if (tag_1 := val.get("in", UNDEFINED)) != UNDEFINED:
+            fun_1: CheckFun = _jm_map_1.get(tag_1, UNDEFINED) if isinstance(tag_1, str) else UNDEFINED
+            if fun_1 != UNDEFINED:
+                res = fun_1(val, path, rep)
+            else:
+                res = False
+                rep is None or rep.append(("tag <in> value not found [.'$Parameter'.'|']", path))
         else:
-            rep is None or rep.append(("no model matched [.'$Parameter'.'|']", path))
+            res = False
+            rep is None or rep.append(("tag prop <in> is missing [.'$Parameter'.'|']", path))
     else:
-        rep is None or rep.append(("unexpected type [.'$Parameter'.'|']", path))
+        rep is None or rep.append(("value is not an object [.'$Parameter'.'|']", path))
+    if not res:
+        # .'$Parameter'.'|'.1
+        res = _jm_obj_26(val, path, rep)
+        if not res:
+            rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.1]", path))
+            # .'$Parameter'.'|'.3
+            res = _jm_obj_30(val, path, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.3]", path))
+                # .'$Parameter'.'|'.5
+                res = _jm_obj_34(val, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.5]", path))
+                    # .'$Parameter'.'|'.7
+                    res = _jm_obj_38(val, path, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected element [.'$Parameter'.'|'.7]", path))
     return res
 
 # object .'$RequestBody'.content
-def _jm_obj_21(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_40(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$RequestBody'.content]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_37: Path = (path + [ prop ]) if path is not None else None
+        lpath_54: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$RequestBody'.content.''
-        res = json_model_20(pval, lpath_37 if path is not None else None, rep)
+        res = json_model_21(pval, lpath_54 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$RequestBody'.content.'']", lpath_37 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$RequestBody'.content.'']", lpath_54 if path is not None else None))
             return False
     return True
 
 # check $RequestBody (.'$RequestBody')
-def json_model_19(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_20(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$RequestBody'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$RequestBody']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_36: Path = (path + [ prop ]) if path is not None else None
+        lpath_53: Path = (path + [ prop ]) if path is not None else None
         if prop == "description":
             # handle may description property
             # .'$RequestBody'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$RequestBody'.description]", lpath_36 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$RequestBody'.description]", lpath_36 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$RequestBody'.description]", lpath_53 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$RequestBody'.description]", lpath_53 if path is not None else None))
                 return False
             continue
         elif prop == "content":
             # handle may content property
             # .'$RequestBody'.content
-            res = _jm_obj_21(pval, lpath_36 if path is not None else None, rep)
+            res = _jm_obj_40(pval, lpath_53 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$RequestBody'.content]", lpath_36 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$RequestBody'.content]", lpath_36 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$RequestBody'.content]", lpath_53 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$RequestBody'.content]", lpath_53 if path is not None else None))
                 return False
             continue
         elif prop == "required":
@@ -1884,8 +3340,8 @@ def json_model_19(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$RequestBody'.required
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$RequestBody'.required]", lpath_36 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$RequestBody'.required]", lpath_36 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$RequestBody'.required]", lpath_53 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$RequestBody'.required]", lpath_53 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -1893,67 +3349,111 @@ def json_model_19(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$RequestBody'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$RequestBody']", lpath_36 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$RequestBody']", lpath_53 if path is not None else None))
             return False
     return True
 
 # object .'$MediaType'.examples
-def _jm_obj_22(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_41(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$MediaType'.examples]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_39: Path = (path + [ prop ]) if path is not None else None
+        lpath_56: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$MediaType'.examples.''
-        # .'$MediaType'.examples.''.'|'.0
-        res = json_model_25(pval, lpath_39 if path is not None else None, rep)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"$Example\" [.'$MediaType'.examples.''.'|'.0]", lpath_39 if path is not None else None))
-            # .'$MediaType'.examples.''.'|'.1
-            res = json_model_30(pval, lpath_39 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$MediaType'.examples.''.'|'.1]", lpath_39 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
+        if isinstance(pval, dict):
+            # .'$MediaType'.examples.''.'|'
+            res = True
+            compats_12: int = 3
+            must_1_12: int = 0
+            for prop_12, pval_12 in pval.items():
+                if prop_12 == "summary":
+                    # .'$MediaType'.examples.''.'|'.*.summary
+                    res = isinstance(pval_12, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.summary]", lpath_56 if path is not None else None))
+                elif prop_12 == "description":
+                    # .'$MediaType'.examples.''.'|'.*.description
+                    res = isinstance(pval_12, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.description]", lpath_56 if path is not None else None))
+                elif prop_12 == "value":
+                    # .'$MediaType'.examples.''.'|'.*.value
+                    res = True
+                    compats_12 &= 0x1
+                elif prop_12 == "externalValue":
+                    # .'$MediaType'.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_12, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.externalValue]", lpath_56 if path is not None else None))
+                    compats_12 &= 0x1
+                elif prop_12 == "$ref":
+                    # .'$MediaType'.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_12, str) and jm_is_url_rel(pval_12, lpath_56 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", lpath_56 if path is not None else None))
+                    compats_12 &= 0x2
+                    must_1_12 += 1
+                elif prop_12.startswith("x-"):
+                    # .'$MediaType'.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$MediaType'.examples.''.'|']", lpath_56 if path is not None else None))
+                if compats_12 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$MediaType'.examples.''.'|']", lpath_56 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_12 & 0x1) != 0 or (compats_12 & 0x2) != 0 and must_1_12 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$MediaType'.examples.''.'|']", lpath_56 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$MediaType'.examples.''.'|']", lpath_56 if path is not None else None))
         else:
-            rep is None or rep.append(("no model matched [.'$MediaType'.examples.''.'|']", lpath_39 if path is not None else None))
+            res = False
+            rep is None or rep.append(("unexpected type [.'$MediaType'.examples.''.'|']", lpath_56 if path is not None else None))
+        if not res:
             return False
     return True
 
 # object .'$MediaType'.encoding
-def _jm_obj_23(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_42(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$MediaType'.encoding]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_40: Path = (path + [ prop ]) if path is not None else None
+        lpath_57: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$MediaType'.encoding.''
-        res = json_model_21(pval, lpath_40 if path is not None else None, rep)
+        res = json_model_22(pval, lpath_57 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Encoding\" [.'$MediaType'.encoding.'']", lpath_40 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Encoding\" [.'$MediaType'.encoding.'']", lpath_57 if path is not None else None))
             return False
     return True
 
 # check $MediaType (.'$MediaType')
-def json_model_20(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$MediaType'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$MediaType']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_38: Path = (path + [ prop ]) if path is not None else None
+        lpath_55: Path = (path + [ prop ]) if path is not None else None
         if prop == "schema":
             # handle may schema property
             # .'$MediaType'.schema
-            res = json_model_32(pval, lpath_38 if path is not None else None, rep)
+            res = json_model_33(pval, lpath_55 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$MediaType'.schema]", lpath_38 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$MediaType'.schema]", lpath_38 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$MediaType'.schema]", lpath_55 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$MediaType'.schema]", lpath_55 if path is not None else None))
                 return False
             continue
         elif prop == "example":
@@ -1964,19 +3464,19 @@ def json_model_20(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "examples":
             # handle may examples property
             # .'$MediaType'.examples
-            res = _jm_obj_22(pval, lpath_38 if path is not None else None, rep)
+            res = _jm_obj_41(pval, lpath_55 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$MediaType'.examples]", lpath_38 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$MediaType'.examples]", lpath_38 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$MediaType'.examples]", lpath_55 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$MediaType'.examples]", lpath_55 if path is not None else None))
                 return False
             continue
         elif prop == "encoding":
             # handle may encoding property
             # .'$MediaType'.encoding
-            res = _jm_obj_23(pval, lpath_38 if path is not None else None, rep)
+            res = _jm_obj_42(pval, lpath_55 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$MediaType'.encoding]", lpath_38 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$MediaType'.encoding]", lpath_38 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$MediaType'.encoding]", lpath_55 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$MediaType'.encoding]", lpath_55 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -1984,69 +3484,70 @@ def json_model_20(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$MediaType'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$MediaType']", lpath_38 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$MediaType']", lpath_55 if path is not None else None))
             return False
     return True
 
 # object .'$Encoding'.headers
-def _jm_obj_24(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_43(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Encoding'.headers]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_42: Path = (path + [ prop ]) if path is not None else None
+        lpath_59: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Encoding'.headers.''
         # .'$Encoding'.headers.''.'|'.0
-        res = json_model_28(pval, lpath_42 if path is not None else None, rep)
+        res = json_model_29(pval, lpath_59 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Encoding'.headers.''.'|'.0]", lpath_42 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Encoding'.headers.''.'|'.0]", lpath_59 if path is not None else None))
             # .'$Encoding'.headers.''.'|'.1
-            res = json_model_30(pval, lpath_42 if path is not None else None, rep)
+            res = json_model_31(pval, lpath_59 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Encoding'.headers.''.'|'.1]", lpath_42 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Encoding'.headers.''.'|'.1]", lpath_59 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Encoding'.headers.''.'|']", lpath_42 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Encoding'.headers.''.'|']", lpath_59 if path is not None else None))
             return False
     return True
 
+
 # check $Encoding (.'$Encoding')
-def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_22(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Encoding'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Encoding']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_41: Path = (path + [ prop ]) if path is not None else None
+        lpath_58: Path = (path + [ prop ]) if path is not None else None
         if prop == "contentType":
             # handle may contentType property
             # .'$Encoding'.contentType
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Encoding'.contentType]", lpath_41 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.contentType]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Encoding'.contentType]", lpath_58 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.contentType]", lpath_58 if path is not None else None))
                 return False
             continue
         elif prop == "headers":
             # handle may headers property
             # .'$Encoding'.headers
-            res = _jm_obj_24(pval, lpath_41 if path is not None else None, rep)
+            res = _jm_obj_43(pval, lpath_58 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Encoding'.headers]", lpath_41 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.headers]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Encoding'.headers]", lpath_58 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.headers]", lpath_58 if path is not None else None))
                 return False
             continue
         elif prop == "style":
             # handle may style property
             # .'$Encoding'.style
-            res = json_model_15(pval, lpath_41 if path is not None else None, rep)
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_6
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Style\" [.'$Encoding'.style]", lpath_41 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.style]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.'$Encoding'.style.'|']", lpath_58 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.style]", lpath_58 if path is not None else None))
                 return False
             continue
         elif prop == "explode":
@@ -2054,8 +3555,8 @@ def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Encoding'.explode
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Encoding'.explode]", lpath_41 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.explode]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$Encoding'.explode]", lpath_58 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.explode]", lpath_58 if path is not None else None))
                 return False
             continue
         elif prop == "allowReserved":
@@ -2063,8 +3564,8 @@ def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Encoding'.allowReserved
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Encoding'.allowReserved]", lpath_41 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.allowReserved]", lpath_41 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$Encoding'.allowReserved]", lpath_58 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Encoding'.allowReserved]", lpath_58 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -2072,172 +3573,448 @@ def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Encoding'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Encoding']", lpath_41 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Encoding']", lpath_58 if path is not None else None))
             return False
     return True
 
-
-# check $Responses (.'$Responses')
-def json_model_22(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$Responses'
+# object .'$Responses'.'&'.1.'^'.1
+def _jm_obj_44(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Responses']", path))
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.1.'^'.1]", path))
+        return False
+    for prop, pval in val.items():
+        lpath_60: Path = (path + [ prop ]) if path is not None else None
+        if not prop.startswith("x-"):
+            rep is None or rep.append(("unexpected prop [.'$Responses'.'&'.1.'^'.1]", lpath_60 if path is not None else None))
+            return False
+    return True
+
+# object .'$Responses'.'&'.0.default.'|'.*.headers
+def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.0.default.'|'.*.headers]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_43: Path = (path + [ prop ]) if path is not None else None
-        if prop == "default":
-            # handle may default property
-            # .'$Responses'.default
-            # .'$Responses'.default.'|'.0
-            res = json_model_23(pval, lpath_43 if path is not None else None, rep)
+        lpath_62: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Responses'.'&'.0.default.'|'.*.headers.''
+        # .'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0
+        res = json_model_29(pval, lpath_62 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", lpath_62 if path is not None else None))
+            # .'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1
+            res = json_model_31(pval, lpath_62 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Response\" [.'$Responses'.default.'|'.0]", lpath_43 if path is not None else None))
-                # .'$Responses'.default.'|'.1
-                res = json_model_30(pval, lpath_43 if path is not None else None, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Responses'.default.'|'.1]", lpath_43 if path is not None else None))
-            if res:
-                rep is None or rep.clear()
-            else:
-                rep is None or rep.append(("no model matched [.'$Responses'.default.'|']", lpath_43 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Responses'.default]", lpath_43 if path is not None else None))
-                return False
-            continue
-        if _jm_re_2(prop, path, rep):
-            # handle 2 re props
-            # .'$Responses'.'/^[1-5](\\d\\d|XX)$/'
-            # .'$Responses'.'/^[1-5](\\d\\d|XX)$/'.'|'.0
-            res = json_model_23(pval, lpath_43 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Response\" [.'$Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.0]", lpath_43 if path is not None else None))
-                # .'$Responses'.'/^[1-5](\\d\\d|XX)$/'.'|'.1
-                res = json_model_30(pval, lpath_43 if path is not None else None, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.1]", lpath_43 if path is not None else None))
-            if res:
-                rep is None or rep.clear()
-            else:
-                rep is None or rep.append(("no model matched [.'$Responses'.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_43 if path is not None else None))
-                return False
-        elif prop.startswith("x-"):
-            # handle 2 re props
-            # .'$Responses'.'/^x-/'
-            res = True
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", lpath_62 if path is not None else None))
+        if res:
+            rep is None or rep.clear()
         else:
-            rep is None or rep.append(("unexpected prop [.'$Responses']", lpath_43 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|']", lpath_62 if path is not None else None))
             return False
     return True
 
+# object .'$Responses'.'&'.0.default.'|'.*.content
+def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.0.default.'|'.*.content]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_63: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Responses'.'&'.0.default.'|'.*.content.''
+        res = json_model_21(pval, lpath_63 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Responses'.'&'.0.default.'|'.*.content.'']", lpath_63 if path is not None else None))
+            return False
+    return True
+
+# object .'$Responses'.'&'.0.default.'|'.*.links
+def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.0.default.'|'.*.links]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_64: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Responses'.'&'.0.default.'|'.*.links.''
+        # .'$Responses'.'&'.0.default.'|'.*.links.''.'|'.0
+        res = json_model_28(pval, lpath_64 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", lpath_64 if path is not None else None))
+            # .'$Responses'.'&'.0.default.'|'.*.links.''.'|'.1
+            res = json_model_31(pval, lpath_64 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", lpath_64 if path is not None else None))
+        if res:
+            rep is None or rep.clear()
+        else:
+            rep is None or rep.append(("no model matched [.'$Responses'.'&'.0.default.'|'.*.links.''.'|']", lpath_64 if path is not None else None))
+            return False
+    return True
+
+
+# object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
+def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_65: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''
+        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.0
+        res = json_model_29(pval, lpath_65 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.0]", lpath_65 if path is not None else None))
+            # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.1
+            res = json_model_31(pval, lpath_65 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.1]", lpath_65 if path is not None else None))
+        if res:
+            rep is None or rep.clear()
+        else:
+            rep is None or rep.append(("no model matched [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|']", lpath_65 if path is not None else None))
+            return False
+    return True
+
+# object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
+def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_66: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content.''
+        res = json_model_21(pval, lpath_66 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content.'']", lpath_66 if path is not None else None))
+            return False
+    return True
+
+# object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
+def _jm_obj_51(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_67: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''
+        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.0
+        res = json_model_28(pval, lpath_67 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.0]", lpath_67 if path is not None else None))
+            # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.1
+            res = json_model_31(pval, lpath_67 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.1]", lpath_67 if path is not None else None))
+        if res:
+            rep is None or rep.clear()
+        else:
+            rep is None or rep.append(("no model matched [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|']", lpath_67 if path is not None else None))
+            return False
+    return True
+
+# object .'$Responses'.'&'.0
+def _jm_obj_45(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Responses'.'&'.0]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_61: Path = (path + [ prop ]) if path is not None else None
+        if prop == "default":
+            # handle may default property
+            # .'$Responses'.'&'.0.default
+            if isinstance(pval, dict):
+                # .'$Responses'.'&'.0.default.'|'
+                res = True
+                compats_13: int = 3
+                must_1_13: int = 0
+                for prop_13, pval_13 in pval.items():
+                    if prop_13 == "description":
+                        # .'$Responses'.'&'.0.default.'|'.*.description
+                        res = isinstance(pval_13, str)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", lpath_61 if path is not None else None))
+                    elif prop_13 == "headers":
+                        # .'$Responses'.'&'.0.default.'|'.*.headers
+                        res = _jm_obj_46(pval_13, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$Responses'.'&'.0.default.'|'.*.headers]", lpath_61 if path is not None else None))
+                        compats_13 &= 0x1
+                    elif prop_13 == "content":
+                        # .'$Responses'.'&'.0.default.'|'.*.content
+                        res = _jm_obj_47(pval_13, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$Responses'.'&'.0.default.'|'.*.content]", lpath_61 if path is not None else None))
+                        compats_13 &= 0x1
+                    elif prop_13 == "links":
+                        # .'$Responses'.'&'.0.default.'|'.*.links
+                        res = _jm_obj_48(pval_13, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$Responses'.'&'.0.default.'|'.*.links]", lpath_61 if path is not None else None))
+                        compats_13 &= 0x1
+                    elif prop_13 == "$ref":
+                        # .'$Responses'.'&'.0.default.'|'.*.'$ref'
+                        res = isinstance(pval_13, str) and jm_is_url_rel(pval_13, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.default.'|'.*.'$ref']", lpath_61 if path is not None else None))
+                        compats_13 &= 0x2
+                        must_1_13 += 1
+                    elif prop_13 == "summary":
+                        # .'$Responses'.'&'.0.default.'|'.*.summary
+                        res = isinstance(pval_13, str)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.summary]", lpath_61 if path is not None else None))
+                        compats_13 &= 0x2
+                    elif prop_13.startswith("x-"):
+                        # .'$Responses'.'&'.0.default.'|'.*.'/^x-/'
+                        res = True
+                    else:
+                        # closed
+                        res = False
+                        rep is None or rep.append(("unexpected prop on closed object [.'$Responses'.'&'.0.default.'|']", lpath_61 if path is not None else None))
+                    if compats_13 == 0x0:
+                        res = False
+                        rep is None or rep.append(("no option left  [.'$Responses'.'&'.0.default.'|']", lpath_61 if path is not None else None))
+                    if not res:
+                        break
+                if res:
+                    # must checks
+                    res = (compats_13 & 0x1) != 0 or (compats_13 & 0x2) != 0 and must_1_13 == 1
+                    if not res:
+                        rep is None or rep.append(("failed mandatory prop check [.'$Responses'.'&'.0.default.'|']", lpath_61 if path is not None else None))
+                else:
+                    rep is None or rep.append(("unexpected object [.'$Responses'.'&'.0.default.'|']", lpath_61 if path is not None else None))
+            else:
+                res = False
+                rep is None or rep.append(("unexpected type [.'$Responses'.'&'.0.default.'|']", lpath_61 if path is not None else None))
+            if not res:
+                rep is None or rep.append(("invalid optional prop value [.'$Responses'.'&'.0.default]", lpath_61 if path is not None else None))
+                return False
+            continue
+        if _jm_re_3(prop, path, rep):
+            # handle 2 re props
+            # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
+            if isinstance(pval, dict):
+                # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
+                res = True
+                compats_14: int = 3
+                must_1_14: int = 0
+                for prop_14, pval_14 in pval.items():
+                    if prop_14 == "description":
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
+                        res = isinstance(pval_14, str)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", lpath_61 if path is not None else None))
+                    elif prop_14 == "headers":
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
+                        res = _jm_obj_49(pval_14, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", lpath_61 if path is not None else None))
+                        compats_14 &= 0x1
+                    elif prop_14 == "content":
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
+                        res = _jm_obj_50(pval_14, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", lpath_61 if path is not None else None))
+                        compats_14 &= 0x1
+                    elif prop_14 == "links":
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
+                        res = _jm_obj_51(pval_14, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", lpath_61 if path is not None else None))
+                        compats_14 &= 0x1
+                    elif prop_14 == "$ref":
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
+                        res = isinstance(pval_14, str) and jm_is_url_rel(pval_14, lpath_61 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", lpath_61 if path is not None else None))
+                        compats_14 &= 0x2
+                        must_1_14 += 1
+                    elif prop_14 == "summary":
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.summary
+                        res = isinstance(pval_14, str)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.summary]", lpath_61 if path is not None else None))
+                        compats_14 &= 0x2
+                    elif prop_14.startswith("x-"):
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'/^x-/'
+                        res = True
+                    else:
+                        # closed
+                        res = False
+                        rep is None or rep.append(("unexpected prop on closed object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_61 if path is not None else None))
+                    if compats_14 == 0x0:
+                        res = False
+                        rep is None or rep.append(("no option left  [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_61 if path is not None else None))
+                    if not res:
+                        break
+                if res:
+                    # must checks
+                    res = (compats_14 & 0x1) != 0 or (compats_14 & 0x2) != 0 and must_1_14 == 1
+                    if not res:
+                        rep is None or rep.append(("failed mandatory prop check [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_61 if path is not None else None))
+                else:
+                    rep is None or rep.append(("unexpected object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_61 if path is not None else None))
+            else:
+                res = False
+                rep is None or rep.append(("unexpected type [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_61 if path is not None else None))
+            if not res:
+                return False
+        elif prop.startswith("x-"):
+            # handle 2 re props
+            # .'$Responses'.'&'.0.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$Responses'.'&'.0]", lpath_61 if path is not None else None))
+            return False
+    return True
+
+# check $Responses (.'$Responses')
+def json_model_23(val: Jsonable, path: Path, rep: Report) -> bool:
+    # .'$Responses'
+    res: bool = True
+    if res:
+        # .'$Responses'.'&'.0
+        res = _jm_obj_45(val, path, rep)
+        if res:
+            # .'$Responses'.'&'.1
+            # not-case xor list
+            # .'$Responses'.'&'.1.'^'.1
+            is_0: bool = _jm_obj_44(val, path, rep)
+            if not is_0:
+                rep is None or rep.append(("unexpected element [.'$Responses'.'&'.1.'^'.1]", path))
+            res = not is_0
+            if res:
+                rep is None or rep.clear()
+            else:
+                rep is None or rep.append(("not one model match [.'$Responses'.'&'.1.'^']", path))
+        else:
+            rep is None or rep.append(("unexpected element [.'$Responses'.'&'.0]", path))
+    if res:
+        rep is None or rep.clear()
+    else:
+        rep is None or rep.append(("not all model match [.'$Responses'.'&']", path))
+    return res
+
 # object .'$Response'.headers
-def _jm_obj_25(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_52(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Response'.headers]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_45: Path = (path + [ prop ]) if path is not None else None
+        lpath_69: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Response'.headers.''
         # .'$Response'.headers.''.'|'.0
-        res = json_model_28(pval, lpath_45 if path is not None else None, rep)
+        res = json_model_29(pval, lpath_69 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Response'.headers.''.'|'.0]", lpath_45 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$Response'.headers.''.'|'.0]", lpath_69 if path is not None else None))
             # .'$Response'.headers.''.'|'.1
-            res = json_model_30(pval, lpath_45 if path is not None else None, rep)
+            res = json_model_31(pval, lpath_69 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Response'.headers.''.'|'.1]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Response'.headers.''.'|'.1]", lpath_69 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Response'.headers.''.'|']", lpath_45 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Response'.headers.''.'|']", lpath_69 if path is not None else None))
             return False
     return True
 
 # object .'$Response'.content
-def _jm_obj_26(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_53(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Response'.content]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_46: Path = (path + [ prop ]) if path is not None else None
+        lpath_70: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Response'.content.''
-        res = json_model_20(pval, lpath_46 if path is not None else None, rep)
+        res = json_model_21(pval, lpath_70 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Response'.content.'']", lpath_46 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Response'.content.'']", lpath_70 if path is not None else None))
             return False
     return True
 
 # object .'$Response'.links
-def _jm_obj_27(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_54(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Response'.links]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_47: Path = (path + [ prop ]) if path is not None else None
+        lpath_71: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Response'.links.''
         # .'$Response'.links.''.'|'.0
-        res = json_model_27(pval, lpath_47 if path is not None else None, rep)
+        res = json_model_28(pval, lpath_71 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$Response'.links.''.'|'.0]", lpath_47 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$Response'.links.''.'|'.0]", lpath_71 if path is not None else None))
             # .'$Response'.links.''.'|'.1
-            res = json_model_30(pval, lpath_47 if path is not None else None, rep)
+            res = json_model_31(pval, lpath_71 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Response'.links.''.'|'.1]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Response'.links.''.'|'.1]", lpath_71 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$Response'.links.''.'|']", lpath_47 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$Response'.links.''.'|']", lpath_71 if path is not None else None))
             return False
     return True
 
 # check $Response (.'$Response')
-def json_model_23(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Response'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Response']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_44: Path = (path + [ prop ]) if path is not None else None
+        lpath_68: Path = (path + [ prop ]) if path is not None else None
         if prop == "description":
             # handle may description property
             # .'$Response'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Response'.description]", lpath_44 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Response'.description]", lpath_44 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Response'.description]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Response'.description]", lpath_68 if path is not None else None))
                 return False
             continue
         elif prop == "headers":
             # handle may headers property
             # .'$Response'.headers
-            res = _jm_obj_25(pval, lpath_44 if path is not None else None, rep)
+            res = _jm_obj_52(pval, lpath_68 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Response'.headers]", lpath_44 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Response'.headers]", lpath_44 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Response'.headers]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Response'.headers]", lpath_68 if path is not None else None))
                 return False
             continue
         elif prop == "content":
             # handle may content property
             # .'$Response'.content
-            res = _jm_obj_26(pval, lpath_44 if path is not None else None, rep)
+            res = _jm_obj_53(pval, lpath_68 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Response'.content]", lpath_44 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Response'.content]", lpath_44 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Response'.content]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Response'.content]", lpath_68 if path is not None else None))
                 return False
             continue
         elif prop == "links":
             # handle may links property
             # .'$Response'.links
-            res = _jm_obj_27(pval, lpath_44 if path is not None else None, rep)
+            res = _jm_obj_54(pval, lpath_68 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Response'.links]", lpath_44 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Response'.links]", lpath_44 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Response'.links]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Response'.links]", lpath_68 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -2245,60 +4022,60 @@ def json_model_23(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Response'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Response']", lpath_44 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Response']", lpath_68 if path is not None else None))
             return False
     return True
 
 # check $Callback (.'$Callback')
-def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_25(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Callback'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Callback']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_48: Path = (path + [ prop ]) if path is not None else None
-        if json_model_26(prop, lpath_48 if path is not None else None, rep):
+        lpath_72: Path = (path + [ prop ]) if path is not None else None
+        if json_model_27(prop, lpath_72 if path is not None else None, rep):
             # handle 1 key props
             # .'$Callback'.'$Expression'
             # .'$Callback'.'$Expression'.'|'.0
-            res = json_model_10(pval, lpath_48 if path is not None else None, rep)
+            res = json_model_12(pval, lpath_72 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$Callback'.'$Expression'.'|'.0]", lpath_48 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$Callback'.'$Expression'.'|'.0]", lpath_72 if path is not None else None))
                 # .'$Callback'.'$Expression'.'|'.1
-                res = json_model_30(pval, lpath_48 if path is not None else None, rep)
+                res = json_model_31(pval, lpath_72 if path is not None else None, rep)
                 if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Callback'.'$Expression'.'|'.1]", lpath_48 if path is not None else None))
+                    rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Callback'.'$Expression'.'|'.1]", lpath_72 if path is not None else None))
             if res:
                 rep is None or rep.clear()
             else:
-                rep is None or rep.append(("no model matched [.'$Callback'.'$Expression'.'|']", lpath_48 if path is not None else None))
+                rep is None or rep.append(("no model matched [.'$Callback'.'$Expression'.'|']", lpath_72 if path is not None else None))
                 return False
         elif prop.startswith("x-"):
             # handle 1 re props
             # .'$Callback'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Callback']", lpath_48 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Callback']", lpath_72 if path is not None else None))
             return False
     return True
 
 # check $Example (.'$Example')
-def json_model_25(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_26(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Example'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Example']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_49: Path = (path + [ prop ]) if path is not None else None
+        lpath_73: Path = (path + [ prop ]) if path is not None else None
         if prop == "summary":
             # handle may summary property
             # .'$Example'.summary
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Example'.summary]", lpath_49 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Example'.summary]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Example'.summary]", lpath_73 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Example'.summary]", lpath_73 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -2306,8 +4083,8 @@ def json_model_25(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Example'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Example'.description]", lpath_49 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Example'.description]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Example'.description]", lpath_73 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Example'.description]", lpath_73 if path is not None else None))
                 return False
             continue
         elif prop == "value":
@@ -2320,8 +4097,8 @@ def json_model_25(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Example'.externalValue
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Example'.externalValue]", lpath_49 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Example'.externalValue]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Example'.externalValue]", lpath_73 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Example'.externalValue]", lpath_73 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -2329,389 +4106,268 @@ def json_model_25(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Example'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Example']", lpath_49 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Example']", lpath_73 if path is not None else None))
             return False
     return True
 
 # check $Expression (.'$Expression')
-def json_model_26(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_27(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Expression'
     res: bool = isinstance(val, str)
     if not res:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Expression']", path))
     return res
 
-# object .'$Link'.'|'.1
-def _jm_obj_28(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_50: Path = (path + [ prop ]) if path is not None else None
-        if prop == "operationId":
-            # handle must operationId property
-            must_count += 1
-            # .'$Link'.'|'.1.operationId
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Link'.'|'.1.operationId]", lpath_50 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Link'.'|'.1.operationId]", lpath_50 if path is not None else None))
-                return False
-            continue
-        if prop == "parameters":
-            # handle may parameters property
-            # .'$Link'.'|'.1.parameters
-            res = isinstance(pval, dict)
-            if not res:
-                rep is None or rep.append(("invalid optional prop value [.'$Link'.'|'.1.parameters]", lpath_50 if path is not None else None))
-                return False
-            continue
-        elif prop == "requestBody":
-            # handle may requestBody property
-            # .'$Link'.'|'.1.requestBody
-            res = True
-            continue
-        elif prop == "description":
-            # handle may description property
-            # .'$Link'.'|'.1.description
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Link'.'|'.1.description]", lpath_50 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Link'.'|'.1.description]", lpath_50 if path is not None else None))
-                return False
-            continue
-        elif prop == "server":
-            # handle may server property
-            # .'$Link'.'|'.1.server
-            res = json_model_6(pval, lpath_50 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Server\" [.'$Link'.'|'.1.server]", lpath_50 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Link'.'|'.1.server]", lpath_50 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$Link'.'|'.1.'/^x-/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$Link'.'|'.1]", lpath_50 if path is not None else None))
-            return False
-    if must_count != 1:
-        if rep is not None:
-            if not "operationId" in val:
-                rep is None or rep.append(("missing mandatory prop <operationId> [.'$Link'.'|'.1]", path))
-        return False
-    return True
-
-# object .'$Link'.'|'.0
-def _jm_obj_29(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_51: Path = (path + [ prop ]) if path is not None else None
-        if prop == "operationRef":
-            # handle must operationRef property
-            must_count += 1
-            # .'$Link'.'|'.0.operationRef
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Link'.'|'.0.operationRef]", lpath_51 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Link'.'|'.0.operationRef]", lpath_51 if path is not None else None))
-                return False
-            continue
-        if prop == "parameters":
-            # handle may parameters property
-            # .'$Link'.'|'.0.parameters
-            res = isinstance(pval, dict)
-            if not res:
-                rep is None or rep.append(("invalid optional prop value [.'$Link'.'|'.0.parameters]", lpath_51 if path is not None else None))
-                return False
-            continue
-        elif prop == "requestBody":
-            # handle may requestBody property
-            # .'$Link'.'|'.0.requestBody
-            res = True
-            continue
-        elif prop == "description":
-            # handle may description property
-            # .'$Link'.'|'.0.description
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Link'.'|'.0.description]", lpath_51 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Link'.'|'.0.description]", lpath_51 if path is not None else None))
-                return False
-            continue
-        elif prop == "server":
-            # handle may server property
-            # .'$Link'.'|'.0.server
-            res = json_model_6(pval, lpath_51 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Server\" [.'$Link'.'|'.0.server]", lpath_51 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Link'.'|'.0.server]", lpath_51 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$Link'.'|'.0.'/^x-/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$Link'.'|'.0]", lpath_51 if path is not None else None))
-            return False
-    if must_count != 1:
-        if rep is not None:
-            if not "operationRef" in val:
-                rep is None or rep.append(("missing mandatory prop <operationRef> [.'$Link'.'|'.0]", path))
-        return False
-    return True
-
 # check $Link (.'$Link')
-def json_model_27(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_28(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$Link'
-    res: bool = isinstance(val, dict)
-    if res:
-        # .'$Link'.'|'.0
-        res = _jm_obj_29(val, path, rep)
-        if not res:
-            rep is None or rep.append(("unexpected element [.'$Link'.'|'.0]", path))
-            # .'$Link'.'|'.1
-            res = _jm_obj_28(val, path, rep)
+    if isinstance(val, dict):
+        # .'$Link'.'|'
+        res = True
+        compats_15: int = 3
+        must_0_15: int = 0
+        must_1_15: int = 0
+        for prop_15, pval_15 in val.items():
+            if prop_15 == "operationRef":
+                # .'$Link'.'|'.*.operationRef
+                res = isinstance(pval_15, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Link'.'|'.*.operationRef]", path))
+                compats_15 &= 0x1
+                must_0_15 += 1
+            elif prop_15 == "parameters":
+                # .'$Link'.'|'.*.parameters
+                res = isinstance(pval_15, dict)
+            elif prop_15 == "requestBody":
+                # .'$Link'.'|'.*.requestBody
+                res = True
+            elif prop_15 == "description":
+                # .'$Link'.'|'.*.description
+                res = isinstance(pval_15, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Link'.'|'.*.description]", path))
+            elif prop_15 == "server":
+                # .'$Link'.'|'.*.server
+                res = json_model_8(pval_15, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Server\" [.'$Link'.'|'.*.server]", path))
+            elif prop_15 == "operationId":
+                # .'$Link'.'|'.*.operationId
+                res = isinstance(pval_15, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Link'.'|'.*.operationId]", path))
+                compats_15 &= 0x2
+                must_1_15 += 1
+            elif prop_15.startswith("x-"):
+                # .'$Link'.'|'.*.'/^x-/'
+                res = True
+            else:
+                # closed
+                res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'$Link'.'|']", path))
+            if compats_15 == 0x0:
+                res = False
+                rep is None or rep.append(("no option left  [.'$Link'.'|']", path))
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Link'.'|'.1]", path))
+                break
         if res:
-            rep is None or rep.clear()
+            # must checks
+            res = (compats_15 & 0x1) != 0 and must_0_15 == 1 or (compats_15 & 0x2) != 0 and must_1_15 == 1
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$Link'.'|']", path))
         else:
-            rep is None or rep.append(("no model matched [.'$Link'.'|']", path))
+            rep is None or rep.append(("unexpected object [.'$Link'.'|']", path))
     else:
+        res = False
         rep is None or rep.append(("unexpected type [.'$Link'.'|']", path))
     return res
 
-# object .'$Header'.'|'.1.content
-def _jm_obj_31(val: Jsonable, path: Path, rep: Report) -> bool:
+# object .'$Header'.'|'.*.examples
+def _jm_obj_55(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Header'.'|'.1.content]", path))
+        rep is None or rep.append(("not an object [.'$Header'.'|'.*.examples]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_53: Path = (path + [ prop ]) if path is not None else None
+        lpath_74: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Header'.'|'.1.content.''
-        res = json_model_20(pval, lpath_53 if path is not None else None, rep)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Header'.'|'.1.content.'']", lpath_53 if path is not None else None))
-            return False
-    return True
-
-# object .'$Header'.'|'.1
-def _jm_obj_30(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    for prop, pval in val.items():
-        lpath_52: Path = (path + [ prop ]) if path is not None else None
-        if prop == "description":
-            # handle may description property
-            # .'$Header'.'|'.1.description
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Header'.'|'.1.description]", lpath_52 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.1.description]", lpath_52 if path is not None else None))
-                return False
-            continue
-        elif prop == "required":
-            # handle may required property
-            # .'$Header'.'|'.1.required
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.1.required]", lpath_52 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.1.required]", lpath_52 if path is not None else None))
-                return False
-            continue
-        elif prop == "deprecated":
-            # handle may deprecated property
-            # .'$Header'.'|'.1.deprecated
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.1.deprecated]", lpath_52 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.1.deprecated]", lpath_52 if path is not None else None))
-                return False
-            continue
-        elif prop == "allowEmptyValue":
-            # handle may allowEmptyValue property
-            # .'$Header'.'|'.1.allowEmptyValue
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.1.allowEmptyValue]", lpath_52 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.1.allowEmptyValue]", lpath_52 if path is not None else None))
-                return False
-            continue
-        elif prop == "content":
-            # handle may content property
-            # .'$Header'.'|'.1.content
-            res = _jm_obj_31(pval, lpath_52 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$Header'.'|'.1.content]", lpath_52 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.1.content]", lpath_52 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$Header'.'|'.1.'/^x-/'
+        # .'$Header'.'|'.*.examples.''
+        if isinstance(pval, dict):
+            # .'$Header'.'|'.*.examples.''.'|'
             res = True
+            compats_17: int = 3
+            must_1_17: int = 0
+            for prop_17, pval_17 in pval.items():
+                if prop_17 == "summary":
+                    # .'$Header'.'|'.*.examples.''.'|'.*.summary
+                    res = isinstance(pval_17, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.summary]", lpath_74 if path is not None else None))
+                elif prop_17 == "description":
+                    # .'$Header'.'|'.*.examples.''.'|'.*.description
+                    res = isinstance(pval_17, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.description]", lpath_74 if path is not None else None))
+                elif prop_17 == "value":
+                    # .'$Header'.'|'.*.examples.''.'|'.*.value
+                    res = True
+                    compats_17 &= 0x1
+                elif prop_17 == "externalValue":
+                    # .'$Header'.'|'.*.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_17, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.externalValue]", lpath_74 if path is not None else None))
+                    compats_17 &= 0x1
+                elif prop_17 == "$ref":
+                    # .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_17, str) and jm_is_url_rel(pval_17, lpath_74 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", lpath_74 if path is not None else None))
+                    compats_17 &= 0x2
+                    must_1_17 += 1
+                elif prop_17.startswith("x-"):
+                    # .'$Header'.'|'.*.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$Header'.'|'.*.examples.''.'|']", lpath_74 if path is not None else None))
+                if compats_17 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no option left  [.'$Header'.'|'.*.examples.''.'|']", lpath_74 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_17 & 0x1) != 0 or (compats_17 & 0x2) != 0 and must_1_17 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$Header'.'|'.*.examples.''.'|']", lpath_74 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$Header'.'|'.*.examples.''.'|']", lpath_74 if path is not None else None))
         else:
-            rep is None or rep.append(("unexpected prop [.'$Header'.'|'.1]", lpath_52 if path is not None else None))
+            res = False
+            rep is None or rep.append(("unexpected type [.'$Header'.'|'.*.examples.''.'|']", lpath_74 if path is not None else None))
+        if not res:
             return False
     return True
 
-# object .'$Header'.'|'.0.examples
-def _jm_obj_33(val: Jsonable, path: Path, rep: Report) -> bool:
+# object .'$Header'.'|'.*.content.'@'
+def _jm_obj_56(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Header'.'|'.0.examples]", path))
+        rep is None or rep.append(("not an object [.'$Header'.'|'.*.content.'@']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_55: Path = (path + [ prop ]) if path is not None else None
+        lpath_75: Path = (path + [ prop ]) if path is not None else None
         # handle other props
-        # .'$Header'.'|'.0.examples.''
-        # .'$Header'.'|'.0.examples.''.'|'.0
-        res = json_model_25(pval, lpath_55 if path is not None else None, rep)
+        # .'$Header'.'|'.*.content.'@'.''
+        res = json_model_21(pval, lpath_75 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Example\" [.'$Header'.'|'.0.examples.''.'|'.0]", lpath_55 if path is not None else None))
-            # .'$Header'.'|'.0.examples.''.'|'.1
-            res = json_model_30(pval, lpath_55 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$Header'.'|'.0.examples.''.'|'.1]", lpath_55 if path is not None else None))
-        if res:
-            rep is None or rep.clear()
-        else:
-            rep is None or rep.append(("no model matched [.'$Header'.'|'.0.examples.''.'|']", lpath_55 if path is not None else None))
-            return False
-    return True
-
-# object .'$Header'.'|'.0
-def _jm_obj_32(val: Jsonable, path: Path, rep: Report) -> bool:
-    # value known to be an object
-    res: bool
-    for prop, pval in val.items():
-        lpath_54: Path = (path + [ prop ]) if path is not None else None
-        if prop == "description":
-            # handle may description property
-            # .'$Header'.'|'.0.description
-            res = isinstance(pval, str)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Header'.'|'.0.description]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.description]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "required":
-            # handle may required property
-            # .'$Header'.'|'.0.required
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.0.required]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.required]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "deprecated":
-            # handle may deprecated property
-            # .'$Header'.'|'.0.deprecated
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.0.deprecated]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.deprecated]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "allowEmptyValue":
-            # handle may allowEmptyValue property
-            # .'$Header'.'|'.0.allowEmptyValue
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.0.allowEmptyValue]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.allowEmptyValue]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "style":
-            # handle may style property
-            # .'$Header'.'|'.0.style
-            res = json_model_15(pval, lpath_54 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Style\" [.'$Header'.'|'.0.style]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.style]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "explode":
-            # handle may explode property
-            # .'$Header'.'|'.0.explode
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.0.explode]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.explode]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "allowReserved":
-            # handle may allowReserved property
-            # .'$Header'.'|'.0.allowReserved
-            res = isinstance(pval, bool)
-            if not res:
-                rep is None or rep.append(("not a bool [.'$Header'.'|'.0.allowReserved]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.allowReserved]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "schema":
-            # handle may schema property
-            # .'$Header'.'|'.0.schema
-            res = json_model_32(pval, lpath_54 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Header'.'|'.0.schema]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.schema]", lpath_54 if path is not None else None))
-                return False
-            continue
-        elif prop == "example":
-            # handle may example property
-            # .'$Header'.'|'.0.example
-            res = True
-            continue
-        elif prop == "examples":
-            # handle may examples property
-            # .'$Header'.'|'.0.examples
-            res = _jm_obj_33(pval, lpath_54 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$Header'.'|'.0.examples]", lpath_54 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Header'.'|'.0.examples]", lpath_54 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$Header'.'|'.0.'/^x-/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$Header'.'|'.0]", lpath_54 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$Header'.'|'.*.content.'@'.'']", lpath_75 if path is not None else None))
             return False
     return True
 
 # check $Header (.'$Header')
-def json_model_28(val: Jsonable, path: Path, rep: Report) -> bool:
-    # more or less a parameter but without name and in
+def json_model_29(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
+    # more or less a parameter but without name, in and allowEmptyValue
     # .'$Header'
-    res: bool = isinstance(val, dict)
-    if res:
-        # .'$Header'.'|'.0
-        res = _jm_obj_32(val, path, rep)
-        if not res:
-            rep is None or rep.append(("unexpected element [.'$Header'.'|'.0]", path))
-            # .'$Header'.'|'.1
-            res = _jm_obj_30(val, path, rep)
+    if isinstance(val, dict):
+        # .'$Header'.'|'
+        res = True
+        compats_16: int = 3
+        must_0_16: int = 0
+        must_1_16: int = 0
+        for prop_16, pval_16 in val.items():
+            if prop_16 == "schema":
+                # .'$Header'.'|'.*.schema
+                res = json_model_33(pval_16, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Header'.'|'.*.schema]", path))
+                compats_16 &= 0x1
+                must_0_16 += 1
+            elif prop_16 == "description":
+                # .'$Header'.'|'.*.description
+                res = isinstance(pval_16, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Header'.'|'.*.description]", path))
+            elif prop_16 == "required":
+                # .'$Header'.'|'.*.required
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$Header'.'|'.*.required]", path))
+            elif prop_16 == "deprecated":
+                # .'$Header'.'|'.*.deprecated
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$Header'.'|'.*.deprecated]", path))
+            elif prop_16 == "style":
+                # .'$Header'.'|'.*.style
+                res = isinstance(pval_16, str) and pval_16 == "simple"
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"_simple\" [.'$Header'.'|'.*.style]", path))
+            elif prop_16 == "explode":
+                # .'$Header'.'|'.*.explode
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$Header'.'|'.*.explode]", path))
+                compats_16 &= 0x1
+            elif prop_16 == "allowReserved":
+                # .'$Header'.'|'.*.allowReserved
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$Header'.'|'.*.allowReserved]", path))
+                compats_16 &= 0x1
+            elif prop_16 == "example":
+                # .'$Header'.'|'.*.example
+                res = True
+                compats_16 &= 0x1
+            elif prop_16 == "examples":
+                # .'$Header'.'|'.*.examples
+                res = _jm_obj_55(pval_16, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$Header'.'|'.*.examples]", path))
+                compats_16 &= 0x1
+            elif prop_16 == "content":
+                # .'$Header'.'|'.*.content
+                # .'$Header'.'|'.*.content.'@'
+                res = _jm_obj_56(pval_16, path, rep)
+                if res:
+                    ival_5: int = len(pval_16)
+                    res = ival_5 == 1
+                    if not res:
+                        rep is None or rep.append(("constraints failed [.'$Header'.'|'.*.content]", path))
+                else:
+                    rep is None or rep.append(("unexpected element [.'$Header'.'|'.*.content.'@']", path))
+                compats_16 &= 0x2
+                must_1_16 += 1
+            elif prop_16.startswith("x-"):
+                # .'$Header'.'|'.*.'/^x-/'
+                res = True
+            else:
+                # closed
+                res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'$Header'.'|']", path))
+            if compats_16 == 0x0:
+                res = False
+                rep is None or rep.append(("no option left  [.'$Header'.'|']", path))
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Header'.'|'.1]", path))
+                break
         if res:
-            rep is None or rep.clear()
+            # must checks
+            res = (compats_16 & 0x1) != 0 and must_0_16 == 1 or (compats_16 & 0x2) != 0 and must_1_16 == 1
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$Header'.'|']", path))
         else:
-            rep is None or rep.append(("no model matched [.'$Header'.'|']", path))
+            rep is None or rep.append(("unexpected object [.'$Header'.'|']", path))
     else:
+        res = False
         rep is None or rep.append(("unexpected type [.'$Header'.'|']", path))
     return res
 
 # check $Tag (.'$Tag')
-def json_model_29(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Tag'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Tag']", path))
@@ -2719,15 +4375,15 @@ def json_model_29(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_56: Path = (path + [ prop ]) if path is not None else None
+        lpath_76: Path = (path + [ prop ]) if path is not None else None
         if prop == "name":
             # handle must name property
             must_count += 1
             # .'$Tag'.name
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Tag'.name]", lpath_56 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Tag'.name]", lpath_56 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Tag'.name]", lpath_76 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Tag'.name]", lpath_76 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -2735,17 +4391,17 @@ def json_model_29(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Tag'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Tag'.description]", lpath_56 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Tag'.description]", lpath_56 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Tag'.description]", lpath_76 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Tag'.description]", lpath_76 if path is not None else None))
                 return False
             continue
         elif prop == "externalDocs":
             # handle may externalDocs property
             # .'$Tag'.externalDocs
-            res = json_model_12(pval, lpath_56 if path is not None else None, rep)
+            res = json_model_14(pval, lpath_76 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$ExternalDocumentation\" [.'$Tag'.externalDocs]", lpath_56 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Tag'.externalDocs]", lpath_56 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$ExternalDocumentation\" [.'$Tag'.externalDocs]", lpath_76 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Tag'.externalDocs]", lpath_76 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -2753,7 +4409,7 @@ def json_model_29(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Tag'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Tag']", lpath_56 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Tag']", lpath_76 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -2763,7 +4419,7 @@ def json_model_29(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $Reference (.'$Reference')
-def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_31(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Reference'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Reference']", path))
@@ -2771,15 +4427,15 @@ def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_57: Path = (path + [ prop ]) if path is not None else None
+        lpath_77: Path = (path + [ prop ]) if path is not None else None
         if prop == "$ref":
             # handle must $ref property
             must_count += 1
             # .'$Reference'.'$ref'
-            res = isinstance(pval, str)
+            res = isinstance(pval, str) and jm_is_url_rel(pval, lpath_77 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Reference'.'$ref']", lpath_57 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Reference'.'$ref']", lpath_57 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$Reference'.'$ref']", lpath_77 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Reference'.'$ref']", lpath_77 if path is not None else None))
                 return False
             continue
         if prop == "summary":
@@ -2787,8 +4443,8 @@ def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Reference'.summary
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Reference'.summary]", lpath_57 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Reference'.summary]", lpath_57 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Reference'.summary]", lpath_77 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Reference'.summary]", lpath_77 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -2796,11 +4452,11 @@ def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Reference'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Reference'.description]", lpath_57 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Reference'.description]", lpath_57 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Reference'.description]", lpath_77 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Reference'.description]", lpath_77 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$Reference']", lpath_57 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.'$Reference']", lpath_77 if path is not None else None))
         return False
     if must_count != 1:
         if rep is not None:
@@ -2810,16 +4466,16 @@ def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $schema (.'$schema')
-def json_model_45(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_48(val: Jsonable, path: Path, rep: Report) -> bool:
     # JSON Model for JSON Schema 2020-12 [JSON_MODEL_LOOSE_NUMBER]
     # .'$schema'
     # .'$schema'.'@'
-    res: bool = json_model_60(val, path, rep)
+    res: bool = json_model_63(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema'.'@']", path))
     return res
 
-# check json_model_32_map_$comment (.'$Schema'.'$comment')
+# check json_model_33_map_$comment (.'$Schema'.'$comment')
 def _jm_f_15(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.'$comment'
     res: bool = isinstance(val, str)
@@ -2827,7 +4483,7 @@ def _jm_f_15(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.'$comment']", path))
     return res
 
-# check json_model_32_map_$defs (.'$Schema'.'$defs')
+# check json_model_33_map_$defs (.'$Schema'.'$defs')
 def _jm_f_16(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.'$defs'
     if not isinstance(val, dict):
@@ -2835,16 +4491,16 @@ def _jm_f_16(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_59: Path = (path + [ prop ]) if path is not None else None
+        lpath_79: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Schema'.'$defs'.''
-        res = json_model_60(pval, lpath_59 if path is not None else None, rep)
+        res = json_model_63(pval, lpath_79 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.'$defs'.'']", lpath_59 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.'$defs'.'']", lpath_79 if path is not None else None))
             return False
     return True
 
-# check json_model_32_map_$schema (.'$Schema'.'$schema')
+# check json_model_33_map_$schema (.'$Schema'.'$schema')
 def _jm_f_17(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.'$schema'
     res: bool = isinstance(val, str) and (val == "https://json-schema.org/draft/2020-12/schema")
@@ -2852,7 +4508,7 @@ def _jm_f_17(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"_https://json-schema.org/draft/2020-12/schema\" [.'$Schema'.'$schema']", path))
     return res
 
-# check json_model_32_map_$vocabulary (.'$Schema'.'$vocabulary')
+# check json_model_33_map_$vocabulary (.'$Schema'.'$vocabulary')
 def _jm_f_18(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.'$vocabulary'
     if not isinstance(val, dict):
@@ -2860,25 +4516,25 @@ def _jm_f_18(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_60: Path = (path + [ prop ]) if path is not None else None
-        if is_valid_url(prop, lpath_60 if path is not None else None, rep):
+        lpath_80: Path = (path + [ prop ]) if path is not None else None
+        if is_valid_url(prop, lpath_80 if path is not None else None, rep):
             # handle 1 key props
             # .'$Schema'.'$vocabulary'.'$URI'
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$Schema'.'$vocabulary'.'$URI']", lpath_60 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$Schema'.'$vocabulary'.'$URI']", lpath_80 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.'$Schema'.'$vocabulary']", lpath_60 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Schema'.'$vocabulary']", lpath_80 if path is not None else None))
             return False
     return True
 
-# check json_model_32_map_const (.'$Schema'.const)
+# check json_model_33_map_const (.'$Schema'.const)
 def _jm_f_19(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.const
     return True
 
-# check json_model_32_map_contentEncoding (.'$Schema'.contentEncoding)
+# check json_model_33_map_contentEncoding (.'$Schema'.contentEncoding)
 def _jm_f_20(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.contentEncoding
     res: bool = isinstance(val, str)
@@ -2886,7 +4542,7 @@ def _jm_f_20(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.contentEncoding]", path))
     return res
 
-# check json_model_32_map_contentMediaType (.'$Schema'.contentMediaType)
+# check json_model_33_map_contentMediaType (.'$Schema'.contentMediaType)
 def _jm_f_21(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.contentMediaType
     res: bool = isinstance(val, str)
@@ -2894,12 +4550,12 @@ def _jm_f_21(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.contentMediaType]", path))
     return res
 
-# check json_model_32_map_default (.'$Schema'.default)
+# check json_model_33_map_default (.'$Schema'.default)
 def _jm_f_22(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.default
     return True
 
-# check json_model_32_map_dependentRequired (.'$Schema'.dependentRequired)
+# check json_model_33_map_dependentRequired (.'$Schema'.dependentRequired)
 def _jm_f_23(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.dependentRequired
     if not isinstance(val, dict):
@@ -2907,16 +4563,16 @@ def _jm_f_23(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_61: Path = (path + [ prop ]) if path is not None else None
+        lpath_81: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Schema'.dependentRequired.''
-        res = json_model_54(pval, lpath_61 if path is not None else None, rep)
+        res = json_model_57(pval, lpath_81 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$schema#stringArray\" [.'$Schema'.dependentRequired.'']", lpath_61 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$schema#stringArray\" [.'$Schema'.dependentRequired.'']", lpath_81 if path is not None else None))
             return False
     return True
 
-# check json_model_32_map_dependentSchemas (.'$Schema'.dependentSchemas)
+# check json_model_33_map_dependentSchemas (.'$Schema'.dependentSchemas)
 def _jm_f_24(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.dependentSchemas
     if not isinstance(val, dict):
@@ -2924,16 +4580,16 @@ def _jm_f_24(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_62: Path = (path + [ prop ]) if path is not None else None
+        lpath_82: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Schema'.dependentSchemas.''
-        res = json_model_60(pval, lpath_62 if path is not None else None, rep)
+        res = json_model_63(pval, lpath_82 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.dependentSchemas.'']", lpath_62 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.dependentSchemas.'']", lpath_82 if path is not None else None))
             return False
     return True
 
-# check json_model_32_map_deprecated (.'$Schema'.deprecated)
+# check json_model_33_map_deprecated (.'$Schema'.deprecated)
 def _jm_f_25(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.deprecated
     res: bool = isinstance(val, bool)
@@ -2941,7 +4597,7 @@ def _jm_f_25(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a bool [.'$Schema'.deprecated]", path))
     return res
 
-# check json_model_32_map_description (.'$Schema'.description)
+# check json_model_33_map_description (.'$Schema'.description)
 def _jm_f_26(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.description
     res: bool = isinstance(val, str)
@@ -2949,7 +4605,7 @@ def _jm_f_26(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.description]", path))
     return res
 
-# check json_model_32_map_enum (.'$Schema'.enum)
+# check json_model_33_map_enum (.'$Schema'.enum)
 def _jm_f_27(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.enum
     res: bool = isinstance(val, list)
@@ -2957,12 +4613,12 @@ def _jm_f_27(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$Schema'.enum]", path))
     return res
 
-# check json_model_32_map_example (.'$Schema'.example)
+# check json_model_33_map_example (.'$Schema'.example)
 def _jm_f_28(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.example
     return True
 
-# check json_model_32_map_examples (.'$Schema'.examples)
+# check json_model_33_map_examples (.'$Schema'.examples)
 def _jm_f_29(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.examples
     res: bool = isinstance(val, list)
@@ -2970,7 +4626,7 @@ def _jm_f_29(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$Schema'.examples]", path))
     return res
 
-# check json_model_32_map_exclusiveMaximum (.'$Schema'.exclusiveMaximum)
+# check json_model_33_map_exclusiveMaximum (.'$Schema'.exclusiveMaximum)
 def _jm_f_30(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.exclusiveMaximum
     res: bool = isinstance(val, float)
@@ -2978,7 +4634,7 @@ def _jm_f_30(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 strict float [.'$Schema'.exclusiveMaximum]", path))
     return res
 
-# check json_model_32_map_exclusiveMinimum (.'$Schema'.exclusiveMinimum)
+# check json_model_33_map_exclusiveMinimum (.'$Schema'.exclusiveMinimum)
 def _jm_f_31(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.exclusiveMinimum
     res: bool = isinstance(val, float)
@@ -2986,7 +4642,7 @@ def _jm_f_31(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 strict float [.'$Schema'.exclusiveMinimum]", path))
     return res
 
-# check json_model_32_map_format (.'$Schema'.format)
+# check json_model_33_map_format (.'$Schema'.format)
 def _jm_f_32(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.format
     res: bool = isinstance(val, str)
@@ -2994,7 +4650,7 @@ def _jm_f_32(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.format]", path))
     return res
 
-# check json_model_32_map_maximum (.'$Schema'.maximum)
+# check json_model_33_map_maximum (.'$Schema'.maximum)
 def _jm_f_33(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.maximum
     res: bool = isinstance(val, float)
@@ -3002,7 +4658,7 @@ def _jm_f_33(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 strict float [.'$Schema'.maximum]", path))
     return res
 
-# check json_model_32_map_minimum (.'$Schema'.minimum)
+# check json_model_33_map_minimum (.'$Schema'.minimum)
 def _jm_f_34(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.minimum
     res: bool = isinstance(val, float)
@@ -3010,7 +4666,7 @@ def _jm_f_34(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 strict float [.'$Schema'.minimum]", path))
     return res
 
-# check json_model_32_map_multipleOf (.'$Schema'.multipleOf)
+# check json_model_33_map_multipleOf (.'$Schema'.multipleOf)
 def _jm_f_35(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.multipleOf
     res: bool = isinstance(val, float) and val > 0.0
@@ -3018,7 +4674,7 @@ def _jm_f_35(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a 1.0 strict float [.'$Schema'.multipleOf]", path))
     return res
 
-# check json_model_32_map_pattern (.'$Schema'.pattern)
+# check json_model_33_map_pattern (.'$Schema'.pattern)
 def _jm_f_36(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.pattern
     res: bool = is_valid_regex(val, path, rep)
@@ -3026,7 +4682,7 @@ def _jm_f_36(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"$REGEX\" [.'$Schema'.pattern]", path))
     return res
 
-# check json_model_32_map_patternProperties (.'$Schema'.patternProperties)
+# check json_model_33_map_patternProperties (.'$Schema'.patternProperties)
 def _jm_f_37(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.patternProperties
     if not isinstance(val, dict):
@@ -3034,20 +4690,20 @@ def _jm_f_37(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_63: Path = (path + [ prop ]) if path is not None else None
-        if is_valid_regex(prop, lpath_63 if path is not None else None, rep):
+        lpath_83: Path = (path + [ prop ]) if path is not None else None
+        if is_valid_regex(prop, lpath_83 if path is not None else None, rep):
             # handle 1 key props
             # .'$Schema'.patternProperties.'$REGEX'
-            res = json_model_60(pval, lpath_63 if path is not None else None, rep)
+            res = json_model_63(pval, lpath_83 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.patternProperties.'$REGEX']", lpath_63 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.patternProperties.'$REGEX']", lpath_83 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.'$Schema'.patternProperties]", lpath_63 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Schema'.patternProperties]", lpath_83 if path is not None else None))
             return False
     return True
 
-# check json_model_32_map_properties (.'$Schema'.properties)
+# check json_model_33_map_properties (.'$Schema'.properties)
 def _jm_f_38(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.properties
     if not isinstance(val, dict):
@@ -3055,16 +4711,16 @@ def _jm_f_38(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_64: Path = (path + [ prop ]) if path is not None else None
+        lpath_84: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Schema'.properties.''
-        res = json_model_60(pval, lpath_64 if path is not None else None, rep)
+        res = json_model_63(pval, lpath_84 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.properties.'']", lpath_64 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$schema#Schema\" [.'$Schema'.properties.'']", lpath_84 if path is not None else None))
             return False
     return True
 
-# check json_model_32_map_readOnly (.'$Schema'.readOnly)
+# check json_model_33_map_readOnly (.'$Schema'.readOnly)
 def _jm_f_39(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.readOnly
     res: bool = isinstance(val, bool)
@@ -3072,7 +4728,7 @@ def _jm_f_39(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a bool [.'$Schema'.readOnly]", path))
     return res
 
-# check json_model_32_map_title (.'$Schema'.title)
+# check json_model_33_map_title (.'$Schema'.title)
 def _jm_f_40(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.title
     res: bool = isinstance(val, str)
@@ -3080,15 +4736,15 @@ def _jm_f_40(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.title]", path))
     return res
 
-# check json_model_32_map_type (.'$Schema'.type)
+# check json_model_33_map_type (.'$Schema'.type)
 def _jm_f_41(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.type
     # .'$Schema'.type.'|'.0
-    res: bool = json_model_52(val, path, rep)
+    res: bool = json_model_55(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"$schema#simpleTypes\" [.'$Schema'.type.'|'.0]", path))
         # .'$Schema'.type.'|'.1
-        res = json_model_53(val, path, rep)
+        res = json_model_56(val, path, rep)
         if not res:
             rep is None or rep.append(("unexpected value for model \"$schema#simpleTypesArray\" [.'$Schema'.type.'|'.1]", path))
     if res:
@@ -3097,7 +4753,7 @@ def _jm_f_41(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("no model matched [.'$Schema'.type.'|']", path))
     return res
 
-# check json_model_32_map_uniqueItems (.'$Schema'.uniqueItems)
+# check json_model_33_map_uniqueItems (.'$Schema'.uniqueItems)
 def _jm_f_42(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.uniqueItems
     res: bool = isinstance(val, bool)
@@ -3105,7 +4761,7 @@ def _jm_f_42(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a bool [.'$Schema'.uniqueItems]", path))
     return res
 
-# check json_model_32_map_writeOnly (.'$Schema'.writeOnly)
+# check json_model_33_map_writeOnly (.'$Schema'.writeOnly)
 def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'.writeOnly
     res: bool = isinstance(val, bool)
@@ -3115,42 +4771,42 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # check $Schema (.'$Schema')
-def json_model_32(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Schema'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Schema']", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_58: Path = (path + [ prop ]) if path is not None else None
-        if pfun := json_model_32_map.get(prop):
+        lpath_78: Path = (path + [ prop ]) if path is not None else None
+        if pfun := json_model_33_map.get(prop):
             # handle 61 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_58 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.'$Schema']", lpath_58 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_78 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.'$Schema']", lpath_78 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$Schema']", lpath_58 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.'$Schema']", lpath_78 if path is not None else None))
         return False
     return True
 
 # object .'$Discriminator'.mapping
-def _jm_obj_34(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_57(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Discriminator'.mapping]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_66: Path = (path + [ prop ]) if path is not None else None
+        lpath_86: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$Discriminator'.mapping.''
         res = isinstance(pval, str)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"\" [.'$Discriminator'.mapping.'']", lpath_66 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"\" [.'$Discriminator'.mapping.'']", lpath_86 if path is not None else None))
             return False
     return True
 
 # check $Discriminator (.'$Discriminator')
-def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_34(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$Discriminator'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$Discriminator']", path))
@@ -3158,24 +4814,24 @@ def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_65: Path = (path + [ prop ]) if path is not None else None
+        lpath_85: Path = (path + [ prop ]) if path is not None else None
         if prop == "propertyName":
             # handle must propertyName property
             must_count += 1
             # .'$Discriminator'.propertyName
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$Discriminator'.propertyName]", lpath_65 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$Discriminator'.propertyName]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Discriminator'.propertyName]", lpath_85 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Discriminator'.propertyName]", lpath_85 if path is not None else None))
                 return False
             continue
         if prop == "mapping":
             # handle may mapping property
             # .'$Discriminator'.mapping
-            res = _jm_obj_34(pval, lpath_65 if path is not None else None, rep)
+            res = _jm_obj_57(pval, lpath_85 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$Discriminator'.mapping]", lpath_65 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$Discriminator'.mapping]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$Discriminator'.mapping]", lpath_85 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Discriminator'.mapping]", lpath_85 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3183,7 +4839,7 @@ def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$Discriminator'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$Discriminator']", lpath_65 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$Discriminator']", lpath_85 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -3193,21 +4849,21 @@ def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $xml (.'$xml')
-def json_model_34(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_35(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$xml'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$xml']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_67: Path = (path + [ prop ]) if path is not None else None
+        lpath_87: Path = (path + [ prop ]) if path is not None else None
         if prop == "name":
             # handle may name property
             # .'$xml'.name
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$xml'.name]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$xml'.name]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$xml'.name]", lpath_87 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$xml'.name]", lpath_87 if path is not None else None))
                 return False
             continue
         elif prop == "namespace":
@@ -3215,8 +4871,8 @@ def json_model_34(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$xml'.namespace
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$xml'.namespace]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$xml'.namespace]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$xml'.namespace]", lpath_87 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$xml'.namespace]", lpath_87 if path is not None else None))
                 return False
             continue
         elif prop == "prefix":
@@ -3224,8 +4880,8 @@ def json_model_34(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$xml'.prefix
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$xml'.prefix]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$xml'.prefix]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$xml'.prefix]", lpath_87 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$xml'.prefix]", lpath_87 if path is not None else None))
                 return False
             continue
         elif prop == "attribute":
@@ -3233,8 +4889,8 @@ def json_model_34(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$xml'.attribute
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$xml'.attribute]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$xml'.attribute]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$xml'.attribute]", lpath_87 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$xml'.attribute]", lpath_87 if path is not None else None))
                 return False
             continue
         elif prop == "wrapped":
@@ -3242,8 +4898,8 @@ def json_model_34(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$xml'.wrapped
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$xml'.wrapped]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$xml'.wrapped]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$xml'.wrapped]", lpath_87 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$xml'.wrapped]", lpath_87 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3251,13 +4907,13 @@ def json_model_34(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$xml'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$xml']", lpath_67 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$xml']", lpath_87 if path is not None else None))
             return False
     return True
 
 
 # check $SS-apikey (.'$SS-apikey')
-def json_model_35(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_36(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$SS-apikey'
     # check close must only props
     if not isinstance(val, dict):
@@ -3293,7 +4949,7 @@ def json_model_35(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     lpath = (path + [ "in" ]) if path is not None else None
     # .'$SS-apikey'.in
-    res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_4
+    res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_7
     if not res:
         rep is None or rep.append(("value not in enum [.'$SS-apikey'.in.'|']", lpath if path is not None else None))
         rep is None or rep.append(("unexpected value for mandatory prop <in> [.'$SS-apikey']", lpath if path is not None else None))
@@ -3301,7 +4957,7 @@ def json_model_35(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $SS-http (.'$SS-http')
-def json_model_36(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_37(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$SS-http'
     # check close must only props
     if not isinstance(val, dict):
@@ -3334,9 +4990,33 @@ def json_model_36(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     return True
 
+# check $SS-mtls (.'$SS-mtls')
+def json_model_38(val: Jsonable, path: Path, rep: Report) -> bool:
+    # .'$SS-mtls'
+    # check close must only props
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$SS-mtls']", path))
+        return False
+    if len(val) != 1:
+        rep is None or rep.append(("bad property count [.'$SS-mtls']", path))
+        return False
+    lpath: Path
+    pval: Jsonable
+    if not ((pval := val.get("type", UNDEFINED)) != UNDEFINED):
+        rep is None or rep.append(("missing mandatory prop <type> [.'$SS-mtls']", path))
+        return False
+    lpath = (path + [ "type" ]) if path is not None else None
+    # .'$SS-mtls'.type
+    res: bool = isinstance(pval, str) and pval == "mutualTLS"
+    if not res:
+        rep is None or rep.append(("unexpected value for model \"_mutualTLS\" [.'$SS-mtls'.type]", lpath if path is not None else None))
+        rep is None or rep.append(("unexpected value for mandatory prop <type> [.'$SS-mtls']", lpath if path is not None else None))
+        return False
+    return True
+
 
 # check $SS-http-bearer (.'$SS-http-bearer')
-def json_model_37(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_39(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$SS-http-bearer'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SS-http-bearer']", path))
@@ -3344,15 +5024,15 @@ def json_model_37(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_68: Path = (path + [ prop ]) if path is not None else None
+        lpath_88: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$SS-http-bearer'.type
             res = isinstance(pval, str) and pval == "http"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_http\" [.'$SS-http-bearer'.type]", lpath_68 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SS-http-bearer'.type]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_http\" [.'$SS-http-bearer'.type]", lpath_88 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SS-http-bearer'.type]", lpath_88 if path is not None else None))
                 return False
             continue
         elif prop == "scheme":
@@ -3360,10 +5040,10 @@ def json_model_37(val: Jsonable, path: Path, rep: Report) -> bool:
             must_count += 1
             # .'$SS-http-bearer'.scheme
             # "/bearer/i"
-            res = isinstance(pval, str) and _jm_re_3(pval, lpath_68 if path is not None else None, rep)
+            res = isinstance(pval, str) and _jm_re_4(pval, lpath_88 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"/bearer/i\" [.'$SS-http-bearer'.scheme]", lpath_68 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SS-http-bearer'.scheme]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"/bearer/i\" [.'$SS-http-bearer'.scheme]", lpath_88 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SS-http-bearer'.scheme]", lpath_88 if path is not None else None))
                 return False
             continue
         if prop == "bearerFormat":
@@ -3371,11 +5051,11 @@ def json_model_37(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SS-http-bearer'.bearerFormat
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SS-http-bearer'.bearerFormat]", lpath_68 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SS-http-bearer'.bearerFormat]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SS-http-bearer'.bearerFormat]", lpath_88 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SS-http-bearer'.bearerFormat]", lpath_88 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$SS-http-bearer']", lpath_68 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.'$SS-http-bearer']", lpath_88 if path is not None else None))
         return False
     if must_count != 2:
         if rep is not None:
@@ -3387,7 +5067,7 @@ def json_model_37(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $SS-oauth2 (.'$SS-oauth2')
-def json_model_38(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_40(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$SS-oauth2'
     # check close must only props
     if not isinstance(val, dict):
@@ -3413,7 +5093,7 @@ def json_model_38(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     lpath = (path + [ "flows" ]) if path is not None else None
     # .'$SS-oauth2'.flows
-    res = json_model_41(pval, lpath if path is not None else None, rep)
+    res = json_model_46(pval, lpath if path is not None else None, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"$OAuthFlows\" [.'$SS-oauth2'.flows]", lpath if path is not None else None))
         rep is None or rep.append(("unexpected value for mandatory prop <flows> [.'$SS-oauth2']", lpath if path is not None else None))
@@ -3421,7 +5101,7 @@ def json_model_38(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $SS-oic (.'$SS-oic')
-def json_model_39(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_41(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$SS-oic'
     # check close must only props
     if not isinstance(val, dict):
@@ -3456,22 +5136,22 @@ def json_model_39(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # object .'$SecurityScheme'.'|'.0
-def _jm_obj_35(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_58(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SecurityScheme'.'|'.0]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_69: Path = (path + [ prop ]) if path is not None else None
+        lpath_89: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$SecurityScheme'.'|'.0.type
             res = isinstance(pval, str) and pval == "apiKey"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_apiKey\" [.'$SecurityScheme'.'|'.0.type]", lpath_69 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.0.type]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_apiKey\" [.'$SecurityScheme'.'|'.0.type]", lpath_89 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.0.type]", lpath_89 if path is not None else None))
                 return False
             continue
         elif prop == "name":
@@ -3480,18 +5160,18 @@ def _jm_obj_35(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.0.name
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.name]", lpath_69 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.0.name]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.name]", lpath_89 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.0.name]", lpath_89 if path is not None else None))
                 return False
             continue
         elif prop == "in":
             # handle must in property
             must_count += 1
             # .'$SecurityScheme'.'|'.0.in
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_5
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_8
             if not res:
-                rep is None or rep.append(("value not in enum [.'$SecurityScheme'.'|'.0.in.'|']", lpath_69 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.0.in]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.'$SecurityScheme'.'|'.0.in.'|']", lpath_89 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.0.in]", lpath_89 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -3499,12 +5179,17 @@ def _jm_obj_35(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.0.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.description]", lpath_69 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.0.description]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.description]", lpath_89 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.0.description]", lpath_89 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.0]", lpath_69 if path is not None else None))
-        return False
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$SecurityScheme'.'|'.0.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.0]", lpath_89 if path is not None else None))
+            return False
     if must_count != 3:
         if rep is not None:
             if not "in" in val:
@@ -3517,22 +5202,22 @@ def _jm_obj_35(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$SecurityScheme'.'|'.1
-def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_59(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SecurityScheme'.'|'.1]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_70: Path = (path + [ prop ]) if path is not None else None
+        lpath_90: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$SecurityScheme'.'|'.1.type
             res = isinstance(pval, str) and pval == "http"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.1.type]", lpath_70 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.1.type]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.1.type]", lpath_90 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.1.type]", lpath_90 if path is not None else None))
                 return False
             continue
         elif prop == "scheme":
@@ -3540,10 +5225,10 @@ def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
             must_count += 1
             # .'$SecurityScheme'.'|'.1.scheme
             # "/bearer/i"
-            res = isinstance(pval, str) and _jm_re_3(pval, lpath_70 if path is not None else None, rep)
+            res = isinstance(pval, str) and _jm_re_4(pval, lpath_90 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"/bearer/i\" [.'$SecurityScheme'.'|'.1.scheme]", lpath_70 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.1.scheme]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"/bearer/i\" [.'$SecurityScheme'.'|'.1.scheme]", lpath_90 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.1.scheme]", lpath_90 if path is not None else None))
                 return False
             continue
         if prop == "bearerFormat":
@@ -3551,8 +5236,8 @@ def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.1.bearerFormat
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.bearerFormat]", lpath_70 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.1.bearerFormat]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.bearerFormat]", lpath_90 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.1.bearerFormat]", lpath_90 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -3560,12 +5245,17 @@ def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.1.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.description]", lpath_70 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.1.description]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.description]", lpath_90 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.1.description]", lpath_90 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.1]", lpath_70 if path is not None else None))
-        return False
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$SecurityScheme'.'|'.1.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.1]", lpath_90 if path is not None else None))
+            return False
     if must_count != 2:
         if rep is not None:
             if not "scheme" in val:
@@ -3576,22 +5266,22 @@ def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$SecurityScheme'.'|'.2
-def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_60(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SecurityScheme'.'|'.2]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_71: Path = (path + [ prop ]) if path is not None else None
+        lpath_91: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$SecurityScheme'.'|'.2.type
             res = isinstance(pval, str) and pval == "http"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.2.type]", lpath_71 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.2.type]", lpath_71 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.2.type]", lpath_91 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.2.type]", lpath_91 if path is not None else None))
                 return False
             continue
         elif prop == "scheme":
@@ -3600,8 +5290,8 @@ def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.2.scheme
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.scheme]", lpath_71 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.2.scheme]", lpath_71 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.scheme]", lpath_91 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.2.scheme]", lpath_91 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -3609,12 +5299,17 @@ def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.2.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.description]", lpath_71 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.2.description]", lpath_71 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.description]", lpath_91 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.2.description]", lpath_91 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.2]", lpath_71 if path is not None else None))
-        return False
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$SecurityScheme'.'|'.2.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.2]", lpath_91 if path is not None else None))
+            return False
     if must_count != 2:
         if rep is not None:
             if not "scheme" in val:
@@ -3625,32 +5320,22 @@ def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$SecurityScheme'.'|'.3
-def _jm_obj_38(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_61(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SecurityScheme'.'|'.3]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_72: Path = (path + [ prop ]) if path is not None else None
+        lpath_92: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$SecurityScheme'.'|'.3.type
-            res = isinstance(pval, str) and pval == "oauth2"
+            res = isinstance(pval, str) and pval == "mutualTLS"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_oauth2\" [.'$SecurityScheme'.'|'.3.type]", lpath_72 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.3.type]", lpath_72 if path is not None else None))
-                return False
-            continue
-        elif prop == "flows":
-            # handle must flows property
-            must_count += 1
-            # .'$SecurityScheme'.'|'.3.flows
-            res = json_model_41(pval, lpath_72 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$OAuthFlows\" [.'$SecurityScheme'.'|'.3.flows]", lpath_72 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.3.flows]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_mutualTLS\" [.'$SecurityScheme'.'|'.3.type]", lpath_92 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.3.type]", lpath_92 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -3658,48 +5343,51 @@ def _jm_obj_38(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.3.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.3.description]", lpath_72 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.3.description]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.3.description]", lpath_92 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.3.description]", lpath_92 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.3]", lpath_72 if path is not None else None))
-        return False
-    if must_count != 2:
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$SecurityScheme'.'|'.3.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.3]", lpath_92 if path is not None else None))
+            return False
+    if must_count != 1:
         if rep is not None:
-            if not "flows" in val:
-                rep is None or rep.append(("missing mandatory prop <flows> [.'$SecurityScheme'.'|'.3]", path))
             if not "type" in val:
                 rep is None or rep.append(("missing mandatory prop <type> [.'$SecurityScheme'.'|'.3]", path))
         return False
     return True
 
 # object .'$SecurityScheme'.'|'.4
-def _jm_obj_39(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_62(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SecurityScheme'.'|'.4]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_73: Path = (path + [ prop ]) if path is not None else None
+        lpath_93: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$SecurityScheme'.'|'.4.type
-            res = isinstance(pval, str) and pval == "openIdConnect"
+            res = isinstance(pval, str) and pval == "oauth2"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_openIdConnect\" [.'$SecurityScheme'.'|'.4.type]", lpath_73 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.4.type]", lpath_73 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_oauth2\" [.'$SecurityScheme'.'|'.4.type]", lpath_93 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.4.type]", lpath_93 if path is not None else None))
                 return False
             continue
-        elif prop == "openIdConnectUrl":
-            # handle must openIdConnectUrl property
+        elif prop == "flows":
+            # handle must flows property
             must_count += 1
-            # .'$SecurityScheme'.'|'.4.openIdConnectUrl
-            res = is_valid_url(pval, lpath_73 if path is not None else None, rep)
+            # .'$SecurityScheme'.'|'.4.flows
+            res = json_model_46(pval, lpath_93 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$SecurityScheme'.'|'.4.openIdConnectUrl]", lpath_73 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.4.openIdConnectUrl]", lpath_73 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$OAuthFlows\" [.'$SecurityScheme'.'|'.4.flows]", lpath_93 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.4.flows]", lpath_93 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -3707,36 +5395,62 @@ def _jm_obj_39(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.4.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.4.description]", lpath_73 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.4.description]", lpath_73 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.4.description]", lpath_93 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.4.description]", lpath_93 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.4]", lpath_73 if path is not None else None))
-        return False
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$SecurityScheme'.'|'.4.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.4]", lpath_93 if path is not None else None))
+            return False
     if must_count != 2:
         if rep is not None:
-            if not "openIdConnectUrl" in val:
-                rep is None or rep.append(("missing mandatory prop <openIdConnectUrl> [.'$SecurityScheme'.'|'.4]", path))
+            if not "flows" in val:
+                rep is None or rep.append(("missing mandatory prop <flows> [.'$SecurityScheme'.'|'.4]", path))
             if not "type" in val:
                 rep is None or rep.append(("missing mandatory prop <type> [.'$SecurityScheme'.'|'.4]", path))
         return False
     return True
 
 # object .'$SecurityScheme'.'|'.5
-def _jm_obj_40(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_63(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SecurityScheme'.'|'.5]", path))
         return False
     res: bool
+    must_count: int = 0
     for prop, pval in val.items():
-        lpath_74: Path = (path + [ prop ]) if path is not None else None
+        lpath_94: Path = (path + [ prop ]) if path is not None else None
+        if prop == "type":
+            # handle must type property
+            must_count += 1
+            # .'$SecurityScheme'.'|'.5.type
+            res = isinstance(pval, str) and pval == "openIdConnect"
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"_openIdConnect\" [.'$SecurityScheme'.'|'.5.type]", lpath_94 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.5.type]", lpath_94 if path is not None else None))
+                return False
+            continue
+        elif prop == "openIdConnectUrl":
+            # handle must openIdConnectUrl property
+            must_count += 1
+            # .'$SecurityScheme'.'|'.5.openIdConnectUrl
+            res = is_valid_url(pval, lpath_94 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$SecurityScheme'.'|'.5.openIdConnectUrl]", lpath_94 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$SecurityScheme'.'|'.5.openIdConnectUrl]", lpath_94 if path is not None else None))
+                return False
+            continue
         if prop == "description":
             # handle may description property
             # .'$SecurityScheme'.'|'.5.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.5.description]", lpath_74 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.5.description]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityScheme'.'|'.5.description]", lpath_94 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$SecurityScheme'.'|'.5.description]", lpath_94 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3744,21 +5458,28 @@ def _jm_obj_40(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$SecurityScheme'.'|'.5.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.5]", lpath_74 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$SecurityScheme'.'|'.5]", lpath_94 if path is not None else None))
             return False
+    if must_count != 2:
+        if rep is not None:
+            if not "openIdConnectUrl" in val:
+                rep is None or rep.append(("missing mandatory prop <openIdConnectUrl> [.'$SecurityScheme'.'|'.5]", path))
+            if not "type" in val:
+                rep is None or rep.append(("missing mandatory prop <type> [.'$SecurityScheme'.'|'.5]", path))
+        return False
     return True
 
 
 # check $SecurityScheme (.'$SecurityScheme')
-def json_model_40(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_42(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$SecurityScheme'
     res: bool = isinstance(val, dict)
     if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("type", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            if fun_0 != UNDEFINED:
-                res = fun_0(val, path, rep)
+        tag_2: Jsonable
+        if (tag_2 := val.get("type", UNDEFINED)) != UNDEFINED:
+            fun_2: CheckFun = _jm_map_2.get(tag_2, UNDEFINED) if isinstance(tag_2, str) else UNDEFINED
+            if fun_2 != UNDEFINED:
+                res = fun_2(val, path, rep)
             else:
                 res = False
                 rep is None or rep.append(("tag <type> value not found [.'$SecurityScheme'.'|']", path))
@@ -3768,59 +5489,454 @@ def json_model_40(val: Jsonable, path: Path, rep: Report) -> bool:
     else:
         rep is None or rep.append(("value is not an object [.'$SecurityScheme'.'|']", path))
     if not res:
-        # .'$SecurityScheme'.'|'.5
-        res = _jm_obj_40(val, path, rep)
+        # .'$SecurityScheme'.'|'.2
+        res = _jm_obj_60(val, path, rep)
         if not res:
-            rep is None or rep.append(("unexpected element [.'$SecurityScheme'.'|'.5]", path))
-            # .'$SecurityScheme'.'|'.2
-            res = _jm_obj_37(val, path, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$SecurityScheme'.'|'.2]", path))
+            rep is None or rep.append(("unexpected element [.'$SecurityScheme'.'|'.2]", path))
     return res
 
+# object .'$commonOAuthFlow'.scopes
+def _jm_obj_64(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$commonOAuthFlow'.scopes]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_96: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$commonOAuthFlow'.scopes.''
+        res = isinstance(pval, str)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"\" [.'$commonOAuthFlow'.scopes.'']", lpath_96 if path is not None else None))
+            return False
+    return True
+
+# check $commonOAuthFlow (.'$commonOAuthFlow')
+def json_model_43(val: Jsonable, path: Path, rep: Report) -> bool:
+    # .'$commonOAuthFlow'
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$commonOAuthFlow']", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_95: Path = (path + [ prop ]) if path is not None else None
+        if prop == "scopes":
+            # handle must scopes property
+            must_count += 1
+            # .'$commonOAuthFlow'.scopes
+            res = _jm_obj_64(pval, lpath_95 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$commonOAuthFlow'.scopes]", lpath_95 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$commonOAuthFlow'.scopes]", lpath_95 if path is not None else None))
+                return False
+            continue
+        if prop == "refreshUrl":
+            # handle may refreshUrl property
+            # .'$commonOAuthFlow'.refreshUrl
+            res = is_valid_url(pval, lpath_95 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$commonOAuthFlow'.refreshUrl]", lpath_95 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$commonOAuthFlow'.refreshUrl]", lpath_95 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$commonOAuthFlow'.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$commonOAuthFlow']", lpath_95 if path is not None else None))
+            return False
+    if must_count != 1:
+        if rep is not None:
+            if not "scopes" in val:
+                rep is None or rep.append(("missing mandatory prop <scopes> [.'$commonOAuthFlow']", path))
+        return False
+    return True
+
+# check $oAuthAuth (.'$oAuthAuth')
+def json_model_44(val: Jsonable, path: Path, rep: Report) -> bool:
+    # .'$oAuthAuth'
+    # check close must only props
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$oAuthAuth']", path))
+        return False
+    if len(val) != 1:
+        rep is None or rep.append(("bad property count [.'$oAuthAuth']", path))
+        return False
+    lpath: Path
+    pval: Jsonable
+    if not ((pval := val.get("authorizationUrl", UNDEFINED)) != UNDEFINED):
+        rep is None or rep.append(("missing mandatory prop <authorizationUrl> [.'$oAuthAuth']", path))
+        return False
+    lpath = (path + [ "authorizationUrl" ]) if path is not None else None
+    # .'$oAuthAuth'.authorizationUrl
+    res: bool = is_valid_url(pval, lpath if path is not None else None, rep)
+    if not res:
+        rep is None or rep.append(("unexpected value for model \"$URL\" [.'$oAuthAuth'.authorizationUrl]", lpath if path is not None else None))
+        rep is None or rep.append(("unexpected value for mandatory prop <authorizationUrl> [.'$oAuthAuth']", lpath if path is not None else None))
+        return False
+    return True
+
+# check $oAuthTok (.'$oAuthTok')
+def json_model_45(val: Jsonable, path: Path, rep: Report) -> bool:
+    # .'$oAuthTok'
+    # check close must only props
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$oAuthTok']", path))
+        return False
+    if len(val) != 1:
+        rep is None or rep.append(("bad property count [.'$oAuthTok']", path))
+        return False
+    lpath: Path
+    pval: Jsonable
+    if not ((pval := val.get("tokenUrl", UNDEFINED)) != UNDEFINED):
+        rep is None or rep.append(("missing mandatory prop <tokenUrl> [.'$oAuthTok']", path))
+        return False
+    lpath = (path + [ "tokenUrl" ]) if path is not None else None
+    # .'$oAuthTok'.tokenUrl
+    res: bool = is_valid_url(pval, lpath if path is not None else None, rep)
+    if not res:
+        rep is None or rep.append(("unexpected value for model \"$URL\" [.'$oAuthTok'.tokenUrl]", lpath if path is not None else None))
+        rep is None or rep.append(("unexpected value for mandatory prop <tokenUrl> [.'$oAuthTok']", lpath if path is not None else None))
+        return False
+    return True
+
+# object .'$OAuthFlows'.implicit.scopes
+def _jm_obj_66(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.implicit.scopes]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_99: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$OAuthFlows'.implicit.scopes.''
+        res = isinstance(pval, str)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"\" [.'$OAuthFlows'.implicit.scopes.'']", lpath_99 if path is not None else None))
+            return False
+    return True
+
+# object .'$OAuthFlows'.implicit
+def _jm_obj_65(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.implicit]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_98: Path = (path + [ prop ]) if path is not None else None
+        if prop == "authorizationUrl":
+            # handle must authorizationUrl property
+            must_count += 1
+            # .'$OAuthFlows'.implicit.authorizationUrl
+            res = is_valid_url(pval, lpath_98 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.implicit.authorizationUrl]", lpath_98 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.implicit.authorizationUrl]", lpath_98 if path is not None else None))
+                return False
+            continue
+        elif prop == "scopes":
+            # handle must scopes property
+            must_count += 1
+            # .'$OAuthFlows'.implicit.scopes
+            res = _jm_obj_66(pval, lpath_98 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.implicit.scopes]", lpath_98 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.implicit.scopes]", lpath_98 if path is not None else None))
+                return False
+            continue
+        if prop == "refreshUrl":
+            # handle may refreshUrl property
+            # .'$OAuthFlows'.implicit.refreshUrl
+            res = is_valid_url(pval, lpath_98 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.implicit.refreshUrl]", lpath_98 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.implicit.refreshUrl]", lpath_98 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$OAuthFlows'.implicit.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$OAuthFlows'.implicit]", lpath_98 if path is not None else None))
+            return False
+    if must_count != 2:
+        if rep is not None:
+            if not ("authorizationUrl" in val):
+                rep is None or rep.append(("missing mandatory prop <authorizationUrl> [.'$OAuthFlows'.implicit]", path))
+            if not "scopes" in val:
+                rep is None or rep.append(("missing mandatory prop <scopes> [.'$OAuthFlows'.implicit]", path))
+        return False
+    return True
+
+# object .'$OAuthFlows'.password.scopes
+def _jm_obj_68(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.password.scopes]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_101: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$OAuthFlows'.password.scopes.''
+        res = isinstance(pval, str)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"\" [.'$OAuthFlows'.password.scopes.'']", lpath_101 if path is not None else None))
+            return False
+    return True
+
+# object .'$OAuthFlows'.password
+def _jm_obj_67(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.password]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_100: Path = (path + [ prop ]) if path is not None else None
+        if prop == "tokenUrl":
+            # handle must tokenUrl property
+            must_count += 1
+            # .'$OAuthFlows'.password.tokenUrl
+            res = is_valid_url(pval, lpath_100 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.password.tokenUrl]", lpath_100 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.password.tokenUrl]", lpath_100 if path is not None else None))
+                return False
+            continue
+        elif prop == "scopes":
+            # handle must scopes property
+            must_count += 1
+            # .'$OAuthFlows'.password.scopes
+            res = _jm_obj_68(pval, lpath_100 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.password.scopes]", lpath_100 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.password.scopes]", lpath_100 if path is not None else None))
+                return False
+            continue
+        if prop == "refreshUrl":
+            # handle may refreshUrl property
+            # .'$OAuthFlows'.password.refreshUrl
+            res = is_valid_url(pval, lpath_100 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.password.refreshUrl]", lpath_100 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.password.refreshUrl]", lpath_100 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$OAuthFlows'.password.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$OAuthFlows'.password]", lpath_100 if path is not None else None))
+            return False
+    if must_count != 2:
+        if rep is not None:
+            if not "scopes" in val:
+                rep is None or rep.append(("missing mandatory prop <scopes> [.'$OAuthFlows'.password]", path))
+            if not "tokenUrl" in val:
+                rep is None or rep.append(("missing mandatory prop <tokenUrl> [.'$OAuthFlows'.password]", path))
+        return False
+    return True
+
+# object .'$OAuthFlows'.clientCredentials.scopes
+def _jm_obj_70(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.clientCredentials.scopes]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_103: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$OAuthFlows'.clientCredentials.scopes.''
+        res = isinstance(pval, str)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"\" [.'$OAuthFlows'.clientCredentials.scopes.'']", lpath_103 if path is not None else None))
+            return False
+    return True
+
+# object .'$OAuthFlows'.clientCredentials
+def _jm_obj_69(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.clientCredentials]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_102: Path = (path + [ prop ]) if path is not None else None
+        if prop == "tokenUrl":
+            # handle must tokenUrl property
+            must_count += 1
+            # .'$OAuthFlows'.clientCredentials.tokenUrl
+            res = is_valid_url(pval, lpath_102 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.clientCredentials.tokenUrl]", lpath_102 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.clientCredentials.tokenUrl]", lpath_102 if path is not None else None))
+                return False
+            continue
+        elif prop == "scopes":
+            # handle must scopes property
+            must_count += 1
+            # .'$OAuthFlows'.clientCredentials.scopes
+            res = _jm_obj_70(pval, lpath_102 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.clientCredentials.scopes]", lpath_102 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.clientCredentials.scopes]", lpath_102 if path is not None else None))
+                return False
+            continue
+        if prop == "refreshUrl":
+            # handle may refreshUrl property
+            # .'$OAuthFlows'.clientCredentials.refreshUrl
+            res = is_valid_url(pval, lpath_102 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.clientCredentials.refreshUrl]", lpath_102 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.clientCredentials.refreshUrl]", lpath_102 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$OAuthFlows'.clientCredentials.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$OAuthFlows'.clientCredentials]", lpath_102 if path is not None else None))
+            return False
+    if must_count != 2:
+        if rep is not None:
+            if not "scopes" in val:
+                rep is None or rep.append(("missing mandatory prop <scopes> [.'$OAuthFlows'.clientCredentials]", path))
+            if not "tokenUrl" in val:
+                rep is None or rep.append(("missing mandatory prop <tokenUrl> [.'$OAuthFlows'.clientCredentials]", path))
+        return False
+    return True
+
+# object .'$OAuthFlows'.authorizationCode.scopes
+def _jm_obj_72(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.authorizationCode.scopes]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_105: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$OAuthFlows'.authorizationCode.scopes.''
+        res = isinstance(pval, str)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"\" [.'$OAuthFlows'.authorizationCode.scopes.'']", lpath_105 if path is not None else None))
+            return False
+    return True
+
+# object .'$OAuthFlows'.authorizationCode
+def _jm_obj_71(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$OAuthFlows'.authorizationCode]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_104: Path = (path + [ prop ]) if path is not None else None
+        if prop == "authorizationUrl":
+            # handle must authorizationUrl property
+            must_count += 1
+            # .'$OAuthFlows'.authorizationCode.authorizationUrl
+            res = is_valid_url(pval, lpath_104 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.authorizationUrl]", lpath_104 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.authorizationUrl]", lpath_104 if path is not None else None))
+                return False
+            continue
+        elif prop == "tokenUrl":
+            # handle must tokenUrl property
+            must_count += 1
+            # .'$OAuthFlows'.authorizationCode.tokenUrl
+            res = is_valid_url(pval, lpath_104 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.tokenUrl]", lpath_104 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.tokenUrl]", lpath_104 if path is not None else None))
+                return False
+            continue
+        elif prop == "scopes":
+            # handle must scopes property
+            must_count += 1
+            # .'$OAuthFlows'.authorizationCode.scopes
+            res = _jm_obj_72(pval, lpath_104 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.authorizationCode.scopes]", lpath_104 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.scopes]", lpath_104 if path is not None else None))
+                return False
+            continue
+        if prop == "refreshUrl":
+            # handle may refreshUrl property
+            # .'$OAuthFlows'.authorizationCode.refreshUrl
+            res = is_valid_url(pval, lpath_104 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.refreshUrl]", lpath_104 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.authorizationCode.refreshUrl]", lpath_104 if path is not None else None))
+                return False
+            continue
+        if prop.startswith("x-"):
+            # handle 1 re props
+            # .'$OAuthFlows'.authorizationCode.'/^x-/'
+            res = True
+        else:
+            rep is None or rep.append(("unexpected prop [.'$OAuthFlows'.authorizationCode]", lpath_104 if path is not None else None))
+            return False
+    if must_count != 3:
+        if rep is not None:
+            if not ("authorizationUrl" in val):
+                rep is None or rep.append(("missing mandatory prop <authorizationUrl> [.'$OAuthFlows'.authorizationCode]", path))
+            if not "scopes" in val:
+                rep is None or rep.append(("missing mandatory prop <scopes> [.'$OAuthFlows'.authorizationCode]", path))
+            if not "tokenUrl" in val:
+                rep is None or rep.append(("missing mandatory prop <tokenUrl> [.'$OAuthFlows'.authorizationCode]", path))
+        return False
+    return True
+
 # check $OAuthFlows (.'$OAuthFlows')
-def json_model_41(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_46(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$OAuthFlows'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$OAuthFlows']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_75: Path = (path + [ prop ]) if path is not None else None
+        lpath_97: Path = (path + [ prop ]) if path is not None else None
         if prop == "implicit":
             # handle may implicit property
             # .'$OAuthFlows'.implicit
-            res = json_model_42(pval, lpath_75 if path is not None else None, rep)
+            res = _jm_obj_65(pval, lpath_97 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$OAuthFlow\" [.'$OAuthFlows'.implicit]", lpath_75 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.implicit]", lpath_75 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.implicit]", lpath_97 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.implicit]", lpath_97 if path is not None else None))
                 return False
             continue
         elif prop == "password":
             # handle may password property
             # .'$OAuthFlows'.password
-            res = json_model_42(pval, lpath_75 if path is not None else None, rep)
+            res = _jm_obj_67(pval, lpath_97 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$OAuthFlow\" [.'$OAuthFlows'.password]", lpath_75 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.password]", lpath_75 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.password]", lpath_97 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.password]", lpath_97 if path is not None else None))
                 return False
             continue
         elif prop == "clientCredentials":
             # handle may clientCredentials property
             # .'$OAuthFlows'.clientCredentials
-            res = json_model_42(pval, lpath_75 if path is not None else None, rep)
+            res = _jm_obj_69(pval, lpath_97 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$OAuthFlow\" [.'$OAuthFlows'.clientCredentials]", lpath_75 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.clientCredentials]", lpath_75 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.clientCredentials]", lpath_97 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.clientCredentials]", lpath_97 if path is not None else None))
                 return False
             continue
         elif prop == "authorizationCode":
             # handle may authorizationCode property
             # .'$OAuthFlows'.authorizationCode
-            res = json_model_42(pval, lpath_75 if path is not None else None, rep)
+            res = _jm_obj_71(pval, lpath_97 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$OAuthFlow\" [.'$OAuthFlows'.authorizationCode]", lpath_75 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.authorizationCode]", lpath_75 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$OAuthFlows'.authorizationCode]", lpath_97 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlows'.authorizationCode]", lpath_97 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3828,141 +5944,45 @@ def json_model_41(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$OAuthFlows'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$OAuthFlows']", lpath_75 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$OAuthFlows']", lpath_97 if path is not None else None))
             return False
-    return True
-
-# object .'$OAuthFlow'.scopes
-def _jm_obj_41(val: Jsonable, path: Path, rep: Report) -> bool:
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$OAuthFlow'.scopes]", path))
-        return False
-    res: bool
-    for prop, pval in val.items():
-        lpath_77: Path = (path + [ prop ]) if path is not None else None
-        # handle other props
-        # .'$OAuthFlow'.scopes.''
-        res = isinstance(pval, str)
-        if not res:
-            rep is None or rep.append(("unexpected value for model \"\" [.'$OAuthFlow'.scopes.'']", lpath_77 if path is not None else None))
-            return False
-    return True
-
-# check $OAuthFlow (.'$OAuthFlow')
-def json_model_42(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$OAuthFlow'
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$OAuthFlow']", path))
-        return False
-    res: bool
-    must_count: int = 0
-    for prop, pval in val.items():
-        lpath_76: Path = (path + [ prop ]) if path is not None else None
-        if prop == "authorizationUrl":
-            # handle must authorizationUrl property
-            must_count += 1
-            # .'$OAuthFlow'.authorizationUrl
-            res = is_valid_url(pval, lpath_76 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlow'.authorizationUrl]", lpath_76 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlow'.authorizationUrl]", lpath_76 if path is not None else None))
-                return False
-            continue
-        elif prop == "tokenUrl":
-            # handle must tokenUrl property
-            must_count += 1
-            # .'$OAuthFlow'.tokenUrl
-            res = is_valid_url(pval, lpath_76 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlow'.tokenUrl]", lpath_76 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlow'.tokenUrl]", lpath_76 if path is not None else None))
-                return False
-            continue
-        elif prop == "scopes":
-            # handle must scopes property
-            must_count += 1
-            # .'$OAuthFlow'.scopes
-            res = _jm_obj_41(pval, lpath_76 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$OAuthFlow'.scopes]", lpath_76 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$OAuthFlow'.scopes]", lpath_76 if path is not None else None))
-                return False
-            continue
-        if prop == "refreshUrl":
-            # handle may refreshUrl property
-            # .'$OAuthFlow'.refreshUrl
-            res = is_valid_url(pval, lpath_76 if path is not None else None, rep)
-            if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$OAuthFlow'.refreshUrl]", lpath_76 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$OAuthFlow'.refreshUrl]", lpath_76 if path is not None else None))
-                return False
-            continue
-        if prop.startswith("x-"):
-            # handle 1 re props
-            # .'$OAuthFlow'.'/^x-/'
-            res = True
-        else:
-            rep is None or rep.append(("unexpected prop [.'$OAuthFlow']", lpath_76 if path is not None else None))
-            return False
-    if must_count != 3:
-        if rep is not None:
-            if not ("authorizationUrl" in val):
-                rep is None or rep.append(("missing mandatory prop <authorizationUrl> [.'$OAuthFlow']", path))
-            if not "scopes" in val:
-                rep is None or rep.append(("missing mandatory prop <scopes> [.'$OAuthFlow']", path))
-            if not "tokenUrl" in val:
-                rep is None or rep.append(("missing mandatory prop <tokenUrl> [.'$OAuthFlow']", path))
-        return False
     return True
 
 # check $SecurityRequirement (.'$SecurityRequirement')
-def json_model_43(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_47(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$SecurityRequirement'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$SecurityRequirement']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_78: Path = (path + [ prop ]) if path is not None else None
+        lpath_106: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$SecurityRequirement'.''
         res = isinstance(pval, list)
         if res:
             for arr_10_idx, arr_10_item in enumerate(pval):
-                arr_10_lpath: Path = ((lpath_78 if path is not None else None) + [ arr_10_idx ]) if (lpath_78 if path is not None else None) is not None else None
+                arr_10_lpath: Path = ((lpath_106 if path is not None else None) + [ arr_10_idx ]) if (lpath_106 if path is not None else None) is not None else None
                 # .'$SecurityRequirement'.''.0
                 res = isinstance(arr_10_item, str)
                 if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityRequirement'.''.0]", arr_10_lpath if (lpath_78 if path is not None else None) is not None else None))
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$SecurityRequirement'.''.0]", arr_10_lpath if (lpath_106 if path is not None else None) is not None else None))
                     break
         if not res:
-            rep is None or rep.append(("not array or unexpected array [.'$SecurityRequirement'.'']", lpath_78 if path is not None else None))
-            return False
-    return True
-
-# check $Extension (.'$Extension')
-def json_model_44(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$Extension'
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$Extension']", path))
-        return False
-    for prop, pval in val.items():
-        lpath_79: Path = (path + [ prop ]) if path is not None else None
-        if not prop.startswith("x-"):
-            rep is None or rep.append(("unexpected prop [.'$Extension']", lpath_79 if path is not None else None))
+            rep is None or rep.append(("not array or unexpected array [.'$SecurityRequirement'.'']", lpath_106 if path is not None else None))
             return False
     return True
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # .
-    res: bool = json_model_2(val, path, rep)
+    res: bool = json_model_4(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"$OpenAPI\" [.]", path))
     return res
 
 # check $schema#URI-REFERENCE (.'$schema#URI-REFERENCE')
-def json_model_46(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_49(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#URI-REFERENCE'
     res: bool = isinstance(val, str)
     if not res:
@@ -3971,15 +5991,15 @@ def json_model_46(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # check $schema#simpleTypes (.'$schema#simpleTypes')
-def json_model_52(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_55(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#simpleTypes'
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_6
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_9
     if not res:
         rep is None or rep.append(("value not in enum [.'$schema#simpleTypes'.'|']", path))
     return res
 
 # check $schema#simpleTypesArray (.'$schema#simpleTypesArray')
-def json_model_53(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_56(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#simpleTypesArray'
     # .'$schema#simpleTypesArray'.'@'
     res: bool = isinstance(val, list)
@@ -3987,13 +6007,13 @@ def json_model_53(val: Jsonable, path: Path, rep: Report) -> bool:
         for arr_11_idx, arr_11_item in enumerate(val):
             arr_11_lpath: Path = (path + [ arr_11_idx ]) if path is not None else None
             # .'$schema#simpleTypesArray'.'@'.0
-            res = json_model_52(arr_11_item, arr_11_lpath if path is not None else None, rep)
+            res = json_model_55(arr_11_item, arr_11_lpath if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$simpleTypes\" [.'$schema#simpleTypesArray'.'@'.0]", arr_11_lpath if path is not None else None))
                 break
     if res:
-        ival_0: int = len(val)
-        res = is_unique_array(val, path, rep) and ival_0 >= 1
+        ival_6: int = len(val)
+        res = is_unique_array(val, path, rep) and ival_6 >= 1
         if not res:
             rep is None or rep.append(("constraints failed [.'$schema#simpleTypesArray']", path))
     else:
@@ -4001,7 +6021,7 @@ def json_model_53(val: Jsonable, path: Path, rep: Report) -> bool:
     return res
 
 # check $schema#stringArray (.'$schema#stringArray')
-def json_model_54(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_57(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#stringArray'
     # .'$schema#stringArray'.'@'
     res: bool = isinstance(val, list)
@@ -4022,7 +6042,7 @@ def json_model_54(val: Jsonable, path: Path, rep: Report) -> bool:
     return res
 
 # check $schema#nonNegativeInteger (.'$schema#nonNegativeInteger')
-def json_model_55(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_58(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#nonNegativeInteger'
     res: bool = ((isinstance(val, int) and not isinstance(val, bool) or isinstance(val, float) and val == int(val))) and val >= 0
     if not res:
@@ -4030,7 +6050,7 @@ def json_model_55(val: Jsonable, path: Path, rep: Report) -> bool:
     return res
 
 # check $schema#schemaArray (.'$schema#schemaArray')
-def json_model_57(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_60(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#schemaArray'
     # .'$schema#schemaArray'.'@'
     res: bool = isinstance(val, list)
@@ -4038,13 +6058,13 @@ def json_model_57(val: Jsonable, path: Path, rep: Report) -> bool:
         for arr_13_idx, arr_13_item in enumerate(val):
             arr_13_lpath: Path = (path + [ arr_13_idx ]) if path is not None else None
             # .'$schema#schemaArray'.'@'.0
-            res = json_model_60(arr_13_item, arr_13_lpath if path is not None else None, rep)
+            res = json_model_63(arr_13_item, arr_13_lpath if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#schemaArray'.'@'.0]", arr_13_lpath if path is not None else None))
                 break
     if res:
-        ival_1: int = len(val)
-        res = ival_1 >= 1
+        ival_7: int = len(val)
+        res = ival_7 >= 1
         if not res:
             rep is None or rep.append(("constraints failed [.'$schema#schemaArray']", path))
     else:
@@ -4052,14 +6072,14 @@ def json_model_57(val: Jsonable, path: Path, rep: Report) -> bool:
     return res
 
 # check $schema#Schema (.'$schema#Schema')
-def json_model_60(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_63(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#Schema'
     # .'$schema#Schema'.'|'.0
     res: bool = isinstance(val, bool)
     if not res:
         rep is None or rep.append(("not a bool [.'$schema#Schema'.'|'.0]", path))
         # .'$schema#Schema'.'|'.1
-        res = json_model_59(val, path, rep)
+        res = json_model_62(val, path, rep)
         if not res:
             rep is None or rep.append(("unexpected value for model \"$ObjectSchema\" [.'$schema#Schema'.'|'.1]", path))
     if res:
@@ -4068,7 +6088,7 @@ def json_model_60(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("no model matched [.'$schema#Schema'.'|']", path))
     return res
 
-# check json_model_59_map_$comment (.'$schema#ObjectSchema'.'$comment')
+# check json_model_62_map_$comment (.'$schema#ObjectSchema'.'$comment')
 def _jm_f_44(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.'$comment'
     res: bool = isinstance(val, str)
@@ -4076,7 +6096,7 @@ def _jm_f_44(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$schema#ObjectSchema'.'$comment']", path))
     return res
 
-# check json_model_59_map_$defs (.'$schema#ObjectSchema'.'$defs')
+# check json_model_62_map_$defs (.'$schema#ObjectSchema'.'$defs')
 def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.'$defs'
     if not isinstance(val, dict):
@@ -4084,16 +6104,16 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_81: Path = (path + [ prop ]) if path is not None else None
+        lpath_108: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$schema#ObjectSchema'.'$defs'.''
-        res = json_model_60(pval, lpath_81 if path is not None else None, rep)
+        res = json_model_63(pval, lpath_108 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.'$defs'.'']", lpath_81 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.'$defs'.'']", lpath_108 if path is not None else None))
             return False
     return True
 
-# check json_model_59_map_$schema (.'$schema#ObjectSchema'.'$schema')
+# check json_model_62_map_$schema (.'$schema#ObjectSchema'.'$schema')
 def _jm_f_46(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.'$schema'
     res: bool = isinstance(val, str) and (val == "https://json-schema.org/draft/2020-12/schema")
@@ -4101,7 +6121,7 @@ def _jm_f_46(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"_https://json-schema.org/draft/2020-12/schema\" [.'$schema#ObjectSchema'.'$schema']", path))
     return res
 
-# check json_model_59_map_$vocabulary (.'$schema#ObjectSchema'.'$vocabulary')
+# check json_model_62_map_$vocabulary (.'$schema#ObjectSchema'.'$vocabulary')
 def _jm_f_47(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.'$vocabulary'
     if not isinstance(val, dict):
@@ -4109,25 +6129,25 @@ def _jm_f_47(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_82: Path = (path + [ prop ]) if path is not None else None
-        if is_valid_url(prop, lpath_82 if path is not None else None, rep):
+        lpath_109: Path = (path + [ prop ]) if path is not None else None
+        if is_valid_url(prop, lpath_109 if path is not None else None, rep):
             # handle 1 key props
             # .'$schema#ObjectSchema'.'$vocabulary'.'$URI'
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$schema#ObjectSchema'.'$vocabulary'.'$URI']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$schema#ObjectSchema'.'$vocabulary'.'$URI']", lpath_109 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.'$schema#ObjectSchema'.'$vocabulary']", lpath_82 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$schema#ObjectSchema'.'$vocabulary']", lpath_109 if path is not None else None))
             return False
     return True
 
-# check json_model_59_map_const (.'$schema#ObjectSchema'.const)
+# check json_model_62_map_const (.'$schema#ObjectSchema'.const)
 def _jm_f_48(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.const
     return True
 
-# check json_model_59_map_contentEncoding (.'$schema#ObjectSchema'.contentEncoding)
+# check json_model_62_map_contentEncoding (.'$schema#ObjectSchema'.contentEncoding)
 def _jm_f_49(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.contentEncoding
     res: bool = isinstance(val, str)
@@ -4135,7 +6155,7 @@ def _jm_f_49(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$schema#ObjectSchema'.contentEncoding]", path))
     return res
 
-# check json_model_59_map_contentMediaType (.'$schema#ObjectSchema'.contentMediaType)
+# check json_model_62_map_contentMediaType (.'$schema#ObjectSchema'.contentMediaType)
 def _jm_f_50(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.contentMediaType
     res: bool = isinstance(val, str)
@@ -4143,12 +6163,12 @@ def _jm_f_50(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$schema#ObjectSchema'.contentMediaType]", path))
     return res
 
-# check json_model_59_map_default (.'$schema#ObjectSchema'.default)
+# check json_model_62_map_default (.'$schema#ObjectSchema'.default)
 def _jm_f_51(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.default
     return True
 
-# check json_model_59_map_dependentRequired (.'$schema#ObjectSchema'.dependentRequired)
+# check json_model_62_map_dependentRequired (.'$schema#ObjectSchema'.dependentRequired)
 def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.dependentRequired
     if not isinstance(val, dict):
@@ -4156,16 +6176,16 @@ def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_83: Path = (path + [ prop ]) if path is not None else None
+        lpath_110: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$schema#ObjectSchema'.dependentRequired.''
-        res = json_model_54(pval, lpath_83 if path is not None else None, rep)
+        res = json_model_57(pval, lpath_110 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$stringArray\" [.'$schema#ObjectSchema'.dependentRequired.'']", lpath_83 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$stringArray\" [.'$schema#ObjectSchema'.dependentRequired.'']", lpath_110 if path is not None else None))
             return False
     return True
 
-# check json_model_59_map_dependentSchemas (.'$schema#ObjectSchema'.dependentSchemas)
+# check json_model_62_map_dependentSchemas (.'$schema#ObjectSchema'.dependentSchemas)
 def _jm_f_53(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.dependentSchemas
     if not isinstance(val, dict):
@@ -4173,16 +6193,16 @@ def _jm_f_53(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_84: Path = (path + [ prop ]) if path is not None else None
+        lpath_111: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$schema#ObjectSchema'.dependentSchemas.''
-        res = json_model_60(pval, lpath_84 if path is not None else None, rep)
+        res = json_model_63(pval, lpath_111 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.dependentSchemas.'']", lpath_84 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.dependentSchemas.'']", lpath_111 if path is not None else None))
             return False
     return True
 
-# check json_model_59_map_deprecated (.'$schema#ObjectSchema'.deprecated)
+# check json_model_62_map_deprecated (.'$schema#ObjectSchema'.deprecated)
 def _jm_f_54(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.deprecated
     res: bool = isinstance(val, bool)
@@ -4190,7 +6210,7 @@ def _jm_f_54(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a bool [.'$schema#ObjectSchema'.deprecated]", path))
     return res
 
-# check json_model_59_map_description (.'$schema#ObjectSchema'.description)
+# check json_model_62_map_description (.'$schema#ObjectSchema'.description)
 def _jm_f_55(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.description
     res: bool = isinstance(val, str)
@@ -4198,7 +6218,7 @@ def _jm_f_55(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$schema#ObjectSchema'.description]", path))
     return res
 
-# check json_model_59_map_enum (.'$schema#ObjectSchema'.enum)
+# check json_model_62_map_enum (.'$schema#ObjectSchema'.enum)
 def _jm_f_56(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.enum
     res: bool = isinstance(val, list)
@@ -4206,7 +6226,7 @@ def _jm_f_56(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$schema#ObjectSchema'.enum]", path))
     return res
 
-# check json_model_59_map_examples (.'$schema#ObjectSchema'.examples)
+# check json_model_62_map_examples (.'$schema#ObjectSchema'.examples)
 def _jm_f_57(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.examples
     res: bool = isinstance(val, list)
@@ -4214,7 +6234,7 @@ def _jm_f_57(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.'$schema#ObjectSchema'.examples]", path))
     return res
 
-# check json_model_59_map_exclusiveMaximum (.'$schema#ObjectSchema'.exclusiveMaximum)
+# check json_model_62_map_exclusiveMaximum (.'$schema#ObjectSchema'.exclusiveMaximum)
 def _jm_f_58(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.exclusiveMaximum
     res: bool = isinstance(val, (int, float)) and not isinstance(val, bool)
@@ -4222,7 +6242,7 @@ def _jm_f_58(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 loose float [.'$schema#ObjectSchema'.exclusiveMaximum]", path))
     return res
 
-# check json_model_59_map_exclusiveMinimum (.'$schema#ObjectSchema'.exclusiveMinimum)
+# check json_model_62_map_exclusiveMinimum (.'$schema#ObjectSchema'.exclusiveMinimum)
 def _jm_f_59(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.exclusiveMinimum
     res: bool = isinstance(val, (int, float)) and not isinstance(val, bool)
@@ -4230,7 +6250,7 @@ def _jm_f_59(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 loose float [.'$schema#ObjectSchema'.exclusiveMinimum]", path))
     return res
 
-# check json_model_59_map_format (.'$schema#ObjectSchema'.format)
+# check json_model_62_map_format (.'$schema#ObjectSchema'.format)
 def _jm_f_60(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.format
     res: bool = isinstance(val, str)
@@ -4238,7 +6258,7 @@ def _jm_f_60(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$schema#ObjectSchema'.format]", path))
     return res
 
-# check json_model_59_map_maximum (.'$schema#ObjectSchema'.maximum)
+# check json_model_62_map_maximum (.'$schema#ObjectSchema'.maximum)
 def _jm_f_61(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.maximum
     res: bool = isinstance(val, (int, float)) and not isinstance(val, bool)
@@ -4246,7 +6266,7 @@ def _jm_f_61(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 loose float [.'$schema#ObjectSchema'.maximum]", path))
     return res
 
-# check json_model_59_map_minimum (.'$schema#ObjectSchema'.minimum)
+# check json_model_62_map_minimum (.'$schema#ObjectSchema'.minimum)
 def _jm_f_62(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.minimum
     res: bool = isinstance(val, (int, float)) and not isinstance(val, bool)
@@ -4254,7 +6274,7 @@ def _jm_f_62(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a -1.0 loose float [.'$schema#ObjectSchema'.minimum]", path))
     return res
 
-# check json_model_59_map_multipleOf (.'$schema#ObjectSchema'.multipleOf)
+# check json_model_62_map_multipleOf (.'$schema#ObjectSchema'.multipleOf)
 def _jm_f_63(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.multipleOf
     res: bool = isinstance(val, (int, float)) and not isinstance(val, bool) and val > 0.0
@@ -4262,7 +6282,7 @@ def _jm_f_63(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a 1.0 loose float [.'$schema#ObjectSchema'.multipleOf]", path))
     return res
 
-# check json_model_59_map_pattern (.'$schema#ObjectSchema'.pattern)
+# check json_model_62_map_pattern (.'$schema#ObjectSchema'.pattern)
 def _jm_f_64(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.pattern
     res: bool = is_valid_regex(val, path, rep)
@@ -4270,7 +6290,7 @@ def _jm_f_64(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"$REGEX\" [.'$schema#ObjectSchema'.pattern]", path))
     return res
 
-# check json_model_59_map_patternProperties (.'$schema#ObjectSchema'.patternProperties)
+# check json_model_62_map_patternProperties (.'$schema#ObjectSchema'.patternProperties)
 def _jm_f_65(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.patternProperties
     if not isinstance(val, dict):
@@ -4278,20 +6298,20 @@ def _jm_f_65(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_85: Path = (path + [ prop ]) if path is not None else None
-        if is_valid_regex(prop, lpath_85 if path is not None else None, rep):
+        lpath_112: Path = (path + [ prop ]) if path is not None else None
+        if is_valid_regex(prop, lpath_112 if path is not None else None, rep):
             # handle 1 key props
             # .'$schema#ObjectSchema'.patternProperties.'$REGEX'
-            res = json_model_60(pval, lpath_85 if path is not None else None, rep)
+            res = json_model_63(pval, lpath_112 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.patternProperties.'$REGEX']", lpath_85 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.patternProperties.'$REGEX']", lpath_112 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.'$schema#ObjectSchema'.patternProperties]", lpath_85 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$schema#ObjectSchema'.patternProperties]", lpath_112 if path is not None else None))
             return False
     return True
 
-# check json_model_59_map_properties (.'$schema#ObjectSchema'.properties)
+# check json_model_62_map_properties (.'$schema#ObjectSchema'.properties)
 def _jm_f_66(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.properties
     if not isinstance(val, dict):
@@ -4299,16 +6319,16 @@ def _jm_f_66(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_86: Path = (path + [ prop ]) if path is not None else None
+        lpath_113: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$schema#ObjectSchema'.properties.''
-        res = json_model_60(pval, lpath_86 if path is not None else None, rep)
+        res = json_model_63(pval, lpath_113 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.properties.'']", lpath_86 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.properties.'']", lpath_113 if path is not None else None))
             return False
     return True
 
-# check json_model_59_map_readOnly (.'$schema#ObjectSchema'.readOnly)
+# check json_model_62_map_readOnly (.'$schema#ObjectSchema'.readOnly)
 def _jm_f_67(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.readOnly
     res: bool = isinstance(val, bool)
@@ -4316,7 +6336,7 @@ def _jm_f_67(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a bool [.'$schema#ObjectSchema'.readOnly]", path))
     return res
 
-# check json_model_59_map_title (.'$schema#ObjectSchema'.title)
+# check json_model_62_map_title (.'$schema#ObjectSchema'.title)
 def _jm_f_68(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.title
     res: bool = isinstance(val, str)
@@ -4324,15 +6344,15 @@ def _jm_f_68(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("unexpected value for model \"\" [.'$schema#ObjectSchema'.title]", path))
     return res
 
-# check json_model_59_map_type (.'$schema#ObjectSchema'.type)
+# check json_model_62_map_type (.'$schema#ObjectSchema'.type)
 def _jm_f_69(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.type
     # .'$schema#ObjectSchema'.type.'|'.0
-    res: bool = json_model_52(val, path, rep)
+    res: bool = json_model_55(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"$simpleTypes\" [.'$schema#ObjectSchema'.type.'|'.0]", path))
         # .'$schema#ObjectSchema'.type.'|'.1
-        res = json_model_53(val, path, rep)
+        res = json_model_56(val, path, rep)
         if not res:
             rep is None or rep.append(("unexpected value for model \"$simpleTypesArray\" [.'$schema#ObjectSchema'.type.'|'.1]", path))
     if res:
@@ -4341,7 +6361,7 @@ def _jm_f_69(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("no model matched [.'$schema#ObjectSchema'.type.'|']", path))
     return res
 
-# check json_model_59_map_uniqueItems (.'$schema#ObjectSchema'.uniqueItems)
+# check json_model_62_map_uniqueItems (.'$schema#ObjectSchema'.uniqueItems)
 def _jm_f_70(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.uniqueItems
     res: bool = isinstance(val, bool)
@@ -4349,7 +6369,7 @@ def _jm_f_70(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not a bool [.'$schema#ObjectSchema'.uniqueItems]", path))
     return res
 
-# check json_model_59_map_writeOnly (.'$schema#ObjectSchema'.writeOnly)
+# check json_model_62_map_writeOnly (.'$schema#ObjectSchema'.writeOnly)
 def _jm_f_71(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'.writeOnly
     res: bool = isinstance(val, bool)
@@ -4359,23 +6379,24 @@ def _jm_f_71(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # check $schema#ObjectSchema (.'$schema#ObjectSchema')
-def json_model_59(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_62(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$schema#ObjectSchema'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$schema#ObjectSchema']", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_80: Path = (path + [ prop ]) if path is not None else None
-        if pfun := json_model_59_map.get(prop):
+        lpath_107: Path = (path + [ prop ]) if path is not None else None
+        if pfun := json_model_62_map.get(prop):
             # handle 57 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_80 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.'$schema#ObjectSchema']", lpath_80 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_107 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.'$schema#ObjectSchema']", lpath_107 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$schema#ObjectSchema']", lpath_80 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.'$schema#ObjectSchema']", lpath_107 if path is not None else None))
         return False
     return True
+
 
 
 # initialization guard
@@ -4392,235 +6413,265 @@ def check_model_init():
         global _jm_re_1_reco, _jm_re_1
         _jm_re_1_reco = re.compile("^x\\-.*$")
         _jm_re_1 = lambda s, p, r: _jm_re_1_reco.search(s) is not None
-        global json_model_10_map
-        json_model_10_map = {
+        global _jm_re_2_reco, _jm_re_2
+        _jm_re_2_reco = re.compile("^[^ ]+$")
+        _jm_re_2 = lambda s, p, r: _jm_re_2_reco.search(s) is not None
+        global json_model_12_map
+        json_model_12_map = {
             "$ref": _jm_f_0,
-            "delete": json_model_11,
+            "delete": json_model_13,
             "description": _jm_f_1,
-            "get": json_model_11,
-            "head": json_model_11,
-            "options": json_model_11,
+            "get": json_model_13,
+            "head": json_model_13,
+            "options": json_model_13,
             "parameters": _jm_f_2,
-            "patch": json_model_11,
-            "post": json_model_11,
-            "put": json_model_11,
+            "patch": json_model_13,
+            "post": json_model_13,
+            "put": json_model_13,
             "servers": _jm_f_3,
             "summary": _jm_f_4,
-            "trace": json_model_11,
+            "trace": json_model_13,
         }
-        global json_model_11_map
-        json_model_11_map = {
+        global json_model_13_map
+        json_model_13_map = {
             "callbacks": _jm_f_5,
             "deprecated": _jm_f_6,
             "description": _jm_f_7,
-            "externalDocs": json_model_12,
+            "externalDocs": json_model_14,
             "operationId": _jm_f_8,
             "parameters": _jm_f_9,
             "requestBody": _jm_f_10,
-            "responses": json_model_22,
+            "responses": json_model_23,
             "security": _jm_f_11,
             "servers": _jm_f_12,
             "summary": _jm_f_13,
             "tags": _jm_f_14,
         }
         global _jm_cst_0
-        _jm_cst_0 = {'cookie', 'header', 'path', 'query'}
+        _jm_cst_0 = {'label', 'matrix', 'simple'}
         global _jm_cst_1
-        _jm_cst_1 = {'deepObject', 'form', 'label', 'matrix', 'pipeDelimited', 'simple', 'spaceDelimited'}
+        _jm_cst_1 = {'deepObject', 'form', 'pipeDelimited', 'spaceDelimited'}
+        global _jm_map_0
+        _jm_map_0 = {
+            "path": _jm_obj_20,
+            "header": _jm_obj_21,
+            "query": _jm_obj_22,
+            "cookie": _jm_obj_23,
+        }
         global _jm_cst_2
-        _jm_cst_2 = {'cookie', 'header', 'path', 'query'}
+        _jm_cst_2 = {'label', 'matrix', 'simple'}
         global _jm_cst_3
-        _jm_cst_3 = {'cookie', 'header', 'path', 'query'}
-        global _jm_re_2_reco, _jm_re_2
-        _jm_re_2_reco = re.compile("^[1-5](\\d\\d|XX)$")
-        _jm_re_2 = lambda s, p, r: _jm_re_2_reco.search(s) is not None
-        global json_model_32_map
-        json_model_32_map = {
-            "$anchor": json_model_46,
+        _jm_cst_3 = {'label', 'matrix', 'simple'}
+        global _jm_cst_4
+        _jm_cst_4 = {'deepObject', 'form', 'pipeDelimited', 'spaceDelimited'}
+        global _jm_cst_5
+        _jm_cst_5 = {'deepObject', 'form', 'pipeDelimited', 'spaceDelimited'}
+        global _jm_map_1
+        _jm_map_1 = {
+            "path": _jm_obj_24,
+            "header": _jm_obj_28,
+            "query": _jm_obj_32,
+            "cookie": _jm_obj_36,
+        }
+        global _jm_cst_6
+        _jm_cst_6 = {'deepObject', 'form', 'pipeDelimited', 'spaceDelimited'}
+        global _jm_re_3_reco, _jm_re_3
+        _jm_re_3_reco = re.compile("^[1-5](\\d\\d|XX)$")
+        _jm_re_3 = lambda s, p, r: _jm_re_3_reco.search(s) is not None
+        global json_model_33_map
+        json_model_33_map = {
+            "$anchor": json_model_49,
             "$comment": _jm_f_15,
             "$defs": _jm_f_16,
-            "$dynamicAnchor": json_model_46,
-            "$dynamicRef": json_model_46,
-            "$id": json_model_46,
-            "$ref": json_model_46,
+            "$dynamicAnchor": json_model_49,
+            "$dynamicRef": json_model_49,
+            "$id": json_model_49,
+            "$ref": json_model_49,
             "$schema": _jm_f_17,
             "$vocabulary": _jm_f_18,
-            "additionalProperties": json_model_60,
-            "allOf": json_model_57,
-            "anyOf": json_model_57,
+            "additionalProperties": json_model_63,
+            "allOf": json_model_60,
+            "anyOf": json_model_60,
             "const": _jm_f_19,
-            "contains": json_model_60,
+            "contains": json_model_63,
             "contentEncoding": _jm_f_20,
             "contentMediaType": _jm_f_21,
-            "contentSchema": json_model_60,
+            "contentSchema": json_model_63,
             "default": _jm_f_22,
             "dependentRequired": _jm_f_23,
             "dependentSchemas": _jm_f_24,
             "deprecated": _jm_f_25,
             "description": _jm_f_26,
-            "discriminator": json_model_33,
-            "else": json_model_60,
+            "discriminator": json_model_34,
+            "else": json_model_63,
             "enum": _jm_f_27,
             "example": _jm_f_28,
             "examples": _jm_f_29,
             "exclusiveMaximum": _jm_f_30,
             "exclusiveMinimum": _jm_f_31,
-            "externalDocs": json_model_12,
+            "externalDocs": json_model_14,
             "format": _jm_f_32,
-            "if": json_model_60,
-            "items": json_model_60,
-            "maxContains": json_model_55,
-            "maxItems": json_model_55,
-            "maxLength": json_model_55,
-            "maxProperties": json_model_55,
+            "if": json_model_63,
+            "items": json_model_63,
+            "maxContains": json_model_58,
+            "maxItems": json_model_58,
+            "maxLength": json_model_58,
+            "maxProperties": json_model_58,
             "maximum": _jm_f_33,
-            "minContains": json_model_55,
-            "minItems": json_model_55,
-            "minLength": json_model_55,
-            "minProperties": json_model_55,
+            "minContains": json_model_58,
+            "minItems": json_model_58,
+            "minLength": json_model_58,
+            "minProperties": json_model_58,
             "minimum": _jm_f_34,
             "multipleOf": _jm_f_35,
-            "not": json_model_60,
-            "oneOf": json_model_57,
+            "not": json_model_63,
+            "oneOf": json_model_60,
             "pattern": _jm_f_36,
             "patternProperties": _jm_f_37,
-            "prefixItems": json_model_57,
+            "prefixItems": json_model_60,
             "properties": _jm_f_38,
-            "propertyNames": json_model_60,
+            "propertyNames": json_model_63,
             "readOnly": _jm_f_39,
-            "required": json_model_54,
-            "then": json_model_60,
+            "required": json_model_57,
+            "then": json_model_63,
             "title": _jm_f_40,
             "type": _jm_f_41,
-            "unevaluatedItems": json_model_60,
-            "unevaluatedProperties": json_model_60,
+            "unevaluatedItems": json_model_63,
+            "unevaluatedProperties": json_model_63,
             "uniqueItems": _jm_f_42,
             "writeOnly": _jm_f_43,
-            "xml": json_model_34,
+            "xml": json_model_35,
         }
-        global _jm_cst_4
-        _jm_cst_4 = {'cookie', 'header', 'query'}
-        global _jm_re_3_reco, _jm_re_3
-        _jm_re_3_reco = re.compile("(?i)bearer")
-        _jm_re_3 = lambda s, p, r: _jm_re_3_reco.search(s) is not None
-        global _jm_cst_5
-        _jm_cst_5 = {'cookie', 'header', 'query'}
-        global _jm_map_0
-        _jm_map_0 = {
-            "apiKey": _jm_obj_35,
-            "http": _jm_obj_36,
-            "oauth2": _jm_obj_38,
-            "openIdConnect": _jm_obj_39,
+        global _jm_cst_7
+        _jm_cst_7 = {'cookie', 'header', 'query'}
+        global _jm_re_4_reco, _jm_re_4
+        _jm_re_4_reco = re.compile("(?i)bearer")
+        _jm_re_4 = lambda s, p, r: _jm_re_4_reco.search(s) is not None
+        global _jm_cst_8
+        _jm_cst_8 = {'cookie', 'header', 'query'}
+        global _jm_map_2
+        _jm_map_2 = {
+            "apiKey": _jm_obj_58,
+            "http": _jm_obj_59,
+            "mutualTLS": _jm_obj_61,
+            "oauth2": _jm_obj_62,
+            "openIdConnect": _jm_obj_63,
         }
-        global _jm_cst_6
-        _jm_cst_6 = {'array', 'boolean', 'integer', 'null', 'number', 'object', 'string'}
-        global json_model_59_map
-        json_model_59_map = {
-            "$anchor": json_model_46,
+        global _jm_cst_9
+        _jm_cst_9 = {'array', 'boolean', 'integer', 'null', 'number', 'object', 'string'}
+        global json_model_62_map
+        json_model_62_map = {
+            "$anchor": json_model_49,
             "$comment": _jm_f_44,
             "$defs": _jm_f_45,
-            "$dynamicAnchor": json_model_46,
-            "$dynamicRef": json_model_46,
-            "$id": json_model_46,
-            "$ref": json_model_46,
+            "$dynamicAnchor": json_model_49,
+            "$dynamicRef": json_model_49,
+            "$id": json_model_49,
+            "$ref": json_model_49,
             "$schema": _jm_f_46,
             "$vocabulary": _jm_f_47,
-            "additionalProperties": json_model_60,
-            "allOf": json_model_57,
-            "anyOf": json_model_57,
+            "additionalProperties": json_model_63,
+            "allOf": json_model_60,
+            "anyOf": json_model_60,
             "const": _jm_f_48,
-            "contains": json_model_60,
+            "contains": json_model_63,
             "contentEncoding": _jm_f_49,
             "contentMediaType": _jm_f_50,
-            "contentSchema": json_model_60,
+            "contentSchema": json_model_63,
             "default": _jm_f_51,
             "dependentRequired": _jm_f_52,
             "dependentSchemas": _jm_f_53,
             "deprecated": _jm_f_54,
             "description": _jm_f_55,
-            "else": json_model_60,
+            "else": json_model_63,
             "enum": _jm_f_56,
             "examples": _jm_f_57,
             "exclusiveMaximum": _jm_f_58,
             "exclusiveMinimum": _jm_f_59,
             "format": _jm_f_60,
-            "if": json_model_60,
-            "items": json_model_60,
-            "maxContains": json_model_55,
-            "maxItems": json_model_55,
-            "maxLength": json_model_55,
-            "maxProperties": json_model_55,
+            "if": json_model_63,
+            "items": json_model_63,
+            "maxContains": json_model_58,
+            "maxItems": json_model_58,
+            "maxLength": json_model_58,
+            "maxProperties": json_model_58,
             "maximum": _jm_f_61,
-            "minContains": json_model_55,
-            "minItems": json_model_55,
-            "minLength": json_model_55,
-            "minProperties": json_model_55,
+            "minContains": json_model_58,
+            "minItems": json_model_58,
+            "minLength": json_model_58,
+            "minProperties": json_model_58,
             "minimum": _jm_f_62,
             "multipleOf": _jm_f_63,
-            "not": json_model_60,
-            "oneOf": json_model_57,
+            "not": json_model_63,
+            "oneOf": json_model_60,
             "pattern": _jm_f_64,
             "patternProperties": _jm_f_65,
-            "prefixItems": json_model_57,
+            "prefixItems": json_model_60,
             "properties": _jm_f_66,
-            "propertyNames": json_model_60,
+            "propertyNames": json_model_63,
             "readOnly": _jm_f_67,
-            "required": json_model_54,
-            "then": json_model_60,
+            "required": json_model_57,
+            "then": json_model_63,
             "title": _jm_f_68,
             "type": _jm_f_69,
-            "unevaluatedItems": json_model_60,
-            "unevaluatedProperties": json_model_60,
+            "unevaluatedItems": json_model_63,
+            "unevaluatedProperties": json_model_63,
             "uniqueItems": _jm_f_70,
             "writeOnly": _jm_f_71,
         }
         global check_model_map
         check_model_map = {
-            "": json_model_2,
-            "OpenAPI": json_model_2,
-            "Info": json_model_3,
-            "Contact": json_model_4,
-            "License": json_model_5,
-            "Server": json_model_6,
-            "ServerVariable": json_model_7,
-            "Components": json_model_8,
-            "Paths": json_model_9,
-            "PathItem": json_model_10,
-            "Operation": json_model_11,
-            "ExternalDocumentation": json_model_12,
-            "parameterShare": json_model_13,
-            "commonParameter": json_model_14,
-            "Style": json_model_15,
+            "": json_model_4,
+            "Extension": json_model_2,
+            "openapiMust": json_model_3,
+            "OpenAPI": json_model_4,
+            "Info": json_model_5,
+            "Contact": json_model_6,
+            "License": json_model_7,
+            "Server": json_model_8,
+            "ServerVariable": json_model_9,
+            "Components": json_model_10,
+            "Paths": json_model_11,
+            "PathItem": json_model_12,
+            "Operation": json_model_13,
+            "ExternalDocumentation": json_model_14,
+            "stuffShare": json_model_15,
             "parameterSchemaOnly": json_model_16,
             "parameterContentOnly": json_model_17,
-            "Parameter": json_model_18,
-            "RequestBody": json_model_19,
-            "MediaType": json_model_20,
-            "Encoding": json_model_21,
-            "Responses": json_model_22,
-            "Response": json_model_23,
-            "Callback": json_model_24,
-            "Example": json_model_25,
-            "Expression": json_model_26,
-            "Link": json_model_27,
-            "Header": json_model_28,
-            "Tag": json_model_29,
-            "Reference": json_model_30,
-            "schema": json_model_45,
-            "Schema": json_model_32,
-            "Discriminator": json_model_33,
-            "xml": json_model_34,
-            "SS-apikey": json_model_35,
-            "SS-http": json_model_36,
-            "SS-http-bearer": json_model_37,
-            "SS-oauth2": json_model_38,
-            "SS-oic": json_model_39,
-            "SecurityScheme": json_model_40,
-            "OAuthFlows": json_model_41,
-            "OAuthFlow": json_model_42,
-            "SecurityRequirement": json_model_43,
-            "Extension": json_model_44,
+            "inStyles": json_model_18,
+            "Parameter": json_model_19,
+            "RequestBody": json_model_20,
+            "MediaType": json_model_21,
+            "Encoding": json_model_22,
+            "Responses": json_model_23,
+            "Response": json_model_24,
+            "Callback": json_model_25,
+            "Example": json_model_26,
+            "Expression": json_model_27,
+            "Link": json_model_28,
+            "Header": json_model_29,
+            "Tag": json_model_30,
+            "Reference": json_model_31,
+            "schema": json_model_48,
+            "Schema": json_model_33,
+            "Discriminator": json_model_34,
+            "xml": json_model_35,
+            "SS-apikey": json_model_36,
+            "SS-http": json_model_37,
+            "SS-mtls": json_model_38,
+            "SS-http-bearer": json_model_39,
+            "SS-oauth2": json_model_40,
+            "SS-oic": json_model_41,
+            "SecurityScheme": json_model_42,
+            "commonOAuthFlow": json_model_43,
+            "oAuthAuth": json_model_44,
+            "oAuthTok": json_model_45,
+            "OAuthFlows": json_model_46,
+            "SecurityRequirement": json_model_47,
         }
+        global jm_is_url_rel_reco, jm_is_url_rel
+        jm_is_url_rel_reco = re.compile("^(((https?|s?ftp|rtsps?|s3|cm|oci|amqp|wss)://([\\w.-]+(:[^@\\s]*@)?([-\\w.]*|\\[[a-fA-F0-9:.]+\\])(:\\d+)?)?(/[^/?#\\s]*)*(\\?[^#\\s]*)?(#\\S*)?|file:([^?#\\s:/<>{}()!=*]+)?(/[^?#\\s/]*)*(\\?[^#\\s]*)?(#\\S*)?|(ssh|telnet|mailto):([-+!#$%&'`*/=?^{}|~_a-z0-9]+)(\\.([-+!#$%&'`*/=?^{}|~_a-z0-9]+))*@([a-z0-9][-a-z0-9]{0,62})(\\.([a-z0-9][-a-z0-9]{0,62}))*|urn:[\\w.:-]+)|([^?#\\s:/<>{}()!=*]+)?(/[^?#\\s/]*)*(\\?[^#\\s]*)?(#\\S*)?)$")
+        jm_is_url_rel = lambda s, p, r: jm_is_url_rel_reco.search(s) is not None
 
 # differed module cleanup
 def check_model_free():
@@ -4639,6 +6690,12 @@ def check_model_free():
         global _jm_re_3_reco, _jm_re_3
         _jm_re_3_reco = None
         _jm_re_3 = None
+        global _jm_re_4_reco, _jm_re_4
+        _jm_re_4_reco = None
+        _jm_re_4 = None
+        global jm_is_url_rel_reco, jm_is_url_rel
+        jm_is_url_rel_reco = None
+        jm_is_url_rel = None
 
 if __name__ == "__main__":
     check_model_init()

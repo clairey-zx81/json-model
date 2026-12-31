@@ -102,10 +102,76 @@ sub json_model_5($$$)
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .
-    # .'|'.0
-    # .'|'.1
-    return json_model_4($val, undef, undef) || json_model_5($val, undef, undef);
+    if (jm_is_object($val))
+    {
+        # .'|'
+        $res = 1;
+        my $compats_0 = 3;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
+        {
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "a")
+            {
+                # .'|'.*.a
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                if ($res)
+                {
+                    $compats_0 &= 0x1;
+                }
+                else
+                {
+                    $compats_0 = 0x0;
+                    $res = 1;
+                }
+            }
+            elsif ($prop_0 eq "b")
+            {
+                # .'|'.*.b
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                if ($res)
+                {
+                    $compats_0 &= 0x1;
+                }
+                else
+                {
+                    $compats_0 = 0x0;
+                    $res = 1;
+                }
+            }
+            elsif ($prop_0 eq "c")
+            {
+                # .'|'.*.c
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                if ($res)
+                {
+                    $must_1_0++;
+                }
+                else
+                {
+                    $compats_0 &= 0x1;
+                    $res = 1;
+                }
+            }
+            else
+            {
+                # unexpected prop
+                $compats_0 &= 0x1;
+            }
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
+        }
+        $res = ($compats_0 & 0x1) || ($compats_0 & 0x2) && $must_1_0 == 1 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
+    }
+    return $res;
 }
 
 

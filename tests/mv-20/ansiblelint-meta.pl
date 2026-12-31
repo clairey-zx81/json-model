@@ -219,9 +219,6 @@ sub json_model_55($$$);
 sub json_model_56($$$);
 my %_jm_cst_64;
 sub json_model_57($$$);
-sub _jm_obj_49($$$);
-sub _jm_obj_50($$$);
-sub _jm_obj_51($$$);
 sub json_model_58($$$);
 sub json_model_59($$$);
 sub json_model_60($$$);
@@ -7710,84 +7707,6 @@ sub json_model_57($$$)
     return 1;
 }
 
-# object .'$DependencyModel'.'&'.1.'|'.2
-sub _jm_obj_49($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check open must/may only props
-    # value known to be an object
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"name"})
-    {
-        push @$rep, ["missing mandatory prop <name> [.'\$DependencyModel'.'&'.1.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "name"] : undef;
-    $pval = $$val{"name"};
-    # .'$DependencyModel'.'&'.1.'|'.2.name
-    my $res = jm_is_string($pval);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.2.name]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <name> [.'\$DependencyModel'.'&'.1.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$DependencyModel'.'&'.1.'|'.1
-sub _jm_obj_50($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check open must/may only props
-    # value known to be an object
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"src"})
-    {
-        push @$rep, ["missing mandatory prop <src> [.'\$DependencyModel'.'&'.1.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "src"] : undef;
-    $pval = $$val{"src"};
-    # .'$DependencyModel'.'&'.1.'|'.1.src
-    my $res = jm_is_string($pval);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.1.src]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <src> [.'\$DependencyModel'.'&'.1.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$DependencyModel'.'&'.1.'|'.0
-sub _jm_obj_51($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check open must/may only props
-    # value known to be an object
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"role"})
-    {
-        push @$rep, ["missing mandatory prop <role> [.'\$DependencyModel'.'&'.1.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "role"] : undef;
-    $pval = $$val{"role"};
-    # .'$DependencyModel'.'&'.1.'|'.0.role
-    my $res = jm_is_string($pval);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.0.role]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <role> [.'\$DependencyModel'.'&'.1.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
 # check $DependencyModel (.'$DependencyModel')
 sub json_model_58($$$)
 {
@@ -7802,35 +7721,89 @@ sub json_model_58($$$)
         if ($res)
         {
             # .'$DependencyModel'.'&'.1
-            $res = jm_is_object($val);
-            if ($res)
+            if (jm_is_object($val))
             {
-                # .'$DependencyModel'.'&'.1.'|'.0
-                $res = _jm_obj_51($val, $path, $rep);
-                unless ($res)
+                # .'$DependencyModel'.'&'.1.'|'
+                $res = 1;
+                my $compats_0 = 7;
+                my $must_0_0 = 0;
+                my $must_1_0 = 0;
+                my $must_2_0 = 0;
+                scalar keys %$val;
+                for my $prop_0 (sort keys %$val)
                 {
-                    push @$rep, ["unexpected element [.'\$DependencyModel'.'&'.1.'|'.0]", $path] if defined $rep;
-                    # .'$DependencyModel'.'&'.1.'|'.1
-                    $res = _jm_obj_50($val, $path, $rep);
-                    unless ($res)
+                    my $pval_0 = $$val{$prop_0};
+                    if ($prop_0 eq "role")
                     {
-                        push @$rep, ["unexpected element [.'\$DependencyModel'.'&'.1.'|'.1]", $path] if defined $rep;
-                        # .'$DependencyModel'.'&'.1.'|'.2
-                        $res = _jm_obj_49($val, $path, $rep);
-                        push @$rep, ["unexpected element [.'\$DependencyModel'.'&'.1.'|'.2]", $path] if defined $rep and not $res;
+                        # .'$DependencyModel'.'&'.1.'|'.*.role
+                        $res = jm_is_string($pval_0);
+                        if ($res)
+                        {
+                            $must_0_0++;
+                        }
+                        else
+                        {
+                            push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.*.role]", $path] if defined $rep;
+                            $compats_0 &= 0x6;
+                            $res = 1;
+                        }
                     }
+                    elsif ($prop_0 eq "src")
+                    {
+                        # .'$DependencyModel'.'&'.1.'|'.*.src
+                        $res = jm_is_string($pval_0);
+                        if ($res)
+                        {
+                            $must_1_0++;
+                        }
+                        else
+                        {
+                            push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.*.src]", $path] if defined $rep;
+                            $compats_0 &= 0x5;
+                            $res = 1;
+                        }
+                    }
+                    elsif ($prop_0 eq "name")
+                    {
+                        # .'$DependencyModel'.'&'.1.'|'.*.name
+                        $res = jm_is_string($pval_0);
+                        if ($res)
+                        {
+                            $must_2_0++;
+                        }
+                        else
+                        {
+                            push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.*.name]", $path] if defined $rep;
+                            $compats_0 &= 0x3;
+                            $res = 1;
+                        }
+                    }
+                    else
+                    {
+                        # unexpected prop
+                        ;
+                    }
+                    if ($compats_0 == 0x0)
+                    {
+                        $res = 0;
+                        push @$rep, ["no option left  [.'\$DependencyModel'.'&'.1.'|']", $path] if defined $rep;
+                    }
+                    last unless $res;
                 }
                 if ($res)
                 {
-                    @$rep = () if defined $rep;
+                    # must checks
+                    $res = ($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 1;
+                    push @$rep, ["failed mandatory prop check [.'\$DependencyModel'.'&'.1.'|']", $path] if defined $rep and not $res;
                 }
                 else
                 {
-                    push @$rep, ["no model matched [.'\$DependencyModel'.'&'.1.'|']", $path] if defined $rep;
+                    push @$rep, ["unexpected object [.'\$DependencyModel'.'&'.1.'|']", $path] if defined $rep;
                 }
             }
             else
             {
+                $res = 0;
                 push @$rep, ["unexpected type [.'\$DependencyModel'.'&'.1.'|']", $path] if defined $rep;
             }
         }

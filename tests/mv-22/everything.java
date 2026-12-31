@@ -1518,384 +1518,8 @@ public class everything extends ModelChecker
         return true;
     }
 
-    // object .merge.m1.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m1.'|'.1]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m1.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.merge.m1.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .merge.m1.'|'.1.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m1.'|'.1.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.merge.m1.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "c")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <c> [.merge.m1.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("c", path);
-        // .merge.m1.'|'.1.c
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m1.'|'.1.c]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <c> [.merge.m1.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .merge.m1.'|'.0
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m1.'|'.0]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m1.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.merge.m1.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .merge.m1.'|'.0.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m1.'|'.0.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.merge.m1.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "b")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <b> [.merge.m1.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("b", path);
-        // .merge.m1.'|'.0.b
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m1.'|'.0.b]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <b> [.merge.m1.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .merge.m2.'|'.1
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m2.'|'.1]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m2.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.merge.m2.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .merge.m2.'|'.1.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m2.'|'.1.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.merge.m2.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "c")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <c> [.merge.m2.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("c", path);
-        // .merge.m2.'|'.1.c
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m2.'|'.1.c]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <c> [.merge.m2.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .merge.m2.'|'.0
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m2.'|'.0]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m2.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.merge.m2.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .merge.m2.'|'.0.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m2.'|'.0.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.merge.m2.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "b")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <b> [.merge.m2.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("b", path);
-        // .merge.m2.'|'.0.b
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m2.'|'.0.b]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <b> [.merge.m2.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .merge.m3.'|'.3
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m3.'|'.3]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m3.'|'.3]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "b")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <b> [.merge.m3.'|'.3]", path);
-            return false;
-        }
-        lpath = new Path("b", path);
-        // .merge.m3.'|'.3.b
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.3.b]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <b> [.merge.m3.'|'.3]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "d")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <d> [.merge.m3.'|'.3]", path);
-            return false;
-        }
-        lpath = new Path("d", path);
-        // .merge.m3.'|'.3.d
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m3.'|'.3.d]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <d> [.merge.m3.'|'.3]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .merge.m3.'|'.2
-    public boolean _jm_obj_6(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m3.'|'.2]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m3.'|'.2]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "b")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <b> [.merge.m3.'|'.2]", path);
-            return false;
-        }
-        lpath = new Path("b", path);
-        // .merge.m3.'|'.2.b
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.2.b]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <b> [.merge.m3.'|'.2]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "c")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <c> [.merge.m3.'|'.2]", path);
-            return false;
-        }
-        lpath = new Path("c", path);
-        // .merge.m3.'|'.2.c
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m3.'|'.2.c]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <c> [.merge.m3.'|'.2]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .merge.m3.'|'.1
-    public boolean _jm_obj_7(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m3.'|'.1]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m3.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.merge.m3.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .merge.m3.'|'.1.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.1.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.merge.m3.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "d")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <d> [.merge.m3.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("d", path);
-        // .merge.m3.'|'.1.d
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m3.'|'.1.d]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <d> [.merge.m3.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .merge.m3.'|'.0
-    public boolean _jm_obj_8(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.merge.m3.'|'.0]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.merge.m3.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.merge.m3.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .merge.m3.'|'.0.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.0.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.merge.m3.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "c")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <c> [.merge.m3.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("c", path);
-        // .merge.m3.'|'.0.c
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.merge.m3.'|'.0.c]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <c> [.merge.m3.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
     // object .merge.m4
-    public boolean _jm_obj_9(Object val, Path path, Report rep)
+    public boolean _jm_obj_1(Object val, Path path, Report rep)
     {
         // check close must only props
         if (! json.isObject(val))
@@ -2003,43 +1627,82 @@ public class everything extends ModelChecker
             {
                 // handle may m1 property
                 // .merge.m1
-                res = json.isObject(pval);
-                if (res)
+                if (json.isObject(pval))
                 {
-                    if (json.objectHasProp(pval, "b"))
+                    // .merge.m1.'|'
+                    res = true;
+                    long compats_0 = 3;
+                    long shared_must_0 = 0;
+                    long must_0_0 = 0;
+                    long must_1_0 = 0;
+                    Iterator<String> prop_0_loop = json.objectIterator(pval);
+                    while (prop_0_loop.hasNext())
                     {
-                        // .merge.m1.'|'.0
-                        res = _jm_obj_2(pval, (path != null ? lpath_8 : null), rep);
-                        if (! res)
+                        String prop_0 = prop_0_loop.next();
+                        Object pval_0 = json.objectValue(pval, prop_0);
+                        if (prop_0.compareTo("a") == 0)
                         {
-                            if (rep != null) rep.addEntry("unexpected element [.merge.m1.'|'.0]", (path != null ? lpath_8 : null));
-                        }
-                    }
-                    else
-                    {
-                        if (json.objectHasProp(pval, "c"))
-                        {
-                            // .merge.m1.'|'.1
-                            res = _jm_obj_1(pval, (path != null ? lpath_8 : null), rep);
+                            // .merge.m1.'|'.*.a
+                            res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                             if (! res)
                             {
-                                if (rep != null) rep.addEntry("unexpected element [.merge.m1.'|'.1]", (path != null ? lpath_8 : null));
+                                if (rep != null) rep.addEntry("not a 0 strict int [.merge.m1.'|'.*.a]", (path != null ? lpath_8 : null));
                             }
+                            shared_must_0 += 1;
+                        }
+                        else if (prop_0.compareTo("b") == 0)
+                        {
+                            // .merge.m1.'|'.*.b
+                            res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 1 strict int [.merge.m1.'|'.*.b]", (path != null ? lpath_8 : null));
+                            }
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
+                        }
+                        else if (prop_0.compareTo("c") == 0)
+                        {
+                            // .merge.m1.'|'.*.c
+                            res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 1 strict int [.merge.m1.'|'.*.c]", (path != null ? lpath_8 : null));
+                            }
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
                         }
                         else
+                        {
+                            // closed
                             res = false;
+                            if (rep != null) rep.addEntry("unexpected prop on closed object [.merge.m1.'|']", (path != null ? lpath_8 : null));
+                        }
+                        if (compats_0 == 0x0)
+                        {
+                            res = false;
+                            if (rep != null) rep.addEntry("no option left  [.merge.m1.'|']", (path != null ? lpath_8 : null));
+                        }
+                        if (! res)
+                            break;
                     }
                     if (res)
                     {
-                        if (rep != null) rep.clearEntries();
+                        // must checks
+                        res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("failed mandatory prop check [.merge.m1.'|']", (path != null ? lpath_8 : null));
+                        }
                     }
                     else
                     {
-                        if (rep != null) rep.addEntry("no model matched [.merge.m1.'|']", (path != null ? lpath_8 : null));
+                        if (rep != null) rep.addEntry("unexpected object [.merge.m1.'|']", (path != null ? lpath_8 : null));
                     }
                 }
                 else
                 {
+                    res = false;
                     if (rep != null) rep.addEntry("unexpected type [.merge.m1.'|']", (path != null ? lpath_8 : null));
                 }
                 if (! res)
@@ -2053,43 +1716,82 @@ public class everything extends ModelChecker
             {
                 // handle may m2 property
                 // .merge.m2
-                res = json.isObject(pval);
-                if (res)
+                if (json.isObject(pval))
                 {
-                    if (json.objectHasProp(pval, "b"))
+                    // .merge.m2.'|'
+                    res = true;
+                    long compats_1 = 3;
+                    long shared_must_1 = 0;
+                    long must_0_1 = 0;
+                    long must_1_1 = 0;
+                    Iterator<String> prop_1_loop = json.objectIterator(pval);
+                    while (prop_1_loop.hasNext())
                     {
-                        // .merge.m2.'|'.0
-                        res = _jm_obj_4(pval, (path != null ? lpath_8 : null), rep);
-                        if (! res)
+                        String prop_1 = prop_1_loop.next();
+                        Object pval_1 = json.objectValue(pval, prop_1);
+                        if (prop_1.compareTo("a") == 0)
                         {
-                            if (rep != null) rep.addEntry("unexpected element [.merge.m2.'|'.0]", (path != null ? lpath_8 : null));
-                        }
-                    }
-                    else
-                    {
-                        if (json.objectHasProp(pval, "c"))
-                        {
-                            // .merge.m2.'|'.1
-                            res = _jm_obj_3(pval, (path != null ? lpath_8 : null), rep);
+                            // .merge.m2.'|'.*.a
+                            res = json.isInteger(pval_1) && json.asLong(pval_1) >= 0;
                             if (! res)
                             {
-                                if (rep != null) rep.addEntry("unexpected element [.merge.m2.'|'.1]", (path != null ? lpath_8 : null));
+                                if (rep != null) rep.addEntry("not a 0 strict int [.merge.m2.'|'.*.a]", (path != null ? lpath_8 : null));
                             }
+                            shared_must_1 += 1;
+                        }
+                        else if (prop_1.compareTo("b") == 0)
+                        {
+                            // .merge.m2.'|'.*.b
+                            res = json.isInteger(pval_1) && json.asLong(pval_1) >= 1;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 1 strict int [.merge.m2.'|'.*.b]", (path != null ? lpath_8 : null));
+                            }
+                            compats_1 &= 0x1;
+                            must_0_1 += 1;
+                        }
+                        else if (prop_1.compareTo("c") == 0)
+                        {
+                            // .merge.m2.'|'.*.c
+                            res = json.isInteger(pval_1) && json.asLong(pval_1) >= 1;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 1 strict int [.merge.m2.'|'.*.c]", (path != null ? lpath_8 : null));
+                            }
+                            compats_1 &= 0x2;
+                            must_1_1 += 1;
                         }
                         else
+                        {
+                            // closed
                             res = false;
+                            if (rep != null) rep.addEntry("unexpected prop on closed object [.merge.m2.'|']", (path != null ? lpath_8 : null));
+                        }
+                        if (compats_1 == 0x0)
+                        {
+                            res = false;
+                            if (rep != null) rep.addEntry("no option left  [.merge.m2.'|']", (path != null ? lpath_8 : null));
+                        }
+                        if (! res)
+                            break;
                     }
                     if (res)
                     {
-                        if (rep != null) rep.clearEntries();
+                        // must checks
+                        res = shared_must_1 == 1 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("failed mandatory prop check [.merge.m2.'|']", (path != null ? lpath_8 : null));
+                        }
                     }
                     else
                     {
-                        if (rep != null) rep.addEntry("no model matched [.merge.m2.'|']", (path != null ? lpath_8 : null));
+                        if (rep != null) rep.addEntry("unexpected object [.merge.m2.'|']", (path != null ? lpath_8 : null));
                     }
                 }
                 else
                 {
+                    res = false;
                     if (rep != null) rep.addEntry("unexpected type [.merge.m2.'|']", (path != null ? lpath_8 : null));
                 }
                 if (! res)
@@ -2103,73 +1805,99 @@ public class everything extends ModelChecker
             {
                 // handle may m3 property
                 // .merge.m3
-                res = json.isObject(pval);
-                if (res)
+                if (json.isObject(pval))
                 {
-                    if (json.objectHasProp(pval, "a"))
+                    // .merge.m3.'|'
+                    res = true;
+                    long compats_2 = 15;
+                    long must_0_2 = 0;
+                    long must_1_2 = 0;
+                    long must_2_0 = 0;
+                    long must_3_0 = 0;
+                    Iterator<String> prop_2_loop = json.objectIterator(pval);
+                    while (prop_2_loop.hasNext())
                     {
-                        // .merge.m3.'|'.0
-                        res = _jm_obj_8(pval, (path != null ? lpath_8 : null), rep);
-                        if (! res)
+                        String prop_2 = prop_2_loop.next();
+                        Object pval_2 = json.objectValue(pval, prop_2);
+                        if (prop_2.compareTo("a") == 0)
                         {
-                            if (rep != null) rep.addEntry("unexpected element [.merge.m3.'|'.0]", (path != null ? lpath_8 : null));
-                        }
-                    }
-                    else
-                        res = false;
-                    if (! res)
-                    {
-                        if (json.objectHasProp(pval, "a"))
-                        {
-                            // .merge.m3.'|'.1
-                            res = _jm_obj_7(pval, (path != null ? lpath_8 : null), rep);
+                            // .merge.m3.'|'.*.a
+                            res = json.isInteger(pval_2) && json.asLong(pval_2) >= 0;
                             if (! res)
                             {
-                                if (rep != null) rep.addEntry("unexpected element [.merge.m3.'|'.1]", (path != null ? lpath_8 : null));
+                                if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.*.a]", (path != null ? lpath_8 : null));
                             }
+                            compats_2 &= 0x3;
+                            must_0_2 += 1;
+                            must_1_2 += 1;
+                        }
+                        else if (prop_2.compareTo("c") == 0)
+                        {
+                            // .merge.m3.'|'.*.c
+                            res = json.isInteger(pval_2) && json.asLong(pval_2) >= 1;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 1 strict int [.merge.m3.'|'.*.c]", (path != null ? lpath_8 : null));
+                            }
+                            compats_2 &= 0x5;
+                            must_0_2 += 1;
+                            must_2_0 += 1;
+                        }
+                        else if (prop_2.compareTo("d") == 0)
+                        {
+                            // .merge.m3.'|'.*.d
+                            res = json.isInteger(pval_2) && json.asLong(pval_2) >= 1;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 1 strict int [.merge.m3.'|'.*.d]", (path != null ? lpath_8 : null));
+                            }
+                            compats_2 &= 0xa;
+                            must_1_2 += 1;
+                            must_3_0 += 1;
+                        }
+                        else if (prop_2.compareTo("b") == 0)
+                        {
+                            // .merge.m3.'|'.*.b
+                            res = json.isInteger(pval_2) && json.asLong(pval_2) >= 0;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.*.b]", (path != null ? lpath_8 : null));
+                            }
+                            compats_2 &= 0xc;
+                            must_2_0 += 1;
+                            must_3_0 += 1;
                         }
                         else
-                            res = false;
-                        if (! res)
                         {
-                            if (json.objectHasProp(pval, "b"))
-                            {
-                                // .merge.m3.'|'.2
-                                res = _jm_obj_6(pval, (path != null ? lpath_8 : null), rep);
-                                if (! res)
-                                {
-                                    if (rep != null) rep.addEntry("unexpected element [.merge.m3.'|'.2]", (path != null ? lpath_8 : null));
-                                }
-                            }
-                            else
-                                res = false;
-                            if (! res)
-                            {
-                                if (json.objectHasProp(pval, "b"))
-                                {
-                                    // .merge.m3.'|'.3
-                                    res = _jm_obj_5(pval, (path != null ? lpath_8 : null), rep);
-                                    if (! res)
-                                    {
-                                        if (rep != null) rep.addEntry("unexpected element [.merge.m3.'|'.3]", (path != null ? lpath_8 : null));
-                                    }
-                                }
-                                else
-                                    res = false;
-                            }
+                            // closed
+                            res = false;
+                            if (rep != null) rep.addEntry("unexpected prop on closed object [.merge.m3.'|']", (path != null ? lpath_8 : null));
                         }
+                        if (compats_2 == 0x0)
+                        {
+                            res = false;
+                            if (rep != null) rep.addEntry("no option left  [.merge.m3.'|']", (path != null ? lpath_8 : null));
+                        }
+                        if (! res)
+                            break;
                     }
                     if (res)
                     {
-                        if (rep != null) rep.clearEntries();
+                        // must checks
+                        res = (compats_2 & 0x1) != 0 && must_0_2 == 2 || (compats_2 & 0x2) != 0 && must_1_2 == 2 || (compats_2 & 0x4) != 0 && must_2_0 == 2 || (compats_2 & 0x8) != 0 && must_3_0 == 2;
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("failed mandatory prop check [.merge.m3.'|']", (path != null ? lpath_8 : null));
+                        }
                     }
                     else
                     {
-                        if (rep != null) rep.addEntry("no model matched [.merge.m3.'|']", (path != null ? lpath_8 : null));
+                        if (rep != null) rep.addEntry("unexpected object [.merge.m3.'|']", (path != null ? lpath_8 : null));
                     }
                 }
                 else
                 {
+                    res = false;
                     if (rep != null) rep.addEntry("unexpected type [.merge.m3.'|']", (path != null ? lpath_8 : null));
                 }
                 if (! res)
@@ -2183,7 +1911,7 @@ public class everything extends ModelChecker
             {
                 // handle may m4 property
                 // .merge.m4
-                res = _jm_obj_9(pval, (path != null ? lpath_8 : null), rep);
+                res = _jm_obj_1(pval, (path != null ? lpath_8 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.merge.m4]", (path != null ? lpath_8 : null));
@@ -2261,7 +1989,7 @@ public class everything extends ModelChecker
     }
 
     // object .object.o0
-    public boolean _jm_obj_10(Object val, Path path, Report rep)
+    public boolean _jm_obj_2(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2278,7 +2006,7 @@ public class everything extends ModelChecker
     }
 
     // object .object.o1
-    public boolean _jm_obj_11(Object val, Path path, Report rep)
+    public boolean _jm_obj_3(Object val, Path path, Report rep)
     {
         // check close must only props
         if (! json.isObject(val))
@@ -2339,7 +2067,7 @@ public class everything extends ModelChecker
     }
 
     // object .object.o2
-    public boolean _jm_obj_12(Object val, Path path, Report rep)
+    public boolean _jm_obj_4(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2373,7 +2101,7 @@ public class everything extends ModelChecker
     }
 
     // object .object.o3
-    public boolean _jm_obj_13(Object val, Path path, Report rep)
+    public boolean _jm_obj_5(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2408,7 +2136,7 @@ public class everything extends ModelChecker
     }
 
     // object .object.o4
-    public boolean _jm_obj_14(Object val, Path path, Report rep)
+    public boolean _jm_obj_6(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2443,7 +2171,7 @@ public class everything extends ModelChecker
     }
 
     // object .object.o5
-    public boolean _jm_obj_15(Object val, Path path, Report rep)
+    public boolean _jm_obj_7(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2490,7 +2218,7 @@ public class everything extends ModelChecker
             {
                 // handle may o0 property
                 // .object.o0
-                res = _jm_obj_10(pval, (path != null ? lpath_11 : null), rep);
+                res = _jm_obj_2(pval, (path != null ? lpath_11 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.object.o0]", (path != null ? lpath_11 : null));
@@ -2503,7 +2231,7 @@ public class everything extends ModelChecker
             {
                 // handle may o1 property
                 // .object.o1
-                res = _jm_obj_11(pval, (path != null ? lpath_11 : null), rep);
+                res = _jm_obj_3(pval, (path != null ? lpath_11 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.object.o1]", (path != null ? lpath_11 : null));
@@ -2516,7 +2244,7 @@ public class everything extends ModelChecker
             {
                 // handle may o2 property
                 // .object.o2
-                res = _jm_obj_12(pval, (path != null ? lpath_11 : null), rep);
+                res = _jm_obj_4(pval, (path != null ? lpath_11 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.object.o2]", (path != null ? lpath_11 : null));
@@ -2529,7 +2257,7 @@ public class everything extends ModelChecker
             {
                 // handle may o3 property
                 // .object.o3
-                res = _jm_obj_13(pval, (path != null ? lpath_11 : null), rep);
+                res = _jm_obj_5(pval, (path != null ? lpath_11 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.object.o3]", (path != null ? lpath_11 : null));
@@ -2542,7 +2270,7 @@ public class everything extends ModelChecker
             {
                 // handle may o4 property
                 // .object.o4
-                res = _jm_obj_14(pval, (path != null ? lpath_11 : null), rep);
+                res = _jm_obj_6(pval, (path != null ? lpath_11 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.object.o4]", (path != null ? lpath_11 : null));
@@ -2555,7 +2283,7 @@ public class everything extends ModelChecker
             {
                 // handle may o5 property
                 // .object.o5
-                res = _jm_obj_15(pval, (path != null ? lpath_11 : null), rep);
+                res = _jm_obj_7(pval, (path != null ? lpath_11 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected element [.object.o5]", (path != null ? lpath_11 : null));

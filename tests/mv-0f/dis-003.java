@@ -19,188 +19,99 @@ public class dis_003 extends ModelChecker
 
     public Map<String, Checker> dis_003_map_pmap;
 
-    // object .'|'.2
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        // value known to be an object
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'|'.2]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.'|'.2]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .'|'.2.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.'|'.2.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.'|'.2]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "d")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <d> [.'|'.2]", path);
-            return false;
-        }
-        lpath = new Path("d", path);
-        // .'|'.2.d
-        res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'|'.2.d]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <d> [.'|'.2]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        // value known to be an object
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .'|'.1.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.'|'.1.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "c")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <c> [.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("c", path);
-        // .'|'.1.c
-        res = json.isInteger(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a -1 strict int [.'|'.1.c]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <c> [.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .'|'.0
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        // value known to be an object
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .'|'.0.a
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 0 strict int [.'|'.0.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "b")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <b> [.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("b", path);
-        // .'|'.0.b
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.'|'.0.b]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <b> [.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
     {
+        boolean res;
         // .
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            if (json.objectHasProp(val, "b"))
+            // .'|'
+            res = true;
+            long compats_0 = 7;
+            long shared_must_0 = 0;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            long must_2_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                // .'|'.0
-                res = _jm_obj_2(val, path, rep);
-                if (! res)
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("a") == 0)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'|'.0]", path);
-                }
-            }
-            else
-            {
-                if (json.objectHasProp(val, "c"))
-                {
-                    // .'|'.1
-                    res = _jm_obj_1(val, path, rep);
+                    // .'|'.*.a
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected element [.'|'.1]", path);
+                        if (rep != null) rep.addEntry("not a 0 strict int [.'|'.*.a]", path);
                     }
+                    shared_must_0 += 1;
+                }
+                else if (prop_0.compareTo("b") == 0)
+                {
+                    // .'|'.*.b
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a 1 strict int [.'|'.*.b]", path);
+                    }
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
+                }
+                else if (prop_0.compareTo("c") == 0)
+                {
+                    // .'|'.*.c
+                    res = json.isInteger(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a -1 strict int [.'|'.*.c]", path);
+                    }
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("d") == 0)
+                {
+                    // .'|'.*.d
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'|'.*.d]", path);
+                    }
+                    compats_0 &= 0x4;
+                    must_2_0 += 1;
                 }
                 else
                 {
-                    if (json.objectHasProp(val, "d"))
-                    {
-                        // .'|'.2
-                        res = _jm_obj_0(val, path, rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected element [.'|'.2]", path);
-                        }
-                    }
-                    else
-                        res = false;
+                    // closed
+                    res = false;
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'|']", path);
                 }
+                if (compats_0 == 0x0)
+                {
+                    res = false;
+                    if (rep != null) rep.addEntry("no option left  [.'|']", path);
+                }
+                if (! res)
+                    break;
             }
             if (res)
             {
-                if (rep != null) rep.clearEntries();
+                // must checks
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'|']", path);
+                }
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'|']", path);
             }
         }
         else
         {
+            res = false;
             if (rep != null) rep.addEntry("unexpected type [.'|']", path);
         }
         return res;

@@ -180,9 +180,6 @@ static bool json_model_55(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_56(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_64_str_test(const char *);
 static bool json_model_57(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_49(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_50(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_51(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_58(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_60(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -9457,129 +9454,6 @@ static bool json_model_57(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return true;
 }
 
-// object .'$DependencyModel'.'&'.1.'|'.2
-static INLINE bool _jm_obj_49(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_100 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_5(prop, 0x00000000656d616eLL))
-        {
-            // handle must name property
-            must_count += 1;
-            // .'$DependencyModel'.'&'.1.'|'.2.name
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.2.name]", (path ? &lpath_100 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$DependencyModel'.'&'.1.'|'.2.name]", (path ? &lpath_100 : NULL));
-                return false;
-            }
-            continue;
-        }
-        // accept any other props
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "name") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <name> [.'$DependencyModel'.'&'.1.'|'.2.'']", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$DependencyModel'.'&'.1.'|'.1
-static INLINE bool _jm_obj_50(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_101 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_4(prop, 0x00637273))
-        {
-            // handle must src property
-            must_count += 1;
-            // .'$DependencyModel'.'&'.1.'|'.1.src
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.1.src]", (path ? &lpath_101 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$DependencyModel'.'&'.1.'|'.1.src]", (path ? &lpath_101 : NULL));
-                return false;
-            }
-            continue;
-        }
-        // accept any other props
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "src") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <src> [.'$DependencyModel'.'&'.1.'|'.1.'']", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$DependencyModel'.'&'.1.'|'.0
-static INLINE bool _jm_obj_51(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_102 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_5(prop, 0x00000000656c6f72LL))
-        {
-            // handle must role property
-            must_count += 1;
-            // .'$DependencyModel'.'&'.1.'|'.0.role
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.0.role]", (path ? &lpath_102 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$DependencyModel'.'&'.1.'|'.0.role]", (path ? &lpath_102 : NULL));
-                return false;
-            }
-            continue;
-        }
-        // accept any other props
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "role") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <role> [.'$DependencyModel'.'&'.1.'|'.0.'']", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
 // check $DependencyModel (.'$DependencyModel')
 static bool json_model_58(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
@@ -9593,38 +9467,86 @@ static bool json_model_58(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (likely(res))
         {
             // .'$DependencyModel'.'&'.1
-            res = json_is_object(val);
-            if (likely(res))
+            if (likely(json_is_object(val)))
             {
-                // .'$DependencyModel'.'&'.1.'|'.0
-                res = _jm_obj_51(val, path, rep);
-                if (unlikely(! res))
+                // .'$DependencyModel'.'&'.1.'|'
+                res = true;
+                int64_t compats_0 = 7;
+                int64_t must_0_0 = 0;
+                int64_t must_1_0 = 0;
+                int64_t must_2_0 = 0;
+                const char *prop_0;
+                json_t *pval_0;
+                json_object_foreach((json_t *) val, prop_0, pval_0)
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$DependencyModel'.'&'.1.'|'.0]", path);
-                    // .'$DependencyModel'.'&'.1.'|'.1
-                    res = _jm_obj_50(val, path, rep);
-                    if (unlikely(! res))
+                    if (unlikely(jm_str_eq_5(prop_0, 0x00000000656c6f72LL)))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$DependencyModel'.'&'.1.'|'.1]", path);
-                        // .'$DependencyModel'.'&'.1.'|'.2
-                        res = _jm_obj_49(val, path, rep);
-                        if (unlikely(! res))
+                        // .'$DependencyModel'.'&'.1.'|'.*.role
+                        res = json_is_string(pval_0);
+                        if (likely(res))
+                            must_0_0 += 1;
+                        else
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$DependencyModel'.'&'.1.'|'.2]", path);
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path);
+                            compats_0 &= 0x6;
+                            res = true;
                         }
                     }
+                    else if (jm_str_eq_4(prop_0, 0x00637273))
+                    {
+                        // .'$DependencyModel'.'&'.1.'|'.*.src
+                        res = json_is_string(pval_0);
+                        if (likely(res))
+                            must_1_0 += 1;
+                        else
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.src]", path);
+                            compats_0 &= 0x5;
+                            res = true;
+                        }
+                    }
+                    else if (likely(jm_str_eq_5(prop_0, 0x00000000656d616eLL)))
+                    {
+                        // .'$DependencyModel'.'&'.1.'|'.*.name
+                        res = json_is_string(pval_0);
+                        if (likely(res))
+                            must_2_0 += 1;
+                        else
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path);
+                            compats_0 &= 0x3;
+                            res = true;
+                        }
+                    }
+                    else
+                    {
+                        // unexpected prop
+                    }
+                    if (unlikely(compats_0 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no option left  [.'$DependencyModel'.'&'.1.'|']", path);
+                    }
+                    if (unlikely(! res))
+                        break;
                 }
-                if (likely(res))
+                if (res)
                 {
-                    if (rep) jm_report_free_entries(rep);
+                    // must checks
+                    res = (compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1 || (compats_0 & 0x4) && must_2_0 == 1;
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$DependencyModel'.'&'.1.'|']", path);
+                    }
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "no model matched [.'$DependencyModel'.'&'.1.'|']", path);
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.'$DependencyModel'.'&'.1.'|']", path);
                 }
             }
             else
             {
+                res = false;
                 if (rep) jm_report_add_entry(rep, "unexpected type [.'$DependencyModel'.'&'.1.'|']", path);
             }
         }
@@ -9658,7 +9580,7 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_103 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_100 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_8(prop, 0x75645f776f6c6c61LL) && jm_str_eq_8(prop + 8, 0x7365746163696c70LL) && jm_str_eq_0(prop + 16)))
         {
             // handle may allow_duplicates property
@@ -9666,8 +9588,8 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_boolean(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$AnsibleMetaObj'.allow_duplicates]", (path ? &lpath_103 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.allow_duplicates]", (path ? &lpath_103 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a bool [.'$AnsibleMetaObj'.allow_duplicates]", (path ? &lpath_100 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.allow_duplicates]", (path ? &lpath_100 : NULL));
                 return false;
             }
             continue;
@@ -9676,11 +9598,11 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may collections property
             // .'$AnsibleMetaObj'.collections
-            res = json_model_55(pval, (path ? &lpath_103 : NULL), rep);
+            res = json_model_55(pval, (path ? &lpath_100 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$collections\" [.'$AnsibleMetaObj'.collections]", (path ? &lpath_103 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.collections]", (path ? &lpath_103 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$collections\" [.'$AnsibleMetaObj'.collections]", (path ? &lpath_100 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.collections]", (path ? &lpath_100 : NULL));
                 return false;
             }
             continue;
@@ -9696,18 +9618,18 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 json_t *arr_102_item;
                 jm_json_array_foreach(pval, arr_102_idx, arr_102_item)
                 {
-                    jm_path_t arr_102_lpath = (jm_path_t) { NULL, arr_102_idx, (path ? &lpath_103 : NULL), NULL };
+                    jm_path_t arr_102_lpath = (jm_path_t) { NULL, arr_102_idx, (path ? &lpath_100 : NULL), NULL };
                     // .'$AnsibleMetaObj'.dependencies.0
                     // .'$AnsibleMetaObj'.dependencies.0.'|'.0
                     res = json_is_string(arr_102_item);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$AnsibleMetaObj'.dependencies.0.'|'.0]", ((path ? &lpath_103 : NULL) ? &arr_102_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$AnsibleMetaObj'.dependencies.0.'|'.0]", ((path ? &lpath_100 : NULL) ? &arr_102_lpath : NULL));
                         // .'$AnsibleMetaObj'.dependencies.0.'|'.1
-                        res = json_model_58(arr_102_item, ((path ? &lpath_103 : NULL) ? &arr_102_lpath : NULL), rep);
+                        res = json_model_58(arr_102_item, ((path ? &lpath_100 : NULL) ? &arr_102_lpath : NULL), rep);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DependencyModel\" [.'$AnsibleMetaObj'.dependencies.0.'|'.1]", ((path ? &lpath_103 : NULL) ? &arr_102_lpath : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$DependencyModel\" [.'$AnsibleMetaObj'.dependencies.0.'|'.1]", ((path ? &lpath_100 : NULL) ? &arr_102_lpath : NULL));
                         }
                     }
                     if (likely(res))
@@ -9716,15 +9638,15 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     }
                     else
                     {
-                        if (rep) jm_report_add_entry(rep, "no model matched [.'$AnsibleMetaObj'.dependencies.0.'|']", ((path ? &lpath_103 : NULL) ? &arr_102_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "no model matched [.'$AnsibleMetaObj'.dependencies.0.'|']", ((path ? &lpath_100 : NULL) ? &arr_102_lpath : NULL));
                         break;
                     }
                 }
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$AnsibleMetaObj'.dependencies]", (path ? &lpath_103 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.dependencies]", (path ? &lpath_103 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$AnsibleMetaObj'.dependencies]", (path ? &lpath_100 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.dependencies]", (path ? &lpath_100 : NULL));
                 return false;
             }
             continue;
@@ -9733,16 +9655,16 @@ static bool json_model_59(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             // handle may galaxy_info property
             // .'$AnsibleMetaObj'.galaxy_info
-            res = json_model_54(pval, (path ? &lpath_103 : NULL), rep);
+            res = json_model_54(pval, (path ? &lpath_100 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$GalaxyInfoModel\" [.'$AnsibleMetaObj'.galaxy_info]", (path ? &lpath_103 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.galaxy_info]", (path ? &lpath_103 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$GalaxyInfoModel\" [.'$AnsibleMetaObj'.galaxy_info]", (path ? &lpath_100 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$AnsibleMetaObj'.galaxy_info]", (path ? &lpath_100 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$AnsibleMetaObj']", (path ? &lpath_103 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$AnsibleMetaObj']", (path ? &lpath_100 : NULL));
         return false;
     }
     return true;

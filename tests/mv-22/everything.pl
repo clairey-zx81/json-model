@@ -75,22 +75,14 @@ my %_jm_f_40_map;
 sub _jm_f_40($$$);
 sub _jm_obj_0($$$);
 sub _jm_obj_1($$$);
+sub _jm_f_52($$$);
+sub _jm_f_53($$$);
 sub _jm_obj_2($$$);
 sub _jm_obj_3($$$);
 sub _jm_obj_4($$$);
 sub _jm_obj_5($$$);
 sub _jm_obj_6($$$);
 sub _jm_obj_7($$$);
-sub _jm_obj_8($$$);
-sub _jm_obj_9($$$);
-sub _jm_f_52($$$);
-sub _jm_f_53($$$);
-sub _jm_obj_10($$$);
-sub _jm_obj_11($$$);
-sub _jm_obj_12($$$);
-sub _jm_obj_13($$$);
-sub _jm_obj_14($$$);
-sub _jm_obj_15($$$);
 sub _jm_f_54($$$);
 sub _jm_f_55($$$);
 sub _jm_f_57($$$);
@@ -1603,408 +1595,8 @@ sub _jm_obj_0($$$)
     return 1;
 }
 
-# object .merge.m1.'|'.1
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m1.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m1.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"a"})
-    {
-        push @$rep, ["missing mandatory prop <a> [.merge.m1.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "a"] : undef;
-    $pval = $$val{"a"};
-    # .merge.m1.'|'.1.a
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m1.'|'.1.a]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <a> [.merge.m1.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"c"})
-    {
-        push @$rep, ["missing mandatory prop <c> [.merge.m1.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "c"] : undef;
-    $pval = $$val{"c"};
-    # .merge.m1.'|'.1.c
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m1.'|'.1.c]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <c> [.merge.m1.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .merge.m1.'|'.0
-sub _jm_obj_2($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m1.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m1.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"a"})
-    {
-        push @$rep, ["missing mandatory prop <a> [.merge.m1.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "a"] : undef;
-    $pval = $$val{"a"};
-    # .merge.m1.'|'.0.a
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m1.'|'.0.a]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <a> [.merge.m1.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"b"})
-    {
-        push @$rep, ["missing mandatory prop <b> [.merge.m1.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "b"] : undef;
-    $pval = $$val{"b"};
-    # .merge.m1.'|'.0.b
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m1.'|'.0.b]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <b> [.merge.m1.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .merge.m2.'|'.1
-sub _jm_obj_3($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m2.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m2.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"a"})
-    {
-        push @$rep, ["missing mandatory prop <a> [.merge.m2.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "a"] : undef;
-    $pval = $$val{"a"};
-    # .merge.m2.'|'.1.a
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m2.'|'.1.a]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <a> [.merge.m2.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"c"})
-    {
-        push @$rep, ["missing mandatory prop <c> [.merge.m2.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "c"] : undef;
-    $pval = $$val{"c"};
-    # .merge.m2.'|'.1.c
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m2.'|'.1.c]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <c> [.merge.m2.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .merge.m2.'|'.0
-sub _jm_obj_4($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m2.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m2.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"a"})
-    {
-        push @$rep, ["missing mandatory prop <a> [.merge.m2.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "a"] : undef;
-    $pval = $$val{"a"};
-    # .merge.m2.'|'.0.a
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m2.'|'.0.a]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <a> [.merge.m2.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"b"})
-    {
-        push @$rep, ["missing mandatory prop <b> [.merge.m2.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "b"] : undef;
-    $pval = $$val{"b"};
-    # .merge.m2.'|'.0.b
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m2.'|'.0.b]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <b> [.merge.m2.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .merge.m3.'|'.3
-sub _jm_obj_5($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m3.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m3.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"b"})
-    {
-        push @$rep, ["missing mandatory prop <b> [.merge.m3.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "b"] : undef;
-    $pval = $$val{"b"};
-    # .merge.m3.'|'.3.b
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m3.'|'.3.b]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <b> [.merge.m3.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"d"})
-    {
-        push @$rep, ["missing mandatory prop <d> [.merge.m3.'|'.3]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "d"] : undef;
-    $pval = $$val{"d"};
-    # .merge.m3.'|'.3.d
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m3.'|'.3.d]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <d> [.merge.m3.'|'.3]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .merge.m3.'|'.2
-sub _jm_obj_6($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m3.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m3.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"b"})
-    {
-        push @$rep, ["missing mandatory prop <b> [.merge.m3.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "b"] : undef;
-    $pval = $$val{"b"};
-    # .merge.m3.'|'.2.b
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m3.'|'.2.b]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <b> [.merge.m3.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"c"})
-    {
-        push @$rep, ["missing mandatory prop <c> [.merge.m3.'|'.2]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "c"] : undef;
-    $pval = $$val{"c"};
-    # .merge.m3.'|'.2.c
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m3.'|'.2.c]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <c> [.merge.m3.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .merge.m3.'|'.1
-sub _jm_obj_7($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m3.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m3.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"a"})
-    {
-        push @$rep, ["missing mandatory prop <a> [.merge.m3.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "a"] : undef;
-    $pval = $$val{"a"};
-    # .merge.m3.'|'.1.a
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m3.'|'.1.a]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <a> [.merge.m3.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"d"})
-    {
-        push @$rep, ["missing mandatory prop <d> [.merge.m3.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "d"] : undef;
-    $pval = $$val{"d"};
-    # .merge.m3.'|'.1.d
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m3.'|'.1.d]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <d> [.merge.m3.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .merge.m3.'|'.0
-sub _jm_obj_8($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.merge.m3.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.merge.m3.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"a"})
-    {
-        push @$rep, ["missing mandatory prop <a> [.merge.m3.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "a"] : undef;
-    $pval = $$val{"a"};
-    # .merge.m3.'|'.0.a
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    unless ($res)
-    {
-        push @$rep, ["not a 0 strict int [.merge.m3.'|'.0.a]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <a> [.merge.m3.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"c"})
-    {
-        push @$rep, ["missing mandatory prop <c> [.merge.m3.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "c"] : undef;
-    $pval = $$val{"c"};
-    # .merge.m3.'|'.0.c
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.merge.m3.'|'.0.c]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <c> [.merge.m3.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
 # object .merge.m4
-sub _jm_obj_9($$$)
+sub _jm_obj_1($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -2117,29 +1709,68 @@ sub _jm_f_52($$$)
         {
             # handle may m1 property
             # .merge.m1
-            $res = jm_is_object($pval);
-            if ($res)
+            if (jm_is_object($pval))
             {
-                # .merge.m1.'|'.0
-                $res = _jm_obj_2($pval, defined $path ? $lpath_8 : undef, $rep);
-                unless ($res)
+                # .merge.m1.'|'
+                $res = 1;
+                my $compats_0 = 3;
+                my $shared_must_0 = 0;
+                my $must_0_0 = 0;
+                my $must_1_0 = 0;
+                scalar keys %$pval;
+                for my $prop_0 (sort keys %$pval)
                 {
-                    push @$rep, ["unexpected element [.merge.m1.'|'.0]", defined $path ? $lpath_8 : undef] if defined $rep;
-                    # .merge.m1.'|'.1
-                    $res = _jm_obj_1($pval, defined $path ? $lpath_8 : undef, $rep);
-                    push @$rep, ["unexpected element [.merge.m1.'|'.1]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                    my $pval_0 = $$pval{$prop_0};
+                    if ($prop_0 eq "a")
+                    {
+                        # .merge.m1.'|'.*.a
+                        $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                        push @$rep, ["not a 0 strict int [.merge.m1.'|'.*.a]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $shared_must_0++;
+                    }
+                    elsif ($prop_0 eq "b")
+                    {
+                        # .merge.m1.'|'.*.b
+                        $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                        push @$rep, ["not a 1 strict int [.merge.m1.'|'.*.b]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($prop_0 eq "c")
+                    {
+                        # .merge.m1.'|'.*.c
+                        $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                        push @$rep, ["not a 1 strict int [.merge.m1.'|'.*.c]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    else
+                    {
+                        # closed
+                        $res = 0;
+                        push @$rep, ["unexpected prop on closed object [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                    }
+                    if ($compats_0 == 0x0)
+                    {
+                        $res = 0;
+                        push @$rep, ["no option left  [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                    }
+                    last unless $res;
                 }
                 if ($res)
                 {
-                    @$rep = () if defined $rep;
+                    # must checks
+                    $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1);
+                    push @$rep, ["failed mandatory prop check [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
                 }
                 else
                 {
-                    push @$rep, ["no model matched [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                    push @$rep, ["unexpected object [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                 }
             }
             else
             {
+                $res = 0;
                 push @$rep, ["unexpected type [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
             }
             unless ($res)
@@ -2153,29 +1784,68 @@ sub _jm_f_52($$$)
         {
             # handle may m2 property
             # .merge.m2
-            $res = jm_is_object($pval);
-            if ($res)
+            if (jm_is_object($pval))
             {
-                # .merge.m2.'|'.0
-                $res = _jm_obj_4($pval, defined $path ? $lpath_8 : undef, $rep);
-                unless ($res)
+                # .merge.m2.'|'
+                $res = 1;
+                my $compats_1 = 3;
+                my $shared_must_1 = 0;
+                my $must_0_1 = 0;
+                my $must_1_1 = 0;
+                scalar keys %$pval;
+                for my $prop_1 (sort keys %$pval)
                 {
-                    push @$rep, ["unexpected element [.merge.m2.'|'.0]", defined $path ? $lpath_8 : undef] if defined $rep;
-                    # .merge.m2.'|'.1
-                    $res = _jm_obj_3($pval, defined $path ? $lpath_8 : undef, $rep);
-                    push @$rep, ["unexpected element [.merge.m2.'|'.1]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                    my $pval_1 = $$pval{$prop_1};
+                    if ($prop_1 eq "a")
+                    {
+                        # .merge.m2.'|'.*.a
+                        $res = jm_is_integer($pval_1) && $pval_1 >= 0;
+                        push @$rep, ["not a 0 strict int [.merge.m2.'|'.*.a]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $shared_must_1++;
+                    }
+                    elsif ($prop_1 eq "b")
+                    {
+                        # .merge.m2.'|'.*.b
+                        $res = jm_is_integer($pval_1) && $pval_1 >= 1;
+                        push @$rep, ["not a 1 strict int [.merge.m2.'|'.*.b]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_1 &= 0x1;
+                        $must_0_1++;
+                    }
+                    elsif ($prop_1 eq "c")
+                    {
+                        # .merge.m2.'|'.*.c
+                        $res = jm_is_integer($pval_1) && $pval_1 >= 1;
+                        push @$rep, ["not a 1 strict int [.merge.m2.'|'.*.c]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_1 &= 0x2;
+                        $must_1_1++;
+                    }
+                    else
+                    {
+                        # closed
+                        $res = 0;
+                        push @$rep, ["unexpected prop on closed object [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                    }
+                    if ($compats_1 == 0x0)
+                    {
+                        $res = 0;
+                        push @$rep, ["no option left  [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                    }
+                    last unless $res;
                 }
                 if ($res)
                 {
-                    @$rep = () if defined $rep;
+                    # must checks
+                    $res = $shared_must_1 == 1 && (($compats_1 & 0x1) && $must_0_1 == 1 || ($compats_1 & 0x2) && $must_1_1 == 1);
+                    push @$rep, ["failed mandatory prop check [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
                 }
                 else
                 {
-                    push @$rep, ["no model matched [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                    push @$rep, ["unexpected object [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                 }
             }
             else
             {
+                $res = 0;
                 push @$rep, ["unexpected type [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
             }
             unless ($res)
@@ -2189,69 +1859,82 @@ sub _jm_f_52($$$)
         {
             # handle may m3 property
             # .merge.m3
-            $res = jm_is_object($pval);
-            if ($res)
+            if (jm_is_object($pval))
             {
-                if (exists $$pval{"a"})
+                # .merge.m3.'|'
+                $res = 1;
+                my $compats_2 = 15;
+                my $must_0_2 = 0;
+                my $must_1_2 = 0;
+                my $must_2_0 = 0;
+                my $must_3_0 = 0;
+                scalar keys %$pval;
+                for my $prop_2 (sort keys %$pval)
                 {
-                    # .merge.m3.'|'.0
-                    $res = _jm_obj_8($pval, defined $path ? $lpath_8 : undef, $rep);
-                    push @$rep, ["unexpected element [.merge.m3.'|'.0]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
-                }
-                else
-                {
-                    $res = 0;
-                }
-                unless ($res)
-                {
-                    if (exists $$pval{"a"})
+                    my $pval_2 = $$pval{$prop_2};
+                    if ($prop_2 eq "a")
                     {
-                        # .merge.m3.'|'.1
-                        $res = _jm_obj_7($pval, defined $path ? $lpath_8 : undef, $rep);
-                        push @$rep, ["unexpected element [.merge.m3.'|'.1]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        # .merge.m3.'|'.*.a
+                        $res = jm_is_integer($pval_2) && $pval_2 >= 0;
+                        push @$rep, ["not a 0 strict int [.merge.m3.'|'.*.a]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_2 &= 0x3;
+                        $must_0_2++;
+                        $must_1_2++;
+                    }
+                    elsif ($prop_2 eq "c")
+                    {
+                        # .merge.m3.'|'.*.c
+                        $res = jm_is_integer($pval_2) && $pval_2 >= 1;
+                        push @$rep, ["not a 1 strict int [.merge.m3.'|'.*.c]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_2 &= 0x5;
+                        $must_0_2++;
+                        $must_2_0++;
+                    }
+                    elsif ($prop_2 eq "d")
+                    {
+                        # .merge.m3.'|'.*.d
+                        $res = jm_is_integer($pval_2) && $pval_2 >= 1;
+                        push @$rep, ["not a 1 strict int [.merge.m3.'|'.*.d]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_2 &= 0xa;
+                        $must_1_2++;
+                        $must_3_0++;
+                    }
+                    elsif ($prop_2 eq "b")
+                    {
+                        # .merge.m3.'|'.*.b
+                        $res = jm_is_integer($pval_2) && $pval_2 >= 0;
+                        push @$rep, ["not a 0 strict int [.merge.m3.'|'.*.b]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_2 &= 0xc;
+                        $must_2_0++;
+                        $must_3_0++;
                     }
                     else
                     {
+                        # closed
                         $res = 0;
+                        push @$rep, ["unexpected prop on closed object [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                     }
-                    unless ($res)
+                    if ($compats_2 == 0x0)
                     {
-                        if (exists $$pval{"b"})
-                        {
-                            # .merge.m3.'|'.2
-                            $res = _jm_obj_6($pval, defined $path ? $lpath_8 : undef, $rep);
-                            push @$rep, ["unexpected element [.merge.m3.'|'.2]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
-                        }
-                        else
-                        {
-                            $res = 0;
-                        }
-                        unless ($res)
-                        {
-                            if (exists $$pval{"b"})
-                            {
-                                # .merge.m3.'|'.3
-                                $res = _jm_obj_5($pval, defined $path ? $lpath_8 : undef, $rep);
-                                push @$rep, ["unexpected element [.merge.m3.'|'.3]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
-                            }
-                            else
-                            {
-                                $res = 0;
-                            }
-                        }
+                        $res = 0;
+                        push @$rep, ["no option left  [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                     }
+                    last unless $res;
                 }
                 if ($res)
                 {
-                    @$rep = () if defined $rep;
+                    # must checks
+                    $res = ($compats_2 & 0x1) && $must_0_2 == 2 || ($compats_2 & 0x2) && $must_1_2 == 2 || ($compats_2 & 0x4) && $must_2_0 == 2 || ($compats_2 & 0x8) && $must_3_0 == 2;
+                    push @$rep, ["failed mandatory prop check [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
                 }
                 else
                 {
-                    push @$rep, ["no model matched [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                    push @$rep, ["unexpected object [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                 }
             }
             else
             {
+                $res = 0;
                 push @$rep, ["unexpected type [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
             }
             unless ($res)
@@ -2265,7 +1948,7 @@ sub _jm_f_52($$$)
         {
             # handle may m4 property
             # .merge.m4
-            $res = _jm_obj_9($pval, defined $path ? $lpath_8 : undef, $rep);
+            $res = _jm_obj_1($pval, defined $path ? $lpath_8 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected element [.merge.m4]", defined $path ? $lpath_8 : undef] if defined $rep;
@@ -2343,7 +2026,7 @@ sub _jm_f_53($$$)
 }
 
 # object .object.o0
-sub _jm_obj_10($$$)
+sub _jm_obj_2($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -2363,7 +2046,7 @@ sub _jm_obj_10($$$)
 }
 
 # object .object.o1
-sub _jm_obj_11($$$)
+sub _jm_obj_3($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -2428,7 +2111,7 @@ sub _jm_obj_11($$$)
 }
 
 # object .object.o2
-sub _jm_obj_12($$$)
+sub _jm_obj_4($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -2462,7 +2145,7 @@ sub _jm_obj_12($$$)
 }
 
 # object .object.o3
-sub _jm_obj_13($$$)
+sub _jm_obj_5($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -2497,7 +2180,7 @@ sub _jm_obj_13($$$)
 }
 
 # object .object.o4
-sub _jm_obj_14($$$)
+sub _jm_obj_6($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -2532,7 +2215,7 @@ sub _jm_obj_14($$$)
 }
 
 # object .object.o5
-sub _jm_obj_15($$$)
+sub _jm_obj_7($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -2579,7 +2262,7 @@ sub _jm_f_54($$$)
         {
             # handle may o0 property
             # .object.o0
-            $res = _jm_obj_10($pval, defined $path ? $lpath_11 : undef, $rep);
+            $res = _jm_obj_2($pval, defined $path ? $lpath_11 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected element [.object.o0]", defined $path ? $lpath_11 : undef] if defined $rep;
@@ -2592,7 +2275,7 @@ sub _jm_f_54($$$)
         {
             # handle may o1 property
             # .object.o1
-            $res = _jm_obj_11($pval, defined $path ? $lpath_11 : undef, $rep);
+            $res = _jm_obj_3($pval, defined $path ? $lpath_11 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected element [.object.o1]", defined $path ? $lpath_11 : undef] if defined $rep;
@@ -2605,7 +2288,7 @@ sub _jm_f_54($$$)
         {
             # handle may o2 property
             # .object.o2
-            $res = _jm_obj_12($pval, defined $path ? $lpath_11 : undef, $rep);
+            $res = _jm_obj_4($pval, defined $path ? $lpath_11 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected element [.object.o2]", defined $path ? $lpath_11 : undef] if defined $rep;
@@ -2618,7 +2301,7 @@ sub _jm_f_54($$$)
         {
             # handle may o3 property
             # .object.o3
-            $res = _jm_obj_13($pval, defined $path ? $lpath_11 : undef, $rep);
+            $res = _jm_obj_5($pval, defined $path ? $lpath_11 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected element [.object.o3]", defined $path ? $lpath_11 : undef] if defined $rep;
@@ -2631,7 +2314,7 @@ sub _jm_f_54($$$)
         {
             # handle may o4 property
             # .object.o4
-            $res = _jm_obj_14($pval, defined $path ? $lpath_11 : undef, $rep);
+            $res = _jm_obj_6($pval, defined $path ? $lpath_11 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected element [.object.o4]", defined $path ? $lpath_11 : undef] if defined $rep;
@@ -2644,7 +2327,7 @@ sub _jm_f_54($$$)
         {
             # handle may o5 property
             # .object.o5
-            $res = _jm_obj_15($pval, defined $path ? $lpath_11 : undef, $rep);
+            $res = _jm_obj_7($pval, defined $path ? $lpath_11 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected element [.object.o5]", defined $path ? $lpath_11 : undef] if defined $rep;

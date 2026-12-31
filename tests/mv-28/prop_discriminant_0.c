@@ -6,181 +6,101 @@
 #include <json-model.h>
 #define JSON_MODEL_VERSION "2"
 
-static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[1];
 const size_t check_model_map_size = 1;
 
-// object .'|'.2
-static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (unlikely(jm_str_eq_2(prop, 0x00000061)))
-        {
-            // handle must a property
-            must_count += 1;
-            // .'|'.2.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (jm_str_eq_2(prop, 0x00000064))
-        {
-            // handle must d property
-            must_count += 1;
-            // .'|'.2.d
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        if (jm_str_eq_2(prop, 0x00000075))
-        {
-            // handle may u property
-            // .'|'.2.u
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000078)))
-        {
-            // handle may x property
-            // .'|'.2.x
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-// object .'|'.1
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (unlikely(jm_str_eq_2(prop, 0x00000061)))
-        {
-            // handle must a property
-            must_count += 1;
-            // .'|'.1.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (jm_str_eq_2(prop, 0x00000063))
-        {
-            // handle must c property
-            must_count += 1;
-            // .'|'.1.c
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        if (jm_str_eq_2(prop, 0x00000076))
-        {
-            // handle may v property
-            // .'|'.1.v
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x0000007a)))
-        {
-            // handle may z property
-            // .'|'.1.z
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-// object .'|'.0
-static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (unlikely(jm_str_eq_2(prop, 0x00000061)))
-        {
-            // handle must a property
-            must_count += 1;
-            // .'|'.0.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (jm_str_eq_2(prop, 0x00000062))
-        {
-            // handle must b property
-            must_count += 1;
-            // .'|'.0.b
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        if (jm_str_eq_2(prop, 0x0000007a))
-        {
-            // handle may z property
-            // .'|'.0.z
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000077)))
-        {
-            // handle may w property
-            // .'|'.0.w
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
 // check $ (.)
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // objects with incompatible mandatory properties
     // .
-    // .'|'.0
-    // .'|'.1
-    // .'|'.2
-    return json_is_object(val) && (_jm_obj_2(val, NULL, NULL) || _jm_obj_1(val, NULL, NULL) || _jm_obj_0(val, NULL, NULL));
+    if (likely(json_is_object(val)))
+    {
+        // .'|'
+        res = true;
+        int64_t compats_0 = 7;
+        int64_t shared_must_0 = 0;
+        int64_t must_0_0 = 0;
+        int64_t must_1_0 = 0;
+        int64_t must_2_0 = 0;
+        const char *prop_0;
+        json_t *pval_0;
+        json_object_foreach((json_t *) val, prop_0, pval_0)
+        {
+            if (unlikely(jm_str_eq_2(prop_0, 0x00000061)))
+            {
+                // .'|'.*.a
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                shared_must_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_2(prop_0, 0x00000062)))
+            {
+                // .'|'.*.b
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x1;
+                must_0_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_2(prop_0, 0x0000007a)))
+            {
+                // .'|'.*.z
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x3;
+            }
+            else if (unlikely(jm_str_eq_2(prop_0, 0x00000077)))
+            {
+                // .'|'.*.w
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x1;
+            }
+            else if (unlikely(jm_str_eq_2(prop_0, 0x00000063)))
+            {
+                // .'|'.*.c
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x2;
+                must_1_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_2(prop_0, 0x00000076)))
+            {
+                // .'|'.*.v
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x2;
+            }
+            else if (unlikely(jm_str_eq_2(prop_0, 0x00000064)))
+            {
+                // .'|'.*.d
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x4;
+                must_2_0 += 1;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000075))
+            {
+                // .'|'.*.u
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x4;
+            }
+            else if (likely(jm_str_eq_2(prop_0, 0x00000078)))
+            {
+                // .'|'.*.x
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x4;
+            }
+            else
+                // closed
+                res = false;
+            if (unlikely(compats_0 == 0x0))
+                res = false;
+            if (unlikely(! res))
+                break;
+        }
+        if (res)
+            // must checks
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1 || (compats_0 & 0x4) && must_2_0 == 1);
+    }
+    else
+        res = false;
+    return res;
 }
 
 jm_check_fun_t check_model_map(const char *pname)

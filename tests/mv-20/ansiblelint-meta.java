@@ -7843,78 +7843,6 @@ public class ansiblelint_meta extends ModelChecker
         return true;
     }
 
-    // object .'$DependencyModel'.'&'.1.'|'.2
-    public boolean _jm_obj_49(Object val, Path path, Report rep)
-    {
-        // check open must/may only props
-        // value known to be an object
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "name")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <name> [.'$DependencyModel'.'&'.1.'|'.2]", path);
-            return false;
-        }
-        lpath = new Path("name", path);
-        // .'$DependencyModel'.'&'.1.'|'.2.name
-        boolean res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.2.name]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <name> [.'$DependencyModel'.'&'.1.'|'.2]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$DependencyModel'.'&'.1.'|'.1
-    public boolean _jm_obj_50(Object val, Path path, Report rep)
-    {
-        // check open must/may only props
-        // value known to be an object
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "src")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <src> [.'$DependencyModel'.'&'.1.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("src", path);
-        // .'$DependencyModel'.'&'.1.'|'.1.src
-        boolean res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.1.src]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <src> [.'$DependencyModel'.'&'.1.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$DependencyModel'.'&'.1.'|'.0
-    public boolean _jm_obj_51(Object val, Path path, Report rep)
-    {
-        // check open must/may only props
-        // value known to be an object
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "role")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <role> [.'$DependencyModel'.'&'.1.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("role", path);
-        // .'$DependencyModel'.'&'.1.'|'.0.role
-        boolean res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.0.role]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <role> [.'$DependencyModel'.'&'.1.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
     // check $DependencyModel (.'$DependencyModel')
     public boolean json_model_58(Object val, Path path, Report rep)
     {
@@ -7928,38 +7856,87 @@ public class ansiblelint_meta extends ModelChecker
             if (res)
             {
                 // .'$DependencyModel'.'&'.1
-                res = json.isObject(val);
-                if (res)
+                if (json.isObject(val))
                 {
-                    // .'$DependencyModel'.'&'.1.'|'.0
-                    res = _jm_obj_51(val, path, rep);
-                    if (! res)
+                    // .'$DependencyModel'.'&'.1.'|'
+                    res = true;
+                    long compats_0 = 7;
+                    long must_0_0 = 0;
+                    long must_1_0 = 0;
+                    long must_2_0 = 0;
+                    Iterator<String> prop_0_loop = json.objectIterator(val);
+                    while (prop_0_loop.hasNext())
                     {
-                        if (rep != null) rep.addEntry("unexpected element [.'$DependencyModel'.'&'.1.'|'.0]", path);
-                        // .'$DependencyModel'.'&'.1.'|'.1
-                        res = _jm_obj_50(val, path, rep);
-                        if (! res)
+                        String prop_0 = prop_0_loop.next();
+                        Object pval_0 = json.objectValue(val, prop_0);
+                        if (prop_0.compareTo("role") == 0)
                         {
-                            if (rep != null) rep.addEntry("unexpected element [.'$DependencyModel'.'&'.1.'|'.1]", path);
-                            // .'$DependencyModel'.'&'.1.'|'.2
-                            res = _jm_obj_49(val, path, rep);
-                            if (! res)
+                            // .'$DependencyModel'.'&'.1.'|'.*.role
+                            res = json.isString(pval_0);
+                            if (res)
+                                must_0_0 += 1;
+                            else
                             {
-                                if (rep != null) rep.addEntry("unexpected element [.'$DependencyModel'.'&'.1.'|'.2]", path);
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path);
+                                compats_0 &= 0x6;
+                                res = true;
                             }
                         }
+                        else if (prop_0.compareTo("src") == 0)
+                        {
+                            // .'$DependencyModel'.'&'.1.'|'.*.src
+                            res = json.isString(pval_0);
+                            if (res)
+                                must_1_0 += 1;
+                            else
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.src]", path);
+                                compats_0 &= 0x5;
+                                res = true;
+                            }
+                        }
+                        else if (prop_0.compareTo("name") == 0)
+                        {
+                            // .'$DependencyModel'.'&'.1.'|'.*.name
+                            res = json.isString(pval_0);
+                            if (res)
+                                must_2_0 += 1;
+                            else
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path);
+                                compats_0 &= 0x3;
+                                res = true;
+                            }
+                        }
+                        else
+                        {
+                            // unexpected prop
+                        }
+                        if (compats_0 == 0x0)
+                        {
+                            res = false;
+                            if (rep != null) rep.addEntry("no option left  [.'$DependencyModel'.'&'.1.'|']", path);
+                        }
+                        if (! res)
+                            break;
                     }
                     if (res)
                     {
-                        if (rep != null) rep.clearEntries();
+                        // must checks
+                        res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1;
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("failed mandatory prop check [.'$DependencyModel'.'&'.1.'|']", path);
+                        }
                     }
                     else
                     {
-                        if (rep != null) rep.addEntry("no model matched [.'$DependencyModel'.'&'.1.'|']", path);
+                        if (rep != null) rep.addEntry("unexpected object [.'$DependencyModel'.'&'.1.'|']", path);
                     }
                 }
                 else
                 {
+                    res = false;
                     if (rep != null) rep.addEntry("unexpected type [.'$DependencyModel'.'&'.1.'|']", path);
                 }
             }

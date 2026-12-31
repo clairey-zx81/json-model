@@ -15,46 +15,50 @@ public class dst_00 extends ModelChecker
 
     public Map<String, Checker> dst_00_map_pmap;
 
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-            return false;
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "c")) != null))
-            return false;
-        return json.isString(pval);
-    }
-
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-            return false;
-        boolean res = json.isInteger(pval) && json.asLong(pval) >= 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "b")) != null))
-            return false;
-        return json.isInteger(pval) && json.asLong(pval) >= 1;
-    }
-
     public boolean json_model_1(Object val, Path path, Report rep)
     {
-        boolean res = json.isObject(val);
-        if (res)
+        boolean res;
+        if (json.isObject(val))
         {
-            if (json.objectHasProp(val, "b"))
-                res = _jm_obj_1(val, null, null);
-            else
-                res = json.objectHasProp(val, "c") && _jm_obj_0(val, null, null);
+            res = true;
+            long compats_0 = 3;
+            long shared_must_0 = 0;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
+            {
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("a") == 0)
+                {
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    shared_must_0 += 1;
+                }
+                else if (prop_0.compareTo("b") == 0)
+                {
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
+                }
+                else if (prop_0.compareTo("c") == 0)
+                {
+                    res = json.isString(pval_0);
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
+                }
+                else
+                    res = false;
+                if (compats_0 == 0x0)
+                    res = false;
+                if (! res)
+                    break;
+            }
+            if (res)
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1);
         }
+        else
+            res = false;
         return res;
     }
 

@@ -1194,320 +1194,8 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .merge.m1.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .merge.m1.'|'.1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'c' THEN
-      -- handle must c property
-      must_count := must_count + 1;
-      -- .merge.m1.'|'.1.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .merge.m1.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .merge.m1.'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'b' THEN
-      -- handle must b property
-      must_count := must_count + 1;
-      -- .merge.m1.'|'.0.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .merge.m2.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .merge.m2.'|'.1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'c' THEN
-      -- handle must c property
-      must_count := must_count + 1;
-      -- .merge.m2.'|'.1.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .merge.m2.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .merge.m2.'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'b' THEN
-      -- handle must b property
-      must_count := must_count + 1;
-      -- .merge.m2.'|'.0.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .merge.m3.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'b' THEN
-      -- handle must b property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.3.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'd' THEN
-      -- handle must d property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.3.d
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .merge.m3.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'b' THEN
-      -- handle must b property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.2.b
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'c' THEN
-      -- handle must c property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.2.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .merge.m3.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'd' THEN
-      -- handle must d property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.1.d
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .merge.m3.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_8(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'c' THEN
-      -- handle must c property
-      must_count := must_count + 1;
-      -- .merge.m3.'|'.0.c
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 >= 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
 -- object .merge.m4
-CREATE OR REPLACE FUNCTION _jm_obj_9(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1570,6 +1258,25 @@ DECLARE
   res BOOL;
   prop TEXT;
   pval JSONB;
+  compats_0 INT;
+  shared_must_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
+  compats_1 INT;
+  shared_must_1 INT;
+  must_0_1 INT;
+  must_1_1 INT;
+  prop_1 TEXT;
+  pval_1 JSONB;
+  compats_2 INT;
+  must_0_2 INT;
+  must_1_2 INT;
+  must_2_0 INT;
+  must_3_0 INT;
+  prop_2 TEXT;
+  pval_2 JSONB;
 BEGIN
   -- merge object properties
   -- .merge
@@ -1588,9 +1295,46 @@ BEGIN
     ELSEIF prop = 'm1' THEN
       -- handle may m1 property
       -- .merge.m1
-      -- .merge.m1.'|'.0
-      -- .merge.m1.'|'.1
-      res := JSONB_TYPEOF(pval) = 'object' AND (_jm_obj_2(pval, NULL, NULL) OR _jm_obj_1(pval, NULL, NULL));
+      IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- .merge.m1.'|'
+        res := TRUE;
+        compats_0 := 3;
+        shared_must_0 := 0;
+        must_0_0 := 0;
+        must_1_0 := 0;
+        FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_0 = 'a' THEN
+            -- .merge.m1.'|'.*.a
+            res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+            shared_must_0 := shared_must_0 + 1;
+          ELSEIF prop_0 = 'b' THEN
+            -- .merge.m1.'|'.*.b
+            res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF prop_0 = 'c' THEN
+            -- .merge.m1.'|'.*.c
+            res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSE
+            -- closed
+            res := FALSE;
+          END IF;
+          IF compats_0 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1);
+        END IF;
+      ELSE
+        res := FALSE;
+      END IF;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1598,9 +1342,46 @@ BEGIN
     ELSEIF prop = 'm2' THEN
       -- handle may m2 property
       -- .merge.m2
-      -- .merge.m2.'|'.0
-      -- .merge.m2.'|'.1
-      res := JSONB_TYPEOF(pval) = 'object' AND (_jm_obj_4(pval, NULL, NULL) OR _jm_obj_3(pval, NULL, NULL));
+      IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- .merge.m2.'|'
+        res := TRUE;
+        compats_1 := 3;
+        shared_must_1 := 0;
+        must_0_1 := 0;
+        must_1_1 := 0;
+        FOR prop_1, pval_1 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_1 = 'a' THEN
+            -- .merge.m2.'|'.*.a
+            res := JSONB_TYPEOF(pval_1) = 'number' AND (pval_1)::NUMERIC(24) = (pval_1)::FLOAT8 AND (pval_1)::INT8 >= 0;
+            shared_must_1 := shared_must_1 + 1;
+          ELSEIF prop_1 = 'b' THEN
+            -- .merge.m2.'|'.*.b
+            res := JSONB_TYPEOF(pval_1) = 'number' AND (pval_1)::NUMERIC(24) = (pval_1)::FLOAT8 AND (pval_1)::INT8 >= 1;
+            compats_1 := compats_1 & 0x1;
+            must_0_1 := must_0_1 + 1;
+          ELSEIF prop_1 = 'c' THEN
+            -- .merge.m2.'|'.*.c
+            res := JSONB_TYPEOF(pval_1) = 'number' AND (pval_1)::NUMERIC(24) = (pval_1)::FLOAT8 AND (pval_1)::INT8 >= 1;
+            compats_1 := compats_1 & 0x2;
+            must_1_1 := must_1_1 + 1;
+          ELSE
+            -- closed
+            res := FALSE;
+          END IF;
+          IF compats_1 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := shared_must_1 = 1 AND ((compats_1 & 0x1) <> 0 AND must_0_1 = 1 OR (compats_1 & 0x2) <> 0 AND must_1_1 = 1);
+        END IF;
+      ELSE
+        res := FALSE;
+      END IF;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1608,11 +1389,57 @@ BEGIN
     ELSEIF prop = 'm3' THEN
       -- handle may m3 property
       -- .merge.m3
-      -- .merge.m3.'|'.0
-      -- .merge.m3.'|'.1
-      -- .merge.m3.'|'.2
-      -- .merge.m3.'|'.3
-      res := JSONB_TYPEOF(pval) = 'object' AND (_jm_obj_8(pval, NULL, NULL) OR _jm_obj_7(pval, NULL, NULL) OR _jm_obj_6(pval, NULL, NULL) OR _jm_obj_5(pval, NULL, NULL));
+      IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- .merge.m3.'|'
+        res := TRUE;
+        compats_2 := 15;
+        must_0_2 := 0;
+        must_1_2 := 0;
+        must_2_0 := 0;
+        must_3_0 := 0;
+        FOR prop_2, pval_2 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_2 = 'a' THEN
+            -- .merge.m3.'|'.*.a
+            res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 0;
+            compats_2 := compats_2 & 0x3;
+            must_0_2 := must_0_2 + 1;
+            must_1_2 := must_1_2 + 1;
+          ELSEIF prop_2 = 'c' THEN
+            -- .merge.m3.'|'.*.c
+            res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 1;
+            compats_2 := compats_2 & 0x5;
+            must_0_2 := must_0_2 + 1;
+            must_2_0 := must_2_0 + 1;
+          ELSEIF prop_2 = 'd' THEN
+            -- .merge.m3.'|'.*.d
+            res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 1;
+            compats_2 := compats_2 & 0xa;
+            must_1_2 := must_1_2 + 1;
+            must_3_0 := must_3_0 + 1;
+          ELSEIF prop_2 = 'b' THEN
+            -- .merge.m3.'|'.*.b
+            res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 0;
+            compats_2 := compats_2 & 0xc;
+            must_2_0 := must_2_0 + 1;
+            must_3_0 := must_3_0 + 1;
+          ELSE
+            -- closed
+            res := FALSE;
+          END IF;
+          IF compats_2 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := (compats_2 & 0x1) <> 0 AND must_0_2 = 2 OR (compats_2 & 0x2) <> 0 AND must_1_2 = 2 OR (compats_2 & 0x4) <> 0 AND must_2_0 = 2 OR (compats_2 & 0x8) <> 0 AND must_3_0 = 2;
+        END IF;
+      ELSE
+        res := FALSE;
+      END IF;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1620,7 +1447,7 @@ BEGIN
     ELSEIF prop = 'm4' THEN
       -- handle may m4 property
       -- .merge.m4
-      res := _jm_obj_9(pval, NULL, NULL);
+      res := _jm_obj_1(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1678,7 +1505,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .object.o0
-CREATE OR REPLACE FUNCTION _jm_obj_10(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN JSONB_TYPEOF(val) = 'object' AND jm_object_size(val) = 0;
@@ -1686,7 +1513,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .object.o1
-CREATE OR REPLACE FUNCTION _jm_obj_11(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1734,7 +1561,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .object.o2
-CREATE OR REPLACE FUNCTION _jm_obj_12(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1761,7 +1588,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .object.o3
-CREATE OR REPLACE FUNCTION _jm_obj_13(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1788,7 +1615,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .object.o4
-CREATE OR REPLACE FUNCTION _jm_obj_14(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1815,7 +1642,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .object.o5
-CREATE OR REPLACE FUNCTION _jm_obj_15(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1854,7 +1681,7 @@ BEGIN
     IF prop = 'o0' THEN
       -- handle may o0 property
       -- .object.o0
-      res := _jm_obj_10(pval, NULL, NULL);
+      res := _jm_obj_2(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1862,7 +1689,7 @@ BEGIN
     ELSEIF prop = 'o1' THEN
       -- handle may o1 property
       -- .object.o1
-      res := _jm_obj_11(pval, NULL, NULL);
+      res := _jm_obj_3(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1870,7 +1697,7 @@ BEGIN
     ELSEIF prop = 'o2' THEN
       -- handle may o2 property
       -- .object.o2
-      res := _jm_obj_12(pval, NULL, NULL);
+      res := _jm_obj_4(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1878,7 +1705,7 @@ BEGIN
     ELSEIF prop = 'o3' THEN
       -- handle may o3 property
       -- .object.o3
-      res := _jm_obj_13(pval, NULL, NULL);
+      res := _jm_obj_5(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1886,7 +1713,7 @@ BEGIN
     ELSEIF prop = 'o4' THEN
       -- handle may o4 property
       -- .object.o4
-      res := _jm_obj_14(pval, NULL, NULL);
+      res := _jm_obj_6(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1894,7 +1721,7 @@ BEGIN
     ELSEIF prop = 'o5' THEN
       -- handle may o5 property
       -- .object.o5
-      res := _jm_obj_15(pval, NULL, NULL);
+      res := _jm_obj_7(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;

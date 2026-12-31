@@ -1,8 +1,8 @@
 notag.values.json[0]: PASS
 notag.values.json[1]: PASS
-notag.values.json[2]: FAIL (.: no model matched [.'|']; .: unexpected element [.'|'.1]; .t: unexpected value for mandatory prop <t> [.'|'.1]; .t: unexpected value for model "A" [.'|'.1.t])
-notag.values.json[3]: FAIL (.: no model matched [.'|'])
-notag.values.json[4]: FAIL (.: no model matched [.'|'])
+notag.values.json[2]: FAIL (.: unexpected object [.'|']; .: unexpected value for model "A" [.'|'.*.t])
+notag.values.json[3]: FAIL (.: failed mandatory prop check [.'|'])
+notag.values.json[4]: FAIL (.: failed mandatory prop check [.'|'])
 notag.values.json[5]: FAIL (.: unexpected type [.'|'])
 notag.values.json[6]: FAIL (.: unexpected type [.'|'])
 notag.values.json[7]: FAIL (.: unexpected type [.'|'])

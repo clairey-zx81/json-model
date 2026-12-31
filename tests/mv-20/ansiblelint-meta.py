@@ -4856,60 +4856,6 @@ def json_model_57(val: Jsonable, path: Path, rep: Report) -> bool:
             return False
     return True
 
-# object .'$DependencyModel'.'&'.1.'|'.2
-def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check open must/may only props
-    # value known to be an object
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("name", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <name> [.'$DependencyModel'.'&'.1.'|'.2]", path))
-        return False
-    lpath = (path + [ "name" ]) if path is not None else None
-    # .'$DependencyModel'.'&'.1.'|'.2.name
-    res: bool = isinstance(pval, str)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.2.name]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <name> [.'$DependencyModel'.'&'.1.'|'.2]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .'$DependencyModel'.'&'.1.'|'.1
-def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check open must/may only props
-    # value known to be an object
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("src", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <src> [.'$DependencyModel'.'&'.1.'|'.1]", path))
-        return False
-    lpath = (path + [ "src" ]) if path is not None else None
-    # .'$DependencyModel'.'&'.1.'|'.1.src
-    res: bool = isinstance(pval, str)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.1.src]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <src> [.'$DependencyModel'.'&'.1.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .'$DependencyModel'.'&'.1.'|'.0
-def _jm_obj_51(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check open must/may only props
-    # value known to be an object
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("role", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <role> [.'$DependencyModel'.'&'.1.'|'.0]", path))
-        return False
-    lpath = (path + [ "role" ]) if path is not None else None
-    # .'$DependencyModel'.'&'.1.'|'.0.role
-    res: bool = isinstance(pval, str)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.0.role]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <role> [.'$DependencyModel'.'&'.1.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
-
 # check $DependencyModel (.'$DependencyModel')
 def json_model_58(val: Jsonable, path: Path, rep: Report) -> bool:
     # add non-exclusive mandatory role, src or name props
@@ -4920,25 +4866,58 @@ def json_model_58(val: Jsonable, path: Path, rep: Report) -> bool:
         res = json_model_57(val, path, rep)
         if res:
             # .'$DependencyModel'.'&'.1
-            res = isinstance(val, dict)
-            if res:
-                # .'$DependencyModel'.'&'.1.'|'.0
-                res = _jm_obj_51(val, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$DependencyModel'.'&'.1.'|'.0]", path))
-                    # .'$DependencyModel'.'&'.1.'|'.1
-                    res = _jm_obj_50(val, path, rep)
+            if isinstance(val, dict):
+                # .'$DependencyModel'.'&'.1.'|'
+                res = True
+                compats_0: int = 7
+                must_0_0: int = 0
+                must_1_0: int = 0
+                must_2_0: int = 0
+                for prop_0, pval_0 in val.items():
+                    if prop_0 == "role":
+                        # .'$DependencyModel'.'&'.1.'|'.*.role
+                        res = isinstance(pval_0, str)
+                        if res:
+                            must_0_0 += 1
+                        else:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path))
+                            compats_0 &= 0x6
+                            res = True
+                    elif prop_0 == "src":
+                        # .'$DependencyModel'.'&'.1.'|'.*.src
+                        res = isinstance(pval_0, str)
+                        if res:
+                            must_1_0 += 1
+                        else:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.src]", path))
+                            compats_0 &= 0x5
+                            res = True
+                    elif prop_0 == "name":
+                        # .'$DependencyModel'.'&'.1.'|'.*.name
+                        res = isinstance(pval_0, str)
+                        if res:
+                            must_2_0 += 1
+                        else:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path))
+                            compats_0 &= 0x3
+                            res = True
+                    else:
+                        # unexpected prop
+                        pass
+                    if compats_0 == 0x0:
+                        res = False
+                        rep is None or rep.append(("no option left  [.'$DependencyModel'.'&'.1.'|']", path))
                     if not res:
-                        rep is None or rep.append(("unexpected element [.'$DependencyModel'.'&'.1.'|'.1]", path))
-                        # .'$DependencyModel'.'&'.1.'|'.2
-                        res = _jm_obj_49(val, path, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected element [.'$DependencyModel'.'&'.1.'|'.2]", path))
+                        break
                 if res:
-                    rep is None or rep.clear()
+                    # must checks
+                    res = (compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 1
+                    if not res:
+                        rep is None or rep.append(("failed mandatory prop check [.'$DependencyModel'.'&'.1.'|']", path))
                 else:
-                    rep is None or rep.append(("no model matched [.'$DependencyModel'.'&'.1.'|']", path))
+                    rep is None or rep.append(("unexpected object [.'$DependencyModel'.'&'.1.'|']", path))
             else:
+                res = False
                 rep is None or rep.append(("unexpected type [.'$DependencyModel'.'&'.1.'|']", path))
         else:
             rep is None or rep.append(("unexpected value for model \"$DependencyModelLoose\" [.'$DependencyModel'.'&'.0]", path))

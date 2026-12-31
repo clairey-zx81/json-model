@@ -38,7 +38,7 @@ static bool json_model_17(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_18(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_20(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[18];
@@ -2472,7 +2472,7 @@ static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *r
 }
 
 // check $deprecated (.'$deprecated')
-static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$deprecated'
     if (unlikely(! json_is_object(val)))
@@ -2598,7 +2598,7 @@ const char *check_model_init(void)
         check_model_map_tab[13] = (jm_propmap_t) { "applicator", json_model_16 };
         check_model_map_tab[14] = (jm_propmap_t) { "ObjectSchema", json_model_17 };
         check_model_map_tab[15] = (jm_propmap_t) { "Schema", json_model_18 };
-        check_model_map_tab[16] = (jm_propmap_t) { "deprecated", json_model_19 };
+        check_model_map_tab[16] = (jm_propmap_t) { "deprecated", json_model_21 };
         check_model_map_tab[17] = (jm_propmap_t) { "fuzzy", json_model_20 };
         jm_sort_propmap(check_model_map_tab, 18);
     }

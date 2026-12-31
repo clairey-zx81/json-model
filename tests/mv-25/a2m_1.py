@@ -89,10 +89,51 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .
-    # .'|'.0
-    # .'|'.1
-    return json_model_4(val, None, None) or json_model_5(val, None, None)
+    if isinstance(val, dict):
+        # .'|'
+        res = True
+        compats_0: int = 3
+        must_1_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "a":
+                # .'|'.*.a
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                if res:
+                    compats_0 &= 0x1
+                else:
+                    compats_0 = 0x0
+                    res = True
+            elif prop_0 == "b":
+                # .'|'.*.b
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                if res:
+                    compats_0 &= 0x1
+                else:
+                    compats_0 = 0x0
+                    res = True
+            elif prop_0 == "c":
+                # .'|'.*.c
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if res:
+                    must_1_0 += 1
+                else:
+                    compats_0 &= 0x1
+                    res = True
+            else:
+                # unexpected prop
+                compats_0 &= 0x1
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_0 & 0x1) != 0 or (compats_0 & 0x2) != 0 and must_1_0 == 1
+    else:
+        res = False
+    return res
 
 
 # initialization guard

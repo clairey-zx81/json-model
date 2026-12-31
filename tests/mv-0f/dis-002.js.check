@@ -1,10 +1,10 @@
 dis-002.values.json[0]: PASS
 dis-002.values.json[1]: PASS
-dis-002.values.json[2]: FAIL (.: no model matched [.'|']; .: unexpected element [.'|'.0]; .: missing mandatory prop <a> [.'|'.0])
-dis-002.values.json[3]: FAIL (.: no model matched [.'|'])
-dis-002.values.json[4]: FAIL (.: no model matched [.'|'])
-dis-002.values.json[5]: FAIL (.: no model matched [.'|']; .: unexpected element [.'|'.0]; .: bad property count [.'|'.0])
-dis-002.values.json[6]: FAIL (.: no model matched [.'|'])
+dis-002.values.json[2]: FAIL (.: unexpected object [.'|']; .: no option left  [.'|'])
+dis-002.values.json[3]: FAIL (.: failed mandatory prop check [.'|'])
+dis-002.values.json[4]: FAIL (.: failed mandatory prop check [.'|'])
+dis-002.values.json[5]: FAIL (.: unexpected object [.'|']; .: no option left  [.'|'])
+dis-002.values.json[6]: FAIL (.: unexpected object [.'|']; .: unexpected prop on closed object [.'|'])
 dis-002.values.json[7]: FAIL (.: unexpected type [.'|'])
 dis-002.values.json[8]: FAIL (.: unexpected type [.'|'])
 dis-002.values.json[9]: FAIL (.: unexpected type [.'|'])

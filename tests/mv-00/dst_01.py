@@ -19,116 +19,60 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
 
 check_model_map: PropMap
 
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        return False
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        return False
-    if not ((pval := val.get("f", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, str)
-
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        return False
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        return False
-    if not ((pval := val.get("e", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, str)
-
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        return False
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        return False
-    if not ((pval := val.get("d", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, str)
-
-def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        return False
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        return False
-    if not ((pval := val.get("f", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, str)
-
-def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        return False
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        return False
-    if not ((pval := val.get("e", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, str)
-
-def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
-    if len(val) != 3:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        return False
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        return False
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        return False
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        return False
-    if not ((pval := val.get("d", UNDEFINED)) != UNDEFINED):
-        return False
-    return isinstance(pval, str)
-
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    return isinstance(val, dict) and ("d" in val and _jm_obj_5(val, None, None) or "e" in val and _jm_obj_4(val, None, None) or "f" in val and _jm_obj_3(val, None, None) or "d" in val and _jm_obj_2(val, None, None) or "e" in val and _jm_obj_1(val, None, None) or "f" in val and _jm_obj_0(val, None, None))
+    res: bool
+    if isinstance(val, dict):
+        res = True
+        compats_0: int = 63
+        shared_must_0: int = 0
+        must_0_0: int = 0
+        must_1_0: int = 0
+        must_2_0: int = 0
+        must_3_0: int = 0
+        must_4_0: int = 0
+        must_5_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "a":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                shared_must_0 += 1
+            elif prop_0 == "b":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x7
+                must_0_0 += 1
+                must_1_0 += 1
+                must_2_0 += 1
+            elif prop_0 == "d":
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x9
+                must_0_0 += 1
+                must_3_0 += 1
+            elif prop_0 == "e":
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x12
+                must_1_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "f":
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x24
+                must_2_0 += 1
+                must_5_0 += 1
+            elif prop_0 == "c":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x38
+                must_3_0 += 1
+                must_4_0 += 1
+                must_5_0 += 1
+            else:
+                res = False
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2 or (compats_0 & 0x10) != 0 and must_4_0 == 2 or (compats_0 & 0x20) != 0 and must_5_0 == 2)
+    else:
+        res = False
+    return res
 
 
 # initialization guard

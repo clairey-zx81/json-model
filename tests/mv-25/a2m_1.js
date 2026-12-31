@@ -99,10 +99,67 @@ function json_model_5(val, path, rep)
 // check $ (.)
 function json_model_1(val, path, rep)
 {
+    let res
     // .
-    // .'|'.0
-    // .'|'.1
-    return json_model_4(val, null, null) || json_model_5(val, null, null)
+    if (Object.prototype.toString.call(val) === '[object Object]')
+    {
+        // .'|'
+        res = true
+        let compats_0 = 3
+        let must_1_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
+        {
+            if (prop_0 == "a")
+            {
+                // .'|'.*.a
+                res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 0
+                if (res)
+                    compats_0 &= 0x1
+                else
+                {
+                    compats_0 = 0x0
+                    res = true
+                }
+            }
+            else if (prop_0 == "b")
+            {
+                // .'|'.*.b
+                res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 0
+                if (res)
+                    compats_0 &= 0x1
+                else
+                {
+                    compats_0 = 0x0
+                    res = true
+                }
+            }
+            else if (prop_0 == "c")
+            {
+                // .'|'.*.c
+                res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 1
+                if (res)
+                    must_1_0 += 1
+                else
+                {
+                    compats_0 &= 0x1
+                    res = true
+                }
+            }
+            else
+                // unexpected prop
+                compats_0 &= 0x1
+            if (compats_0 == 0x0)
+                res = false
+            if (! res)
+                break
+        }
+        if (res)
+            // must checks
+            res = (compats_0 & 0x1) != 0 || (compats_0 & 0x2) != 0 && must_1_0 == 1
+    }
+    else
+        res = false
+    return res
 }
 
 

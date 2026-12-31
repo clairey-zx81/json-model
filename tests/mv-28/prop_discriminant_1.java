@@ -19,293 +19,132 @@ public class prop_discriminant_1 extends ModelChecker
 
     public Map<String, Checker> prop_discriminant_1_map_pmap;
 
-    // object .'|'.4
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            if (prop.compareTo("b") == 0)
-            {
-                // handle must b property
-                must_count += 1;
-                // .'|'.4.b
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("c") == 0)
-            {
-                // handle must c property
-                must_count += 1;
-                // .'|'.4.c
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("d") == 0)
-            {
-                // handle must d property
-                must_count += 1;
-                // .'|'.4.d
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("e") == 0)
-            {
-                // handle must e property
-                must_count += 1;
-                // .'|'.4.e
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            if (prop.compareTo("r") == 0)
-            {
-                // handle may r property
-                // .'|'.4.r
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            return false;
-        }
-        return must_count == 4;
-    }
-
-    // object .'|'.3
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            if (prop.compareTo("a") == 0)
-            {
-                // handle must a property
-                must_count += 1;
-                // .'|'.3.a
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("e") == 0)
-            {
-                // handle must e property
-                must_count += 1;
-                // .'|'.3.e
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            if (prop.compareTo("s") == 0)
-            {
-                // handle may s property
-                // .'|'.3.s
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("q") == 0)
-            {
-                // handle may q property
-                // .'|'.3.q
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            return false;
-        }
-        return must_count == 2;
-    }
-
-    // object .'|'.2
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            if (prop.compareTo("a") == 0)
-            {
-                // handle must a property
-                must_count += 1;
-                // .'|'.2.a
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("d") == 0)
-            {
-                // handle must d property
-                must_count += 1;
-                // .'|'.2.d
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            if (prop.compareTo("u") == 0)
-            {
-                // handle may u property
-                // .'|'.2.u
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("x") == 0)
-            {
-                // handle may x property
-                // .'|'.2.x
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            return false;
-        }
-        return must_count == 2;
-    }
-
-    // object .'|'.1
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            if (prop.compareTo("a") == 0)
-            {
-                // handle must a property
-                must_count += 1;
-                // .'|'.1.a
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("c") == 0)
-            {
-                // handle must c property
-                must_count += 1;
-                // .'|'.1.c
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            if (prop.compareTo("v") == 0)
-            {
-                // handle may v property
-                // .'|'.1.v
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("z") == 0)
-            {
-                // handle may z property
-                // .'|'.1.z
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            return false;
-        }
-        return must_count == 2;
-    }
-
-    // object .'|'.0
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            if (prop.compareTo("a") == 0)
-            {
-                // handle must a property
-                must_count += 1;
-                // .'|'.0.a
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("b") == 0)
-            {
-                // handle must b property
-                must_count += 1;
-                // .'|'.0.b
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            if (prop.compareTo("z") == 0)
-            {
-                // handle may z property
-                // .'|'.0.z
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            else if (prop.compareTo("w") == 0)
-            {
-                // handle may w property
-                // .'|'.0.w
-                res = json.isInteger(pval) && json.asLong(pval) >= 0;
-                if (! res)
-                    return false;
-                continue;
-            }
-            return false;
-        }
-        return must_count == 2;
-    }
-
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
     {
+        boolean res;
         // objects with partial incompatible mandatory properties
         // .
-        return json.isObject(val) && (json.objectHasProp(val, "b") && _jm_obj_4(val, null, null) || json.objectHasProp(val, "c") && _jm_obj_3(val, null, null) || json.objectHasProp(val, "d") && _jm_obj_2(val, null, null) || json.objectHasProp(val, "e") && _jm_obj_1(val, null, null) || json.objectHasProp(val, "b") && _jm_obj_0(val, null, null));
+        if (json.isObject(val))
+        {
+            // .'|'
+            res = true;
+            long compats_0 = 31;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            long must_2_0 = 0;
+            long must_3_0 = 0;
+            long must_4_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
+            {
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("a") == 0)
+                {
+                    // .'|'.*.a
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0xf;
+                    must_0_0 += 1;
+                    must_1_0 += 1;
+                    must_2_0 += 1;
+                    must_3_0 += 1;
+                }
+                else if (prop_0.compareTo("b") == 0)
+                {
+                    // .'|'.*.b
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x11;
+                    must_0_0 += 1;
+                    must_4_0 += 1;
+                }
+                else if (prop_0.compareTo("z") == 0)
+                {
+                    // .'|'.*.z
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x3;
+                }
+                else if (prop_0.compareTo("w") == 0)
+                {
+                    // .'|'.*.w
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x1;
+                }
+                else if (prop_0.compareTo("c") == 0)
+                {
+                    // .'|'.*.c
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x12;
+                    must_1_0 += 1;
+                    must_4_0 += 1;
+                }
+                else if (prop_0.compareTo("v") == 0)
+                {
+                    // .'|'.*.v
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x2;
+                }
+                else if (prop_0.compareTo("d") == 0)
+                {
+                    // .'|'.*.d
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x14;
+                    must_2_0 += 1;
+                    must_4_0 += 1;
+                }
+                else if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x4;
+                }
+                else if (prop_0.compareTo("x") == 0)
+                {
+                    // .'|'.*.x
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x4;
+                }
+                else if (prop_0.compareTo("e") == 0)
+                {
+                    // .'|'.*.e
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x18;
+                    must_3_0 += 1;
+                    must_4_0 += 1;
+                }
+                else if (prop_0.compareTo("s") == 0)
+                {
+                    // .'|'.*.s
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x8;
+                }
+                else if (prop_0.compareTo("q") == 0)
+                {
+                    // .'|'.*.q
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x8;
+                }
+                else if (prop_0.compareTo("r") == 0)
+                {
+                    // .'|'.*.r
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x10;
+                }
+                else
+                    // closed
+                    res = false;
+                if (compats_0 == 0x0)
+                    res = false;
+                if (! res)
+                    break;
+            }
+            if (res)
+                // must checks
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2 || (compats_0 & 0x10) != 0 && must_4_0 == 4;
+        }
+        else
+            res = false;
+        return res;
     }
 
 

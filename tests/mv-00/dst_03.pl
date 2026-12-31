@@ -7,39 +7,48 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    return jm_is_string($pval);
-}
-
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 1;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    return jm_is_integer($pval) && $pval >= 0;
-}
 
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
-    return jm_is_object($val) && (_jm_obj_1($val, undef, undef) || _jm_obj_0($val, undef, undef));
+    my $res;
+    if (jm_is_object($val))
+    {
+        $res = 1;
+        my $compats_0 = 3;
+        my $shared_must_0 = 0;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
+        {
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "a")
+            {
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $shared_must_0++;
+            }
+            elsif ($prop_0 eq "c")
+            {
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            else
+            {
+                $res = 0;
+            }
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
+        }
+        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) || ($compats_0 & 0x2) && $must_1_0 == 1) if $res;
+    }
+    else
+    {
+        $res = 0;
+    }
+    return $res;
 }
 
 

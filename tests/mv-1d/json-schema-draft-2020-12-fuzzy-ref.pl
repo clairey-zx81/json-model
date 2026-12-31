@@ -82,7 +82,7 @@ sub json_model_17($$$);
 sub json_model_18($$$);
 sub _jm_obj_0($$$);
 sub _jm_obj_1($$$);
-sub json_model_19($$$);
+sub json_model_21($$$);
 sub json_model_20($$$);
 sub json_model_2($$$);
 my %check_model_map;
@@ -1485,7 +1485,7 @@ sub _jm_obj_1($$$)
 }
 
 # check $deprecated (.'$deprecated')
-sub json_model_19($$$)
+sub json_model_21($$$)
 {
     my ($val, $path, $rep) = @_;
     # .'$deprecated'
@@ -1729,7 +1729,7 @@ sub check_model_init()
             "applicator" => \&json_model_16,
             "ObjectSchema" => \&json_model_17,
             "Schema" => \&json_model_18,
-            "deprecated" => \&json_model_19,
+            "deprecated" => \&json_model_21,
             "fuzzy" => \&json_model_20,
         );
     }

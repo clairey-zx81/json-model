@@ -23,72 +23,50 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
 
 check_model_map: PropMap
 
-# object .'|'.1
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    # value known to be an object
-    if len(val) != 1:
-        rep is None or rep.append(("bad property count [.'|'.1]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <b> [.'|'.1]", path))
-        return False
-    lpath = (path + [ "b" ]) if path is not None else None
-    # .'|'.1.b
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.'|'.1.b]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <b> [.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .'|'.0
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    # value known to be an object
-    if len(val) != 1:
-        rep is None or rep.append(("bad property count [.'|'.0]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.'|'.0]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .'|'.0.a
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.'|'.0.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
-
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # no discriminant or
     # .
-    res: bool = isinstance(val, dict)
-    if res:
-        if "a" in val:
-            # .'|'.0
-            res = _jm_obj_1(val, path, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'|'.0]", path))
-        else:
-            if "b" in val:
-                # .'|'.1
-                res = _jm_obj_0(val, path, rep)
+    if isinstance(val, dict):
+        # .'|'
+        res = True
+        compats_0: int = 3
+        must_0_0: int = 0
+        must_1_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "a":
+                # .'|'.*.a
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                 if not res:
-                    rep is None or rep.append(("unexpected element [.'|'.1]", path))
+                    rep is None or rep.append(("not a 0 strict int [.'|'.*.a]", path))
+                compats_0 &= 0x1
+                must_0_0 += 1
+            elif prop_0 == "b":
+                # .'|'.*.b
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                if not res:
+                    rep is None or rep.append(("not a 0 strict int [.'|'.*.b]", path))
+                compats_0 &= 0x2
+                must_1_0 += 1
             else:
+                # closed
                 res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'|']", path))
+            if compats_0 == 0x0:
+                res = False
+                rep is None or rep.append(("no option left  [.'|']", path))
+            if not res:
+                break
         if res:
-            rep is None or rep.clear()
+            # must checks
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'|']", path))
         else:
-            rep is None or rep.append(("no model matched [.'|']", path))
+            rep is None or rep.append(("unexpected object [.'|']", path))
     else:
+        res = False
         rep is None or rep.append(("unexpected type [.'|']", path))
     return res
 

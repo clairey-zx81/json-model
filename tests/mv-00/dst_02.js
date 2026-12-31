@@ -7,147 +7,77 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
-function _jm_obj_0(val, path, rep)
-{
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! val.hasOwnProperty("c"))
-        return false
-    pval = val["c"]
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("f"))
-        return false
-    pval = val["f"]
-    return typeof pval == 'boolean'
-}
-
-function _jm_obj_1(val, path, rep)
-{
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! val.hasOwnProperty("c"))
-        return false
-    pval = val["c"]
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("e"))
-        return false
-    pval = val["e"]
-    return typeof pval == 'boolean'
-}
-
-function _jm_obj_2(val, path, rep)
-{
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! val.hasOwnProperty("c"))
-        return false
-    pval = val["c"]
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("d"))
-        return false
-    pval = val["d"]
-    return typeof pval == 'boolean'
-}
-
-function _jm_obj_3(val, path, rep)
-{
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! val.hasOwnProperty("b"))
-        return false
-    pval = val["b"]
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("f"))
-        return false
-    pval = val["f"]
-    return typeof pval == 'boolean'
-}
-
-function _jm_obj_4(val, path, rep)
-{
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! val.hasOwnProperty("b"))
-        return false
-    pval = val["b"]
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("e"))
-        return false
-    pval = val["e"]
-    return typeof pval == 'boolean'
-}
-
-function _jm_obj_5(val, path, rep)
-{
-    if (Object.keys(val).length != 3)
-        return false
-    let pval
-    if (! val.hasOwnProperty("b"))
-        return false
-    pval = val["b"]
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("d"))
-        return false
-    pval = val["d"]
-    return typeof pval == 'boolean'
-}
-
 function json_model_1(val, path, rep)
 {
-    return val !== null && typeof val == 'object' && !Array.isArray(val) && (val.hasOwnProperty("d") && _jm_obj_5(val, null, null) || val.hasOwnProperty("e") && _jm_obj_4(val, null, null) || val.hasOwnProperty("f") && _jm_obj_3(val, null, null) || val.hasOwnProperty("d") && _jm_obj_2(val, null, null) || val.hasOwnProperty("e") && _jm_obj_1(val, null, null) || val.hasOwnProperty("f") && _jm_obj_0(val, null, null))
+    let res
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    {
+        res = true
+        let compats_0 = 63
+        let shared_must_0 = 0
+        let must_0_0 = 0
+        let must_1_0 = 0
+        let must_2_0 = 0
+        let must_3_0 = 0
+        let must_4_0 = 0
+        let must_5_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
+        {
+            if (prop_0 == "b")
+            {
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x7
+                must_0_0 += 1
+                must_1_0 += 1
+                must_2_0 += 1
+            }
+            else if (prop_0 == "a")
+            {
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                shared_must_0 += 1
+            }
+            else if (prop_0 == "d")
+            {
+                res = typeof pval_0 == 'boolean'
+                compats_0 &= 0x9
+                must_0_0 += 1
+                must_3_0 += 1
+            }
+            else if (prop_0 == "e")
+            {
+                res = typeof pval_0 == 'boolean'
+                compats_0 &= 0x12
+                must_1_0 += 1
+                must_4_0 += 1
+            }
+            else if (prop_0 == "f")
+            {
+                res = typeof pval_0 == 'boolean'
+                compats_0 &= 0x24
+                must_2_0 += 1
+                must_5_0 += 1
+            }
+            else if (prop_0 == "c")
+            {
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x38
+                must_3_0 += 1
+                must_4_0 += 1
+                must_5_0 += 1
+            }
+            else
+                res = false
+            if (compats_0 == 0x0)
+                res = false
+            if (! res)
+                break
+        }
+        if (res)
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2 || (compats_0 & 0x10) != 0 && must_4_0 == 2 || (compats_0 & 0x20) != 0 && must_5_0 == 2)
+    }
+    else
+        res = false
+    return res
 }
 
 

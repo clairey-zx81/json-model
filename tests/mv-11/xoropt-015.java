@@ -114,159 +114,85 @@ public class xoropt_015 extends ModelChecker
         return true;
     }
 
-    // object .'$Ee'.'|'.1
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_0 = new Path(prop, path);
-            if (prop.compareTo("Y") == 0)
-            {
-                // handle must Y property
-                must_count += 1;
-                // .'$Ee'.'|'.1.Y
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.1.Y]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Ee'.'|'.1.Y]", (path != null ? lpath_0 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("Z") == 0)
-            {
-                // handle may Z property
-                // .'$Ee'.'|'.1.Z
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.1.Z]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Ee'.'|'.1.Z]", (path != null ? lpath_0 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Ee'.'|'.1]", (path != null ? lpath_0 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "Y"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <Y> [.'$Ee'.'|'.1]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Ee'.'|'.0
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_1 = new Path(prop, path);
-            if (prop.compareTo("X") == 0)
-            {
-                // handle must X property
-                must_count += 1;
-                // .'$Ee'.'|'.0.X
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.0.X]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Ee'.'|'.0.X]", (path != null ? lpath_1 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("Z") == 0)
-            {
-                // handle may Z property
-                // .'$Ee'.'|'.0.Z
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.0.Z]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Ee'.'|'.0.Z]", (path != null ? lpath_1 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Ee'.'|'.0]", (path != null ? lpath_1 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "X"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <X> [.'$Ee'.'|'.0]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
     // check $Ee (.'$Ee')
     public boolean json_model_5(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$Ee'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            if (json.objectHasProp(val, "X"))
+            // .'$Ee'.'|'
+            res = true;
+            long compats_0 = 3;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                // .'$Ee'.'|'.0
-                res = _jm_obj_1(val, path, rep);
-                if (! res)
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("X") == 0)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$Ee'.'|'.0]", path);
-                }
-            }
-            else
-            {
-                if (json.objectHasProp(val, "Y"))
-                {
-                    // .'$Ee'.'|'.1
-                    res = _jm_obj_0(val, path, rep);
+                    // .'$Ee'.'|'.*.X
+                    res = json.isString(pval_0);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected element [.'$Ee'.'|'.1]", path);
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.*.X]", path);
+                    }
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
+                }
+                else if (prop_0.compareTo("Z") == 0)
+                {
+                    // .'$Ee'.'|'.*.Z
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path);
                     }
                 }
+                else if (prop_0.compareTo("Y") == 0)
+                {
+                    // .'$Ee'.'|'.*.Y
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.*.Y]", path);
+                    }
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
+                }
                 else
+                {
+                    // closed
                     res = false;
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Ee'.'|']", path);
+                }
+                if (compats_0 == 0x0)
+                {
+                    res = false;
+                    if (rep != null) rep.addEntry("no option left  [.'$Ee'.'|']", path);
+                }
+                if (! res)
+                    break;
             }
             if (res)
             {
-                if (rep != null) rep.clearEntries();
+                // must checks
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1;
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$Ee'.'|']", path);
+                }
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$Ee'.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'$Ee'.'|']", path);
             }
         }
         else
         {
+            res = false;
             if (rep != null) rep.addEntry("unexpected type [.'$Ee'.'|']", path);
         }
         return res;

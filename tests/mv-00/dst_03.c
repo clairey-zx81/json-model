@@ -2,65 +2,47 @@
 #include <json-model.h>
 #define JSON_MODEL_VERSION "2"
 
-static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[1];
 const size_t check_model_map_size = 1;
 
-static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000061))
-        {
-            must_count += 1;
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000063)))
-        {
-            must_count += 1;
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (likely(jm_str_eq_2(prop, 0x00000061)))
-        {
-            must_count += 1;
-            res = json_is_integer(pval) && json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 1;
-}
-
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    return json_is_object(val) && (_jm_obj_1(val, NULL, NULL) || _jm_obj_0(val, NULL, NULL));
+    bool res;
+    if (likely(json_is_object(val)))
+    {
+        res = true;
+        int64_t compats_0 = 3;
+        int64_t shared_must_0 = 0;
+        int64_t must_1_0 = 0;
+        const char *prop_0;
+        json_t *pval_0;
+        json_object_foreach((json_t *) val, prop_0, pval_0)
+        {
+            if (jm_str_eq_2(prop_0, 0x00000061))
+            {
+                res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 0;
+                shared_must_0 += 1;
+            }
+            else if (likely(jm_str_eq_2(prop_0, 0x00000063)))
+            {
+                res = json_is_string(pval_0);
+                compats_0 &= 0x2;
+                must_1_0 += 1;
+            }
+            else
+                res = false;
+            if (unlikely(compats_0 == 0x0))
+                res = false;
+            if (unlikely(! res))
+                break;
+        }
+        if (res)
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) || (compats_0 & 0x2) && must_1_0 == 1);
+    }
+    else
+        res = false;
+    return res;
 }
 
 jm_check_fun_t check_model_map(const char *pname)

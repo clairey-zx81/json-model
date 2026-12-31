@@ -156,36 +156,6 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .'$Prompts'.'|'.0.suggestions.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'command' THEN
-      -- handle must command property
-      must_count := must_count + 1;
-      -- .'$Prompts'.'|'.0.suggestions.'|'.1.command
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
 CREATE OR REPLACE FUNCTION _jm_cst_2(value JSONB)
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
@@ -195,36 +165,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- object .'$Prompts'.'|'.0.suggestions.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'preset' THEN
-      -- handle must preset property
-      must_count := must_count + 1;
-      -- .'$Prompts'.'|'.0.suggestions.'|'.0.preset
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
 -- object .'$Prompts'.'|'.0
 CREATE OR REPLACE FUNCTION _jm_obj_0(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
@@ -233,6 +173,11 @@ DECLARE
   must_count INT;
   prop TEXT;
   pval JSONB;
+  compats_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
 BEGIN
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
@@ -278,9 +223,41 @@ BEGIN
     ELSEIF prop = 'suggestions' THEN
       -- handle may suggestions property
       -- .'$Prompts'.'|'.0.suggestions
-      -- .'$Prompts'.'|'.0.suggestions.'|'.0
-      -- .'$Prompts'.'|'.0.suggestions.'|'.1
-      res := JSONB_TYPEOF(pval) = 'object' AND (_jm_obj_2(pval, NULL, NULL) OR _jm_obj_1(pval, NULL, NULL));
+      IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- .'$Prompts'.'|'.0.suggestions.'|'
+        res := TRUE;
+        compats_0 := 3;
+        must_0_0 := 0;
+        must_1_0 := 0;
+        FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_0 = 'preset' THEN
+            -- .'$Prompts'.'|'.0.suggestions.'|'.*.preset
+            res := JSONB_TYPEOF(pval_0) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval_0);
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF prop_0 = 'command' THEN
+            -- .'$Prompts'.'|'.0.suggestions.'|'.*.command
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSE
+            -- closed
+            res := FALSE;
+          END IF;
+          IF compats_0 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := (compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1;
+        END IF;
+      ELSE
+        res := FALSE;
+      END IF;
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -293,7 +270,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -350,7 +327,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.2.options.'@'.0
-CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -397,7 +374,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -449,7 +426,7 @@ BEGIN
         FOR arr_2_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
           arr_2_item := pval -> arr_2_idx;
           -- .'$Prompts'.'|'.2.options.'@'.0
-          res := _jm_obj_5(arr_2_item, NULL, NULL);
+          res := _jm_obj_3(arr_2_item, NULL, NULL);
           IF NOT res THEN
             EXIT;
           END IF;
@@ -470,7 +447,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -594,7 +571,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .customCommands.'@'.0.after
-CREATE OR REPLACE FUNCTION _jm_obj_8(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -621,7 +598,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .customCommands.'@'.0
-CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -725,7 +702,7 @@ BEGIN
     ELSEIF prop = 'after' THEN
       -- handle may after property
       -- .customCommands.'@'.0.after
-      res := _jm_obj_8(pval, NULL, NULL);
+      res := _jm_obj_6(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -752,7 +729,7 @@ BEGIN
     FOR arr_3_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_3_item := val -> arr_3_idx;
       -- .customCommands.'@'.0
-      res := _jm_obj_7(arr_3_item, NULL, NULL);
+      res := _jm_obj_5(arr_3_item, NULL, NULL);
       IF NOT res THEN
         EXIT;
       END IF;
@@ -847,7 +824,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .git.commitPrefixes.'/./'
-CREATE OR REPLACE FUNCTION _jm_obj_9(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -901,7 +878,7 @@ BEGIN
     IF _jm_re_1(prop, NULL, NULL) THEN
       -- handle 1 re props
       -- .git.commitPrefixes.'/./'
-      res := _jm_obj_9(pval, NULL, NULL);
+      res := _jm_obj_7(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -2280,9 +2257,9 @@ $$ LANGUAGE plpgsql;
 TRUNCATE jm_constant_maps;
 INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
   ('_jm_map_0', JSONB '"input"', '_jm_obj_0'),
-  ('_jm_map_0', JSONB '"confirm"', '_jm_obj_3'),
-  ('_jm_map_0', JSONB '"menu"', '_jm_obj_4'),
-  ('_jm_map_0', JSONB '"menuFromCommand"', '_jm_obj_6')
+  ('_jm_map_0', JSONB '"confirm"', '_jm_obj_1'),
+  ('_jm_map_0', JSONB '"menu"', '_jm_obj_2'),
+  ('_jm_map_0', JSONB '"menuFromCommand"', '_jm_obj_4')
 ;
 
 --

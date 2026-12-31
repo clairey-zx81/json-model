@@ -39,14 +39,6 @@ static bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[5];
@@ -3122,520 +3114,8 @@ static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *r
     return true;
 }
 
-// object .merge.m1.'|'.1
-static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m1.'|'.1]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_27 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000061))
-        {
-            // handle must a property
-            must_count += 1;
-            // .merge.m1.'|'.1.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m1.'|'.1.a]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m1.'|'.1.a]", (path ? &lpath_27 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000063)))
-        {
-            // handle must c property
-            must_count += 1;
-            // .merge.m1.'|'.1.c
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m1.'|'.1.c]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m1.'|'.1.c]", (path ? &lpath_27 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m1.'|'.1]", (path ? &lpath_27 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "a") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <a> [.merge.m1.'|'.1]", path);
-            }
-            if (! (json_object_get(val, "c") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <c> [.merge.m1.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .merge.m1.'|'.0
-static INLINE bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m1.'|'.0]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_28 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000061))
-        {
-            // handle must a property
-            must_count += 1;
-            // .merge.m1.'|'.0.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m1.'|'.0.a]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m1.'|'.0.a]", (path ? &lpath_28 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000062)))
-        {
-            // handle must b property
-            must_count += 1;
-            // .merge.m1.'|'.0.b
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m1.'|'.0.b]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m1.'|'.0.b]", (path ? &lpath_28 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m1.'|'.0]", (path ? &lpath_28 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "a") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <a> [.merge.m1.'|'.0]", path);
-            }
-            if (! (json_object_get(val, "b") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <b> [.merge.m1.'|'.0]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .merge.m2.'|'.1
-static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m2.'|'.1]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_29 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000061))
-        {
-            // handle must a property
-            must_count += 1;
-            // .merge.m2.'|'.1.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m2.'|'.1.a]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m2.'|'.1.a]", (path ? &lpath_29 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000063)))
-        {
-            // handle must c property
-            must_count += 1;
-            // .merge.m2.'|'.1.c
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m2.'|'.1.c]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m2.'|'.1.c]", (path ? &lpath_29 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m2.'|'.1]", (path ? &lpath_29 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "a") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <a> [.merge.m2.'|'.1]", path);
-            }
-            if (! (json_object_get(val, "c") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <c> [.merge.m2.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .merge.m2.'|'.0
-static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m2.'|'.0]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_30 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000061))
-        {
-            // handle must a property
-            must_count += 1;
-            // .merge.m2.'|'.0.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m2.'|'.0.a]", (path ? &lpath_30 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m2.'|'.0.a]", (path ? &lpath_30 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000062)))
-        {
-            // handle must b property
-            must_count += 1;
-            // .merge.m2.'|'.0.b
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m2.'|'.0.b]", (path ? &lpath_30 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m2.'|'.0.b]", (path ? &lpath_30 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m2.'|'.0]", (path ? &lpath_30 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "a") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <a> [.merge.m2.'|'.0]", path);
-            }
-            if (! (json_object_get(val, "b") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <b> [.merge.m2.'|'.0]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .merge.m3.'|'.3
-static INLINE bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m3.'|'.3]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_31 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000062))
-        {
-            // handle must b property
-            must_count += 1;
-            // .merge.m3.'|'.3.b
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.3.b]", (path ? &lpath_31 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.3.b]", (path ? &lpath_31 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000064)))
-        {
-            // handle must d property
-            must_count += 1;
-            // .merge.m3.'|'.3.d
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.3.d]", (path ? &lpath_31 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.3.d]", (path ? &lpath_31 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m3.'|'.3]", (path ? &lpath_31 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "b") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <b> [.merge.m3.'|'.3]", path);
-            }
-            if (! (json_object_get(val, "d") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <d> [.merge.m3.'|'.3]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .merge.m3.'|'.2
-static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m3.'|'.2]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_32 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000062))
-        {
-            // handle must b property
-            must_count += 1;
-            // .merge.m3.'|'.2.b
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.2.b]", (path ? &lpath_32 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.2.b]", (path ? &lpath_32 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000063)))
-        {
-            // handle must c property
-            must_count += 1;
-            // .merge.m3.'|'.2.c
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.2.c]", (path ? &lpath_32 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.2.c]", (path ? &lpath_32 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m3.'|'.2]", (path ? &lpath_32 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "b") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <b> [.merge.m3.'|'.2]", path);
-            }
-            if (! (json_object_get(val, "c") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <c> [.merge.m3.'|'.2]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .merge.m3.'|'.1
-static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m3.'|'.1]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_33 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000061))
-        {
-            // handle must a property
-            must_count += 1;
-            // .merge.m3.'|'.1.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.1.a]", (path ? &lpath_33 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.1.a]", (path ? &lpath_33 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000064)))
-        {
-            // handle must d property
-            must_count += 1;
-            // .merge.m3.'|'.1.d
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.1.d]", (path ? &lpath_33 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.1.d]", (path ? &lpath_33 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m3.'|'.1]", (path ? &lpath_33 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "a") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <a> [.merge.m3.'|'.1]", path);
-            }
-            if (! (json_object_get(val, "d") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <d> [.merge.m3.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .merge.m3.'|'.0
-static INLINE bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.merge.m3.'|'.0]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_34 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000061))
-        {
-            // handle must a property
-            must_count += 1;
-            // .merge.m3.'|'.0.a
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.0.a]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.0.a]", (path ? &lpath_34 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000063)))
-        {
-            // handle must c property
-            must_count += 1;
-            // .merge.m3.'|'.0.c
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.0.c]", (path ? &lpath_34 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m3.'|'.0.c]", (path ? &lpath_34 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m3.'|'.0]", (path ? &lpath_34 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "a") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <a> [.merge.m3.'|'.0]", path);
-            }
-            if (! (json_object_get(val, "c") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <c> [.merge.m3.'|'.0]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
 // object .merge.m4
-static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -3648,7 +3128,7 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_35 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_27 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_2(prop, 0x00000061)))
         {
             // handle must a property
@@ -3657,8 +3137,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.a]", (path ? &lpath_35 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.a]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.a]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.a]", (path ? &lpath_27 : NULL));
                 return false;
             }
             continue;
@@ -3671,8 +3151,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.b]", (path ? &lpath_35 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.b]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.b]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.b]", (path ? &lpath_27 : NULL));
                 return false;
             }
             continue;
@@ -3685,8 +3165,8 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.c]", (path ? &lpath_35 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.c]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.c]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.c]", (path ? &lpath_27 : NULL));
                 return false;
             }
             continue;
@@ -3699,13 +3179,13 @@ static INLINE bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *r
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 0;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.d]", (path ? &lpath_35 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.d]", (path ? &lpath_35 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m4.d]", (path ? &lpath_27 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.merge.m4.d]", (path ? &lpath_27 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m4]", (path ? &lpath_35 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.merge.m4]", (path ? &lpath_27 : NULL));
         return false;
     }
     if (unlikely(must_count != 4))
@@ -3765,32 +3245,81 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may m1 property
             // .merge.m1
-            res = json_is_object(pval);
-            if (likely(res))
+            if (likely(json_is_object(pval)))
             {
-                // .merge.m1.'|'.0
-                res = _jm_obj_23(pval, (path ? &lpath_25 : NULL), rep);
-                if (unlikely(! res))
+                // .merge.m1.'|'
+                res = true;
+                int64_t compats_0 = 3;
+                int64_t shared_must_0 = 0;
+                int64_t must_0_0 = 0;
+                int64_t must_1_0 = 0;
+                const char *prop_0;
+                json_t *pval_0;
+                json_object_foreach((json_t *) pval, prop_0, pval_0)
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m1.'|'.0]", (path ? &lpath_25 : NULL));
-                    // .merge.m1.'|'.1
-                    res = _jm_obj_22(pval, (path ? &lpath_25 : NULL), rep);
+                    if (unlikely(jm_str_eq_2(prop_0, 0x00000061)))
+                    {
+                        // .merge.m1.'|'.*.a
+                        res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m1.'|'.*.a]", (path ? &lpath_25 : NULL));
+                        }
+                        shared_must_0 += 1;
+                    }
+                    else if (jm_str_eq_2(prop_0, 0x00000062))
+                    {
+                        // .merge.m1.'|'.*.b
+                        res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m1.'|'.*.b]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
+                    }
+                    else if (likely(jm_str_eq_2(prop_0, 0x00000063)))
+                    {
+                        // .merge.m1.'|'.*.c
+                        res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m1.'|'.*.c]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_0 &= 0x2;
+                        must_1_0 += 1;
+                    }
+                    else
+                    {
+                        // closed
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.merge.m1.'|']", (path ? &lpath_25 : NULL));
+                    }
+                    if (unlikely(compats_0 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no option left  [.merge.m1.'|']", (path ? &lpath_25 : NULL));
+                    }
+                    if (unlikely(! res))
+                        break;
+                }
+                if (res)
+                {
+                    // must checks
+                    res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m1.'|'.1]", (path ? &lpath_25 : NULL));
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.merge.m1.'|']", (path ? &lpath_25 : NULL));
                     }
-                }
-                if (likely(res))
-                {
-                    if (rep) jm_report_free_entries(rep);
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "no model matched [.merge.m1.'|']", (path ? &lpath_25 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.merge.m1.'|']", (path ? &lpath_25 : NULL));
                 }
             }
             else
             {
+                res = false;
                 if (rep) jm_report_add_entry(rep, "unexpected type [.merge.m1.'|']", (path ? &lpath_25 : NULL));
             }
             if (unlikely(! res))
@@ -3804,32 +3333,81 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may m2 property
             // .merge.m2
-            res = json_is_object(pval);
-            if (likely(res))
+            if (likely(json_is_object(pval)))
             {
-                // .merge.m2.'|'.0
-                res = _jm_obj_25(pval, (path ? &lpath_25 : NULL), rep);
-                if (unlikely(! res))
+                // .merge.m2.'|'
+                res = true;
+                int64_t compats_1 = 3;
+                int64_t shared_must_1 = 0;
+                int64_t must_0_1 = 0;
+                int64_t must_1_1 = 0;
+                const char *prop_1;
+                json_t *pval_1;
+                json_object_foreach((json_t *) pval, prop_1, pval_1)
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m2.'|'.0]", (path ? &lpath_25 : NULL));
-                    // .merge.m2.'|'.1
-                    res = _jm_obj_24(pval, (path ? &lpath_25 : NULL), rep);
+                    if (unlikely(jm_str_eq_2(prop_1, 0x00000061)))
+                    {
+                        // .merge.m2.'|'.*.a
+                        res = json_is_integer(pval_1) && jm_json_integer_value(pval_1) >= 0;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m2.'|'.*.a]", (path ? &lpath_25 : NULL));
+                        }
+                        shared_must_1 += 1;
+                    }
+                    else if (jm_str_eq_2(prop_1, 0x00000062))
+                    {
+                        // .merge.m2.'|'.*.b
+                        res = json_is_integer(pval_1) && jm_json_integer_value(pval_1) >= 1;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m2.'|'.*.b]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_1 &= 0x1;
+                        must_0_1 += 1;
+                    }
+                    else if (likely(jm_str_eq_2(prop_1, 0x00000063)))
+                    {
+                        // .merge.m2.'|'.*.c
+                        res = json_is_integer(pval_1) && jm_json_integer_value(pval_1) >= 1;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m2.'|'.*.c]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_1 &= 0x2;
+                        must_1_1 += 1;
+                    }
+                    else
+                    {
+                        // closed
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.merge.m2.'|']", (path ? &lpath_25 : NULL));
+                    }
+                    if (unlikely(compats_1 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no option left  [.merge.m2.'|']", (path ? &lpath_25 : NULL));
+                    }
+                    if (unlikely(! res))
+                        break;
+                }
+                if (res)
+                {
+                    // must checks
+                    res = shared_must_1 == 1 && ((compats_1 & 0x1) && must_0_1 == 1 || (compats_1 & 0x2) && must_1_1 == 1);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m2.'|'.1]", (path ? &lpath_25 : NULL));
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.merge.m2.'|']", (path ? &lpath_25 : NULL));
                     }
-                }
-                if (likely(res))
-                {
-                    if (rep) jm_report_free_entries(rep);
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "no model matched [.merge.m2.'|']", (path ? &lpath_25 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.merge.m2.'|']", (path ? &lpath_25 : NULL));
                 }
             }
             else
             {
+                res = false;
                 if (rep) jm_report_add_entry(rep, "unexpected type [.merge.m2.'|']", (path ? &lpath_25 : NULL));
             }
             if (unlikely(! res))
@@ -3843,73 +3421,98 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may m3 property
             // .merge.m3
-            res = json_is_object(pval);
-            if (likely(res))
+            if (likely(json_is_object(pval)))
             {
-                if (json_object_get(pval, "a") != NULL)
+                // .merge.m3.'|'
+                res = true;
+                int64_t compats_2 = 15;
+                int64_t must_0_2 = 0;
+                int64_t must_1_2 = 0;
+                int64_t must_2_0 = 0;
+                int64_t must_3_0 = 0;
+                const char *prop_2;
+                json_t *pval_2;
+                json_object_foreach((json_t *) pval, prop_2, pval_2)
                 {
-                    // .merge.m3.'|'.0
-                    res = _jm_obj_29(pval, (path ? &lpath_25 : NULL), rep);
-                    if (unlikely(! res))
+                    if (unlikely(jm_str_eq_2(prop_2, 0x00000061)))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m3.'|'.0]", (path ? &lpath_25 : NULL));
-                    }
-                }
-                else
-                    res = false;
-                if (! res)
-                {
-                    if (json_object_get(pval, "a") != NULL)
-                    {
-                        // .merge.m3.'|'.1
-                        res = _jm_obj_28(pval, (path ? &lpath_25 : NULL), rep);
+                        // .merge.m3.'|'.*.a
+                        res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m3.'|'.1]", (path ? &lpath_25 : NULL));
+                            if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.*.a]", (path ? &lpath_25 : NULL));
                         }
+                        compats_2 &= 0x3;
+                        must_0_2 += 1;
+                        must_1_2 += 1;
+                    }
+                    else if (unlikely(jm_str_eq_2(prop_2, 0x00000063)))
+                    {
+                        // .merge.m3.'|'.*.c
+                        res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 1;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.*.c]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_2 &= 0x5;
+                        must_0_2 += 1;
+                        must_2_0 += 1;
+                    }
+                    else if (jm_str_eq_2(prop_2, 0x00000064))
+                    {
+                        // .merge.m3.'|'.*.d
+                        res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 1;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 1 strict int [.merge.m3.'|'.*.d]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_2 &= 0xa;
+                        must_1_2 += 1;
+                        must_3_0 += 1;
+                    }
+                    else if (likely(jm_str_eq_2(prop_2, 0x00000062)))
+                    {
+                        // .merge.m3.'|'.*.b
+                        res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.*.b]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_2 &= 0xc;
+                        must_2_0 += 1;
+                        must_3_0 += 1;
                     }
                     else
-                        res = false;
-                    if (! res)
                     {
-                        if (json_object_get(pval, "b") != NULL)
-                        {
-                            // .merge.m3.'|'.2
-                            res = _jm_obj_27(pval, (path ? &lpath_25 : NULL), rep);
-                            if (unlikely(! res))
-                            {
-                                if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m3.'|'.2]", (path ? &lpath_25 : NULL));
-                            }
-                        }
-                        else
-                            res = false;
-                        if (! res)
-                        {
-                            if (json_object_get(pval, "b") != NULL)
-                            {
-                                // .merge.m3.'|'.3
-                                res = _jm_obj_26(pval, (path ? &lpath_25 : NULL), rep);
-                                if (unlikely(! res))
-                                {
-                                    if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m3.'|'.3]", (path ? &lpath_25 : NULL));
-                                }
-                            }
-                            else
-                                res = false;
-                        }
+                        // closed
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.merge.m3.'|']", (path ? &lpath_25 : NULL));
                     }
+                    if (unlikely(compats_2 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no option left  [.merge.m3.'|']", (path ? &lpath_25 : NULL));
+                    }
+                    if (unlikely(! res))
+                        break;
                 }
-                if (likely(res))
+                if (res)
                 {
-                    if (rep) jm_report_free_entries(rep);
+                    // must checks
+                    res = (compats_2 & 0x1) && must_0_2 == 2 || (compats_2 & 0x2) && must_1_2 == 2 || (compats_2 & 0x4) && must_2_0 == 2 || (compats_2 & 0x8) && must_3_0 == 2;
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.merge.m3.'|']", (path ? &lpath_25 : NULL));
+                    }
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "no model matched [.merge.m3.'|']", (path ? &lpath_25 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.merge.m3.'|']", (path ? &lpath_25 : NULL));
                 }
             }
             else
             {
+                res = false;
                 if (rep) jm_report_add_entry(rep, "unexpected type [.merge.m3.'|']", (path ? &lpath_25 : NULL));
             }
             if (unlikely(! res))
@@ -3923,7 +3526,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
         {
             // handle may m4 property
             // .merge.m4
-            res = _jm_obj_30(pval, (path ? &lpath_25 : NULL), rep);
+            res = _jm_obj_22(pval, (path ? &lpath_25 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected element [.merge.m4]", (path ? &lpath_25 : NULL));

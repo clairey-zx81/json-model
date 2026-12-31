@@ -1594,7 +1594,7 @@ public class json_schema_draft_2020_12_fuzzy_ref extends ModelChecker
     }
 
     // check $deprecated (.'$deprecated')
-    public boolean json_model_19(Object val, Path path, Report rep)
+    public boolean json_model_21(Object val, Path path, Report rep)
     {
         // .'$deprecated'
         if (! json.isObject(val))
@@ -1820,7 +1820,7 @@ public class json_schema_draft_2020_12_fuzzy_ref extends ModelChecker
             json_schema_draft_2020_12_fuzzy_ref_map_pmap.put("applicator", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_16(o, p, r);} });
             json_schema_draft_2020_12_fuzzy_ref_map_pmap.put("ObjectSchema", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_17(o, p, r);} });
             json_schema_draft_2020_12_fuzzy_ref_map_pmap.put("Schema", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_18(o, p, r);} });
-            json_schema_draft_2020_12_fuzzy_ref_map_pmap.put("deprecated", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_19(o, p, r);} });
+            json_schema_draft_2020_12_fuzzy_ref_map_pmap.put("deprecated", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_21(o, p, r);} });
             json_schema_draft_2020_12_fuzzy_ref_map_pmap.put("fuzzy", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_20(o, p, r);} });
                 super.init(json);
             }

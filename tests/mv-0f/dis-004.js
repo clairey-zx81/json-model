@@ -11,106 +11,72 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
-// object .'$Aa'.'|'.1
-function _jm_obj_0(val, path, rep)
-{
-    // check close must only props
-    // value known to be an object
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'$Aa'.'|'.1]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("b"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <b> [.'$Aa'.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["b"]) : null
-    pval = val["b"]
-    // .'$Aa'.'|'.1.b
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.'$Aa'.'|'.1.b]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <b> [.'$Aa'.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .'$Aa'.'|'.0
-function _jm_obj_1(val, path, rep)
-{
-    // check close must only props
-    // value known to be an object
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'$Aa'.'|'.0]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.'$Aa'.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .'$Aa'.'|'.0.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.'$Aa'.'|'.0.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.'$Aa'.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
 // check $Aa (.'$Aa')
 function json_model_2(val, path, rep)
 {
+    let res
     // .'$Aa'
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        if (val.hasOwnProperty("a"))
+        // .'$Aa'.'|'
+        res = true
+        let compats_0 = 3
+        let must_0_0 = 0
+        let must_1_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            // .'$Aa'.'|'.0
-            res = _jm_obj_1(val, path, rep)
-            if (! res)
-                rep !== null && rep.push(["unexpected element [.'$Aa'.'|'.0]", path])
-        }
-        else
-        {
-            if (val.hasOwnProperty("b"))
+            if (prop_0 == "a")
             {
-                // .'$Aa'.'|'.1
-                res = _jm_obj_0(val, path, rep)
+                // .'$Aa'.'|'.*.a
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 if (! res)
-                    rep !== null && rep.push(["unexpected element [.'$Aa'.'|'.1]", path])
+                    rep !== null && rep.push(["not a 0 strict int [.'$Aa'.'|'.*.a]", path])
+                compats_0 &= 0x1
+                must_0_0 += 1
+            }
+            else if (prop_0 == "b")
+            {
+                // .'$Aa'.'|'.*.b
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                if (! res)
+                    rep !== null && rep.push(["not a 1 strict int [.'$Aa'.'|'.*.b]", path])
+                compats_0 &= 0x2
+                must_1_0 += 1
             }
             else
+            {
+                // closed
                 res = false
+                rep !== null && rep.push(["unexpected prop on closed object [.'$Aa'.'|']", path])
+            }
+            if (compats_0 == 0x0)
+            {
+                res = false
+                rep !== null && rep.push(["no option left  [.'$Aa'.'|']", path])
+            }
+            if (! res)
+                break
         }
         if (res)
         {
-            if (rep !== null) rep.length = 0
+            // must checks
+            res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1
+            if (! res)
+                rep !== null && rep.push(["failed mandatory prop check [.'$Aa'.'|']", path])
         }
         else
-            rep !== null && rep.push(["no model matched [.'$Aa'.'|']", path])
+            rep !== null && rep.push(["unexpected object [.'$Aa'.'|']", path])
     }
     else
+    {
+        res = false
         rep !== null && rep.push(["unexpected type [.'$Aa'.'|']", path])
+    }
     return res
 }
 
 // object .'$Bb'.'|'.0
-function _jm_obj_2(val, path, rep)
+function _jm_obj_0(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
@@ -148,7 +114,7 @@ function json_model_3(val, path, rep)
 {
     // .'$Bb'
     // .'$Bb'.'|'.0
-    let res = _jm_obj_2(val, path, rep)
+    let res = _jm_obj_0(val, path, rep)
     if (! res)
     {
         rep !== null && rep.push(["unexpected element [.'$Bb'.'|'.0]", path])

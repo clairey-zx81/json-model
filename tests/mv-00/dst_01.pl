@@ -7,127 +7,84 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
-sub _jm_obj_2($$$);
-sub _jm_obj_3($$$);
-sub _jm_obj_4($$$);
-sub _jm_obj_5($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    $res = jm_is_integer($pval) && $pval >= 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"f"};
-    $pval = $$val{"f"};
-    return jm_is_string($pval);
-}
-
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    $res = jm_is_integer($pval) && $pval >= 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"e"};
-    $pval = $$val{"e"};
-    return jm_is_string($pval);
-}
-
-sub _jm_obj_2($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    $res = jm_is_integer($pval) && $pval >= 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"d"};
-    $pval = $$val{"d"};
-    return jm_is_string($pval);
-}
-
-sub _jm_obj_3($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"b"};
-    $pval = $$val{"b"};
-    $res = jm_is_integer($pval) && $pval >= 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"f"};
-    $pval = $$val{"f"};
-    return jm_is_string($pval);
-}
-
-sub _jm_obj_4($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"b"};
-    $pval = $$val{"b"};
-    $res = jm_is_integer($pval) && $pval >= 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"e"};
-    $pval = $$val{"e"};
-    return jm_is_string($pval);
-}
-
-sub _jm_obj_5($$$)
-{
-    my ($val, $path, $rep) = @_;
-    return 0 if jm_obj_size($val) != 3;
-    my $pval;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    my $res = jm_is_integer($pval) && $pval >= 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"b"};
-    $pval = $$val{"b"};
-    $res = jm_is_integer($pval) && $pval >= 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"d"};
-    $pval = $$val{"d"};
-    return jm_is_string($pval);
-}
 
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
-    return jm_is_object($val) && (exists $$val{"d"} && _jm_obj_5($val, undef, undef) || exists $$val{"e"} && _jm_obj_4($val, undef, undef) || exists $$val{"f"} && _jm_obj_3($val, undef, undef) || exists $$val{"d"} && _jm_obj_2($val, undef, undef) || exists $$val{"e"} && _jm_obj_1($val, undef, undef) || exists $$val{"f"} && _jm_obj_0($val, undef, undef));
+    my $res;
+    if (jm_is_object($val))
+    {
+        $res = 1;
+        my $compats_0 = 63;
+        my $shared_must_0 = 0;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
+        my $must_3_0 = 0;
+        my $must_4_0 = 0;
+        my $must_5_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
+        {
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "a")
+            {
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $shared_must_0++;
+            }
+            elsif ($prop_0 eq "b")
+            {
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x7;
+                $must_0_0++;
+                $must_1_0++;
+                $must_2_0++;
+            }
+            elsif ($prop_0 eq "d")
+            {
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x9;
+                $must_0_0++;
+                $must_3_0++;
+            }
+            elsif ($prop_0 eq "e")
+            {
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x12;
+                $must_1_0++;
+                $must_4_0++;
+            }
+            elsif ($prop_0 eq "f")
+            {
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x24;
+                $must_2_0++;
+                $must_5_0++;
+            }
+            elsif ($prop_0 eq "c")
+            {
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x38;
+                $must_3_0++;
+                $must_4_0++;
+                $must_5_0++;
+            }
+            else
+            {
+                $res = 0;
+            }
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
+        }
+        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 || ($compats_0 & 0x4) && $must_2_0 == 2 || ($compats_0 & 0x8) && $must_3_0 == 2 || ($compats_0 & 0x10) && $must_4_0 == 2 || ($compats_0 & 0x20) && $must_5_0 == 2) if $res;
+    }
+    else
+    {
+        $res = 0;
+    }
+    return $res;
 }
 
 

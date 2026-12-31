@@ -9,7 +9,7 @@
         "~": "https://json-model.org/models/json-model"
       },
       "#": "Symbol 1",
-      "": "https://json-model.org/models/openapi-311-models"
+      "": "https://json-model.org/models/openapi-31-models"
     },
     "@": "$openapi",
     "~": "https://json-model.org/models/json-model"
@@ -17,45 +17,121 @@
   {
     "#": "JsonModel 3 with defs",
     "$": {
-      "OpenAPI": {
-        "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
-        "info": "$Info",
-        "?servers": [
-          "$Server"
-        ],
-        "?paths": "$Paths",
-        "?webhooks": {
-          "": "$PathItem"
-        },
-        "?components": "$Components",
-        "?security": [
-          "$SecurityRequirement"
-        ],
-        "?tags": [
-          "$Tag"
-        ],
-        "?externalDocs": "$ExternalDocumentation",
+      "Extension": {
         "/^x-/": "$ANY",
-        "?jsonModelVersion": "$URL",
         "#": "JsonModel 4"
+      },
+      "openapiMust": {
+        "|": [
+          {
+            "paths": "$Paths",
+            "?webhooks": {
+              "": "$PathItem"
+            },
+            "?components": "$Components"
+          },
+          {
+            "?paths": "$Paths",
+            "webhooks": {
+              "": "$PathItem"
+            },
+            "?components": "$Components"
+          },
+          {
+            "?paths": "$Paths",
+            "?webhooks": {
+              "": "$PathItem"
+            },
+            "components": "$Components"
+          }
+        ],
+        "#": "JsonModel 5"
+      },
+      "OpenAPI": {
+        "|": [
+          {
+            "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
+            "info": "$Info",
+            "paths": "$Paths",
+            "?servers": [
+              "$Server"
+            ],
+            "?security": [
+              "$SecurityRequirement"
+            ],
+            "?tags": [
+              "$Tag"
+            ],
+            "?externalDocs": "$ExternalDocumentation",
+            "?jsonModelVersion": "$URL",
+            "?webhooks": {
+              "": "$PathItem"
+            },
+            "?components": "$Components",
+            "/^x-/": "$ANY"
+          },
+          {
+            "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
+            "info": "$Info",
+            "webhooks": {
+              "": "$PathItem"
+            },
+            "?servers": [
+              "$Server"
+            ],
+            "?security": [
+              "$SecurityRequirement"
+            ],
+            "?tags": [
+              "$Tag"
+            ],
+            "?externalDocs": "$ExternalDocumentation",
+            "?jsonModelVersion": "$URL",
+            "?paths": "$Paths",
+            "?components": "$Components",
+            "/^x-/": "$ANY"
+          },
+          {
+            "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
+            "info": "$Info",
+            "components": "$Components",
+            "?servers": [
+              "$Server"
+            ],
+            "?security": [
+              "$SecurityRequirement"
+            ],
+            "?tags": [
+              "$Tag"
+            ],
+            "?externalDocs": "$ExternalDocumentation",
+            "?jsonModelVersion": "$URL",
+            "?paths": "$Paths",
+            "?webhooks": {
+              "": "$PathItem"
+            },
+            "/^x-/": "$ANY"
+          }
+        ],
+        "#": "JsonModel 6"
       },
       "Info": {
         "title": "",
         "?summary": "",
         "?description": "",
-        "?termsOfService": "",
+        "?termsOfService": "$URI",
         "?contact": "$Contact",
         "?license": "$License",
         "version": "",
         "/^x-/": "$ANY",
-        "#": "JsonModel 5"
+        "#": "JsonModel 7"
       },
       "Contact": {
         "?name": "",
         "?url": "$URL",
-        "?email": "",
+        "?email": "$EMAIL",
         "/^x-/": "$ANY",
-        "#": "JsonModel 6"
+        "#": "JsonModel 8"
       },
       "License": {
         "|": [
@@ -74,16 +150,16 @@
             "/^x\\-.*$/": "$ANY"
           }
         ],
-        "#": "JsonModel 7"
+        "#": "JsonModel 9"
       },
       "Server": {
-        "url": "$URL",
-        "?description": "",
+        "url": "/^[^ ]+$/",
         "?variables": {
           "": "$ServerVariable"
         },
+        "?description": "",
         "/^x-/": "$ANY",
-        "#": "JsonModel 8"
+        "#": "JsonModel 10"
       },
       "ServerVariable": {
         "?enum": [
@@ -92,7 +168,7 @@
         "default": "",
         "?description": "",
         "/^x-/": "$ANY",
-        "#": "JsonModel 9"
+        "#": "JsonModel 11"
       },
       "Components": {
         "?responses": {
@@ -171,12 +247,12 @@
         "?models": {
           "": "$Model"
         },
-        "#": "JsonModel 10"
+        "#": "JsonModel 12"
       },
       "Paths": {
         "/^//": "$PathItem",
         "/^x-/": "$ANY",
-        "#": "JsonModel 11"
+        "#": "JsonModel 13"
       },
       "PathItem": {
         "?$ref": "$URI",
@@ -191,7 +267,7 @@
         "?patch": "$Operation",
         "?trace": "$Operation",
         "?servers": [
-          "$Operation"
+          "$Server"
         ],
         "?parameters": [
           {
@@ -202,7 +278,7 @@
           }
         ],
         "/^x-/": "$ANY",
-        "#": "JsonModel 12"
+        "#": "JsonModel 14"
       },
       "Operation": {
         "?tags": [
@@ -243,53 +319,22 @@
           "$Server"
         ],
         "/^x-/": "$ANY",
-        "#": "JsonModel 13"
+        "#": "JsonModel 15"
       },
       "ExternalDocumentation": {
         "?description": "",
         "url": "$URL",
         "/^x-/": "$ANY",
-        "#": "JsonModel 14"
-      },
-      "parameterShare": {
-        "?description": "",
-        "?required": true,
-        "?deprecated": true,
-        "?allowEmptyValue": true,
-        "/^x-/": "$ANY",
-        "#": "JsonModel 15"
-      },
-      "commonParameter": {
-        "name": "",
-        "in": {
-          "|": [
-            "_query",
-            "_header",
-            "_path",
-            "_cookie"
-          ]
-        },
-        "?description": "",
-        "?required": true,
-        "?deprecated": true,
-        "?allowEmptyValue": true,
-        "/^x-/": "$ANY",
         "#": "JsonModel 16"
       },
-      "Style": {
-        "|": [
-          "_matrix",
-          "_label",
-          "_form",
-          "_simple",
-          "_spaceDelimited",
-          "_pipeDelimited",
-          "_deepObject"
-        ],
+      "stuffShare": {
+        "?description": "",
+        "?required": true,
+        "?deprecated": true,
+        "/^x-/": "$ANY",
         "#": "JsonModel 17"
       },
       "parameterSchemaOnly": {
-        "?style": "$Style",
         "?explode": true,
         "?allowReserved": true,
         "?example": "$ANY",
@@ -301,32 +346,69 @@
             ]
           }
         },
-        "?model": "$Model",
+        "model": "$Model",
         "#": "JsonModel 18"
       },
       "parameterContentOnly": {
-        "?content": {
-          "": "$MediaType"
+        "content": {
+          "@": {
+            "": "$MediaType"
+          },
+          "=": 1
         },
         "#": "JsonModel 19"
+      },
+      "inStyles": {
+        "|": [
+          {
+            "in": "_path",
+            "?style": {
+              "|": [
+                "_matrix",
+                "_label",
+                "_simple"
+              ]
+            }
+          },
+          {
+            "in": "_header",
+            "?style": "_simple"
+          },
+          {
+            "in": "_query",
+            "?style": {
+              "|": [
+                "_form",
+                "_spaceDelimited",
+                "_pipeDelimited",
+                "_deepObject"
+              ]
+            }
+          },
+          {
+            "in": "_cookie",
+            "?style": "_form"
+          }
+        ],
+        "#": "JsonModel 20"
       },
       "Parameter": {
         "|": [
           {
             "name": "",
-            "in": {
-              "|": [
-                "_query",
-                "_header",
-                "_path",
-                "_cookie"
-              ]
-            },
+            "in": "_path",
+            "model": "$Model",
+            "?allowEmptyValue": true,
             "?description": "",
             "?required": true,
             "?deprecated": true,
-            "?allowEmptyValue": true,
-            "?style": "$Style",
+            "?style": {
+              "|": [
+                "_matrix",
+                "_label",
+                "_simple"
+              ]
+            },
             "?explode": true,
             "?allowReserved": true,
             "?example": "$ANY",
@@ -338,30 +420,160 @@
                 ]
               }
             },
-            "?model": "$Model",
             "/^x-/": "$ANY"
           },
           {
             "name": "",
-            "in": {
-              "|": [
-                "_query",
-                "_header",
-                "_path",
-                "_cookie"
-              ]
+            "in": "_path",
+            "content": {
+              "@": {
+                "": "$MediaType"
+              },
+              "=": 1
             },
+            "?allowEmptyValue": true,
             "?description": "",
             "?required": true,
             "?deprecated": true,
-            "?allowEmptyValue": true,
-            "?content": {
-              "": "$MediaType"
+            "?style": {
+              "|": [
+                "_matrix",
+                "_label",
+                "_simple"
+              ]
             },
+            "/^x-/": "$ANY"
+          },
+          {
+            "name": "",
+            "in": "_header",
+            "model": "$Model",
+            "?allowEmptyValue": true,
+            "?description": "",
+            "?required": true,
+            "?deprecated": true,
+            "?style": "_simple",
+            "?explode": true,
+            "?allowReserved": true,
+            "?example": "$ANY",
+            "?examples": {
+              "": {
+                "|": [
+                  "$Example",
+                  "$Reference"
+                ]
+              }
+            },
+            "/^x-/": "$ANY"
+          },
+          {
+            "name": "",
+            "in": "_header",
+            "content": {
+              "@": {
+                "": "$MediaType"
+              },
+              "=": 1
+            },
+            "?allowEmptyValue": true,
+            "?description": "",
+            "?required": true,
+            "?deprecated": true,
+            "?style": "_simple",
+            "/^x-/": "$ANY"
+          },
+          {
+            "name": "",
+            "in": "_query",
+            "model": "$Model",
+            "?allowEmptyValue": true,
+            "?description": "",
+            "?required": true,
+            "?deprecated": true,
+            "?style": {
+              "|": [
+                "_form",
+                "_spaceDelimited",
+                "_pipeDelimited",
+                "_deepObject"
+              ]
+            },
+            "?explode": true,
+            "?allowReserved": true,
+            "?example": "$ANY",
+            "?examples": {
+              "": {
+                "|": [
+                  "$Example",
+                  "$Reference"
+                ]
+              }
+            },
+            "/^x-/": "$ANY"
+          },
+          {
+            "name": "",
+            "in": "_query",
+            "content": {
+              "@": {
+                "": "$MediaType"
+              },
+              "=": 1
+            },
+            "?allowEmptyValue": true,
+            "?description": "",
+            "?required": true,
+            "?deprecated": true,
+            "?style": {
+              "|": [
+                "_form",
+                "_spaceDelimited",
+                "_pipeDelimited",
+                "_deepObject"
+              ]
+            },
+            "/^x-/": "$ANY"
+          },
+          {
+            "name": "",
+            "in": "_cookie",
+            "model": "$Model",
+            "?allowEmptyValue": true,
+            "?description": "",
+            "?required": true,
+            "?deprecated": true,
+            "?style": "_form",
+            "?explode": true,
+            "?allowReserved": true,
+            "?example": "$ANY",
+            "?examples": {
+              "": {
+                "|": [
+                  "$Example",
+                  "$Reference"
+                ]
+              }
+            },
+            "/^x-/": "$ANY"
+          },
+          {
+            "name": "",
+            "in": "_cookie",
+            "content": {
+              "@": {
+                "": "$MediaType"
+              },
+              "=": 1
+            },
+            "?allowEmptyValue": true,
+            "?description": "",
+            "?required": true,
+            "?deprecated": true,
+            "?style": "_form",
             "/^x-/": "$ANY"
           }
         ],
-        "#": "JsonModel 20"
+        "#": "JsonModel 21"
       },
       "RequestBody": {
         "?description": "",
@@ -370,7 +582,7 @@
         },
         "?required": true,
         "/^x-/": "$ANY",
-        "#": "JsonModel 21"
+        "#": "JsonModel 22"
       },
       "MediaType": {
         "?example": "$ANY",
@@ -387,7 +599,7 @@
         },
         "/^x-/": "$ANY",
         "?model": "$Model",
-        "#": "JsonModel 22"
+        "#": "JsonModel 23"
       },
       "Encoding": {
         "?contentType": "",
@@ -399,27 +611,46 @@
             ]
           }
         },
-        "?style": "$Style",
+        "?style": {
+          "|": [
+            "_form",
+            "_spaceDelimited",
+            "_pipeDelimited",
+            "_deepObject"
+          ]
+        },
         "?explode": true,
         "?allowReserved": true,
         "/^x-/": "$ANY",
-        "#": "JsonModel 23"
+        "#": "JsonModel 24"
       },
       "Responses": {
-        "/^[1-5](\\d\\d|XX)$/": {
-          "|": [
-            "$Response",
-            "$Reference"
-          ]
-        },
-        "?default": {
-          "|": [
-            "$Response",
-            "$Reference"
-          ]
-        },
-        "/^x-/": "$ANY",
-        "#": "JsonModel 24"
+        "&": [
+          {
+            "/^[1-5](\\d\\d|XX)$/": {
+              "|": [
+                "$Response",
+                "$Reference"
+              ]
+            },
+            "?default": {
+              "|": [
+                "$Response",
+                "$Reference"
+              ]
+            },
+            "/^x-/": "$ANY"
+          },
+          {
+            "^": [
+              "$ANY",
+              {
+                "/^x-/": "$ANY"
+              }
+            ]
+          }
+        ],
+        "#": "JsonModel 25"
       },
       "Response": {
         "?description": "",
@@ -443,7 +674,7 @@
           }
         },
         "/^x-/": "$ANY",
-        "#": "JsonModel 25"
+        "#": "JsonModel 26"
       },
       "Callback": {
         "$Expression": {
@@ -453,7 +684,7 @@
           ]
         },
         "/^x-/": "$ANY",
-        "#": "JsonModel 26"
+        "#": "JsonModel 27"
       },
       "Example": {
         "?summary": "",
@@ -461,7 +692,7 @@
         "?value": "$ANY",
         "?externalValue": "",
         "/^x-/": "$ANY",
-        "#": "JsonModel 27"
+        "#": "JsonModel 28"
       },
       "Expression": "",
       "Link": {
@@ -487,16 +718,16 @@
             "/^x-/": "$ANY"
           }
         ],
-        "#": "JsonModel 29"
+        "#": "JsonModel 30"
       },
       "Header": {
         "|": [
           {
+            "model": "$Model",
             "?description": "",
             "?required": true,
             "?deprecated": true,
-            "?allowEmptyValue": true,
-            "?style": "$Style",
+            "?style": "_simple",
             "?explode": true,
             "?allowReserved": true,
             "?example": "$ANY",
@@ -508,38 +739,40 @@
                 ]
               }
             },
-            "?model": "$Model",
             "/^x-/": "$ANY"
           },
           {
+            "content": {
+              "@": {
+                "": "$MediaType"
+              },
+              "=": 1
+            },
             "?description": "",
             "?required": true,
             "?deprecated": true,
-            "?allowEmptyValue": true,
-            "?content": {
-              "": "$MediaType"
-            },
+            "?style": "_simple",
             "/^x-/": "$ANY"
           }
         ],
-        "#": "JsonModel 30"
+        "#": "JsonModel 31"
       },
       "Tag": {
         "name": "",
         "?description": "",
         "?externalDocs": "$ExternalDocumentation",
         "/^x-/": "$ANY",
-        "#": "JsonModel 31"
-      },
-      "Reference": {
-        "_$ref": "",
-        "?summary": "",
-        "?description": "",
         "#": "JsonModel 32"
       },
+      "Reference": {
+        "_$ref": "$URL_REL",
+        "?summary": "",
+        "?description": "",
+        "#": "JsonModel 33"
+      },
       "schema": {
-        "#": "JsonModel 47 with defs",
-        "$": "Symbol 47",
+        "#": "JsonModel 50 with defs",
+        "$": "Symbol 50",
         "@": "$NONE",
         "~": "https://json-model.org/models/json-model"
       },
@@ -550,7 +783,7 @@
           "": ""
         },
         "/^x-/": "$ANY",
-        "#": "JsonModel 35"
+        "#": "JsonModel 36"
       },
       "xml": {
         "?name": "",
@@ -559,7 +792,7 @@
         "?attribute": true,
         "?wrapped": true,
         "/^x-/": "$ANY",
-        "#": "JsonModel 36"
+        "#": "JsonModel 37"
       },
       "SS-apikey": {
         "type": "_apiKey",
@@ -571,28 +804,32 @@
             "_cookie"
           ]
         },
-        "#": "JsonModel 37"
+        "#": "JsonModel 38"
       },
       "SS-http": {
         "type": "_http",
         "scheme": "",
-        "#": "JsonModel 38"
+        "#": "JsonModel 39"
+      },
+      "SS-mtls": {
+        "type": "_mutualTLS",
+        "#": "JsonModel 40"
       },
       "SS-http-bearer": {
         "type": "_http",
         "scheme": "/bearer/i",
         "?bearerFormat": "",
-        "#": "JsonModel 39"
+        "#": "JsonModel 41"
       },
       "SS-oauth2": {
         "type": "_oauth2",
         "flows": "$OAuthFlows",
-        "#": "JsonModel 40"
+        "#": "JsonModel 42"
       },
       "SS-oic": {
         "type": "_openIdConnect",
         "openIdConnectUrl": "$URL",
-        "#": "JsonModel 41"
+        "#": "JsonModel 43"
       },
       "SecurityScheme": {
         "|": [
@@ -606,116 +843,229 @@
                 "_cookie"
               ]
             },
-            "?description": ""
+            "?description": "",
+            "/^x-/": "$ANY"
           },
           {
             "type": "_http",
             "scheme": "/bearer/i",
             "?bearerFormat": "",
-            "?description": ""
+            "?description": "",
+            "/^x-/": "$ANY"
           },
           {
             "type": "_http",
             "scheme": "",
-            "?description": ""
+            "?description": "",
+            "/^x-/": "$ANY"
+          },
+          {
+            "type": "_mutualTLS",
+            "?description": "",
+            "/^x-/": "$ANY"
           },
           {
             "type": "_oauth2",
             "flows": "$OAuthFlows",
-            "?description": ""
+            "?description": "",
+            "/^x-/": "$ANY"
           },
           {
             "type": "_openIdConnect",
             "openIdConnectUrl": "$URL",
-            "?description": ""
-          },
-          {
             "?description": "",
             "/^x-/": "$ANY"
           }
         ],
-        "#": "JsonModel 42"
+        "#": "JsonModel 44"
       },
-      "OAuthFlows": {
-        "?implicit": "$OAuthFlow",
-        "?password": "$OAuthFlow",
-        "?clientCredentials": "$OAuthFlow",
-        "?authorizationCode": "$OAuthFlow",
-        "/^x-/": "$ANY",
-        "#": "JsonModel 43"
-      },
-      "OAuthFlow": {
-        "authorizationUrl": "$URL",
-        "tokenUrl": "$URL",
+      "commonOAuthFlow": {
         "?refreshUrl": "$URL",
         "scopes": {
           "": ""
         },
         "/^x-/": "$ANY",
-        "#": "JsonModel 44"
+        "#": "JsonModel 45"
+      },
+      "oAuthAuth": {
+        "authorizationUrl": "$URL",
+        "#": "JsonModel 46"
+      },
+      "oAuthTok": {
+        "tokenUrl": "$URL",
+        "#": "JsonModel 47"
+      },
+      "OAuthFlows": {
+        "?implicit": {
+          "authorizationUrl": "$URL",
+          "scopes": {
+            "": ""
+          },
+          "?refreshUrl": "$URL",
+          "/^x-/": "$ANY"
+        },
+        "?password": {
+          "tokenUrl": "$URL",
+          "scopes": {
+            "": ""
+          },
+          "?refreshUrl": "$URL",
+          "/^x-/": "$ANY"
+        },
+        "?clientCredentials": {
+          "tokenUrl": "$URL",
+          "scopes": {
+            "": ""
+          },
+          "?refreshUrl": "$URL",
+          "/^x-/": "$ANY"
+        },
+        "?authorizationCode": {
+          "authorizationUrl": "$URL",
+          "tokenUrl": "$URL",
+          "scopes": {
+            "": ""
+          },
+          "?refreshUrl": "$URL",
+          "/^x-/": "$ANY"
+        },
+        "/^x-/": "$ANY",
+        "#": "JsonModel 48"
       },
       "SecurityRequirement": {
         "": [
           ""
         ],
-        "#": "JsonModel 45"
-      },
-      "Extension": {
-        "/^x-/": "$ANY",
-        "#": "JsonModel 46"
+        "#": "JsonModel 49"
       },
       "model": {
-        "#": "JsonModel 65 with defs",
-        "$": "Symbol 65",
+        "#": "JsonModel 68 with defs",
+        "$": "Symbol 68",
         "@": "$RootModel",
         "~": "https://json-model.org/models/json-model"
       },
       "Model": "$model#Model",
       "#": "Symbol 3",
-      "": "https://json-model.org/models/openapi-311"
+      "": "https://json-model.org/models/openapi-31"
     },
     "@": "$OpenAPI",
     "~": "https://json-model.org/models/json-model"
   },
   {
-    "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
-    "info": "$Info",
-    "?servers": [
-      "$Server"
-    ],
-    "?paths": "$Paths",
-    "?webhooks": {
-      "": "$PathItem"
-    },
-    "?components": "$Components",
-    "?security": [
-      "$SecurityRequirement"
-    ],
-    "?tags": [
-      "$Tag"
-    ],
-    "?externalDocs": "$ExternalDocumentation",
     "/^x-/": "$ANY",
-    "?jsonModelVersion": "$URL",
     "#": "JsonModel 4"
+  },
+  {
+    "|": [
+      {
+        "paths": "$Paths",
+        "?webhooks": {
+          "": "$PathItem"
+        },
+        "?components": "$Components"
+      },
+      {
+        "?paths": "$Paths",
+        "webhooks": {
+          "": "$PathItem"
+        },
+        "?components": "$Components"
+      },
+      {
+        "?paths": "$Paths",
+        "?webhooks": {
+          "": "$PathItem"
+        },
+        "components": "$Components"
+      }
+    ],
+    "#": "JsonModel 5"
+  },
+  {
+    "|": [
+      {
+        "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
+        "info": "$Info",
+        "paths": "$Paths",
+        "?servers": [
+          "$Server"
+        ],
+        "?security": [
+          "$SecurityRequirement"
+        ],
+        "?tags": [
+          "$Tag"
+        ],
+        "?externalDocs": "$ExternalDocumentation",
+        "?jsonModelVersion": "$URL",
+        "?webhooks": {
+          "": "$PathItem"
+        },
+        "?components": "$Components",
+        "/^x-/": "$ANY"
+      },
+      {
+        "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
+        "info": "$Info",
+        "webhooks": {
+          "": "$PathItem"
+        },
+        "?servers": [
+          "$Server"
+        ],
+        "?security": [
+          "$SecurityRequirement"
+        ],
+        "?tags": [
+          "$Tag"
+        ],
+        "?externalDocs": "$ExternalDocumentation",
+        "?jsonModelVersion": "$URL",
+        "?paths": "$Paths",
+        "?components": "$Components",
+        "/^x-/": "$ANY"
+      },
+      {
+        "openapi": "/^3\\.1\\.\\d+(-.+)?$/",
+        "info": "$Info",
+        "components": "$Components",
+        "?servers": [
+          "$Server"
+        ],
+        "?security": [
+          "$SecurityRequirement"
+        ],
+        "?tags": [
+          "$Tag"
+        ],
+        "?externalDocs": "$ExternalDocumentation",
+        "?jsonModelVersion": "$URL",
+        "?paths": "$Paths",
+        "?webhooks": {
+          "": "$PathItem"
+        },
+        "/^x-/": "$ANY"
+      }
+    ],
+    "#": "JsonModel 6"
   },
   {
     "title": "",
     "?summary": "",
     "?description": "",
-    "?termsOfService": "",
+    "?termsOfService": "$URI",
     "?contact": "$Contact",
     "?license": "$License",
     "version": "",
     "/^x-/": "$ANY",
-    "#": "JsonModel 5"
+    "#": "JsonModel 7"
   },
   {
     "?name": "",
     "?url": "$URL",
-    "?email": "",
+    "?email": "$EMAIL",
     "/^x-/": "$ANY",
-    "#": "JsonModel 6"
+    "#": "JsonModel 8"
   },
   {
     "|": [
@@ -734,16 +1084,16 @@
         "/^x\\-.*$/": "$ANY"
       }
     ],
-    "#": "JsonModel 7"
+    "#": "JsonModel 9"
   },
   {
-    "url": "$URL",
-    "?description": "",
+    "url": "/^[^ ]+$/",
     "?variables": {
       "": "$ServerVariable"
     },
+    "?description": "",
     "/^x-/": "$ANY",
-    "#": "JsonModel 8"
+    "#": "JsonModel 10"
   },
   {
     "?enum": [
@@ -752,7 +1102,7 @@
     "default": "",
     "?description": "",
     "/^x-/": "$ANY",
-    "#": "JsonModel 9"
+    "#": "JsonModel 11"
   },
   {
     "?responses": {
@@ -831,12 +1181,12 @@
     "?models": {
       "": "$Model"
     },
-    "#": "JsonModel 10"
+    "#": "JsonModel 12"
   },
   {
     "/^//": "$PathItem",
     "/^x-/": "$ANY",
-    "#": "JsonModel 11"
+    "#": "JsonModel 13"
   },
   {
     "?$ref": "$URI",
@@ -851,7 +1201,7 @@
     "?patch": "$Operation",
     "?trace": "$Operation",
     "?servers": [
-      "$Operation"
+      "$Server"
     ],
     "?parameters": [
       {
@@ -862,7 +1212,7 @@
       }
     ],
     "/^x-/": "$ANY",
-    "#": "JsonModel 12"
+    "#": "JsonModel 14"
   },
   {
     "?tags": [
@@ -903,53 +1253,22 @@
       "$Server"
     ],
     "/^x-/": "$ANY",
-    "#": "JsonModel 13"
+    "#": "JsonModel 15"
   },
   {
     "?description": "",
     "url": "$URL",
     "/^x-/": "$ANY",
-    "#": "JsonModel 14"
-  },
-  {
-    "?description": "",
-    "?required": true,
-    "?deprecated": true,
-    "?allowEmptyValue": true,
-    "/^x-/": "$ANY",
-    "#": "JsonModel 15"
-  },
-  {
-    "name": "",
-    "in": {
-      "|": [
-        "_query",
-        "_header",
-        "_path",
-        "_cookie"
-      ]
-    },
-    "?description": "",
-    "?required": true,
-    "?deprecated": true,
-    "?allowEmptyValue": true,
-    "/^x-/": "$ANY",
     "#": "JsonModel 16"
   },
   {
-    "|": [
-      "_matrix",
-      "_label",
-      "_form",
-      "_simple",
-      "_spaceDelimited",
-      "_pipeDelimited",
-      "_deepObject"
-    ],
+    "?description": "",
+    "?required": true,
+    "?deprecated": true,
+    "/^x-/": "$ANY",
     "#": "JsonModel 17"
   },
   {
-    "?style": "$Style",
     "?explode": true,
     "?allowReserved": true,
     "?example": "$ANY",
@@ -961,32 +1280,69 @@
         ]
       }
     },
-    "?model": "$Model",
+    "model": "$Model",
     "#": "JsonModel 18"
   },
   {
-    "?content": {
-      "": "$MediaType"
+    "content": {
+      "@": {
+        "": "$MediaType"
+      },
+      "=": 1
     },
     "#": "JsonModel 19"
   },
   {
     "|": [
       {
-        "name": "",
-        "in": {
+        "in": "_path",
+        "?style": {
           "|": [
-            "_query",
-            "_header",
-            "_path",
-            "_cookie"
+            "_matrix",
+            "_label",
+            "_simple"
           ]
-        },
+        }
+      },
+      {
+        "in": "_header",
+        "?style": "_simple"
+      },
+      {
+        "in": "_query",
+        "?style": {
+          "|": [
+            "_form",
+            "_spaceDelimited",
+            "_pipeDelimited",
+            "_deepObject"
+          ]
+        }
+      },
+      {
+        "in": "_cookie",
+        "?style": "_form"
+      }
+    ],
+    "#": "JsonModel 20"
+  },
+  {
+    "|": [
+      {
+        "name": "",
+        "in": "_path",
+        "model": "$Model",
+        "?allowEmptyValue": true,
         "?description": "",
         "?required": true,
         "?deprecated": true,
-        "?allowEmptyValue": true,
-        "?style": "$Style",
+        "?style": {
+          "|": [
+            "_matrix",
+            "_label",
+            "_simple"
+          ]
+        },
         "?explode": true,
         "?allowReserved": true,
         "?example": "$ANY",
@@ -998,30 +1354,160 @@
             ]
           }
         },
-        "?model": "$Model",
         "/^x-/": "$ANY"
       },
       {
         "name": "",
-        "in": {
-          "|": [
-            "_query",
-            "_header",
-            "_path",
-            "_cookie"
-          ]
+        "in": "_path",
+        "content": {
+          "@": {
+            "": "$MediaType"
+          },
+          "=": 1
         },
+        "?allowEmptyValue": true,
         "?description": "",
         "?required": true,
         "?deprecated": true,
-        "?allowEmptyValue": true,
-        "?content": {
-          "": "$MediaType"
+        "?style": {
+          "|": [
+            "_matrix",
+            "_label",
+            "_simple"
+          ]
         },
+        "/^x-/": "$ANY"
+      },
+      {
+        "name": "",
+        "in": "_header",
+        "model": "$Model",
+        "?allowEmptyValue": true,
+        "?description": "",
+        "?required": true,
+        "?deprecated": true,
+        "?style": "_simple",
+        "?explode": true,
+        "?allowReserved": true,
+        "?example": "$ANY",
+        "?examples": {
+          "": {
+            "|": [
+              "$Example",
+              "$Reference"
+            ]
+          }
+        },
+        "/^x-/": "$ANY"
+      },
+      {
+        "name": "",
+        "in": "_header",
+        "content": {
+          "@": {
+            "": "$MediaType"
+          },
+          "=": 1
+        },
+        "?allowEmptyValue": true,
+        "?description": "",
+        "?required": true,
+        "?deprecated": true,
+        "?style": "_simple",
+        "/^x-/": "$ANY"
+      },
+      {
+        "name": "",
+        "in": "_query",
+        "model": "$Model",
+        "?allowEmptyValue": true,
+        "?description": "",
+        "?required": true,
+        "?deprecated": true,
+        "?style": {
+          "|": [
+            "_form",
+            "_spaceDelimited",
+            "_pipeDelimited",
+            "_deepObject"
+          ]
+        },
+        "?explode": true,
+        "?allowReserved": true,
+        "?example": "$ANY",
+        "?examples": {
+          "": {
+            "|": [
+              "$Example",
+              "$Reference"
+            ]
+          }
+        },
+        "/^x-/": "$ANY"
+      },
+      {
+        "name": "",
+        "in": "_query",
+        "content": {
+          "@": {
+            "": "$MediaType"
+          },
+          "=": 1
+        },
+        "?allowEmptyValue": true,
+        "?description": "",
+        "?required": true,
+        "?deprecated": true,
+        "?style": {
+          "|": [
+            "_form",
+            "_spaceDelimited",
+            "_pipeDelimited",
+            "_deepObject"
+          ]
+        },
+        "/^x-/": "$ANY"
+      },
+      {
+        "name": "",
+        "in": "_cookie",
+        "model": "$Model",
+        "?allowEmptyValue": true,
+        "?description": "",
+        "?required": true,
+        "?deprecated": true,
+        "?style": "_form",
+        "?explode": true,
+        "?allowReserved": true,
+        "?example": "$ANY",
+        "?examples": {
+          "": {
+            "|": [
+              "$Example",
+              "$Reference"
+            ]
+          }
+        },
+        "/^x-/": "$ANY"
+      },
+      {
+        "name": "",
+        "in": "_cookie",
+        "content": {
+          "@": {
+            "": "$MediaType"
+          },
+          "=": 1
+        },
+        "?allowEmptyValue": true,
+        "?description": "",
+        "?required": true,
+        "?deprecated": true,
+        "?style": "_form",
         "/^x-/": "$ANY"
       }
     ],
-    "#": "JsonModel 20"
+    "#": "JsonModel 21"
   },
   {
     "?description": "",
@@ -1030,7 +1516,7 @@
     },
     "?required": true,
     "/^x-/": "$ANY",
-    "#": "JsonModel 21"
+    "#": "JsonModel 22"
   },
   {
     "?example": "$ANY",
@@ -1047,7 +1533,7 @@
     },
     "/^x-/": "$ANY",
     "?model": "$Model",
-    "#": "JsonModel 22"
+    "#": "JsonModel 23"
   },
   {
     "?contentType": "",
@@ -1059,27 +1545,46 @@
         ]
       }
     },
-    "?style": "$Style",
+    "?style": {
+      "|": [
+        "_form",
+        "_spaceDelimited",
+        "_pipeDelimited",
+        "_deepObject"
+      ]
+    },
     "?explode": true,
     "?allowReserved": true,
     "/^x-/": "$ANY",
-    "#": "JsonModel 23"
+    "#": "JsonModel 24"
   },
   {
-    "/^[1-5](\\d\\d|XX)$/": {
-      "|": [
-        "$Response",
-        "$Reference"
-      ]
-    },
-    "?default": {
-      "|": [
-        "$Response",
-        "$Reference"
-      ]
-    },
-    "/^x-/": "$ANY",
-    "#": "JsonModel 24"
+    "&": [
+      {
+        "/^[1-5](\\d\\d|XX)$/": {
+          "|": [
+            "$Response",
+            "$Reference"
+          ]
+        },
+        "?default": {
+          "|": [
+            "$Response",
+            "$Reference"
+          ]
+        },
+        "/^x-/": "$ANY"
+      },
+      {
+        "^": [
+          "$ANY",
+          {
+            "/^x-/": "$ANY"
+          }
+        ]
+      }
+    ],
+    "#": "JsonModel 25"
   },
   {
     "?description": "",
@@ -1103,7 +1608,7 @@
       }
     },
     "/^x-/": "$ANY",
-    "#": "JsonModel 25"
+    "#": "JsonModel 26"
   },
   {
     "$Expression": {
@@ -1113,7 +1618,7 @@
       ]
     },
     "/^x-/": "$ANY",
-    "#": "JsonModel 26"
+    "#": "JsonModel 27"
   },
   {
     "?summary": "",
@@ -1121,7 +1626,7 @@
     "?value": "$ANY",
     "?externalValue": "",
     "/^x-/": "$ANY",
-    "#": "JsonModel 27"
+    "#": "JsonModel 28"
   },
   "",
   {
@@ -1147,16 +1652,16 @@
         "/^x-/": "$ANY"
       }
     ],
-    "#": "JsonModel 29"
+    "#": "JsonModel 30"
   },
   {
     "|": [
       {
+        "model": "$Model",
         "?description": "",
         "?required": true,
         "?deprecated": true,
-        "?allowEmptyValue": true,
-        "?style": "$Style",
+        "?style": "_simple",
         "?explode": true,
         "?allowReserved": true,
         "?example": "$ANY",
@@ -1168,34 +1673,36 @@
             ]
           }
         },
-        "?model": "$Model",
         "/^x-/": "$ANY"
       },
       {
+        "content": {
+          "@": {
+            "": "$MediaType"
+          },
+          "=": 1
+        },
         "?description": "",
         "?required": true,
         "?deprecated": true,
-        "?allowEmptyValue": true,
-        "?content": {
-          "": "$MediaType"
-        },
+        "?style": "_simple",
         "/^x-/": "$ANY"
       }
     ],
-    "#": "JsonModel 30"
+    "#": "JsonModel 31"
   },
   {
     "name": "",
     "?description": "",
     "?externalDocs": "$ExternalDocumentation",
     "/^x-/": "$ANY",
-    "#": "JsonModel 31"
+    "#": "JsonModel 32"
   },
   {
-    "_$ref": "",
+    "_$ref": "$URL_REL",
     "?summary": "",
     "?description": "",
-    "#": "JsonModel 32"
+    "#": "JsonModel 33"
   },
   "$NONE",
   {
@@ -1204,7 +1711,7 @@
       "": ""
     },
     "/^x-/": "$ANY",
-    "#": "JsonModel 35"
+    "#": "JsonModel 36"
   },
   {
     "?name": "",
@@ -1213,7 +1720,7 @@
     "?attribute": true,
     "?wrapped": true,
     "/^x-/": "$ANY",
-    "#": "JsonModel 36"
+    "#": "JsonModel 37"
   },
   {
     "type": "_apiKey",
@@ -1225,28 +1732,32 @@
         "_cookie"
       ]
     },
-    "#": "JsonModel 37"
+    "#": "JsonModel 38"
   },
   {
     "type": "_http",
     "scheme": "",
-    "#": "JsonModel 38"
+    "#": "JsonModel 39"
+  },
+  {
+    "type": "_mutualTLS",
+    "#": "JsonModel 40"
   },
   {
     "type": "_http",
     "scheme": "/bearer/i",
     "?bearerFormat": "",
-    "#": "JsonModel 39"
+    "#": "JsonModel 41"
   },
   {
     "type": "_oauth2",
     "flows": "$OAuthFlows",
-    "#": "JsonModel 40"
+    "#": "JsonModel 42"
   },
   {
     "type": "_openIdConnect",
     "openIdConnectUrl": "$URL",
-    "#": "JsonModel 41"
+    "#": "JsonModel 43"
   },
   {
     "|": [
@@ -1260,66 +1771,103 @@
             "_cookie"
           ]
         },
-        "?description": ""
+        "?description": "",
+        "/^x-/": "$ANY"
       },
       {
         "type": "_http",
         "scheme": "/bearer/i",
         "?bearerFormat": "",
-        "?description": ""
+        "?description": "",
+        "/^x-/": "$ANY"
       },
       {
         "type": "_http",
         "scheme": "",
-        "?description": ""
+        "?description": "",
+        "/^x-/": "$ANY"
+      },
+      {
+        "type": "_mutualTLS",
+        "?description": "",
+        "/^x-/": "$ANY"
       },
       {
         "type": "_oauth2",
         "flows": "$OAuthFlows",
-        "?description": ""
+        "?description": "",
+        "/^x-/": "$ANY"
       },
       {
         "type": "_openIdConnect",
         "openIdConnectUrl": "$URL",
-        "?description": ""
-      },
-      {
         "?description": "",
         "/^x-/": "$ANY"
       }
     ],
-    "#": "JsonModel 42"
+    "#": "JsonModel 44"
   },
   {
-    "?implicit": "$OAuthFlow",
-    "?password": "$OAuthFlow",
-    "?clientCredentials": "$OAuthFlow",
-    "?authorizationCode": "$OAuthFlow",
-    "/^x-/": "$ANY",
-    "#": "JsonModel 43"
-  },
-  {
-    "authorizationUrl": "$URL",
-    "tokenUrl": "$URL",
     "?refreshUrl": "$URL",
     "scopes": {
       "": ""
     },
     "/^x-/": "$ANY",
-    "#": "JsonModel 44"
+    "#": "JsonModel 45"
+  },
+  {
+    "authorizationUrl": "$URL",
+    "#": "JsonModel 46"
+  },
+  {
+    "tokenUrl": "$URL",
+    "#": "JsonModel 47"
+  },
+  {
+    "?implicit": {
+      "authorizationUrl": "$URL",
+      "scopes": {
+        "": ""
+      },
+      "?refreshUrl": "$URL",
+      "/^x-/": "$ANY"
+    },
+    "?password": {
+      "tokenUrl": "$URL",
+      "scopes": {
+        "": ""
+      },
+      "?refreshUrl": "$URL",
+      "/^x-/": "$ANY"
+    },
+    "?clientCredentials": {
+      "tokenUrl": "$URL",
+      "scopes": {
+        "": ""
+      },
+      "?refreshUrl": "$URL",
+      "/^x-/": "$ANY"
+    },
+    "?authorizationCode": {
+      "authorizationUrl": "$URL",
+      "tokenUrl": "$URL",
+      "scopes": {
+        "": ""
+      },
+      "?refreshUrl": "$URL",
+      "/^x-/": "$ANY"
+    },
+    "/^x-/": "$ANY",
+    "#": "JsonModel 48"
   },
   {
     "": [
       ""
     ],
-    "#": "JsonModel 45"
+    "#": "JsonModel 49"
   },
   {
-    "/^x-/": "$ANY",
-    "#": "JsonModel 46"
-  },
-  {
-    "#": "JsonModel 47 with defs",
+    "#": "JsonModel 50 with defs",
     "$": {
       "URI-REFERENCE": "",
       "core": {
@@ -1336,7 +1884,7 @@
         "?$defs": {
           "": "$Schema"
         },
-        "#": "JsonModel 49 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 52 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "meta": {
         "?title": "",
@@ -1348,22 +1896,22 @@
         "?examples": [
           "$ANY"
         ],
-        "#": "JsonModel 50 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 53 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "content": {
         "?contentEncoding": "",
         "?contentMediaType": "",
         "?contentSchema": "$Schema",
-        "#": "JsonModel 51 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 54 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "unevaluated": {
         "?unevaluatedItems": "$Schema",
         "?unevaluatedProperties": "$Schema",
-        "#": "JsonModel 52 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 55 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "format": {
         "?format": "",
-        "#": "JsonModel 53 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 56 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "simpleTypes": {
         "|": [
@@ -1375,7 +1923,7 @@
           "_object",
           "_string"
         ],
-        "#": "JsonModel 54 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 57 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "simpleTypesArray": {
         "@": [
@@ -1383,14 +1931,14 @@
         ],
         ">=": 1,
         "!": true,
-        "#": "JsonModel 55 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 58 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "stringArray": {
         "@": [
           ""
         ],
         "!": true,
-        "#": "JsonModel 56 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 59 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "nonNegativeInteger": 0,
       "validation": {
@@ -1423,14 +1971,14 @@
         "?dependentRequired": {
           "": "$stringArray"
         },
-        "#": "JsonModel 58 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 61 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "schemaArray": {
         "@": [
           "$Schema"
         ],
         ">=": 1,
-        "#": "JsonModel 59 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 62 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "applicator": {
         "?prefixItems": "$schemaArray",
@@ -1454,7 +2002,7 @@
         "?allOf": "$schemaArray",
         "?anyOf": "$schemaArray",
         "?oneOf": "$schemaArray",
-        "#": "JsonModel 60 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 63 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "ObjectSchema": {
         "?$id": "$URI-REFERENCE",
@@ -1535,16 +2083,16 @@
         "?contentEncoding": "",
         "?contentMediaType": "",
         "?contentSchema": "$Schema",
-        "#": "JsonModel 61 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 64 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
       "Schema": {
         "|": [
           true,
           "$ObjectSchema"
         ],
-        "#": "JsonModel 62 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+        "#": "JsonModel 65 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
       },
-      "#": "Symbol 47",
+      "#": "Symbol 50",
       "": "https://json-model.org/models/json-schema-draft-2020-12"
     },
     "@": "$NONE",
@@ -1565,7 +2113,7 @@
     "?$defs": {
       "": "$Schema"
     },
-    "#": "JsonModel 49 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 52 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "?title": "",
@@ -1577,22 +2125,22 @@
     "?examples": [
       "$ANY"
     ],
-    "#": "JsonModel 50 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 53 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "?contentEncoding": "",
     "?contentMediaType": "",
     "?contentSchema": "$Schema",
-    "#": "JsonModel 51 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 54 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "?unevaluatedItems": "$Schema",
     "?unevaluatedProperties": "$Schema",
-    "#": "JsonModel 52 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 55 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "?format": "",
-    "#": "JsonModel 53 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 56 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "|": [
@@ -1604,7 +2152,7 @@
       "_object",
       "_string"
     ],
-    "#": "JsonModel 54 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 57 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "@": [
@@ -1612,14 +2160,14 @@
     ],
     ">=": 1,
     "!": true,
-    "#": "JsonModel 55 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 58 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "@": [
       ""
     ],
     "!": true,
-    "#": "JsonModel 56 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 59 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   0,
   {
@@ -1652,14 +2200,14 @@
     "?dependentRequired": {
       "": "$stringArray"
     },
-    "#": "JsonModel 58 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 61 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "@": [
       "$Schema"
     ],
     ">=": 1,
-    "#": "JsonModel 59 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 62 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "?prefixItems": "$schemaArray",
@@ -1683,7 +2231,7 @@
     "?allOf": "$schemaArray",
     "?anyOf": "$schemaArray",
     "?oneOf": "$schemaArray",
-    "#": "JsonModel 60 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 63 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "?$id": "$URI-REFERENCE",
@@ -1764,18 +2312,18 @@
     "?contentEncoding": "",
     "?contentMediaType": "",
     "?contentSchema": "$Schema",
-    "#": "JsonModel 61 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 64 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   {
     "|": [
       true,
       "$ObjectSchema"
     ],
-    "#": "JsonModel 62 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
+    "#": "JsonModel 65 (JSON_MODEL_LOOSE_INT JSON_MODEL_LOOSE_FLOAT)"
   },
   "$model#Model",
   {
-    "#": "JsonModel 65 with defs",
+    "#": "JsonModel 68 with defs",
     "$": {
       "Url": "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/",
       "StrPredef": {
@@ -1802,7 +2350,7 @@
           "_$SEMVER",
           "_$CARD"
         ],
-        "#": "JsonModel 67"
+        "#": "JsonModel 70"
       },
       "PreDef": {
         "|": [
@@ -1829,27 +2377,27 @@
           "_$NONE",
           "_$ANY"
         ],
-        "#": "JsonModel 68"
+        "#": "JsonModel 71"
       },
       "Identifier": {
         "&": [
           "/^\\w(\\w|-)*$/",
           "/[^A-Z0-9]/"
         ],
-        "#": "JsonModel 69"
+        "#": "JsonModel 72"
       },
       "ArrayComment": "/^#/",
       "ObjectComment": {
         "?#": "",
         "/^#./s": "$ANY",
-        "#": "JsonModel 71"
+        "#": "JsonModel 74"
       },
       "Ref": {
         "|": [
           "/^\\$($Identifier)$/X",
           "/^\\$($Url)$/X"
         ],
-        "#": "JsonModel 72"
+        "#": "JsonModel 75"
       },
       "ValConst": "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/",
       "StrConst": "/^[A-Za-z0-9_]/",
@@ -1858,7 +2406,7 @@
           "/^/($EXREG)/[a-z]*X[a-z]*$/X",
           "/^/($REGEX)/[a-z]*$/X"
         ],
-        "#": "JsonModel 75"
+        "#": "JsonModel 78"
       },
       "Name": "/^\\..+$/",
       "CmpValue": {
@@ -1867,7 +2415,7 @@
           -1.0,
           ""
         ],
-        "#": "JsonModel 77"
+        "#": "JsonModel 80"
       },
       "EqValue": {
         "|": [
@@ -1875,7 +2423,7 @@
           true,
           "$CmpValue"
         ],
-        "#": "JsonModel 78"
+        "#": "JsonModel 81"
       },
       "ValModel": {
         "|": [
@@ -1888,7 +2436,7 @@
           "=1.0",
           "=-1.0"
         ],
-        "#": "JsonModel 79"
+        "#": "JsonModel 82"
       },
       "StrModel": {
         "|": [
@@ -1899,7 +2447,7 @@
           "$Ref",
           "_"
         ],
-        "#": "JsonModel 80"
+        "#": "JsonModel 83"
       },
       "Any": "$ANY",
       "None": "$NONE",
@@ -1908,7 +2456,7 @@
           "$Model",
           "$ArrayComment"
         ],
-        "#": "JsonModel 83"
+        "#": "JsonModel 86"
       },
       "Array": [
         "$CModel"
@@ -1919,31 +2467,31 @@
         "/^(<=|>=|<|>)$/": "$CmpValue",
         "/^(=|!=)$/": "$EqValue",
         "?!": true,
-        "#": "JsonModel 86"
+        "#": "JsonModel 89"
       },
       "Or": {
         "_|": [
           "$CModel"
         ],
-        "#": "JsonModel 87"
+        "#": "JsonModel 90"
       },
       "And": {
         "_&": [
           "$CModel"
         ],
-        "#": "JsonModel 88"
+        "#": "JsonModel 91"
       },
       "Xor": {
         "_^": [
           "$CModel"
         ],
-        "#": "JsonModel 89"
+        "#": "JsonModel 92"
       },
       "Add": {
         "_+": [
           "$CModel"
         ],
-        "#": "JsonModel 90"
+        "#": "JsonModel 93"
       },
       "Prop": {
         "|": [
@@ -1955,11 +2503,11 @@
           "$Name",
           "_"
         ],
-        "#": "JsonModel 91"
+        "#": "JsonModel 94"
       },
       "Obj": {
         "$Prop": "$Model",
-        "#": "JsonModel 92"
+        "#": "JsonModel 95"
       },
       "Elem": {
         "|": [
@@ -1970,7 +2518,7 @@
           "$Add",
           "$Obj"
         ],
-        "#": "JsonModel 93"
+        "#": "JsonModel 96"
       },
       "Element": {
         "|": [
@@ -2016,7 +2564,7 @@
             "/^#./s": "$ANY"
           }
         ],
-        "#": "JsonModel 94"
+        "#": "JsonModel 97"
       },
       "Trafo": {
         "?/": {
@@ -2031,7 +2579,7 @@
           "": ""
         },
         "?*": "$ANY",
-        "#": "JsonModel 95"
+        "#": "JsonModel 98"
       },
       "LocalTrafo": {
         "@": {
@@ -2052,7 +2600,7 @@
           "/^#./s": "$ANY"
         },
         ">=": 1,
-        "#": "JsonModel 96"
+        "#": "JsonModel 99"
       },
       "Transformation": {
         "|": [
@@ -2074,14 +2622,14 @@
             "/^#./s": "$ANY"
           }
         ],
-        "#": "JsonModel 97"
+        "#": "JsonModel 100"
       },
       "ScalarModel": {
         "|": [
           "$ValModel",
           "$StrModel"
         ],
-        "#": "JsonModel 98"
+        "#": "JsonModel 101"
       },
       "Model": {
         "|": [
@@ -2089,7 +2637,7 @@
           "$Array",
           "$Element"
         ],
-        "#": "JsonModel 99"
+        "#": "JsonModel 102"
       },
       "Defs": {
         "?": "$Url",
@@ -2099,15 +2647,15 @@
             "$LocalTrafo"
           ]
         },
-        "#": "JsonModel 100"
+        "#": "JsonModel 103"
       },
       "Rename": {
         "$Name": "/^([#|&^+/*@~=$%]|[<>!]=?)$/",
-        "#": "JsonModel 101"
+        "#": "JsonModel 104"
       },
       "Rewrite": {
         "/^\\$.*$/": "$Transformation",
-        "#": "JsonModel 102"
+        "#": "JsonModel 105"
       },
       "Import": {
         "?<": {
@@ -2118,7 +2666,7 @@
             ]
           ]
         },
-        "#": "JsonModel 103"
+        "#": "JsonModel 106"
       },
       "RootOnly": {
         "?~": "$Url",
@@ -2147,7 +2695,7 @@
           "/^#./s": "$ANY",
           "/^\\$.*$/": "$Transformation"
         },
-        "#": "JsonModel 104"
+        "#": "JsonModel 107"
       },
       "Root": {
         "|": [
@@ -2349,7 +2897,7 @@
             "/^#./s": "$ANY"
           }
         ],
-        "#": "JsonModel 105"
+        "#": "JsonModel 108"
       },
       "RootModel": {
         "|": [
@@ -2357,9 +2905,9 @@
           "$Array",
           "$Root"
         ],
-        "#": "JsonModel 106"
+        "#": "JsonModel 109"
       },
-      "#": "Symbol 65",
+      "#": "Symbol 68",
       "": "https://json-model.org/models/json-model"
     },
     "@": "$RootModel",
@@ -2390,7 +2938,7 @@
       "_$SEMVER",
       "_$CARD"
     ],
-    "#": "JsonModel 67"
+    "#": "JsonModel 70"
   },
   {
     "|": [
@@ -2417,27 +2965,27 @@
       "_$NONE",
       "_$ANY"
     ],
-    "#": "JsonModel 68"
+    "#": "JsonModel 71"
   },
   {
     "&": [
       "/^\\w(\\w|-)*$/",
       "/[^A-Z0-9]/"
     ],
-    "#": "JsonModel 69"
+    "#": "JsonModel 72"
   },
   "/^#/",
   {
     "?#": "",
     "/^#./s": "$ANY",
-    "#": "JsonModel 71"
+    "#": "JsonModel 74"
   },
   {
     "|": [
       "/^\\$($Identifier)$/X",
       "/^\\$($Url)$/X"
     ],
-    "#": "JsonModel 72"
+    "#": "JsonModel 75"
   },
   "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/",
   "/^[A-Za-z0-9_]/",
@@ -2446,7 +2994,7 @@
       "/^/($EXREG)/[a-z]*X[a-z]*$/X",
       "/^/($REGEX)/[a-z]*$/X"
     ],
-    "#": "JsonModel 75"
+    "#": "JsonModel 78"
   },
   "/^\\..+$/",
   {
@@ -2455,7 +3003,7 @@
       -1.0,
       ""
     ],
-    "#": "JsonModel 77"
+    "#": "JsonModel 80"
   },
   {
     "|": [
@@ -2463,7 +3011,7 @@
       true,
       "$CmpValue"
     ],
-    "#": "JsonModel 78"
+    "#": "JsonModel 81"
   },
   {
     "|": [
@@ -2476,7 +3024,7 @@
       "=1.0",
       "=-1.0"
     ],
-    "#": "JsonModel 79"
+    "#": "JsonModel 82"
   },
   {
     "|": [
@@ -2487,7 +3035,7 @@
       "$Ref",
       "_"
     ],
-    "#": "JsonModel 80"
+    "#": "JsonModel 83"
   },
   "$ANY",
   "$NONE",
@@ -2496,7 +3044,7 @@
       "$Model",
       "$ArrayComment"
     ],
-    "#": "JsonModel 83"
+    "#": "JsonModel 86"
   },
   [
     "$CModel"
@@ -2507,31 +3055,31 @@
     "/^(<=|>=|<|>)$/": "$CmpValue",
     "/^(=|!=)$/": "$EqValue",
     "?!": true,
-    "#": "JsonModel 86"
+    "#": "JsonModel 89"
   },
   {
     "_|": [
       "$CModel"
     ],
-    "#": "JsonModel 87"
+    "#": "JsonModel 90"
   },
   {
     "_&": [
       "$CModel"
     ],
-    "#": "JsonModel 88"
+    "#": "JsonModel 91"
   },
   {
     "_^": [
       "$CModel"
     ],
-    "#": "JsonModel 89"
+    "#": "JsonModel 92"
   },
   {
     "_+": [
       "$CModel"
     ],
-    "#": "JsonModel 90"
+    "#": "JsonModel 93"
   },
   {
     "|": [
@@ -2543,11 +3091,11 @@
       "$Name",
       "_"
     ],
-    "#": "JsonModel 91"
+    "#": "JsonModel 94"
   },
   {
     "$Prop": "$Model",
-    "#": "JsonModel 92"
+    "#": "JsonModel 95"
   },
   {
     "|": [
@@ -2558,7 +3106,7 @@
       "$Add",
       "$Obj"
     ],
-    "#": "JsonModel 93"
+    "#": "JsonModel 96"
   },
   {
     "|": [
@@ -2604,7 +3152,7 @@
         "/^#./s": "$ANY"
       }
     ],
-    "#": "JsonModel 94"
+    "#": "JsonModel 97"
   },
   {
     "?/": {
@@ -2619,7 +3167,7 @@
       "": ""
     },
     "?*": "$ANY",
-    "#": "JsonModel 95"
+    "#": "JsonModel 98"
   },
   {
     "@": {
@@ -2640,7 +3188,7 @@
       "/^#./s": "$ANY"
     },
     ">=": 1,
-    "#": "JsonModel 96"
+    "#": "JsonModel 99"
   },
   {
     "|": [
@@ -2662,14 +3210,14 @@
         "/^#./s": "$ANY"
       }
     ],
-    "#": "JsonModel 97"
+    "#": "JsonModel 100"
   },
   {
     "|": [
       "$ValModel",
       "$StrModel"
     ],
-    "#": "JsonModel 98"
+    "#": "JsonModel 101"
   },
   {
     "|": [
@@ -2677,7 +3225,7 @@
       "$Array",
       "$Element"
     ],
-    "#": "JsonModel 99"
+    "#": "JsonModel 102"
   },
   {
     "?": "$Url",
@@ -2687,15 +3235,15 @@
         "$LocalTrafo"
       ]
     },
-    "#": "JsonModel 100"
+    "#": "JsonModel 103"
   },
   {
     "$Name": "/^([#|&^+/*@~=$%]|[<>!]=?)$/",
-    "#": "JsonModel 101"
+    "#": "JsonModel 104"
   },
   {
     "/^\\$.*$/": "$Transformation",
-    "#": "JsonModel 102"
+    "#": "JsonModel 105"
   },
   {
     "?<": {
@@ -2706,7 +3254,7 @@
         ]
       ]
     },
-    "#": "JsonModel 103"
+    "#": "JsonModel 106"
   },
   {
     "?~": "$Url",
@@ -2735,7 +3283,7 @@
       "/^#./s": "$ANY",
       "/^\\$.*$/": "$Transformation"
     },
-    "#": "JsonModel 104"
+    "#": "JsonModel 107"
   },
   {
     "|": [
@@ -2937,7 +3485,7 @@
         "/^#./s": "$ANY"
       }
     ],
-    "#": "JsonModel 105"
+    "#": "JsonModel 108"
   },
   {
     "|": [
@@ -2945,6 +3493,6 @@
       "$Array",
       "$Root"
     ],
-    "#": "JsonModel 106"
+    "#": "JsonModel 109"
   }
 ]

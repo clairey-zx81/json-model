@@ -102,10 +102,70 @@ public class a2m_1 extends ModelChecker
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
     {
+        boolean res;
         // .
-        // .'|'.0
-        // .'|'.1
-        return json_model_4(val, null, null) || json_model_5(val, null, null);
+        if (json.isObject(val))
+        {
+            // .'|'
+            res = true;
+            long compats_0 = 3;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
+            {
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("a") == 0)
+                {
+                    // .'|'.*.a
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    if (res)
+                        compats_0 &= 0x1;
+                    else
+                    {
+                        compats_0 = 0x0;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("b") == 0)
+                {
+                    // .'|'.*.b
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    if (res)
+                        compats_0 &= 0x1;
+                    else
+                    {
+                        compats_0 = 0x0;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("c") == 0)
+                {
+                    // .'|'.*.c
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        must_1_0 += 1;
+                    else
+                    {
+                        compats_0 &= 0x1;
+                        res = true;
+                    }
+                }
+                else
+                    // unexpected prop
+                    compats_0 &= 0x1;
+                if (compats_0 == 0x0)
+                    res = false;
+                if (! res)
+                    break;
+            }
+            if (res)
+                // must checks
+                res = (compats_0 & 0x1) != 0 || (compats_0 & 0x2) != 0 && must_1_0 == 1;
+        }
+        else
+            res = false;
+        return res;
     }
 
 

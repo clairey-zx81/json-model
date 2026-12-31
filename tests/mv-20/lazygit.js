@@ -21,15 +21,15 @@ let _jm_cst_5 = new Set()
 let _jm_cst_6 = new Set()
 let _jm_cst_7 = new Set()
 let _jm_cst_8 = new Set()
-var _jm_obj_7_map = new Map()
+var _jm_obj_5_map = new Map()
 let _jm_cst_9 = new Set()
 let _jm_cst_10 = new Set()
 let _jm_cst_11 = new Set()
 let _jm_cst_12 = new Set()
 let _jm_cst_13 = new Set()
 let _jm_cst_14 = new Set()
-var _jm_obj_19_map = new Map()
-var _jm_obj_23_map = new Map()
+var _jm_obj_17_map = new Map()
+var _jm_obj_21_map = new Map()
 const _jm_re_2_re = new runtime.RX("^[^:]+:[^:]+$", "")
 let _jm_cst_15 = new Set()
 export var check_model_map = new Map()
@@ -204,74 +204,6 @@ function json_model_9(val, path, rep)
     return res
 }
 
-// object .'$Prompts'.'|'.0.suggestions.'|'.1
-function _jm_obj_1(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Prompts'.'|'.0.suggestions.'|'.1]", path])
-        return false
-    }
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'$Prompts'.'|'.0.suggestions.'|'.1]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! (val.command !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <command> [.'$Prompts'.'|'.0.suggestions.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["command"]) : null
-    pval = val.command
-    // .'$Prompts'.'|'.0.suggestions.'|'.1.command
-    let res = typeof pval == 'string'
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.1.command]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <command> [.'$Prompts'.'|'.0.suggestions.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-
-// object .'$Prompts'.'|'.0.suggestions.'|'.0
-function _jm_obj_2(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Prompts'.'|'.0.suggestions.'|'.0]", path])
-        return false
-    }
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'$Prompts'.'|'.0.suggestions.'|'.0]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! (val.preset !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <preset> [.'$Prompts'.'|'.0.suggestions.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["preset"]) : null
-    pval = val.preset
-    // .'$Prompts'.'|'.0.suggestions.'|'.0.preset
-    let res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_2.has(pval)
-    if (! res)
-    {
-        rep !== null && rep.push(["value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.0.preset.'|']", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <preset> [.'$Prompts'.'|'.0.suggestions.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
 
 // object .'$Prompts'.'|'.0
 function _jm_obj_0(val, path, rep)
@@ -345,37 +277,62 @@ function _jm_obj_0(val, path, rep)
         {
             // handle may suggestions property
             // .'$Prompts'.'|'.0.suggestions
-            res = pval !== null && typeof pval == 'object' && !Array.isArray(pval)
-            if (res)
+            if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
-                if (pval.preset !== undefined)
+                // .'$Prompts'.'|'.0.suggestions.'|'
+                res = true
+                let compats_0 = 3
+                let must_0_0 = 0
+                let must_1_0 = 0
+                for (const [prop_0, pval_0] of Object.entries(pval))
                 {
-                    // .'$Prompts'.'|'.0.suggestions.'|'.0
-                    res = _jm_obj_2(pval, (path ? lpath_0 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected element [.'$Prompts'.'|'.0.suggestions.'|'.0]", (path ? lpath_0 : null)])
-                }
-                else
-                {
-                    if (pval.command !== undefined)
+                    if (prop_0 == "preset")
                     {
-                        // .'$Prompts'.'|'.0.suggestions.'|'.1
-                        res = _jm_obj_1(pval, (path ? lpath_0 : null), rep)
+                        // .'$Prompts'.'|'.0.suggestions.'|'.*.preset
+                        res = ((pval_0 === null || typeof pval_0 == 'number' || typeof pval_0 == 'boolean' || typeof pval_0 == 'string')) && _jm_cst_2.has(pval_0)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$Prompts'.'|'.0.suggestions.'|'.1]", (path ? lpath_0 : null)])
+                            rep !== null && rep.push(["value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path ? lpath_0 : null)])
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (prop_0 == "command")
+                    {
+                        // .'$Prompts'.'|'.0.suggestions.'|'.*.command
+                        res = typeof pval_0 == 'string'
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path ? lpath_0 : null)])
+                        compats_0 &= 0x2
+                        must_1_0 += 1
                     }
                     else
+                    {
+                        // closed
                         res = false
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                    }
+                    if (compats_0 == 0x0)
+                    {
+                        res = false
+                        rep !== null && rep.push(["no option left  [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                    }
+                    if (! res)
+                        break
                 }
                 if (res)
                 {
-                    if (rep !== null) rep.length = 0
+                    // must checks
+                    res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1
+                    if (! res)
+                        rep !== null && rep.push(["failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
                 }
                 else
-                    rep !== null && rep.push(["no model matched [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                    rep !== null && rep.push(["unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
             }
             else
+            {
+                res = false
                 rep !== null && rep.push(["unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+            }
             if (! res)
             {
                 rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.0.suggestions]", (path ? lpath_0 : null)])
@@ -403,7 +360,7 @@ function _jm_obj_0(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.1
-function _jm_obj_3(val, path, rep)
+function _jm_obj_1(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -490,7 +447,7 @@ function _jm_obj_3(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.2.options.'@'.0
-function _jm_obj_5(val, path, rep)
+function _jm_obj_3(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -558,7 +515,7 @@ function _jm_obj_5(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.2
-function _jm_obj_4(val, path, rep)
+function _jm_obj_2(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
@@ -635,7 +592,7 @@ function _jm_obj_4(val, path, rep)
             let arr_2_item = pval[arr_2_idx]
             let arr_2_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_2_idx]) : null
             // .'$Prompts'.'|'.2.options.'@'.0
-            res = _jm_obj_5(arr_2_item, ((path ? lpath : null) ? arr_2_lpath : null), rep)
+            res = _jm_obj_3(arr_2_item, ((path ? lpath : null) ? arr_2_lpath : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path ? lpath : null) ? arr_2_lpath : null)])
@@ -660,7 +617,7 @@ function _jm_obj_4(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.3
-function _jm_obj_6(val, path, rep)
+function _jm_obj_4(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -819,7 +776,7 @@ function json_model_10(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_animateExplosion (.gui.animateExplosion)
+// check _jm_obj_5_map_animateExplosion (.gui.animateExplosion)
 function _jm_f_0(val, path, rep)
 {
     // .gui.animateExplosion
@@ -831,7 +788,7 @@ function _jm_f_0(val, path, rep)
 
 const _jm_re_1 = (s) => _jm_re_1_re.exec(s) !== null
 
-// check _jm_obj_7_map_authorColors (.gui.authorColors)
+// check _jm_obj_5_map_authorColors (.gui.authorColors)
 function _jm_f_1(val, path, rep)
 {
     // .gui.authorColors
@@ -865,7 +822,7 @@ function _jm_f_1(val, path, rep)
 }
 
 
-// check _jm_obj_7_map_border (.gui.border)
+// check _jm_obj_5_map_border (.gui.border)
 function _jm_f_2(val, path, rep)
 {
     // .gui.border
@@ -875,7 +832,7 @@ function _jm_f_2(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_branchColors (.gui.branchColors)
+// check _jm_obj_5_map_branchColors (.gui.branchColors)
 function _jm_f_3(val, path, rep)
 {
     // .gui.branchColors
@@ -908,7 +865,7 @@ function _jm_f_3(val, path, rep)
     return true
 }
 
-// check _jm_obj_7_map_commandLogSize (.gui.commandLogSize)
+// check _jm_obj_5_map_commandLogSize (.gui.commandLogSize)
 function _jm_f_4(val, path, rep)
 {
     // .gui.commandLogSize
@@ -918,7 +875,7 @@ function _jm_f_4(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_commitLength (.gui.commitLength)
+// check _jm_obj_5_map_commitLength (.gui.commitLength)
 function _jm_f_5(val, path, rep)
 {
     // .gui.commitLength
@@ -950,7 +907,7 @@ function _jm_f_5(val, path, rep)
     return true
 }
 
-// check _jm_obj_7_map_expandFocusedSidePanel (.gui.expandFocusedSidePanel)
+// check _jm_obj_5_map_expandFocusedSidePanel (.gui.expandFocusedSidePanel)
 function _jm_f_6(val, path, rep)
 {
     // .gui.expandFocusedSidePanel
@@ -961,7 +918,7 @@ function _jm_f_6(val, path, rep)
 }
 
 
-// check _jm_obj_7_map_language (.gui.language)
+// check _jm_obj_5_map_language (.gui.language)
 function _jm_f_7(val, path, rep)
 {
     // .gui.language
@@ -972,7 +929,7 @@ function _jm_f_7(val, path, rep)
 }
 
 
-// check _jm_obj_7_map_mainPanelSplitMode (.gui.mainPanelSplitMode)
+// check _jm_obj_5_map_mainPanelSplitMode (.gui.mainPanelSplitMode)
 function _jm_f_8(val, path, rep)
 {
     // .gui.mainPanelSplitMode
@@ -982,7 +939,7 @@ function _jm_f_8(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_mouseEvents (.gui.mouseEvents)
+// check _jm_obj_5_map_mouseEvents (.gui.mouseEvents)
 function _jm_f_9(val, path, rep)
 {
     // .gui.mouseEvents
@@ -993,7 +950,7 @@ function _jm_f_9(val, path, rep)
 }
 
 
-// check _jm_obj_7_map_nerdFontsVersion (.gui.nerdFontsVersion)
+// check _jm_obj_5_map_nerdFontsVersion (.gui.nerdFontsVersion)
 function _jm_f_10(val, path, rep)
 {
     // .gui.nerdFontsVersion
@@ -1003,7 +960,7 @@ function _jm_f_10(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_scrollHeight (.gui.scrollHeight)
+// check _jm_obj_5_map_scrollHeight (.gui.scrollHeight)
 function _jm_f_11(val, path, rep)
 {
     // .gui.scrollHeight
@@ -1013,7 +970,7 @@ function _jm_f_11(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_scrollPastBottom (.gui.scrollPastBottom)
+// check _jm_obj_5_map_scrollPastBottom (.gui.scrollPastBottom)
 function _jm_f_12(val, path, rep)
 {
     // .gui.scrollPastBottom
@@ -1023,7 +980,7 @@ function _jm_f_12(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_shortTimeFormat (.gui.shortTimeFormat)
+// check _jm_obj_5_map_shortTimeFormat (.gui.shortTimeFormat)
 function _jm_f_13(val, path, rep)
 {
     // .gui.shortTimeFormat
@@ -1033,7 +990,7 @@ function _jm_f_13(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_showBottomLine (.gui.showBottomLine)
+// check _jm_obj_5_map_showBottomLine (.gui.showBottomLine)
 function _jm_f_14(val, path, rep)
 {
     // .gui.showBottomLine
@@ -1043,7 +1000,7 @@ function _jm_f_14(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_showBranchCommitHash (.gui.showBranchCommitHash)
+// check _jm_obj_5_map_showBranchCommitHash (.gui.showBranchCommitHash)
 function _jm_f_15(val, path, rep)
 {
     // .gui.showBranchCommitHash
@@ -1053,7 +1010,7 @@ function _jm_f_15(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_showCommandLog (.gui.showCommandLog)
+// check _jm_obj_5_map_showCommandLog (.gui.showCommandLog)
 function _jm_f_16(val, path, rep)
 {
     // .gui.showCommandLog
@@ -1063,7 +1020,7 @@ function _jm_f_16(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_showFileTree (.gui.showFileTree)
+// check _jm_obj_5_map_showFileTree (.gui.showFileTree)
 function _jm_f_17(val, path, rep)
 {
     // .gui.showFileTree
@@ -1073,7 +1030,7 @@ function _jm_f_17(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_showListFooter (.gui.showListFooter)
+// check _jm_obj_5_map_showListFooter (.gui.showListFooter)
 function _jm_f_18(val, path, rep)
 {
     // .gui.showListFooter
@@ -1083,7 +1040,7 @@ function _jm_f_18(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_showRandomTip (.gui.showRandomTip)
+// check _jm_obj_5_map_showRandomTip (.gui.showRandomTip)
 function _jm_f_19(val, path, rep)
 {
     // .gui.showRandomTip
@@ -1093,7 +1050,7 @@ function _jm_f_19(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_sidePanelWidth (.gui.sidePanelWidth)
+// check _jm_obj_5_map_sidePanelWidth (.gui.sidePanelWidth)
 function _jm_f_20(val, path, rep)
 {
     // .gui.sidePanelWidth
@@ -1111,7 +1068,7 @@ function _jm_f_20(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_skipDiscardChangeWarning (.gui.skipDiscardChangeWarning)
+// check _jm_obj_5_map_skipDiscardChangeWarning (.gui.skipDiscardChangeWarning)
 function _jm_f_21(val, path, rep)
 {
     // .gui.skipDiscardChangeWarning
@@ -1121,7 +1078,7 @@ function _jm_f_21(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_skipRewordInEditorWarning (.gui.skipRewordInEditorWarning)
+// check _jm_obj_5_map_skipRewordInEditorWarning (.gui.skipRewordInEditorWarning)
 function _jm_f_22(val, path, rep)
 {
     // .gui.skipRewordInEditorWarning
@@ -1131,7 +1088,7 @@ function _jm_f_22(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_skipStashWarning (.gui.skipStashWarning)
+// check _jm_obj_5_map_skipStashWarning (.gui.skipStashWarning)
 function _jm_f_23(val, path, rep)
 {
     // .gui.skipStashWarning
@@ -1142,7 +1099,7 @@ function _jm_f_23(val, path, rep)
 }
 
 
-// check _jm_obj_7_map_splitDiff (.gui.splitDiff)
+// check _jm_obj_5_map_splitDiff (.gui.splitDiff)
 function _jm_f_24(val, path, rep)
 {
     // .gui.splitDiff
@@ -1152,7 +1109,7 @@ function _jm_f_24(val, path, rep)
     return res
 }
 
-// check _jm_obj_7_map_theme (.gui.theme)
+// check _jm_obj_5_map_theme (.gui.theme)
 function _jm_f_25(val, path, rep)
 {
     // .gui.theme
@@ -1301,7 +1258,7 @@ function _jm_f_25(val, path, rep)
     return true
 }
 
-// check _jm_obj_7_map_timeFormat (.gui.timeFormat)
+// check _jm_obj_5_map_timeFormat (.gui.timeFormat)
 function _jm_f_26(val, path, rep)
 {
     // .gui.timeFormat
@@ -1312,7 +1269,7 @@ function _jm_f_26(val, path, rep)
 }
 
 
-// check _jm_obj_7_map_windowSize (.gui.windowSize)
+// check _jm_obj_5_map_windowSize (.gui.windowSize)
 function _jm_f_27(val, path, rep)
 {
     // .gui.windowSize
@@ -1324,7 +1281,7 @@ function _jm_f_27(val, path, rep)
 
 
 // object .gui
-function _jm_obj_7(val, path, rep)
+function _jm_obj_5(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1335,7 +1292,7 @@ function _jm_obj_7(val, path, rep)
     for (const [prop, pval] of Object.entries(val))
     {
         let lpath_5 = path ? path.concat([prop]) : null
-        if ((pfun = _jm_obj_7_map.get(prop)))
+        if ((pfun = _jm_obj_5_map.get(prop)))
         {
             // handle 28 may props
             if (pfun !== undefined && ! pfun(pval, (path ? lpath_5 : null), rep))
@@ -1353,7 +1310,7 @@ function _jm_obj_7(val, path, rep)
 
 
 // object .git.paging
-function _jm_obj_9(val, path, rep)
+function _jm_obj_7(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1419,7 +1376,7 @@ function _jm_obj_9(val, path, rep)
 }
 
 // object .git.commit
-function _jm_obj_10(val, path, rep)
+function _jm_obj_8(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1450,7 +1407,7 @@ function _jm_obj_10(val, path, rep)
 }
 
 // object .git.merging
-function _jm_obj_11(val, path, rep)
+function _jm_obj_9(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1496,7 +1453,7 @@ function _jm_obj_11(val, path, rep)
 
 
 // object .git.log
-function _jm_obj_12(val, path, rep)
+function _jm_obj_10(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1553,7 +1510,7 @@ function _jm_obj_12(val, path, rep)
 }
 
 // object .git.commitPrefixes.'/./'
-function _jm_obj_14(val, path, rep)
+function _jm_obj_12(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
@@ -1602,7 +1559,7 @@ function _jm_obj_14(val, path, rep)
 }
 
 // object .git.commitPrefixes
-function _jm_obj_13(val, path, rep)
+function _jm_obj_11(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1617,7 +1574,7 @@ function _jm_obj_13(val, path, rep)
         {
             // handle 1 re props
             // .git.commitPrefixes.'/./'
-            res = _jm_obj_14(pval, (path ? lpath_15 : null), rep)
+            res = _jm_obj_12(pval, (path ? lpath_15 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.git.commitPrefixes.'/./']", (path ? lpath_15 : null)])
@@ -1634,7 +1591,7 @@ function _jm_obj_13(val, path, rep)
 }
 
 // object .git
-function _jm_obj_8(val, path, rep)
+function _jm_obj_6(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1649,7 +1606,7 @@ function _jm_obj_8(val, path, rep)
         {
             // handle may paging property
             // .git.paging
-            res = _jm_obj_9(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_7(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.git.paging]", (path ? lpath_10 : null)])
@@ -1662,7 +1619,7 @@ function _jm_obj_8(val, path, rep)
         {
             // handle may commit property
             // .git.commit
-            res = _jm_obj_10(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_8(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.git.commit]", (path ? lpath_10 : null)])
@@ -1675,7 +1632,7 @@ function _jm_obj_8(val, path, rep)
         {
             // handle may merging property
             // .git.merging
-            res = _jm_obj_11(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_9(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.git.merging]", (path ? lpath_10 : null)])
@@ -1688,7 +1645,7 @@ function _jm_obj_8(val, path, rep)
         {
             // handle may log property
             // .git.log
-            res = _jm_obj_12(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_10(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.git.log]", (path ? lpath_10 : null)])
@@ -1844,7 +1801,7 @@ function _jm_obj_8(val, path, rep)
         {
             // handle may commitPrefixes property
             // .git.commitPrefixes
-            res = _jm_obj_13(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_11(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.git.commitPrefixes]", (path ? lpath_10 : null)])
@@ -1861,7 +1818,7 @@ function _jm_obj_8(val, path, rep)
 
 
 // object .os
-function _jm_obj_15(val, path, rep)
+function _jm_obj_13(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1970,7 +1927,7 @@ function _jm_obj_15(val, path, rep)
 }
 
 // object .refresher
-function _jm_obj_16(val, path, rep)
+function _jm_obj_14(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2015,7 +1972,7 @@ function _jm_obj_16(val, path, rep)
 
 
 // object .update
-function _jm_obj_17(val, path, rep)
+function _jm_obj_15(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2059,7 +2016,7 @@ function _jm_obj_17(val, path, rep)
 }
 
 
-// check _jm_obj_19_map_jumpToBlock (.keybinding.universal.jumpToBlock)
+// check _jm_obj_17_map_jumpToBlock (.keybinding.universal.jumpToBlock)
 function _jm_f_28(val, path, rep)
 {
     // .keybinding.universal.jumpToBlock
@@ -2069,7 +2026,7 @@ function _jm_f_28(val, path, rep)
     return res
 }
 
-// check _jm_obj_19_map_optionMenu (.keybinding.universal.optionMenu)
+// check _jm_obj_17_map_optionMenu (.keybinding.universal.optionMenu)
 function _jm_f_29(val, path, rep)
 {
     // .keybinding.universal.optionMenu
@@ -2081,7 +2038,7 @@ function _jm_f_29(val, path, rep)
 
 
 // object .keybinding.universal
-function _jm_obj_19(val, path, rep)
+function _jm_obj_17(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2092,7 +2049,7 @@ function _jm_obj_19(val, path, rep)
     for (const [prop, pval] of Object.entries(val))
     {
         let lpath_20 = path ? path.concat([prop]) : null
-        if ((pfun = _jm_obj_19_map.get(prop)))
+        if ((pfun = _jm_obj_17_map.get(prop)))
         {
             // handle 59 may props
             if (pfun !== undefined && ! pfun(pval, (path ? lpath_20 : null), rep))
@@ -2109,7 +2066,7 @@ function _jm_obj_19(val, path, rep)
 }
 
 // object .keybinding.status
-function _jm_obj_20(val, path, rep)
+function _jm_obj_18(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2153,7 +2110,7 @@ function _jm_obj_20(val, path, rep)
 }
 
 // object .keybinding.files
-function _jm_obj_21(val, path, rep)
+function _jm_obj_19(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2353,7 +2310,7 @@ function _jm_obj_21(val, path, rep)
 }
 
 // object .keybinding.branches
-function _jm_obj_22(val, path, rep)
+function _jm_obj_20(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2541,7 +2498,7 @@ function _jm_obj_22(val, path, rep)
 
 
 // object .keybinding.commits
-function _jm_obj_23(val, path, rep)
+function _jm_obj_21(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2552,7 +2509,7 @@ function _jm_obj_23(val, path, rep)
     for (const [prop, pval] of Object.entries(val))
     {
         let lpath_24 = path ? path.concat([prop]) : null
-        if ((pfun = _jm_obj_23_map.get(prop)))
+        if ((pfun = _jm_obj_21_map.get(prop)))
         {
             // handle 21 may props
             if (pfun !== undefined && ! pfun(pval, (path ? lpath_24 : null), rep))
@@ -2569,7 +2526,7 @@ function _jm_obj_23(val, path, rep)
 }
 
 // object .keybinding.stash
-function _jm_obj_24(val, path, rep)
+function _jm_obj_22(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2613,7 +2570,7 @@ function _jm_obj_24(val, path, rep)
 }
 
 // object .keybinding.commitFiles
-function _jm_obj_25(val, path, rep)
+function _jm_obj_23(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2644,7 +2601,7 @@ function _jm_obj_25(val, path, rep)
 }
 
 // object .keybinding.main
-function _jm_obj_26(val, path, rep)
+function _jm_obj_24(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2714,7 +2671,7 @@ function _jm_obj_26(val, path, rep)
 }
 
 // object .keybinding.submodules
-function _jm_obj_27(val, path, rep)
+function _jm_obj_25(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2771,7 +2728,7 @@ function _jm_obj_27(val, path, rep)
 }
 
 // object .keybinding
-function _jm_obj_18(val, path, rep)
+function _jm_obj_16(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2786,7 +2743,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may universal property
             // .keybinding.universal
-            res = _jm_obj_19(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_17(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.universal]", (path ? lpath_19 : null)])
@@ -2799,7 +2756,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may status property
             // .keybinding.status
-            res = _jm_obj_20(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_18(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.status]", (path ? lpath_19 : null)])
@@ -2812,7 +2769,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may files property
             // .keybinding.files
-            res = _jm_obj_21(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_19(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.files]", (path ? lpath_19 : null)])
@@ -2825,7 +2782,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may branches property
             // .keybinding.branches
-            res = _jm_obj_22(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_20(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.branches]", (path ? lpath_19 : null)])
@@ -2838,7 +2795,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may commits property
             // .keybinding.commits
-            res = _jm_obj_23(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_21(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.commits]", (path ? lpath_19 : null)])
@@ -2851,7 +2808,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may stash property
             // .keybinding.stash
-            res = _jm_obj_24(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_22(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.stash]", (path ? lpath_19 : null)])
@@ -2864,7 +2821,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may commitFiles property
             // .keybinding.commitFiles
-            res = _jm_obj_25(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_23(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.commitFiles]", (path ? lpath_19 : null)])
@@ -2877,7 +2834,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may main property
             // .keybinding.main
-            res = _jm_obj_26(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_24(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.main]", (path ? lpath_19 : null)])
@@ -2890,7 +2847,7 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may submodules property
             // .keybinding.submodules
-            res = _jm_obj_27(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_25(pval, (path ? lpath_19 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding.submodules]", (path ? lpath_19 : null)])
@@ -2908,7 +2865,7 @@ function _jm_obj_18(val, path, rep)
 const _jm_re_2 = (s) => _jm_re_2_re.exec(s) !== null
 
 // object .services
-function _jm_obj_28(val, path, rep)
+function _jm_obj_26(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2942,7 +2899,7 @@ function _jm_obj_28(val, path, rep)
 
 
 // object .customCommands.'@'.0.after
-function _jm_obj_30(val, path, rep)
+function _jm_obj_28(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2973,7 +2930,7 @@ function _jm_obj_30(val, path, rep)
 }
 
 // object .customCommands.'@'.0
-function _jm_obj_29(val, path, rep)
+function _jm_obj_27(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3124,7 +3081,7 @@ function _jm_obj_29(val, path, rep)
         {
             // handle may after property
             // .customCommands.'@'.0.after
-            res = _jm_obj_30(pval, (path ? lpath_30 : null), rep)
+            res = _jm_obj_28(pval, (path ? lpath_30 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.customCommands.'@'.0.after]", (path ? lpath_30 : null)])
@@ -3170,7 +3127,7 @@ function json_model_1(val, path, rep)
         {
             // handle may gui property
             // .gui
-            res = _jm_obj_7(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_5(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.gui]", (path ? lpath_4 : null)])
@@ -3183,7 +3140,7 @@ function json_model_1(val, path, rep)
         {
             // handle may git property
             // .git
-            res = _jm_obj_8(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_6(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.git]", (path ? lpath_4 : null)])
@@ -3196,7 +3153,7 @@ function json_model_1(val, path, rep)
         {
             // handle may os property
             // .os
-            res = _jm_obj_15(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_13(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.os]", (path ? lpath_4 : null)])
@@ -3209,7 +3166,7 @@ function json_model_1(val, path, rep)
         {
             // handle may refresher property
             // .refresher
-            res = _jm_obj_16(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_14(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.refresher]", (path ? lpath_4 : null)])
@@ -3222,7 +3179,7 @@ function json_model_1(val, path, rep)
         {
             // handle may update property
             // .update
-            res = _jm_obj_17(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_15(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.update]", (path ? lpath_4 : null)])
@@ -3300,7 +3257,7 @@ function json_model_1(val, path, rep)
         {
             // handle may keybinding property
             // .keybinding
-            res = _jm_obj_18(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_16(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.keybinding]", (path ? lpath_4 : null)])
@@ -3313,7 +3270,7 @@ function json_model_1(val, path, rep)
         {
             // handle may services property
             // .services
-            res = _jm_obj_28(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_26(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.services]", (path ? lpath_4 : null)])
@@ -3335,7 +3292,7 @@ function json_model_1(val, path, rep)
                     let arr_3_item = pval[arr_3_idx]
                     let arr_3_lpath = (path ? lpath_4 : null) ? (path ? lpath_4 : null).concat([arr_3_idx]) : null
                     // .customCommands.'@'.0
-                    res = _jm_obj_29(arr_3_item, ((path ? lpath_4 : null) ? arr_3_lpath : null), rep)
+                    res = _jm_obj_27(arr_3_item, ((path ? lpath_4 : null) ? arr_3_lpath : null), rep)
                     if (! res)
                     {
                         rep !== null && rep.push(["unexpected element [.customCommands.'@'.0]", ((path ? lpath_4 : null) ? arr_3_lpath : null)])
@@ -3399,9 +3356,9 @@ export function check_model_init()
         _jm_cst_2.add("remoteBranches")
         _jm_cst_2.add("tags")
         _jm_map_0.set("input", _jm_obj_0)
-        _jm_map_0.set("confirm", _jm_obj_3)
-        _jm_map_0.set("menu", _jm_obj_4)
-        _jm_map_0.set("menuFromCommand", _jm_obj_6)
+        _jm_map_0.set("confirm", _jm_obj_1)
+        _jm_map_0.set("menu", _jm_obj_2)
+        _jm_map_0.set("menuFromCommand", _jm_obj_4)
         _jm_cst_3.add("single")
         _jm_cst_3.add("double")
         _jm_cst_3.add("rounded")
@@ -3426,34 +3383,34 @@ export function check_model_init()
         _jm_cst_8.add("normal")
         _jm_cst_8.add("half")
         _jm_cst_8.add("full")
-        _jm_obj_7_map.set("animateExplosion", _jm_f_0)
-        _jm_obj_7_map.set("authorColors", _jm_f_1)
-        _jm_obj_7_map.set("border", _jm_f_2)
-        _jm_obj_7_map.set("branchColors", _jm_f_3)
-        _jm_obj_7_map.set("commandLogSize", _jm_f_4)
-        _jm_obj_7_map.set("commitLength", _jm_f_5)
-        _jm_obj_7_map.set("expandFocusedSidePanel", _jm_f_6)
-        _jm_obj_7_map.set("language", _jm_f_7)
-        _jm_obj_7_map.set("mainPanelSplitMode", _jm_f_8)
-        _jm_obj_7_map.set("mouseEvents", _jm_f_9)
-        _jm_obj_7_map.set("nerdFontsVersion", _jm_f_10)
-        _jm_obj_7_map.set("scrollHeight", _jm_f_11)
-        _jm_obj_7_map.set("scrollPastBottom", _jm_f_12)
-        _jm_obj_7_map.set("shortTimeFormat", _jm_f_13)
-        _jm_obj_7_map.set("showBottomLine", _jm_f_14)
-        _jm_obj_7_map.set("showBranchCommitHash", _jm_f_15)
-        _jm_obj_7_map.set("showCommandLog", _jm_f_16)
-        _jm_obj_7_map.set("showFileTree", _jm_f_17)
-        _jm_obj_7_map.set("showListFooter", _jm_f_18)
-        _jm_obj_7_map.set("showRandomTip", _jm_f_19)
-        _jm_obj_7_map.set("sidePanelWidth", _jm_f_20)
-        _jm_obj_7_map.set("skipDiscardChangeWarning", _jm_f_21)
-        _jm_obj_7_map.set("skipRewordInEditorWarning", _jm_f_22)
-        _jm_obj_7_map.set("skipStashWarning", _jm_f_23)
-        _jm_obj_7_map.set("splitDiff", _jm_f_24)
-        _jm_obj_7_map.set("theme", _jm_f_25)
-        _jm_obj_7_map.set("timeFormat", _jm_f_26)
-        _jm_obj_7_map.set("windowSize", _jm_f_27)
+        _jm_obj_5_map.set("animateExplosion", _jm_f_0)
+        _jm_obj_5_map.set("authorColors", _jm_f_1)
+        _jm_obj_5_map.set("border", _jm_f_2)
+        _jm_obj_5_map.set("branchColors", _jm_f_3)
+        _jm_obj_5_map.set("commandLogSize", _jm_f_4)
+        _jm_obj_5_map.set("commitLength", _jm_f_5)
+        _jm_obj_5_map.set("expandFocusedSidePanel", _jm_f_6)
+        _jm_obj_5_map.set("language", _jm_f_7)
+        _jm_obj_5_map.set("mainPanelSplitMode", _jm_f_8)
+        _jm_obj_5_map.set("mouseEvents", _jm_f_9)
+        _jm_obj_5_map.set("nerdFontsVersion", _jm_f_10)
+        _jm_obj_5_map.set("scrollHeight", _jm_f_11)
+        _jm_obj_5_map.set("scrollPastBottom", _jm_f_12)
+        _jm_obj_5_map.set("shortTimeFormat", _jm_f_13)
+        _jm_obj_5_map.set("showBottomLine", _jm_f_14)
+        _jm_obj_5_map.set("showBranchCommitHash", _jm_f_15)
+        _jm_obj_5_map.set("showCommandLog", _jm_f_16)
+        _jm_obj_5_map.set("showFileTree", _jm_f_17)
+        _jm_obj_5_map.set("showListFooter", _jm_f_18)
+        _jm_obj_5_map.set("showRandomTip", _jm_f_19)
+        _jm_obj_5_map.set("sidePanelWidth", _jm_f_20)
+        _jm_obj_5_map.set("skipDiscardChangeWarning", _jm_f_21)
+        _jm_obj_5_map.set("skipRewordInEditorWarning", _jm_f_22)
+        _jm_obj_5_map.set("skipStashWarning", _jm_f_23)
+        _jm_obj_5_map.set("splitDiff", _jm_f_24)
+        _jm_obj_5_map.set("theme", _jm_f_25)
+        _jm_obj_5_map.set("timeFormat", _jm_f_26)
+        _jm_obj_5_map.set("windowSize", _jm_f_27)
         _jm_cst_9.add("always")
         _jm_cst_9.add("never")
         _jm_cst_10.add("date-order")
@@ -3481,86 +3438,86 @@ export function check_model_init()
         _jm_cst_14.add("create")
         _jm_cst_14.add("skip")
         _jm_cst_14.add("quit")
-        _jm_obj_19_map.set("confirm", json_model_4)
-        _jm_obj_19_map.set("copyToClipboard", json_model_4)
-        _jm_obj_19_map.set("createPatchOptionsMenu", json_model_4)
-        _jm_obj_19_map.set("createRebaseOptionsMenu", json_model_4)
-        _jm_obj_19_map.set("decreaseContextInDiffView", json_model_4)
-        _jm_obj_19_map.set("diffingMenu", json_model_4)
-        _jm_obj_19_map.set("diffingMenu-alt", json_model_4)
-        _jm_obj_19_map.set("edit", json_model_4)
-        _jm_obj_19_map.set("executeCustomCommand", json_model_4)
-        _jm_obj_19_map.set("extrasMenu", json_model_4)
-        _jm_obj_19_map.set("filteringMenu", json_model_4)
-        _jm_obj_19_map.set("goInto", json_model_4)
-        _jm_obj_19_map.set("gotoBottom", json_model_4)
-        _jm_obj_19_map.set("gotoTop", json_model_4)
-        _jm_obj_19_map.set("increaseContextInDiffView", json_model_4)
-        _jm_obj_19_map.set("jumpToBlock", _jm_f_28)
-        _jm_obj_19_map.set("new", json_model_4)
-        _jm_obj_19_map.set("nextBlock", json_model_4)
-        _jm_obj_19_map.set("nextBlock-alt", json_model_4)
-        _jm_obj_19_map.set("nextItem", json_model_4)
-        _jm_obj_19_map.set("nextItem-alt", json_model_4)
-        _jm_obj_19_map.set("nextMatch", json_model_4)
-        _jm_obj_19_map.set("nextPage", json_model_4)
-        _jm_obj_19_map.set("nextScreenMode", json_model_4)
-        _jm_obj_19_map.set("nextTab", json_model_4)
-        _jm_obj_19_map.set("openFile", json_model_4)
-        _jm_obj_19_map.set("openRecentRepos", json_model_4)
-        _jm_obj_19_map.set("optionMenu", _jm_f_29)
-        _jm_obj_19_map.set("optionMenu-alt1", json_model_4)
-        _jm_obj_19_map.set("prevBlock", json_model_4)
-        _jm_obj_19_map.set("prevBlock-alt", json_model_4)
-        _jm_obj_19_map.set("prevItem", json_model_4)
-        _jm_obj_19_map.set("prevItem-alt", json_model_4)
-        _jm_obj_19_map.set("prevMatch", json_model_4)
-        _jm_obj_19_map.set("prevPage", json_model_4)
-        _jm_obj_19_map.set("prevScreenMode", json_model_4)
-        _jm_obj_19_map.set("prevTab", json_model_4)
-        _jm_obj_19_map.set("pullFiles", json_model_4)
-        _jm_obj_19_map.set("pushFiles", json_model_4)
-        _jm_obj_19_map.set("quit", json_model_4)
-        _jm_obj_19_map.set("quit-alt1", json_model_4)
-        _jm_obj_19_map.set("quitWithoutChangingDirectory", json_model_4)
-        _jm_obj_19_map.set("redo", json_model_4)
-        _jm_obj_19_map.set("refresh", json_model_4)
-        _jm_obj_19_map.set("remove", json_model_4)
-        _jm_obj_19_map.set("return", json_model_4)
-        _jm_obj_19_map.set("scrollDownMain", json_model_4)
-        _jm_obj_19_map.set("scrollDownMain-alt1", json_model_4)
-        _jm_obj_19_map.set("scrollDownMain-alt2", json_model_4)
-        _jm_obj_19_map.set("scrollLeft", json_model_4)
-        _jm_obj_19_map.set("scrollRight", json_model_4)
-        _jm_obj_19_map.set("scrollUpMain", json_model_4)
-        _jm_obj_19_map.set("scrollUpMain-alt1", json_model_4)
-        _jm_obj_19_map.set("scrollUpMain-alt2", json_model_4)
-        _jm_obj_19_map.set("select", json_model_4)
-        _jm_obj_19_map.set("submitEditorText", json_model_4)
-        _jm_obj_19_map.set("togglePanel", json_model_4)
-        _jm_obj_19_map.set("toggleWhitespaceInDiffView", json_model_4)
-        _jm_obj_19_map.set("undo", json_model_4)
-        _jm_obj_23_map.set("amendToCommit", json_model_4)
-        _jm_obj_23_map.set("checkoutCommit", json_model_4)
-        _jm_obj_23_map.set("cherryPickCopy", json_model_4)
-        _jm_obj_23_map.set("cherryPickCopyRange", json_model_4)
-        _jm_obj_23_map.set("copyCommitMessageToClipboard", json_model_4)
-        _jm_obj_23_map.set("createFixupCommit", json_model_4)
-        _jm_obj_23_map.set("markCommitAsFixup", json_model_4)
-        _jm_obj_23_map.set("moveDownCommit", json_model_4)
-        _jm_obj_23_map.set("moveUpCommit", json_model_4)
-        _jm_obj_23_map.set("openLogMenu", json_model_4)
-        _jm_obj_23_map.set("pasteCommits", json_model_4)
-        _jm_obj_23_map.set("pickCommit", json_model_4)
-        _jm_obj_23_map.set("renameCommit", json_model_4)
-        _jm_obj_23_map.set("renameCommitWithEditor", json_model_4)
-        _jm_obj_23_map.set("resetCherryPick", json_model_4)
-        _jm_obj_23_map.set("revertCommit", json_model_4)
-        _jm_obj_23_map.set("squashAboveCommits", json_model_4)
-        _jm_obj_23_map.set("squashDown", json_model_4)
-        _jm_obj_23_map.set("tagCommit", json_model_4)
-        _jm_obj_23_map.set("viewBisectOptions", json_model_4)
-        _jm_obj_23_map.set("viewResetOptions", json_model_4)
+        _jm_obj_17_map.set("confirm", json_model_4)
+        _jm_obj_17_map.set("copyToClipboard", json_model_4)
+        _jm_obj_17_map.set("createPatchOptionsMenu", json_model_4)
+        _jm_obj_17_map.set("createRebaseOptionsMenu", json_model_4)
+        _jm_obj_17_map.set("decreaseContextInDiffView", json_model_4)
+        _jm_obj_17_map.set("diffingMenu", json_model_4)
+        _jm_obj_17_map.set("diffingMenu-alt", json_model_4)
+        _jm_obj_17_map.set("edit", json_model_4)
+        _jm_obj_17_map.set("executeCustomCommand", json_model_4)
+        _jm_obj_17_map.set("extrasMenu", json_model_4)
+        _jm_obj_17_map.set("filteringMenu", json_model_4)
+        _jm_obj_17_map.set("goInto", json_model_4)
+        _jm_obj_17_map.set("gotoBottom", json_model_4)
+        _jm_obj_17_map.set("gotoTop", json_model_4)
+        _jm_obj_17_map.set("increaseContextInDiffView", json_model_4)
+        _jm_obj_17_map.set("jumpToBlock", _jm_f_28)
+        _jm_obj_17_map.set("new", json_model_4)
+        _jm_obj_17_map.set("nextBlock", json_model_4)
+        _jm_obj_17_map.set("nextBlock-alt", json_model_4)
+        _jm_obj_17_map.set("nextItem", json_model_4)
+        _jm_obj_17_map.set("nextItem-alt", json_model_4)
+        _jm_obj_17_map.set("nextMatch", json_model_4)
+        _jm_obj_17_map.set("nextPage", json_model_4)
+        _jm_obj_17_map.set("nextScreenMode", json_model_4)
+        _jm_obj_17_map.set("nextTab", json_model_4)
+        _jm_obj_17_map.set("openFile", json_model_4)
+        _jm_obj_17_map.set("openRecentRepos", json_model_4)
+        _jm_obj_17_map.set("optionMenu", _jm_f_29)
+        _jm_obj_17_map.set("optionMenu-alt1", json_model_4)
+        _jm_obj_17_map.set("prevBlock", json_model_4)
+        _jm_obj_17_map.set("prevBlock-alt", json_model_4)
+        _jm_obj_17_map.set("prevItem", json_model_4)
+        _jm_obj_17_map.set("prevItem-alt", json_model_4)
+        _jm_obj_17_map.set("prevMatch", json_model_4)
+        _jm_obj_17_map.set("prevPage", json_model_4)
+        _jm_obj_17_map.set("prevScreenMode", json_model_4)
+        _jm_obj_17_map.set("prevTab", json_model_4)
+        _jm_obj_17_map.set("pullFiles", json_model_4)
+        _jm_obj_17_map.set("pushFiles", json_model_4)
+        _jm_obj_17_map.set("quit", json_model_4)
+        _jm_obj_17_map.set("quit-alt1", json_model_4)
+        _jm_obj_17_map.set("quitWithoutChangingDirectory", json_model_4)
+        _jm_obj_17_map.set("redo", json_model_4)
+        _jm_obj_17_map.set("refresh", json_model_4)
+        _jm_obj_17_map.set("remove", json_model_4)
+        _jm_obj_17_map.set("return", json_model_4)
+        _jm_obj_17_map.set("scrollDownMain", json_model_4)
+        _jm_obj_17_map.set("scrollDownMain-alt1", json_model_4)
+        _jm_obj_17_map.set("scrollDownMain-alt2", json_model_4)
+        _jm_obj_17_map.set("scrollLeft", json_model_4)
+        _jm_obj_17_map.set("scrollRight", json_model_4)
+        _jm_obj_17_map.set("scrollUpMain", json_model_4)
+        _jm_obj_17_map.set("scrollUpMain-alt1", json_model_4)
+        _jm_obj_17_map.set("scrollUpMain-alt2", json_model_4)
+        _jm_obj_17_map.set("select", json_model_4)
+        _jm_obj_17_map.set("submitEditorText", json_model_4)
+        _jm_obj_17_map.set("togglePanel", json_model_4)
+        _jm_obj_17_map.set("toggleWhitespaceInDiffView", json_model_4)
+        _jm_obj_17_map.set("undo", json_model_4)
+        _jm_obj_21_map.set("amendToCommit", json_model_4)
+        _jm_obj_21_map.set("checkoutCommit", json_model_4)
+        _jm_obj_21_map.set("cherryPickCopy", json_model_4)
+        _jm_obj_21_map.set("cherryPickCopyRange", json_model_4)
+        _jm_obj_21_map.set("copyCommitMessageToClipboard", json_model_4)
+        _jm_obj_21_map.set("createFixupCommit", json_model_4)
+        _jm_obj_21_map.set("markCommitAsFixup", json_model_4)
+        _jm_obj_21_map.set("moveDownCommit", json_model_4)
+        _jm_obj_21_map.set("moveUpCommit", json_model_4)
+        _jm_obj_21_map.set("openLogMenu", json_model_4)
+        _jm_obj_21_map.set("pasteCommits", json_model_4)
+        _jm_obj_21_map.set("pickCommit", json_model_4)
+        _jm_obj_21_map.set("renameCommit", json_model_4)
+        _jm_obj_21_map.set("renameCommitWithEditor", json_model_4)
+        _jm_obj_21_map.set("resetCherryPick", json_model_4)
+        _jm_obj_21_map.set("revertCommit", json_model_4)
+        _jm_obj_21_map.set("squashAboveCommits", json_model_4)
+        _jm_obj_21_map.set("squashDown", json_model_4)
+        _jm_obj_21_map.set("tagCommit", json_model_4)
+        _jm_obj_21_map.set("viewBisectOptions", json_model_4)
+        _jm_obj_21_map.set("viewResetOptions", json_model_4)
         _jm_cst_15.add("status")
         _jm_cst_15.add("files")
         _jm_cst_15.add("worktrees")

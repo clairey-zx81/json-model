@@ -123,10 +123,69 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 // check $ (.)
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // .
-    // .'|'.0
-    // .'|'.1
-    return json_model_4(val, NULL, NULL) || json_model_5(val, NULL, NULL);
+    if (likely(json_is_object(val)))
+    {
+        // .'|'
+        res = true;
+        int64_t compats_0 = 3;
+        int64_t must_1_0 = 0;
+        const char *prop_0;
+        json_t *pval_0;
+        json_object_foreach((json_t *) val, prop_0, pval_0)
+        {
+            if (unlikely(jm_str_eq_2(prop_0, 0x00000061)))
+            {
+                // .'|'.*.a
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                if (res)
+                    compats_0 &= 0x1;
+                else
+                {
+                    compats_0 = 0x0;
+                    res = true;
+                }
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000062))
+            {
+                // .'|'.*.b
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                if (res)
+                    compats_0 &= 0x1;
+                else
+                {
+                    compats_0 = 0x0;
+                    res = true;
+                }
+            }
+            else if (likely(jm_str_eq_2(prop_0, 0x00000063)))
+            {
+                // .'|'.*.c
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                if (res)
+                    must_1_0 += 1;
+                else
+                {
+                    compats_0 &= 0x1;
+                    res = true;
+                }
+            }
+            else
+                // unexpected prop
+                compats_0 &= 0x1;
+            if (unlikely(compats_0 == 0x0))
+                res = false;
+            if (unlikely(! res))
+                break;
+        }
+        if (res)
+            // must checks
+            res = (compats_0 & 0x1) || (compats_0 & 0x2) && must_1_0 == 1;
+    }
+    else
+        res = false;
+    return res;
 }
 
 jm_check_fun_t check_model_map(const char *pname)

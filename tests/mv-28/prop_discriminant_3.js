@@ -11,286 +11,123 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
-// object .'|'.4
-function _jm_obj_0(val, path, rep)
-{
-    // value known to be an object
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        if (prop == "a")
-        {
-            // handle must a property
-            must_count += 1
-            // .'|'.4.a
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "c")
-        {
-            // handle must c property
-            must_count += 1
-            // .'|'.4.c
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "e")
-        {
-            // handle must e property
-            must_count += 1
-            // .'|'.4.e
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        if (prop == "r")
-        {
-            // handle may r property
-            // .'|'.4.r
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        return false
-    }
-    return must_count == 3
-}
-
-// object .'|'.3
-function _jm_obj_1(val, path, rep)
-{
-    // value known to be an object
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        if (prop == "a")
-        {
-            // handle must a property
-            must_count += 1
-            // .'|'.3.a
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "e")
-        {
-            // handle must e property
-            must_count += 1
-            // .'|'.3.e
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        if (prop == "s")
-        {
-            // handle may s property
-            // .'|'.3.s
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "q")
-        {
-            // handle may q property
-            // .'|'.3.q
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        return false
-    }
-    return must_count == 2
-}
-
-// object .'|'.2
-function _jm_obj_2(val, path, rep)
-{
-    // value known to be an object
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        if (prop == "a")
-        {
-            // handle must a property
-            must_count += 1
-            // .'|'.2.a
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "d")
-        {
-            // handle must d property
-            must_count += 1
-            // .'|'.2.d
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        if (prop == "u")
-        {
-            // handle may u property
-            // .'|'.2.u
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "x")
-        {
-            // handle may x property
-            // .'|'.2.x
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        return false
-    }
-    return must_count == 2
-}
-
-// object .'|'.1
-function _jm_obj_3(val, path, rep)
-{
-    // value known to be an object
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        if (prop == "a")
-        {
-            // handle must a property
-            must_count += 1
-            // .'|'.1.a
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "c")
-        {
-            // handle must c property
-            must_count += 1
-            // .'|'.1.c
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        if (prop == "v")
-        {
-            // handle may v property
-            // .'|'.1.v
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "z")
-        {
-            // handle may z property
-            // .'|'.1.z
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        return false
-    }
-    return must_count == 2
-}
-
-// object .'|'.0
-function _jm_obj_4(val, path, rep)
-{
-    // value known to be an object
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        if (prop == "a")
-        {
-            // handle must a property
-            must_count += 1
-            // .'|'.0.a
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "b")
-        {
-            // handle must b property
-            must_count += 1
-            // .'|'.0.b
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        if (prop == "z")
-        {
-            // handle may z property
-            // .'|'.0.z
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        else if (prop == "w")
-        {
-            // handle may w property
-            // .'|'.0.w
-            res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-            if (! res)
-                return false
-            continue
-        }
-        return false
-    }
-    return must_count == 2
-}
-
 // check $ (.)
 function json_model_1(val, path, rep)
 {
+    let res
     // objects with full (b, d) and partial (c, e) incompatible mandatory properties
     // .
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        if (val.hasOwnProperty("b"))
-            // .'|'.0
-            res = _jm_obj_4(val, null, null)
-        else
+        // .'|'
+        res = true
+        let compats_0 = 31
+        let shared_must_0 = 0
+        let must_0_0 = 0
+        let must_1_0 = 0
+        let must_2_0 = 0
+        let must_3_0 = 0
+        let must_4_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            res = val.hasOwnProperty("c") && _jm_obj_3(val, null, null)
-            if (! res)
+            if (prop_0 == "a")
             {
-                if (val.hasOwnProperty("d"))
-                    // .'|'.2
-                    res = _jm_obj_2(val, null, null)
-                else
-                    res = val.hasOwnProperty("e") && _jm_obj_1(val, null, null) || val.hasOwnProperty("c") && _jm_obj_0(val, null, null)
+                // .'|'.*.a
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                shared_must_0 += 1
             }
+            else if (prop_0 == "b")
+            {
+                // .'|'.*.b
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x1
+                must_0_0 += 1
+            }
+            else if (prop_0 == "z")
+            {
+                // .'|'.*.z
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x3
+            }
+            else if (prop_0 == "w")
+            {
+                // .'|'.*.w
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x1
+            }
+            else if (prop_0 == "c")
+            {
+                // .'|'.*.c
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x12
+                must_1_0 += 1
+                must_4_0 += 1
+            }
+            else if (prop_0 == "v")
+            {
+                // .'|'.*.v
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x2
+            }
+            else if (prop_0 == "d")
+            {
+                // .'|'.*.d
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x4
+                must_2_0 += 1
+            }
+            else if (prop_0 == "u")
+            {
+                // .'|'.*.u
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x4
+            }
+            else if (prop_0 == "x")
+            {
+                // .'|'.*.x
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x4
+            }
+            else if (prop_0 == "e")
+            {
+                // .'|'.*.e
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
+            }
+            else if (prop_0 == "s")
+            {
+                // .'|'.*.s
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x8
+            }
+            else if (prop_0 == "q")
+            {
+                // .'|'.*.q
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x8
+            }
+            else if (prop_0 == "r")
+            {
+                // .'|'.*.r
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x10
+            }
+            else
+                // closed
+                res = false
+            if (compats_0 == 0x0)
+                res = false
+            if (! res)
+                break
         }
+        if (res)
+            // must checks
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1 || (compats_0 & 0x8) != 0 && must_3_0 == 1 || (compats_0 & 0x10) != 0 && must_4_0 == 2)
     }
+    else
+        res = false
     return res
 }
 

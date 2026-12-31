@@ -16,7 +16,7 @@ let _jm_cst_2 = new Set()
 let _jm_cst_3 = new Set()
 let _jm_cst_4 = new Set()
 let _jm_cst_5 = new Set()
-var _jm_obj_30_map = new Map()
+var _jm_obj_22_map = new Map()
 export var check_model_map = new Map()
 const jm_is_duration_re = new runtime.RX("^P(([0-9]+D|[0-9]+M([0-9]+D)?|[0-9]+Y([0-9]+M([0-9]+D)?)?)(T([0-9]+H([0-9]+M([0-9]+S)?)?|[0-9]+M([0-9]+S)?|[0-9]+S))?|T([0-9]+H([0-9]+M([0-9]+S)?)?|[0-9]+M([0-9]+S)?|[0-9]+S)|[0-9]+W)$", "")
 const jm_is_email_re = new runtime.RX("^([-+!#$%&'`*/=?^{}|~_a-z0-9]+)(\\.([-+!#$%&'`*/=?^{}|~_a-z0-9]+))*@([a-z0-9][-a-z0-9]{0,62})(\\.([a-z0-9][-a-z0-9]{0,62}))*$", "i")
@@ -2081,400 +2081,8 @@ function _jm_obj_20(val, path, rep)
     return true
 }
 
-// object .merge.m1.'|'.1
-function _jm_obj_21(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m1.'|'.1]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m1.'|'.1]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.merge.m1.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .merge.m1.'|'.1.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m1.'|'.1.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.merge.m1.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("c"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <c> [.merge.m1.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["c"]) : null
-    pval = val["c"]
-    // .merge.m1.'|'.1.c
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m1.'|'.1.c]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <c> [.merge.m1.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .merge.m1.'|'.0
-function _jm_obj_22(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m1.'|'.0]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m1.'|'.0]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.merge.m1.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .merge.m1.'|'.0.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m1.'|'.0.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.merge.m1.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("b"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <b> [.merge.m1.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["b"]) : null
-    pval = val["b"]
-    // .merge.m1.'|'.0.b
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m1.'|'.0.b]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <b> [.merge.m1.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .merge.m2.'|'.1
-function _jm_obj_23(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m2.'|'.1]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m2.'|'.1]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.merge.m2.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .merge.m2.'|'.1.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m2.'|'.1.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.merge.m2.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("c"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <c> [.merge.m2.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["c"]) : null
-    pval = val["c"]
-    // .merge.m2.'|'.1.c
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m2.'|'.1.c]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <c> [.merge.m2.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .merge.m2.'|'.0
-function _jm_obj_24(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m2.'|'.0]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m2.'|'.0]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.merge.m2.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .merge.m2.'|'.0.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m2.'|'.0.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.merge.m2.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("b"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <b> [.merge.m2.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["b"]) : null
-    pval = val["b"]
-    // .merge.m2.'|'.0.b
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m2.'|'.0.b]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <b> [.merge.m2.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .merge.m3.'|'.3
-function _jm_obj_25(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m3.'|'.3]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m3.'|'.3]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("b"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <b> [.merge.m3.'|'.3]", path])
-        return false
-    }
-    lpath = path ? path.concat(["b"]) : null
-    pval = val["b"]
-    // .merge.m3.'|'.3.b
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.3.b]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <b> [.merge.m3.'|'.3]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("d"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <d> [.merge.m3.'|'.3]", path])
-        return false
-    }
-    lpath = path ? path.concat(["d"]) : null
-    pval = val["d"]
-    // .merge.m3.'|'.3.d
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m3.'|'.3.d]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <d> [.merge.m3.'|'.3]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .merge.m3.'|'.2
-function _jm_obj_26(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m3.'|'.2]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m3.'|'.2]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("b"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <b> [.merge.m3.'|'.2]", path])
-        return false
-    }
-    lpath = path ? path.concat(["b"]) : null
-    pval = val["b"]
-    // .merge.m3.'|'.2.b
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.2.b]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <b> [.merge.m3.'|'.2]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("c"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <c> [.merge.m3.'|'.2]", path])
-        return false
-    }
-    lpath = path ? path.concat(["c"]) : null
-    pval = val["c"]
-    // .merge.m3.'|'.2.c
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m3.'|'.2.c]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <c> [.merge.m3.'|'.2]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .merge.m3.'|'.1
-function _jm_obj_27(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m3.'|'.1]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m3.'|'.1]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.merge.m3.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .merge.m3.'|'.1.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.1.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.merge.m3.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("d"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <d> [.merge.m3.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["d"]) : null
-    pval = val["d"]
-    // .merge.m3.'|'.1.d
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m3.'|'.1.d]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <d> [.merge.m3.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .merge.m3.'|'.0
-function _jm_obj_28(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.merge.m3.'|'.0]", path])
-        return false
-    }
-    if (Object.keys(val).length != 2)
-    {
-        rep !== null && rep.push(["bad property count [.merge.m3.'|'.0]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.merge.m3.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .merge.m3.'|'.0.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.0.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.merge.m3.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    if (! val.hasOwnProperty("c"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <c> [.merge.m3.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["c"]) : null
-    pval = val["c"]
-    // .merge.m3.'|'.0.c
-    res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 1
-    if (! res)
-    {
-        rep !== null && rep.push(["not a 1 strict int [.merge.m3.'|'.0.c]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <c> [.merge.m3.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
 // object .merge.m4
-function _jm_obj_29(val, path, rep)
+function _jm_obj_21(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
@@ -2581,37 +2189,71 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may m1 property
             // .merge.m1
-            res = pval !== null && typeof pval == 'object' && !Array.isArray(pval)
-            if (res)
+            if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
-                if (pval.hasOwnProperty("b"))
+                // .merge.m1.'|'
+                res = true
+                let compats_0 = 3
+                let shared_must_0 = 0
+                let must_0_0 = 0
+                let must_1_0 = 0
+                for (const [prop_0, pval_0] of Object.entries(pval))
                 {
-                    // .merge.m1.'|'.0
-                    res = _jm_obj_22(pval, (path ? lpath_21 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected element [.merge.m1.'|'.0]", (path ? lpath_21 : null)])
-                }
-                else
-                {
-                    if (pval.hasOwnProperty("c"))
+                    if (prop_0 == "a")
                     {
-                        // .merge.m1.'|'.1
-                        res = _jm_obj_21(pval, (path ? lpath_21 : null), rep)
+                        // .merge.m1.'|'.*.a
+                        res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.merge.m1.'|'.1]", (path ? lpath_21 : null)])
+                            rep !== null && rep.push(["not a 0 strict int [.merge.m1.'|'.*.a]", (path ? lpath_21 : null)])
+                        shared_must_0 += 1
+                    }
+                    else if (prop_0 == "b")
+                    {
+                        // .merge.m1.'|'.*.b
+                        res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                        if (! res)
+                            rep !== null && rep.push(["not a 1 strict int [.merge.m1.'|'.*.b]", (path ? lpath_21 : null)])
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (prop_0 == "c")
+                    {
+                        // .merge.m1.'|'.*.c
+                        res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                        if (! res)
+                            rep !== null && rep.push(["not a 1 strict int [.merge.m1.'|'.*.c]", (path ? lpath_21 : null)])
+                        compats_0 &= 0x2
+                        must_1_0 += 1
                     }
                     else
+                    {
+                        // closed
                         res = false
+                        rep !== null && rep.push(["unexpected prop on closed object [.merge.m1.'|']", (path ? lpath_21 : null)])
+                    }
+                    if (compats_0 == 0x0)
+                    {
+                        res = false
+                        rep !== null && rep.push(["no option left  [.merge.m1.'|']", (path ? lpath_21 : null)])
+                    }
+                    if (! res)
+                        break
                 }
                 if (res)
                 {
-                    if (rep !== null) rep.length = 0
+                    // must checks
+                    res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1)
+                    if (! res)
+                        rep !== null && rep.push(["failed mandatory prop check [.merge.m1.'|']", (path ? lpath_21 : null)])
                 }
                 else
-                    rep !== null && rep.push(["no model matched [.merge.m1.'|']", (path ? lpath_21 : null)])
+                    rep !== null && rep.push(["unexpected object [.merge.m1.'|']", (path ? lpath_21 : null)])
             }
             else
+            {
+                res = false
                 rep !== null && rep.push(["unexpected type [.merge.m1.'|']", (path ? lpath_21 : null)])
+            }
             if (! res)
             {
                 rep !== null && rep.push(["invalid optional prop value [.merge.m1]", (path ? lpath_21 : null)])
@@ -2623,37 +2265,71 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may m2 property
             // .merge.m2
-            res = pval !== null && typeof pval == 'object' && !Array.isArray(pval)
-            if (res)
+            if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
-                if (pval.hasOwnProperty("b"))
+                // .merge.m2.'|'
+                res = true
+                let compats_1 = 3
+                let shared_must_1 = 0
+                let must_0_1 = 0
+                let must_1_1 = 0
+                for (const [prop_1, pval_1] of Object.entries(pval))
                 {
-                    // .merge.m2.'|'.0
-                    res = _jm_obj_24(pval, (path ? lpath_21 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected element [.merge.m2.'|'.0]", (path ? lpath_21 : null)])
-                }
-                else
-                {
-                    if (pval.hasOwnProperty("c"))
+                    if (prop_1 == "a")
                     {
-                        // .merge.m2.'|'.1
-                        res = _jm_obj_23(pval, (path ? lpath_21 : null), rep)
+                        // .merge.m2.'|'.*.a
+                        res = typeof pval_1 == 'number' && Number.isInteger(pval_1) && pval_1 >= 0
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.merge.m2.'|'.1]", (path ? lpath_21 : null)])
+                            rep !== null && rep.push(["not a 0 strict int [.merge.m2.'|'.*.a]", (path ? lpath_21 : null)])
+                        shared_must_1 += 1
+                    }
+                    else if (prop_1 == "b")
+                    {
+                        // .merge.m2.'|'.*.b
+                        res = typeof pval_1 == 'number' && Number.isInteger(pval_1) && pval_1 >= 1
+                        if (! res)
+                            rep !== null && rep.push(["not a 1 strict int [.merge.m2.'|'.*.b]", (path ? lpath_21 : null)])
+                        compats_1 &= 0x1
+                        must_0_1 += 1
+                    }
+                    else if (prop_1 == "c")
+                    {
+                        // .merge.m2.'|'.*.c
+                        res = typeof pval_1 == 'number' && Number.isInteger(pval_1) && pval_1 >= 1
+                        if (! res)
+                            rep !== null && rep.push(["not a 1 strict int [.merge.m2.'|'.*.c]", (path ? lpath_21 : null)])
+                        compats_1 &= 0x2
+                        must_1_1 += 1
                     }
                     else
+                    {
+                        // closed
                         res = false
+                        rep !== null && rep.push(["unexpected prop on closed object [.merge.m2.'|']", (path ? lpath_21 : null)])
+                    }
+                    if (compats_1 == 0x0)
+                    {
+                        res = false
+                        rep !== null && rep.push(["no option left  [.merge.m2.'|']", (path ? lpath_21 : null)])
+                    }
+                    if (! res)
+                        break
                 }
                 if (res)
                 {
-                    if (rep !== null) rep.length = 0
+                    // must checks
+                    res = shared_must_1 == 1 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1)
+                    if (! res)
+                        rep !== null && rep.push(["failed mandatory prop check [.merge.m2.'|']", (path ? lpath_21 : null)])
                 }
                 else
-                    rep !== null && rep.push(["no model matched [.merge.m2.'|']", (path ? lpath_21 : null)])
+                    rep !== null && rep.push(["unexpected object [.merge.m2.'|']", (path ? lpath_21 : null)])
             }
             else
+            {
+                res = false
                 rep !== null && rep.push(["unexpected type [.merge.m2.'|']", (path ? lpath_21 : null)])
+            }
             if (! res)
             {
                 rep !== null && rep.push(["invalid optional prop value [.merge.m2]", (path ? lpath_21 : null)])
@@ -2665,63 +2341,86 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may m3 property
             // .merge.m3
-            res = pval !== null && typeof pval == 'object' && !Array.isArray(pval)
-            if (res)
+            if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
-                if (pval.hasOwnProperty("a"))
+                // .merge.m3.'|'
+                res = true
+                let compats_2 = 15
+                let must_0_2 = 0
+                let must_1_2 = 0
+                let must_2_0 = 0
+                let must_3_0 = 0
+                for (const [prop_2, pval_2] of Object.entries(pval))
                 {
-                    // .merge.m3.'|'.0
-                    res = _jm_obj_28(pval, (path ? lpath_21 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected element [.merge.m3.'|'.0]", (path ? lpath_21 : null)])
-                }
-                else
-                    res = false
-                if (! res)
-                {
-                    if (pval.hasOwnProperty("a"))
+                    if (prop_2 == "a")
                     {
-                        // .merge.m3.'|'.1
-                        res = _jm_obj_27(pval, (path ? lpath_21 : null), rep)
+                        // .merge.m3.'|'.*.a
+                        res = typeof pval_2 == 'number' && Number.isInteger(pval_2) && pval_2 >= 0
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.merge.m3.'|'.1]", (path ? lpath_21 : null)])
+                            rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.*.a]", (path ? lpath_21 : null)])
+                        compats_2 &= 0x3
+                        must_0_2 += 1
+                        must_1_2 += 1
+                    }
+                    else if (prop_2 == "c")
+                    {
+                        // .merge.m3.'|'.*.c
+                        res = typeof pval_2 == 'number' && Number.isInteger(pval_2) && pval_2 >= 1
+                        if (! res)
+                            rep !== null && rep.push(["not a 1 strict int [.merge.m3.'|'.*.c]", (path ? lpath_21 : null)])
+                        compats_2 &= 0x5
+                        must_0_2 += 1
+                        must_2_0 += 1
+                    }
+                    else if (prop_2 == "d")
+                    {
+                        // .merge.m3.'|'.*.d
+                        res = typeof pval_2 == 'number' && Number.isInteger(pval_2) && pval_2 >= 1
+                        if (! res)
+                            rep !== null && rep.push(["not a 1 strict int [.merge.m3.'|'.*.d]", (path ? lpath_21 : null)])
+                        compats_2 &= 0xa
+                        must_1_2 += 1
+                        must_3_0 += 1
+                    }
+                    else if (prop_2 == "b")
+                    {
+                        // .merge.m3.'|'.*.b
+                        res = typeof pval_2 == 'number' && Number.isInteger(pval_2) && pval_2 >= 0
+                        if (! res)
+                            rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.*.b]", (path ? lpath_21 : null)])
+                        compats_2 &= 0xc
+                        must_2_0 += 1
+                        must_3_0 += 1
                     }
                     else
-                        res = false
-                    if (! res)
                     {
-                        if (pval.hasOwnProperty("b"))
-                        {
-                            // .merge.m3.'|'.2
-                            res = _jm_obj_26(pval, (path ? lpath_21 : null), rep)
-                            if (! res)
-                                rep !== null && rep.push(["unexpected element [.merge.m3.'|'.2]", (path ? lpath_21 : null)])
-                        }
-                        else
-                            res = false
-                        if (! res)
-                        {
-                            if (pval.hasOwnProperty("b"))
-                            {
-                                // .merge.m3.'|'.3
-                                res = _jm_obj_25(pval, (path ? lpath_21 : null), rep)
-                                if (! res)
-                                    rep !== null && rep.push(["unexpected element [.merge.m3.'|'.3]", (path ? lpath_21 : null)])
-                            }
-                            else
-                                res = false
-                        }
+                        // closed
+                        res = false
+                        rep !== null && rep.push(["unexpected prop on closed object [.merge.m3.'|']", (path ? lpath_21 : null)])
                     }
+                    if (compats_2 == 0x0)
+                    {
+                        res = false
+                        rep !== null && rep.push(["no option left  [.merge.m3.'|']", (path ? lpath_21 : null)])
+                    }
+                    if (! res)
+                        break
                 }
                 if (res)
                 {
-                    if (rep !== null) rep.length = 0
+                    // must checks
+                    res = (compats_2 & 0x1) != 0 && must_0_2 == 2 || (compats_2 & 0x2) != 0 && must_1_2 == 2 || (compats_2 & 0x4) != 0 && must_2_0 == 2 || (compats_2 & 0x8) != 0 && must_3_0 == 2
+                    if (! res)
+                        rep !== null && rep.push(["failed mandatory prop check [.merge.m3.'|']", (path ? lpath_21 : null)])
                 }
                 else
-                    rep !== null && rep.push(["no model matched [.merge.m3.'|']", (path ? lpath_21 : null)])
+                    rep !== null && rep.push(["unexpected object [.merge.m3.'|']", (path ? lpath_21 : null)])
             }
             else
+            {
+                res = false
                 rep !== null && rep.push(["unexpected type [.merge.m3.'|']", (path ? lpath_21 : null)])
+            }
             if (! res)
             {
                 rep !== null && rep.push(["invalid optional prop value [.merge.m3]", (path ? lpath_21 : null)])
@@ -2733,7 +2432,7 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may m4 property
             // .merge.m4
-            res = _jm_obj_29(pval, (path ? lpath_21 : null), rep)
+            res = _jm_obj_21(pval, (path ? lpath_21 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.merge.m4]", (path ? lpath_21 : null)])
@@ -2748,7 +2447,7 @@ function _jm_obj_19(val, path, rep)
     return true
 }
 
-// check _jm_obj_30_map_cia0 (.constraints.cia0)
+// check _jm_obj_22_map_cia0 (.constraints.cia0)
 function _jm_f_32(val, path, rep)
 {
     // .constraints.cia0
@@ -2781,7 +2480,7 @@ function _jm_f_32(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cia1 (.constraints.cia1)
+// check _jm_obj_22_map_cia1 (.constraints.cia1)
 function _jm_f_33(val, path, rep)
 {
     // .constraints.cia1
@@ -2814,7 +2513,7 @@ function _jm_f_33(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cia2 (.constraints.cia2)
+// check _jm_obj_22_map_cia2 (.constraints.cia2)
 function _jm_f_34(val, path, rep)
 {
     // .constraints.cia2
@@ -2847,7 +2546,7 @@ function _jm_f_34(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cii0 (.constraints.cii0)
+// check _jm_obj_22_map_cii0 (.constraints.cii0)
 function _jm_f_35(val, path, rep)
 {
     // .constraints.cii0
@@ -2857,7 +2556,7 @@ function _jm_f_35(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cii1 (.constraints.cii1)
+// check _jm_obj_22_map_cii1 (.constraints.cii1)
 function _jm_f_36(val, path, rep)
 {
     // .constraints.cii1
@@ -2875,7 +2574,7 @@ function _jm_f_36(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cii2 (.constraints.cii2)
+// check _jm_obj_22_map_cii2 (.constraints.cii2)
 function _jm_f_37(val, path, rep)
 {
     // .constraints.cii2
@@ -2893,7 +2592,7 @@ function _jm_f_37(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cin0 (.constraints.cin0)
+// check _jm_obj_22_map_cin0 (.constraints.cin0)
 function _jm_f_38(val, path, rep)
 {
     // .constraints.cin0
@@ -2911,7 +2610,7 @@ function _jm_f_38(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cin1 (.constraints.cin1)
+// check _jm_obj_22_map_cin1 (.constraints.cin1)
 function _jm_f_39(val, path, rep)
 {
     // .constraints.cin1
@@ -2929,7 +2628,7 @@ function _jm_f_39(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cin2 (.constraints.cin2)
+// check _jm_obj_22_map_cin2 (.constraints.cin2)
 function _jm_f_40(val, path, rep)
 {
     // .constraints.cin2
@@ -2947,7 +2646,7 @@ function _jm_f_40(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cio0 (.constraints.cio0)
+// check _jm_obj_22_map_cio0 (.constraints.cio0)
 function _jm_f_41(val, path, rep)
 {
     // .constraints.cio0
@@ -2963,7 +2662,7 @@ function _jm_f_41(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cio1 (.constraints.cio1)
+// check _jm_obj_22_map_cio1 (.constraints.cio1)
 function _jm_f_42(val, path, rep)
 {
     // .constraints.cio1
@@ -2979,7 +2678,7 @@ function _jm_f_42(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cio2 (.constraints.cio2)
+// check _jm_obj_22_map_cio2 (.constraints.cio2)
 function _jm_f_43(val, path, rep)
 {
     // .constraints.cio2
@@ -2995,7 +2694,7 @@ function _jm_f_43(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cis0 (.constraints.cis0)
+// check _jm_obj_22_map_cis0 (.constraints.cis0)
 function _jm_f_44(val, path, rep)
 {
     // .constraints.cis0
@@ -3013,7 +2712,7 @@ function _jm_f_44(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cis1 (.constraints.cis1)
+// check _jm_obj_22_map_cis1 (.constraints.cis1)
 function _jm_f_45(val, path, rep)
 {
     // .constraints.cis1
@@ -3031,7 +2730,7 @@ function _jm_f_45(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cis2 (.constraints.cis2)
+// check _jm_obj_22_map_cis2 (.constraints.cis2)
 function _jm_f_46(val, path, rep)
 {
     // .constraints.cis2
@@ -3049,7 +2748,7 @@ function _jm_f_46(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cni0 (.constraints.cni0)
+// check _jm_obj_22_map_cni0 (.constraints.cni0)
 function _jm_f_47(val, path, rep)
 {
     // .constraints.cni0
@@ -3059,7 +2758,7 @@ function _jm_f_47(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cni1 (.constraints.cni1)
+// check _jm_obj_22_map_cni1 (.constraints.cni1)
 function _jm_f_48(val, path, rep)
 {
     // .constraints.cni1
@@ -3078,7 +2777,7 @@ function _jm_f_48(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cni2 (.constraints.cni2)
+// check _jm_obj_22_map_cni2 (.constraints.cni2)
 function _jm_f_49(val, path, rep)
 {
     // .constraints.cni2
@@ -3088,7 +2787,7 @@ function _jm_f_49(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cnn0 (.constraints.cnn0)
+// check _jm_obj_22_map_cnn0 (.constraints.cnn0)
 function _jm_f_50(val, path, rep)
 {
     // .constraints.cnn0
@@ -3106,7 +2805,7 @@ function _jm_f_50(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cnn1 (.constraints.cnn1)
+// check _jm_obj_22_map_cnn1 (.constraints.cnn1)
 function _jm_f_51(val, path, rep)
 {
     // .constraints.cnn1
@@ -3124,7 +2823,7 @@ function _jm_f_51(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cnn2 (.constraints.cnn2)
+// check _jm_obj_22_map_cnn2 (.constraints.cnn2)
 function _jm_f_52(val, path, rep)
 {
     // .constraints.cnn2
@@ -3142,7 +2841,7 @@ function _jm_f_52(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_css0 (.constraints.css0)
+// check _jm_obj_22_map_css0 (.constraints.css0)
 function _jm_f_53(val, path, rep)
 {
     // .constraints.css0
@@ -3160,7 +2859,7 @@ function _jm_f_53(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_css1 (.constraints.css1)
+// check _jm_obj_22_map_css1 (.constraints.css1)
 function _jm_f_54(val, path, rep)
 {
     // .constraints.css1
@@ -3178,7 +2877,7 @@ function _jm_f_54(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_css2 (.constraints.css2)
+// check _jm_obj_22_map_css2 (.constraints.css2)
 function _jm_f_55(val, path, rep)
 {
     // .constraints.css2
@@ -3196,7 +2895,7 @@ function _jm_f_55(val, path, rep)
     return res
 }
 
-// check _jm_obj_30_map_cua0 (.constraints.cua0)
+// check _jm_obj_22_map_cua0 (.constraints.cua0)
 function _jm_f_56(val, path, rep)
 {
     // .constraints.cua0
@@ -3216,7 +2915,7 @@ function _jm_f_56(val, path, rep)
 
 
 // object .constraints
-function _jm_obj_30(val, path, rep)
+function _jm_obj_22(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3227,7 +2926,7 @@ function _jm_obj_30(val, path, rep)
     for (const [prop, pval] of Object.entries(val))
     {
         let lpath_23 = path ? path.concat([prop]) : null
-        if ((pfun = _jm_obj_30_map.get(prop)))
+        if ((pfun = _jm_obj_22_map.get(prop)))
         {
             // handle 25 may props
             if (pfun !== undefined && ! pfun(pval, (path ? lpath_23 : null), rep))
@@ -3457,7 +3156,7 @@ function json_model_1(val, path, rep)
         {
             // handle may constraints property
             // .constraints
-            res = _jm_obj_30(pval, (path ? lpath_0 : null), rep)
+            res = _jm_obj_22(pval, (path ? lpath_0 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.constraints]", (path ? lpath_0 : null)])
@@ -3546,31 +3245,31 @@ export function check_model_init()
         _jm_cst_5.add(42)
         _jm_cst_5.add(true)
         _jm_cst_5.add(null)
-        _jm_obj_30_map.set("cia0", _jm_f_32)
-        _jm_obj_30_map.set("cia1", _jm_f_33)
-        _jm_obj_30_map.set("cia2", _jm_f_34)
-        _jm_obj_30_map.set("cii0", _jm_f_35)
-        _jm_obj_30_map.set("cii1", _jm_f_36)
-        _jm_obj_30_map.set("cii2", _jm_f_37)
-        _jm_obj_30_map.set("cin0", _jm_f_38)
-        _jm_obj_30_map.set("cin1", _jm_f_39)
-        _jm_obj_30_map.set("cin2", _jm_f_40)
-        _jm_obj_30_map.set("cio0", _jm_f_41)
-        _jm_obj_30_map.set("cio1", _jm_f_42)
-        _jm_obj_30_map.set("cio2", _jm_f_43)
-        _jm_obj_30_map.set("cis0", _jm_f_44)
-        _jm_obj_30_map.set("cis1", _jm_f_45)
-        _jm_obj_30_map.set("cis2", _jm_f_46)
-        _jm_obj_30_map.set("cni0", _jm_f_47)
-        _jm_obj_30_map.set("cni1", _jm_f_48)
-        _jm_obj_30_map.set("cni2", _jm_f_49)
-        _jm_obj_30_map.set("cnn0", _jm_f_50)
-        _jm_obj_30_map.set("cnn1", _jm_f_51)
-        _jm_obj_30_map.set("cnn2", _jm_f_52)
-        _jm_obj_30_map.set("css0", _jm_f_53)
-        _jm_obj_30_map.set("css1", _jm_f_54)
-        _jm_obj_30_map.set("css2", _jm_f_55)
-        _jm_obj_30_map.set("cua0", _jm_f_56)
+        _jm_obj_22_map.set("cia0", _jm_f_32)
+        _jm_obj_22_map.set("cia1", _jm_f_33)
+        _jm_obj_22_map.set("cia2", _jm_f_34)
+        _jm_obj_22_map.set("cii0", _jm_f_35)
+        _jm_obj_22_map.set("cii1", _jm_f_36)
+        _jm_obj_22_map.set("cii2", _jm_f_37)
+        _jm_obj_22_map.set("cin0", _jm_f_38)
+        _jm_obj_22_map.set("cin1", _jm_f_39)
+        _jm_obj_22_map.set("cin2", _jm_f_40)
+        _jm_obj_22_map.set("cio0", _jm_f_41)
+        _jm_obj_22_map.set("cio1", _jm_f_42)
+        _jm_obj_22_map.set("cio2", _jm_f_43)
+        _jm_obj_22_map.set("cis0", _jm_f_44)
+        _jm_obj_22_map.set("cis1", _jm_f_45)
+        _jm_obj_22_map.set("cis2", _jm_f_46)
+        _jm_obj_22_map.set("cni0", _jm_f_47)
+        _jm_obj_22_map.set("cni1", _jm_f_48)
+        _jm_obj_22_map.set("cni2", _jm_f_49)
+        _jm_obj_22_map.set("cnn0", _jm_f_50)
+        _jm_obj_22_map.set("cnn1", _jm_f_51)
+        _jm_obj_22_map.set("cnn2", _jm_f_52)
+        _jm_obj_22_map.set("css0", _jm_f_53)
+        _jm_obj_22_map.set("css1", _jm_f_54)
+        _jm_obj_22_map.set("css2", _jm_f_55)
+        _jm_obj_22_map.set("cua0", _jm_f_56)
         check_model_map.set("", json_model_1)
         check_model_map.set("a", json_model_2)
         check_model_map.set("b", json_model_3)

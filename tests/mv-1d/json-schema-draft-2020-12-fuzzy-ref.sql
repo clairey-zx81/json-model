@@ -1171,7 +1171,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $deprecated (.'$deprecated')
-CREATE OR REPLACE FUNCTION json_model_19(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION json_model_21(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1244,7 +1244,7 @@ $$ LANGUAGE PLpgSQL;
 CREATE OR REPLACE FUNCTION check_model_map(name TEXT)
 RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
-  map JSONB := JSONB '{"":"json_model_18","URI-REFERENCE":"json_model_4","core":"json_model_5","meta":"json_model_6","content":"json_model_7","unevaluated":"json_model_8","format":"json_model_9","simpleTypes":"json_model_10","simpleTypesArray":"json_model_11","stringArray":"json_model_12","nonNegativeInteger":"json_model_13","validation":"json_model_14","schemaArray":"json_model_15","applicator":"json_model_16","ObjectSchema":"json_model_17","Schema":"json_model_18","deprecated":"json_model_19","fuzzy":"json_model_20"}';
+  map JSONB := JSONB '{"":"json_model_18","URI-REFERENCE":"json_model_4","core":"json_model_5","meta":"json_model_6","content":"json_model_7","unevaluated":"json_model_8","format":"json_model_9","simpleTypes":"json_model_10","simpleTypesArray":"json_model_11","stringArray":"json_model_12","nonNegativeInteger":"json_model_13","validation":"json_model_14","schemaArray":"json_model_15","applicator":"json_model_16","ObjectSchema":"json_model_17","Schema":"json_model_18","deprecated":"json_model_21","fuzzy":"json_model_20"}';
 BEGIN
   RETURN map->>name;
 END;

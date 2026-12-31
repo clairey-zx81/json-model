@@ -1019,7 +1019,7 @@ def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # check $deprecated (.'$deprecated')
-def json_model_19(val: Jsonable, path: Path, rep: Report) -> bool:
+def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$deprecated'
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$deprecated']", path))
@@ -1216,7 +1216,7 @@ def check_model_init():
             "applicator": json_model_16,
             "ObjectSchema": json_model_17,
             "Schema": json_model_18,
-            "deprecated": json_model_19,
+            "deprecated": json_model_21,
             "fuzzy": json_model_20,
         }
 

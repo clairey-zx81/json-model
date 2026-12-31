@@ -7433,81 +7433,6 @@ function json_model_57(val, path, rep)
     return true
 }
 
-// object .'$DependencyModel'.'&'.1.'|'.2
-function _jm_obj_49(val, path, rep)
-{
-    // check open must/may only props
-    // value known to be an object
-    let lpath
-    let pval
-    if (! (val.name !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <name> [.'$DependencyModel'.'&'.1.'|'.2]", path])
-        return false
-    }
-    lpath = path ? path.concat(["name"]) : null
-    pval = val.name
-    // .'$DependencyModel'.'&'.1.'|'.2.name
-    let res = typeof pval == 'string'
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.2.name]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <name> [.'$DependencyModel'.'&'.1.'|'.2]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .'$DependencyModel'.'&'.1.'|'.1
-function _jm_obj_50(val, path, rep)
-{
-    // check open must/may only props
-    // value known to be an object
-    let lpath
-    let pval
-    if (! (val.src !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <src> [.'$DependencyModel'.'&'.1.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["src"]) : null
-    pval = val.src
-    // .'$DependencyModel'.'&'.1.'|'.1.src
-    let res = typeof pval == 'string'
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.1.src]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <src> [.'$DependencyModel'.'&'.1.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .'$DependencyModel'.'&'.1.'|'.0
-function _jm_obj_51(val, path, rep)
-{
-    // check open must/may only props
-    // value known to be an object
-    let lpath
-    let pval
-    if (! (val.role !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <role> [.'$DependencyModel'.'&'.1.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["role"]) : null
-    pval = val.role
-    // .'$DependencyModel'.'&'.1.'|'.0.role
-    let res = typeof pval == 'string'
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.0.role]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <role> [.'$DependencyModel'.'&'.1.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
 // check $DependencyModel (.'$DependencyModel')
 function json_model_58(val, path, rep)
 {
@@ -7521,34 +7446,82 @@ function json_model_58(val, path, rep)
         if (res)
         {
             // .'$DependencyModel'.'&'.1
-            res = val !== null && typeof val == 'object' && !Array.isArray(val)
-            if (res)
+            if (val !== null && typeof val == 'object' && !Array.isArray(val))
             {
-                // .'$DependencyModel'.'&'.1.'|'.0
-                res = _jm_obj_51(val, path, rep)
-                if (! res)
+                // .'$DependencyModel'.'&'.1.'|'
+                res = true
+                let compats_0 = 7
+                let must_0_0 = 0
+                let must_1_0 = 0
+                let must_2_0 = 0
+                for (const [prop_0, pval_0] of Object.entries(val))
                 {
-                    rep !== null && rep.push(["unexpected element [.'$DependencyModel'.'&'.1.'|'.0]", path])
-                    // .'$DependencyModel'.'&'.1.'|'.1
-                    res = _jm_obj_50(val, path, rep)
-                    if (! res)
+                    if (prop_0 == "role")
                     {
-                        rep !== null && rep.push(["unexpected element [.'$DependencyModel'.'&'.1.'|'.1]", path])
-                        // .'$DependencyModel'.'&'.1.'|'.2
-                        res = _jm_obj_49(val, path, rep)
-                        if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$DependencyModel'.'&'.1.'|'.2]", path])
+                        // .'$DependencyModel'.'&'.1.'|'.*.role
+                        res = typeof pval_0 == 'string'
+                        if (res)
+                            must_0_0 += 1
+                        else
+                        {
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path])
+                            compats_0 &= 0x6
+                            res = true
+                        }
                     }
+                    else if (prop_0 == "src")
+                    {
+                        // .'$DependencyModel'.'&'.1.'|'.*.src
+                        res = typeof pval_0 == 'string'
+                        if (res)
+                            must_1_0 += 1
+                        else
+                        {
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.src]", path])
+                            compats_0 &= 0x5
+                            res = true
+                        }
+                    }
+                    else if (prop_0 == "name")
+                    {
+                        // .'$DependencyModel'.'&'.1.'|'.*.name
+                        res = typeof pval_0 == 'string'
+                        if (res)
+                            must_2_0 += 1
+                        else
+                        {
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path])
+                            compats_0 &= 0x3
+                            res = true
+                        }
+                    }
+                    else
+                    {
+                        // unexpected prop
+                    }
+                    if (compats_0 == 0x0)
+                    {
+                        res = false
+                        rep !== null && rep.push(["no option left  [.'$DependencyModel'.'&'.1.'|']", path])
+                    }
+                    if (! res)
+                        break
                 }
                 if (res)
                 {
-                    if (rep !== null) rep.length = 0
+                    // must checks
+                    res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1
+                    if (! res)
+                        rep !== null && rep.push(["failed mandatory prop check [.'$DependencyModel'.'&'.1.'|']", path])
                 }
                 else
-                    rep !== null && rep.push(["no model matched [.'$DependencyModel'.'&'.1.'|']", path])
+                    rep !== null && rep.push(["unexpected object [.'$DependencyModel'.'&'.1.'|']", path])
             }
             else
+            {
+                res = false
                 rep !== null && rep.push(["unexpected type [.'$DependencyModel'.'&'.1.'|']", path])
+            }
         }
         else
             rep !== null && rep.push(["unexpected value for model \"$DependencyModelLoose\" [.'$DependencyModel'.'&'.0]", path])

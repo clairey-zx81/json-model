@@ -6647,105 +6647,82 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .'$DependencyModel'.'&'.1.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_49(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$DependencyModel'.'&'.1.'|'.2.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    -- accept any other props
-    NULL;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$DependencyModel'.'&'.1.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_50(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'src' THEN
-      -- handle must src property
-      must_count := must_count + 1;
-      -- .'$DependencyModel'.'&'.1.'|'.1.src
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    -- accept any other props
-    NULL;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$DependencyModel'.'&'.1.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_51(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'role' THEN
-      -- handle must role property
-      must_count := must_count + 1;
-      -- .'$DependencyModel'.'&'.1.'|'.0.role
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    -- accept any other props
-    NULL;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
 -- check $DependencyModel (.'$DependencyModel')
 CREATE OR REPLACE FUNCTION json_model_58(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  compats_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  must_2_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
 BEGIN
   -- add non-exclusive mandatory role, src or name props
   -- .'$DependencyModel'
-  -- .'$DependencyModel'.'&'.0
-  -- .'$DependencyModel'.'&'.1
-  -- .'$DependencyModel'.'&'.1.'|'.0
-  -- .'$DependencyModel'.'&'.1.'|'.1
-  -- .'$DependencyModel'.'&'.1.'|'.2
-  RETURN json_model_57(val, NULL, NULL) AND JSONB_TYPEOF(val) = 'object' AND (_jm_obj_51(val, NULL, NULL) OR _jm_obj_50(val, NULL, NULL) OR _jm_obj_49(val, NULL, NULL));
+  res := TRUE;
+  IF res THEN
+    -- .'$DependencyModel'.'&'.0
+    res := json_model_57(val, NULL, NULL);
+    IF res THEN
+      -- .'$DependencyModel'.'&'.1
+      IF JSONB_TYPEOF(val) = 'object' THEN
+        -- .'$DependencyModel'.'&'.1.'|'
+        res := TRUE;
+        compats_0 := 7;
+        must_0_0 := 0;
+        must_1_0 := 0;
+        must_2_0 := 0;
+        FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
+          IF prop_0 = 'role' THEN
+            -- .'$DependencyModel'.'&'.1.'|'.*.role
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            IF res THEN
+              must_0_0 := must_0_0 + 1;
+            ELSE
+              compats_0 := compats_0 & 0x6;
+              res := TRUE;
+            END IF;
+          ELSEIF prop_0 = 'src' THEN
+            -- .'$DependencyModel'.'&'.1.'|'.*.src
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            IF res THEN
+              must_1_0 := must_1_0 + 1;
+            ELSE
+              compats_0 := compats_0 & 0x5;
+              res := TRUE;
+            END IF;
+          ELSEIF prop_0 = 'name' THEN
+            -- .'$DependencyModel'.'&'.1.'|'.*.name
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            IF res THEN
+              must_2_0 := must_2_0 + 1;
+            ELSE
+              compats_0 := compats_0 & 0x3;
+              res := TRUE;
+            END IF;
+          ELSE
+            -- unexpected prop
+            NULL;
+          END IF;
+          IF compats_0 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := (compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 1;
+        END IF;
+      ELSE
+        res := FALSE;
+      END IF;
+    END IF;
+  END IF;
+  RETURN res;
 END;
 $$ LANGUAGE PLpgSQL;
 

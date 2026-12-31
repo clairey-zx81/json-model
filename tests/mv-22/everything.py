@@ -1045,272 +1045,8 @@ def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     return True
 
-# object .merge.m1.'|'.1
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m1.'|'.1]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m1.'|'.1]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.merge.m1.'|'.1]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .merge.m1.'|'.1.a
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m1.'|'.1.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.merge.m1.'|'.1]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <c> [.merge.m1.'|'.1]", path))
-        return False
-    lpath = (path + [ "c" ]) if path is not None else None
-    # .merge.m1.'|'.1.c
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m1.'|'.1.c]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <c> [.merge.m1.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .merge.m1.'|'.0
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m1.'|'.0]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m1.'|'.0]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.merge.m1.'|'.0]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .merge.m1.'|'.0.a
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m1.'|'.0.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.merge.m1.'|'.0]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <b> [.merge.m1.'|'.0]", path))
-        return False
-    lpath = (path + [ "b" ]) if path is not None else None
-    # .merge.m1.'|'.0.b
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m1.'|'.0.b]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <b> [.merge.m1.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .merge.m2.'|'.1
-def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m2.'|'.1]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m2.'|'.1]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.merge.m2.'|'.1]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .merge.m2.'|'.1.a
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m2.'|'.1.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.merge.m2.'|'.1]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <c> [.merge.m2.'|'.1]", path))
-        return False
-    lpath = (path + [ "c" ]) if path is not None else None
-    # .merge.m2.'|'.1.c
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m2.'|'.1.c]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <c> [.merge.m2.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .merge.m2.'|'.0
-def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m2.'|'.0]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m2.'|'.0]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.merge.m2.'|'.0]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .merge.m2.'|'.0.a
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m2.'|'.0.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.merge.m2.'|'.0]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <b> [.merge.m2.'|'.0]", path))
-        return False
-    lpath = (path + [ "b" ]) if path is not None else None
-    # .merge.m2.'|'.0.b
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m2.'|'.0.b]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <b> [.merge.m2.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .merge.m3.'|'.3
-def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m3.'|'.3]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m3.'|'.3]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <b> [.merge.m3.'|'.3]", path))
-        return False
-    lpath = (path + [ "b" ]) if path is not None else None
-    # .merge.m3.'|'.3.b
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.3.b]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <b> [.merge.m3.'|'.3]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("d", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <d> [.merge.m3.'|'.3]", path))
-        return False
-    lpath = (path + [ "d" ]) if path is not None else None
-    # .merge.m3.'|'.3.d
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m3.'|'.3.d]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <d> [.merge.m3.'|'.3]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .merge.m3.'|'.2
-def _jm_obj_6(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m3.'|'.2]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m3.'|'.2]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <b> [.merge.m3.'|'.2]", path))
-        return False
-    lpath = (path + [ "b" ]) if path is not None else None
-    # .merge.m3.'|'.2.b
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.2.b]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <b> [.merge.m3.'|'.2]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <c> [.merge.m3.'|'.2]", path))
-        return False
-    lpath = (path + [ "c" ]) if path is not None else None
-    # .merge.m3.'|'.2.c
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m3.'|'.2.c]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <c> [.merge.m3.'|'.2]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .merge.m3.'|'.1
-def _jm_obj_7(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m3.'|'.1]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m3.'|'.1]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.merge.m3.'|'.1]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .merge.m3.'|'.1.a
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.1.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.merge.m3.'|'.1]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("d", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <d> [.merge.m3.'|'.1]", path))
-        return False
-    lpath = (path + [ "d" ]) if path is not None else None
-    # .merge.m3.'|'.1.d
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m3.'|'.1.d]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <d> [.merge.m3.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .merge.m3.'|'.0
-def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.merge.m3.'|'.0]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.merge.m3.'|'.0]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.merge.m3.'|'.0]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .merge.m3.'|'.0.a
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
-    if not res:
-        rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.0.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.merge.m3.'|'.0]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <c> [.merge.m3.'|'.0]", path))
-        return False
-    lpath = (path + [ "c" ]) if path is not None else None
-    # .merge.m3.'|'.0.c
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.merge.m3.'|'.0.c]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <c> [.merge.m3.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
-
 # object .merge.m4
-def _jm_obj_9(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.merge.m4]", path))
@@ -1384,26 +1120,52 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "m1":
             # handle may m1 property
             # .merge.m1
-            res = isinstance(pval, dict)
-            if res:
-                if "b" in pval:
-                    # .merge.m1.'|'.0
-                    res = _jm_obj_2(pval, lpath_8 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected element [.merge.m1.'|'.0]", lpath_8 if path is not None else None))
-                else:
-                    if "c" in pval:
-                        # .merge.m1.'|'.1
-                        res = _jm_obj_1(pval, lpath_8 if path is not None else None, rep)
+            if isinstance(pval, dict):
+                # .merge.m1.'|'
+                res = True
+                compats_0: int = 3
+                shared_must_0: int = 0
+                must_0_0: int = 0
+                must_1_0: int = 0
+                for prop_0, pval_0 in pval.items():
+                    if prop_0 == "a":
+                        # .merge.m1.'|'.*.a
+                        res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                         if not res:
-                            rep is None or rep.append(("unexpected element [.merge.m1.'|'.1]", lpath_8 if path is not None else None))
+                            rep is None or rep.append(("not a 0 strict int [.merge.m1.'|'.*.a]", lpath_8 if path is not None else None))
+                        shared_must_0 += 1
+                    elif prop_0 == "b":
+                        # .merge.m1.'|'.*.b
+                        res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                        if not res:
+                            rep is None or rep.append(("not a 1 strict int [.merge.m1.'|'.*.b]", lpath_8 if path is not None else None))
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif prop_0 == "c":
+                        # .merge.m1.'|'.*.c
+                        res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                        if not res:
+                            rep is None or rep.append(("not a 1 strict int [.merge.m1.'|'.*.c]", lpath_8 if path is not None else None))
+                        compats_0 &= 0x2
+                        must_1_0 += 1
                     else:
+                        # closed
                         res = False
+                        rep is None or rep.append(("unexpected prop on closed object [.merge.m1.'|']", lpath_8 if path is not None else None))
+                    if compats_0 == 0x0:
+                        res = False
+                        rep is None or rep.append(("no option left  [.merge.m1.'|']", lpath_8 if path is not None else None))
+                    if not res:
+                        break
                 if res:
-                    rep is None or rep.clear()
+                    # must checks
+                    res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
+                    if not res:
+                        rep is None or rep.append(("failed mandatory prop check [.merge.m1.'|']", lpath_8 if path is not None else None))
                 else:
-                    rep is None or rep.append(("no model matched [.merge.m1.'|']", lpath_8 if path is not None else None))
+                    rep is None or rep.append(("unexpected object [.merge.m1.'|']", lpath_8 if path is not None else None))
             else:
+                res = False
                 rep is None or rep.append(("unexpected type [.merge.m1.'|']", lpath_8 if path is not None else None))
             if not res:
                 rep is None or rep.append(("invalid optional prop value [.merge.m1]", lpath_8 if path is not None else None))
@@ -1412,26 +1174,52 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "m2":
             # handle may m2 property
             # .merge.m2
-            res = isinstance(pval, dict)
-            if res:
-                if "b" in pval:
-                    # .merge.m2.'|'.0
-                    res = _jm_obj_4(pval, lpath_8 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected element [.merge.m2.'|'.0]", lpath_8 if path is not None else None))
-                else:
-                    if "c" in pval:
-                        # .merge.m2.'|'.1
-                        res = _jm_obj_3(pval, lpath_8 if path is not None else None, rep)
+            if isinstance(pval, dict):
+                # .merge.m2.'|'
+                res = True
+                compats_1: int = 3
+                shared_must_1: int = 0
+                must_0_1: int = 0
+                must_1_1: int = 0
+                for prop_1, pval_1 in pval.items():
+                    if prop_1 == "a":
+                        # .merge.m2.'|'.*.a
+                        res = isinstance(pval_1, int) and not isinstance(pval_1, bool) and pval_1 >= 0
                         if not res:
-                            rep is None or rep.append(("unexpected element [.merge.m2.'|'.1]", lpath_8 if path is not None else None))
+                            rep is None or rep.append(("not a 0 strict int [.merge.m2.'|'.*.a]", lpath_8 if path is not None else None))
+                        shared_must_1 += 1
+                    elif prop_1 == "b":
+                        # .merge.m2.'|'.*.b
+                        res = isinstance(pval_1, int) and not isinstance(pval_1, bool) and pval_1 >= 1
+                        if not res:
+                            rep is None or rep.append(("not a 1 strict int [.merge.m2.'|'.*.b]", lpath_8 if path is not None else None))
+                        compats_1 &= 0x1
+                        must_0_1 += 1
+                    elif prop_1 == "c":
+                        # .merge.m2.'|'.*.c
+                        res = isinstance(pval_1, int) and not isinstance(pval_1, bool) and pval_1 >= 1
+                        if not res:
+                            rep is None or rep.append(("not a 1 strict int [.merge.m2.'|'.*.c]", lpath_8 if path is not None else None))
+                        compats_1 &= 0x2
+                        must_1_1 += 1
                     else:
+                        # closed
                         res = False
+                        rep is None or rep.append(("unexpected prop on closed object [.merge.m2.'|']", lpath_8 if path is not None else None))
+                    if compats_1 == 0x0:
+                        res = False
+                        rep is None or rep.append(("no option left  [.merge.m2.'|']", lpath_8 if path is not None else None))
+                    if not res:
+                        break
                 if res:
-                    rep is None or rep.clear()
+                    # must checks
+                    res = shared_must_1 == 1 and ((compats_1 & 0x1) != 0 and must_0_1 == 1 or (compats_1 & 0x2) != 0 and must_1_1 == 1)
+                    if not res:
+                        rep is None or rep.append(("failed mandatory prop check [.merge.m2.'|']", lpath_8 if path is not None else None))
                 else:
-                    rep is None or rep.append(("no model matched [.merge.m2.'|']", lpath_8 if path is not None else None))
+                    rep is None or rep.append(("unexpected object [.merge.m2.'|']", lpath_8 if path is not None else None))
             else:
+                res = False
                 rep is None or rep.append(("unexpected type [.merge.m2.'|']", lpath_8 if path is not None else None))
             if not res:
                 rep is None or rep.append(("invalid optional prop value [.merge.m2]", lpath_8 if path is not None else None))
@@ -1440,44 +1228,65 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "m3":
             # handle may m3 property
             # .merge.m3
-            res = isinstance(pval, dict)
-            if res:
-                if "a" in pval:
-                    # .merge.m3.'|'.0
-                    res = _jm_obj_8(pval, lpath_8 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected element [.merge.m3.'|'.0]", lpath_8 if path is not None else None))
-                else:
-                    res = False
-                if not res:
-                    if "a" in pval:
-                        # .merge.m3.'|'.1
-                        res = _jm_obj_7(pval, lpath_8 if path is not None else None, rep)
+            if isinstance(pval, dict):
+                # .merge.m3.'|'
+                res = True
+                compats_2: int = 15
+                must_0_2: int = 0
+                must_1_2: int = 0
+                must_2_0: int = 0
+                must_3_0: int = 0
+                for prop_2, pval_2 in pval.items():
+                    if prop_2 == "a":
+                        # .merge.m3.'|'.*.a
+                        res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 0
                         if not res:
-                            rep is None or rep.append(("unexpected element [.merge.m3.'|'.1]", lpath_8 if path is not None else None))
+                            rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.*.a]", lpath_8 if path is not None else None))
+                        compats_2 &= 0x3
+                        must_0_2 += 1
+                        must_1_2 += 1
+                    elif prop_2 == "c":
+                        # .merge.m3.'|'.*.c
+                        res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 1
+                        if not res:
+                            rep is None or rep.append(("not a 1 strict int [.merge.m3.'|'.*.c]", lpath_8 if path is not None else None))
+                        compats_2 &= 0x5
+                        must_0_2 += 1
+                        must_2_0 += 1
+                    elif prop_2 == "d":
+                        # .merge.m3.'|'.*.d
+                        res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 1
+                        if not res:
+                            rep is None or rep.append(("not a 1 strict int [.merge.m3.'|'.*.d]", lpath_8 if path is not None else None))
+                        compats_2 &= 0xa
+                        must_1_2 += 1
+                        must_3_0 += 1
+                    elif prop_2 == "b":
+                        # .merge.m3.'|'.*.b
+                        res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 0
+                        if not res:
+                            rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.*.b]", lpath_8 if path is not None else None))
+                        compats_2 &= 0xc
+                        must_2_0 += 1
+                        must_3_0 += 1
                     else:
+                        # closed
                         res = False
+                        rep is None or rep.append(("unexpected prop on closed object [.merge.m3.'|']", lpath_8 if path is not None else None))
+                    if compats_2 == 0x0:
+                        res = False
+                        rep is None or rep.append(("no option left  [.merge.m3.'|']", lpath_8 if path is not None else None))
                     if not res:
-                        if "b" in pval:
-                            # .merge.m3.'|'.2
-                            res = _jm_obj_6(pval, lpath_8 if path is not None else None, rep)
-                            if not res:
-                                rep is None or rep.append(("unexpected element [.merge.m3.'|'.2]", lpath_8 if path is not None else None))
-                        else:
-                            res = False
-                        if not res:
-                            if "b" in pval:
-                                # .merge.m3.'|'.3
-                                res = _jm_obj_5(pval, lpath_8 if path is not None else None, rep)
-                                if not res:
-                                    rep is None or rep.append(("unexpected element [.merge.m3.'|'.3]", lpath_8 if path is not None else None))
-                            else:
-                                res = False
+                        break
                 if res:
-                    rep is None or rep.clear()
+                    # must checks
+                    res = (compats_2 & 0x1) != 0 and must_0_2 == 2 or (compats_2 & 0x2) != 0 and must_1_2 == 2 or (compats_2 & 0x4) != 0 and must_2_0 == 2 or (compats_2 & 0x8) != 0 and must_3_0 == 2
+                    if not res:
+                        rep is None or rep.append(("failed mandatory prop check [.merge.m3.'|']", lpath_8 if path is not None else None))
                 else:
-                    rep is None or rep.append(("no model matched [.merge.m3.'|']", lpath_8 if path is not None else None))
+                    rep is None or rep.append(("unexpected object [.merge.m3.'|']", lpath_8 if path is not None else None))
             else:
+                res = False
                 rep is None or rep.append(("unexpected type [.merge.m3.'|']", lpath_8 if path is not None else None))
             if not res:
                 rep is None or rep.append(("invalid optional prop value [.merge.m3]", lpath_8 if path is not None else None))
@@ -1486,7 +1295,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "m4":
             # handle may m4 property
             # .merge.m4
-            res = _jm_obj_9(pval, lpath_8 if path is not None else None, rep)
+            res = _jm_obj_1(pval, lpath_8 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.merge.m4]", lpath_8 if path is not None else None))
                 rep is None or rep.append(("invalid optional prop value [.merge.m4]", lpath_8 if path is not None else None))
@@ -1538,7 +1347,7 @@ def _jm_f_44(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .object.o0
-def _jm_obj_10(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.object.o0]", path))
         return False
@@ -1549,7 +1358,7 @@ def _jm_obj_10(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
 
 # object .object.o1
-def _jm_obj_11(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.object.o1]", path))
@@ -1592,7 +1401,7 @@ def _jm_obj_11(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .object.o2
-def _jm_obj_12(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.object.o2]", path))
         return False
@@ -1613,7 +1422,7 @@ def _jm_obj_12(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .object.o3
-def _jm_obj_13(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.object.o3]", path))
         return False
@@ -1633,7 +1442,7 @@ def _jm_obj_13(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .object.o4
-def _jm_obj_14(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_6(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.object.o4]", path))
         return False
@@ -1653,7 +1462,7 @@ def _jm_obj_14(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .object.o5
-def _jm_obj_15(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_7(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.object.o5]", path))
         return False
@@ -1681,7 +1490,7 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         if prop == "o0":
             # handle may o0 property
             # .object.o0
-            res = _jm_obj_10(pval, lpath_11 if path is not None else None, rep)
+            res = _jm_obj_2(pval, lpath_11 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.object.o0]", lpath_11 if path is not None else None))
                 rep is None or rep.append(("invalid optional prop value [.object.o0]", lpath_11 if path is not None else None))
@@ -1690,7 +1499,7 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "o1":
             # handle may o1 property
             # .object.o1
-            res = _jm_obj_11(pval, lpath_11 if path is not None else None, rep)
+            res = _jm_obj_3(pval, lpath_11 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.object.o1]", lpath_11 if path is not None else None))
                 rep is None or rep.append(("invalid optional prop value [.object.o1]", lpath_11 if path is not None else None))
@@ -1699,7 +1508,7 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "o2":
             # handle may o2 property
             # .object.o2
-            res = _jm_obj_12(pval, lpath_11 if path is not None else None, rep)
+            res = _jm_obj_4(pval, lpath_11 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.object.o2]", lpath_11 if path is not None else None))
                 rep is None or rep.append(("invalid optional prop value [.object.o2]", lpath_11 if path is not None else None))
@@ -1708,7 +1517,7 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "o3":
             # handle may o3 property
             # .object.o3
-            res = _jm_obj_13(pval, lpath_11 if path is not None else None, rep)
+            res = _jm_obj_5(pval, lpath_11 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.object.o3]", lpath_11 if path is not None else None))
                 rep is None or rep.append(("invalid optional prop value [.object.o3]", lpath_11 if path is not None else None))
@@ -1717,7 +1526,7 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "o4":
             # handle may o4 property
             # .object.o4
-            res = _jm_obj_14(pval, lpath_11 if path is not None else None, rep)
+            res = _jm_obj_6(pval, lpath_11 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.object.o4]", lpath_11 if path is not None else None))
                 rep is None or rep.append(("invalid optional prop value [.object.o4]", lpath_11 if path is not None else None))
@@ -1726,7 +1535,7 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "o5":
             # handle may o5 property
             # .object.o5
-            res = _jm_obj_15(pval, lpath_11 if path is not None else None, rep)
+            res = _jm_obj_7(pval, lpath_11 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.object.o5]", lpath_11 if path is not None else None))
                 rep is None or rep.append(("invalid optional prop value [.object.o5]", lpath_11 if path is not None else None))

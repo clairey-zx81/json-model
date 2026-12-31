@@ -12,131 +12,77 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-# object .'|'.1
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    # value known to be an object
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"t"})
-    {
-        push @$rep, ["missing mandatory prop <t> [.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "t"] : undef;
-    $pval = $$val{"t"};
-    # .'|'.1.t
-    my $res = jm_is_string($pval) && $pval eq "A";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"A\" [.'|'.1.t]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <t> [.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"bla"})
-    {
-        push @$rep, ["missing mandatory prop <bla> [.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "bla"] : undef;
-    $pval = $$val{"bla"};
-    # .'|'.1.bla
-    $res = jm_is_string($pval);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\" [.'|'.1.bla]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <bla> [.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .'|'.0
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    # value known to be an object
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"t"})
-    {
-        push @$rep, ["missing mandatory prop <t> [.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "t"] : undef;
-    $pval = $$val{"t"};
-    # .'|'.0.t
-    my $res = jm_is_string($pval) && $pval eq "A";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"A\" [.'|'.0.t]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <t> [.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"foo"})
-    {
-        push @$rep, ["missing mandatory prop <foo> [.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "foo"] : undef;
-    $pval = $$val{"foo"};
-    # .'|'.0.foo
-    $res = jm_is_string($pval);
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"\" [.'|'.0.foo]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <foo> [.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
 
 # check $ (.)
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        # .'|'.0
-        $res = _jm_obj_1($val, $path, $rep);
-        unless ($res)
+        # .'|'
+        $res = 1;
+        my $compats_0 = 3;
+        my $shared_must_0 = 0;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            push @$rep, ["unexpected element [.'|'.0]", $path] if defined $rep;
-            # .'|'.1
-            $res = _jm_obj_0($val, $path, $rep);
-            push @$rep, ["unexpected element [.'|'.1]", $path] if defined $rep and not $res;
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
+            {
+                # .'|'.*.t
+                $res = jm_is_string($pval_0) && $pval_0 eq "A";
+                push @$rep, ["unexpected value for model \"A\" [.'|'.*.t]", $path] if defined $rep and not $res;
+                $shared_must_0++;
+            }
+            elsif ($prop_0 eq "foo")
+            {
+                # .'|'.*.foo
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.'|'.*.foo]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x1;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "bla")
+            {
+                # .'|'.*.bla
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.'|'.*.bla]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            else
+            {
+                # closed
+                $res = 0;
+                push @$rep, ["unexpected prop on closed object [.'|']", $path] if defined $rep;
+            }
+            if ($compats_0 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no option left  [.'|']", $path] if defined $rep;
+            }
+            last unless $res;
         }
         if ($res)
         {
-            @$rep = () if defined $rep;
+            # must checks
+            $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1);
+            push @$rep, ["failed mandatory prop check [.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            push @$rep, ["no model matched [.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'|']", $path] if defined $rep;
         }
     }
     else
     {
+        $res = 0;
         push @$rep, ["unexpected type [.'|']", $path] if defined $rep;
     }
     return $res;

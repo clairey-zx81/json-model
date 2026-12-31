@@ -1737,7 +1737,7 @@ function _jm_obj_7(val, path, rep)
 }
 
 // check $deprecated (.'$deprecated')
-function json_model_19(val, path, rep)
+function json_model_21(val, path, rep)
 {
     // .'$deprecated'
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
@@ -1922,7 +1922,7 @@ export function check_model_init()
         check_model_map.set("applicator", json_model_16)
         check_model_map.set("ObjectSchema", json_model_17)
         check_model_map.set("Schema", json_model_18)
-        check_model_map.set("deprecated", json_model_19)
+        check_model_map.set("deprecated", json_model_21)
         check_model_map.set("fuzzy", json_model_20)
     }
 }

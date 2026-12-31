@@ -11,80 +11,57 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
-// object .'|'.1
-function _jm_obj_0(val, path, rep)
-{
-    // check close must only props
-    // value known to be an object
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'|'.1]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! (val.name !== undefined))
-    {
-        rep !== null && rep.push(["missing mandatory prop <name> [.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["name"]) : null
-    pval = val.name
-    // .'|'.1.name
-    let res = typeof pval == 'string'
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"\" [.'|'.1.name]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <name> [.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .'|'.0
-function _jm_obj_1(val, path, rep)
-{
-    // value known to be an object
-    if (Object.keys(val).length == 0)
-        return true
-    else
-    {
-        rep !== null && rep.push(["expecting empty object [.'|'.0]", path])
-        return false
-    }
-}
-
 // check $ (.)
 function json_model_1(val, path, rep)
 {
+    let res
     // .
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        // .'|'.0
-        res = _jm_obj_1(val, path, rep)
-        if (! res)
+        // .'|'
+        res = true
+        let compats_0 = 3
+        let must_1_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            rep !== null && rep.push(["unexpected element [.'|'.0]", path])
-            if (val.name !== undefined)
+            if (prop_0 == "name")
             {
-                // .'|'.1
-                res = _jm_obj_0(val, path, rep)
+                // .'|'.*.name
+                res = typeof pval_0 == 'string'
                 if (! res)
-                    rep !== null && rep.push(["unexpected element [.'|'.1]", path])
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'|'.*.name]", path])
+                compats_0 &= 0x2
+                must_1_0 += 1
             }
             else
+            {
+                // closed
                 res = false
+                rep !== null && rep.push(["unexpected prop on closed object [.'|']", path])
+            }
+            if (compats_0 == 0x0)
+            {
+                res = false
+                rep !== null && rep.push(["no option left  [.'|']", path])
+            }
+            if (! res)
+                break
         }
         if (res)
         {
-            if (rep !== null) rep.length = 0
+            // must checks
+            res = (compats_0 & 0x1) != 0 || (compats_0 & 0x2) != 0 && must_1_0 == 1
+            if (! res)
+                rep !== null && rep.push(["failed mandatory prop check [.'|']", path])
         }
         else
-            rep !== null && rep.push(["no model matched [.'|']", path])
+            rep !== null && rep.push(["unexpected object [.'|']", path])
     }
     else
+    {
+        res = false
         rep !== null && rep.push(["unexpected type [.'|']", path])
+    }
     return res
 }
 
