@@ -1,0 +1,13 @@
+{
+  "#": "OpenAPI 3.1 with JSON Schema (fuzzy)",
+  "~": "https://json-model.org/models/json-model",
+  "$": {
+    "": "https://json-model.org/models/openapi-31-fuzzy"
+  },
+  "%": {
+    "#": "override standard schema with the fuzzy version",
+    "<": "$https://json-model.org/models/openapi-31",
+    "$schema": "$https://json-model.org/models/json-schema-draft-2020-12-fuzzy"
+  },
+  "@": "$OpenAPI"
+}

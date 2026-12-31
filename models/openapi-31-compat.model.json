@@ -2,10 +2,10 @@
   "#": "JSON Model for OpenAPI 3.1 wip compat",
   "~": "https://json-model.org/models/json-model",
   "$": {
-    "": "https://json-model.org/models/openapi-31-wip-compat"
+    "": "https://json-model.org/models/openapi-31-compat"
   },
   "%": {
-    "<": "$https://json-model.org/models/openapi-31-wip",
+    "<": "$https://json-model.org/models/openapi-31",
     "$#": {
       "#": "drop link definition",
       "/": "schema"

@@ -1,9 +1,9 @@
 {
-  "#": "OpenAPI 3.1.1 with JSON Models",
+  "#": "OpenAPI 3.1 with JSON Models",
   "~": "https://json-model.org/models/json-model",
   "$": {
-    "": "https://json-model.org/models/openapi-311-models",
-    "openapi": "$https://json-model.org/models/openapi-311"
+    "": "https://json-model.org/models/openapi-31-models",
+    "openapi": "$https://json-model.org/models/openapi-31"
   },
   "%": {
     "#": "Replace schema/schemas/Schema with model/models/Model",
@@ -11,7 +11,7 @@
     "$openapi#Schema": "$NONE",
     "$openapi#model": "$https://json-model.org/models/json-model",
     "$openapi#Model": "$model#Model",
-    "$openapi#OpenAPI": {
+    "$openapi#OpenAPI.+.0": {
        "/": "?jsonSchemaDialect",
        "*": {"?jsonModelVersion": "$URL"}
     },
@@ -20,8 +20,8 @@
       "*": {"?models": {"": "$Model"}}
     },
     "$openapi#parameterSchemaOnly": {
-      "/": "?schema",
-      "*": {"?model": "$Model"}
+      "/": "schema",
+      "*": {"model": "$Model"}
     },
     "$openapi#MediaType": {
       "/": "?schema",

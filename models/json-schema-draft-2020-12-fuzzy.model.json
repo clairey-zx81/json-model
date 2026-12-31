@@ -9,11 +9,15 @@
     "$core.?$schema": "$URL",
     "$validation.?pattern": "",
     "$applicator.?patternProperties": {"": "$Schema"},
-    "$deprecated": {
-      "?definitions": { "": "$Schema" },
-      "?dependencies": { "": {"|": [ "$Schema", "$stringArray" ] }},
-      "?$recursiveAnchor": "",
-      "?$recursiveRef": ""
+    "$#": {
+      "*": {
+        "deprecated": {
+          "?definitions": { "": "$Schema" },
+          "?dependencies": { "": {"|": [ "$Schema", "$stringArray" ] }},
+          "?$recursiveAnchor": "",
+          "?$recursiveRef": ""
+        }
+      }
     },
     "$fuzzy": { "": "$ANY" },
     "$ObjectSchema.+": { "*": ["$deprecated", "$fuzzy"] }
