@@ -67,7 +67,7 @@ class CodeGenerator:
     def __init__(
                 self, globs: Symbols, language: Language, fname: str = "check_model", *,
                 prefix: str = "", mark: str|None = None,
-                map_threshold: int = 3, map_share: bool = False, or_bag: bool = False,
+                map_threshold: int = 3, map_share: bool = False, or_bag: bool = True,
                 may_must_open_threshold: int = 5, must_only_threshold: int = 5,
                 may_only_open_threshold: int = 3,
                 array_unrolling_size: int = 8, partition_threshold: int = 0,
@@ -2803,7 +2803,7 @@ def xstatic_compile(
         unique_opt: bool = True,
         call_shortcut: bool = True,
         disjunction: bool = True,
-        or_bag: bool = False,
+        or_bag: bool = True,
         all_but_one: bool = True,
         missing_basics: bool = True,
         xor_repeats: bool = True,
