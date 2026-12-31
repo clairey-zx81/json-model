@@ -9,11 +9,11 @@ jtd.values.json[7]: PASS
 jtd.values.json[8]: PASS
 jtd.values.json[9]: PASS
 jtd.values.json[10]: PASS
-jtd.values.json[11]: FAIL (.: no model matched [.'$RootSchema'.'|']; .: unexpected element [.'$RootSchema'.'|'.8]; .additionalProperties: unexpected prop [.'$RootSchema'.'|'.8])
-jtd.values.json[12]: FAIL (.: no model matched [.'$RootSchema'.'|']; .: unexpected element [.'$RootSchema'.'|'.2]; .enum: invalid mandatory prop value [.'$RootSchema'.'|'.2.enum]; .enum: constraints failed [.'$RootSchema'.'|'.2.enum])
-jtd.values.json[13]: FAIL (.: no model matched [.'$RootSchema'.'|']; .: unexpected element [.'$RootSchema'.'|'.2]; .enum: invalid mandatory prop value [.'$RootSchema'.'|'.2.enum]; .enum: constraints failed [.'$RootSchema'.'|'.2.enum])
-jtd.values.json[14]: FAIL (.: no model matched [.'$RootSchema'.'|']; .: unexpected element [.'$RootSchema'.'|'.0]; .enum: unexpected prop [.'$RootSchema'.'|'.0])
-jtd.values.json[15]: FAIL (.: no model matched [.'$RootSchema'.'|']; .: unexpected element [.'$RootSchema'.'|'.8]; .un: unexpected prop [.'$RootSchema'.'|'.8])
+jtd.values.json[11]: FAIL (.: failed mandatory prop check [.'$RootSchema'.'|'])
+jtd.values.json[12]: FAIL (.: unexpected object [.'$RootSchema'.'|']; .: constraints failed [.'$RootSchema'.'|'.*.enum])
+jtd.values.json[13]: FAIL (.: unexpected object [.'$RootSchema'.'|']; .: constraints failed [.'$RootSchema'.'|'.*.enum])
+jtd.values.json[14]: FAIL (.: unexpected object [.'$RootSchema'.'|']; .: no option left  [.'$RootSchema'.'|'])
+jtd.values.json[15]: FAIL (.: unexpected object [.'$RootSchema'.'|']; .: unexpected prop on closed object [.'$RootSchema'.'|'])
 jtd.values.json[16]: FAIL (.: unexpected type [.'$RootSchema'.'|'])
 jtd.values.json[17]: FAIL (.: unexpected type [.'$RootSchema'.'|'])
 jtd.values.json[18]: FAIL (.: unexpected type [.'$RootSchema'.'|'])

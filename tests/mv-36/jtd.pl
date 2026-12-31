@@ -21,36 +21,16 @@ sub json_model_6($$$);
 sub json_model_7($$$);
 sub json_model_8($$$);
 sub json_model_9($$$);
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
 sub json_model_10($$$);
 sub json_model_11($$$);
-sub _jm_obj_2($$$);
+sub _jm_obj_0($$$);
 sub json_model_12($$$);
 sub json_model_13($$$);
-sub _jm_obj_3($$$);
-sub _jm_obj_5($$$);
-sub _jm_obj_4($$$);
-sub _jm_obj_6($$$);
-sub _jm_obj_7($$$);
-sub _jm_obj_8($$$);
-sub _jm_obj_9($$$);
-sub _jm_obj_10($$$);
-sub _jm_obj_11($$$);
 my %_jm_cst_1;
-sub _jm_obj_12($$$);
+sub _jm_obj_1($$$);
 sub json_model_14($$$);
-sub _jm_obj_13($$$);
-sub _jm_obj_15($$$);
-sub _jm_obj_14($$$);
-sub _jm_obj_16($$$);
-sub _jm_obj_17($$$);
-sub _jm_obj_18($$$);
-sub _jm_obj_19($$$);
-sub _jm_obj_20($$$);
-sub _jm_obj_21($$$);
 my %_jm_cst_2;
-sub _jm_obj_22($$$);
+sub _jm_obj_2($$$);
 sub json_model_15($$$);
 sub json_model_1($$$);
 my %check_model_map;
@@ -325,166 +305,64 @@ sub json_model_9($$$)
     return 1;
 }
 
-# object .'$Properties'.'|'.1
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_2 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "optionalProperties")
-        {
-            # handle must optionalProperties property
-            $must_count++;
-            # .'$Properties'.'|'.1.optionalProperties
-            $res = json_model_4($pval, defined $path ? $lpath_2 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Properties'.'|'.1.optionalProperties]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Properties'.'|'.1.optionalProperties]", defined $path ? $lpath_2 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "properties")
-        {
-            # handle may properties property
-            # .'$Properties'.'|'.1.properties
-            $res = json_model_4($pval, defined $path ? $lpath_2 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Properties'.'|'.1.properties]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Properties'.'|'.1.properties]", defined $path ? $lpath_2 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "additionalProperties")
-        {
-            # handle may additionalProperties property
-            # .'$Properties'.'|'.1.additionalProperties
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Properties'.'|'.1.additionalProperties]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Properties'.'|'.1.additionalProperties]", defined $path ? $lpath_2 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Properties'.'|'.1]", defined $path ? $lpath_2 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <optionalProperties> [.'\$Properties'.'|'.1]", $path] if defined $rep and not exists $$val{"optionalProperties"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$Properties'.'|'.0
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_3 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "properties")
-        {
-            # handle must properties property
-            $must_count++;
-            # .'$Properties'.'|'.0.properties
-            $res = json_model_4($pval, defined $path ? $lpath_3 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Properties'.'|'.0.properties]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Properties'.'|'.0.properties]", defined $path ? $lpath_3 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "optionalProperties")
-        {
-            # handle may optionalProperties property
-            # .'$Properties'.'|'.0.optionalProperties
-            $res = json_model_4($pval, defined $path ? $lpath_3 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Properties'.'|'.0.optionalProperties]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Properties'.'|'.0.optionalProperties]", defined $path ? $lpath_3 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "additionalProperties")
-        {
-            # handle may additionalProperties property
-            # .'$Properties'.'|'.0.additionalProperties
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Properties'.'|'.0.additionalProperties]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Properties'.'|'.0.additionalProperties]", defined $path ? $lpath_3 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Properties'.'|'.0]", defined $path ? $lpath_3 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <properties> [.'\$Properties'.'|'.0]", $path] if defined $rep and not exists $$val{"properties"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
 # check $Properties (.'$Properties')
 sub json_model_10($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$Properties'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        # .'$Properties'.'|'.0
-        $res = _jm_obj_1($val, $path, $rep);
-        unless ($res)
+        # .'$Properties'.'|'
+        $res = 1;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            push @$rep, ["unexpected element [.'\$Properties'.'|'.0]", $path] if defined $rep;
-            # .'$Properties'.'|'.1
-            $res = _jm_obj_0($val, $path, $rep);
-            push @$rep, ["unexpected element [.'\$Properties'.'|'.1]", $path] if defined $rep and not $res;
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "properties")
+            {
+                # .'$Properties'.'|'.*.properties
+                $res = json_model_4($pval_0, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$Properties'.'|'.*.properties]", $path] if defined $rep and not $res;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "optionalProperties")
+            {
+                # .'$Properties'.'|'.*.optionalProperties
+                $res = json_model_4($pval_0, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$Properties'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "additionalProperties")
+            {
+                # .'$Properties'.'|'.*.additionalProperties
+                $res = jm_is_boolean($pval_0);
+                push @$rep, ["not a bool [.'\$Properties'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
+            }
+            else
+            {
+                # closed
+                $res = 0;
+                push @$rep, ["unexpected prop on closed object [.'\$Properties'.'|']", $path] if defined $rep;
+            }
+            last unless $res;
         }
         if ($res)
         {
-            @$rep = () if defined $rep;
+            # must checks
+            $res = $must_0_0 == 1 || $must_1_0 == 1;
+            push @$rep, ["failed mandatory prop check [.'\$Properties'.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Properties'.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'\$Properties'.'|']", $path] if defined $rep;
         }
     }
     else
     {
+        $res = 0;
         push @$rep, ["unexpected type [.'\$Properties'.'|']", $path] if defined $rep;
     }
     return $res;
@@ -527,7 +405,7 @@ sub json_model_11($$$)
 }
 
 # object .'$Discriminator'.mapping
-sub _jm_obj_2($$$)
+sub _jm_obj_0($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -540,13 +418,13 @@ sub _jm_obj_2($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_4 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_2 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Discriminator'.mapping.''
-        $res = json_model_10($pval, defined $path ? $lpath_4 : undef, $rep);
+        $res = json_model_10($pval, defined $path ? $lpath_2 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Properties\" [.'\$Discriminator'.mapping.'']", defined $path ? $lpath_4 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Properties\" [.'\$Discriminator'.mapping.'']", defined $path ? $lpath_2 : undef] if defined $rep;
             return 0;
         }
     }
@@ -594,7 +472,7 @@ sub json_model_12($$$)
     $lpath = defined $path ? [@{$path}, "mapping"] : undef;
     $pval = $$val{"mapping"};
     # .'$Discriminator'.mapping
-    $res = _jm_obj_2($pval, defined $path ? $lpath : undef, $rep);
+    $res = _jm_obj_0($pval, defined $path ? $lpath : undef, $rep);
     unless ($res)
     {
         push @$rep, ["unexpected element [.'\$Discriminator'.mapping]", defined $path ? $lpath : undef] if defined $rep;
@@ -625,56 +503,14 @@ sub json_model_13($$$)
     }
 }
 
-# object .'$Schema'.'|'.8
-sub _jm_obj_3($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_5 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.8.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_5 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.8.metadata]", defined $path ? $lpath_5 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.8.metadata]", defined $path ? $lpath_5 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.8.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.8.nullable]", defined $path ? $lpath_5 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.8.nullable]", defined $path ? $lpath_5 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.8]", defined $path ? $lpath_5 : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
 
-# object .'$Schema'.'|'.7.mapping
-sub _jm_obj_5($$$)
+# object .'$Schema'.'|'.*.mapping
+sub _jm_obj_1($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
     {
-        push @$rep, ["not an object [.'\$Schema'.'|'.7.mapping]", $path] if defined $rep;
+        push @$rep, ["not an object [.'\$Schema'.'|'.*.mapping]", $path] if defined $rep;
         return 0;
     }
     my $res;
@@ -682,636 +518,15 @@ sub _jm_obj_5($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_7 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_3 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
-        # .'$Schema'.'|'.7.mapping.''
-        $res = json_model_10($pval, defined $path ? $lpath_7 : undef, $rep);
+        # .'$Schema'.'|'.*.mapping.''
+        $res = json_model_10($pval, defined $path ? $lpath_3 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Properties\" [.'\$Schema'.'|'.7.mapping.'']", defined $path ? $lpath_7 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Properties\" [.'\$Schema'.'|'.*.mapping.'']", defined $path ? $lpath_3 : undef] if defined $rep;
             return 0;
         }
-    }
-    return 1;
-}
-
-# object .'$Schema'.'|'.7
-sub _jm_obj_4($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_6 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "discriminator")
-        {
-            # handle must discriminator property
-            $must_count++;
-            # .'$Schema'.'|'.7.discriminator
-            $res = jm_is_string($pval);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.7.discriminator]", defined $path ? $lpath_6 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.7.discriminator]", defined $path ? $lpath_6 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "mapping")
-        {
-            # handle must mapping property
-            $must_count++;
-            # .'$Schema'.'|'.7.mapping
-            $res = _jm_obj_5($pval, defined $path ? $lpath_6 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected element [.'\$Schema'.'|'.7.mapping]", defined $path ? $lpath_6 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.7.mapping]", defined $path ? $lpath_6 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.7.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_6 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.7.metadata]", defined $path ? $lpath_6 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.7.metadata]", defined $path ? $lpath_6 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.7.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.7.nullable]", defined $path ? $lpath_6 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.7.nullable]", defined $path ? $lpath_6 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.7]", defined $path ? $lpath_6 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <discriminator> [.'\$Schema'.'|'.7]", $path] if defined $rep and not exists $$val{"discriminator"};
-            push @$rep, ["missing mandatory prop <mapping> [.'\$Schema'.'|'.7]", $path] if defined $rep and not exists $$val{"mapping"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$Schema'.'|'.6
-sub _jm_obj_6($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_8 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "values")
-        {
-            # handle must values property
-            $must_count++;
-            # .'$Schema'.'|'.6.values
-            $res = json_model_14($pval, defined $path ? $lpath_8 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Schema'.'|'.6.values]", defined $path ? $lpath_8 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.6.values]", defined $path ? $lpath_8 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.6.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_8 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.6.metadata]", defined $path ? $lpath_8 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.6.metadata]", defined $path ? $lpath_8 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.6.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.6.nullable]", defined $path ? $lpath_8 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.6.nullable]", defined $path ? $lpath_8 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.6]", defined $path ? $lpath_8 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <values> [.'\$Schema'.'|'.6]", $path] if defined $rep and not exists $$val{"values"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$Schema'.'|'.5
-sub _jm_obj_7($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_9 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "optionalProperties")
-        {
-            # handle must optionalProperties property
-            $must_count++;
-            # .'$Schema'.'|'.5.optionalProperties
-            $res = json_model_4($pval, defined $path ? $lpath_9 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.5.optionalProperties]", defined $path ? $lpath_9 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.5.optionalProperties]", defined $path ? $lpath_9 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.5.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_9 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.5.metadata]", defined $path ? $lpath_9 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.5.metadata]", defined $path ? $lpath_9 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.5.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.5.nullable]", defined $path ? $lpath_9 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.5.nullable]", defined $path ? $lpath_9 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "properties")
-        {
-            # handle may properties property
-            # .'$Schema'.'|'.5.properties
-            $res = json_model_4($pval, defined $path ? $lpath_9 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.5.properties]", defined $path ? $lpath_9 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.5.properties]", defined $path ? $lpath_9 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "additionalProperties")
-        {
-            # handle may additionalProperties property
-            # .'$Schema'.'|'.5.additionalProperties
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.5.additionalProperties]", defined $path ? $lpath_9 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.5.additionalProperties]", defined $path ? $lpath_9 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.5]", defined $path ? $lpath_9 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <optionalProperties> [.'\$Schema'.'|'.5]", $path] if defined $rep and not exists $$val{"optionalProperties"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$Schema'.'|'.4
-sub _jm_obj_8($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_10 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "properties")
-        {
-            # handle must properties property
-            $must_count++;
-            # .'$Schema'.'|'.4.properties
-            $res = json_model_4($pval, defined $path ? $lpath_10 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.4.properties]", defined $path ? $lpath_10 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.4.properties]", defined $path ? $lpath_10 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.4.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_10 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.4.metadata]", defined $path ? $lpath_10 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.4.metadata]", defined $path ? $lpath_10 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.4.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.4.nullable]", defined $path ? $lpath_10 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.4.nullable]", defined $path ? $lpath_10 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "optionalProperties")
-        {
-            # handle may optionalProperties property
-            # .'$Schema'.'|'.4.optionalProperties
-            $res = json_model_4($pval, defined $path ? $lpath_10 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.4.optionalProperties]", defined $path ? $lpath_10 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.4.optionalProperties]", defined $path ? $lpath_10 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "additionalProperties")
-        {
-            # handle may additionalProperties property
-            # .'$Schema'.'|'.4.additionalProperties
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.4.additionalProperties]", defined $path ? $lpath_10 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.4.additionalProperties]", defined $path ? $lpath_10 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.4]", defined $path ? $lpath_10 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <properties> [.'\$Schema'.'|'.4]", $path] if defined $rep and not exists $$val{"properties"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$Schema'.'|'.3
-sub _jm_obj_9($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_11 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "elements")
-        {
-            # handle must elements property
-            $must_count++;
-            # .'$Schema'.'|'.3.elements
-            $res = json_model_14($pval, defined $path ? $lpath_11 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Schema'.'|'.3.elements]", defined $path ? $lpath_11 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.3.elements]", defined $path ? $lpath_11 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.3.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_11 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.3.metadata]", defined $path ? $lpath_11 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.3.metadata]", defined $path ? $lpath_11 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.3.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.3.nullable]", defined $path ? $lpath_11 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.3.nullable]", defined $path ? $lpath_11 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.3]", defined $path ? $lpath_11 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <elements> [.'\$Schema'.'|'.3]", $path] if defined $rep and not exists $$val{"elements"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$Schema'.'|'.2
-sub _jm_obj_10($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_12 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "enum")
-        {
-            # handle must enum property
-            $must_count++;
-            # .'$Schema'.'|'.2.enum
-            # .'$Schema'.'|'.2.enum.'@'
-            $res = jm_is_array($pval);
-            if ($res)
-            {
-                for my $arr_1_idx (0 .. $#$pval)
-                {
-                    my $arr_1_item = $$pval[$arr_1_idx];
-                    my $arr_1_lpath = defined (defined $path ? $lpath_12 : undef) ? [@{(defined $path ? $lpath_12 : undef)}, $arr_1_idx] : undef;
-                    # .'$Schema'.'|'.2.enum.'@'.0
-                    $res = jm_is_string($arr_1_item);
-                    unless ($res)
-                    {
-                        push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.2.enum.'\@'.0]", defined (defined $path ? $lpath_12 : undef) ? $arr_1_lpath : undef] if defined $rep;
-                        last;
-                    }
-                }
-            }
-            if ($res)
-            {
-                my $ival_1 = scalar @$pval;
-                $res = jm_is_unique_array($pval, defined $path ? $lpath_12 : undef, $rep) && $ival_1 >= 1;
-                push @$rep, ["constraints failed [.'\$Schema'.'|'.2.enum]", defined $path ? $lpath_12 : undef] if defined $rep and not $res;
-            }
-            else
-            {
-                push @$rep, ["not array or unexpected array [.'\$Schema'.'|'.2.enum.'\@']", defined $path ? $lpath_12 : undef] if defined $rep;
-            }
-            unless ($res)
-            {
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.2.enum]", defined $path ? $lpath_12 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.2.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_12 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.2.metadata]", defined $path ? $lpath_12 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.2.metadata]", defined $path ? $lpath_12 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.2.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.2.nullable]", defined $path ? $lpath_12 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.2.nullable]", defined $path ? $lpath_12 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.2]", defined $path ? $lpath_12 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <enum> [.'\$Schema'.'|'.2]", $path] if defined $rep and not exists $$val{"enum"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$Schema'.'|'.1
-sub _jm_obj_11($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_13 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "ref")
-        {
-            # handle must ref property
-            $must_count++;
-            # .'$Schema'.'|'.1.ref
-            $res = jm_is_string($pval);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.1.ref]", defined $path ? $lpath_13 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.1.ref]", defined $path ? $lpath_13 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.1.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_13 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.1.metadata]", defined $path ? $lpath_13 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.1.metadata]", defined $path ? $lpath_13 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.1.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.1.nullable]", defined $path ? $lpath_13 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.1.nullable]", defined $path ? $lpath_13 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.1]", defined $path ? $lpath_13 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <ref> [.'\$Schema'.'|'.1]", $path] if defined $rep and not exists $$val{"ref"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-
-# object .'$Schema'.'|'.0
-sub _jm_obj_12($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_14 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "type")
-        {
-            # handle must type property
-            $must_count++;
-            # .'$Schema'.'|'.0.type
-            $res = jm_is_string($pval) && exists $_jm_cst_1{$pval};
-            unless ($res)
-            {
-                push @$rep, ["value not in enum [.'\$Schema'.'|'.0.type.'|']", defined $path ? $lpath_14 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Schema'.'|'.0.type]", defined $path ? $lpath_14 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$Schema'.'|'.0.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_14 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.0.metadata]", defined $path ? $lpath_14 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.0.metadata]", defined $path ? $lpath_14 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$Schema'.'|'.0.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$Schema'.'|'.0.nullable]", defined $path ? $lpath_14 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Schema'.'|'.0.nullable]", defined $path ? $lpath_14 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Schema'.'|'.0]", defined $path ? $lpath_14 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <type> [.'\$Schema'.'|'.0]", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
     }
     return 1;
 }
@@ -1320,172 +535,181 @@ sub _jm_obj_12($$$)
 sub json_model_14($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$Schema'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        if (exists $$val{"type"})
+        # .'$Schema'.'|'
+        $res = 1;
+        my $compats_1 = 511;
+        my $must_0_1 = 0;
+        my $must_1_1 = 0;
+        my $must_2_0 = 0;
+        my $must_3_0 = 0;
+        my $must_4_0 = 0;
+        my $must_5_0 = 0;
+        my $must_6_0 = 0;
+        my $must_7_0 = 0;
+        scalar keys %$val;
+        for my $prop_1 (sort keys %$val)
         {
-            # .'$Schema'.'|'.0
-            $res = _jm_obj_12($val, $path, $rep);
-            push @$rep, ["unexpected element [.'\$Schema'.'|'.0]", $path] if defined $rep and not $res;
-        }
-        else
-        {
-            if (exists $$val{"ref"})
+            my $pval_1 = $$val{$prop_1};
+            if ($prop_1 eq "type")
             {
-                # .'$Schema'.'|'.1
-                $res = _jm_obj_11($val, $path, $rep);
-                push @$rep, ["unexpected element [.'\$Schema'.'|'.1]", $path] if defined $rep and not $res;
+                # .'$Schema'.'|'.*.type
+                $res = jm_is_string($pval_1) && exists $_jm_cst_1{$pval_1};
+                push @$rep, ["value not in enum [.'\$Schema'.'|'.*.type.'|']", $path] if defined $rep and not $res;
+                $compats_1 &= 0x1;
+                $must_0_1++;
             }
-            else
+            elsif ($prop_1 eq "metadata")
             {
-                if (exists $$val{"enum"})
+                # .'$Schema'.'|'.*.metadata
+                $res = json_model_2($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.*.metadata]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_1 eq "nullable")
+            {
+                # .'$Schema'.'|'.*.nullable
+                $res = jm_is_boolean($pval_1);
+                push @$rep, ["not a bool [.'\$Schema'.'|'.*.nullable]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_1 eq "ref")
+            {
+                # .'$Schema'.'|'.*.ref
+                $res = jm_is_string($pval_1);
+                push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.*.ref]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x2;
+                $must_1_1++;
+            }
+            elsif ($prop_1 eq "enum")
+            {
+                # .'$Schema'.'|'.*.enum
+                # .'$Schema'.'|'.*.enum.'@'
+                $res = jm_is_array($pval_1);
+                if ($res)
                 {
-                    # .'$Schema'.'|'.2
-                    $res = _jm_obj_10($val, $path, $rep);
-                    push @$rep, ["unexpected element [.'\$Schema'.'|'.2]", $path] if defined $rep and not $res;
+                    for my $arr_1_idx (0 .. $#$pval_1)
+                    {
+                        my $arr_1_item = $$pval_1[$arr_1_idx];
+                        my $arr_1_lpath = defined $path ? [@{$path}, $arr_1_idx] : undef;
+                        # .'$Schema'.'|'.*.enum.'@'.0
+                        $res = jm_is_string($arr_1_item);
+                        unless ($res)
+                        {
+                            push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.*.enum.'\@'.0]", defined $path ? $arr_1_lpath : undef] if defined $rep;
+                            last;
+                        }
+                    }
+                }
+                if ($res)
+                {
+                    my $ival_1 = scalar @$pval_1;
+                    $res = jm_is_unique_array($pval_1, $path, $rep) && $ival_1 >= 1;
+                    push @$rep, ["constraints failed [.'\$Schema'.'|'.*.enum]", $path] if defined $rep and not $res;
                 }
                 else
                 {
-                    if (exists $$val{"elements"})
-                    {
-                        # .'$Schema'.'|'.3
-                        $res = _jm_obj_9($val, $path, $rep);
-                        push @$rep, ["unexpected element [.'\$Schema'.'|'.3]", $path] if defined $rep and not $res;
-                    }
-                    else
-                    {
-                        if (exists $$val{"properties"})
-                        {
-                            # .'$Schema'.'|'.4
-                            $res = _jm_obj_8($val, $path, $rep);
-                            push @$rep, ["unexpected element [.'\$Schema'.'|'.4]", $path] if defined $rep and not $res;
-                        }
-                        else
-                        {
-                            $res = 0;
-                        }
-                        unless ($res)
-                        {
-                            if (exists $$val{"optionalProperties"})
-                            {
-                                # .'$Schema'.'|'.5
-                                $res = _jm_obj_7($val, $path, $rep);
-                                push @$rep, ["unexpected element [.'\$Schema'.'|'.5]", $path] if defined $rep and not $res;
-                            }
-                            else
-                            {
-                                $res = 0;
-                            }
-                            unless ($res)
-                            {
-                                if (exists $$val{"values"})
-                                {
-                                    # .'$Schema'.'|'.6
-                                    $res = _jm_obj_6($val, $path, $rep);
-                                    push @$rep, ["unexpected element [.'\$Schema'.'|'.6]", $path] if defined $rep and not $res;
-                                }
-                                else
-                                {
-                                    if (exists $$val{"discriminator"})
-                                    {
-                                        # .'$Schema'.'|'.7
-                                        $res = _jm_obj_4($val, $path, $rep);
-                                        push @$rep, ["unexpected element [.'\$Schema'.'|'.7]", $path] if defined $rep and not $res;
-                                    }
-                                    else
-                                    {
-                                        # .'$Schema'.'|'.8
-                                        $res = _jm_obj_3($val, $path, $rep);
-                                        push @$rep, ["unexpected element [.'\$Schema'.'|'.8]", $path] if defined $rep and not $res;
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    push @$rep, ["not array or unexpected array [.'\$Schema'.'|'.*.enum.'\@']", $path] if defined $rep;
                 }
+                $compats_1 &= 0x4;
+                $must_2_0++;
             }
+            elsif ($prop_1 eq "elements")
+            {
+                # .'$Schema'.'|'.*.elements
+                $res = json_model_14($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Schema'.'|'.*.elements]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x8;
+                $must_3_0++;
+            }
+            elsif ($prop_1 eq "properties")
+            {
+                # .'$Schema'.'|'.*.properties
+                $res = json_model_4($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.*.properties]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x30;
+                $must_4_0++;
+            }
+            elsif ($prop_1 eq "optionalProperties")
+            {
+                # .'$Schema'.'|'.*.optionalProperties
+                $res = json_model_4($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x30;
+                $must_5_0++;
+            }
+            elsif ($prop_1 eq "additionalProperties")
+            {
+                # .'$Schema'.'|'.*.additionalProperties
+                $res = jm_is_boolean($pval_1);
+                push @$rep, ["not a bool [.'\$Schema'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x30;
+            }
+            elsif ($prop_1 eq "values")
+            {
+                # .'$Schema'.'|'.*.values
+                $res = json_model_14($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Schema'.'|'.*.values]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x40;
+                $must_6_0++;
+            }
+            elsif ($prop_1 eq "discriminator")
+            {
+                # .'$Schema'.'|'.*.discriminator
+                $res = jm_is_string($pval_1);
+                push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.*.discriminator]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x80;
+                $must_7_0++;
+            }
+            elsif ($prop_1 eq "mapping")
+            {
+                # .'$Schema'.'|'.*.mapping
+                $res = _jm_obj_1($pval_1, $path, $rep);
+                push @$rep, ["unexpected element [.'\$Schema'.'|'.*.mapping]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x80;
+                $must_7_0++;
+            }
+            else
+            {
+                # closed
+                $res = 0;
+                push @$rep, ["unexpected prop on closed object [.'\$Schema'.'|']", $path] if defined $rep;
+            }
+            if ($compats_1 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no option left  [.'\$Schema'.'|']", $path] if defined $rep;
+            }
+            last unless $res;
         }
         if ($res)
         {
-            @$rep = () if defined $rep;
+            # must checks
+            $res = ($compats_1 & 0x100) || ($compats_1 & 0x1) && $must_0_1 == 1 || ($compats_1 & 0x2) && $must_1_1 == 1 || ($compats_1 & 0x4) && $must_2_0 == 1 || ($compats_1 & 0x8) && $must_3_0 == 1 || ($compats_1 & 0x10) && $must_4_0 == 1 || ($compats_1 & 0x20) && $must_5_0 == 1 || ($compats_1 & 0x40) && $must_6_0 == 1 || ($compats_1 & 0x80) && $must_7_0 == 2;
+            push @$rep, ["failed mandatory prop check [.'\$Schema'.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Schema'.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'\$Schema'.'|']", $path] if defined $rep;
         }
     }
     else
     {
+        $res = 0;
         push @$rep, ["unexpected type [.'\$Schema'.'|']", $path] if defined $rep;
     }
     return $res;
 }
 
-# object .'$RootSchema'.'|'.8
-sub _jm_obj_13($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_15 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.8.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_15 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.8.definitions]", defined $path ? $lpath_15 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.8.definitions]", defined $path ? $lpath_15 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.8.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_15 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.8.metadata]", defined $path ? $lpath_15 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.8.metadata]", defined $path ? $lpath_15 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.8.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.8.nullable]", defined $path ? $lpath_15 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.8.nullable]", defined $path ? $lpath_15 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.8]", defined $path ? $lpath_15 : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
 
-# object .'$RootSchema'.'|'.7.mapping
-sub _jm_obj_15($$$)
+# object .'$RootSchema'.'|'.*.mapping
+sub _jm_obj_2($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
     {
-        push @$rep, ["not an object [.'\$RootSchema'.'|'.7.mapping]", $path] if defined $rep;
+        push @$rep, ["not an object [.'\$RootSchema'.'|'.*.mapping]", $path] if defined $rep;
         return 0;
     }
     my $res;
@@ -1493,740 +717,15 @@ sub _jm_obj_15($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_17 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_4 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
-        # .'$RootSchema'.'|'.7.mapping.''
-        $res = json_model_10($pval, defined $path ? $lpath_17 : undef, $rep);
+        # .'$RootSchema'.'|'.*.mapping.''
+        $res = json_model_10($pval, defined $path ? $lpath_4 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Properties\" [.'\$RootSchema'.'|'.7.mapping.'']", defined $path ? $lpath_17 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Properties\" [.'\$RootSchema'.'|'.*.mapping.'']", defined $path ? $lpath_4 : undef] if defined $rep;
             return 0;
         }
-    }
-    return 1;
-}
-
-# object .'$RootSchema'.'|'.7
-sub _jm_obj_14($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_16 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "discriminator")
-        {
-            # handle must discriminator property
-            $must_count++;
-            # .'$RootSchema'.'|'.7.discriminator
-            $res = jm_is_string($pval);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.7.discriminator]", defined $path ? $lpath_16 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.7.discriminator]", defined $path ? $lpath_16 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "mapping")
-        {
-            # handle must mapping property
-            $must_count++;
-            # .'$RootSchema'.'|'.7.mapping
-            $res = _jm_obj_15($pval, defined $path ? $lpath_16 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected element [.'\$RootSchema'.'|'.7.mapping]", defined $path ? $lpath_16 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.7.mapping]", defined $path ? $lpath_16 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.7.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_16 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.7.definitions]", defined $path ? $lpath_16 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.7.definitions]", defined $path ? $lpath_16 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.7.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_16 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.7.metadata]", defined $path ? $lpath_16 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.7.metadata]", defined $path ? $lpath_16 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.7.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.7.nullable]", defined $path ? $lpath_16 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.7.nullable]", defined $path ? $lpath_16 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.7]", defined $path ? $lpath_16 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 2)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <discriminator> [.'\$RootSchema'.'|'.7]", $path] if defined $rep and not exists $$val{"discriminator"};
-            push @$rep, ["missing mandatory prop <mapping> [.'\$RootSchema'.'|'.7]", $path] if defined $rep and not exists $$val{"mapping"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$RootSchema'.'|'.6
-sub _jm_obj_16($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_18 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "values")
-        {
-            # handle must values property
-            $must_count++;
-            # .'$RootSchema'.'|'.6.values
-            $res = json_model_14($pval, defined $path ? $lpath_18 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$RootSchema'.'|'.6.values]", defined $path ? $lpath_18 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.6.values]", defined $path ? $lpath_18 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.6.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_18 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.6.definitions]", defined $path ? $lpath_18 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.6.definitions]", defined $path ? $lpath_18 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.6.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_18 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.6.metadata]", defined $path ? $lpath_18 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.6.metadata]", defined $path ? $lpath_18 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.6.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.6.nullable]", defined $path ? $lpath_18 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.6.nullable]", defined $path ? $lpath_18 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.6]", defined $path ? $lpath_18 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <values> [.'\$RootSchema'.'|'.6]", $path] if defined $rep and not exists $$val{"values"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$RootSchema'.'|'.5
-sub _jm_obj_17($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_19 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "optionalProperties")
-        {
-            # handle must optionalProperties property
-            $must_count++;
-            # .'$RootSchema'.'|'.5.optionalProperties
-            $res = json_model_4($pval, defined $path ? $lpath_19 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.5.optionalProperties]", defined $path ? $lpath_19 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.5.optionalProperties]", defined $path ? $lpath_19 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.5.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_19 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.5.definitions]", defined $path ? $lpath_19 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.5.definitions]", defined $path ? $lpath_19 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.5.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_19 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.5.metadata]", defined $path ? $lpath_19 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.5.metadata]", defined $path ? $lpath_19 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.5.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.5.nullable]", defined $path ? $lpath_19 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.5.nullable]", defined $path ? $lpath_19 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "properties")
-        {
-            # handle may properties property
-            # .'$RootSchema'.'|'.5.properties
-            $res = json_model_4($pval, defined $path ? $lpath_19 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.5.properties]", defined $path ? $lpath_19 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.5.properties]", defined $path ? $lpath_19 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "additionalProperties")
-        {
-            # handle may additionalProperties property
-            # .'$RootSchema'.'|'.5.additionalProperties
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.5.additionalProperties]", defined $path ? $lpath_19 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.5.additionalProperties]", defined $path ? $lpath_19 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.5]", defined $path ? $lpath_19 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <optionalProperties> [.'\$RootSchema'.'|'.5]", $path] if defined $rep and not exists $$val{"optionalProperties"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$RootSchema'.'|'.4
-sub _jm_obj_18($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_20 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "properties")
-        {
-            # handle must properties property
-            $must_count++;
-            # .'$RootSchema'.'|'.4.properties
-            $res = json_model_4($pval, defined $path ? $lpath_20 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.4.properties]", defined $path ? $lpath_20 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.4.properties]", defined $path ? $lpath_20 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.4.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_20 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.4.definitions]", defined $path ? $lpath_20 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.4.definitions]", defined $path ? $lpath_20 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.4.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_20 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.4.metadata]", defined $path ? $lpath_20 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.4.metadata]", defined $path ? $lpath_20 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.4.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.4.nullable]", defined $path ? $lpath_20 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.4.nullable]", defined $path ? $lpath_20 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "optionalProperties")
-        {
-            # handle may optionalProperties property
-            # .'$RootSchema'.'|'.4.optionalProperties
-            $res = json_model_4($pval, defined $path ? $lpath_20 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.4.optionalProperties]", defined $path ? $lpath_20 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.4.optionalProperties]", defined $path ? $lpath_20 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "additionalProperties")
-        {
-            # handle may additionalProperties property
-            # .'$RootSchema'.'|'.4.additionalProperties
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.4.additionalProperties]", defined $path ? $lpath_20 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.4.additionalProperties]", defined $path ? $lpath_20 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.4]", defined $path ? $lpath_20 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <properties> [.'\$RootSchema'.'|'.4]", $path] if defined $rep and not exists $$val{"properties"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$RootSchema'.'|'.3
-sub _jm_obj_19($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_21 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "elements")
-        {
-            # handle must elements property
-            $must_count++;
-            # .'$RootSchema'.'|'.3.elements
-            $res = json_model_14($pval, defined $path ? $lpath_21 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$RootSchema'.'|'.3.elements]", defined $path ? $lpath_21 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.3.elements]", defined $path ? $lpath_21 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.3.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_21 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.3.definitions]", defined $path ? $lpath_21 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.3.definitions]", defined $path ? $lpath_21 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.3.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_21 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.3.metadata]", defined $path ? $lpath_21 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.3.metadata]", defined $path ? $lpath_21 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.3.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.3.nullable]", defined $path ? $lpath_21 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.3.nullable]", defined $path ? $lpath_21 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.3]", defined $path ? $lpath_21 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <elements> [.'\$RootSchema'.'|'.3]", $path] if defined $rep and not exists $$val{"elements"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$RootSchema'.'|'.2
-sub _jm_obj_20($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_22 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "enum")
-        {
-            # handle must enum property
-            $must_count++;
-            # .'$RootSchema'.'|'.2.enum
-            # .'$RootSchema'.'|'.2.enum.'@'
-            $res = jm_is_array($pval);
-            if ($res)
-            {
-                for my $arr_2_idx (0 .. $#$pval)
-                {
-                    my $arr_2_item = $$pval[$arr_2_idx];
-                    my $arr_2_lpath = defined (defined $path ? $lpath_22 : undef) ? [@{(defined $path ? $lpath_22 : undef)}, $arr_2_idx] : undef;
-                    # .'$RootSchema'.'|'.2.enum.'@'.0
-                    $res = jm_is_string($arr_2_item);
-                    unless ($res)
-                    {
-                        push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.2.enum.'\@'.0]", defined (defined $path ? $lpath_22 : undef) ? $arr_2_lpath : undef] if defined $rep;
-                        last;
-                    }
-                }
-            }
-            if ($res)
-            {
-                my $ival_2 = scalar @$pval;
-                $res = jm_is_unique_array($pval, defined $path ? $lpath_22 : undef, $rep) && $ival_2 >= 1;
-                push @$rep, ["constraints failed [.'\$RootSchema'.'|'.2.enum]", defined $path ? $lpath_22 : undef] if defined $rep and not $res;
-            }
-            else
-            {
-                push @$rep, ["not array or unexpected array [.'\$RootSchema'.'|'.2.enum.'\@']", defined $path ? $lpath_22 : undef] if defined $rep;
-            }
-            unless ($res)
-            {
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.2.enum]", defined $path ? $lpath_22 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.2.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_22 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.2.definitions]", defined $path ? $lpath_22 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.2.definitions]", defined $path ? $lpath_22 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.2.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_22 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.2.metadata]", defined $path ? $lpath_22 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.2.metadata]", defined $path ? $lpath_22 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.2.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.2.nullable]", defined $path ? $lpath_22 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.2.nullable]", defined $path ? $lpath_22 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.2]", defined $path ? $lpath_22 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <enum> [.'\$RootSchema'.'|'.2]", $path] if defined $rep and not exists $$val{"enum"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$RootSchema'.'|'.1
-sub _jm_obj_21($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_23 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "ref")
-        {
-            # handle must ref property
-            $must_count++;
-            # .'$RootSchema'.'|'.1.ref
-            $res = jm_is_string($pval);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.1.ref]", defined $path ? $lpath_23 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.1.ref]", defined $path ? $lpath_23 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.1.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_23 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.1.definitions]", defined $path ? $lpath_23 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.1.definitions]", defined $path ? $lpath_23 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.1.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_23 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.1.metadata]", defined $path ? $lpath_23 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.1.metadata]", defined $path ? $lpath_23 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.1.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.1.nullable]", defined $path ? $lpath_23 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.1.nullable]", defined $path ? $lpath_23 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.1]", defined $path ? $lpath_23 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <ref> [.'\$RootSchema'.'|'.1]", $path] if defined $rep and not exists $$val{"ref"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
-
-# object .'$RootSchema'.'|'.0
-sub _jm_obj_22($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # value known to be an object
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_24 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "type")
-        {
-            # handle must type property
-            $must_count++;
-            # .'$RootSchema'.'|'.0.type
-            $res = jm_is_string($pval) && exists $_jm_cst_2{$pval};
-            unless ($res)
-            {
-                push @$rep, ["value not in enum [.'\$RootSchema'.'|'.0.type.'|']", defined $path ? $lpath_24 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$RootSchema'.'|'.0.type]", defined $path ? $lpath_24 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "definitions")
-        {
-            # handle may definitions property
-            # .'$RootSchema'.'|'.0.definitions
-            $res = json_model_4($pval, defined $path ? $lpath_24 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.0.definitions]", defined $path ? $lpath_24 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.0.definitions]", defined $path ? $lpath_24 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "metadata")
-        {
-            # handle may metadata property
-            # .'$RootSchema'.'|'.0.metadata
-            $res = json_model_2($pval, defined $path ? $lpath_24 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.0.metadata]", defined $path ? $lpath_24 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.0.metadata]", defined $path ? $lpath_24 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "nullable")
-        {
-            # handle may nullable property
-            # .'$RootSchema'.'|'.0.nullable
-            $res = jm_is_boolean($pval);
-            unless ($res)
-            {
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.0.nullable]", defined $path ? $lpath_24 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RootSchema'.'|'.0.nullable]", defined $path ? $lpath_24 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$RootSchema'.'|'.0]", defined $path ? $lpath_24 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <type> [.'\$RootSchema'.'|'.0]", $path] if defined $rep and not exists $$val{"type"};
-        }
-        return 0;
     }
     return 1;
 }
@@ -2235,104 +734,174 @@ sub _jm_obj_22($$$)
 sub json_model_15($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$RootSchema'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        if (exists $$val{"type"})
+        # .'$RootSchema'.'|'
+        $res = 1;
+        my $compats_2 = 511;
+        my $must_0_2 = 0;
+        my $must_1_2 = 0;
+        my $must_2_1 = 0;
+        my $must_3_1 = 0;
+        my $must_4_1 = 0;
+        my $must_5_1 = 0;
+        my $must_6_1 = 0;
+        my $must_7_1 = 0;
+        scalar keys %$val;
+        for my $prop_2 (sort keys %$val)
         {
-            # .'$RootSchema'.'|'.0
-            $res = _jm_obj_22($val, $path, $rep);
-            push @$rep, ["unexpected element [.'\$RootSchema'.'|'.0]", $path] if defined $rep and not $res;
-        }
-        else
-        {
-            if (exists $$val{"ref"})
+            my $pval_2 = $$val{$prop_2};
+            if ($prop_2 eq "type")
             {
-                # .'$RootSchema'.'|'.1
-                $res = _jm_obj_21($val, $path, $rep);
-                push @$rep, ["unexpected element [.'\$RootSchema'.'|'.1]", $path] if defined $rep and not $res;
+                # .'$RootSchema'.'|'.*.type
+                $res = jm_is_string($pval_2) && exists $_jm_cst_2{$pval_2};
+                push @$rep, ["value not in enum [.'\$RootSchema'.'|'.*.type.'|']", $path] if defined $rep and not $res;
+                $compats_2 &= 0x1;
+                $must_0_2++;
             }
-            else
+            elsif ($prop_2 eq "definitions")
             {
-                if (exists $$val{"enum"})
+                # .'$RootSchema'.'|'.*.definitions
+                $res = json_model_4($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.*.definitions]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_2 eq "metadata")
+            {
+                # .'$RootSchema'.'|'.*.metadata
+                $res = json_model_2($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.*.metadata]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_2 eq "nullable")
+            {
+                # .'$RootSchema'.'|'.*.nullable
+                $res = jm_is_boolean($pval_2);
+                push @$rep, ["not a bool [.'\$RootSchema'.'|'.*.nullable]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_2 eq "ref")
+            {
+                # .'$RootSchema'.'|'.*.ref
+                $res = jm_is_string($pval_2);
+                push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.*.ref]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x2;
+                $must_1_2++;
+            }
+            elsif ($prop_2 eq "enum")
+            {
+                # .'$RootSchema'.'|'.*.enum
+                # .'$RootSchema'.'|'.*.enum.'@'
+                $res = jm_is_array($pval_2);
+                if ($res)
                 {
-                    # .'$RootSchema'.'|'.2
-                    $res = _jm_obj_20($val, $path, $rep);
-                    push @$rep, ["unexpected element [.'\$RootSchema'.'|'.2]", $path] if defined $rep and not $res;
+                    for my $arr_2_idx (0 .. $#$pval_2)
+                    {
+                        my $arr_2_item = $$pval_2[$arr_2_idx];
+                        my $arr_2_lpath = defined $path ? [@{$path}, $arr_2_idx] : undef;
+                        # .'$RootSchema'.'|'.*.enum.'@'.0
+                        $res = jm_is_string($arr_2_item);
+                        unless ($res)
+                        {
+                            push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.*.enum.'\@'.0]", defined $path ? $arr_2_lpath : undef] if defined $rep;
+                            last;
+                        }
+                    }
+                }
+                if ($res)
+                {
+                    my $ival_2 = scalar @$pval_2;
+                    $res = jm_is_unique_array($pval_2, $path, $rep) && $ival_2 >= 1;
+                    push @$rep, ["constraints failed [.'\$RootSchema'.'|'.*.enum]", $path] if defined $rep and not $res;
                 }
                 else
                 {
-                    if (exists $$val{"elements"})
-                    {
-                        # .'$RootSchema'.'|'.3
-                        $res = _jm_obj_19($val, $path, $rep);
-                        push @$rep, ["unexpected element [.'\$RootSchema'.'|'.3]", $path] if defined $rep and not $res;
-                    }
-                    else
-                    {
-                        if (exists $$val{"properties"})
-                        {
-                            # .'$RootSchema'.'|'.4
-                            $res = _jm_obj_18($val, $path, $rep);
-                            push @$rep, ["unexpected element [.'\$RootSchema'.'|'.4]", $path] if defined $rep and not $res;
-                        }
-                        else
-                        {
-                            $res = 0;
-                        }
-                        unless ($res)
-                        {
-                            if (exists $$val{"optionalProperties"})
-                            {
-                                # .'$RootSchema'.'|'.5
-                                $res = _jm_obj_17($val, $path, $rep);
-                                push @$rep, ["unexpected element [.'\$RootSchema'.'|'.5]", $path] if defined $rep and not $res;
-                            }
-                            else
-                            {
-                                $res = 0;
-                            }
-                            unless ($res)
-                            {
-                                if (exists $$val{"values"})
-                                {
-                                    # .'$RootSchema'.'|'.6
-                                    $res = _jm_obj_16($val, $path, $rep);
-                                    push @$rep, ["unexpected element [.'\$RootSchema'.'|'.6]", $path] if defined $rep and not $res;
-                                }
-                                else
-                                {
-                                    if (exists $$val{"discriminator"})
-                                    {
-                                        # .'$RootSchema'.'|'.7
-                                        $res = _jm_obj_14($val, $path, $rep);
-                                        push @$rep, ["unexpected element [.'\$RootSchema'.'|'.7]", $path] if defined $rep and not $res;
-                                    }
-                                    else
-                                    {
-                                        # .'$RootSchema'.'|'.8
-                                        $res = _jm_obj_13($val, $path, $rep);
-                                        push @$rep, ["unexpected element [.'\$RootSchema'.'|'.8]", $path] if defined $rep and not $res;
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    push @$rep, ["not array or unexpected array [.'\$RootSchema'.'|'.*.enum.'\@']", $path] if defined $rep;
                 }
+                $compats_2 &= 0x4;
+                $must_2_1++;
             }
+            elsif ($prop_2 eq "elements")
+            {
+                # .'$RootSchema'.'|'.*.elements
+                $res = json_model_14($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$RootSchema'.'|'.*.elements]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x8;
+                $must_3_1++;
+            }
+            elsif ($prop_2 eq "properties")
+            {
+                # .'$RootSchema'.'|'.*.properties
+                $res = json_model_4($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.*.properties]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x30;
+                $must_4_1++;
+            }
+            elsif ($prop_2 eq "optionalProperties")
+            {
+                # .'$RootSchema'.'|'.*.optionalProperties
+                $res = json_model_4($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x30;
+                $must_5_1++;
+            }
+            elsif ($prop_2 eq "additionalProperties")
+            {
+                # .'$RootSchema'.'|'.*.additionalProperties
+                $res = jm_is_boolean($pval_2);
+                push @$rep, ["not a bool [.'\$RootSchema'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x30;
+            }
+            elsif ($prop_2 eq "values")
+            {
+                # .'$RootSchema'.'|'.*.values
+                $res = json_model_14($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$RootSchema'.'|'.*.values]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x40;
+                $must_6_1++;
+            }
+            elsif ($prop_2 eq "discriminator")
+            {
+                # .'$RootSchema'.'|'.*.discriminator
+                $res = jm_is_string($pval_2);
+                push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.*.discriminator]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x80;
+                $must_7_1++;
+            }
+            elsif ($prop_2 eq "mapping")
+            {
+                # .'$RootSchema'.'|'.*.mapping
+                $res = _jm_obj_2($pval_2, $path, $rep);
+                push @$rep, ["unexpected element [.'\$RootSchema'.'|'.*.mapping]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x80;
+                $must_7_1++;
+            }
+            else
+            {
+                # closed
+                $res = 0;
+                push @$rep, ["unexpected prop on closed object [.'\$RootSchema'.'|']", $path] if defined $rep;
+            }
+            if ($compats_2 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no option left  [.'\$RootSchema'.'|']", $path] if defined $rep;
+            }
+            last unless $res;
         }
         if ($res)
         {
-            @$rep = () if defined $rep;
+            # must checks
+            $res = ($compats_2 & 0x100) || ($compats_2 & 0x1) && $must_0_2 == 1 || ($compats_2 & 0x2) && $must_1_2 == 1 || ($compats_2 & 0x4) && $must_2_1 == 1 || ($compats_2 & 0x8) && $must_3_1 == 1 || ($compats_2 & 0x10) && $must_4_1 == 1 || ($compats_2 & 0x20) && $must_5_1 == 1 || ($compats_2 & 0x40) && $must_6_1 == 1 || ($compats_2 & 0x80) && $must_7_1 == 2;
+            push @$rep, ["failed mandatory prop check [.'\$RootSchema'.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            push @$rep, ["no model matched [.'\$RootSchema'.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'\$RootSchema'.'|']", $path] if defined $rep;
         }
     }
     else
     {
+        $res = 0;
         push @$rep, ["unexpected type [.'\$RootSchema'.'|']", $path] if defined $rep;
     }
     return $res;

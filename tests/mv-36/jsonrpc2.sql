@@ -146,6 +146,11 @@ DECLARE
   res BOOL;
   arr_0_idx INT8;
   arr_0_item JSONB;
+  compats_0 INT;
+  shared_must_0 INT;
+  must_0_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
   ival_0 INT;
 BEGIN
   -- One or more client messages sent together
@@ -156,9 +161,50 @@ BEGIN
     FOR arr_0_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_0_item := val -> arr_0_idx;
       -- .'$BatchRequest'.'@'.0
-      -- .'$BatchRequest'.'@'.0.'|'.0
-      -- .'$BatchRequest'.'@'.0.'|'.1
-      res := json_model_4(arr_0_item, NULL, NULL) OR json_model_3(arr_0_item, NULL, NULL);
+      IF JSONB_TYPEOF(arr_0_item) = 'object' THEN
+        -- .'$BatchRequest'.'@'.0.'|'
+        res := TRUE;
+        compats_0 := 3;
+        shared_must_0 := 0;
+        must_0_0 := 0;
+        FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(arr_0_item) LOOP
+          IF prop_0 = 'jsonrpc' THEN
+            -- .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+            res := JSONB_TYPEOF(pval_0) = 'string' AND JSON_VALUE(pval_0, '$' RETURNING TEXT) = '2.0';
+            shared_must_0 := shared_must_0 + 1;
+          ELSEIF prop_0 = 'method' THEN
+            -- .'$BatchRequest'.'@'.0.'|'.*.method
+            -- "/./"
+            res := JSONB_TYPEOF(pval_0) = 'string' AND _jm_re_0(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+            shared_must_0 := shared_must_0 + 1;
+          ELSEIF prop_0 = 'id' THEN
+            -- .'$BatchRequest'.'@'.0.'|'.*.id
+            res := json_model_2(pval_0, NULL, NULL);
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF prop_0 = 'params' THEN
+            -- .'$BatchRequest'.'@'.0.'|'.*.params
+            -- .'$BatchRequest'.'@'.0.'|'.*.params.'|'.0
+            -- .'$BatchRequest'.'@'.0.'|'.*.params.'|'.1
+            res := JSONB_TYPEOF(pval_0) = 'array' OR JSONB_TYPEOF(pval_0) = 'object';
+          ELSE
+            -- closed
+            res := FALSE;
+          END IF;
+          IF compats_0 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := shared_must_0 = 2 AND ((compats_0 & 0x2) <> 0 OR (compats_0 & 0x1) <> 0 AND must_0_0 = 1);
+        END IF;
+      ELSE
+        res := FALSE;
+      END IF;
       IF NOT res THEN
         EXIT;
       END IF;
@@ -324,6 +370,51 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
+-- object .'$BatchResponse'.'@'.0.'|'.*.error
+CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  must_count INT;
+  prop TEXT;
+  pval JSONB;
+BEGIN
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
+    RETURN FALSE;
+  END IF;
+  must_count := 0;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    IF prop = 'code' THEN
+      -- handle must code property
+      must_count := must_count + 1;
+      -- .'$BatchResponse'.'@'.0.'|'.*.error.code
+      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8;
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+      CONTINUE;
+    ELSEIF prop = 'message' THEN
+      -- handle must message property
+      must_count := must_count + 1;
+      -- .'$BatchResponse'.'@'.0.'|'.*.error.message
+      res := JSONB_TYPEOF(pval) = 'string';
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+      CONTINUE;
+    END IF;
+    IF prop = 'data' THEN
+      -- handle may data property
+      -- .'$BatchResponse'.'@'.0.'|'.*.error.data
+      res := TRUE;
+      CONTINUE;
+    END IF;
+    RETURN FALSE;
+  END LOOP;
+  RETURN must_count = 2;
+END;
+$$ LANGUAGE PLpgSQL;
+
 -- check $BatchResponse (.'$BatchResponse')
 CREATE OR REPLACE FUNCTION json_model_9(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
@@ -331,6 +422,12 @@ DECLARE
   res BOOL;
   arr_1_idx INT8;
   arr_1_item JSONB;
+  compats_1 INT;
+  shared_must_1 INT;
+  must_0_1 INT;
+  must_1_1 INT;
+  prop_1 TEXT;
+  pval_1 JSONB;
   ival_1 INT;
 BEGIN
   -- One or more responses returned for a batch (notifications omitted)
@@ -341,9 +438,50 @@ BEGIN
     FOR arr_1_idx IN 0 .. JSONB_ARRAY_LENGTH(val) - 1 LOOP
       arr_1_item := val -> arr_1_idx;
       -- .'$BatchResponse'.'@'.0
-      -- .'$BatchResponse'.'@'.0.'|'.0
-      -- .'$BatchResponse'.'@'.0.'|'.1
-      res := json_model_7(arr_1_item, NULL, NULL) OR json_model_8(arr_1_item, NULL, NULL);
+      IF JSONB_TYPEOF(arr_1_item) = 'object' THEN
+        -- .'$BatchResponse'.'@'.0.'|'
+        res := TRUE;
+        compats_1 := 3;
+        shared_must_1 := 0;
+        must_0_1 := 0;
+        must_1_1 := 0;
+        FOR prop_1, pval_1 IN SELECT * FROM JSONB_EACH(arr_1_item) LOOP
+          IF prop_1 = 'jsonrpc' THEN
+            -- .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+            res := JSONB_TYPEOF(pval_1) = 'string' AND JSON_VALUE(pval_1, '$' RETURNING TEXT) = '2.0';
+            shared_must_1 := shared_must_1 + 1;
+          ELSEIF prop_1 = 'id' THEN
+            -- .'$BatchResponse'.'@'.0.'|'.*.id
+            res := json_model_2(pval_1, NULL, NULL);
+            shared_must_1 := shared_must_1 + 1;
+          ELSEIF prop_1 = 'result' THEN
+            -- .'$BatchResponse'.'@'.0.'|'.*.result
+            res := TRUE;
+            compats_1 := compats_1 & 0x1;
+            must_0_1 := must_0_1 + 1;
+          ELSEIF prop_1 = 'error' THEN
+            -- .'$BatchResponse'.'@'.0.'|'.*.error
+            res := _jm_obj_1(pval_1, NULL, NULL);
+            compats_1 := compats_1 & 0x2;
+            must_1_1 := must_1_1 + 1;
+          ELSE
+            -- closed
+            res := FALSE;
+          END IF;
+          IF compats_1 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := shared_must_1 = 2 AND ((compats_1 & 0x1) <> 0 AND must_0_1 = 1 OR (compats_1 & 0x2) <> 0 AND must_1_1 = 1);
+        END IF;
+      ELSE
+        res := FALSE;
+      END IF;
       IF NOT res THEN
         EXIT;
       END IF;

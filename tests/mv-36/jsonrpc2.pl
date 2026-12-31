@@ -20,6 +20,7 @@ sub json_model_6($$$);
 sub json_model_7($$$);
 sub _jm_obj_0($$$);
 sub json_model_8($$$);
+sub _jm_obj_1($$$);
 sub json_model_9($$$);
 sub json_model_10($$$);
 sub json_model_1($$$);
@@ -264,24 +265,90 @@ sub json_model_5($$$)
             my $arr_0_item = $$val[$arr_0_idx];
             my $arr_0_lpath = defined $path ? [@{$path}, $arr_0_idx] : undef;
             # .'$BatchRequest'.'@'.0
-            # .'$BatchRequest'.'@'.0.'|'.0
-            $res = json_model_4($arr_0_item, defined $path ? $arr_0_lpath : undef, $rep);
-            unless ($res)
+            if (jm_is_object($arr_0_item))
             {
-                push @$rep, ["unexpected value for model \"\$Request\" [.'\$BatchRequest'.'\@'.0.'|'.0]", defined $path ? $arr_0_lpath : undef] if defined $rep;
-                # .'$BatchRequest'.'@'.0.'|'.1
-                $res = json_model_3($arr_0_item, defined $path ? $arr_0_lpath : undef, $rep);
-                push @$rep, ["unexpected value for model \"\$Notification\" [.'\$BatchRequest'.'\@'.0.'|'.1]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
-            }
-            if ($res)
-            {
-                @$rep = () if defined $rep;
+                # .'$BatchRequest'.'@'.0.'|'
+                $res = 1;
+                my $compats_0 = 3;
+                my $shared_must_0 = 0;
+                my $must_0_0 = 0;
+                scalar keys %$arr_0_item;
+                for my $prop_0 (sort keys %$arr_0_item)
+                {
+                    my $pval_0 = $$arr_0_item{$prop_0};
+                    if ($prop_0 eq "jsonrpc")
+                    {
+                        # .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                        $res = jm_is_string($pval_0) && $pval_0 eq "2.0";
+                        push @$rep, ["unexpected value for model \"_2.0\" [.'\$BatchRequest'.'\@'.0.'|'.*.jsonrpc]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
+                        $shared_must_0++;
+                    }
+                    elsif ($prop_0 eq "method")
+                    {
+                        # .'$BatchRequest'.'@'.0.'|'.*.method
+                        # "/./"
+                        $res = jm_is_string($pval_0) && _jm_re_0($pval_0, defined $path ? $arr_0_lpath : undef, $rep);
+                        push @$rep, ["unexpected value for model \"/./\" [.'\$BatchRequest'.'\@'.0.'|'.*.method]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
+                        $shared_must_0++;
+                    }
+                    elsif ($prop_0 eq "id")
+                    {
+                        # .'$BatchRequest'.'@'.0.'|'.*.id
+                        $res = json_model_2($pval_0, defined $path ? $arr_0_lpath : undef, $rep);
+                        push @$rep, ["unexpected value for model \"\$Id\" [.'\$BatchRequest'.'\@'.0.'|'.*.id]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($prop_0 eq "params")
+                    {
+                        # .'$BatchRequest'.'@'.0.'|'.*.params
+                        # .'$BatchRequest'.'@'.0.'|'.*.params.'|'.0
+                        $res = jm_is_array($pval_0);
+                        unless ($res)
+                        {
+                            push @$rep, ["not array or unexpected array [.'\$BatchRequest'.'\@'.0.'|'.*.params.'|'.0]", defined $path ? $arr_0_lpath : undef] if defined $rep;
+                            # .'$BatchRequest'.'@'.0.'|'.*.params.'|'.1
+                            $res = jm_is_object($pval_0);
+                        }
+                        if ($res)
+                        {
+                            @$rep = () if defined $rep;
+                        }
+                        else
+                        {
+                            push @$rep, ["no model matched [.'\$BatchRequest'.'\@'.0.'|'.*.params.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
+                        }
+                    }
+                    else
+                    {
+                        # closed
+                        $res = 0;
+                        push @$rep, ["unexpected prop on closed object [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
+                    }
+                    if ($compats_0 == 0x0)
+                    {
+                        $res = 0;
+                        push @$rep, ["no option left  [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
+                    }
+                    last unless $res;
+                }
+                if ($res)
+                {
+                    # must checks
+                    $res = $shared_must_0 == 2 && (($compats_0 & 0x2) || ($compats_0 & 0x1) && $must_0_0 == 1);
+                    push @$rep, ["failed mandatory prop check [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
+                }
+                else
+                {
+                    push @$rep, ["unexpected object [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
+                }
             }
             else
             {
-                push @$rep, ["no model matched [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
-                last;
+                $res = 0;
+                push @$rep, ["unexpected type [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
             }
+            last unless $res;
         }
     }
     if ($res)
@@ -516,6 +583,72 @@ sub json_model_8($$$)
     return 1;
 }
 
+# object .'$BatchResponse'.'@'.0.'|'.*.error
+sub _jm_obj_1($$$)
+{
+    my ($val, $path, $rep) = @_;
+    unless (jm_is_object($val))
+    {
+        push @$rep, ["not an object [.'\$BatchResponse'.'\@'.0.'|'.*.error]", $path] if defined $rep;
+        return 0;
+    }
+    my $res;
+    my $must_count = 0;
+    scalar keys %$val;
+    for my $prop (sort keys %$val)
+    {
+        my $pval = $$val{$prop};
+        my $lpath_3 = defined $path ? [@{$path}, $prop] : undef;
+        if ($prop eq "code")
+        {
+            # handle must code property
+            $must_count++;
+            # .'$BatchResponse'.'@'.0.'|'.*.error.code
+            $res = jm_is_integer($pval);
+            unless ($res)
+            {
+                push @$rep, ["not a -1 strict int [.'\$BatchResponse'.'\@'.0.'|'.*.error.code]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$BatchResponse'.'\@'.0.'|'.*.error.code]", defined $path ? $lpath_3 : undef] if defined $rep;
+                return 0;
+            }
+            next;
+        }
+        elsif ($prop eq "message")
+        {
+            # handle must message property
+            $must_count++;
+            # .'$BatchResponse'.'@'.0.'|'.*.error.message
+            $res = jm_is_string($pval);
+            unless ($res)
+            {
+                push @$rep, ["unexpected value for model \"\" [.'\$BatchResponse'.'\@'.0.'|'.*.error.message]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$BatchResponse'.'\@'.0.'|'.*.error.message]", defined $path ? $lpath_3 : undef] if defined $rep;
+                return 0;
+            }
+            next;
+        }
+        if ($prop eq "data")
+        {
+            # handle may data property
+            # .'$BatchResponse'.'@'.0.'|'.*.error.data
+            $res = 1;
+            next;
+        }
+        push @$rep, ["unexpected prop [.'\$BatchResponse'.'\@'.0.'|'.*.error]", defined $path ? $lpath_3 : undef] if defined $rep;
+        return 0;
+    }
+    if ($must_count != 2)
+    {
+        if (defined $rep)
+        {
+            push @$rep, ["missing mandatory prop <code> [.'\$BatchResponse'.'\@'.0.'|'.*.error]", $path] if defined $rep and not exists $$val{"code"};
+            push @$rep, ["missing mandatory prop <message> [.'\$BatchResponse'.'\@'.0.'|'.*.error]", $path] if defined $rep and not exists $$val{"message"};
+        }
+        return 0;
+    }
+    return 1;
+}
+
 # check $BatchResponse (.'$BatchResponse')
 sub json_model_9($$$)
 {
@@ -531,24 +664,77 @@ sub json_model_9($$$)
             my $arr_1_item = $$val[$arr_1_idx];
             my $arr_1_lpath = defined $path ? [@{$path}, $arr_1_idx] : undef;
             # .'$BatchResponse'.'@'.0
-            # .'$BatchResponse'.'@'.0.'|'.0
-            $res = json_model_7($arr_1_item, defined $path ? $arr_1_lpath : undef, $rep);
-            unless ($res)
+            if (jm_is_object($arr_1_item))
             {
-                push @$rep, ["unexpected value for model \"\$Response\" [.'\$BatchResponse'.'\@'.0.'|'.0]", defined $path ? $arr_1_lpath : undef] if defined $rep;
-                # .'$BatchResponse'.'@'.0.'|'.1
-                $res = json_model_8($arr_1_item, defined $path ? $arr_1_lpath : undef, $rep);
-                push @$rep, ["unexpected value for model \"\$Error\" [.'\$BatchResponse'.'\@'.0.'|'.1]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
-            }
-            if ($res)
-            {
-                @$rep = () if defined $rep;
+                # .'$BatchResponse'.'@'.0.'|'
+                $res = 1;
+                my $compats_1 = 3;
+                my $shared_must_1 = 0;
+                my $must_0_1 = 0;
+                my $must_1_1 = 0;
+                scalar keys %$arr_1_item;
+                for my $prop_1 (sort keys %$arr_1_item)
+                {
+                    my $pval_1 = $$arr_1_item{$prop_1};
+                    if ($prop_1 eq "jsonrpc")
+                    {
+                        # .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                        $res = jm_is_string($pval_1) && $pval_1 eq "2.0";
+                        push @$rep, ["unexpected value for model \"_2.0\" [.'\$BatchResponse'.'\@'.0.'|'.*.jsonrpc]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
+                        $shared_must_1++;
+                    }
+                    elsif ($prop_1 eq "id")
+                    {
+                        # .'$BatchResponse'.'@'.0.'|'.*.id
+                        $res = json_model_2($pval_1, defined $path ? $arr_1_lpath : undef, $rep);
+                        push @$rep, ["unexpected value for model \"\$Id\" [.'\$BatchResponse'.'\@'.0.'|'.*.id]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
+                        $shared_must_1++;
+                    }
+                    elsif ($prop_1 eq "result")
+                    {
+                        # .'$BatchResponse'.'@'.0.'|'.*.result
+                        $res = 1;
+                        $compats_1 &= 0x1;
+                        $must_0_1++;
+                    }
+                    elsif ($prop_1 eq "error")
+                    {
+                        # .'$BatchResponse'.'@'.0.'|'.*.error
+                        $res = _jm_obj_1($pval_1, defined $path ? $arr_1_lpath : undef, $rep);
+                        push @$rep, ["unexpected element [.'\$BatchResponse'.'\@'.0.'|'.*.error]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
+                        $compats_1 &= 0x2;
+                        $must_1_1++;
+                    }
+                    else
+                    {
+                        # closed
+                        $res = 0;
+                        push @$rep, ["unexpected prop on closed object [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep;
+                    }
+                    if ($compats_1 == 0x0)
+                    {
+                        $res = 0;
+                        push @$rep, ["no option left  [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep;
+                    }
+                    last unless $res;
+                }
+                if ($res)
+                {
+                    # must checks
+                    $res = $shared_must_1 == 2 && (($compats_1 & 0x1) && $must_0_1 == 1 || ($compats_1 & 0x2) && $must_1_1 == 1);
+                    push @$rep, ["failed mandatory prop check [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
+                }
+                else
+                {
+                    push @$rep, ["unexpected object [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep;
+                }
             }
             else
             {
-                push @$rep, ["no model matched [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep;
-                last;
+                $res = 0;
+                push @$rep, ["unexpected type [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep;
             }
+            last unless $res;
         }
     }
     if ($res)

@@ -301,174 +301,77 @@ public class jtd extends ModelChecker
         return true;
     }
 
-    // object .'$Properties'.'|'.1
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_2 = new Path(prop, path);
-            if (prop.compareTo("optionalProperties") == 0)
-            {
-                // handle must optionalProperties property
-                must_count += 1;
-                // .'$Properties'.'|'.1.optionalProperties
-                res = json_model_4(pval, (path != null ? lpath_2 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Properties'.'|'.1.optionalProperties]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Properties'.'|'.1.optionalProperties]", (path != null ? lpath_2 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("properties") == 0)
-            {
-                // handle may properties property
-                // .'$Properties'.'|'.1.properties
-                res = json_model_4(pval, (path != null ? lpath_2 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Properties'.'|'.1.properties]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Properties'.'|'.1.properties]", (path != null ? lpath_2 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("additionalProperties") == 0)
-            {
-                // handle may additionalProperties property
-                // .'$Properties'.'|'.1.additionalProperties
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Properties'.'|'.1.additionalProperties]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Properties'.'|'.1.additionalProperties]", (path != null ? lpath_2 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Properties'.'|'.1]", (path != null ? lpath_2 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "optionalProperties"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <optionalProperties> [.'$Properties'.'|'.1]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Properties'.'|'.0
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_3 = new Path(prop, path);
-            if (prop.compareTo("properties") == 0)
-            {
-                // handle must properties property
-                must_count += 1;
-                // .'$Properties'.'|'.0.properties
-                res = json_model_4(pval, (path != null ? lpath_3 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Properties'.'|'.0.properties]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Properties'.'|'.0.properties]", (path != null ? lpath_3 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("optionalProperties") == 0)
-            {
-                // handle may optionalProperties property
-                // .'$Properties'.'|'.0.optionalProperties
-                res = json_model_4(pval, (path != null ? lpath_3 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Properties'.'|'.0.optionalProperties]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Properties'.'|'.0.optionalProperties]", (path != null ? lpath_3 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("additionalProperties") == 0)
-            {
-                // handle may additionalProperties property
-                // .'$Properties'.'|'.0.additionalProperties
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Properties'.'|'.0.additionalProperties]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Properties'.'|'.0.additionalProperties]", (path != null ? lpath_3 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Properties'.'|'.0]", (path != null ? lpath_3 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "properties"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <properties> [.'$Properties'.'|'.0]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
     // check $Properties (.'$Properties')
     public boolean json_model_10(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$Properties'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            // .'$Properties'.'|'.0
-            res = _jm_obj_1(val, path, rep);
-            if (! res)
+            // .'$Properties'.'|'
+            res = true;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                if (rep != null) rep.addEntry("unexpected element [.'$Properties'.'|'.0]", path);
-                // .'$Properties'.'|'.1
-                res = _jm_obj_0(val, path, rep);
-                if (! res)
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("properties") == 0)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$Properties'.'|'.1]", path);
+                    // .'$Properties'.'|'.*.properties
+                    res = json_model_4(pval_0, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Properties'.'|'.*.properties]", path);
+                    }
+                    must_0_0 += 1;
                 }
+                else if (prop_0.compareTo("optionalProperties") == 0)
+                {
+                    // .'$Properties'.'|'.*.optionalProperties
+                    res = json_model_4(pval_0, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Properties'.'|'.*.optionalProperties]", path);
+                    }
+                    must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("additionalProperties") == 0)
+                {
+                    // .'$Properties'.'|'.*.additionalProperties
+                    res = json.isBoolean(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$Properties'.'|'.*.additionalProperties]", path);
+                    }
+                }
+                else
+                {
+                    // closed
+                    res = false;
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Properties'.'|']", path);
+                }
+                if (! res)
+                    break;
             }
             if (res)
             {
-                if (rep != null) rep.clearEntries();
+                // must checks
+                res = must_0_0 == 1 || must_1_0 == 1;
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$Properties'.'|']", path);
+                }
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$Properties'.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'$Properties'.'|']", path);
             }
         }
         else
         {
+            res = false;
             if (rep != null) rep.addEntry("unexpected type [.'$Properties'.'|']", path);
         }
         return res;
@@ -509,7 +412,7 @@ public class jtd extends ModelChecker
     }
 
     // object .'$Discriminator'.mapping
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
+    public boolean _jm_obj_0(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -522,13 +425,13 @@ public class jtd extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_4 = new Path(prop, path);
+            Path lpath_2 = new Path(prop, path);
             // handle other props
             // .'$Discriminator'.mapping.''
-            res = json_model_10(pval, (path != null ? lpath_4 : null), rep);
+            res = json_model_10(pval, (path != null ? lpath_2 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Properties\" [.'$Discriminator'.mapping.'']", (path != null ? lpath_4 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Properties\" [.'$Discriminator'.mapping.'']", (path != null ? lpath_2 : null));
                 return false;
             }
         }
@@ -573,7 +476,7 @@ public class jtd extends ModelChecker
         }
         lpath = new Path("mapping", path);
         // .'$Discriminator'.mapping
-        res = _jm_obj_2(pval, (path != null ? lpath : null), rep);
+        res = _jm_obj_0(pval, (path != null ? lpath : null), rep);
         if (! res)
         {
             if (rep != null) rep.addEntry("unexpected element [.'$Discriminator'.mapping]", (path != null ? lpath : null));
@@ -601,55 +504,13 @@ public class jtd extends ModelChecker
         }
     }
 
-    // object .'$Schema'.'|'.8
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_5 = new Path(prop, path);
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.8.metadata
-                res = json_model_2(pval, (path != null ? lpath_5 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.8.metadata]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.8.metadata]", (path != null ? lpath_5 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.8.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.8.nullable]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.8.nullable]", (path != null ? lpath_5 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.8]", (path != null ? lpath_5 : null));
-            return false;
-        }
-        return true;
-    }
 
-    // object .'$Schema'.'|'.7.mapping
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
+    // object .'$Schema'.'|'.*.mapping
+    public boolean _jm_obj_1(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
-            if (rep != null) rep.addEntry("not an object [.'$Schema'.'|'.7.mapping]", path);
+            if (rep != null) rep.addEntry("not an object [.'$Schema'.'|'.*.mapping]", path);
             return false;
         }
         boolean res;
@@ -658,679 +519,15 @@ public class jtd extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_7 = new Path(prop, path);
+            Path lpath_3 = new Path(prop, path);
             // handle other props
-            // .'$Schema'.'|'.7.mapping.''
-            res = json_model_10(pval, (path != null ? lpath_7 : null), rep);
+            // .'$Schema'.'|'.*.mapping.''
+            res = json_model_10(pval, (path != null ? lpath_3 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Properties\" [.'$Schema'.'|'.7.mapping.'']", (path != null ? lpath_7 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Properties\" [.'$Schema'.'|'.*.mapping.'']", (path != null ? lpath_3 : null));
                 return false;
             }
-        }
-        return true;
-    }
-
-    // object .'$Schema'.'|'.7
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_6 = new Path(prop, path);
-            if (prop.compareTo("discriminator") == 0)
-            {
-                // handle must discriminator property
-                must_count += 1;
-                // .'$Schema'.'|'.7.discriminator
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Schema'.'|'.7.discriminator]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.7.discriminator]", (path != null ? lpath_6 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("mapping") == 0)
-            {
-                // handle must mapping property
-                must_count += 1;
-                // .'$Schema'.'|'.7.mapping
-                res = _jm_obj_5(pval, (path != null ? lpath_6 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.7.mapping]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.7.mapping]", (path != null ? lpath_6 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.7.metadata
-                res = json_model_2(pval, (path != null ? lpath_6 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.7.metadata]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.7.metadata]", (path != null ? lpath_6 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.7.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.7.nullable]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.7.nullable]", (path != null ? lpath_6 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.7]", (path != null ? lpath_6 : null));
-            return false;
-        }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "discriminator"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <discriminator> [.'$Schema'.'|'.7]", path);
-                }
-                if (! json.objectHasProp(val, "mapping"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <mapping> [.'$Schema'.'|'.7]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Schema'.'|'.6
-    public boolean _jm_obj_6(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_8 = new Path(prop, path);
-            if (prop.compareTo("values") == 0)
-            {
-                // handle must values property
-                must_count += 1;
-                // .'$Schema'.'|'.6.values
-                res = json_model_14(pval, (path != null ? lpath_8 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Schema'.'|'.6.values]", (path != null ? lpath_8 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.6.values]", (path != null ? lpath_8 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.6.metadata
-                res = json_model_2(pval, (path != null ? lpath_8 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.6.metadata]", (path != null ? lpath_8 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.6.metadata]", (path != null ? lpath_8 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.6.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.6.nullable]", (path != null ? lpath_8 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.6.nullable]", (path != null ? lpath_8 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.6]", (path != null ? lpath_8 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "values"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <values> [.'$Schema'.'|'.6]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Schema'.'|'.5
-    public boolean _jm_obj_7(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_9 = new Path(prop, path);
-            if (prop.compareTo("optionalProperties") == 0)
-            {
-                // handle must optionalProperties property
-                must_count += 1;
-                // .'$Schema'.'|'.5.optionalProperties
-                res = json_model_4(pval, (path != null ? lpath_9 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.5.optionalProperties]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.5.optionalProperties]", (path != null ? lpath_9 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.5.metadata
-                res = json_model_2(pval, (path != null ? lpath_9 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.5.metadata]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.5.metadata]", (path != null ? lpath_9 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.5.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.5.nullable]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.5.nullable]", (path != null ? lpath_9 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("properties") == 0)
-            {
-                // handle may properties property
-                // .'$Schema'.'|'.5.properties
-                res = json_model_4(pval, (path != null ? lpath_9 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.5.properties]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.5.properties]", (path != null ? lpath_9 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("additionalProperties") == 0)
-            {
-                // handle may additionalProperties property
-                // .'$Schema'.'|'.5.additionalProperties
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.5.additionalProperties]", (path != null ? lpath_9 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.5.additionalProperties]", (path != null ? lpath_9 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.5]", (path != null ? lpath_9 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "optionalProperties"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <optionalProperties> [.'$Schema'.'|'.5]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Schema'.'|'.4
-    public boolean _jm_obj_8(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_10 = new Path(prop, path);
-            if (prop.compareTo("properties") == 0)
-            {
-                // handle must properties property
-                must_count += 1;
-                // .'$Schema'.'|'.4.properties
-                res = json_model_4(pval, (path != null ? lpath_10 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.4.properties]", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.4.properties]", (path != null ? lpath_10 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.4.metadata
-                res = json_model_2(pval, (path != null ? lpath_10 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.4.metadata]", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.4.metadata]", (path != null ? lpath_10 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.4.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.4.nullable]", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.4.nullable]", (path != null ? lpath_10 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("optionalProperties") == 0)
-            {
-                // handle may optionalProperties property
-                // .'$Schema'.'|'.4.optionalProperties
-                res = json_model_4(pval, (path != null ? lpath_10 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.4.optionalProperties]", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.4.optionalProperties]", (path != null ? lpath_10 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("additionalProperties") == 0)
-            {
-                // handle may additionalProperties property
-                // .'$Schema'.'|'.4.additionalProperties
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.4.additionalProperties]", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.4.additionalProperties]", (path != null ? lpath_10 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.4]", (path != null ? lpath_10 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "properties"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <properties> [.'$Schema'.'|'.4]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Schema'.'|'.3
-    public boolean _jm_obj_9(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_11 = new Path(prop, path);
-            if (prop.compareTo("elements") == 0)
-            {
-                // handle must elements property
-                must_count += 1;
-                // .'$Schema'.'|'.3.elements
-                res = json_model_14(pval, (path != null ? lpath_11 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Schema'.'|'.3.elements]", (path != null ? lpath_11 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.3.elements]", (path != null ? lpath_11 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.3.metadata
-                res = json_model_2(pval, (path != null ? lpath_11 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.3.metadata]", (path != null ? lpath_11 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.3.metadata]", (path != null ? lpath_11 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.3.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.3.nullable]", (path != null ? lpath_11 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.3.nullable]", (path != null ? lpath_11 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.3]", (path != null ? lpath_11 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "elements"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <elements> [.'$Schema'.'|'.3]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Schema'.'|'.2
-    public boolean _jm_obj_10(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_12 = new Path(prop, path);
-            if (prop.compareTo("enum") == 0)
-            {
-                // handle must enum property
-                must_count += 1;
-                // .'$Schema'.'|'.2.enum
-                res = json.isArray(pval);
-                if (res)
-                {
-                    long size_1 = json.arrayLength(pval);
-                    if (size_1 >= 1)
-                    {
-                        // unrolled prefix type check
-                        Object item_2 = json.arrayItem(pval, 0);
-                        res = json.isString(item_2);
-                        if (res)
-                        {
-                            for (int scan_1_idx = 1; scan_1_idx < size_1; scan_1_idx++)
-                            {
-                                Object item_3 = json.arrayItem(pval, scan_1_idx);
-                                res = json.isString(item_3);
-                                if (! res)
-                                {
-                                    Path scan_1_lpath = new Path(scan_1_idx, (path != null ? lpath_12 : null));
-                                    if (rep != null) rep.addEntry("unexpected array item type [.'$Schema'.'|'.2.enum.'@'.1]", ((path != null ? lpath_12 : null) != null ? scan_1_lpath : null));
-                                    break;
-                                }
-                            }
-                        }
-                        else
-                        {
-                            if (rep != null) rep.addEntry("unexpected array item type [.'$Schema'.'|'.2.enum.'@'.1]", (path != null ? lpath_12 : null));
-                        }
-                        // optional remaining items
-                        // other constraints
-                        if (res)
-                            res = rt.array_is_unique(pval, (path != null ? lpath_12 : null), rep);
-                    }
-                    else
-                    {
-                        if (rep != null) rep.addEntry("unexpected array size [.'$Schema'.'|'.2.enum]", (path != null ? lpath_12 : null));
-                        res = false;
-                    }
-                }
-                else
-                {
-                    if (rep != null) rep.addEntry("expecting an array [.'$Schema'.'|'.2.enum.@]", (path != null ? lpath_12 : null));
-                    res = false;
-                }
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.2.enum]", (path != null ? lpath_12 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.2.metadata
-                res = json_model_2(pval, (path != null ? lpath_12 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.2.metadata]", (path != null ? lpath_12 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.2.metadata]", (path != null ? lpath_12 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.2.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.2.nullable]", (path != null ? lpath_12 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.2.nullable]", (path != null ? lpath_12 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.2]", (path != null ? lpath_12 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "enum"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <enum> [.'$Schema'.'|'.2]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$Schema'.'|'.1
-    public boolean _jm_obj_11(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_13 = new Path(prop, path);
-            if (prop.compareTo("ref") == 0)
-            {
-                // handle must ref property
-                must_count += 1;
-                // .'$Schema'.'|'.1.ref
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Schema'.'|'.1.ref]", (path != null ? lpath_13 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.1.ref]", (path != null ? lpath_13 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.1.metadata
-                res = json_model_2(pval, (path != null ? lpath_13 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.1.metadata]", (path != null ? lpath_13 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.1.metadata]", (path != null ? lpath_13 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.1.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.1.nullable]", (path != null ? lpath_13 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.1.nullable]", (path != null ? lpath_13 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.1]", (path != null ? lpath_13 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "ref"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <ref> [.'$Schema'.'|'.1]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-
-    // object .'$Schema'.'|'.0
-    public boolean _jm_obj_12(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_14 = new Path(prop, path);
-            if (prop.compareTo("type") == 0)
-            {
-                // handle must type property
-                must_count += 1;
-                // .'$Schema'.'|'.0.type
-                res = json.isScalar(pval) && _jm_cst_1_set.contains(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("value not in enum [.'$Schema'.'|'.0.type.'|']", (path != null ? lpath_14 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Schema'.'|'.0.type]", (path != null ? lpath_14 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$Schema'.'|'.0.metadata
-                res = json_model_2(pval, (path != null ? lpath_14 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.0.metadata]", (path != null ? lpath_14 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.0.metadata]", (path != null ? lpath_14 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$Schema'.'|'.0.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.0.nullable]", (path != null ? lpath_14 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Schema'.'|'.0.nullable]", (path != null ? lpath_14 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Schema'.'|'.0]", (path != null ? lpath_14 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$Schema'.'|'.0]", path);
-                }
-            }
-            return false;
         }
         return true;
     }
@@ -1338,194 +535,234 @@ public class jtd extends ModelChecker
     // check $Schema (.'$Schema')
     public boolean json_model_14(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$Schema'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            if (json.objectHasProp(val, "type"))
+            // .'$Schema'.'|'
+            res = true;
+            long compats_1 = 511;
+            long must_0_1 = 0;
+            long must_1_1 = 0;
+            long must_2_0 = 0;
+            long must_3_0 = 0;
+            long must_4_0 = 0;
+            long must_5_0 = 0;
+            long must_6_0 = 0;
+            long must_7_0 = 0;
+            Iterator<String> prop_1_loop = json.objectIterator(val);
+            while (prop_1_loop.hasNext())
             {
-                // .'$Schema'.'|'.0
-                res = _jm_obj_12(val, path, rep);
-                if (! res)
+                String prop_1 = prop_1_loop.next();
+                Object pval_1 = json.objectValue(val, prop_1);
+                if (prop_1.compareTo("type") == 0)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.0]", path);
-                }
-            }
-            else
-            {
-                if (json.objectHasProp(val, "ref"))
-                {
-                    // .'$Schema'.'|'.1
-                    res = _jm_obj_11(val, path, rep);
+                    // .'$Schema'.'|'.*.type
+                    res = json.isScalar(pval_1) && _jm_cst_1_set.contains(pval_1);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.1]", path);
+                        if (rep != null) rep.addEntry("value not in enum [.'$Schema'.'|'.*.type.'|']", path);
+                    }
+                    compats_1 &= 0x1;
+                    must_0_1 += 1;
+                }
+                else if (prop_1.compareTo("metadata") == 0)
+                {
+                    // .'$Schema'.'|'.*.metadata
+                    res = json_model_2(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.*.metadata]", path);
                     }
                 }
-                else
+                else if (prop_1.compareTo("nullable") == 0)
                 {
-                    if (json.objectHasProp(val, "enum"))
+                    // .'$Schema'.'|'.*.nullable
+                    res = json.isBoolean(pval_1);
+                    if (! res)
                     {
-                        // .'$Schema'.'|'.2
-                        res = _jm_obj_10(val, path, rep);
-                        if (! res)
+                        if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.*.nullable]", path);
+                    }
+                }
+                else if (prop_1.compareTo("ref") == 0)
+                {
+                    // .'$Schema'.'|'.*.ref
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Schema'.'|'.*.ref]", path);
+                    }
+                    compats_1 &= 0x2;
+                    must_1_1 += 1;
+                }
+                else if (prop_1.compareTo("enum") == 0)
+                {
+                    // .'$Schema'.'|'.*.enum
+                    res = json.isArray(pval_1);
+                    if (res)
+                    {
+                        long size_1 = json.arrayLength(pval_1);
+                        if (size_1 >= 1)
                         {
-                            if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.2]", path);
+                            // unrolled prefix type check
+                            Object item_2 = json.arrayItem(pval_1, 0);
+                            res = json.isString(item_2);
+                            if (res)
+                            {
+                                for (int scan_1_idx = 1; scan_1_idx < size_1; scan_1_idx++)
+                                {
+                                    Object item_3 = json.arrayItem(pval_1, scan_1_idx);
+                                    res = json.isString(item_3);
+                                    if (! res)
+                                    {
+                                        Path scan_1_lpath = new Path(scan_1_idx, path);
+                                        if (rep != null) rep.addEntry("unexpected array item type [.'$Schema'.'|'.*.enum.'@'.1]", (path != null ? scan_1_lpath : null));
+                                        break;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                if (rep != null) rep.addEntry("unexpected array item type [.'$Schema'.'|'.*.enum.'@'.1]", path);
+                            }
+                            // optional remaining items
+                            // other constraints
+                            if (res)
+                                res = rt.array_is_unique(pval_1, path, rep);
+                        }
+                        else
+                        {
+                            if (rep != null) rep.addEntry("unexpected array size [.'$Schema'.'|'.*.enum]", path);
+                            res = false;
                         }
                     }
                     else
                     {
-                        if (json.objectHasProp(val, "elements"))
-                        {
-                            // .'$Schema'.'|'.3
-                            res = _jm_obj_9(val, path, rep);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.3]", path);
-                            }
-                        }
-                        else
-                        {
-                            if (json.objectHasProp(val, "properties"))
-                            {
-                                // .'$Schema'.'|'.4
-                                res = _jm_obj_8(val, path, rep);
-                                if (! res)
-                                {
-                                    if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.4]", path);
-                                }
-                            }
-                            else
-                                res = false;
-                            if (! res)
-                            {
-                                if (json.objectHasProp(val, "optionalProperties"))
-                                {
-                                    // .'$Schema'.'|'.5
-                                    res = _jm_obj_7(val, path, rep);
-                                    if (! res)
-                                    {
-                                        if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.5]", path);
-                                    }
-                                }
-                                else
-                                    res = false;
-                                if (! res)
-                                {
-                                    if (json.objectHasProp(val, "values"))
-                                    {
-                                        // .'$Schema'.'|'.6
-                                        res = _jm_obj_6(val, path, rep);
-                                        if (! res)
-                                        {
-                                            if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.6]", path);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        if (json.objectHasProp(val, "discriminator"))
-                                        {
-                                            // .'$Schema'.'|'.7
-                                            res = _jm_obj_4(val, path, rep);
-                                            if (! res)
-                                            {
-                                                if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.7]", path);
-                                            }
-                                        }
-                                        else
-                                        {
-                                            // .'$Schema'.'|'.8
-                                            res = _jm_obj_3(val, path, rep);
-                                            if (! res)
-                                            {
-                                                if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.8]", path);
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        if (rep != null) rep.addEntry("expecting an array [.'$Schema'.'|'.*.enum.@]", path);
+                        res = false;
                     }
+                    compats_1 &= 0x4;
+                    must_2_0 += 1;
                 }
+                else if (prop_1.compareTo("elements") == 0)
+                {
+                    // .'$Schema'.'|'.*.elements
+                    res = json_model_14(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path);
+                    }
+                    compats_1 &= 0x8;
+                    must_3_0 += 1;
+                }
+                else if (prop_1.compareTo("properties") == 0)
+                {
+                    // .'$Schema'.'|'.*.properties
+                    res = json_model_4(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path);
+                    }
+                    compats_1 &= 0x30;
+                    must_4_0 += 1;
+                }
+                else if (prop_1.compareTo("optionalProperties") == 0)
+                {
+                    // .'$Schema'.'|'.*.optionalProperties
+                    res = json_model_4(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path);
+                    }
+                    compats_1 &= 0x30;
+                    must_5_0 += 1;
+                }
+                else if (prop_1.compareTo("additionalProperties") == 0)
+                {
+                    // .'$Schema'.'|'.*.additionalProperties
+                    res = json.isBoolean(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.*.additionalProperties]", path);
+                    }
+                    compats_1 &= 0x30;
+                }
+                else if (prop_1.compareTo("values") == 0)
+                {
+                    // .'$Schema'.'|'.*.values
+                    res = json_model_14(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.values]", path);
+                    }
+                    compats_1 &= 0x40;
+                    must_6_0 += 1;
+                }
+                else if (prop_1.compareTo("discriminator") == 0)
+                {
+                    // .'$Schema'.'|'.*.discriminator
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path);
+                    }
+                    compats_1 &= 0x80;
+                    must_7_0 += 1;
+                }
+                else if (prop_1.compareTo("mapping") == 0)
+                {
+                    // .'$Schema'.'|'.*.mapping
+                    res = _jm_obj_1(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.*.mapping]", path);
+                    }
+                    compats_1 &= 0x80;
+                    must_7_0 += 1;
+                }
+                else
+                {
+                    // closed
+                    res = false;
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Schema'.'|']", path);
+                }
+                if (compats_1 == 0x0)
+                {
+                    res = false;
+                    if (rep != null) rep.addEntry("no option left  [.'$Schema'.'|']", path);
+                }
+                if (! res)
+                    break;
             }
             if (res)
             {
-                if (rep != null) rep.clearEntries();
+                // must checks
+                res = (compats_1 & 0x100) != 0 || (compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1 || (compats_1 & 0x4) != 0 && must_2_0 == 1 || (compats_1 & 0x8) != 0 && must_3_0 == 1 || (compats_1 & 0x10) != 0 && must_4_0 == 1 || (compats_1 & 0x20) != 0 && must_5_0 == 1 || (compats_1 & 0x40) != 0 && must_6_0 == 1 || (compats_1 & 0x80) != 0 && must_7_0 == 2;
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$Schema'.'|']", path);
+                }
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$Schema'.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'$Schema'.'|']", path);
             }
         }
         else
         {
+            res = false;
             if (rep != null) rep.addEntry("unexpected type [.'$Schema'.'|']", path);
         }
         return res;
     }
 
-    // object .'$RootSchema'.'|'.8
-    public boolean _jm_obj_13(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_15 = new Path(prop, path);
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.8.definitions
-                res = json_model_4(pval, (path != null ? lpath_15 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.8.definitions]", (path != null ? lpath_15 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.8.definitions]", (path != null ? lpath_15 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.8.metadata
-                res = json_model_2(pval, (path != null ? lpath_15 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.8.metadata]", (path != null ? lpath_15 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.8.metadata]", (path != null ? lpath_15 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.8.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.8.nullable]", (path != null ? lpath_15 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.8.nullable]", (path != null ? lpath_15 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.8]", (path != null ? lpath_15 : null));
-            return false;
-        }
-        return true;
-    }
 
-    // object .'$RootSchema'.'|'.7.mapping
-    public boolean _jm_obj_15(Object val, Path path, Report rep)
+    // object .'$RootSchema'.'|'.*.mapping
+    public boolean _jm_obj_2(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
-            if (rep != null) rep.addEntry("not an object [.'$RootSchema'.'|'.7.mapping]", path);
+            if (rep != null) rep.addEntry("not an object [.'$RootSchema'.'|'.*.mapping]", path);
             return false;
         }
         boolean res;
@@ -1534,783 +771,15 @@ public class jtd extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_17 = new Path(prop, path);
+            Path lpath_4 = new Path(prop, path);
             // handle other props
-            // .'$RootSchema'.'|'.7.mapping.''
-            res = json_model_10(pval, (path != null ? lpath_17 : null), rep);
+            // .'$RootSchema'.'|'.*.mapping.''
+            res = json_model_10(pval, (path != null ? lpath_4 : null), rep);
             if (! res)
             {
-                if (rep != null) rep.addEntry("unexpected value for model \"$Properties\" [.'$RootSchema'.'|'.7.mapping.'']", (path != null ? lpath_17 : null));
+                if (rep != null) rep.addEntry("unexpected value for model \"$Properties\" [.'$RootSchema'.'|'.*.mapping.'']", (path != null ? lpath_4 : null));
                 return false;
             }
-        }
-        return true;
-    }
-
-    // object .'$RootSchema'.'|'.7
-    public boolean _jm_obj_14(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_16 = new Path(prop, path);
-            if (prop.compareTo("discriminator") == 0)
-            {
-                // handle must discriminator property
-                must_count += 1;
-                // .'$RootSchema'.'|'.7.discriminator
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$RootSchema'.'|'.7.discriminator]", (path != null ? lpath_16 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.7.discriminator]", (path != null ? lpath_16 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("mapping") == 0)
-            {
-                // handle must mapping property
-                must_count += 1;
-                // .'$RootSchema'.'|'.7.mapping
-                res = _jm_obj_15(pval, (path != null ? lpath_16 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.7.mapping]", (path != null ? lpath_16 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.7.mapping]", (path != null ? lpath_16 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.7.definitions
-                res = json_model_4(pval, (path != null ? lpath_16 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.7.definitions]", (path != null ? lpath_16 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.7.definitions]", (path != null ? lpath_16 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.7.metadata
-                res = json_model_2(pval, (path != null ? lpath_16 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.7.metadata]", (path != null ? lpath_16 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.7.metadata]", (path != null ? lpath_16 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.7.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.7.nullable]", (path != null ? lpath_16 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.7.nullable]", (path != null ? lpath_16 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.7]", (path != null ? lpath_16 : null));
-            return false;
-        }
-        if (must_count != 2)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "discriminator"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <discriminator> [.'$RootSchema'.'|'.7]", path);
-                }
-                if (! json.objectHasProp(val, "mapping"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <mapping> [.'$RootSchema'.'|'.7]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$RootSchema'.'|'.6
-    public boolean _jm_obj_16(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_18 = new Path(prop, path);
-            if (prop.compareTo("values") == 0)
-            {
-                // handle must values property
-                must_count += 1;
-                // .'$RootSchema'.'|'.6.values
-                res = json_model_14(pval, (path != null ? lpath_18 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.6.values]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.6.values]", (path != null ? lpath_18 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.6.definitions
-                res = json_model_4(pval, (path != null ? lpath_18 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.6.definitions]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.6.definitions]", (path != null ? lpath_18 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.6.metadata
-                res = json_model_2(pval, (path != null ? lpath_18 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.6.metadata]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.6.metadata]", (path != null ? lpath_18 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.6.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.6.nullable]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.6.nullable]", (path != null ? lpath_18 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.6]", (path != null ? lpath_18 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "values"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <values> [.'$RootSchema'.'|'.6]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$RootSchema'.'|'.5
-    public boolean _jm_obj_17(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_19 = new Path(prop, path);
-            if (prop.compareTo("optionalProperties") == 0)
-            {
-                // handle must optionalProperties property
-                must_count += 1;
-                // .'$RootSchema'.'|'.5.optionalProperties
-                res = json_model_4(pval, (path != null ? lpath_19 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.5.optionalProperties]", (path != null ? lpath_19 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.5.optionalProperties]", (path != null ? lpath_19 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.5.definitions
-                res = json_model_4(pval, (path != null ? lpath_19 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.5.definitions]", (path != null ? lpath_19 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.5.definitions]", (path != null ? lpath_19 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.5.metadata
-                res = json_model_2(pval, (path != null ? lpath_19 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.5.metadata]", (path != null ? lpath_19 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.5.metadata]", (path != null ? lpath_19 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.5.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.5.nullable]", (path != null ? lpath_19 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.5.nullable]", (path != null ? lpath_19 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("properties") == 0)
-            {
-                // handle may properties property
-                // .'$RootSchema'.'|'.5.properties
-                res = json_model_4(pval, (path != null ? lpath_19 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.5.properties]", (path != null ? lpath_19 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.5.properties]", (path != null ? lpath_19 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("additionalProperties") == 0)
-            {
-                // handle may additionalProperties property
-                // .'$RootSchema'.'|'.5.additionalProperties
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.5.additionalProperties]", (path != null ? lpath_19 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.5.additionalProperties]", (path != null ? lpath_19 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.5]", (path != null ? lpath_19 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "optionalProperties"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <optionalProperties> [.'$RootSchema'.'|'.5]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$RootSchema'.'|'.4
-    public boolean _jm_obj_18(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_20 = new Path(prop, path);
-            if (prop.compareTo("properties") == 0)
-            {
-                // handle must properties property
-                must_count += 1;
-                // .'$RootSchema'.'|'.4.properties
-                res = json_model_4(pval, (path != null ? lpath_20 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.4.properties]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.4.properties]", (path != null ? lpath_20 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.4.definitions
-                res = json_model_4(pval, (path != null ? lpath_20 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.4.definitions]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.4.definitions]", (path != null ? lpath_20 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.4.metadata
-                res = json_model_2(pval, (path != null ? lpath_20 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.4.metadata]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.4.metadata]", (path != null ? lpath_20 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.4.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.4.nullable]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.4.nullable]", (path != null ? lpath_20 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("optionalProperties") == 0)
-            {
-                // handle may optionalProperties property
-                // .'$RootSchema'.'|'.4.optionalProperties
-                res = json_model_4(pval, (path != null ? lpath_20 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.4.optionalProperties]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.4.optionalProperties]", (path != null ? lpath_20 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("additionalProperties") == 0)
-            {
-                // handle may additionalProperties property
-                // .'$RootSchema'.'|'.4.additionalProperties
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.4.additionalProperties]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.4.additionalProperties]", (path != null ? lpath_20 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.4]", (path != null ? lpath_20 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "properties"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <properties> [.'$RootSchema'.'|'.4]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$RootSchema'.'|'.3
-    public boolean _jm_obj_19(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_21 = new Path(prop, path);
-            if (prop.compareTo("elements") == 0)
-            {
-                // handle must elements property
-                must_count += 1;
-                // .'$RootSchema'.'|'.3.elements
-                res = json_model_14(pval, (path != null ? lpath_21 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.3.elements]", (path != null ? lpath_21 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.3.elements]", (path != null ? lpath_21 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.3.definitions
-                res = json_model_4(pval, (path != null ? lpath_21 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.3.definitions]", (path != null ? lpath_21 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.3.definitions]", (path != null ? lpath_21 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.3.metadata
-                res = json_model_2(pval, (path != null ? lpath_21 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.3.metadata]", (path != null ? lpath_21 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.3.metadata]", (path != null ? lpath_21 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.3.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.3.nullable]", (path != null ? lpath_21 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.3.nullable]", (path != null ? lpath_21 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.3]", (path != null ? lpath_21 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "elements"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <elements> [.'$RootSchema'.'|'.3]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$RootSchema'.'|'.2
-    public boolean _jm_obj_20(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_22 = new Path(prop, path);
-            if (prop.compareTo("enum") == 0)
-            {
-                // handle must enum property
-                must_count += 1;
-                // .'$RootSchema'.'|'.2.enum
-                res = json.isArray(pval);
-                if (res)
-                {
-                    long size_2 = json.arrayLength(pval);
-                    if (size_2 >= 1)
-                    {
-                        // unrolled prefix type check
-                        Object item_4 = json.arrayItem(pval, 0);
-                        res = json.isString(item_4);
-                        if (res)
-                        {
-                            for (int scan_2_idx = 1; scan_2_idx < size_2; scan_2_idx++)
-                            {
-                                Object item_5 = json.arrayItem(pval, scan_2_idx);
-                                res = json.isString(item_5);
-                                if (! res)
-                                {
-                                    Path scan_2_lpath = new Path(scan_2_idx, (path != null ? lpath_22 : null));
-                                    if (rep != null) rep.addEntry("unexpected array item type [.'$RootSchema'.'|'.2.enum.'@'.1]", ((path != null ? lpath_22 : null) != null ? scan_2_lpath : null));
-                                    break;
-                                }
-                            }
-                        }
-                        else
-                        {
-                            if (rep != null) rep.addEntry("unexpected array item type [.'$RootSchema'.'|'.2.enum.'@'.1]", (path != null ? lpath_22 : null));
-                        }
-                        // optional remaining items
-                        // other constraints
-                        if (res)
-                            res = rt.array_is_unique(pval, (path != null ? lpath_22 : null), rep);
-                    }
-                    else
-                    {
-                        if (rep != null) rep.addEntry("unexpected array size [.'$RootSchema'.'|'.2.enum]", (path != null ? lpath_22 : null));
-                        res = false;
-                    }
-                }
-                else
-                {
-                    if (rep != null) rep.addEntry("expecting an array [.'$RootSchema'.'|'.2.enum.@]", (path != null ? lpath_22 : null));
-                    res = false;
-                }
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.2.enum]", (path != null ? lpath_22 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.2.definitions
-                res = json_model_4(pval, (path != null ? lpath_22 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.2.definitions]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.2.definitions]", (path != null ? lpath_22 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.2.metadata
-                res = json_model_2(pval, (path != null ? lpath_22 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.2.metadata]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.2.metadata]", (path != null ? lpath_22 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.2.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.2.nullable]", (path != null ? lpath_22 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.2.nullable]", (path != null ? lpath_22 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.2]", (path != null ? lpath_22 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "enum"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <enum> [.'$RootSchema'.'|'.2]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$RootSchema'.'|'.1
-    public boolean _jm_obj_21(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_23 = new Path(prop, path);
-            if (prop.compareTo("ref") == 0)
-            {
-                // handle must ref property
-                must_count += 1;
-                // .'$RootSchema'.'|'.1.ref
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$RootSchema'.'|'.1.ref]", (path != null ? lpath_23 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.1.ref]", (path != null ? lpath_23 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.1.definitions
-                res = json_model_4(pval, (path != null ? lpath_23 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.1.definitions]", (path != null ? lpath_23 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.1.definitions]", (path != null ? lpath_23 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.1.metadata
-                res = json_model_2(pval, (path != null ? lpath_23 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.1.metadata]", (path != null ? lpath_23 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.1.metadata]", (path != null ? lpath_23 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.1.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.1.nullable]", (path != null ? lpath_23 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.1.nullable]", (path != null ? lpath_23 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.1]", (path != null ? lpath_23 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "ref"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <ref> [.'$RootSchema'.'|'.1]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-
-    // object .'$RootSchema'.'|'.0
-    public boolean _jm_obj_22(Object val, Path path, Report rep)
-    {
-        // value known to be an object
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_24 = new Path(prop, path);
-            if (prop.compareTo("type") == 0)
-            {
-                // handle must type property
-                must_count += 1;
-                // .'$RootSchema'.'|'.0.type
-                res = json.isScalar(pval) && _jm_cst_2_set.contains(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("value not in enum [.'$RootSchema'.'|'.0.type.'|']", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$RootSchema'.'|'.0.type]", (path != null ? lpath_24 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("definitions") == 0)
-            {
-                // handle may definitions property
-                // .'$RootSchema'.'|'.0.definitions
-                res = json_model_4(pval, (path != null ? lpath_24 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.0.definitions]", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.0.definitions]", (path != null ? lpath_24 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("metadata") == 0)
-            {
-                // handle may metadata property
-                // .'$RootSchema'.'|'.0.metadata
-                res = json_model_2(pval, (path != null ? lpath_24 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.0.metadata]", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.0.metadata]", (path != null ? lpath_24 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("nullable") == 0)
-            {
-                // handle may nullable property
-                // .'$RootSchema'.'|'.0.nullable
-                res = json.isBoolean(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.0.nullable]", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$RootSchema'.'|'.0.nullable]", (path != null ? lpath_24 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$RootSchema'.'|'.0]", (path != null ? lpath_24 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "type"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <type> [.'$RootSchema'.'|'.0]", path);
-                }
-            }
-            return false;
         }
         return true;
     }
@@ -2318,127 +787,231 @@ public class jtd extends ModelChecker
     // check $RootSchema (.'$RootSchema')
     public boolean json_model_15(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$RootSchema'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            if (json.objectHasProp(val, "type"))
+            // .'$RootSchema'.'|'
+            res = true;
+            long compats_2 = 511;
+            long must_0_2 = 0;
+            long must_1_2 = 0;
+            long must_2_1 = 0;
+            long must_3_1 = 0;
+            long must_4_1 = 0;
+            long must_5_1 = 0;
+            long must_6_1 = 0;
+            long must_7_1 = 0;
+            Iterator<String> prop_2_loop = json.objectIterator(val);
+            while (prop_2_loop.hasNext())
             {
-                // .'$RootSchema'.'|'.0
-                res = _jm_obj_22(val, path, rep);
-                if (! res)
+                String prop_2 = prop_2_loop.next();
+                Object pval_2 = json.objectValue(val, prop_2);
+                if (prop_2.compareTo("type") == 0)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.0]", path);
-                }
-            }
-            else
-            {
-                if (json.objectHasProp(val, "ref"))
-                {
-                    // .'$RootSchema'.'|'.1
-                    res = _jm_obj_21(val, path, rep);
+                    // .'$RootSchema'.'|'.*.type
+                    res = json.isScalar(pval_2) && _jm_cst_2_set.contains(pval_2);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.1]", path);
+                        if (rep != null) rep.addEntry("value not in enum [.'$RootSchema'.'|'.*.type.'|']", path);
+                    }
+                    compats_2 &= 0x1;
+                    must_0_2 += 1;
+                }
+                else if (prop_2.compareTo("definitions") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.definitions
+                    res = json_model_4(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path);
                     }
                 }
-                else
+                else if (prop_2.compareTo("metadata") == 0)
                 {
-                    if (json.objectHasProp(val, "enum"))
+                    // .'$RootSchema'.'|'.*.metadata
+                    res = json_model_2(pval_2, path, rep);
+                    if (! res)
                     {
-                        // .'$RootSchema'.'|'.2
-                        res = _jm_obj_20(val, path, rep);
-                        if (! res)
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.*.metadata]", path);
+                    }
+                }
+                else if (prop_2.compareTo("nullable") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.nullable
+                    res = json.isBoolean(pval_2);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.*.nullable]", path);
+                    }
+                }
+                else if (prop_2.compareTo("ref") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.ref
+                    res = json.isString(pval_2);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$RootSchema'.'|'.*.ref]", path);
+                    }
+                    compats_2 &= 0x2;
+                    must_1_2 += 1;
+                }
+                else if (prop_2.compareTo("enum") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.enum
+                    res = json.isArray(pval_2);
+                    if (res)
+                    {
+                        long size_2 = json.arrayLength(pval_2);
+                        if (size_2 >= 1)
                         {
-                            if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.2]", path);
+                            // unrolled prefix type check
+                            Object item_4 = json.arrayItem(pval_2, 0);
+                            res = json.isString(item_4);
+                            if (res)
+                            {
+                                for (int scan_2_idx = 1; scan_2_idx < size_2; scan_2_idx++)
+                                {
+                                    Object item_5 = json.arrayItem(pval_2, scan_2_idx);
+                                    res = json.isString(item_5);
+                                    if (! res)
+                                    {
+                                        Path scan_2_lpath = new Path(scan_2_idx, path);
+                                        if (rep != null) rep.addEntry("unexpected array item type [.'$RootSchema'.'|'.*.enum.'@'.1]", (path != null ? scan_2_lpath : null));
+                                        break;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                if (rep != null) rep.addEntry("unexpected array item type [.'$RootSchema'.'|'.*.enum.'@'.1]", path);
+                            }
+                            // optional remaining items
+                            // other constraints
+                            if (res)
+                                res = rt.array_is_unique(pval_2, path, rep);
+                        }
+                        else
+                        {
+                            if (rep != null) rep.addEntry("unexpected array size [.'$RootSchema'.'|'.*.enum]", path);
+                            res = false;
                         }
                     }
                     else
                     {
-                        if (json.objectHasProp(val, "elements"))
-                        {
-                            // .'$RootSchema'.'|'.3
-                            res = _jm_obj_19(val, path, rep);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.3]", path);
-                            }
-                        }
-                        else
-                        {
-                            if (json.objectHasProp(val, "properties"))
-                            {
-                                // .'$RootSchema'.'|'.4
-                                res = _jm_obj_18(val, path, rep);
-                                if (! res)
-                                {
-                                    if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.4]", path);
-                                }
-                            }
-                            else
-                                res = false;
-                            if (! res)
-                            {
-                                if (json.objectHasProp(val, "optionalProperties"))
-                                {
-                                    // .'$RootSchema'.'|'.5
-                                    res = _jm_obj_17(val, path, rep);
-                                    if (! res)
-                                    {
-                                        if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.5]", path);
-                                    }
-                                }
-                                else
-                                    res = false;
-                                if (! res)
-                                {
-                                    if (json.objectHasProp(val, "values"))
-                                    {
-                                        // .'$RootSchema'.'|'.6
-                                        res = _jm_obj_16(val, path, rep);
-                                        if (! res)
-                                        {
-                                            if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.6]", path);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        if (json.objectHasProp(val, "discriminator"))
-                                        {
-                                            // .'$RootSchema'.'|'.7
-                                            res = _jm_obj_14(val, path, rep);
-                                            if (! res)
-                                            {
-                                                if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.7]", path);
-                                            }
-                                        }
-                                        else
-                                        {
-                                            // .'$RootSchema'.'|'.8
-                                            res = _jm_obj_13(val, path, rep);
-                                            if (! res)
-                                            {
-                                                if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.8]", path);
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        if (rep != null) rep.addEntry("expecting an array [.'$RootSchema'.'|'.*.enum.@]", path);
+                        res = false;
                     }
+                    compats_2 &= 0x4;
+                    must_2_1 += 1;
                 }
+                else if (prop_2.compareTo("elements") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.elements
+                    res = json_model_14(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path);
+                    }
+                    compats_2 &= 0x8;
+                    must_3_1 += 1;
+                }
+                else if (prop_2.compareTo("properties") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.properties
+                    res = json_model_4(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path);
+                    }
+                    compats_2 &= 0x30;
+                    must_4_1 += 1;
+                }
+                else if (prop_2.compareTo("optionalProperties") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.optionalProperties
+                    res = json_model_4(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path);
+                    }
+                    compats_2 &= 0x30;
+                    must_5_1 += 1;
+                }
+                else if (prop_2.compareTo("additionalProperties") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.additionalProperties
+                    res = json.isBoolean(pval_2);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.*.additionalProperties]", path);
+                    }
+                    compats_2 &= 0x30;
+                }
+                else if (prop_2.compareTo("values") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.values
+                    res = json_model_14(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.values]", path);
+                    }
+                    compats_2 &= 0x40;
+                    must_6_1 += 1;
+                }
+                else if (prop_2.compareTo("discriminator") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.discriminator
+                    res = json.isString(pval_2);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path);
+                    }
+                    compats_2 &= 0x80;
+                    must_7_1 += 1;
+                }
+                else if (prop_2.compareTo("mapping") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.mapping
+                    res = _jm_obj_2(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected element [.'$RootSchema'.'|'.*.mapping]", path);
+                    }
+                    compats_2 &= 0x80;
+                    must_7_1 += 1;
+                }
+                else
+                {
+                    // closed
+                    res = false;
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$RootSchema'.'|']", path);
+                }
+                if (compats_2 == 0x0)
+                {
+                    res = false;
+                    if (rep != null) rep.addEntry("no option left  [.'$RootSchema'.'|']", path);
+                }
+                if (! res)
+                    break;
             }
             if (res)
             {
-                if (rep != null) rep.clearEntries();
+                // must checks
+                res = (compats_2 & 0x100) != 0 || (compats_2 & 0x1) != 0 && must_0_2 == 1 || (compats_2 & 0x2) != 0 && must_1_2 == 1 || (compats_2 & 0x4) != 0 && must_2_1 == 1 || (compats_2 & 0x8) != 0 && must_3_1 == 1 || (compats_2 & 0x10) != 0 && must_4_1 == 1 || (compats_2 & 0x20) != 0 && must_5_1 == 1 || (compats_2 & 0x40) != 0 && must_6_1 == 1 || (compats_2 & 0x80) != 0 && must_7_1 == 2;
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$RootSchema'.'|']", path);
+                }
             }
             else
             {
-                if (rep != null) rep.addEntry("no model matched [.'$RootSchema'.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'$RootSchema'.'|']", path);
             }
         }
         else
         {
+            res = false;
             if (rep != null) rep.addEntry("unexpected type [.'$RootSchema'.'|']", path);
         }
         return res;

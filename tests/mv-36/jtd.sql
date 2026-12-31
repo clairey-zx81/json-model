@@ -235,104 +235,50 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .'$Properties'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_0(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'optionalProperties' THEN
-      -- handle must optionalProperties property
-      must_count := must_count + 1;
-      -- .'$Properties'.'|'.1.optionalProperties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'properties' THEN
-      -- handle may properties property
-      -- .'$Properties'.'|'.1.properties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'additionalProperties' THEN
-      -- handle may additionalProperties property
-      -- .'$Properties'.'|'.1.additionalProperties
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Properties'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'properties' THEN
-      -- handle must properties property
-      must_count := must_count + 1;
-      -- .'$Properties'.'|'.0.properties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'optionalProperties' THEN
-      -- handle may optionalProperties property
-      -- .'$Properties'.'|'.0.optionalProperties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'additionalProperties' THEN
-      -- handle may additionalProperties property
-      -- .'$Properties'.'|'.0.additionalProperties
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
 -- check $Properties (.'$Properties')
 CREATE OR REPLACE FUNCTION json_model_10(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  must_0_0 INT;
+  must_1_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
 BEGIN
   -- .'$Properties'
-  -- .'$Properties'.'|'.0
-  -- .'$Properties'.'|'.1
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_1(val, NULL, NULL) OR _jm_obj_0(val, NULL, NULL));
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'$Properties'.'|'
+    res := TRUE;
+    must_0_0 := 0;
+    must_1_0 := 0;
+    FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_0 = 'properties' THEN
+        -- .'$Properties'.'|'.*.properties
+        res := json_model_4(pval_0, NULL, NULL);
+        must_0_0 := must_0_0 + 1;
+      ELSEIF prop_0 = 'optionalProperties' THEN
+        -- .'$Properties'.'|'.*.optionalProperties
+        res := json_model_4(pval_0, NULL, NULL);
+        must_1_0 := must_1_0 + 1;
+      ELSEIF prop_0 = 'additionalProperties' THEN
+        -- .'$Properties'.'|'.*.additionalProperties
+        res := JSONB_TYPEOF(pval_0) = 'boolean';
+      ELSE
+        -- closed
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := must_0_0 = 1 OR must_1_0 = 1;
+    END IF;
+  ELSE
+    res := FALSE;
+  END IF;
+  RETURN res;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -368,7 +314,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Discriminator'.mapping
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_0(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -418,7 +364,7 @@ BEGIN
       -- handle must mapping property
       must_count := must_count + 1;
       -- .'$Discriminator'.mapping
-      res := _jm_obj_2(pval, NULL, NULL);
+      res := _jm_obj_0(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -439,436 +385,6 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .'$Schema'.'|'.8
-CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.8.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.8.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.7.mapping
-CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$Schema'.'|'.7.mapping.''
-    res := json_model_10(pval, NULL, NULL);
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.7
-CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'discriminator' THEN
-      -- handle must discriminator property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.7.discriminator
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'mapping' THEN
-      -- handle must mapping property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.7.mapping
-      res := _jm_obj_5(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.7.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.7.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.6
-CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'values' THEN
-      -- handle must values property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.6.values
-      res := json_model_14(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.6.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.6.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.5
-CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'optionalProperties' THEN
-      -- handle must optionalProperties property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.5.optionalProperties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.5.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.5.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'properties' THEN
-      -- handle may properties property
-      -- .'$Schema'.'|'.5.properties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'additionalProperties' THEN
-      -- handle may additionalProperties property
-      -- .'$Schema'.'|'.5.additionalProperties
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.4
-CREATE OR REPLACE FUNCTION _jm_obj_8(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'properties' THEN
-      -- handle must properties property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.4.properties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.4.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.4.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'optionalProperties' THEN
-      -- handle may optionalProperties property
-      -- .'$Schema'.'|'.4.optionalProperties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'additionalProperties' THEN
-      -- handle may additionalProperties property
-      -- .'$Schema'.'|'.4.additionalProperties
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_9(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'elements' THEN
-      -- handle must elements property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.3.elements
-      res := json_model_14(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.3.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.3.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_10(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-  arr_1_idx INT8;
-  arr_1_item JSONB;
-  ival_1 INT;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'enum' THEN
-      -- handle must enum property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.2.enum
-      -- .'$Schema'.'|'.2.enum.'@'
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_1_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_1_item := pval -> arr_1_idx;
-          -- .'$Schema'.'|'.2.enum.'@'.0
-          res := JSONB_TYPEOF(arr_1_item) = 'string';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
-      IF res THEN
-        ival_1 := JSONB_ARRAY_LENGTH(pval);
-        res := jm_array_is_unique(pval, NULL, NULL) AND ival_1 >= 1;
-      END IF;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.2.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.2.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$Schema'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_11(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'ref' THEN
-      -- handle must ref property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.1.ref
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.1.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.1.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
 CREATE OR REPLACE FUNCTION _jm_cst_1(value JSONB)
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
@@ -878,112 +394,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- object .'$Schema'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_12(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'type' THEN
-      -- handle must type property
-      must_count := must_count + 1;
-      -- .'$Schema'.'|'.0.type
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$Schema'.'|'.0.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$Schema'.'|'.0.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check $Schema (.'$Schema')
-CREATE OR REPLACE FUNCTION json_model_14(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$Schema'
-  -- .'$Schema'.'|'.0
-  -- .'$Schema'.'|'.1
-  -- .'$Schema'.'|'.2
-  -- .'$Schema'.'|'.3
-  -- .'$Schema'.'|'.4
-  -- .'$Schema'.'|'.5
-  -- .'$Schema'.'|'.6
-  -- .'$Schema'.'|'.7
-  -- .'$Schema'.'|'.8
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_12(val, NULL, NULL) OR _jm_obj_11(val, NULL, NULL) OR _jm_obj_10(val, NULL, NULL) OR _jm_obj_9(val, NULL, NULL) OR _jm_obj_8(val, NULL, NULL) OR _jm_obj_7(val, NULL, NULL) OR _jm_obj_6(val, NULL, NULL) OR _jm_obj_4(val, NULL, NULL) OR _jm_obj_3(val, NULL, NULL));
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.8
-CREATE OR REPLACE FUNCTION _jm_obj_13(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.8.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.8.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.8.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.7.mapping
-CREATE OR REPLACE FUNCTION _jm_obj_15(val JSONB, path TEXT[], rep jm_report_entry[])
+-- object .'$Schema'.'|'.*.mapping
+CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -995,7 +407,7 @@ BEGIN
   END IF;
   FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
     -- handle other props
-    -- .'$RootSchema'.'|'.7.mapping.''
+    -- .'$Schema'.'|'.*.mapping.''
     res := json_model_10(pval, NULL, NULL);
     IF NOT res THEN
       RETURN FALSE;
@@ -1005,433 +417,129 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .'$RootSchema'.'|'.7
-CREATE OR REPLACE FUNCTION _jm_obj_14(val JSONB, path TEXT[], rep jm_report_entry[])
+-- check $Schema (.'$Schema')
+CREATE OR REPLACE FUNCTION json_model_14(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
+  compats_1 INT;
+  must_0_1 INT;
+  must_1_1 INT;
+  must_2_0 INT;
+  must_3_0 INT;
+  must_4_0 INT;
+  must_5_0 INT;
+  must_6_0 INT;
+  must_7_0 INT;
+  prop_1 TEXT;
+  pval_1 JSONB;
+  arr_1_idx INT8;
+  arr_1_item JSONB;
+  ival_1 INT;
 BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'discriminator' THEN
-      -- handle must discriminator property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.7.discriminator
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
+  -- .'$Schema'
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'$Schema'.'|'
+    res := TRUE;
+    compats_1 := 511;
+    must_0_1 := 0;
+    must_1_1 := 0;
+    must_2_0 := 0;
+    must_3_0 := 0;
+    must_4_0 := 0;
+    must_5_0 := 0;
+    must_6_0 := 0;
+    must_7_0 := 0;
+    FOR prop_1, pval_1 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_1 = 'type' THEN
+        -- .'$Schema'.'|'.*.type
+        res := JSONB_TYPEOF(pval_1) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval_1);
+        compats_1 := compats_1 & 0x1;
+        must_0_1 := must_0_1 + 1;
+      ELSEIF prop_1 = 'metadata' THEN
+        -- .'$Schema'.'|'.*.metadata
+        res := json_model_2(pval_1, NULL, NULL);
+      ELSEIF prop_1 = 'nullable' THEN
+        -- .'$Schema'.'|'.*.nullable
+        res := JSONB_TYPEOF(pval_1) = 'boolean';
+      ELSEIF prop_1 = 'ref' THEN
+        -- .'$Schema'.'|'.*.ref
+        res := JSONB_TYPEOF(pval_1) = 'string';
+        compats_1 := compats_1 & 0x2;
+        must_1_1 := must_1_1 + 1;
+      ELSEIF prop_1 = 'enum' THEN
+        -- .'$Schema'.'|'.*.enum
+        -- .'$Schema'.'|'.*.enum.'@'
+        res := JSONB_TYPEOF(pval_1) = 'array';
+        IF res THEN
+          FOR arr_1_idx IN 0 .. JSONB_ARRAY_LENGTH(pval_1) - 1 LOOP
+            arr_1_item := pval_1 -> arr_1_idx;
+            -- .'$Schema'.'|'.*.enum.'@'.0
+            res := JSONB_TYPEOF(arr_1_item) = 'string';
+            IF NOT res THEN
+              EXIT;
+            END IF;
+          END LOOP;
+        END IF;
+        IF res THEN
+          ival_1 := JSONB_ARRAY_LENGTH(pval_1);
+          res := jm_array_is_unique(pval_1, NULL, NULL) AND ival_1 >= 1;
+        END IF;
+        compats_1 := compats_1 & 0x4;
+        must_2_0 := must_2_0 + 1;
+      ELSEIF prop_1 = 'elements' THEN
+        -- .'$Schema'.'|'.*.elements
+        res := json_model_14(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x8;
+        must_3_0 := must_3_0 + 1;
+      ELSEIF prop_1 = 'properties' THEN
+        -- .'$Schema'.'|'.*.properties
+        res := json_model_4(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x30;
+        must_4_0 := must_4_0 + 1;
+      ELSEIF prop_1 = 'optionalProperties' THEN
+        -- .'$Schema'.'|'.*.optionalProperties
+        res := json_model_4(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x30;
+        must_5_0 := must_5_0 + 1;
+      ELSEIF prop_1 = 'additionalProperties' THEN
+        -- .'$Schema'.'|'.*.additionalProperties
+        res := JSONB_TYPEOF(pval_1) = 'boolean';
+        compats_1 := compats_1 & 0x30;
+      ELSEIF prop_1 = 'values' THEN
+        -- .'$Schema'.'|'.*.values
+        res := json_model_14(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x40;
+        must_6_0 := must_6_0 + 1;
+      ELSEIF prop_1 = 'discriminator' THEN
+        -- .'$Schema'.'|'.*.discriminator
+        res := JSONB_TYPEOF(pval_1) = 'string';
+        compats_1 := compats_1 & 0x80;
+        must_7_0 := must_7_0 + 1;
+      ELSEIF prop_1 = 'mapping' THEN
+        -- .'$Schema'.'|'.*.mapping
+        res := _jm_obj_1(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x80;
+        must_7_0 := must_7_0 + 1;
+      ELSE
+        -- closed
+        res := FALSE;
       END IF;
-      CONTINUE;
-    ELSEIF prop = 'mapping' THEN
-      -- handle must mapping property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.7.mapping
-      res := _jm_obj_15(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
+      IF compats_1 = 0x0 THEN
+        res := FALSE;
       END IF;
-      CONTINUE;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := (compats_1 & 0x100) <> 0 OR (compats_1 & 0x1) <> 0 AND must_0_1 = 1 OR (compats_1 & 0x2) <> 0 AND must_1_1 = 1 OR (compats_1 & 0x4) <> 0 AND must_2_0 = 1 OR (compats_1 & 0x8) <> 0 AND must_3_0 = 1 OR (compats_1 & 0x10) <> 0 AND must_4_0 = 1 OR (compats_1 & 0x20) <> 0 AND must_5_0 = 1 OR (compats_1 & 0x40) <> 0 AND must_6_0 = 1 OR (compats_1 & 0x80) <> 0 AND must_7_0 = 2;
     END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.7.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.7.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.7.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.6
-CREATE OR REPLACE FUNCTION _jm_obj_16(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'values' THEN
-      -- handle must values property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.6.values
-      res := json_model_14(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.6.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.6.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.6.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.5
-CREATE OR REPLACE FUNCTION _jm_obj_17(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'optionalProperties' THEN
-      -- handle must optionalProperties property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.5.optionalProperties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.5.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.5.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.5.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'properties' THEN
-      -- handle may properties property
-      -- .'$RootSchema'.'|'.5.properties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'additionalProperties' THEN
-      -- handle may additionalProperties property
-      -- .'$RootSchema'.'|'.5.additionalProperties
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.4
-CREATE OR REPLACE FUNCTION _jm_obj_18(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'properties' THEN
-      -- handle must properties property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.4.properties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.4.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.4.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.4.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'optionalProperties' THEN
-      -- handle may optionalProperties property
-      -- .'$RootSchema'.'|'.4.optionalProperties
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'additionalProperties' THEN
-      -- handle may additionalProperties property
-      -- .'$RootSchema'.'|'.4.additionalProperties
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_19(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'elements' THEN
-      -- handle must elements property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.3.elements
-      res := json_model_14(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.3.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.3.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.3.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_20(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-  arr_2_idx INT8;
-  arr_2_item JSONB;
-  ival_2 INT;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'enum' THEN
-      -- handle must enum property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.2.enum
-      -- .'$RootSchema'.'|'.2.enum.'@'
-      res := JSONB_TYPEOF(pval) = 'array';
-      IF res THEN
-        FOR arr_2_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_2_item := pval -> arr_2_idx;
-          -- .'$RootSchema'.'|'.2.enum.'@'.0
-          res := JSONB_TYPEOF(arr_2_item) = 'string';
-          IF NOT res THEN
-            EXIT;
-          END IF;
-        END LOOP;
-      END IF;
-      IF res THEN
-        ival_2 := JSONB_ARRAY_LENGTH(pval);
-        res := jm_array_is_unique(pval, NULL, NULL) AND ival_2 >= 1;
-      END IF;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.2.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.2.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.2.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$RootSchema'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_21(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'ref' THEN
-      -- handle must ref property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.1.ref
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.1.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.1.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.1.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
+  ELSE
+    res := FALSE;
+  END IF;
+  RETURN res;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -1444,74 +552,155 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- object .'$RootSchema'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_22(val JSONB, path TEXT[], rep jm_report_entry[])
+-- object .'$RootSchema'.'|'.*.mapping
+CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  must_count INT;
   prop TEXT;
   pval JSONB;
 BEGIN
-  -- value known to be an object
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'type' THEN
-      -- handle must type property
-      must_count := must_count + 1;
-      -- .'$RootSchema'.'|'.0.type
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'definitions' THEN
-      -- handle may definitions property
-      -- .'$RootSchema'.'|'.0.definitions
-      res := json_model_4(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'metadata' THEN
-      -- handle may metadata property
-      -- .'$RootSchema'.'|'.0.metadata
-      res := json_model_2(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'nullable' THEN
-      -- handle may nullable property
-      -- .'$RootSchema'.'|'.0.nullable
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
+  END IF;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    -- handle other props
+    -- .'$RootSchema'.'|'.*.mapping.''
+    res := json_model_10(pval, NULL, NULL);
+    IF NOT res THEN
+      RETURN FALSE;
+    END IF;
   END LOOP;
-  RETURN must_count = 1;
+  RETURN TRUE;
 END;
 $$ LANGUAGE PLpgSQL;
 
 -- check $RootSchema (.'$RootSchema')
 CREATE OR REPLACE FUNCTION json_model_15(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  compats_2 INT;
+  must_0_2 INT;
+  must_1_2 INT;
+  must_2_1 INT;
+  must_3_1 INT;
+  must_4_1 INT;
+  must_5_1 INT;
+  must_6_1 INT;
+  must_7_1 INT;
+  prop_2 TEXT;
+  pval_2 JSONB;
+  arr_2_idx INT8;
+  arr_2_item JSONB;
+  ival_2 INT;
 BEGIN
   -- .'$RootSchema'
-  -- .'$RootSchema'.'|'.0
-  -- .'$RootSchema'.'|'.1
-  -- .'$RootSchema'.'|'.2
-  -- .'$RootSchema'.'|'.3
-  -- .'$RootSchema'.'|'.4
-  -- .'$RootSchema'.'|'.5
-  -- .'$RootSchema'.'|'.6
-  -- .'$RootSchema'.'|'.7
-  -- .'$RootSchema'.'|'.8
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_22(val, NULL, NULL) OR _jm_obj_21(val, NULL, NULL) OR _jm_obj_20(val, NULL, NULL) OR _jm_obj_19(val, NULL, NULL) OR _jm_obj_18(val, NULL, NULL) OR _jm_obj_17(val, NULL, NULL) OR _jm_obj_16(val, NULL, NULL) OR _jm_obj_14(val, NULL, NULL) OR _jm_obj_13(val, NULL, NULL));
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'$RootSchema'.'|'
+    res := TRUE;
+    compats_2 := 511;
+    must_0_2 := 0;
+    must_1_2 := 0;
+    must_2_1 := 0;
+    must_3_1 := 0;
+    must_4_1 := 0;
+    must_5_1 := 0;
+    must_6_1 := 0;
+    must_7_1 := 0;
+    FOR prop_2, pval_2 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_2 = 'type' THEN
+        -- .'$RootSchema'.'|'.*.type
+        res := JSONB_TYPEOF(pval_2) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval_2);
+        compats_2 := compats_2 & 0x1;
+        must_0_2 := must_0_2 + 1;
+      ELSEIF prop_2 = 'definitions' THEN
+        -- .'$RootSchema'.'|'.*.definitions
+        res := json_model_4(pval_2, NULL, NULL);
+      ELSEIF prop_2 = 'metadata' THEN
+        -- .'$RootSchema'.'|'.*.metadata
+        res := json_model_2(pval_2, NULL, NULL);
+      ELSEIF prop_2 = 'nullable' THEN
+        -- .'$RootSchema'.'|'.*.nullable
+        res := JSONB_TYPEOF(pval_2) = 'boolean';
+      ELSEIF prop_2 = 'ref' THEN
+        -- .'$RootSchema'.'|'.*.ref
+        res := JSONB_TYPEOF(pval_2) = 'string';
+        compats_2 := compats_2 & 0x2;
+        must_1_2 := must_1_2 + 1;
+      ELSEIF prop_2 = 'enum' THEN
+        -- .'$RootSchema'.'|'.*.enum
+        -- .'$RootSchema'.'|'.*.enum.'@'
+        res := JSONB_TYPEOF(pval_2) = 'array';
+        IF res THEN
+          FOR arr_2_idx IN 0 .. JSONB_ARRAY_LENGTH(pval_2) - 1 LOOP
+            arr_2_item := pval_2 -> arr_2_idx;
+            -- .'$RootSchema'.'|'.*.enum.'@'.0
+            res := JSONB_TYPEOF(arr_2_item) = 'string';
+            IF NOT res THEN
+              EXIT;
+            END IF;
+          END LOOP;
+        END IF;
+        IF res THEN
+          ival_2 := JSONB_ARRAY_LENGTH(pval_2);
+          res := jm_array_is_unique(pval_2, NULL, NULL) AND ival_2 >= 1;
+        END IF;
+        compats_2 := compats_2 & 0x4;
+        must_2_1 := must_2_1 + 1;
+      ELSEIF prop_2 = 'elements' THEN
+        -- .'$RootSchema'.'|'.*.elements
+        res := json_model_14(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x8;
+        must_3_1 := must_3_1 + 1;
+      ELSEIF prop_2 = 'properties' THEN
+        -- .'$RootSchema'.'|'.*.properties
+        res := json_model_4(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x30;
+        must_4_1 := must_4_1 + 1;
+      ELSEIF prop_2 = 'optionalProperties' THEN
+        -- .'$RootSchema'.'|'.*.optionalProperties
+        res := json_model_4(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x30;
+        must_5_1 := must_5_1 + 1;
+      ELSEIF prop_2 = 'additionalProperties' THEN
+        -- .'$RootSchema'.'|'.*.additionalProperties
+        res := JSONB_TYPEOF(pval_2) = 'boolean';
+        compats_2 := compats_2 & 0x30;
+      ELSEIF prop_2 = 'values' THEN
+        -- .'$RootSchema'.'|'.*.values
+        res := json_model_14(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x40;
+        must_6_1 := must_6_1 + 1;
+      ELSEIF prop_2 = 'discriminator' THEN
+        -- .'$RootSchema'.'|'.*.discriminator
+        res := JSONB_TYPEOF(pval_2) = 'string';
+        compats_2 := compats_2 & 0x80;
+        must_7_1 := must_7_1 + 1;
+      ELSEIF prop_2 = 'mapping' THEN
+        -- .'$RootSchema'.'|'.*.mapping
+        res := _jm_obj_2(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x80;
+        must_7_1 := must_7_1 + 1;
+      ELSE
+        -- closed
+        res := FALSE;
+      END IF;
+      IF compats_2 = 0x0 THEN
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := (compats_2 & 0x100) <> 0 OR (compats_2 & 0x1) <> 0 AND must_0_2 = 1 OR (compats_2 & 0x2) <> 0 AND must_1_2 = 1 OR (compats_2 & 0x4) <> 0 AND must_2_1 = 1 OR (compats_2 & 0x8) <> 0 AND must_3_1 = 1 OR (compats_2 & 0x10) <> 0 AND must_4_1 = 1 OR (compats_2 & 0x20) <> 0 AND must_5_1 = 1 OR (compats_2 & 0x40) <> 0 AND must_6_1 = 1 OR (compats_2 & 0x80) <> 0 AND must_7_1 = 2;
+    END IF;
+  ELSE
+    res := FALSE;
+  END IF;
+  RETURN res;
 END;
 $$ LANGUAGE PLpgSQL;
 

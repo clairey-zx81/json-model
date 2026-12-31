@@ -15,6 +15,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -269,27 +270,104 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             jm_path_t arr_0_lpath = (jm_path_t) { NULL, arr_0_idx, path, NULL };
             // .'$BatchRequest'.'@'.0
-            // .'$BatchRequest'.'@'.0.'|'.0
-            res = json_model_4(arr_0_item, (path ? &arr_0_lpath : NULL), rep);
-            if (unlikely(! res))
+            if (likely(json_is_object(arr_0_item)))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Request\" [.'$BatchRequest'.'@'.0.'|'.0]", (path ? &arr_0_lpath : NULL));
-                // .'$BatchRequest'.'@'.0.'|'.1
-                res = json_model_3(arr_0_item, (path ? &arr_0_lpath : NULL), rep);
-                if (unlikely(! res))
+                // .'$BatchRequest'.'@'.0.'|'
+                res = true;
+                int64_t compats_0 = 3;
+                int64_t shared_must_0 = 0;
+                int64_t must_0_0 = 0;
+                const char *prop_0;
+                json_t *pval_0;
+                json_object_foreach((json_t *) arr_0_item, prop_0, pval_0)
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Notification\" [.'$BatchRequest'.'@'.0.'|'.1]", (path ? &arr_0_lpath : NULL));
+                    if (unlikely(jm_str_eq_8(prop_0, 0x006370726e6f736aLL)))
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                        res = json_is_string(pval_0) && jm_str_eq_4(jm_json_string_value(pval_0), 0x00302e32);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path ? &arr_0_lpath : NULL));
+                        }
+                        shared_must_0 += 1;
+                    }
+                    else if (unlikely(jm_str_eq_7(prop_0, 0x0000646f6874656dLL)))
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.method
+                        // "/./"
+                        res = json_is_string(pval_0) && _jm_re_0(jm_json_string_value(pval_0), (path ? &arr_0_lpath : NULL), rep);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"/./\" [.'$BatchRequest'.'@'.0.'|'.*.method]", (path ? &arr_0_lpath : NULL));
+                        }
+                        shared_must_0 += 1;
+                    }
+                    else if (jm_str_eq_3(prop_0, 0x00006469))
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.id
+                        res = json_model_2(pval_0, (path ? &arr_0_lpath : NULL), rep);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path ? &arr_0_lpath : NULL));
+                        }
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
+                    }
+                    else if (likely(jm_str_eq_7(prop_0, 0x0000736d61726170LL)))
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.params
+                        // .'$BatchRequest'.'@'.0.'|'.*.params.'|'.0
+                        res = json_is_array(pval_0);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$BatchRequest'.'@'.0.'|'.*.params.'|'.0]", (path ? &arr_0_lpath : NULL));
+                            // .'$BatchRequest'.'@'.0.'|'.*.params.'|'.1
+                            res = json_is_object(pval_0);
+                        }
+                        if (likely(res))
+                        {
+                            if (rep) jm_report_free_entries(rep);
+                        }
+                        else
+                        {
+                            if (rep) jm_report_add_entry(rep, "no model matched [.'$BatchRequest'.'@'.0.'|'.*.params.'|']", (path ? &arr_0_lpath : NULL));
+                        }
+                    }
+                    else
+                    {
+                        // closed
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$BatchRequest'.'@'.0.'|']", (path ? &arr_0_lpath : NULL));
+                    }
+                    if (unlikely(compats_0 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no option left  [.'$BatchRequest'.'@'.0.'|']", (path ? &arr_0_lpath : NULL));
+                    }
+                    if (unlikely(! res))
+                        break;
                 }
-            }
-            if (likely(res))
-            {
-                if (rep) jm_report_free_entries(rep);
+                if (res)
+                {
+                    // must checks
+                    res = shared_must_0 == 2 && ((compats_0 & 0x2) || (compats_0 & 0x1) && must_0_0 == 1);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$BatchRequest'.'@'.0.'|']", (path ? &arr_0_lpath : NULL));
+                    }
+                }
+                else
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.'$BatchRequest'.'@'.0.'|']", (path ? &arr_0_lpath : NULL));
+                }
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "no model matched [.'$BatchRequest'.'@'.0.'|']", (path ? &arr_0_lpath : NULL));
-                break;
+                res = false;
+                if (rep) jm_report_add_entry(rep, "unexpected type [.'$BatchRequest'.'@'.0.'|']", (path ? &arr_0_lpath : NULL));
             }
+            if (unlikely(! res))
+                break;
         }
     }
     if (likely(res))
@@ -572,6 +650,77 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return true;
 }
 
+// object .'$BatchResponse'.'@'.0.'|'.*.error
+static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    if (unlikely(! json_is_object(val)))
+    {
+        if (rep) jm_report_add_entry(rep, "not an object [.'$BatchResponse'.'@'.0.'|'.*.error]", path);
+        return false;
+    }
+    bool res;
+    int64_t must_count = 0;
+    const char *prop;
+    json_t *pval;
+    json_object_foreach((json_t *) val, prop, pval)
+    {
+        jm_path_t lpath_5 = (jm_path_t) { prop, 0, path, NULL };
+        if (unlikely(jm_str_eq_5(prop, 0x0000000065646f63LL)))
+        {
+            // handle must code property
+            must_count += 1;
+            // .'$BatchResponse'.'@'.0.'|'.*.error.code
+            res = json_is_integer(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "not a -1 strict int [.'$BatchResponse'.'@'.0.'|'.*.error.code]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$BatchResponse'.'@'.0.'|'.*.error.code]", (path ? &lpath_5 : NULL));
+                return false;
+            }
+            continue;
+        }
+        else if (likely(jm_str_eq_8(prop, 0x006567617373656dLL)))
+        {
+            // handle must message property
+            must_count += 1;
+            // .'$BatchResponse'.'@'.0.'|'.*.error.message
+            res = json_is_string(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$BatchResponse'.'@'.0.'|'.*.error.message]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$BatchResponse'.'@'.0.'|'.*.error.message]", (path ? &lpath_5 : NULL));
+                return false;
+            }
+            continue;
+        }
+        if (likely(jm_str_eq_5(prop, 0x0000000061746164LL)))
+        {
+            // handle may data property
+            // .'$BatchResponse'.'@'.0.'|'.*.error.data
+            res = true;
+            continue;
+        }
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$BatchResponse'.'@'.0.'|'.*.error]", (path ? &lpath_5 : NULL));
+        return false;
+    }
+    if (unlikely(must_count != 2))
+    {
+        if (likely(rep != NULL))
+        {
+            if (! (json_object_get(val, "code") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <code> [.'$BatchResponse'.'@'.0.'|'.*.error]", path);
+            }
+            if (! (json_object_get(val, "message") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <message> [.'$BatchResponse'.'@'.0.'|'.*.error]", path);
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
 // check $BatchResponse (.'$BatchResponse')
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
@@ -587,27 +736,91 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
         {
             jm_path_t arr_1_lpath = (jm_path_t) { NULL, arr_1_idx, path, NULL };
             // .'$BatchResponse'.'@'.0
-            // .'$BatchResponse'.'@'.0.'|'.0
-            res = json_model_7(arr_1_item, (path ? &arr_1_lpath : NULL), rep);
-            if (unlikely(! res))
+            if (likely(json_is_object(arr_1_item)))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Response\" [.'$BatchResponse'.'@'.0.'|'.0]", (path ? &arr_1_lpath : NULL));
-                // .'$BatchResponse'.'@'.0.'|'.1
-                res = json_model_8(arr_1_item, (path ? &arr_1_lpath : NULL), rep);
-                if (unlikely(! res))
+                // .'$BatchResponse'.'@'.0.'|'
+                res = true;
+                int64_t compats_1 = 3;
+                int64_t shared_must_1 = 0;
+                int64_t must_0_1 = 0;
+                int64_t must_1_1 = 0;
+                const char *prop_1;
+                json_t *pval_1;
+                json_object_foreach((json_t *) arr_1_item, prop_1, pval_1)
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Error\" [.'$BatchResponse'.'@'.0.'|'.1]", (path ? &arr_1_lpath : NULL));
+                    if (unlikely(jm_str_eq_8(prop_1, 0x006370726e6f736aLL)))
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                        res = json_is_string(pval_1) && jm_str_eq_4(jm_json_string_value(pval_1), 0x00302e32);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path ? &arr_1_lpath : NULL));
+                        }
+                        shared_must_1 += 1;
+                    }
+                    else if (unlikely(jm_str_eq_3(prop_1, 0x00006469)))
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.id
+                        res = json_model_2(pval_1, (path ? &arr_1_lpath : NULL), rep);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Id\" [.'$BatchResponse'.'@'.0.'|'.*.id]", (path ? &arr_1_lpath : NULL));
+                        }
+                        shared_must_1 += 1;
+                    }
+                    else if (jm_str_eq_7(prop_1, 0x0000746c75736572LL))
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.result
+                        res = true;
+                        compats_1 &= 0x1;
+                        must_0_1 += 1;
+                    }
+                    else if (likely(jm_str_eq_6(prop_1, 0x000000726f727265LL)))
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.error
+                        res = _jm_obj_1(pval_1, (path ? &arr_1_lpath : NULL), rep);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$BatchResponse'.'@'.0.'|'.*.error]", (path ? &arr_1_lpath : NULL));
+                        }
+                        compats_1 &= 0x2;
+                        must_1_1 += 1;
+                    }
+                    else
+                    {
+                        // closed
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$BatchResponse'.'@'.0.'|']", (path ? &arr_1_lpath : NULL));
+                    }
+                    if (unlikely(compats_1 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no option left  [.'$BatchResponse'.'@'.0.'|']", (path ? &arr_1_lpath : NULL));
+                    }
+                    if (unlikely(! res))
+                        break;
                 }
-            }
-            if (likely(res))
-            {
-                if (rep) jm_report_free_entries(rep);
+                if (res)
+                {
+                    // must checks
+                    res = shared_must_1 == 2 && ((compats_1 & 0x1) && must_0_1 == 1 || (compats_1 & 0x2) && must_1_1 == 1);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$BatchResponse'.'@'.0.'|']", (path ? &arr_1_lpath : NULL));
+                    }
+                }
+                else
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.'$BatchResponse'.'@'.0.'|']", (path ? &arr_1_lpath : NULL));
+                }
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "no model matched [.'$BatchResponse'.'@'.0.'|']", (path ? &arr_1_lpath : NULL));
-                break;
+                res = false;
+                if (rep) jm_report_add_entry(rep, "unexpected type [.'$BatchResponse'.'@'.0.'|']", (path ? &arr_1_lpath : NULL));
             }
+            if (unlikely(! res))
+                break;
         }
     }
     if (likely(res))

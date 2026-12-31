@@ -242,25 +242,90 @@ function json_model_5(val, path, rep)
             let arr_0_item = val[arr_0_idx]
             let arr_0_lpath = path ? path.concat([arr_0_idx]) : null
             // .'$BatchRequest'.'@'.0
-            // .'$BatchRequest'.'@'.0.'|'.0
-            res = json_model_4(arr_0_item, (path ? arr_0_lpath : null), rep)
-            if (! res)
+            if (arr_0_item !== null && typeof arr_0_item == 'object' && !Array.isArray(arr_0_item))
             {
-                rep !== null && rep.push(["unexpected value for model \"$Request\" [.'$BatchRequest'.'@'.0.'|'.0]", (path ? arr_0_lpath : null)])
-                // .'$BatchRequest'.'@'.0.'|'.1
-                res = json_model_3(arr_0_item, (path ? arr_0_lpath : null), rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Notification\" [.'$BatchRequest'.'@'.0.'|'.1]", (path ? arr_0_lpath : null)])
-            }
-            if (res)
-            {
-                if (rep !== null) rep.length = 0
+                // .'$BatchRequest'.'@'.0.'|'
+                res = true
+                let compats_0 = 3
+                let shared_must_0 = 0
+                let must_0_0 = 0
+                for (const [prop_0, pval_0] of Object.entries(arr_0_item))
+                {
+                    if (prop_0 == "jsonrpc")
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                        res = typeof pval_0 == 'string' && pval_0 == "2.0"
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path ? arr_0_lpath : null)])
+                        shared_must_0 += 1
+                    }
+                    else if (prop_0 == "method")
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.method
+                        // "/./"
+                        res = typeof pval_0 == 'string' && _jm_re_0(pval_0, (path ? arr_0_lpath : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"/./\" [.'$BatchRequest'.'@'.0.'|'.*.method]", (path ? arr_0_lpath : null)])
+                        shared_must_0 += 1
+                    }
+                    else if (prop_0 == "id")
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.id
+                        res = json_model_2(pval_0, (path ? arr_0_lpath : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path ? arr_0_lpath : null)])
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (prop_0 == "params")
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.params
+                        // .'$BatchRequest'.'@'.0.'|'.*.params.'|'.0
+                        res = Array.isArray(pval_0)
+                        if (! res)
+                        {
+                            rep !== null && rep.push(["not array or unexpected array [.'$BatchRequest'.'@'.0.'|'.*.params.'|'.0]", (path ? arr_0_lpath : null)])
+                            // .'$BatchRequest'.'@'.0.'|'.*.params.'|'.1
+                            res = pval_0 !== null && typeof pval_0 == 'object' && !Array.isArray(pval_0)
+                        }
+                        if (res)
+                        {
+                            if (rep !== null) rep.length = 0
+                        }
+                        else
+                            rep !== null && rep.push(["no model matched [.'$BatchRequest'.'@'.0.'|'.*.params.'|']", (path ? arr_0_lpath : null)])
+                    }
+                    else
+                    {
+                        // closed
+                        res = false
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
+                    }
+                    if (compats_0 == 0x0)
+                    {
+                        res = false
+                        rep !== null && rep.push(["no option left  [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
+                    }
+                    if (! res)
+                        break
+                }
+                if (res)
+                {
+                    // must checks
+                    res = shared_must_0 == 2 && ((compats_0 & 0x2) != 0 || (compats_0 & 0x1) != 0 && must_0_0 == 1)
+                    if (! res)
+                        rep !== null && rep.push(["failed mandatory prop check [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
+                }
+                else
+                    rep !== null && rep.push(["unexpected object [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
             }
             else
             {
-                rep !== null && rep.push(["no model matched [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
-                break
+                res = false
+                rep !== null && rep.push(["unexpected type [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
             }
+            if (! res)
+                break
         }
     }
     if (res)
@@ -489,6 +554,71 @@ function json_model_8(val, path, rep)
     return true
 }
 
+// object .'$BatchResponse'.'@'.0.'|'.*.error
+function _jm_obj_1(val, path, rep)
+{
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+    {
+        rep !== null && rep.push(["not an object [.'$BatchResponse'.'@'.0.'|'.*.error]", path])
+        return false
+    }
+    let res
+    let must_count = 0
+    for (const [prop, pval] of Object.entries(val))
+    {
+        let lpath_3 = path ? path.concat([prop]) : null
+        if (prop == "code")
+        {
+            // handle must code property
+            must_count += 1
+            // .'$BatchResponse'.'@'.0.'|'.*.error.code
+            res = typeof pval == 'number' && Number.isInteger(pval)
+            if (! res)
+            {
+                rep !== null && rep.push(["not a -1 strict int [.'$BatchResponse'.'@'.0.'|'.*.error.code]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$BatchResponse'.'@'.0.'|'.*.error.code]", (path ? lpath_3 : null)])
+                return false
+            }
+            continue
+        }
+        else if (prop == "message")
+        {
+            // handle must message property
+            must_count += 1
+            // .'$BatchResponse'.'@'.0.'|'.*.error.message
+            res = typeof pval == 'string'
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$BatchResponse'.'@'.0.'|'.*.error.message]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$BatchResponse'.'@'.0.'|'.*.error.message]", (path ? lpath_3 : null)])
+                return false
+            }
+            continue
+        }
+        if (prop == "data")
+        {
+            // handle may data property
+            // .'$BatchResponse'.'@'.0.'|'.*.error.data
+            res = true
+            continue
+        }
+        rep !== null && rep.push(["unexpected prop [.'$BatchResponse'.'@'.0.'|'.*.error]", (path ? lpath_3 : null)])
+        return false
+    }
+    if (must_count != 2)
+    {
+        if (rep !== null)
+        {
+            if (! (val.code !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <code> [.'$BatchResponse'.'@'.0.'|'.*.error]", path])
+            if (! (val.message !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <message> [.'$BatchResponse'.'@'.0.'|'.*.error]", path])
+        }
+        return false
+    }
+    return true
+}
+
 // check $BatchResponse (.'$BatchResponse')
 function json_model_9(val, path, rep)
 {
@@ -503,25 +633,79 @@ function json_model_9(val, path, rep)
             let arr_1_item = val[arr_1_idx]
             let arr_1_lpath = path ? path.concat([arr_1_idx]) : null
             // .'$BatchResponse'.'@'.0
-            // .'$BatchResponse'.'@'.0.'|'.0
-            res = json_model_7(arr_1_item, (path ? arr_1_lpath : null), rep)
-            if (! res)
+            if (arr_1_item !== null && typeof arr_1_item == 'object' && !Array.isArray(arr_1_item))
             {
-                rep !== null && rep.push(["unexpected value for model \"$Response\" [.'$BatchResponse'.'@'.0.'|'.0]", (path ? arr_1_lpath : null)])
-                // .'$BatchResponse'.'@'.0.'|'.1
-                res = json_model_8(arr_1_item, (path ? arr_1_lpath : null), rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Error\" [.'$BatchResponse'.'@'.0.'|'.1]", (path ? arr_1_lpath : null)])
-            }
-            if (res)
-            {
-                if (rep !== null) rep.length = 0
+                // .'$BatchResponse'.'@'.0.'|'
+                res = true
+                let compats_1 = 3
+                let shared_must_1 = 0
+                let must_0_1 = 0
+                let must_1_1 = 0
+                for (const [prop_1, pval_1] of Object.entries(arr_1_item))
+                {
+                    if (prop_1 == "jsonrpc")
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                        res = typeof pval_1 == 'string' && pval_1 == "2.0"
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path ? arr_1_lpath : null)])
+                        shared_must_1 += 1
+                    }
+                    else if (prop_1 == "id")
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.id
+                        res = json_model_2(pval_1, (path ? arr_1_lpath : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"$Id\" [.'$BatchResponse'.'@'.0.'|'.*.id]", (path ? arr_1_lpath : null)])
+                        shared_must_1 += 1
+                    }
+                    else if (prop_1 == "result")
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.result
+                        res = true
+                        compats_1 &= 0x1
+                        must_0_1 += 1
+                    }
+                    else if (prop_1 == "error")
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.error
+                        res = _jm_obj_1(pval_1, (path ? arr_1_lpath : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected element [.'$BatchResponse'.'@'.0.'|'.*.error]", (path ? arr_1_lpath : null)])
+                        compats_1 &= 0x2
+                        must_1_1 += 1
+                    }
+                    else
+                    {
+                        // closed
+                        res = false
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
+                    }
+                    if (compats_1 == 0x0)
+                    {
+                        res = false
+                        rep !== null && rep.push(["no option left  [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
+                    }
+                    if (! res)
+                        break
+                }
+                if (res)
+                {
+                    // must checks
+                    res = shared_must_1 == 2 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1)
+                    if (! res)
+                        rep !== null && rep.push(["failed mandatory prop check [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
+                }
+                else
+                    rep !== null && rep.push(["unexpected object [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
             }
             else
             {
-                rep !== null && rep.push(["no model matched [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
-                break
+                res = false
+                rep !== null && rep.push(["unexpected type [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
             }
+            if (! res)
+                break
         }
     }
     if (res)

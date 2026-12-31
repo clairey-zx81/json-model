@@ -15,36 +15,16 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_1_str_test(const char *);
-static bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_2_str_test(const char *);
-static bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[15];
@@ -395,172 +375,76 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return true;
 }
 
-// object .'$Properties'.'|'.1
-static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_6 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_8(prop, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop + 16, 0x00007365))
-        {
-            // handle must optionalProperties property
-            must_count += 1;
-            // .'$Properties'.'|'.1.optionalProperties
-            res = json_model_4(pval, (path ? &lpath_6 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Properties'.'|'.1.optionalProperties]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Properties'.'|'.1.optionalProperties]", (path ? &lpath_6 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x69747265706f7270LL) && jm_str_eq_3(prop + 8, 0x00007365))
-        {
-            // handle may properties property
-            // .'$Properties'.'|'.1.properties
-            res = json_model_4(pval, (path ? &lpath_6 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Properties'.'|'.1.properties]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Properties'.'|'.1.properties]", (path ? &lpath_6 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x6e6f697469646461LL) && jm_str_eq_8(prop + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop + 16, 0x0000000073656974LL)))
-        {
-            // handle may additionalProperties property
-            // .'$Properties'.'|'.1.additionalProperties
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Properties'.'|'.1.additionalProperties]", (path ? &lpath_6 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Properties'.'|'.1.additionalProperties]", (path ? &lpath_6 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Properties'.'|'.1]", (path ? &lpath_6 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "optionalProperties") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <optionalProperties> [.'$Properties'.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$Properties'.'|'.0
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_7 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_8(prop, 0x69747265706f7270LL) && jm_str_eq_3(prop + 8, 0x00007365))
-        {
-            // handle must properties property
-            must_count += 1;
-            // .'$Properties'.'|'.0.properties
-            res = json_model_4(pval, (path ? &lpath_7 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Properties'.'|'.0.properties]", (path ? &lpath_7 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Properties'.'|'.0.properties]", (path ? &lpath_7 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop + 16, 0x00007365))
-        {
-            // handle may optionalProperties property
-            // .'$Properties'.'|'.0.optionalProperties
-            res = json_model_4(pval, (path ? &lpath_7 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Properties'.'|'.0.optionalProperties]", (path ? &lpath_7 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Properties'.'|'.0.optionalProperties]", (path ? &lpath_7 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x6e6f697469646461LL) && jm_str_eq_8(prop + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop + 16, 0x0000000073656974LL)))
-        {
-            // handle may additionalProperties property
-            // .'$Properties'.'|'.0.additionalProperties
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Properties'.'|'.0.additionalProperties]", (path ? &lpath_7 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Properties'.'|'.0.additionalProperties]", (path ? &lpath_7 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Properties'.'|'.0]", (path ? &lpath_7 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "properties") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <properties> [.'$Properties'.'|'.0]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
 // check $Properties (.'$Properties')
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // .'$Properties'
-    bool res = json_is_object(val);
-    if (likely(res))
+    if (likely(json_is_object(val)))
     {
-        // .'$Properties'.'|'.0
-        res = _jm_obj_1(val, path, rep);
-        if (unlikely(! res))
+        // .'$Properties'.'|'
+        res = true;
+        int64_t must_0_0 = 0;
+        int64_t must_1_0 = 0;
+        const char *prop_0;
+        json_t *pval_0;
+        json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (rep) jm_report_add_entry(rep, "unexpected element [.'$Properties'.'|'.0]", path);
-            // .'$Properties'.'|'.1
-            res = _jm_obj_0(val, path, rep);
+            if (unlikely(jm_str_eq_8(prop_0, 0x69747265706f7270LL) && jm_str_eq_3(prop_0 + 8, 0x00007365)))
+            {
+                // .'$Properties'.'|'.*.properties
+                res = json_model_4(pval_0, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Properties'.'|'.*.properties]", path);
+                }
+                must_0_0 += 1;
+            }
+            else if (jm_str_eq_8(prop_0, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop_0 + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop_0 + 16, 0x00007365))
+            {
+                // .'$Properties'.'|'.*.optionalProperties
+                res = json_model_4(pval_0, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Properties'.'|'.*.optionalProperties]", path);
+                }
+                must_1_0 += 1;
+            }
+            else if (likely(jm_str_eq_8(prop_0, 0x6e6f697469646461LL) && jm_str_eq_8(prop_0 + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop_0 + 16, 0x0000000073656974LL)))
+            {
+                // .'$Properties'.'|'.*.additionalProperties
+                res = json_is_boolean(pval_0);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$Properties'.'|'.*.additionalProperties]", path);
+                }
+            }
+            else
+            {
+                // closed
+                res = false;
+                if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$Properties'.'|']", path);
+            }
+            if (unlikely(! res))
+                break;
+        }
+        if (res)
+        {
+            // must checks
+            res = must_0_0 == 1 || must_1_0 == 1;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$Properties'.'|'.1]", path);
+                if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$Properties'.'|']", path);
             }
-        }
-        if (likely(res))
-        {
-            if (rep) jm_report_free_entries(rep);
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$Properties'.'|']", path);
+            if (rep) jm_report_add_entry(rep, "unexpected object [.'$Properties'.'|']", path);
         }
     }
     else
     {
+        res = false;
         if (rep) jm_report_add_entry(rep, "unexpected type [.'$Properties'.'|']", path);
     }
     return res;
@@ -581,22 +465,22 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_8 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_6 = (jm_path_t) { prop, 0, path, NULL };
         if (likely(jm_str_eq_7(prop, 0x00007365756c6176LL)))
         {
             // handle must values property
             must_count += 1;
             // .'$Values'.values
-            res = json_model_14(pval, (path ? &lpath_8 : NULL), rep);
+            res = json_model_14(pval, (path ? &lpath_6 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Values'.values]", (path ? &lpath_8 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Values'.values]", (path ? &lpath_8 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Values'.values]", (path ? &lpath_6 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Values'.values]", (path ? &lpath_6 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Values']", (path ? &lpath_8 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Values']", (path ? &lpath_6 : NULL));
         return false;
     }
     if (unlikely(must_count != 1))
@@ -614,7 +498,7 @@ static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'$Discriminator'.mapping
-static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -626,13 +510,13 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_10 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_8 = (jm_path_t) { prop, 0, path, NULL };
         // handle other props
         // .'$Discriminator'.mapping.''
-        res = json_model_10(pval, (path ? &lpath_10 : NULL), rep);
+        res = json_model_10(pval, (path ? &lpath_8 : NULL), rep);
         if (unlikely(! res))
         {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Properties\" [.'$Discriminator'.mapping.'']", (path ? &lpath_10 : NULL));
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Properties\" [.'$Discriminator'.mapping.'']", (path ? &lpath_8 : NULL));
             return false;
         }
     }
@@ -654,7 +538,7 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_9 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_7 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_8(prop, 0x696d697263736964LL) && jm_str_eq_6(prop + 8, 0x000000726f74616eLL))
         {
             // handle must discriminator property
@@ -663,8 +547,8 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Discriminator'.discriminator]", (path ? &lpath_9 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Discriminator'.discriminator]", (path ? &lpath_9 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Discriminator'.discriminator]", (path ? &lpath_7 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Discriminator'.discriminator]", (path ? &lpath_7 : NULL));
                 return false;
             }
             continue;
@@ -674,16 +558,16 @@ static bool json_model_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must mapping property
             must_count += 1;
             // .'$Discriminator'.mapping
-            res = _jm_obj_2(pval, (path ? &lpath_9 : NULL), rep);
+            res = _jm_obj_0(pval, (path ? &lpath_7 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$Discriminator'.mapping]", (path ? &lpath_9 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Discriminator'.mapping]", (path ? &lpath_9 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected element [.'$Discriminator'.mapping]", (path ? &lpath_7 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Discriminator'.mapping]", (path ? &lpath_7 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Discriminator']", (path ? &lpath_9 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Discriminator']", (path ? &lpath_7 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -722,661 +606,6 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
     }
 }
 
-// object .'$Schema'.'|'.8
-static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_11 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.8.metadata
-            res = json_model_2(pval, (path ? &lpath_11 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.8.metadata]", (path ? &lpath_11 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.8.metadata]", (path ? &lpath_11 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.8.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.8.nullable]", (path ? &lpath_11 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.8.nullable]", (path ? &lpath_11 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.8]", (path ? &lpath_11 : NULL));
-        return false;
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.7.mapping
-static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$Schema'.'|'.7.mapping]", path);
-        return false;
-    }
-    bool res;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_13 = (jm_path_t) { prop, 0, path, NULL };
-        // handle other props
-        // .'$Schema'.'|'.7.mapping.''
-        res = json_model_10(pval, (path ? &lpath_13 : NULL), rep);
-        if (unlikely(! res))
-        {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Properties\" [.'$Schema'.'|'.7.mapping.'']", (path ? &lpath_13 : NULL));
-            return false;
-        }
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.7
-static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_12 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x696d697263736964LL) && jm_str_eq_6(prop + 8, 0x000000726f74616eLL)))
-        {
-            // handle must discriminator property
-            must_count += 1;
-            // .'$Schema'.'|'.7.discriminator
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Schema'.'|'.7.discriminator]", (path ? &lpath_12 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.7.discriminator]", (path ? &lpath_12 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x00676e697070616dLL))
-        {
-            // handle must mapping property
-            must_count += 1;
-            // .'$Schema'.'|'.7.mapping
-            res = _jm_obj_5(pval, (path ? &lpath_12 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.7.mapping]", (path ? &lpath_12 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.7.mapping]", (path ? &lpath_12 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.7.metadata
-            res = json_model_2(pval, (path ? &lpath_12 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.7.metadata]", (path ? &lpath_12 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.7.metadata]", (path ? &lpath_12 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.7.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.7.nullable]", (path ? &lpath_12 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.7.nullable]", (path ? &lpath_12 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.7]", (path ? &lpath_12 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "discriminator") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <discriminator> [.'$Schema'.'|'.7]", path);
-            }
-            if (! (json_object_get(val, "mapping") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <mapping> [.'$Schema'.'|'.7]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.6
-static INLINE bool _jm_obj_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_14 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_7(prop, 0x00007365756c6176LL))
-        {
-            // handle must values property
-            must_count += 1;
-            // .'$Schema'.'|'.6.values
-            res = json_model_14(pval, (path ? &lpath_14 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Schema'.'|'.6.values]", (path ? &lpath_14 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.6.values]", (path ? &lpath_14 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.6.metadata
-            res = json_model_2(pval, (path ? &lpath_14 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.6.metadata]", (path ? &lpath_14 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.6.metadata]", (path ? &lpath_14 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.6.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.6.nullable]", (path ? &lpath_14 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.6.nullable]", (path ? &lpath_14 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.6]", (path ? &lpath_14 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "values") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <values> [.'$Schema'.'|'.6]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.5
-static INLINE bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_15 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop + 16, 0x00007365)))
-        {
-            // handle must optionalProperties property
-            must_count += 1;
-            // .'$Schema'.'|'.5.optionalProperties
-            res = json_model_4(pval, (path ? &lpath_15 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Schema'.'|'.5.optionalProperties]", (path ? &lpath_15 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.5.optionalProperties]", (path ? &lpath_15 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.5.metadata
-            res = json_model_2(pval, (path ? &lpath_15 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.5.metadata]", (path ? &lpath_15 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.5.metadata]", (path ? &lpath_15 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (unlikely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.5.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.5.nullable]", (path ? &lpath_15 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.5.nullable]", (path ? &lpath_15 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x69747265706f7270LL) && jm_str_eq_3(prop + 8, 0x00007365))
-        {
-            // handle may properties property
-            // .'$Schema'.'|'.5.properties
-            res = json_model_4(pval, (path ? &lpath_15 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Schema'.'|'.5.properties]", (path ? &lpath_15 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.5.properties]", (path ? &lpath_15 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x6e6f697469646461LL) && jm_str_eq_8(prop + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop + 16, 0x0000000073656974LL)))
-        {
-            // handle may additionalProperties property
-            // .'$Schema'.'|'.5.additionalProperties
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.5.additionalProperties]", (path ? &lpath_15 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.5.additionalProperties]", (path ? &lpath_15 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.5]", (path ? &lpath_15 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "optionalProperties") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <optionalProperties> [.'$Schema'.'|'.5]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.4
-static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_16 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x69747265706f7270LL) && jm_str_eq_3(prop + 8, 0x00007365)))
-        {
-            // handle must properties property
-            must_count += 1;
-            // .'$Schema'.'|'.4.properties
-            res = json_model_4(pval, (path ? &lpath_16 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Schema'.'|'.4.properties]", (path ? &lpath_16 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.4.properties]", (path ? &lpath_16 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.4.metadata
-            res = json_model_2(pval, (path ? &lpath_16 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.4.metadata]", (path ? &lpath_16 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.4.metadata]", (path ? &lpath_16 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (unlikely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.4.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.4.nullable]", (path ? &lpath_16 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.4.nullable]", (path ? &lpath_16 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop + 16, 0x00007365))
-        {
-            // handle may optionalProperties property
-            // .'$Schema'.'|'.4.optionalProperties
-            res = json_model_4(pval, (path ? &lpath_16 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Schema'.'|'.4.optionalProperties]", (path ? &lpath_16 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.4.optionalProperties]", (path ? &lpath_16 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x6e6f697469646461LL) && jm_str_eq_8(prop + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop + 16, 0x0000000073656974LL)))
-        {
-            // handle may additionalProperties property
-            // .'$Schema'.'|'.4.additionalProperties
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.4.additionalProperties]", (path ? &lpath_16 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.4.additionalProperties]", (path ? &lpath_16 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.4]", (path ? &lpath_16 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "properties") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <properties> [.'$Schema'.'|'.4]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.3
-static INLINE bool _jm_obj_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_17 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_8(prop, 0x73746e656d656c65LL) && jm_str_eq_0(prop + 8))
-        {
-            // handle must elements property
-            must_count += 1;
-            // .'$Schema'.'|'.3.elements
-            res = json_model_14(pval, (path ? &lpath_17 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Schema'.'|'.3.elements]", (path ? &lpath_17 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.3.elements]", (path ? &lpath_17 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.3.metadata
-            res = json_model_2(pval, (path ? &lpath_17 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.3.metadata]", (path ? &lpath_17 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.3.metadata]", (path ? &lpath_17 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.3.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.3.nullable]", (path ? &lpath_17 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.3.nullable]", (path ? &lpath_17 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.3]", (path ? &lpath_17 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "elements") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <elements> [.'$Schema'.'|'.3]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.2
-static INLINE bool _jm_obj_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_18 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_5(prop, 0x000000006d756e65LL))
-        {
-            // handle must enum property
-            must_count += 1;
-            // .'$Schema'.'|'.2.enum
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                int64_t size_1 = jm_json_array_size(pval);
-                if (likely(size_1 >= 1))
-                {
-                    // unrolled prefix type check
-                    json_t * item_2 = jm_json_array_get(pval, 0);
-                    res = json_is_string(item_2);
-                    if (likely(res))
-                    {
-                        for (int64_t scan_1_idx = 1; scan_1_idx < size_1; scan_1_idx++)
-                        {
-                            json_t * item_3 = jm_json_array_get(pval, scan_1_idx);
-                            res = json_is_string(item_3);
-                            if (unlikely(! res))
-                            {
-                                jm_path_t scan_1_lpath = (jm_path_t) { NULL, scan_1_idx, (path ? &lpath_18 : NULL), NULL };
-                                if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$Schema'.'|'.2.enum.'@'.1]", ((path ? &lpath_18 : NULL) ? &scan_1_lpath : NULL));
-                                break;
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$Schema'.'|'.2.enum.'@'.1]", (path ? &lpath_18 : NULL));
-                    }
-                    // optional remaining items
-                    // other constraints
-                    if (likely(res))
-                        res = jm_str_array_is_unique(pval, (path ? &lpath_18 : NULL), rep);
-                }
-                else
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected array size [.'$Schema'.'|'.2.enum]", (path ? &lpath_18 : NULL));
-                    res = false;
-                }
-            }
-            else
-            {
-                if (rep) jm_report_add_entry(rep, "expecting an array [.'$Schema'.'|'.2.enum.@]", (path ? &lpath_18 : NULL));
-                res = false;
-            }
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.2.enum]", (path ? &lpath_18 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.2.metadata
-            res = json_model_2(pval, (path ? &lpath_18 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.2.metadata]", (path ? &lpath_18 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.2.metadata]", (path ? &lpath_18 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.2.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.2.nullable]", (path ? &lpath_18 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.2.nullable]", (path ? &lpath_18 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.2]", (path ? &lpath_18 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "enum") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <enum> [.'$Schema'.'|'.2]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$Schema'.'|'.1
-static INLINE bool _jm_obj_11(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_19 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_4(prop, 0x00666572))
-        {
-            // handle must ref property
-            must_count += 1;
-            // .'$Schema'.'|'.1.ref
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Schema'.'|'.1.ref]", (path ? &lpath_19 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.1.ref]", (path ? &lpath_19 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.1.metadata
-            res = json_model_2(pval, (path ? &lpath_19 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.1.metadata]", (path ? &lpath_19 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.1.metadata]", (path ? &lpath_19 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.1.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.1.nullable]", (path ? &lpath_19 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.1.nullable]", (path ? &lpath_19 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.1]", (path ? &lpath_19 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "ref") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <ref> [.'$Schema'.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
 static INLINE bool _jm_cst_1_str_test(const char *s)
 {
     return
@@ -1394,70 +623,28 @@ static INLINE bool _jm_cst_1_str_test(const char *s)
     ;
 }
 
-// object .'$Schema'.'|'.0
-static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *rep)
+// object .'$Schema'.'|'.*.mapping
+static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    // value known to be an object
+    if (unlikely(! json_is_object(val)))
+    {
+        if (rep) jm_report_add_entry(rep, "not an object [.'$Schema'.'|'.*.mapping]", path);
+        return false;
+    }
     bool res;
-    int64_t must_count = 0;
     const char *prop;
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_20 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_5(prop, 0x0000000065707974LL))
+        jm_path_t lpath_9 = (jm_path_t) { prop, 0, path, NULL };
+        // handle other props
+        // .'$Schema'.'|'.*.mapping.''
+        res = json_model_10(pval, (path ? &lpath_9 : NULL), rep);
+        if (unlikely(! res))
         {
-            // handle must type property
-            must_count += 1;
-            // .'$Schema'.'|'.0.type
-            res = json_is_string(pval) && _jm_cst_1_str_test(json_string_value(pval));
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.'$Schema'.'|'.0.type.'|']", (path ? &lpath_20 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Schema'.'|'.0.type]", (path ? &lpath_20 : NULL));
-                return false;
-            }
-            continue;
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Properties\" [.'$Schema'.'|'.*.mapping.'']", (path ? &lpath_9 : NULL));
+            return false;
         }
-        if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$Schema'.'|'.0.metadata
-            res = json_model_2(pval, (path ? &lpath_20 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.0.metadata]", (path ? &lpath_20 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.0.metadata]", (path ? &lpath_20 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$Schema'.'|'.0.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.0.nullable]", (path ? &lpath_20 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Schema'.'|'.0.nullable]", (path ? &lpath_20 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Schema'.'|'.0]", (path ? &lpath_20 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "type") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <type> [.'$Schema'.'|'.0]", path);
-            }
-        }
-        return false;
     }
     return true;
 }
@@ -1465,889 +652,224 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
 // check $Schema (.'$Schema')
 static bool json_model_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // .'$Schema'
-    bool res = json_is_object(val);
-    if (likely(res))
+    if (likely(json_is_object(val)))
     {
-        if (unlikely(json_object_get(val, "type") != NULL))
+        // .'$Schema'.'|'
+        res = true;
+        int64_t compats_1 = 511;
+        int64_t must_0_1 = 0;
+        int64_t must_1_1 = 0;
+        int64_t must_2_0 = 0;
+        int64_t must_3_0 = 0;
+        int64_t must_4_0 = 0;
+        int64_t must_5_0 = 0;
+        int64_t must_6_0 = 0;
+        int64_t must_7_0 = 0;
+        const char *prop_1;
+        json_t *pval_1;
+        json_object_foreach((json_t *) val, prop_1, pval_1)
         {
-            // .'$Schema'.'|'.0
-            res = _jm_obj_12(val, path, rep);
-            if (unlikely(! res))
+            if (unlikely(jm_str_eq_5(prop_1, 0x0000000065707974LL)))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.0]", path);
-            }
-        }
-        else
-        {
-            if (unlikely(json_object_get(val, "ref") != NULL))
-            {
-                // .'$Schema'.'|'.1
-                res = _jm_obj_11(val, path, rep);
+                // .'$Schema'.'|'.*.type
+                res = json_is_string(pval_1) && _jm_cst_1_str_test(json_string_value(pval_1));
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.1]", path);
+                    if (rep) jm_report_add_entry(rep, "value not in enum [.'$Schema'.'|'.*.type.'|']", path);
+                }
+                compats_1 &= 0x1;
+                must_0_1 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_1, 0x617461646174656dLL) && jm_str_eq_0(prop_1 + 8)))
+            {
+                // .'$Schema'.'|'.*.metadata
+                res = json_model_2(pval_1, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$Schema'.'|'.*.metadata]", path);
                 }
             }
-            else
+            else if (unlikely(jm_str_eq_8(prop_1, 0x656c62616c6c756eLL) && jm_str_eq_0(prop_1 + 8)))
             {
-                if (unlikely(json_object_get(val, "enum") != NULL))
+                // .'$Schema'.'|'.*.nullable
+                res = json_is_boolean(pval_1);
+                if (unlikely(! res))
                 {
-                    // .'$Schema'.'|'.2
-                    res = _jm_obj_10(val, path, rep);
-                    if (unlikely(! res))
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.*.nullable]", path);
+                }
+            }
+            else if (unlikely(jm_str_eq_4(prop_1, 0x00666572)))
+            {
+                // .'$Schema'.'|'.*.ref
+                res = json_is_string(pval_1);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Schema'.'|'.*.ref]", path);
+                }
+                compats_1 &= 0x2;
+                must_1_1 += 1;
+            }
+            else if (unlikely(jm_str_eq_5(prop_1, 0x000000006d756e65LL)))
+            {
+                // .'$Schema'.'|'.*.enum
+                res = json_is_array(pval_1);
+                if (likely(res))
+                {
+                    int64_t size_1 = jm_json_array_size(pval_1);
+                    if (likely(size_1 >= 1))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.2]", path);
+                        // unrolled prefix type check
+                        json_t * item_2 = jm_json_array_get(pval_1, 0);
+                        res = json_is_string(item_2);
+                        if (likely(res))
+                        {
+                            for (int64_t scan_1_idx = 1; scan_1_idx < size_1; scan_1_idx++)
+                            {
+                                json_t * item_3 = jm_json_array_get(pval_1, scan_1_idx);
+                                res = json_is_string(item_3);
+                                if (unlikely(! res))
+                                {
+                                    jm_path_t scan_1_lpath = (jm_path_t) { NULL, scan_1_idx, path, NULL };
+                                    if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$Schema'.'|'.*.enum.'@'.1]", (path ? &scan_1_lpath : NULL));
+                                    break;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$Schema'.'|'.*.enum.'@'.1]", path);
+                        }
+                        // optional remaining items
+                        // other constraints
+                        if (likely(res))
+                            res = jm_str_array_is_unique(pval_1, path, rep);
+                    }
+                    else
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected array size [.'$Schema'.'|'.*.enum]", path);
+                        res = false;
                     }
                 }
                 else
                 {
-                    if (unlikely(json_object_get(val, "elements") != NULL))
-                    {
-                        // .'$Schema'.'|'.3
-                        res = _jm_obj_9(val, path, rep);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.3]", path);
-                        }
-                    }
-                    else
-                    {
-                        if (json_object_get(val, "properties") != NULL)
-                        {
-                            // .'$Schema'.'|'.4
-                            res = _jm_obj_8(val, path, rep);
-                            if (unlikely(! res))
-                            {
-                                if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.4]", path);
-                            }
-                        }
-                        else
-                            res = false;
-                        if (! res)
-                        {
-                            if (json_object_get(val, "optionalProperties") != NULL)
-                            {
-                                // .'$Schema'.'|'.5
-                                res = _jm_obj_7(val, path, rep);
-                                if (unlikely(! res))
-                                {
-                                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.5]", path);
-                                }
-                            }
-                            else
-                                res = false;
-                            if (! res)
-                            {
-                                if (unlikely(json_object_get(val, "values") != NULL))
-                                {
-                                    // .'$Schema'.'|'.6
-                                    res = _jm_obj_6(val, path, rep);
-                                    if (unlikely(! res))
-                                    {
-                                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.6]", path);
-                                    }
-                                }
-                                else
-                                {
-                                    if (unlikely(json_object_get(val, "discriminator") != NULL))
-                                    {
-                                        // .'$Schema'.'|'.7
-                                        res = _jm_obj_4(val, path, rep);
-                                        if (unlikely(! res))
-                                        {
-                                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.7]", path);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        // .'$Schema'.'|'.8
-                                        res = _jm_obj_3(val, path, rep);
-                                        if (unlikely(! res))
-                                        {
-                                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.8]", path);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    if (rep) jm_report_add_entry(rep, "expecting an array [.'$Schema'.'|'.*.enum.@]", path);
+                    res = false;
                 }
+                compats_1 &= 0x4;
+                must_2_0 += 1;
             }
+            else if (unlikely(jm_str_eq_8(prop_1, 0x73746e656d656c65LL) && jm_str_eq_0(prop_1 + 8)))
+            {
+                // .'$Schema'.'|'.*.elements
+                res = json_model_14(pval_1, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path);
+                }
+                compats_1 &= 0x8;
+                must_3_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_1, 0x69747265706f7270LL) && jm_str_eq_3(prop_1 + 8, 0x00007365)))
+            {
+                // .'$Schema'.'|'.*.properties
+                res = json_model_4(pval_1, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path);
+                }
+                compats_1 &= 0x30;
+                must_4_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_1, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop_1 + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop_1 + 16, 0x00007365)))
+            {
+                // .'$Schema'.'|'.*.optionalProperties
+                res = json_model_4(pval_1, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path);
+                }
+                compats_1 &= 0x30;
+                must_5_0 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_1, 0x6e6f697469646461LL) && jm_str_eq_8(prop_1 + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop_1 + 16, 0x0000000073656974LL)))
+            {
+                // .'$Schema'.'|'.*.additionalProperties
+                res = json_is_boolean(pval_1);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$Schema'.'|'.*.additionalProperties]", path);
+                }
+                compats_1 &= 0x30;
+            }
+            else if (unlikely(jm_str_eq_7(prop_1, 0x00007365756c6176LL)))
+            {
+                // .'$Schema'.'|'.*.values
+                res = json_model_14(pval_1, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.values]", path);
+                }
+                compats_1 &= 0x40;
+                must_6_0 += 1;
+            }
+            else if (jm_str_eq_8(prop_1, 0x696d697263736964LL) && jm_str_eq_6(prop_1 + 8, 0x000000726f74616eLL))
+            {
+                // .'$Schema'.'|'.*.discriminator
+                res = json_is_string(pval_1);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path);
+                }
+                compats_1 &= 0x80;
+                must_7_0 += 1;
+            }
+            else if (likely(jm_str_eq_8(prop_1, 0x00676e697070616dLL)))
+            {
+                // .'$Schema'.'|'.*.mapping
+                res = _jm_obj_1(pval_1, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Schema'.'|'.*.mapping]", path);
+                }
+                compats_1 &= 0x80;
+                must_7_0 += 1;
+            }
+            else
+            {
+                // closed
+                res = false;
+                if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$Schema'.'|']", path);
+            }
+            if (unlikely(compats_1 == 0x0))
+            {
+                res = false;
+                if (rep) jm_report_add_entry(rep, "no option left  [.'$Schema'.'|']", path);
+            }
+            if (unlikely(! res))
+                break;
         }
-        if (likely(res))
+        if (res)
         {
-            if (rep) jm_report_free_entries(rep);
+            // must checks
+            res = (compats_1 & 0x100) || (compats_1 & 0x1) && must_0_1 == 1 || (compats_1 & 0x2) && must_1_1 == 1 || (compats_1 & 0x4) && must_2_0 == 1 || (compats_1 & 0x8) && must_3_0 == 1 || (compats_1 & 0x10) && must_4_0 == 1 || (compats_1 & 0x20) && must_5_0 == 1 || (compats_1 & 0x40) && must_6_0 == 1 || (compats_1 & 0x80) && must_7_0 == 2;
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$Schema'.'|']", path);
+            }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$Schema'.'|']", path);
+            if (rep) jm_report_add_entry(rep, "unexpected object [.'$Schema'.'|']", path);
         }
     }
     else
     {
+        res = false;
         if (rep) jm_report_add_entry(rep, "unexpected type [.'$Schema'.'|']", path);
     }
     return res;
-}
-
-// object .'$RootSchema'.'|'.8
-static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_21 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.8.definitions
-            res = json_model_4(pval, (path ? &lpath_21 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.8.definitions]", (path ? &lpath_21 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.8.definitions]", (path ? &lpath_21 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.8.metadata
-            res = json_model_2(pval, (path ? &lpath_21 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.8.metadata]", (path ? &lpath_21 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.8.metadata]", (path ? &lpath_21 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.8.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.8.nullable]", (path ? &lpath_21 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.8.nullable]", (path ? &lpath_21 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.8]", (path ? &lpath_21 : NULL));
-        return false;
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.7.mapping
-static INLINE bool _jm_obj_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$RootSchema'.'|'.7.mapping]", path);
-        return false;
-    }
-    bool res;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_23 = (jm_path_t) { prop, 0, path, NULL };
-        // handle other props
-        // .'$RootSchema'.'|'.7.mapping.''
-        res = json_model_10(pval, (path ? &lpath_23 : NULL), rep);
-        if (unlikely(! res))
-        {
-            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Properties\" [.'$RootSchema'.'|'.7.mapping.'']", (path ? &lpath_23 : NULL));
-            return false;
-        }
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.7
-static INLINE bool _jm_obj_14(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_22 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x696d697263736964LL) && jm_str_eq_6(prop + 8, 0x000000726f74616eLL)))
-        {
-            // handle must discriminator property
-            must_count += 1;
-            // .'$RootSchema'.'|'.7.discriminator
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$RootSchema'.'|'.7.discriminator]", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.7.discriminator]", (path ? &lpath_22 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (unlikely(jm_str_eq_8(prop, 0x00676e697070616dLL)))
-        {
-            // handle must mapping property
-            must_count += 1;
-            // .'$RootSchema'.'|'.7.mapping
-            res = _jm_obj_15(pval, (path ? &lpath_22 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.7.mapping]", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.7.mapping]", (path ? &lpath_22 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.7.definitions
-            res = json_model_4(pval, (path ? &lpath_22 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.7.definitions]", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.7.definitions]", (path ? &lpath_22 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.7.metadata
-            res = json_model_2(pval, (path ? &lpath_22 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.7.metadata]", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.7.metadata]", (path ? &lpath_22 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.7.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.7.nullable]", (path ? &lpath_22 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.7.nullable]", (path ? &lpath_22 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.7]", (path ? &lpath_22 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "discriminator") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <discriminator> [.'$RootSchema'.'|'.7]", path);
-            }
-            if (! (json_object_get(val, "mapping") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <mapping> [.'$RootSchema'.'|'.7]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.6
-static INLINE bool _jm_obj_16(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_24 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_7(prop, 0x00007365756c6176LL)))
-        {
-            // handle must values property
-            must_count += 1;
-            // .'$RootSchema'.'|'.6.values
-            res = json_model_14(pval, (path ? &lpath_24 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.6.values]", (path ? &lpath_24 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.6.values]", (path ? &lpath_24 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.6.definitions
-            res = json_model_4(pval, (path ? &lpath_24 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.6.definitions]", (path ? &lpath_24 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.6.definitions]", (path ? &lpath_24 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.6.metadata
-            res = json_model_2(pval, (path ? &lpath_24 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.6.metadata]", (path ? &lpath_24 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.6.metadata]", (path ? &lpath_24 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.6.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.6.nullable]", (path ? &lpath_24 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.6.nullable]", (path ? &lpath_24 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.6]", (path ? &lpath_24 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "values") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <values> [.'$RootSchema'.'|'.6]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.5
-static INLINE bool _jm_obj_17(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_25 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop + 16, 0x00007365)))
-        {
-            // handle must optionalProperties property
-            must_count += 1;
-            // .'$RootSchema'.'|'.5.optionalProperties
-            res = json_model_4(pval, (path ? &lpath_25 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$RootSchema'.'|'.5.optionalProperties]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.5.optionalProperties]", (path ? &lpath_25 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.5.definitions
-            res = json_model_4(pval, (path ? &lpath_25 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.5.definitions]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.5.definitions]", (path ? &lpath_25 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (unlikely(jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.5.metadata
-            res = json_model_2(pval, (path ? &lpath_25 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.5.metadata]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.5.metadata]", (path ? &lpath_25 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (unlikely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.5.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.5.nullable]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.5.nullable]", (path ? &lpath_25 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x69747265706f7270LL) && jm_str_eq_3(prop + 8, 0x00007365))
-        {
-            // handle may properties property
-            // .'$RootSchema'.'|'.5.properties
-            res = json_model_4(pval, (path ? &lpath_25 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$RootSchema'.'|'.5.properties]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.5.properties]", (path ? &lpath_25 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x6e6f697469646461LL) && jm_str_eq_8(prop + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop + 16, 0x0000000073656974LL)))
-        {
-            // handle may additionalProperties property
-            // .'$RootSchema'.'|'.5.additionalProperties
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.5.additionalProperties]", (path ? &lpath_25 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.5.additionalProperties]", (path ? &lpath_25 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.5]", (path ? &lpath_25 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "optionalProperties") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <optionalProperties> [.'$RootSchema'.'|'.5]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.4
-static INLINE bool _jm_obj_18(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_26 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x69747265706f7270LL) && jm_str_eq_3(prop + 8, 0x00007365)))
-        {
-            // handle must properties property
-            must_count += 1;
-            // .'$RootSchema'.'|'.4.properties
-            res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$RootSchema'.'|'.4.properties]", (path ? &lpath_26 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.4.properties]", (path ? &lpath_26 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.4.definitions
-            res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.4.definitions]", (path ? &lpath_26 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.4.definitions]", (path ? &lpath_26 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (unlikely(jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.4.metadata
-            res = json_model_2(pval, (path ? &lpath_26 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.4.metadata]", (path ? &lpath_26 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.4.metadata]", (path ? &lpath_26 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (unlikely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.4.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.4.nullable]", (path ? &lpath_26 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.4.nullable]", (path ? &lpath_26 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop + 16, 0x00007365))
-        {
-            // handle may optionalProperties property
-            // .'$RootSchema'.'|'.4.optionalProperties
-            res = json_model_4(pval, (path ? &lpath_26 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$RootSchema'.'|'.4.optionalProperties]", (path ? &lpath_26 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.4.optionalProperties]", (path ? &lpath_26 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x6e6f697469646461LL) && jm_str_eq_8(prop + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop + 16, 0x0000000073656974LL)))
-        {
-            // handle may additionalProperties property
-            // .'$RootSchema'.'|'.4.additionalProperties
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.4.additionalProperties]", (path ? &lpath_26 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.4.additionalProperties]", (path ? &lpath_26 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.4]", (path ? &lpath_26 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "properties") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <properties> [.'$RootSchema'.'|'.4]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.3
-static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_27 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_8(prop, 0x73746e656d656c65LL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle must elements property
-            must_count += 1;
-            // .'$RootSchema'.'|'.3.elements
-            res = json_model_14(pval, (path ? &lpath_27 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.3.elements]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.3.elements]", (path ? &lpath_27 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.3.definitions
-            res = json_model_4(pval, (path ? &lpath_27 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.3.definitions]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.3.definitions]", (path ? &lpath_27 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.3.metadata
-            res = json_model_2(pval, (path ? &lpath_27 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.3.metadata]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.3.metadata]", (path ? &lpath_27 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.3.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.3.nullable]", (path ? &lpath_27 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.3.nullable]", (path ? &lpath_27 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.3]", (path ? &lpath_27 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "elements") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <elements> [.'$RootSchema'.'|'.3]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.2
-static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_28 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_5(prop, 0x000000006d756e65LL)))
-        {
-            // handle must enum property
-            must_count += 1;
-            // .'$RootSchema'.'|'.2.enum
-            res = json_is_array(pval);
-            if (likely(res))
-            {
-                int64_t size_2 = jm_json_array_size(pval);
-                if (likely(size_2 >= 1))
-                {
-                    // unrolled prefix type check
-                    json_t * item_4 = jm_json_array_get(pval, 0);
-                    res = json_is_string(item_4);
-                    if (likely(res))
-                    {
-                        for (int64_t scan_2_idx = 1; scan_2_idx < size_2; scan_2_idx++)
-                        {
-                            json_t * item_5 = jm_json_array_get(pval, scan_2_idx);
-                            res = json_is_string(item_5);
-                            if (unlikely(! res))
-                            {
-                                jm_path_t scan_2_lpath = (jm_path_t) { NULL, scan_2_idx, (path ? &lpath_28 : NULL), NULL };
-                                if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$RootSchema'.'|'.2.enum.'@'.1]", ((path ? &lpath_28 : NULL) ? &scan_2_lpath : NULL));
-                                break;
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$RootSchema'.'|'.2.enum.'@'.1]", (path ? &lpath_28 : NULL));
-                    }
-                    // optional remaining items
-                    // other constraints
-                    if (likely(res))
-                        res = jm_str_array_is_unique(pval, (path ? &lpath_28 : NULL), rep);
-                }
-                else
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected array size [.'$RootSchema'.'|'.2.enum]", (path ? &lpath_28 : NULL));
-                    res = false;
-                }
-            }
-            else
-            {
-                if (rep) jm_report_add_entry(rep, "expecting an array [.'$RootSchema'.'|'.2.enum.@]", (path ? &lpath_28 : NULL));
-                res = false;
-            }
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.2.enum]", (path ? &lpath_28 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.2.definitions
-            res = json_model_4(pval, (path ? &lpath_28 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.2.definitions]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.2.definitions]", (path ? &lpath_28 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.2.metadata
-            res = json_model_2(pval, (path ? &lpath_28 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.2.metadata]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.2.metadata]", (path ? &lpath_28 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.2.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.2.nullable]", (path ? &lpath_28 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.2.nullable]", (path ? &lpath_28 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.2]", (path ? &lpath_28 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "enum") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <enum> [.'$RootSchema'.'|'.2]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$RootSchema'.'|'.1
-static INLINE bool _jm_obj_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    // value known to be an object
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_29 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_4(prop, 0x00666572)))
-        {
-            // handle must ref property
-            must_count += 1;
-            // .'$RootSchema'.'|'.1.ref
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$RootSchema'.'|'.1.ref]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.1.ref]", (path ? &lpath_29 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.1.definitions
-            res = json_model_4(pval, (path ? &lpath_29 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.1.definitions]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.1.definitions]", (path ? &lpath_29 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.1.metadata
-            res = json_model_2(pval, (path ? &lpath_29 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.1.metadata]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.1.metadata]", (path ? &lpath_29 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.1.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.1.nullable]", (path ? &lpath_29 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.1.nullable]", (path ? &lpath_29 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.1]", (path ? &lpath_29 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "ref") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <ref> [.'$RootSchema'.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
 }
 
 static INLINE bool _jm_cst_2_str_test(const char *s)
@@ -2367,83 +889,28 @@ static INLINE bool _jm_cst_2_str_test(const char *s)
     ;
 }
 
-// object .'$RootSchema'.'|'.0
-static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *rep)
+// object .'$RootSchema'.'|'.*.mapping
+static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    // value known to be an object
+    if (unlikely(! json_is_object(val)))
+    {
+        if (rep) jm_report_add_entry(rep, "not an object [.'$RootSchema'.'|'.*.mapping]", path);
+        return false;
+    }
     bool res;
-    int64_t must_count = 0;
     const char *prop;
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_30 = (jm_path_t) { prop, 0, path, NULL };
-        if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
+        jm_path_t lpath_10 = (jm_path_t) { prop, 0, path, NULL };
+        // handle other props
+        // .'$RootSchema'.'|'.*.mapping.''
+        res = json_model_10(pval, (path ? &lpath_10 : NULL), rep);
+        if (unlikely(! res))
         {
-            // handle must type property
-            must_count += 1;
-            // .'$RootSchema'.'|'.0.type
-            res = json_is_string(pval) && _jm_cst_2_str_test(json_string_value(pval));
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "value not in enum [.'$RootSchema'.'|'.0.type.'|']", (path ? &lpath_30 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$RootSchema'.'|'.0.type]", (path ? &lpath_30 : NULL));
-                return false;
-            }
-            continue;
+            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Properties\" [.'$RootSchema'.'|'.*.mapping.'']", (path ? &lpath_10 : NULL));
+            return false;
         }
-        if (unlikely(jm_str_eq_8(prop, 0x6974696e69666564LL) && jm_str_eq_4(prop + 8, 0x00736e6f)))
-        {
-            // handle may definitions property
-            // .'$RootSchema'.'|'.0.definitions
-            res = json_model_4(pval, (path ? &lpath_30 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.0.definitions]", (path ? &lpath_30 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.0.definitions]", (path ? &lpath_30 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (jm_str_eq_8(prop, 0x617461646174656dLL) && jm_str_eq_0(prop + 8))
-        {
-            // handle may metadata property
-            // .'$RootSchema'.'|'.0.metadata
-            res = json_model_2(pval, (path ? &lpath_30 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.0.metadata]", (path ? &lpath_30 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.0.metadata]", (path ? &lpath_30 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_8(prop, 0x656c62616c6c756eLL) && jm_str_eq_0(prop + 8)))
-        {
-            // handle may nullable property
-            // .'$RootSchema'.'|'.0.nullable
-            res = json_is_boolean(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.0.nullable]", (path ? &lpath_30 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$RootSchema'.'|'.0.nullable]", (path ? &lpath_30 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$RootSchema'.'|'.0]", (path ? &lpath_30 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "type") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <type> [.'$RootSchema'.'|'.0]", path);
-            }
-        }
-        return false;
     }
     return true;
 }
@@ -2451,127 +918,230 @@ static INLINE bool _jm_obj_22(const json_t *val, jm_path_t *path, jm_report_t *r
 // check $RootSchema (.'$RootSchema')
 static bool json_model_15(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // .'$RootSchema'
-    bool res = json_is_object(val);
-    if (likely(res))
+    if (likely(json_is_object(val)))
     {
-        if (unlikely(json_object_get(val, "type") != NULL))
+        // .'$RootSchema'.'|'
+        res = true;
+        int64_t compats_2 = 511;
+        int64_t must_0_2 = 0;
+        int64_t must_1_2 = 0;
+        int64_t must_2_1 = 0;
+        int64_t must_3_1 = 0;
+        int64_t must_4_1 = 0;
+        int64_t must_5_1 = 0;
+        int64_t must_6_1 = 0;
+        int64_t must_7_1 = 0;
+        const char *prop_2;
+        json_t *pval_2;
+        json_object_foreach((json_t *) val, prop_2, pval_2)
         {
-            // .'$RootSchema'.'|'.0
-            res = _jm_obj_22(val, path, rep);
-            if (unlikely(! res))
+            if (unlikely(jm_str_eq_5(prop_2, 0x0000000065707974LL)))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.0]", path);
-            }
-        }
-        else
-        {
-            if (unlikely(json_object_get(val, "ref") != NULL))
-            {
-                // .'$RootSchema'.'|'.1
-                res = _jm_obj_21(val, path, rep);
+                // .'$RootSchema'.'|'.*.type
+                res = json_is_string(pval_2) && _jm_cst_2_str_test(json_string_value(pval_2));
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.1]", path);
+                    if (rep) jm_report_add_entry(rep, "value not in enum [.'$RootSchema'.'|'.*.type.'|']", path);
+                }
+                compats_2 &= 0x1;
+                must_0_2 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_2, 0x6974696e69666564LL) && jm_str_eq_4(prop_2 + 8, 0x00736e6f)))
+            {
+                // .'$RootSchema'.'|'.*.definitions
+                res = json_model_4(pval_2, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path);
                 }
             }
-            else
+            else if (unlikely(jm_str_eq_8(prop_2, 0x617461646174656dLL) && jm_str_eq_0(prop_2 + 8)))
             {
-                if (unlikely(json_object_get(val, "enum") != NULL))
+                // .'$RootSchema'.'|'.*.metadata
+                res = json_model_2(pval_2, path, rep);
+                if (unlikely(! res))
                 {
-                    // .'$RootSchema'.'|'.2
-                    res = _jm_obj_20(val, path, rep);
-                    if (unlikely(! res))
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.*.metadata]", path);
+                }
+            }
+            else if (unlikely(jm_str_eq_8(prop_2, 0x656c62616c6c756eLL) && jm_str_eq_0(prop_2 + 8)))
+            {
+                // .'$RootSchema'.'|'.*.nullable
+                res = json_is_boolean(pval_2);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.*.nullable]", path);
+                }
+            }
+            else if (unlikely(jm_str_eq_4(prop_2, 0x00666572)))
+            {
+                // .'$RootSchema'.'|'.*.ref
+                res = json_is_string(pval_2);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$RootSchema'.'|'.*.ref]", path);
+                }
+                compats_2 &= 0x2;
+                must_1_2 += 1;
+            }
+            else if (unlikely(jm_str_eq_5(prop_2, 0x000000006d756e65LL)))
+            {
+                // .'$RootSchema'.'|'.*.enum
+                res = json_is_array(pval_2);
+                if (likely(res))
+                {
+                    int64_t size_2 = jm_json_array_size(pval_2);
+                    if (likely(size_2 >= 1))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.2]", path);
+                        // unrolled prefix type check
+                        json_t * item_4 = jm_json_array_get(pval_2, 0);
+                        res = json_is_string(item_4);
+                        if (likely(res))
+                        {
+                            for (int64_t scan_2_idx = 1; scan_2_idx < size_2; scan_2_idx++)
+                            {
+                                json_t * item_5 = jm_json_array_get(pval_2, scan_2_idx);
+                                res = json_is_string(item_5);
+                                if (unlikely(! res))
+                                {
+                                    jm_path_t scan_2_lpath = (jm_path_t) { NULL, scan_2_idx, path, NULL };
+                                    if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$RootSchema'.'|'.*.enum.'@'.1]", (path ? &scan_2_lpath : NULL));
+                                    break;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected array item type [.'$RootSchema'.'|'.*.enum.'@'.1]", path);
+                        }
+                        // optional remaining items
+                        // other constraints
+                        if (likely(res))
+                            res = jm_str_array_is_unique(pval_2, path, rep);
+                    }
+                    else
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected array size [.'$RootSchema'.'|'.*.enum]", path);
+                        res = false;
                     }
                 }
                 else
                 {
-                    if (unlikely(json_object_get(val, "elements") != NULL))
-                    {
-                        // .'$RootSchema'.'|'.3
-                        res = _jm_obj_19(val, path, rep);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.3]", path);
-                        }
-                    }
-                    else
-                    {
-                        if (json_object_get(val, "properties") != NULL)
-                        {
-                            // .'$RootSchema'.'|'.4
-                            res = _jm_obj_18(val, path, rep);
-                            if (unlikely(! res))
-                            {
-                                if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.4]", path);
-                            }
-                        }
-                        else
-                            res = false;
-                        if (! res)
-                        {
-                            if (json_object_get(val, "optionalProperties") != NULL)
-                            {
-                                // .'$RootSchema'.'|'.5
-                                res = _jm_obj_17(val, path, rep);
-                                if (unlikely(! res))
-                                {
-                                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.5]", path);
-                                }
-                            }
-                            else
-                                res = false;
-                            if (! res)
-                            {
-                                if (unlikely(json_object_get(val, "values") != NULL))
-                                {
-                                    // .'$RootSchema'.'|'.6
-                                    res = _jm_obj_16(val, path, rep);
-                                    if (unlikely(! res))
-                                    {
-                                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.6]", path);
-                                    }
-                                }
-                                else
-                                {
-                                    if (unlikely(json_object_get(val, "discriminator") != NULL))
-                                    {
-                                        // .'$RootSchema'.'|'.7
-                                        res = _jm_obj_14(val, path, rep);
-                                        if (unlikely(! res))
-                                        {
-                                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.7]", path);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        // .'$RootSchema'.'|'.8
-                                        res = _jm_obj_13(val, path, rep);
-                                        if (unlikely(! res))
-                                        {
-                                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.8]", path);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    if (rep) jm_report_add_entry(rep, "expecting an array [.'$RootSchema'.'|'.*.enum.@]", path);
+                    res = false;
                 }
+                compats_2 &= 0x4;
+                must_2_1 += 1;
             }
+            else if (unlikely(jm_str_eq_8(prop_2, 0x73746e656d656c65LL) && jm_str_eq_0(prop_2 + 8)))
+            {
+                // .'$RootSchema'.'|'.*.elements
+                res = json_model_14(pval_2, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path);
+                }
+                compats_2 &= 0x8;
+                must_3_1 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_2, 0x69747265706f7270LL) && jm_str_eq_3(prop_2 + 8, 0x00007365)))
+            {
+                // .'$RootSchema'.'|'.*.properties
+                res = json_model_4(pval_2, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path);
+                }
+                compats_2 &= 0x30;
+                must_4_1 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_2, 0x6c616e6f6974706fLL) && jm_str_eq_8(prop_2 + 8, 0x69747265706f7250LL) && jm_str_eq_3(prop_2 + 16, 0x00007365)))
+            {
+                // .'$RootSchema'.'|'.*.optionalProperties
+                res = json_model_4(pval_2, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path);
+                }
+                compats_2 &= 0x30;
+                must_5_1 += 1;
+            }
+            else if (unlikely(jm_str_eq_8(prop_2, 0x6e6f697469646461LL) && jm_str_eq_8(prop_2 + 8, 0x7265706f72506c61LL) && jm_str_eq_5(prop_2 + 16, 0x0000000073656974LL)))
+            {
+                // .'$RootSchema'.'|'.*.additionalProperties
+                res = json_is_boolean(pval_2);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "not a bool [.'$RootSchema'.'|'.*.additionalProperties]", path);
+                }
+                compats_2 &= 0x30;
+            }
+            else if (unlikely(jm_str_eq_7(prop_2, 0x00007365756c6176LL)))
+            {
+                // .'$RootSchema'.'|'.*.values
+                res = json_model_14(pval_2, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.values]", path);
+                }
+                compats_2 &= 0x40;
+                must_6_1 += 1;
+            }
+            else if (jm_str_eq_8(prop_2, 0x696d697263736964LL) && jm_str_eq_6(prop_2 + 8, 0x000000726f74616eLL))
+            {
+                // .'$RootSchema'.'|'.*.discriminator
+                res = json_is_string(pval_2);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path);
+                }
+                compats_2 &= 0x80;
+                must_7_1 += 1;
+            }
+            else if (likely(jm_str_eq_8(prop_2, 0x00676e697070616dLL)))
+            {
+                // .'$RootSchema'.'|'.*.mapping
+                res = _jm_obj_2(pval_2, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$RootSchema'.'|'.*.mapping]", path);
+                }
+                compats_2 &= 0x80;
+                must_7_1 += 1;
+            }
+            else
+            {
+                // closed
+                res = false;
+                if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$RootSchema'.'|']", path);
+            }
+            if (unlikely(compats_2 == 0x0))
+            {
+                res = false;
+                if (rep) jm_report_add_entry(rep, "no option left  [.'$RootSchema'.'|']", path);
+            }
+            if (unlikely(! res))
+                break;
         }
-        if (likely(res))
+        if (res)
         {
-            if (rep) jm_report_free_entries(rep);
+            // must checks
+            res = (compats_2 & 0x100) || (compats_2 & 0x1) && must_0_2 == 1 || (compats_2 & 0x2) && must_1_2 == 1 || (compats_2 & 0x4) && must_2_1 == 1 || (compats_2 & 0x8) && must_3_1 == 1 || (compats_2 & 0x10) && must_4_1 == 1 || (compats_2 & 0x20) && must_5_1 == 1 || (compats_2 & 0x40) && must_6_1 == 1 || (compats_2 & 0x80) && must_7_1 == 2;
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$RootSchema'.'|']", path);
+            }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "no model matched [.'$RootSchema'.'|']", path);
+            if (rep) jm_report_add_entry(rep, "unexpected object [.'$RootSchema'.'|']", path);
         }
     }
     else
     {
+        res = false;
         if (rep) jm_report_add_entry(rep, "unexpected type [.'$RootSchema'.'|']", path);
     }
     return res;
