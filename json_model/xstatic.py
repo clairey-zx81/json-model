@@ -842,10 +842,11 @@ class CodeGenerator:
             conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
 
         for prop, (pmodel, pcompat) in pmiscs.items():
+            lpath = mpath + [None, prop]
             cond_idx += 1
             assert isinstance(prop, str) and prop.startswith("/")
-            test = self._regExpr(jm, prop, pname, mpath, True)
-            valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
+            test = self._regExpr(jm, prop, pname, vpath, True)
+            valcode: Block = self._compileModel(jm, pmodel, lpath, res, pval, vpath, known)
 
             if open_models:
                 valcode += gen.if_stmt(
