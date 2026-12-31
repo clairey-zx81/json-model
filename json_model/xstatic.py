@@ -865,7 +865,8 @@ class CodeGenerator:
         if open_models:  # allowed for open objects
             final = gen.lcom("unexpected prop") + update_compats_musts(set(open_models), set())
         else:  # closed
-            final = gen.lcom("closed") + gen.bool_var(res, gen.const(False))
+            final = gen.lcom("closed") + gen.bool_var(res, gen.const(False)) + \
+                gen.report(f"unexpected prop on closed object [{smpath}]", vpath)
 
         body: Block = gen.mif_stmt(conds, final)
 
@@ -875,7 +876,8 @@ class CodeGenerator:
         if compats in needed:
             body += gen.if_stmt(                                         # if
                 gen.num_cmp(compats, "=", gen.const(0), hexa=True),      #   compats == 0
-                gen.bool_var(res, gen.const(False)),                     # then res = F
+                gen.bool_var(res, gen.const(False)) +                    # then res = F
+                gen.report(f"no option left  [{smpath}]", vpath),        #    report
                 likely=False,
             )
 
@@ -961,14 +963,21 @@ class CodeGenerator:
                     check = gen.and_op(smexpr, check)
             else:
                 check = smexpr
-            code += gen.if_stmt(res, gen.lcom("must checks") + gen.bool_var(res, check))
+            code += gen.if_stmt(                                    # if
+                res,                                                #    res
+                gen.lcom("must checks") +                           # then // ...
+                gen.bool_var(res, check) +                          #   and check
+                self._gen_report(res, f"failed mandatory prop check [{smpath}]", vpath),  # report?
+                gen.report(f"unexpected object [{smpath}]", vpath)   # else report
+            )
 
         # check for object
         return (
-            gen.if_stmt(                              # if
-                gen.is_a(val, dict),                  #   val is obj
-                code,                                 # then checks...
-                gen.bool_var(res, gen.const(False)),  # else res = F
+            gen.if_stmt(                                           # if
+                gen.is_a(val, dict),                               #   val is obj
+                code,                                              # then checks...
+                gen.bool_var(res, gen.const(False)) +              # else res = F
+                gen.report(f"unexpected type [{smpath}]", vpath),
                 likely=True,
             )
         )
