@@ -11714,7 +11714,7 @@ const char *check_model_init(void)
         check_model_map_tab[28] = (jm_propmap_t) { "Header", json_model_29 };
         check_model_map_tab[29] = (jm_propmap_t) { "Tag", json_model_30 };
         check_model_map_tab[30] = (jm_propmap_t) { "Reference", json_model_31 };
-        check_model_map_tab[31] = (jm_propmap_t) { "schema", json_model_48 };
+        check_model_map_tab[31] = (jm_propmap_t) { "schema", json_model_63 };
         check_model_map_tab[32] = (jm_propmap_t) { "Schema", json_model_33 };
         check_model_map_tab[33] = (jm_propmap_t) { "Discriminator", json_model_34 };
         check_model_map_tab[34] = (jm_propmap_t) { "xml", json_model_35 };

@@ -10462,7 +10462,7 @@ public class openapi_31 extends ModelChecker
             openapi_31_map_pmap.put("Header", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_29(o, p, r);} });
             openapi_31_map_pmap.put("Tag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_30(o, p, r);} });
             openapi_31_map_pmap.put("Reference", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_31(o, p, r);} });
-            openapi_31_map_pmap.put("schema", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_48(o, p, r);} });
+            openapi_31_map_pmap.put("schema", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_63(o, p, r);} });
             openapi_31_map_pmap.put("Schema", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_33(o, p, r);} });
             openapi_31_map_pmap.put("Discriminator", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_34(o, p, r);} });
             openapi_31_map_pmap.put("xml", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_35(o, p, r);} });

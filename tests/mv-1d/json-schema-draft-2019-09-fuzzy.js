@@ -29,7 +29,7 @@ function json_model_3(val, path, rep)
 function json_model_1(val, path, rep)
 {
     // .
-    let res = json_model_3(val, path, rep)
+    let res = json_model_18(val, path, rep)
     if (! res)
         rep !== null && rep.push(["unexpected value for model \"$schema\" [.]", path])
     return res
@@ -767,8 +767,8 @@ export function check_model_init()
         _jm_cst_0.add("number")
         _jm_cst_0.add("object")
         _jm_cst_0.add("string")
-        check_model_map.set("", json_model_3)
-        check_model_map.set("schema", json_model_3)
+        check_model_map.set("", json_model_18)
+        check_model_map.set("schema", json_model_18)
     }
 }
 

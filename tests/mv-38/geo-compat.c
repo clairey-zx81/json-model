@@ -1106,7 +1106,7 @@ const char *check_model_init(void)
         _jm_map_0_tab[4] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Polygon" } }, _jm_obj_4 };
         _jm_map_0_tab[5] = (jm_constmap_t) { (jm_constant_t) { 13, { .s = "MultiPolygon" } }, _jm_obj_5 };
         jm_sort_constmap(_jm_map_0_tab, 6);
-        check_model_map_tab[0] = (jm_propmap_t) { "", json_model_1 };
+        check_model_map_tab[0] = (jm_propmap_t) { "", json_model_17 };
         check_model_map_tab[1] = (jm_propmap_t) { "position", json_model_3 };
         check_model_map_tab[2] = (jm_propmap_t) { "coord_array", json_model_4 };
         check_model_map_tab[3] = (jm_propmap_t) { "linear_ring", json_model_5 };

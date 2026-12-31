@@ -1497,7 +1497,7 @@ sub check_model_init()
             "writeOnly" => \&_jm_f_45,
         );
         %check_model_map = (
-            "" => \&json_model_2,
+            "" => \&json_model_17,
             "URI-REFERENCE" => \&json_model_3,
             "core" => \&json_model_4,
             "meta" => \&json_model_5,

@@ -1534,7 +1534,7 @@ public class geo extends ModelChecker
             _jm_map_1_cmap.put(json.safeJSON("\"Feature\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
             _jm_map_1_cmap.put(json.safeJSON("\"FeatureCollection\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} });
             geo_map_pmap = new HashMap<String, Checker>();
-            geo_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
+            geo_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_16(o, p, r);} });
             geo_map_pmap.put("position", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
             geo_map_pmap.put("coord_array", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
             geo_map_pmap.put("linear_ring", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });

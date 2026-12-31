@@ -600,7 +600,7 @@ sub check_model_init()
             "type" => \&_jm_f_25,
         );
         %check_model_map = (
-            "" => \&json_model_1,
+            "" => \&json_model_3,
             "allTypes" => \&json_model_2,
             "Schema" => \&json_model_3,
         );

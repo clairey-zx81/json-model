@@ -1106,7 +1106,7 @@ $$ LANGUAGE PLpgSQL;
 CREATE OR REPLACE FUNCTION check_model_map(name TEXT)
 RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
-  map JSONB := JSONB '{"":"json_model_1","position":"json_model_3","coord_array":"json_model_4","linear_ring":"json_model_5","bbox":"json_model_6","Point":"json_model_7","MultiPoint":"json_model_8","LineString":"json_model_9","MultiLineString":"json_model_10","Polygon":"json_model_11","MultiPolygon":"json_model_12","geometry":"json_model_13","GeometryCollection":"json_model_14","Feature":"json_model_15","FeatureCollection":"json_model_16","Geo":"json_model_17"}';
+  map JSONB := JSONB '{"":"json_model_17","position":"json_model_3","coord_array":"json_model_4","linear_ring":"json_model_5","bbox":"json_model_6","Point":"json_model_7","MultiPoint":"json_model_8","LineString":"json_model_9","MultiLineString":"json_model_10","Polygon":"json_model_11","MultiPolygon":"json_model_12","geometry":"json_model_13","GeometryCollection":"json_model_14","Feature":"json_model_15","FeatureCollection":"json_model_16","Geo":"json_model_17"}';
 BEGIN
   RETURN map->>name;
 END;

@@ -878,7 +878,7 @@ sub check_model_init()
             "MultiPolygon" => \&_jm_obj_5,
         );
         %check_model_map = (
-            "" => \&json_model_1,
+            "" => \&json_model_17,
             "position" => \&json_model_3,
             "coord_array" => \&json_model_4,
             "linear_ring" => \&json_model_5,

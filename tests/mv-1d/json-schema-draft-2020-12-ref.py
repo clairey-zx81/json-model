@@ -1060,7 +1060,7 @@ def check_model_init():
         }
         global check_model_map
         check_model_map = {
-            "": json_model_2,
+            "": json_model_17,
             "URI-REFERENCE": json_model_3,
             "core": json_model_4,
             "meta": json_model_5,

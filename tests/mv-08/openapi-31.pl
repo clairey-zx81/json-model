@@ -9906,7 +9906,7 @@ sub check_model_init()
             "Header" => \&json_model_29,
             "Tag" => \&json_model_30,
             "Reference" => \&json_model_31,
-            "schema" => \&json_model_48,
+            "schema" => \&json_model_63,
             "Schema" => \&json_model_33,
             "Discriminator" => \&json_model_34,
             "xml" => \&json_model_35,

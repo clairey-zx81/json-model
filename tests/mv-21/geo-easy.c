@@ -1201,7 +1201,7 @@ const char *check_model_init(void)
         _jm_map_1_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "Feature" } }, json_model_14 };
         _jm_map_1_tab[2] = (jm_constmap_t) { (jm_constant_t) { 18, { .s = "FeatureCollection" } }, json_model_15 };
         jm_sort_constmap(_jm_map_1_tab, 3);
-        check_model_map_tab[0] = (jm_propmap_t) { "", json_model_1 };
+        check_model_map_tab[0] = (jm_propmap_t) { "", json_model_16 };
         check_model_map_tab[1] = (jm_propmap_t) { "position", json_model_2 };
         check_model_map_tab[2] = (jm_propmap_t) { "coord_array", json_model_3 };
         check_model_map_tab[3] = (jm_propmap_t) { "linear_ring", json_model_4 };

@@ -542,7 +542,7 @@ export function check_model_init()
         json_model_3_map.set("requires", _jm_f_23)
         json_model_3_map.set("title", _jm_f_24)
         json_model_3_map.set("type", _jm_f_25)
-        check_model_map.set("", json_model_1)
+        check_model_map.set("", json_model_3)
         check_model_map.set("allTypes", json_model_2)
         check_model_map.set("Schema", json_model_3)
     }

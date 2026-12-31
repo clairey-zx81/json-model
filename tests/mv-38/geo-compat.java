@@ -948,7 +948,7 @@ public class geo_compat extends ModelChecker
             _jm_map_0_cmap.put(json.safeJSON("\"Polygon\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"MultiPolygon\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_5(o, p, r);} });
             geo_compat_map_pmap = new HashMap<String, Checker>();
-            geo_compat_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
+            geo_compat_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_17(o, p, r);} });
             geo_compat_map_pmap.put("position", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
             geo_compat_map_pmap.put("coord_array", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             geo_compat_map_pmap.put("linear_ring", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_5(o, p, r);} });

@@ -1106,7 +1106,7 @@ $$ LANGUAGE PLpgSQL;
 CREATE OR REPLACE FUNCTION check_model_map(name TEXT)
 RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
-  map JSONB := JSONB '{"":"json_model_2","URI-REFERENCE":"json_model_3","id":"json_model_3","core":"json_model_5","meta":"json_model_6","content":"json_model_7","format":"json_model_8","simpleTypes":"json_model_9","simpleTypesArray":"json_model_10","stringArray":"json_model_11","nonNegativeInteger":"json_model_12","validation":"json_model_13","schemaArray":"json_model_14","applicator":"json_model_15","ObjectSchema":"json_model_16","Schema":"json_model_17"}';
+  map JSONB := JSONB '{"":"json_model_17","URI-REFERENCE":"json_model_3","id":"json_model_3","core":"json_model_5","meta":"json_model_6","content":"json_model_7","format":"json_model_8","simpleTypes":"json_model_9","simpleTypesArray":"json_model_10","stringArray":"json_model_11","nonNegativeInteger":"json_model_12","validation":"json_model_13","schemaArray":"json_model_14","applicator":"json_model_15","ObjectSchema":"json_model_16","Schema":"json_model_17"}';
 BEGIN
   RETURN map->>name;
 END;
