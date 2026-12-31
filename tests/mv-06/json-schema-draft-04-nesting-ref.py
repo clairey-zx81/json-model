@@ -38,7 +38,7 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
 # check $ (.)
 def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
     # .
-    res: bool = json_model_4(val, path, rep)
+    res: bool = json_model_9(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"$schema\" [.]", path))
     return res
@@ -518,8 +518,8 @@ def check_model_init():
         _jm_cst_0 = {'array', 'boolean', 'integer', 'null', 'number', 'object', 'string'}
         global check_model_map
         check_model_map = {
-            "": json_model_4,
-            "schema": json_model_4,
+            "": json_model_9,
+            "schema": json_model_9,
         }
 
 # differed module cleanup

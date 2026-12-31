@@ -561,7 +561,7 @@ $$ LANGUAGE PLpgSQL;
 CREATE OR REPLACE FUNCTION check_model_map(name TEXT)
 RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
-  map JSONB := JSONB '{"":"json_model_2","URI-REFERENCE":"json_model_3","schemaArray":"json_model_4","simpleTypes":"json_model_5","typeArray":"json_model_6","ObjectSchema":"json_model_7","Schema":"json_model_8"}';
+  map JSONB := JSONB '{"":"json_model_8","URI-REFERENCE":"json_model_3","schemaArray":"json_model_4","simpleTypes":"json_model_5","typeArray":"json_model_6","ObjectSchema":"json_model_7","Schema":"json_model_8"}';
 BEGIN
   RETURN map->>name;
 END;

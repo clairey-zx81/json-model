@@ -697,7 +697,7 @@ sub check_model_init()
             "uniqueItems" => \&_jm_f_26,
         );
         %check_model_map = (
-            "" => \&json_model_2,
+            "" => \&json_model_9,
             "URI-REFERENCE" => \&json_model_3,
             "schemaArray" => \&json_model_4,
             "simpleTypes" => \&json_model_5,

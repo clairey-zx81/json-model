@@ -726,7 +726,7 @@ public class json_schema_draft_06 extends ModelChecker
             json_model_7_map_pmap.put("type", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_25(o, p, r);} });
             json_model_7_map_pmap.put("uniqueItems", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_26(o, p, r);} });
             json_schema_draft_06_map_pmap = new HashMap<String, Checker>();
-            json_schema_draft_06_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
+            json_schema_draft_06_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_8(o, p, r);} });
             json_schema_draft_06_map_pmap.put("URI-REFERENCE", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
             json_schema_draft_06_map_pmap.put("schemaArray", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
             json_schema_draft_06_map_pmap.put("simpleTypes", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });

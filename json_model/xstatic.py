@@ -17,6 +17,7 @@ from .model import JsonModel
 from .language import Language, Code, Block, BoolExpr, PathExpr, PropMap, JsonExpr, StrExpr, Var
 from .irep import IRep, evaluate, ir_evaluate
 from .iroptim import optimizeIR
+from .recurse import CONSTRAINT_KEYWORDS
 
 # probability of named optional props in an object
 MAY_P = 0.5
@@ -2615,10 +2616,18 @@ class CodeGenerator:
             tref = (ref,) if ref != "$" else tuple()
             fun = self._paths[tref] if tref in self._paths else fun0
 
-            while jm._isRef(jm._model):
-                jm = jm.resolveRef(jm._model, [])
-                if jm._id == jm0._id:  # oops direct reference
-                    raise Exception("infinite reference loop")
+            changed: bool = True
+            while changed:
+                changed = False
+                model = jm._model
+                # follow empty '@'
+                while isinstance(model, dict) and "@" in model and not set(model) & CONSTRAINT_KEYWORDS:
+                    model = model["@"]
+                if jm._isRef(model):
+                    changed = True
+                    jm = jm.resolveRef(model, [])
+                    if jm._id == jm0._id:  # oops direct reference
+                        raise Exception(f"infinite reference loop for {ref}")
                 fun = f"json_model_{jm._id}" if jm else fun0
 
             if fun in shortcuts:

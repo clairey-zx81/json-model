@@ -69,7 +69,7 @@ sub json_model_2($$$)
 {
     my ($val, $path, $rep) = @_;
     # .
-    my $res = json_model_4($val, $path, $rep);
+    my $res = json_model_9($val, $path, $rep);
     push @$rep, ["unexpected value for model \"\$schema\" [.]", $path] if defined $rep and not $res;
     return $res;
 }
@@ -724,8 +724,8 @@ sub check_model_init()
             "object" => 1,
         );
         %check_model_map = (
-            "" => \&json_model_4,
-            "schema" => \&json_model_4,
+            "" => \&json_model_9,
+            "schema" => \&json_model_9,
         );
     }
 }

@@ -723,7 +723,7 @@ sub check_model_init()
             "uniqueItems" => \&_jm_f_28,
         );
         %check_model_map = (
-            "" => \&json_model_2,
+            "" => \&json_model_7,
             "schemaArray" => \&json_model_3,
             "simpleTypes" => \&json_model_4,
             "stringArray" => \&json_model_5,

@@ -39,7 +39,7 @@ public class json_schema_draft_04_fuzzy_ref extends ModelChecker
     public boolean json_model_2(Object val, Path path, Report rep)
     {
         // .
-        boolean res = json_model_4(val, path, rep);
+        boolean res = json_model_9(val, path, rep);
         if (! res)
         {
             if (rep != null) rep.addEntry("unexpected value for model \"$schema\" [.]", path);
@@ -769,8 +769,8 @@ public class json_schema_draft_04_fuzzy_ref extends ModelChecker
             _jm_cst_0_set.add(json.safeJSON("\"array\""));
             _jm_cst_0_set.add(json.safeJSON("\"object\""));
             json_schema_draft_04_fuzzy_ref_map_pmap = new HashMap<String, Checker>();
-            json_schema_draft_04_fuzzy_ref_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            json_schema_draft_04_fuzzy_ref_map_pmap.put("schema", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            json_schema_draft_04_fuzzy_ref_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_9(o, p, r);} });
+            json_schema_draft_04_fuzzy_ref_map_pmap.put("schema", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_9(o, p, r);} });
                 super.init(json);
             }
             catch (Exception e) {

@@ -3,6 +3,7 @@
 ## Current Tasks
 
 - [x] model: ensure failure on http download errors
+- [x] xstatic: make call shortcut handle simple `@` to help with model root handling
 - [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"

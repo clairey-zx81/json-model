@@ -775,7 +775,7 @@ sub check_model_init()
             "writeOnly" => \&_jm_f_32,
         );
         %check_model_map = (
-            "" => \&json_model_2,
+            "" => \&json_model_8,
             "URI-REFERENCE" => \&json_model_3,
             "schemaArray" => \&json_model_4,
             "simpleTypes" => \&json_model_5,
