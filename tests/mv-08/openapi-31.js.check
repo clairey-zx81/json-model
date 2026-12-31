@@ -1,4 +1,4 @@
-openapi-31.values.json[0]: ERROR unexpected FAIL (.: failed mandatory prop check [.'$OpenAPI'.'|'])
+openapi-31.values.json[0]: PASS
 openapi-31.values.json[1]: FAIL (.: unexpected object [.'$OpenAPI'.'|']; .: unexpected value for model "/^3\\.1\\.\\d+(-.+)?$/" [.'$OpenAPI'.'|'.*.openapi])
 openapi-31.values.json[2]: FAIL (.: unexpected object [.'$OpenAPI'.'|']; .: unexpected value for model "$Info" [.'$OpenAPI'.'|'.*.info]; .title: invalid mandatory prop value [.'$Info'.title]; .title: unexpected value for model "" [.'$Info'.title])
 openapi-31.values.json[3]: FAIL (.: unexpected object [.'$OpenAPI'.'|']; .: unexpected value for model "$Info" [.'$OpenAPI'.'|'.*.info]; .version: invalid mandatory prop value [.'$Info'.version]; .version: unexpected value for model "" [.'$Info'.version])

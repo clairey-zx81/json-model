@@ -1,0 +1,13 @@
+openapi-31-models.values.json[0]: PASS
+openapi-31-models.values.json[1]: FAIL (.: unexpected object [.'$openapi#OpenAPI'.'|']; .: unexpected value for model "/^3\\.1\\.\\d+(-.+)?$/" [.'$openapi#OpenAPI'.'|'.*.openapi])
+openapi-31-models.values.json[2]: FAIL (.: unexpected object [.'$openapi#OpenAPI'.'|']; .: unexpected value for model "$Info" [.'$openapi#OpenAPI'.'|'.*.info]; .title: invalid mandatory prop value [.'$openapi#Info'.title]; .title: unexpected value for model "" [.'$openapi#Info'.title])
+openapi-31-models.values.json[3]: FAIL (.: unexpected object [.'$openapi#OpenAPI'.'|']; .: unexpected value for model "$Info" [.'$openapi#OpenAPI'.'|'.*.info]; .version: invalid mandatory prop value [.'$openapi#Info'.version]; .version: unexpected value for model "" [.'$openapi#Info'.version])
+openapi-31-models.values.json[4]: FAIL (.: failed mandatory prop check [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[5]: FAIL (.: failed mandatory prop check [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[6]: FAIL (.: failed mandatory prop check [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[7]: FAIL (.: unexpected type [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[8]: FAIL (.: unexpected type [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[9]: FAIL (.: unexpected type [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[10]: FAIL (.: unexpected type [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[11]: FAIL (.: unexpected type [.'$openapi#OpenAPI'.'|'])
+openapi-31-models.values.json[12]: FAIL (.: unexpected type [.'$openapi#OpenAPI'.'|'])

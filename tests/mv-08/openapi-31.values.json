@@ -1,5 +1,5 @@
 [
-  [ true,  {"openapi": "3.1.45927", "info": {"title": "Hello", "version": "acme"}} ],
+  [ true,  {"openapi": "3.1.45927", "info": {"title": "Hello", "version": "acme"}, "paths": {}} ],
   [ false, {"openapi": "3.2.0", "info": {"title": "Hello", "version": "acme"}} ],
   [ false, {"openapi": "3.1.0", "info": {"title": 42, "version": "acme"}} ],
   [ false, {"openapi": "3.1.0", "info": {"title": "Hello", "version": 1}} ],

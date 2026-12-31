@@ -244,7 +244,7 @@
           }
         },
         "/^x-/": "$ANY",
-        "?models": {
+        "models": {
           "": "$Model"
         },
         "#": "JsonModel 12"
@@ -346,7 +346,7 @@
             ]
           }
         },
-        "model": "$Model",
+        "?model": "$Model",
         "#": "JsonModel 18"
       },
       "parameterContentOnly": {
@@ -397,7 +397,6 @@
           {
             "name": "",
             "in": "_path",
-            "model": "$Model",
             "?allowEmptyValue": true,
             "?description": "",
             "?required": true,
@@ -420,6 +419,7 @@
                 ]
               }
             },
+            "?model": "$Model",
             "/^x-/": "$ANY"
           },
           {
@@ -447,7 +447,6 @@
           {
             "name": "",
             "in": "_header",
-            "model": "$Model",
             "?allowEmptyValue": true,
             "?description": "",
             "?required": true,
@@ -464,6 +463,7 @@
                 ]
               }
             },
+            "?model": "$Model",
             "/^x-/": "$ANY"
           },
           {
@@ -485,7 +485,6 @@
           {
             "name": "",
             "in": "_query",
-            "model": "$Model",
             "?allowEmptyValue": true,
             "?description": "",
             "?required": true,
@@ -509,6 +508,7 @@
                 ]
               }
             },
+            "?model": "$Model",
             "/^x-/": "$ANY"
           },
           {
@@ -537,7 +537,6 @@
           {
             "name": "",
             "in": "_cookie",
-            "model": "$Model",
             "?allowEmptyValue": true,
             "?description": "",
             "?required": true,
@@ -554,6 +553,7 @@
                 ]
               }
             },
+            "?model": "$Model",
             "/^x-/": "$ANY"
           },
           {
@@ -723,7 +723,6 @@
       "Header": {
         "|": [
           {
-            "model": "$Model",
             "?description": "",
             "?required": true,
             "?deprecated": true,
@@ -739,6 +738,7 @@
                 ]
               }
             },
+            "?model": "$Model",
             "/^x-/": "$ANY"
           },
           {
@@ -1178,7 +1178,7 @@
       }
     },
     "/^x-/": "$ANY",
-    "?models": {
+    "models": {
       "": "$Model"
     },
     "#": "JsonModel 12"
@@ -1280,7 +1280,7 @@
         ]
       }
     },
-    "model": "$Model",
+    "?model": "$Model",
     "#": "JsonModel 18"
   },
   {
@@ -1331,7 +1331,6 @@
       {
         "name": "",
         "in": "_path",
-        "model": "$Model",
         "?allowEmptyValue": true,
         "?description": "",
         "?required": true,
@@ -1354,6 +1353,7 @@
             ]
           }
         },
+        "?model": "$Model",
         "/^x-/": "$ANY"
       },
       {
@@ -1381,7 +1381,6 @@
       {
         "name": "",
         "in": "_header",
-        "model": "$Model",
         "?allowEmptyValue": true,
         "?description": "",
         "?required": true,
@@ -1398,6 +1397,7 @@
             ]
           }
         },
+        "?model": "$Model",
         "/^x-/": "$ANY"
       },
       {
@@ -1419,7 +1419,6 @@
       {
         "name": "",
         "in": "_query",
-        "model": "$Model",
         "?allowEmptyValue": true,
         "?description": "",
         "?required": true,
@@ -1443,6 +1442,7 @@
             ]
           }
         },
+        "?model": "$Model",
         "/^x-/": "$ANY"
       },
       {
@@ -1471,7 +1471,6 @@
       {
         "name": "",
         "in": "_cookie",
-        "model": "$Model",
         "?allowEmptyValue": true,
         "?description": "",
         "?required": true,
@@ -1488,6 +1487,7 @@
             ]
           }
         },
+        "?model": "$Model",
         "/^x-/": "$ANY"
       },
       {
@@ -1657,7 +1657,6 @@
   {
     "|": [
       {
-        "model": "$Model",
         "?description": "",
         "?required": true,
         "?deprecated": true,
@@ -1673,6 +1672,7 @@
             ]
           }
         },
+        "?model": "$Model",
         "/^x-/": "$ANY"
       },
       {

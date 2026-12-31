@@ -1,4 +1,4 @@
-openapi-31.values.json[0]: ERROR unexpected FAIL
+openapi-31.values.json[0]: PASS
 openapi-31.values.json[1]: FAIL
 openapi-31.values.json[2]: FAIL
 openapi-31.values.json[3]: FAIL

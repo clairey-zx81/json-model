@@ -17,11 +17,11 @@
     },
     "$openapi#Components": {
       "/": "?schemas",
-      "*": {"?models": {"": "$Model"}}
+      "*": {"models": {"": "$Model"}}
     },
     "$openapi#parameterSchemaOnly": {
       "/": "schema",
-      "*": {"model": "$Model"}
+      "*": {"?model": "$Model"}
     },
     "$openapi#MediaType": {
       "/": "?schema",
