@@ -44,6 +44,7 @@ class JsonURLCache:
     def getJSON(self, url: str) -> Jsonable:
         """Load URL for a JSON representation from JSON or YaML."""
         res = self._requests.get(url)
+        res.raise_for_status()
         try:
             return res.json()
         except requests.JSONDecodeError as e:  # else try YAML

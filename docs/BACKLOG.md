@@ -2,6 +2,7 @@
 
 ## Current Tasks
 
+- [x] model: ensure failure on http download errors
 - [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
