@@ -733,7 +733,7 @@
 - backend: intermediate represention json code generation
 - backend: optimize some output patterns on IR
 - backend: generate output source code from symbolic json code
-- xstatic: skip IR if not needed
+- static: skip IR if not needed
 - command: add `--ir-optimize` option
 - command: activate ir optimization by default
 - backend: IR handling of ConstMap

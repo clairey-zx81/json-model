@@ -3,7 +3,7 @@
 ## Current Tasks
 
 - [x] model: ensure failure on http download errors
-- [x] xstatic: make call shortcut handle simple `@` to help with model root handling
+- [x] static: make call shortcut handle simple `@` to help with model root handling
 - [x] pr: improve about informations
 - [x] static: prioritize prop checks in or-bag code based on mandatory vs optional
 - [x] static: add preliminary pressure to prefer or-bag over disjunct
