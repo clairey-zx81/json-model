@@ -101,20 +101,6 @@ BEGIN
         -- .'|'.*.a
         res := JSONB_TYPEOF(pval_0) = 'string';
         shared_must_0 := shared_must_0 + 1;
-      ELSEIF prop_0 = 'b' THEN
-        -- .'|'.*.b
-        res := JSONB_TYPEOF(pval_0) = 'object';
-      ELSEIF prop_0 = 'c' THEN
-        -- .'|'.*.c
-        res := JSONB_TYPEOF(pval_0) = 'boolean';
-      ELSEIF prop_0 = 'e' THEN
-        -- .'|'.*.e
-        res := _jm_obj_0(pval_0, NULL, NULL);
-        compats_0 := compats_0 & 0x15;
-      ELSEIF prop_0 = 'f' THEN
-        -- .'|'.*.f
-        res := _jm_obj_1(pval_0, NULL, NULL);
-        compats_0 := compats_0 & 0x2a;
       ELSEIF prop_0 = 't' THEN
         -- .'|'.*.t
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
@@ -163,6 +149,20 @@ BEGIN
           -- unexpected value type
           res := FALSE;
         END IF;
+      ELSEIF prop_0 = 'b' THEN
+        -- .'|'.*.b
+        res := JSONB_TYPEOF(pval_0) = 'object';
+      ELSEIF prop_0 = 'c' THEN
+        -- .'|'.*.c
+        res := JSONB_TYPEOF(pval_0) = 'boolean';
+      ELSEIF prop_0 = 'e' THEN
+        -- .'|'.*.e
+        res := _jm_obj_0(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x15;
+      ELSEIF prop_0 = 'f' THEN
+        -- .'|'.*.f
+        res := _jm_obj_1(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x2a;
       ELSEIF STARTS_WITH(prop_0, 'x-') THEN
         -- .'|'.*.'/^x-/'
         res := TRUE;

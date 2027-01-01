@@ -27,7 +27,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (unlikely(jm_str_eq_2(prop_0, 0x00000074)))
+            if (jm_str_eq_2(prop_0, 0x00000074))
             {
                 // .'|'.*.t
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
@@ -51,7 +51,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     res = true;
                 }
             }
-            else if (likely(jm_str_eq_2(prop_0, 0x00000076)))
+            else if (jm_str_eq_2(prop_0, 0x00000076))
             {
                 // .'|'.*.v
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;

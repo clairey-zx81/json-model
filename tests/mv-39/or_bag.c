@@ -86,31 +86,13 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (unlikely(jm_str_eq_2(prop_0, 0x00000061)))
+            if (jm_str_eq_2(prop_0, 0x00000061))
             {
                 // .'|'.*.a
                 res = json_is_string(pval_0);
                 shared_must_0 += 1;
             }
-            else if (unlikely(jm_str_eq_2(prop_0, 0x00000062)))
-                // .'|'.*.b
-                res = json_is_object(pval_0);
-            else if (unlikely(jm_str_eq_2(prop_0, 0x00000063)))
-                // .'|'.*.c
-                res = json_is_boolean(pval_0);
-            else if (unlikely(jm_str_eq_2(prop_0, 0x00000065)))
-            {
-                // .'|'.*.e
-                res = _jm_obj_0(pval_0, NULL, NULL);
-                compats_0 &= 0x15;
-            }
-            else if (unlikely(jm_str_eq_2(prop_0, 0x00000066)))
-            {
-                // .'|'.*.f
-                res = _jm_obj_1(pval_0, NULL, NULL);
-                compats_0 &= 0x2a;
-            }
-            else if (unlikely(jm_str_eq_2(prop_0, 0x00000074)))
+            else if (jm_str_eq_2(prop_0, 0x00000074))
             {
                 // .'|'.*.t
                 if (json_is_string(pval_0))
@@ -168,7 +150,25 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     // unexpected value type
                     res = false;
             }
-            else if (likely(jm_str_eq_2(prop_0, 0x00002d78)))
+            else if (jm_str_eq_2(prop_0, 0x00000062))
+                // .'|'.*.b
+                res = json_is_object(pval_0);
+            else if (jm_str_eq_2(prop_0, 0x00000063))
+                // .'|'.*.c
+                res = json_is_boolean(pval_0);
+            else if (jm_str_eq_2(prop_0, 0x00000065))
+            {
+                // .'|'.*.e
+                res = _jm_obj_0(pval_0, NULL, NULL);
+                compats_0 &= 0x15;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000066))
+            {
+                // .'|'.*.f
+                res = _jm_obj_1(pval_0, NULL, NULL);
+                compats_0 &= 0x2a;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00002d78))
                 // .'|'.*.'/^x-/'
                 res = true;
             else

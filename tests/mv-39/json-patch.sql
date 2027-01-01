@@ -39,19 +39,6 @@ BEGIN
         -- .'$Operation'.'|'.*.path
         res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
         shared_must_0 := shared_must_0 + 1;
-      ELSEIF prop_0 = 'value' THEN
-        -- .'$Operation'.'|'.*.value
-        res := TRUE;
-        compats_0 := compats_0 & 0x25;
-        must_0_0 := must_0_0 + 1;
-        must_2_0 := must_2_0 + 1;
-        must_5_0 := must_5_0 + 1;
-      ELSEIF prop_0 = 'from' THEN
-        -- .'$Operation'.'|'.*.from
-        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
-        compats_0 := compats_0 & 0x18;
-        must_3_0 := must_3_0 + 1;
-        must_4_0 := must_4_0 + 1;
       ELSEIF prop_0 = 'op' THEN
         -- .'$Operation'.'|'.*.op
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
@@ -82,6 +69,19 @@ BEGIN
           -- unexpected value type
           res := FALSE;
         END IF;
+      ELSEIF prop_0 = 'value' THEN
+        -- .'$Operation'.'|'.*.value
+        res := TRUE;
+        compats_0 := compats_0 & 0x25;
+        must_0_0 := must_0_0 + 1;
+        must_2_0 := must_2_0 + 1;
+        must_5_0 := must_5_0 + 1;
+      ELSEIF prop_0 = 'from' THEN
+        -- .'$Operation'.'|'.*.from
+        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+        compats_0 := compats_0 & 0x18;
+        must_3_0 := must_3_0 + 1;
+        must_4_0 := must_4_0 + 1;
       ELSE
         -- closed
         res := FALSE;

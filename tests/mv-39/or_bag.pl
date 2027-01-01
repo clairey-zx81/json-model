@@ -74,28 +74,6 @@ sub json_model_1($$$)
                 $res = jm_is_string($pval_0);
                 $shared_must_0++;
             }
-            elsif ($prop_0 eq "b")
-            {
-                # .'|'.*.b
-                $res = jm_is_object($pval_0);
-            }
-            elsif ($prop_0 eq "c")
-            {
-                # .'|'.*.c
-                $res = jm_is_boolean($pval_0);
-            }
-            elsif ($prop_0 eq "e")
-            {
-                # .'|'.*.e
-                $res = _jm_obj_0($pval_0, undef, undef);
-                $compats_0 &= 0x15;
-            }
-            elsif ($prop_0 eq "f")
-            {
-                # .'|'.*.f
-                $res = _jm_obj_1($pval_0, undef, undef);
-                $compats_0 &= 0x2a;
-            }
             elsif ($prop_0 eq "t")
             {
                 # .'|'.*.t
@@ -173,6 +151,28 @@ sub json_model_1($$$)
                     # unexpected value type
                     $res = 0;
                 }
+            }
+            elsif ($prop_0 eq "b")
+            {
+                # .'|'.*.b
+                $res = jm_is_object($pval_0);
+            }
+            elsif ($prop_0 eq "c")
+            {
+                # .'|'.*.c
+                $res = jm_is_boolean($pval_0);
+            }
+            elsif ($prop_0 eq "e")
+            {
+                # .'|'.*.e
+                $res = _jm_obj_0($pval_0, undef, undef);
+                $compats_0 &= 0x15;
+            }
+            elsif ($prop_0 eq "f")
+            {
+                # .'|'.*.f
+                $res = _jm_obj_1($pval_0, undef, undef);
+                $compats_0 &= 0x2a;
             }
             elsif (jm_starts_with($prop_0, "x-"))
             {

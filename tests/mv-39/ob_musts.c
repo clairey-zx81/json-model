@@ -28,28 +28,28 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (unlikely(jm_str_eq_2(prop_0, 0x00000076)))
+            if (jm_str_eq_2(prop_0, 0x00000076))
             {
                 // .'|'.*.v
                 res = json_is_string(pval_0);
                 compats_0 &= 0x3;
                 must_0_0 += 1;
             }
-            else if (unlikely(jm_str_eq_2(prop_0, 0x00000077)))
+            else if (jm_str_eq_2(prop_0, 0x00000077))
             {
                 // .'|'.*.w
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 compats_0 &= 0x3;
                 must_1_0 += 1;
             }
-            else if (unlikely(jm_str_eq_2(prop_0, 0x0000007a)))
+            else if (jm_str_eq_2(prop_0, 0x0000007a))
             {
                 // .'|'.*.z
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 compats_0 &= 0x5;
                 must_2_0 += 1;
             }
-            else if (unlikely(jm_str_eq_2(prop_0, 0x0000006b)))
+            else if (jm_str_eq_2(prop_0, 0x0000006b))
             {
                 // .'|'.*.k
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
@@ -63,7 +63,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 compats_0 &= 0x4;
                 must_2_0 += 1;
             }
-            else if (likely(jm_str_eq_2(prop_0, 0x00000074)))
+            else if (jm_str_eq_2(prop_0, 0x00000074))
             {
                 // .'|'.*.t
                 if (json_is_string(pval_0))

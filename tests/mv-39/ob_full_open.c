@@ -39,7 +39,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     res = true;
                 }
             }
-            else if (likely(jm_str_eq_2(prop_0, 0x00000075)))
+            else if (jm_str_eq_2(prop_0, 0x00000075))
             {
                 // .'|'.*.u
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;

@@ -649,14 +649,15 @@ type OpenModels = dict[int, JsonModel]
 type _CollectedPropModels = dict[str, list[None|tuple[bool, JsonModel]]]
 
 def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
-        None|tuple[PropModels, PropConsts, MiscModels, MustCounts, OpenModels]:
+        None|tuple[PropModels, PropConsts, MiscModels, MustCounts, OpenModels, float]:
     """Extract an or-bag object description."""
     # log.debug(f"or-bag on {model}")
     if not isinstance(model, dict) or "|" not in model:
         return None
     models: list[JsonModel] = model["|"]
-    if len(models) <= 1 or len(models) > 31:  # TODO 63
-        log.debug(f"or-bag too large at {mpath}: {len(models)}")
+    n_models = len(models)
+    if n_models <= 1 or n_models > 63:
+        log.debug(f"or-bag too {'small' if n_models <= 1 else 'large'} at {mpath}: {n_models}")
         return None
     lpath = mpath + ["|"]
 
@@ -729,6 +730,10 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
         log.debug(f"or-bag property interaction at {lpath}")
         return None
 
+    # relative pressure: expected percent of useful checks
+    pressure: float = 0.0
+    nchecks: int = 0
+
     # extract regex props
     miscs: MiscModels = {}
     for prop, must_mod in pmap.items():
@@ -745,6 +750,8 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
                 which.add(i)
             assert found
             miscs[prop] = (copy.deepcopy(pmodel), which)
+            pressure += len(which)
+            nchecks += 1
 
     # name -> model, compatibles, musts
     props_models: PropModels = {}
@@ -767,6 +774,8 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
                     if mm[0]:
                         musts.add(i)
             props_models[name] = (copy.deepcopy(pmodels[0]), compatibles, musts)
+            pressure += len(compatibles)
+            nchecks += 1
         else:  # try for same-type int|str constant values
             const_type: None|type = None
             const_cases: ConstCases = {}
@@ -804,10 +813,14 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
                         const_cases[cval][1].add(i)
             if const_type is not None:
                 props_consts[name] = (const_type, const_cases)
-            else:
+            else:  # no associated values…
                 empty_values += 1
+            pressure += n_models - empty_values
+            nchecks += 1
+
+    # TODO take into account consts and musts
 
     # sanity check, all properties are accounted for
     assert len(pmap) == len(props_models) + len(props_consts) + empty_values + len(miscs), "all props"
 
-    return props_models, props_consts, miscs, must_counts, open_models
+    return props_models, props_consts, miscs, must_counts, open_models, pressure / nchecks

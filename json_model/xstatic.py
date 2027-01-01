@@ -693,7 +693,7 @@ class CodeGenerator:
     def _is_or_bag(
                 self, jm: JsonModel, model: ModelType, mpath: ModelPath,
                 res: str, val: str, vpath: str, known: set[BoolExpr]|None = None,
-            ) -> Block|None:
+            ) -> tuple(Block, float)|None:
         """Generate optimized or-bag check, return None if failed."""
 
         assert isinstance(model, dict) and "|" in model and isinstance(model["|"], list)
@@ -706,7 +706,7 @@ class CodeGenerator:
             return None
         log.debug(f"orbag={orbag}")
 
-        pmodels, pconsts, pmiscs, must_cases, open_models = orbag
+        pmodels, pconsts, pmiscs, must_cases, open_models, pressure = orbag
         smpath = json_path(mpath)
         gen = self._lang
 
@@ -752,26 +752,15 @@ class CodeGenerator:
                     code += gen.inc_var(mvar)
             return code
 
-        # build multi-if on property
-        # etests: int = 0  # expected tests
-        ntests: int = len(pmodels) + len(pconsts) + len(pmiscs)  # total tests
-        conds: Conditionals = []
-        cond_idx, max_cond_idx = 0, ntests
-
-        # provide "likely" hints
-        def hint(cond: int, max_cond: int) -> bool|None:
-            return (
-                True if cond == max_cond else \
-                None if cond == max_cond - 1 else \
-                False
-            )
+        # build multi-if on property, must/shared/may-only
+        conds_must: Conditionals = []
+        conds_muma: Conditionals = []
+        conds_mays: Conditionals = []
 
         #
         # typed props
         #
-        # TODO order? must, then length, then alpha?
         for prop, (pmodel, pcompat, pmust) in pmodels.items():
-            cond_idx += 1
             # TODO vpath
             valcode: Block = self._compileModel(jm, pmodel, mpath + [None, prop], res, pval, vpath, known)
             if open_models:
@@ -786,17 +775,21 @@ class CodeGenerator:
             else:
                 valcode += update_compats_musts(pcompat, pmust)
             # record this as fully shared if appropriate
+            cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
             if len(pmust) == ncases:
                 shared_must_props.add(prop)
-            conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
+                conds_must.append(cond)
+            elif len(pmust):
+                conds_muma.append(cond)
+            else:
+                conds_mays.append(cond)
 
         #
         # const props
         #
-        # TODO merge similar const cases
-        # TODO report on reject
+        # TODO merge similar const cases checks
+        p_musts: set(int) = set()
         for prop, (vtype, const_cases) in pconsts.items():
-            cond_idx += 1
             assert vtype in (str, int)
             tpval = gen.ident("tpval")  # extracted value
             valcode: Block = []
@@ -816,6 +809,7 @@ class CodeGenerator:
             for cval, (ccompat, cmust) in const_cases.items():
                 test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
                        gen.num_cmp(tpval, "=", gen.const(cval))
+                p_musts |= cmust
                 if len(cmust) == ncases:
                     value_dependent_shared_must = True
                 vconds.append((test, None, update_compats_musts(ccompat | open_others, cmust)))
@@ -839,12 +833,16 @@ class CodeGenerator:
                 )
             )
 
-            # TODO FIXME open model
-            conds.append((gen.str_cmp(pname, "=", gen.const(prop)), hint(cond_idx, max_cond_idx), valcode))
+            cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
+            if len(p_musts) == ncases:
+                conds_must.append(cond)
+            elif len(p_musts):
+                conds_muma.append(cond)
+            else:
+                conds_mays.append(cond)
 
         for prop, (pmodel, pcompat) in pmiscs.items():
             lpath = mpath + [None, prop]
-            cond_idx += 1
             assert isinstance(prop, str) and prop.startswith("/")
             test = self._regExpr(jm, prop, pname, vpath, True)
             valcode: Block = self._compileModel(jm, pmodel, lpath, res, pval, vpath, known)
@@ -859,8 +857,7 @@ class CodeGenerator:
             else:
                 # skip if res: compats/musts ignored on prop value rejection
                 update_compats_musts(pcompat, set())
-            # TODO FIXME open model
-            conds.append((test, hint(cond_idx, max_cond_idx), valcode))  # if prop ok then checks
+            conds_mays.append((test, None, valcode))  # if prop ok then checks
 
         # final else branch for unexpected props
         if open_models:  # allowed for open objects
@@ -869,16 +866,16 @@ class CodeGenerator:
             final = gen.lcom("closed") + gen.bool_var(res, gen.const(False)) + \
                 gen.report(f"unexpected prop on closed object [{smpath}]", vpath)
 
-        body: Block = gen.mif_stmt(conds, final)
+        body: Block = gen.mif_stmt(conds_must + conds_muma + conds_mays, final)
 
-        # TODO detect early exit on open objects?
+        # TODO detect early exit on some open objects?
 
         # exit property loop if no compatible
         if compats in needed:
-            body += gen.if_stmt(                                         # if
-                gen.num_cmp(compats, "=", gen.const(0), hexa=True),      #   compats == 0
-                gen.bool_var(res, gen.const(False)) +                    # then res = F
-                gen.report(f"no option left  [{smpath}]", vpath),        #    report
+            body += gen.if_stmt(                                              # if
+                gen.num_cmp(compats, "=", gen.const(0), hexa=True),           #   compats == 0
+                gen.bool_var(res, gen.const(False)) +                         # then res = F
+                gen.report(f"no compatible object left [{smpath}]", vpath),   #    and report
                 likely=False,
             )
 
@@ -981,7 +978,7 @@ class CodeGenerator:
                 gen.report(f"unexpected type [{smpath}]", vpath),
                 likely=True,
             )
-        )
+        ), pressure
 
     def _is_disjunction(
                 self, jm: JsonModel, model: ModelType, mpath: ModelPath,
@@ -1942,19 +1939,21 @@ class CodeGenerator:
             )
             return code + self._gen_report(res, f"unexpected type [{smpath}]", vpath)
 
-        # discriminant optimization for list of objects, None if fails or disabled
-
         tmp: ModelType = {"|": models}
-        opt_code = (
-            self._is_disjunction(jm, tmp, mpath, res, val, vpath, known) or
-            self._is_or_bag(jm, tmp, mpath, res, val, vpath, known)
-        )
+        # discriminant optimization for list of objects, None if fails or disabled
+        # cost: log n or n search cost + call + needed checks
+        dis_code = self._is_disjunction(jm, tmp, mpath, res, val, vpath, known)
+        # or-bag optimization
+        # cost: checks, some of which useless
+        orb_code, orb_pressure = self._is_or_bag(jm, tmp, mpath, res, val, vpath, known) or (None, 0.0)
+        # preference depends on pressure TODO parametric pressure?
+        opt_code = dis_code if orb_pressure <= 0.5 else orb_code
         if opt_code:
             if need_if:
                 return code + gen.if_stmt(gen.not_op(res), opt_code)
             else:
                 return code + opt_code
-        del opt_code, tmp
+        del opt_code, dis_code, orb_code, orb_pressure, tmp
 
         # homogeneous typed list shortcut
         same, expected = all_model_type(models, mpath)

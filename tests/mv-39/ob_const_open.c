@@ -26,31 +26,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (unlikely(jm_str_eq_2(prop_0, 0x00000075)))
-            {
-                // .'|'.*.u
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                if (res)
-                    compats_0 &= 0x5;
-                else
-                {
-                    compats_0 = 0x0;
-                    res = true;
-                }
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000076))
-            {
-                // .'|'.*.v
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                if (res)
-                    compats_0 &= 0x6;
-                else
-                {
-                    compats_0 = 0x0;
-                    res = true;
-                }
-            }
-            else if (likely(jm_str_eq_2(prop_0, 0x00000074)))
+            if (jm_str_eq_2(prop_0, 0x00000074))
             {
                 // .'|'.*.t
                 if (json_is_integer(pval_0))
@@ -73,6 +49,30 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 else
                     // unexpected value type
                     compats_0 &= 0x4;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000075))
+            {
+                // .'|'.*.u
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                if (res)
+                    compats_0 &= 0x5;
+                else
+                {
+                    compats_0 = 0x0;
+                    res = true;
+                }
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000076))
+            {
+                // .'|'.*.v
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                if (res)
+                    compats_0 &= 0x6;
+                else
+                {
+                    compats_0 = 0x0;
+                    res = true;
+                }
             }
             else
                 // unexpected prop

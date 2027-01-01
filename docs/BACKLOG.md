@@ -5,6 +5,9 @@
 - [x] model: ensure failure on http download errors
 - [x] xstatic: make call shortcut handle simple `@` to help with model root handling
 - [x] pr: improve about informations
+- [x] xstatic: prioritize prop checks in or-bag code based on mandatory vs optional
+- [x] xstatic: add preliminary pressure to prefer or-bag over disjunct
+- [ ] xstatic: add pressure value limit to or-bag option
 - [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"

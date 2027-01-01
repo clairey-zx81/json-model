@@ -45,19 +45,6 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'$Operation'.'|'.*.path
                 res = isinstance(pval_0, str) and jm_is_jsonpt(pval_0, None, None)
                 shared_must_0 += 1
-            elif prop_0 == "value":
-                # .'$Operation'.'|'.*.value
-                res = True
-                compats_0 &= 0x25
-                must_0_0 += 1
-                must_2_0 += 1
-                must_5_0 += 1
-            elif prop_0 == "from":
-                # .'$Operation'.'|'.*.from
-                res = isinstance(pval_0, str) and jm_is_jsonpt(pval_0, None, None)
-                compats_0 &= 0x18
-                must_3_0 += 1
-                must_4_0 += 1
             elif prop_0 == "op":
                 # .'$Operation'.'|'.*.op
                 if isinstance(pval_0, str):
@@ -86,6 +73,19 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 else:
                     # unexpected value type
                     res = False
+            elif prop_0 == "value":
+                # .'$Operation'.'|'.*.value
+                res = True
+                compats_0 &= 0x25
+                must_0_0 += 1
+                must_2_0 += 1
+                must_5_0 += 1
+            elif prop_0 == "from":
+                # .'$Operation'.'|'.*.from
+                res = isinstance(pval_0, str) and jm_is_jsonpt(pval_0, None, None)
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
             else:
                 # closed
                 res = False

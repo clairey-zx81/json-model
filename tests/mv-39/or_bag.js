@@ -69,24 +69,6 @@ function json_model_1(val, path, rep)
                 res = typeof pval_0 == 'string'
                 shared_must_0 += 1
             }
-            else if (prop_0 == "b")
-                // .'|'.*.b
-                res = pval_0 !== null && typeof pval_0 == 'object' && !Array.isArray(pval_0)
-            else if (prop_0 == "c")
-                // .'|'.*.c
-                res = typeof pval_0 == 'boolean'
-            else if (prop_0 == "e")
-            {
-                // .'|'.*.e
-                res = _jm_obj_0(pval_0, null, null)
-                compats_0 &= 0x15
-            }
-            else if (prop_0 == "f")
-            {
-                // .'|'.*.f
-                res = _jm_obj_1(pval_0, null, null)
-                compats_0 &= 0x2a
-            }
             else if (prop_0 == "t")
             {
                 // .'|'.*.t
@@ -144,6 +126,24 @@ function json_model_1(val, path, rep)
                 else
                     // unexpected value type
                     res = false
+            }
+            else if (prop_0 == "b")
+                // .'|'.*.b
+                res = pval_0 !== null && typeof pval_0 == 'object' && !Array.isArray(pval_0)
+            else if (prop_0 == "c")
+                // .'|'.*.c
+                res = typeof pval_0 == 'boolean'
+            else if (prop_0 == "e")
+            {
+                // .'|'.*.e
+                res = _jm_obj_0(pval_0, null, null)
+                compats_0 &= 0x15
+            }
+            else if (prop_0 == "f")
+            {
+                // .'|'.*.f
+                res = _jm_obj_1(pval_0, null, null)
+                compats_0 &= 0x2a
             }
             else if (prop_0.startsWith("x-"))
                 // .'|'.*.'/^x-/'

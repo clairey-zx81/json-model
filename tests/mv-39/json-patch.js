@@ -37,23 +37,6 @@ function json_model_2(val, path, rep)
                 res = typeof pval_0 == 'string' && jm_is_jsonpt(pval_0, null, null)
                 shared_must_0 += 1
             }
-            else if (prop_0 == "value")
-            {
-                // .'$Operation'.'|'.*.value
-                res = true
-                compats_0 &= 0x25
-                must_0_0 += 1
-                must_2_0 += 1
-                must_5_0 += 1
-            }
-            else if (prop_0 == "from")
-            {
-                // .'$Operation'.'|'.*.from
-                res = typeof pval_0 == 'string' && jm_is_jsonpt(pval_0, null, null)
-                compats_0 &= 0x18
-                must_3_0 += 1
-                must_4_0 += 1
-            }
             else if (prop_0 == "op")
             {
                 // .'$Operation'.'|'.*.op
@@ -97,6 +80,23 @@ function json_model_2(val, path, rep)
                 else
                     // unexpected value type
                     res = false
+            }
+            else if (prop_0 == "value")
+            {
+                // .'$Operation'.'|'.*.value
+                res = true
+                compats_0 &= 0x25
+                must_0_0 += 1
+                must_2_0 += 1
+                must_5_0 += 1
+            }
+            else if (prop_0 == "from")
+            {
+                // .'$Operation'.'|'.*.from
+                res = typeof pval_0 == 'string' && jm_is_jsonpt(pval_0, null, null)
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
             }
             else
                 // closed

@@ -70,20 +70,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'|'.*.a
                 res = isinstance(pval_0, str)
                 shared_must_0 += 1
-            elif prop_0 == "b":
-                # .'|'.*.b
-                res = isinstance(pval_0, dict)
-            elif prop_0 == "c":
-                # .'|'.*.c
-                res = isinstance(pval_0, bool)
-            elif prop_0 == "e":
-                # .'|'.*.e
-                res = _jm_obj_0(pval_0, None, None)
-                compats_0 &= 0x15
-            elif prop_0 == "f":
-                # .'|'.*.f
-                res = _jm_obj_1(pval_0, None, None)
-                compats_0 &= 0x2a
             elif prop_0 == "t":
                 # .'|'.*.t
                 if isinstance(pval_0, str):
@@ -128,6 +114,20 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 else:
                     # unexpected value type
                     res = False
+            elif prop_0 == "b":
+                # .'|'.*.b
+                res = isinstance(pval_0, dict)
+            elif prop_0 == "c":
+                # .'|'.*.c
+                res = isinstance(pval_0, bool)
+            elif prop_0 == "e":
+                # .'|'.*.e
+                res = _jm_obj_0(pval_0, None, None)
+                compats_0 &= 0x15
+            elif prop_0 == "f":
+                # .'|'.*.f
+                res = _jm_obj_1(pval_0, None, None)
+                compats_0 &= 0x2a
             elif prop_0.startswith("x-"):
                 # .'|'.*.'/^x-/'
                 res = True

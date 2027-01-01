@@ -44,23 +44,6 @@ sub json_model_2($$$)
                 $res = jm_is_string($pval_0) && jm_is_jsonpt($pval_0, undef, undef);
                 $shared_must_0++;
             }
-            elsif ($prop_0 eq "value")
-            {
-                # .'$Operation'.'|'.*.value
-                $res = 1;
-                $compats_0 &= 0x25;
-                $must_0_0++;
-                $must_2_0++;
-                $must_5_0++;
-            }
-            elsif ($prop_0 eq "from")
-            {
-                # .'$Operation'.'|'.*.from
-                $res = jm_is_string($pval_0) && jm_is_jsonpt($pval_0, undef, undef);
-                $compats_0 &= 0x18;
-                $must_3_0++;
-                $must_4_0++;
-            }
             elsif ($prop_0 eq "op")
             {
                 # .'$Operation'.'|'.*.op
@@ -108,6 +91,23 @@ sub json_model_2($$$)
                     # unexpected value type
                     $res = 0;
                 }
+            }
+            elsif ($prop_0 eq "value")
+            {
+                # .'$Operation'.'|'.*.value
+                $res = 1;
+                $compats_0 &= 0x25;
+                $must_0_0++;
+                $must_2_0++;
+                $must_5_0++;
+            }
+            elsif ($prop_0 eq "from")
+            {
+                # .'$Operation'.'|'.*.from
+                $res = jm_is_string($pval_0) && jm_is_jsonpt($pval_0, undef, undef);
+                $compats_0 &= 0x18;
+                $must_3_0++;
+                $must_4_0++;
             }
             else
             {

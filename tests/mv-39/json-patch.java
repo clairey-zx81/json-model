@@ -48,23 +48,6 @@ public class json_patch extends ModelChecker
                     res = json.isString(pval_0) && jm_is_jsonpt(json.asString(pval_0), null, null);
                     shared_must_0 += 1;
                 }
-                else if (prop_0.compareTo("value") == 0)
-                {
-                    // .'$Operation'.'|'.*.value
-                    res = true;
-                    compats_0 &= 0x25;
-                    must_0_0 += 1;
-                    must_2_0 += 1;
-                    must_5_0 += 1;
-                }
-                else if (prop_0.compareTo("from") == 0)
-                {
-                    // .'$Operation'.'|'.*.from
-                    res = json.isString(pval_0) && jm_is_jsonpt(json.asString(pval_0), null, null);
-                    compats_0 &= 0x18;
-                    must_3_0 += 1;
-                    must_4_0 += 1;
-                }
                 else if (prop_0.compareTo("op") == 0)
                 {
                     // .'$Operation'.'|'.*.op
@@ -108,6 +91,23 @@ public class json_patch extends ModelChecker
                     else
                         // unexpected value type
                         res = false;
+                }
+                else if (prop_0.compareTo("value") == 0)
+                {
+                    // .'$Operation'.'|'.*.value
+                    res = true;
+                    compats_0 &= 0x25;
+                    must_0_0 += 1;
+                    must_2_0 += 1;
+                    must_5_0 += 1;
+                }
+                else if (prop_0.compareTo("from") == 0)
+                {
+                    // .'$Operation'.'|'.*.from
+                    res = json.isString(pval_0) && jm_is_jsonpt(json.asString(pval_0), null, null);
+                    compats_0 &= 0x18;
+                    must_3_0 += 1;
+                    must_4_0 += 1;
                 }
                 else
                     // closed

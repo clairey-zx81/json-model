@@ -25,25 +25,7 @@ BEGIN
     must_0_0 := 0;
     must_1_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 'u' THEN
-        -- .'|'.*.u
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        IF res THEN
-          compats_0 := compats_0 & 0x5;
-        ELSE
-          compats_0 := 0x0;
-          res := TRUE;
-        END IF;
-      ELSEIF prop_0 = 'v' THEN
-        -- .'|'.*.v
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        IF res THEN
-          compats_0 := compats_0 & 0x6;
-        ELSE
-          compats_0 := 0x0;
-          res := TRUE;
-        END IF;
-      ELSEIF prop_0 = 't' THEN
+      IF prop_0 = 't' THEN
         -- .'|'.*.t
         IF JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 THEN
           tpval_0 := (pval_0)::INT8;
@@ -60,6 +42,24 @@ BEGIN
         ELSE
           -- unexpected value type
           compats_0 := compats_0 & 0x4;
+        END IF;
+      ELSEIF prop_0 = 'u' THEN
+        -- .'|'.*.u
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        IF res THEN
+          compats_0 := compats_0 & 0x5;
+        ELSE
+          compats_0 := 0x0;
+          res := TRUE;
+        END IF;
+      ELSEIF prop_0 = 'v' THEN
+        -- .'|'.*.v
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        IF res THEN
+          compats_0 := compats_0 & 0x6;
+        ELSE
+          compats_0 := 0x0;
+          res := TRUE;
         END IF;
       ELSE
         -- unexpected prop

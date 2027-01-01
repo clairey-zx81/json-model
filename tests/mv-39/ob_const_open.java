@@ -36,31 +36,7 @@ public class ob_const_open extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("u") == 0)
-                {
-                    // .'|'.*.u
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    if (res)
-                        compats_0 &= 0x5;
-                    else
-                    {
-                        compats_0 = 0x0;
-                        res = true;
-                    }
-                }
-                else if (prop_0.compareTo("v") == 0)
-                {
-                    // .'|'.*.v
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    if (res)
-                        compats_0 &= 0x6;
-                    else
-                    {
-                        compats_0 = 0x0;
-                        res = true;
-                    }
-                }
-                else if (prop_0.compareTo("t") == 0)
+                if (prop_0.compareTo("t") == 0)
                 {
                     // .'|'.*.t
                     if (json.isInteger(pval_0))
@@ -83,6 +59,30 @@ public class ob_const_open extends ModelChecker
                     else
                         // unexpected value type
                         compats_0 &= 0x4;
+                }
+                else if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        compats_0 &= 0x5;
+                    else
+                    {
+                        compats_0 = 0x0;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("v") == 0)
+                {
+                    // .'|'.*.v
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        compats_0 &= 0x6;
+                    else
+                    {
+                        compats_0 = 0x0;
+                        res = true;
+                    }
                 }
                 else
                     // unexpected prop
