@@ -13,7 +13,6 @@ DECLARE
   compats_0 INT;
   shared_must_0 INT;
   must_0_0 INT;
-  must_1_0 INT;
   must_2_0 INT;
   must_3_0 INT;
   must_4_0 INT;
@@ -30,7 +29,6 @@ BEGIN
     compats_0 := 63;
     shared_must_0 := 0;
     must_0_0 := 0;
-    must_1_0 := 0;
     must_2_0 := 0;
     must_3_0 := 0;
     must_4_0 := 0;
@@ -46,22 +44,22 @@ BEGIN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'add' THEN
             compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'remove' THEN
             compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'replace' THEN
             compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'move' THEN
             compats_0 := compats_0 & 0x8;
-            must_3_0 := must_3_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'copy' THEN
             compats_0 := compats_0 & 0x10;
-            must_4_0 := must_4_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'test' THEN
             compats_0 := compats_0 & 0x20;
-            must_5_0 := must_5_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value
             res := FALSE;
@@ -96,7 +94,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 2 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 2 OR (compats_0 & 0x10) <> 0 AND must_4_0 = 2 OR (compats_0 & 0x20) <> 0 AND must_5_0 = 2);
+      res := shared_must_0 = 2 AND ((compats_0 & 0x2) <> 0 OR (compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 1 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 1 OR (compats_0 & 0x10) <> 0 AND must_4_0 = 1 OR (compats_0 & 0x20) <> 0 AND must_5_0 = 1);
     END IF;
   ELSE
     res := FALSE;

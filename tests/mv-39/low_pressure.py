@@ -33,6 +33,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         # .'|'
         res = True
         compats_0: int = 67108863
+        shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
         must_2_0: int = 0
@@ -66,82 +67,82 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: int = pval_0
                     if tpval_0 == 1:
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 2:
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 3:
                         compats_0 &= 0x4
-                        must_2_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 4:
                         compats_0 &= 0x8
-                        must_3_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 5:
                         compats_0 &= 0x10
-                        must_4_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 6:
                         compats_0 &= 0x20
-                        must_5_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 7:
                         compats_0 &= 0x40
-                        must_6_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 8:
                         compats_0 &= 0x80
-                        must_7_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 9:
                         compats_0 &= 0x100
-                        must_8_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 10:
                         compats_0 &= 0x200
-                        must_9_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 11:
                         compats_0 &= 0x400
-                        must_10_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 12:
                         compats_0 &= 0x800
-                        must_11_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 13:
                         compats_0 &= 0x1000
-                        must_12_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 14:
                         compats_0 &= 0x2000
-                        must_13_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 15:
                         compats_0 &= 0x4000
-                        must_14_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 16:
                         compats_0 &= 0x8000
-                        must_15_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 17:
                         compats_0 &= 0x10000
-                        must_16_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 18:
                         compats_0 &= 0x20000
-                        must_17_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 19:
                         compats_0 &= 0x40000
-                        must_18_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 20:
                         compats_0 &= 0x80000
-                        must_19_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 21:
                         compats_0 &= 0x100000
-                        must_20_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 22:
                         compats_0 &= 0x200000
-                        must_21_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 23:
                         compats_0 &= 0x400000
-                        must_22_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 24:
                         compats_0 &= 0x800000
-                        must_23_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 25:
                         compats_0 &= 0x1000000
-                        must_24_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 26:
                         compats_0 &= 0x2000000
-                        must_25_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
@@ -287,7 +288,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2 or (compats_0 & 0x10) != 0 and must_4_0 == 2 or (compats_0 & 0x20) != 0 and must_5_0 == 2 or (compats_0 & 0x40) != 0 and must_6_0 == 2 or (compats_0 & 0x80) != 0 and must_7_0 == 2 or (compats_0 & 0x100) != 0 and must_8_0 == 2 or (compats_0 & 0x200) != 0 and must_9_0 == 2 or (compats_0 & 0x400) != 0 and must_10_0 == 2 or (compats_0 & 0x800) != 0 and must_11_0 == 2 or (compats_0 & 0x1000) != 0 and must_12_0 == 2 or (compats_0 & 0x2000) != 0 and must_13_0 == 2 or (compats_0 & 0x4000) != 0 and must_14_0 == 2 or (compats_0 & 0x8000) != 0 and must_15_0 == 2 or (compats_0 & 0x10000) != 0 and must_16_0 == 2 or (compats_0 & 0x20000) != 0 and must_17_0 == 2 or (compats_0 & 0x40000) != 0 and must_18_0 == 2 or (compats_0 & 0x80000) != 0 and must_19_0 == 2 or (compats_0 & 0x100000) != 0 and must_20_0 == 2 or (compats_0 & 0x200000) != 0 and must_21_0 == 2 or (compats_0 & 0x400000) != 0 and must_22_0 == 2 or (compats_0 & 0x800000) != 0 and must_23_0 == 2 or (compats_0 & 0x1000000) != 0 and must_24_0 == 2 or (compats_0 & 0x2000000) != 0 and must_25_0 == 2
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 1 or (compats_0 & 0x8) != 0 and must_3_0 == 1 or (compats_0 & 0x10) != 0 and must_4_0 == 1 or (compats_0 & 0x20) != 0 and must_5_0 == 1 or (compats_0 & 0x40) != 0 and must_6_0 == 1 or (compats_0 & 0x80) != 0 and must_7_0 == 1 or (compats_0 & 0x100) != 0 and must_8_0 == 1 or (compats_0 & 0x200) != 0 and must_9_0 == 1 or (compats_0 & 0x400) != 0 and must_10_0 == 1 or (compats_0 & 0x800) != 0 and must_11_0 == 1 or (compats_0 & 0x1000) != 0 and must_12_0 == 1 or (compats_0 & 0x2000) != 0 and must_13_0 == 1 or (compats_0 & 0x4000) != 0 and must_14_0 == 1 or (compats_0 & 0x8000) != 0 and must_15_0 == 1 or (compats_0 & 0x10000) != 0 and must_16_0 == 1 or (compats_0 & 0x20000) != 0 and must_17_0 == 1 or (compats_0 & 0x40000) != 0 and must_18_0 == 1 or (compats_0 & 0x80000) != 0 and must_19_0 == 1 or (compats_0 & 0x100000) != 0 and must_20_0 == 1 or (compats_0 & 0x200000) != 0 and must_21_0 == 1 or (compats_0 & 0x400000) != 0 and must_22_0 == 1 or (compats_0 & 0x800000) != 0 and must_23_0 == 1 or (compats_0 & 0x1000000) != 0 and must_24_0 == 1 or (compats_0 & 0x2000000) != 0 and must_25_0 == 1)
     else:
         res = False
     return res

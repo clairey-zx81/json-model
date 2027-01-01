@@ -59,12 +59,6 @@ sub json_model_1($$$)
         $res = 1;
         my $compats_0 = 63;
         my $shared_must_0 = 0;
-        my $must_0_0 = 0;
-        my $must_1_0 = 0;
-        my $must_2_0 = 0;
-        my $must_3_0 = 0;
-        my $must_4_0 = 0;
-        my $must_5_0 = 0;
         scalar keys %$val;
         for my $prop_0 (sort keys %$val)
         {
@@ -84,20 +78,17 @@ sub json_model_1($$$)
                     if ($tpval_0 eq "a")
                     {
                         $compats_0 &= 0x3;
-                        $must_0_0++;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "b")
                     {
                         $compats_0 &= 0xc;
-                        $must_2_0++;
-                        $must_3_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "c")
                     {
                         $compats_0 &= 0x30;
-                        $must_4_0++;
-                        $must_5_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -110,6 +101,28 @@ sub json_model_1($$$)
                     # unexpected value type
                     $res = 0;
                 }
+            }
+            elsif ($prop_0 eq "b")
+            {
+                # .'|'.*.b
+                $res = jm_is_object($pval_0);
+            }
+            elsif ($prop_0 eq "c")
+            {
+                # .'|'.*.c
+                $res = jm_is_boolean($pval_0);
+            }
+            elsif ($prop_0 eq "e")
+            {
+                # .'|'.*.e
+                $res = _jm_obj_0($pval_0, undef, undef);
+                $compats_0 &= 0x15;
+            }
+            elsif ($prop_0 eq "f")
+            {
+                # .'|'.*.f
+                $res = _jm_obj_1($pval_0, undef, undef);
+                $compats_0 &= 0x2a;
             }
             elsif ($prop_0 eq "v")
             {
@@ -153,28 +166,6 @@ sub json_model_1($$$)
                     $res = 0;
                 }
             }
-            elsif ($prop_0 eq "b")
-            {
-                # .'|'.*.b
-                $res = jm_is_object($pval_0);
-            }
-            elsif ($prop_0 eq "c")
-            {
-                # .'|'.*.c
-                $res = jm_is_boolean($pval_0);
-            }
-            elsif ($prop_0 eq "e")
-            {
-                # .'|'.*.e
-                $res = _jm_obj_0($pval_0, undef, undef);
-                $compats_0 &= 0x15;
-            }
-            elsif ($prop_0 eq "f")
-            {
-                # .'|'.*.f
-                $res = _jm_obj_1($pval_0, undef, undef);
-                $compats_0 &= 0x2a;
-            }
             elsif (jm_starts_with($prop_0, "x-"))
             {
                 # .'|'.*.'/^x-/'
@@ -188,7 +179,7 @@ sub json_model_1($$$)
             $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 1 || ($compats_0 & 0x8) && $must_3_0 == 1 || ($compats_0 & 0x10) && $must_4_0 == 1 || ($compats_0 & 0x20) && $must_5_0 == 1) if $res;
+        $res = $shared_must_0 == 2 if $res;
         # must checks
     }
     else

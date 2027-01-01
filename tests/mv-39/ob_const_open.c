@@ -27,31 +27,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (jm_str_eq_2(prop_0, 0x00000074))
-            {
-                // .'|'.*.t
-                if (json_is_integer(pval_0))
-                {
-                    int64_t tpval_0 = jm_json_integer_value(pval_0);
-                    if (tpval_0 == 1)
-                    {
-                        compats_0 &= 0x5;
-                        must_0_0 += 1;
-                    }
-                    else if (tpval_0 == 2)
-                    {
-                        compats_0 &= 0x6;
-                        must_1_0 += 1;
-                    }
-                    else
-                        // unexpected const value
-                        compats_0 &= 0x4;
-                }
-                else
-                    // unexpected value type
-                    compats_0 &= 0x4;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000075))
+            if (jm_str_eq_2(prop_0, 0x00000075))
             {
                 // .'|'.*.u
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
@@ -74,6 +50,30 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     compats_0 = 0x0;
                     res = true;
                 }
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000074))
+            {
+                // .'|'.*.t
+                if (json_is_integer(pval_0))
+                {
+                    int64_t tpval_0 = jm_json_integer_value(pval_0);
+                    if (tpval_0 == 1)
+                    {
+                        compats_0 &= 0x5;
+                        must_0_0 += 1;
+                    }
+                    else if (tpval_0 == 2)
+                    {
+                        compats_0 &= 0x6;
+                        must_1_0 += 1;
+                    }
+                    else
+                        // unexpected const value
+                        compats_0 &= 0x4;
+                }
+                else
+                    // unexpected value type
+                    compats_0 &= 0x4;
             }
             else
                 // unexpected prop

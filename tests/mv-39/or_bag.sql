@@ -72,12 +72,6 @@ DECLARE
   res BOOL;
   compats_0 INT;
   shared_must_0 INT;
-  must_0_0 INT;
-  must_1_0 INT;
-  must_2_0 INT;
-  must_3_0 INT;
-  must_4_0 INT;
-  must_5_0 INT;
   prop_0 TEXT;
   pval_0 JSONB;
   tpval_0 TEXT;
@@ -91,12 +85,6 @@ BEGIN
     res := TRUE;
     compats_0 := 63;
     shared_must_0 := 0;
-    must_0_0 := 0;
-    must_1_0 := 0;
-    must_2_0 := 0;
-    must_3_0 := 0;
-    must_4_0 := 0;
-    must_5_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
       IF prop_0 = 'a' THEN
         -- .'|'.*.a
@@ -108,16 +96,13 @@ BEGIN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'a' THEN
             compats_0 := compats_0 & 0x3;
-            must_0_0 := must_0_0 + 1;
-            must_1_0 := must_1_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'b' THEN
             compats_0 := compats_0 & 0xc;
-            must_2_0 := must_2_0 + 1;
-            must_3_0 := must_3_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'c' THEN
             compats_0 := compats_0 & 0x30;
-            must_4_0 := must_4_0 + 1;
-            must_5_0 := must_5_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value
             res := FALSE;
@@ -126,6 +111,20 @@ BEGIN
           -- unexpected value type
           res := FALSE;
         END IF;
+      ELSEIF prop_0 = 'b' THEN
+        -- .'|'.*.b
+        res := JSONB_TYPEOF(pval_0) = 'object';
+      ELSEIF prop_0 = 'c' THEN
+        -- .'|'.*.c
+        res := JSONB_TYPEOF(pval_0) = 'boolean';
+      ELSEIF prop_0 = 'e' THEN
+        -- .'|'.*.e
+        res := _jm_obj_0(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x15;
+      ELSEIF prop_0 = 'f' THEN
+        -- .'|'.*.f
+        res := _jm_obj_1(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x2a;
       ELSEIF prop_0 = 'v' THEN
         -- .'|'.*.v
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
@@ -150,20 +149,6 @@ BEGIN
           -- unexpected value type
           res := FALSE;
         END IF;
-      ELSEIF prop_0 = 'b' THEN
-        -- .'|'.*.b
-        res := JSONB_TYPEOF(pval_0) = 'object';
-      ELSEIF prop_0 = 'c' THEN
-        -- .'|'.*.c
-        res := JSONB_TYPEOF(pval_0) = 'boolean';
-      ELSEIF prop_0 = 'e' THEN
-        -- .'|'.*.e
-        res := _jm_obj_0(pval_0, NULL, NULL);
-        compats_0 := compats_0 & 0x15;
-      ELSEIF prop_0 = 'f' THEN
-        -- .'|'.*.f
-        res := _jm_obj_1(pval_0, NULL, NULL);
-        compats_0 := compats_0 & 0x2a;
       ELSEIF STARTS_WITH(prop_0, 'x-') THEN
         -- .'|'.*.'/^x-/'
         res := TRUE;
@@ -180,7 +165,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 1 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 1 OR (compats_0 & 0x10) <> 0 AND must_4_0 = 1 OR (compats_0 & 0x20) <> 0 AND must_5_0 = 1);
+      res := shared_must_0 = 2;
     END IF;
   ELSE
     res := FALSE;

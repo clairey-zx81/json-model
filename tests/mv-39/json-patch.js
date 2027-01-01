@@ -25,7 +25,6 @@ function json_model_2(val, path, rep)
         let compats_0 = 63
         let shared_must_0 = 0
         let must_0_0 = 0
-        let must_1_0 = 0
         let must_2_0 = 0
         let must_3_0 = 0
         let must_4_0 = 0
@@ -47,32 +46,32 @@ function json_model_2(val, path, rep)
                     if (tpval_0 == "add")
                     {
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "remove")
                     {
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "replace")
                     {
                         compats_0 &= 0x4
-                        must_2_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "move")
                     {
                         compats_0 &= 0x8
-                        must_3_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "copy")
                     {
                         compats_0 &= 0x10
-                        must_4_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "test")
                     {
                         compats_0 &= 0x20
-                        must_5_0 += 1
+                        shared_must_0 += 1
                     }
                     else
                         // unexpected const value
@@ -109,7 +108,7 @@ function json_model_2(val, path, rep)
         }
         if (res)
             // must checks
-            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2 || (compats_0 & 0x10) != 0 && must_4_0 == 2 || (compats_0 & 0x20) != 0 && must_5_0 == 2)
+            res = shared_must_0 == 2 && ((compats_0 & 0x2) != 0 || (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1 || (compats_0 & 0x8) != 0 && must_3_0 == 1 || (compats_0 & 0x10) != 0 && must_4_0 == 1 || (compats_0 & 0x20) != 0 && must_5_0 == 1)
     }
     else
         res = false

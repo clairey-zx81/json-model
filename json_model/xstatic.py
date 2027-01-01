@@ -740,16 +740,17 @@ class CodeGenerator:
             return sum(1 << i for i in indices)
 
         # generate code to update compatibility and must count for some indices
-        def update_compats_musts(icompat: set[int], imust: set[int]) -> Block:
+        def update_compats_musts(prop: str, icompat: set[int], imust: set[int]) -> Block:
             code: Block = []
             if len(icompat) != ncases:
                 needed.add(compats)
                 code += gen.iand_op(compats, gen.const(mask(icompat)))
             # else property is compatible with all cases
-            if len(imust) == ncases:
+            if prop in shared_must_props or len(imust) == ncases:
                 needed.add(musts)
                 code += gen.inc_var(musts)
             else:  # partial or only may prop
+                # log.warning(f"partial must: {prop} {icompat} {imust}")
                 for i in imust:
                     mvar = cases[i]
                     needed.add(mvar)
@@ -770,14 +771,14 @@ class CodeGenerator:
             if open_models:
                 # compatibility extends to open cases
                 # non compatibility only allows other open cases
-                valcode += gen.if_stmt(                                        # if
-                    res,                                                       #    res
-                    update_compats_musts(pcompat | set(open_models), pmust),   # then update self + other opens
-                    update_compats_musts(set(open_models) - pcompat, set()) +  # else updates other opens
-                    gen.bool_var(res, gen.const(True))                         #   and reset res
+                valcode += gen.if_stmt(                                              # if
+                    res,                                                             #    res
+                    update_compats_musts(prop, pcompat | set(open_models), pmust),   # then update self + other opens
+                    update_compats_musts(prop, set(open_models) - pcompat, set()) +  # else updates other opens
+                    gen.bool_var(res, gen.const(True))                              #     & reset res
                 )
             else:
-                valcode += update_compats_musts(pcompat, pmust)
+                valcode += update_compats_musts(prop, pcompat, pmust)
             # record this as fully shared if appropriate
             cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
             if len(pmust) == ncases:
@@ -791,8 +792,19 @@ class CodeGenerator:
         #
         # const props
         #
-        # TODO merge similar const cases checks
-        p_musts: set(int) = set()
+        # TODO merge similar const cases checks?
+        #
+        # precompute which props are must for all cases
+        for prop, (_, const_cases) in pconsts.items():
+            pmust: set[int] = set()
+            for _, (_, cmust) in const_cases.items():
+                pmust |= cmust
+            # log.warning(f"prop {prop} {pmust}")
+            if len(pmust) == ncases:
+                shared_must_props.add(prop)
+            del pmust
+        # proceed to generate constant handling code
+        p_musts: set[int] = set()
         for prop, (vtype, const_cases) in pconsts.items():
             assert vtype in (str, int)
             tpval = gen.ident("tpval")  # extracted value
@@ -813,10 +825,9 @@ class CodeGenerator:
             for cval, (ccompat, cmust) in const_cases.items():
                 test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
                        gen.num_cmp(tpval, "=", gen.const(cval))
-                p_musts |= cmust
                 if len(cmust) == ncases:
                     value_dependent_shared_must = True
-                vconds.append((test, None, update_compats_musts(ccompat | open_others, cmust)))
+                vconds.append((test, None, update_compats_musts(prop, ccompat | open_others, cmust)))
 
             # else final branch for non expected constants or type
             final = gen.iand_op(compats, gen.const(mask(open_others))) if open_models else \
@@ -838,7 +849,7 @@ class CodeGenerator:
             )
 
             cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
-            if len(p_musts) == ncases:
+            if prop in shared_must_props:
                 conds_must.append(cond)
             elif len(p_musts):
                 conds_muma.append(cond)
@@ -854,18 +865,18 @@ class CodeGenerator:
             if open_models:
                 valcode += gen.if_stmt(
                     res,
-                    update_compats_musts(pcompat | set(open_models), set()),
-                    update_compats_musts(set(open_models) - pcompat, set()) +
+                    update_compats_musts(prop, pcompat | set(open_models), set()),
+                    update_compats_musts(prop, set(open_models) - pcompat, set()) +
                     gen.bool_var(res, gen.const(True))
                 )
             else:
                 # skip if res: compats/musts ignored on prop value rejection
-                update_compats_musts(pcompat, set())
+                update_compats_musts(prop, pcompat, set())
             conds_mays.append((test, None, valcode))  # if prop ok then checks
 
         # final else branch for unexpected props
         if open_models:  # allowed for open objects
-            final = gen.lcom("unexpected prop") + update_compats_musts(set(open_models), set())
+            final = gen.lcom("unexpected prop") + update_compats_musts(None, set(open_models), set())
         else:  # closed
             final = gen.lcom("closed") + gen.bool_var(res, gen.const(False)) + \
                 gen.report(f"unexpected prop on closed object [{smpath}]", vpath)

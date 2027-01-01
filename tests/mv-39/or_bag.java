@@ -62,12 +62,6 @@ public class or_bag extends ModelChecker
             res = true;
             long compats_0 = 63;
             long shared_must_0 = 0;
-            long must_0_0 = 0;
-            long must_1_0 = 0;
-            long must_2_0 = 0;
-            long must_3_0 = 0;
-            long must_4_0 = 0;
-            long must_5_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
             while (prop_0_loop.hasNext())
             {
@@ -88,20 +82,17 @@ public class or_bag extends ModelChecker
                         if (tpval_0.compareTo("a") == 0)
                         {
                             compats_0 &= 0x3;
-                            must_0_0 += 1;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("b") == 0)
                         {
                             compats_0 &= 0xc;
-                            must_2_0 += 1;
-                            must_3_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("c") == 0)
                         {
                             compats_0 &= 0x30;
-                            must_4_0 += 1;
-                            must_5_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else
                             // unexpected const value
@@ -110,6 +101,24 @@ public class or_bag extends ModelChecker
                     else
                         // unexpected value type
                         res = false;
+                }
+                else if (prop_0.compareTo("b") == 0)
+                    // .'|'.*.b
+                    res = json.isObject(pval_0);
+                else if (prop_0.compareTo("c") == 0)
+                    // .'|'.*.c
+                    res = json.isBoolean(pval_0);
+                else if (prop_0.compareTo("e") == 0)
+                {
+                    // .'|'.*.e
+                    res = _jm_obj_0(pval_0, null, null);
+                    compats_0 &= 0x15;
+                }
+                else if (prop_0.compareTo("f") == 0)
+                {
+                    // .'|'.*.f
+                    res = _jm_obj_1(pval_0, null, null);
+                    compats_0 &= 0x2a;
                 }
                 else if (prop_0.compareTo("v") == 0)
                 {
@@ -137,24 +146,6 @@ public class or_bag extends ModelChecker
                         // unexpected value type
                         res = false;
                 }
-                else if (prop_0.compareTo("b") == 0)
-                    // .'|'.*.b
-                    res = json.isObject(pval_0);
-                else if (prop_0.compareTo("c") == 0)
-                    // .'|'.*.c
-                    res = json.isBoolean(pval_0);
-                else if (prop_0.compareTo("e") == 0)
-                {
-                    // .'|'.*.e
-                    res = _jm_obj_0(pval_0, null, null);
-                    compats_0 &= 0x15;
-                }
-                else if (prop_0.compareTo("f") == 0)
-                {
-                    // .'|'.*.f
-                    res = _jm_obj_1(pval_0, null, null);
-                    compats_0 &= 0x2a;
-                }
                 else if (prop_0.startsWith("x-"))
                     // .'|'.*.'/^x-/'
                     res = true;
@@ -168,7 +159,7 @@ public class or_bag extends ModelChecker
             }
             if (res)
                 // must checks
-                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1 || (compats_0 & 0x8) != 0 && must_3_0 == 1 || (compats_0 & 0x10) != 0 && must_4_0 == 1 || (compats_0 & 0x20) != 0 && must_5_0 == 1);
+                res = shared_must_0 == 2;
         }
         else
             res = false;

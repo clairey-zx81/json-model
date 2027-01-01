@@ -60,12 +60,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         res = True
         compats_0: int = 63
         shared_must_0: int = 0
-        must_0_0: int = 0
-        must_1_0: int = 0
-        must_2_0: int = 0
-        must_3_0: int = 0
-        must_4_0: int = 0
-        must_5_0: int = 0
         for prop_0, pval_0 in val.items():
             if prop_0 == "a":
                 # .'|'.*.a
@@ -77,22 +71,33 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: str = pval_0
                     if tpval_0 == "a":
                         compats_0 &= 0x3
-                        must_0_0 += 1
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "b":
                         compats_0 &= 0xc
-                        must_2_0 += 1
-                        must_3_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "c":
                         compats_0 &= 0x30
-                        must_4_0 += 1
-                        must_5_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
                 else:
                     # unexpected value type
                     res = False
+            elif prop_0 == "b":
+                # .'|'.*.b
+                res = isinstance(pval_0, dict)
+            elif prop_0 == "c":
+                # .'|'.*.c
+                res = isinstance(pval_0, bool)
+            elif prop_0 == "e":
+                # .'|'.*.e
+                res = _jm_obj_0(pval_0, None, None)
+                compats_0 &= 0x15
+            elif prop_0 == "f":
+                # .'|'.*.f
+                res = _jm_obj_1(pval_0, None, None)
+                compats_0 &= 0x2a
             elif prop_0 == "v":
                 # .'|'.*.v
                 if isinstance(pval_0, str):
@@ -115,20 +120,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 else:
                     # unexpected value type
                     res = False
-            elif prop_0 == "b":
-                # .'|'.*.b
-                res = isinstance(pval_0, dict)
-            elif prop_0 == "c":
-                # .'|'.*.c
-                res = isinstance(pval_0, bool)
-            elif prop_0 == "e":
-                # .'|'.*.e
-                res = _jm_obj_0(pval_0, None, None)
-                compats_0 &= 0x15
-            elif prop_0 == "f":
-                # .'|'.*.f
-                res = _jm_obj_1(pval_0, None, None)
-                compats_0 &= 0x2a
             elif prop_0.startswith("x-"):
                 # .'|'.*.'/^x-/'
                 res = True
@@ -141,7 +132,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 1 or (compats_0 & 0x8) != 0 and must_3_0 == 1 or (compats_0 & 0x10) != 0 and must_4_0 == 1 or (compats_0 & 0x20) != 0 and must_5_0 == 1)
+            res = shared_must_0 == 2
     else:
         res = False
     return res

@@ -11,6 +11,7 @@ RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   compats_0 INT;
+  shared_must_0 INT;
   must_0_0 INT;
   must_1_0 INT;
   must_2_0 INT;
@@ -48,6 +49,7 @@ BEGIN
     -- .'|'
     res := TRUE;
     compats_0 := 67108863;
+    shared_must_0 := 0;
     must_0_0 := 0;
     must_1_0 := 0;
     must_2_0 := 0;
@@ -81,82 +83,82 @@ BEGIN
           tpval_0 := (pval_0)::INT8;
           IF tpval_0 = 1 THEN
             compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 2 THEN
             compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 3 THEN
             compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 4 THEN
             compats_0 := compats_0 & 0x8;
-            must_3_0 := must_3_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 5 THEN
             compats_0 := compats_0 & 0x10;
-            must_4_0 := must_4_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 6 THEN
             compats_0 := compats_0 & 0x20;
-            must_5_0 := must_5_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 7 THEN
             compats_0 := compats_0 & 0x40;
-            must_6_0 := must_6_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 8 THEN
             compats_0 := compats_0 & 0x80;
-            must_7_0 := must_7_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 9 THEN
             compats_0 := compats_0 & 0x100;
-            must_8_0 := must_8_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 10 THEN
             compats_0 := compats_0 & 0x200;
-            must_9_0 := must_9_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 11 THEN
             compats_0 := compats_0 & 0x400;
-            must_10_0 := must_10_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 12 THEN
             compats_0 := compats_0 & 0x800;
-            must_11_0 := must_11_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 13 THEN
             compats_0 := compats_0 & 0x1000;
-            must_12_0 := must_12_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 14 THEN
             compats_0 := compats_0 & 0x2000;
-            must_13_0 := must_13_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 15 THEN
             compats_0 := compats_0 & 0x4000;
-            must_14_0 := must_14_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 16 THEN
             compats_0 := compats_0 & 0x8000;
-            must_15_0 := must_15_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 17 THEN
             compats_0 := compats_0 & 0x10000;
-            must_16_0 := must_16_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 18 THEN
             compats_0 := compats_0 & 0x20000;
-            must_17_0 := must_17_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 19 THEN
             compats_0 := compats_0 & 0x40000;
-            must_18_0 := must_18_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 20 THEN
             compats_0 := compats_0 & 0x80000;
-            must_19_0 := must_19_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 21 THEN
             compats_0 := compats_0 & 0x100000;
-            must_20_0 := must_20_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 22 THEN
             compats_0 := compats_0 & 0x200000;
-            must_21_0 := must_21_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 23 THEN
             compats_0 := compats_0 & 0x400000;
-            must_22_0 := must_22_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 24 THEN
             compats_0 := compats_0 & 0x800000;
-            must_23_0 := must_23_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 25 THEN
             compats_0 := compats_0 & 0x1000000;
-            must_24_0 := must_24_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 26 THEN
             compats_0 := compats_0 & 0x2000000;
-            must_25_0 := must_25_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value
             res := FALSE;
@@ -308,7 +310,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := (compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 2 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 2 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 2 OR (compats_0 & 0x10) <> 0 AND must_4_0 = 2 OR (compats_0 & 0x20) <> 0 AND must_5_0 = 2 OR (compats_0 & 0x40) <> 0 AND must_6_0 = 2 OR (compats_0 & 0x80) <> 0 AND must_7_0 = 2 OR (compats_0 & 0x100) <> 0 AND must_8_0 = 2 OR (compats_0 & 0x200) <> 0 AND must_9_0 = 2 OR (compats_0 & 0x400) <> 0 AND must_10_0 = 2 OR (compats_0 & 0x800) <> 0 AND must_11_0 = 2 OR (compats_0 & 0x1000) <> 0 AND must_12_0 = 2 OR (compats_0 & 0x2000) <> 0 AND must_13_0 = 2 OR (compats_0 & 0x4000) <> 0 AND must_14_0 = 2 OR (compats_0 & 0x8000) <> 0 AND must_15_0 = 2 OR (compats_0 & 0x10000) <> 0 AND must_16_0 = 2 OR (compats_0 & 0x20000) <> 0 AND must_17_0 = 2 OR (compats_0 & 0x40000) <> 0 AND must_18_0 = 2 OR (compats_0 & 0x80000) <> 0 AND must_19_0 = 2 OR (compats_0 & 0x100000) <> 0 AND must_20_0 = 2 OR (compats_0 & 0x200000) <> 0 AND must_21_0 = 2 OR (compats_0 & 0x400000) <> 0 AND must_22_0 = 2 OR (compats_0 & 0x800000) <> 0 AND must_23_0 = 2 OR (compats_0 & 0x1000000) <> 0 AND must_24_0 = 2 OR (compats_0 & 0x2000000) <> 0 AND must_25_0 = 2;
+      res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 1 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 1 OR (compats_0 & 0x10) <> 0 AND must_4_0 = 1 OR (compats_0 & 0x20) <> 0 AND must_5_0 = 1 OR (compats_0 & 0x40) <> 0 AND must_6_0 = 1 OR (compats_0 & 0x80) <> 0 AND must_7_0 = 1 OR (compats_0 & 0x100) <> 0 AND must_8_0 = 1 OR (compats_0 & 0x200) <> 0 AND must_9_0 = 1 OR (compats_0 & 0x400) <> 0 AND must_10_0 = 1 OR (compats_0 & 0x800) <> 0 AND must_11_0 = 1 OR (compats_0 & 0x1000) <> 0 AND must_12_0 = 1 OR (compats_0 & 0x2000) <> 0 AND must_13_0 = 1 OR (compats_0 & 0x4000) <> 0 AND must_14_0 = 1 OR (compats_0 & 0x8000) <> 0 AND must_15_0 = 1 OR (compats_0 & 0x10000) <> 0 AND must_16_0 = 1 OR (compats_0 & 0x20000) <> 0 AND must_17_0 = 1 OR (compats_0 & 0x40000) <> 0 AND must_18_0 = 1 OR (compats_0 & 0x80000) <> 0 AND must_19_0 = 1 OR (compats_0 & 0x100000) <> 0 AND must_20_0 = 1 OR (compats_0 & 0x200000) <> 0 AND must_21_0 = 1 OR (compats_0 & 0x400000) <> 0 AND must_22_0 = 1 OR (compats_0 & 0x800000) <> 0 AND must_23_0 = 1 OR (compats_0 & 0x1000000) <> 0 AND must_24_0 = 1 OR (compats_0 & 0x2000000) <> 0 AND must_25_0 = 1);
     END IF;
   ELSE
     res := FALSE;

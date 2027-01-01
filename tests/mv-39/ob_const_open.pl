@@ -33,35 +33,7 @@ sub json_model_1($$$)
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "t")
-            {
-                # .'|'.*.t
-                if (jm_is_integer($pval_0))
-                {
-                    my $tpval_0 = $pval_0;
-                    if ($tpval_0 == 1)
-                    {
-                        $compats_0 &= 0x5;
-                        $must_0_0++;
-                    }
-                    elsif ($tpval_0 == 2)
-                    {
-                        $compats_0 &= 0x6;
-                        $must_1_0++;
-                    }
-                    else
-                    {
-                        # unexpected const value
-                        $compats_0 &= 0x4;
-                    }
-                }
-                else
-                {
-                    # unexpected value type
-                    $compats_0 &= 0x4;
-                }
-            }
-            elsif ($prop_0 eq "u")
+            if ($prop_0 eq "u")
             {
                 # .'|'.*.u
                 $res = jm_is_integer($pval_0) && $pval_0 >= 1;
@@ -87,6 +59,34 @@ sub json_model_1($$$)
                 {
                     $compats_0 = 0x0;
                     $res = 1;
+                }
+            }
+            elsif ($prop_0 eq "t")
+            {
+                # .'|'.*.t
+                if (jm_is_integer($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 == 1)
+                    {
+                        $compats_0 &= 0x5;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 == 2)
+                    {
+                        $compats_0 &= 0x6;
+                        $must_1_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $compats_0 &= 0x4;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $compats_0 &= 0x4;
                 }
             }
             else

@@ -35,23 +35,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         must_0_0: int = 0
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
-            if prop_0 == "t":
-                # .'|'.*.t
-                if isinstance(pval_0, int) and not isinstance(pval_0, bool):
-                    tpval_0: int = pval_0
-                    if tpval_0 == 1:
-                        compats_0 &= 0x5
-                        must_0_0 += 1
-                    elif tpval_0 == 2:
-                        compats_0 &= 0x6
-                        must_1_0 += 1
-                    else:
-                        # unexpected const value
-                        compats_0 &= 0x4
-                else:
-                    # unexpected value type
-                    compats_0 &= 0x4
-            elif prop_0 == "u":
+            if prop_0 == "u":
                 # .'|'.*.u
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
                 if res:
@@ -67,6 +51,22 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 else:
                     compats_0 = 0x0
                     res = True
+            elif prop_0 == "t":
+                # .'|'.*.t
+                if isinstance(pval_0, int) and not isinstance(pval_0, bool):
+                    tpval_0: int = pval_0
+                    if tpval_0 == 1:
+                        compats_0 &= 0x5
+                        must_0_0 += 1
+                    elif tpval_0 == 2:
+                        compats_0 &= 0x6
+                        must_1_0 += 1
+                    else:
+                        # unexpected const value
+                        compats_0 &= 0x4
+                else:
+                    # unexpected value type
+                    compats_0 &= 0x4
             else:
                 # unexpected prop
                 compats_0 &= 0x4

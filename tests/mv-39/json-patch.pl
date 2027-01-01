@@ -30,7 +30,6 @@ sub json_model_2($$$)
         my $compats_0 = 63;
         my $shared_must_0 = 0;
         my $must_0_0 = 0;
-        my $must_1_0 = 0;
         my $must_2_0 = 0;
         my $must_3_0 = 0;
         my $must_4_0 = 0;
@@ -54,32 +53,32 @@ sub json_model_2($$$)
                     if ($tpval_0 eq "add")
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "remove")
                     {
                         $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "replace")
                     {
                         $compats_0 &= 0x4;
-                        $must_2_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "move")
                     {
                         $compats_0 &= 0x8;
-                        $must_3_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "copy")
                     {
                         $compats_0 &= 0x10;
-                        $must_4_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "test")
                     {
                         $compats_0 &= 0x20;
-                        $must_5_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -118,7 +117,7 @@ sub json_model_2($$$)
             $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 2 || ($compats_0 & 0x8) && $must_3_0 == 2 || ($compats_0 & 0x10) && $must_4_0 == 2 || ($compats_0 & 0x20) && $must_5_0 == 2) if $res;
+        $res = $shared_must_0 == 2 && (($compats_0 & 0x2) || ($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 1 || ($compats_0 & 0x8) && $must_3_0 == 1 || ($compats_0 & 0x10) && $must_4_0 == 1 || ($compats_0 & 0x20) && $must_5_0 == 1) if $res;
         # must checks
     }
     else

@@ -37,31 +37,7 @@ public class ob_const_open extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("t") == 0)
-                {
-                    // .'|'.*.t
-                    if (json.isInteger(pval_0))
-                    {
-                        long tpval_0 = json.asLong(pval_0);
-                        if (tpval_0 == 1)
-                        {
-                            compats_0 &= 0x5;
-                            must_0_0 += 1;
-                        }
-                        else if (tpval_0 == 2)
-                        {
-                            compats_0 &= 0x6;
-                            must_1_0 += 1;
-                        }
-                        else
-                            // unexpected const value
-                            compats_0 &= 0x4;
-                    }
-                    else
-                        // unexpected value type
-                        compats_0 &= 0x4;
-                }
-                else if (prop_0.compareTo("u") == 0)
+                if (prop_0.compareTo("u") == 0)
                 {
                     // .'|'.*.u
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
@@ -84,6 +60,30 @@ public class ob_const_open extends ModelChecker
                         compats_0 = 0x0;
                         res = true;
                     }
+                }
+                else if (prop_0.compareTo("t") == 0)
+                {
+                    // .'|'.*.t
+                    if (json.isInteger(pval_0))
+                    {
+                        long tpval_0 = json.asLong(pval_0);
+                        if (tpval_0 == 1)
+                        {
+                            compats_0 &= 0x5;
+                            must_0_0 += 1;
+                        }
+                        else if (tpval_0 == 2)
+                        {
+                            compats_0 &= 0x6;
+                            must_1_0 += 1;
+                        }
+                        else
+                            // unexpected const value
+                            compats_0 &= 0x4;
+                    }
+                    else
+                        // unexpected value type
+                        compats_0 &= 0x4;
                 }
                 else
                     // unexpected prop

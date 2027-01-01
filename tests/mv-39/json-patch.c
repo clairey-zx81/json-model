@@ -27,7 +27,6 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         int64_t compats_0 = 63;
         int64_t shared_must_0 = 0;
         int64_t must_0_0 = 0;
-        int64_t must_1_0 = 0;
         int64_t must_2_0 = 0;
         int64_t must_3_0 = 0;
         int64_t must_4_0 = 0;
@@ -51,32 +50,32 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     if (jm_str_eq_4(tpval_0, 0x00646461))
                     {
                         compats_0 &= 0x1;
-                        must_0_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_7(tpval_0, 0x000065766f6d6572LL))
                     {
                         compats_0 &= 0x2;
-                        must_1_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_8(tpval_0, 0x006563616c706572LL))
                     {
                         compats_0 &= 0x4;
-                        must_2_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_5(tpval_0, 0x0000000065766f6dLL))
                     {
                         compats_0 &= 0x8;
-                        must_3_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_5(tpval_0, 0x0000000079706f63LL))
                     {
                         compats_0 &= 0x10;
-                        must_4_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_5(tpval_0, 0x0000000074736574LL))
                     {
                         compats_0 &= 0x20;
-                        must_5_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else
                         // unexpected const value
@@ -113,7 +112,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         }
         if (res)
             // must checks
-            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 2 || (compats_0 & 0x2) && must_1_0 == 1 || (compats_0 & 0x4) && must_2_0 == 2 || (compats_0 & 0x8) && must_3_0 == 2 || (compats_0 & 0x10) && must_4_0 == 2 || (compats_0 & 0x20) && must_5_0 == 2);
+            res = shared_must_0 == 2 && ((compats_0 & 0x2) || (compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x4) && must_2_0 == 1 || (compats_0 & 0x8) && must_3_0 == 1 || (compats_0 & 0x10) && must_4_0 == 1 || (compats_0 & 0x20) && must_5_0 == 1);
     }
     else
         res = false;

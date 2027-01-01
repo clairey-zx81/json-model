@@ -1,0 +1,17 @@
+[
+  [ true,  {"T": 1, "a": 42} ],
+  [ true,  {"T": 10} ],
+  [ true,  {"T": 26, "z": 42} ],
+  [ false, {} ],
+  [ false, {"T": 1, "a": 42, "no": "such prop"} ],
+  [ false, {"T": 42} ],
+  [ false, null ],
+  [ false, true ],
+  [ false, false ],
+  [ false, -42 ],
+  [ false, 3.1415927 ],
+  [ false, "" ],
+  [ false, "unexpected" ],
+  [ false, [] ],
+  [ false, [1, "expected"] ]
+]

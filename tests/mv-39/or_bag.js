@@ -56,12 +56,6 @@ function json_model_1(val, path, rep)
         res = true
         let compats_0 = 63
         let shared_must_0 = 0
-        let must_0_0 = 0
-        let must_1_0 = 0
-        let must_2_0 = 0
-        let must_3_0 = 0
-        let must_4_0 = 0
-        let must_5_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
             if (prop_0 == "a")
@@ -79,20 +73,17 @@ function json_model_1(val, path, rep)
                     if (tpval_0 == "a")
                     {
                         compats_0 &= 0x3
-                        must_0_0 += 1
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "b")
                     {
                         compats_0 &= 0xc
-                        must_2_0 += 1
-                        must_3_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "c")
                     {
                         compats_0 &= 0x30
-                        must_4_0 += 1
-                        must_5_0 += 1
+                        shared_must_0 += 1
                     }
                     else
                         // unexpected const value
@@ -101,6 +92,24 @@ function json_model_1(val, path, rep)
                 else
                     // unexpected value type
                     res = false
+            }
+            else if (prop_0 == "b")
+                // .'|'.*.b
+                res = pval_0 !== null && typeof pval_0 == 'object' && !Array.isArray(pval_0)
+            else if (prop_0 == "c")
+                // .'|'.*.c
+                res = typeof pval_0 == 'boolean'
+            else if (prop_0 == "e")
+            {
+                // .'|'.*.e
+                res = _jm_obj_0(pval_0, null, null)
+                compats_0 &= 0x15
+            }
+            else if (prop_0 == "f")
+            {
+                // .'|'.*.f
+                res = _jm_obj_1(pval_0, null, null)
+                compats_0 &= 0x2a
             }
             else if (prop_0 == "v")
             {
@@ -128,24 +137,6 @@ function json_model_1(val, path, rep)
                     // unexpected value type
                     res = false
             }
-            else if (prop_0 == "b")
-                // .'|'.*.b
-                res = pval_0 !== null && typeof pval_0 == 'object' && !Array.isArray(pval_0)
-            else if (prop_0 == "c")
-                // .'|'.*.c
-                res = typeof pval_0 == 'boolean'
-            else if (prop_0 == "e")
-            {
-                // .'|'.*.e
-                res = _jm_obj_0(pval_0, null, null)
-                compats_0 &= 0x15
-            }
-            else if (prop_0 == "f")
-            {
-                // .'|'.*.f
-                res = _jm_obj_1(pval_0, null, null)
-                compats_0 &= 0x2a
-            }
             else if (prop_0.startsWith("x-"))
                 // .'|'.*.'/^x-/'
                 res = true
@@ -159,7 +150,7 @@ function json_model_1(val, path, rep)
         }
         if (res)
             // must checks
-            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1 || (compats_0 & 0x8) != 0 && must_3_0 == 1 || (compats_0 & 0x10) != 0 && must_4_0 == 1 || (compats_0 & 0x20) != 0 && must_5_0 == 1)
+            res = shared_must_0 == 2
     }
     else
         res = false

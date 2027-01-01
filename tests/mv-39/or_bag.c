@@ -77,12 +77,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         res = true;
         int64_t compats_0 = 63;
         int64_t shared_must_0 = 0;
-        int64_t must_0_0 = 0;
-        int64_t must_1_0 = 0;
-        int64_t must_2_0 = 0;
-        int64_t must_3_0 = 0;
-        int64_t must_4_0 = 0;
-        int64_t must_5_0 = 0;
         const char *prop_0;
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
@@ -102,20 +96,17 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     if (jm_str_eq_2(tpval_0, 0x00000061))
                     {
                         compats_0 &= 0x3;
-                        must_0_0 += 1;
-                        must_1_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000062))
                     {
                         compats_0 &= 0xc;
-                        must_2_0 += 1;
-                        must_3_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000063))
                     {
                         compats_0 &= 0x30;
-                        must_4_0 += 1;
-                        must_5_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else
                         // unexpected const value
@@ -124,6 +115,24 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 else
                     // unexpected value type
                     res = false;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000062))
+                // .'|'.*.b
+                res = json_is_object(pval_0);
+            else if (jm_str_eq_2(prop_0, 0x00000063))
+                // .'|'.*.c
+                res = json_is_boolean(pval_0);
+            else if (jm_str_eq_2(prop_0, 0x00000065))
+            {
+                // .'|'.*.e
+                res = _jm_obj_0(pval_0, NULL, NULL);
+                compats_0 &= 0x15;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000066))
+            {
+                // .'|'.*.f
+                res = _jm_obj_1(pval_0, NULL, NULL);
+                compats_0 &= 0x2a;
             }
             else if (jm_str_eq_2(prop_0, 0x00000076))
             {
@@ -151,24 +160,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     // unexpected value type
                     res = false;
             }
-            else if (jm_str_eq_2(prop_0, 0x00000062))
-                // .'|'.*.b
-                res = json_is_object(pval_0);
-            else if (jm_str_eq_2(prop_0, 0x00000063))
-                // .'|'.*.c
-                res = json_is_boolean(pval_0);
-            else if (jm_str_eq_2(prop_0, 0x00000065))
-            {
-                // .'|'.*.e
-                res = _jm_obj_0(pval_0, NULL, NULL);
-                compats_0 &= 0x15;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000066))
-            {
-                // .'|'.*.f
-                res = _jm_obj_1(pval_0, NULL, NULL);
-                compats_0 &= 0x2a;
-            }
             else if (jm_str_eq_2(prop_0, 0x00002d78))
                 // .'|'.*.'/^x-/'
                 res = true;
@@ -182,7 +173,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         }
         if (res)
             // must checks
-            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1 || (compats_0 & 0x4) && must_2_0 == 1 || (compats_0 & 0x8) && must_3_0 == 1 || (compats_0 & 0x10) && must_4_0 == 1 || (compats_0 & 0x20) && must_5_0 == 1);
+            res = shared_must_0 == 2;
     }
     else
         res = false;

@@ -33,7 +33,6 @@ public class json_patch extends ModelChecker
             long compats_0 = 63;
             long shared_must_0 = 0;
             long must_0_0 = 0;
-            long must_1_0 = 0;
             long must_2_0 = 0;
             long must_3_0 = 0;
             long must_4_0 = 0;
@@ -58,32 +57,32 @@ public class json_patch extends ModelChecker
                         if (tpval_0.compareTo("add") == 0)
                         {
                             compats_0 &= 0x1;
-                            must_0_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("remove") == 0)
                         {
                             compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("replace") == 0)
                         {
                             compats_0 &= 0x4;
-                            must_2_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("move") == 0)
                         {
                             compats_0 &= 0x8;
-                            must_3_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("copy") == 0)
                         {
                             compats_0 &= 0x10;
-                            must_4_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("test") == 0)
                         {
                             compats_0 &= 0x20;
-                            must_5_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else
                             // unexpected const value
@@ -120,7 +119,7 @@ public class json_patch extends ModelChecker
             }
             if (res)
                 // must checks
-                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2 || (compats_0 & 0x10) != 0 && must_4_0 == 2 || (compats_0 & 0x20) != 0 && must_5_0 == 2);
+                res = shared_must_0 == 2 && ((compats_0 & 0x2) != 0 || (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1 || (compats_0 & 0x8) != 0 && must_3_0 == 1 || (compats_0 & 0x10) != 0 && must_4_0 == 1 || (compats_0 & 0x20) != 0 && must_5_0 == 1);
         }
         else
             res = false;

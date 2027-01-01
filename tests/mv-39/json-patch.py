@@ -36,7 +36,6 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
         compats_0: int = 63
         shared_must_0: int = 0
         must_0_0: int = 0
-        must_1_0: int = 0
         must_2_0: int = 0
         must_3_0: int = 0
         must_4_0: int = 0
@@ -52,22 +51,22 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: str = pval_0
                     if tpval_0 == "add":
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "remove":
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "replace":
                         compats_0 &= 0x4
-                        must_2_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "move":
                         compats_0 &= 0x8
-                        must_3_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "copy":
                         compats_0 &= 0x10
-                        must_4_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "test":
                         compats_0 &= 0x20
-                        must_5_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
@@ -96,7 +95,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2 or (compats_0 & 0x10) != 0 and must_4_0 == 2 or (compats_0 & 0x20) != 0 and must_5_0 == 2)
+            res = shared_must_0 == 2 and ((compats_0 & 0x2) != 0 or (compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 1 or (compats_0 & 0x8) != 0 and must_3_0 == 1 or (compats_0 & 0x10) != 0 and must_4_0 == 1 or (compats_0 & 0x20) != 0 and must_5_0 == 1)
     else:
         res = False
     return res

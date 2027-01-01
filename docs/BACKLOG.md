@@ -9,10 +9,11 @@
 - [x] xstatic: add preliminary pressure to prefer or-bag over disjunct
 - [x] xstatic: add parametric pressure value limit to or-bag option
 - [x] xstatic: skip disjunction if or-bag is prefered
-- [ ] xstatic: support or-bag shared on consts if possible (see `mv-39/low-pressure.model.json`)
+- [x] xstatic: support or-bag shared must on consts if possible
 - [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
+- [ ] iropt: optimize "ifs ... then X ... then X ..." as "if or(...) then X"
 - [ ] static: extend or-bag to accept _typed_ fully open objects
 - [ ] front: add compilation options as comments to generated code
 - [ ] front: add --clamp-ints on compiler input
