@@ -165,31 +165,92 @@ static INLINE jm_check_fun_t _jm_map_0(json_t *val)
 // check $oC (.'$oC')
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // .'$oC'
-    bool res = json_is_object(val);
-    if (likely(res))
+    if (likely(json_is_object(val)))
     {
-        json_t * tag_0;
-        if (likely((tag_0 = json_object_get(val, "t")) != NULL))
+        // .'$oC'.'|'
+        res = true;
+        int64_t compats_0 = 3;
+        int64_t shared_must_0 = 0;
+        int64_t must_0_0 = 0;
+        int64_t must_1_0 = 0;
+        const char *prop_0;
+        json_t *pval_0;
+        json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            jm_check_fun_t fun_0 = _jm_map_0(tag_0);
-            if (likely(fun_0 != NULL))
-                res = fun_0(val, path, rep);
+            if (jm_str_eq_2(prop_0, 0x00000076))
+            {
+                // .'$oC'.'|'.*.v
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                if (likely(res))
+                    shared_must_0 += 1;
+                else
+                {
+                    if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$oC'.'|'.*.v]", path);
+                    compats_0 = 0x0;
+                    res = true;
+                }
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000074))
+            {
+                // .'$oC'.'|'.*.t
+                if (json_is_string(pval_0))
+                {
+                    const char * tpval_0 = jm_json_string_value(pval_0);
+                    if (jm_str_eq_2(tpval_0, 0x00000065))
+                    {
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000066))
+                    {
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000064))
+                    {
+                        compats_0 &= 0x2;
+                        must_1_0 += 1;
+                    }
+                    else
+                        // unexpected const value
+                        compats_0 = 0x0;
+                }
+                else
+                    // unexpected value type
+                    compats_0 = 0x0;
+            }
             else
             {
+                // unexpected prop
+            }
+            if (unlikely(compats_0 == 0x0))
+            {
                 res = false;
-                if (rep) jm_report_add_entry(rep, "tag <t> value not found [.'$oC'.'|']", path);
+                if (rep) jm_report_add_entry(rep, "no compatible object left [.'$oC'.'|']", path);
+            }
+            if (unlikely(! res))
+                break;
+        }
+        if (res)
+        {
+            // must checks
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$oC'.'|']", path);
             }
         }
         else
         {
-            res = false;
-            if (rep) jm_report_add_entry(rep, "tag prop <t> is missing [.'$oC'.'|']", path);
+            if (rep) jm_report_add_entry(rep, "unexpected object [.'$oC'.'|']", path);
         }
     }
     else
     {
-        if (rep) jm_report_add_entry(rep, "value is not an object [.'$oC'.'|']", path);
+        res = false;
+        if (rep) jm_report_add_entry(rep, "unexpected type [.'$oC'.'|']", path);
     }
     return res;
 }

@@ -48,6 +48,20 @@ sub json_model_1($$$)
                 $compats_0 &= 0x1;
                 $must_0_0++;
             }
+            elsif ($prop_0 eq "c")
+            {
+                # .'|'.*.c
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "d")
+            {
+                # .'|'.*.d
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $compats_0 &= 0x4;
+                $must_2_0++;
+            }
             elsif ($prop_0 eq "z")
             {
                 # .'|'.*.z
@@ -60,25 +74,11 @@ sub json_model_1($$$)
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $compats_0 &= 0x1;
             }
-            elsif ($prop_0 eq "c")
-            {
-                # .'|'.*.c
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                $compats_0 &= 0x2;
-                $must_1_0++;
-            }
             elsif ($prop_0 eq "v")
             {
                 # .'|'.*.v
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $compats_0 &= 0x2;
-            }
-            elsif ($prop_0 eq "d")
-            {
-                # .'|'.*.d
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                $compats_0 &= 0x4;
-                $must_2_0++;
             }
             elsif ($prop_0 eq "u")
             {

@@ -328,7 +328,7 @@ sub json_model_5($$$)
                     if ($compats_0 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.'\$BatchRequest'.'\@'.0.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
                     }
                     last unless $res;
                 }
@@ -714,7 +714,7 @@ sub json_model_9($$$)
                     if ($compats_1 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.'\$BatchResponse'.'\@'.0.'|']", defined $path ? $arr_1_lpath : undef] if defined $rep;
                     }
                     last unless $res;
                 }

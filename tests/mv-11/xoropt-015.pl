@@ -142,12 +142,6 @@ sub json_model_5($$$)
                 $compats_0 &= 0x1;
                 $must_0_0++;
             }
-            elsif ($prop_0 eq "Z")
-            {
-                # .'$Ee'.'|'.*.Z
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$Ee'.'|'.*.Z]", $path] if defined $rep and not $res;
-            }
             elsif ($prop_0 eq "Y")
             {
                 # .'$Ee'.'|'.*.Y
@@ -155,6 +149,12 @@ sub json_model_5($$$)
                 push @$rep, ["unexpected value for model \"\" [.'\$Ee'.'|'.*.Y]", $path] if defined $rep and not $res;
                 $compats_0 &= 0x2;
                 $must_1_0++;
+            }
+            elsif ($prop_0 eq "Z")
+            {
+                # .'$Ee'.'|'.*.Z
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.'\$Ee'.'|'.*.Z]", $path] if defined $rep and not $res;
             }
             else
             {
@@ -165,7 +165,7 @@ sub json_model_5($$$)
             if ($compats_0 == 0x0)
             {
                 $res = 0;
-                push @$rep, ["no option left  [.'\$Ee'.'|']", $path] if defined $rep;
+                push @$rep, ["no compatible object left [.'\$Ee'.'|']", $path] if defined $rep;
             }
             last unless $res;
         }

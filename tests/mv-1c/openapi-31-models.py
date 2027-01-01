@@ -143,6 +143,18 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
                 if not res:
                     rep is None or rep.append(("unexpected value for model \"$Paths\" [.'$openapi#OpenAPI'.'|'.*.paths]", path))
                 must_0_0 += 1
+            elif prop_0 == "webhooks":
+                # .'$openapi#OpenAPI'.'|'.*.webhooks
+                res = _jm_obj_0(pval_0, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$openapi#OpenAPI'.'|'.*.webhooks]", path))
+                must_1_0 += 1
+            elif prop_0 == "components":
+                # .'$openapi#OpenAPI'.'|'.*.components
+                res = json_model_12(pval_0, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Components\" [.'$openapi#OpenAPI'.'|'.*.components]", path))
+                must_2_0 += 1
             elif prop_0 == "servers":
                 # .'$openapi#OpenAPI'.'|'.*.servers
                 res = isinstance(pval_0, list)
@@ -192,18 +204,6 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
                 res = is_valid_url(pval_0, path, rep)
                 if not res:
                     rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OpenAPI'.'|'.*.jsonModelVersion]", path))
-            elif prop_0 == "webhooks":
-                # .'$openapi#OpenAPI'.'|'.*.webhooks
-                res = _jm_obj_0(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$openapi#OpenAPI'.'|'.*.webhooks]", path))
-                must_1_0 += 1
-            elif prop_0 == "components":
-                # .'$openapi#OpenAPI'.'|'.*.components
-                res = json_model_12(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Components\" [.'$openapi#OpenAPI'.'|'.*.components]", path))
-                must_2_0 += 1
             elif prop_0.startswith("x-"):
                 # .'$openapi#OpenAPI'.'|'.*.'/^x-/'
                 res = True
@@ -403,7 +403,7 @@ def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("unexpected prop on closed object [.'$openapi#License'.'|']", path))
             if compats_1 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'$openapi#License'.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$openapi#License'.'|']", path))
             if not res:
                 break
         if res:
@@ -646,7 +646,14 @@ def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
             compats_2: int = 3
             must_1_2: int = 0
             for prop_2, pval_2 in pval.items():
-                if prop_2 == "description":
+                if prop_2 == "$ref":
+                    # .'$openapi#Components'.responses.''.'|'.*.'$ref'
+                    res = isinstance(pval_2, str) and jm_is_url_rel(pval_2, lpath_8 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Components'.responses.''.'|'.*.'$ref']", lpath_8 if path is not None else None))
+                    compats_2 &= 0x2
+                    must_1_2 += 1
+                elif prop_2 == "description":
                     # .'$openapi#Components'.responses.''.'|'.*.description
                     res = isinstance(pval_2, str)
                     if not res:
@@ -669,13 +676,6 @@ def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
                     if not res:
                         rep is None or rep.append(("unexpected element [.'$openapi#Components'.responses.''.'|'.*.links]", lpath_8 if path is not None else None))
                     compats_2 &= 0x1
-                elif prop_2 == "$ref":
-                    # .'$openapi#Components'.responses.''.'|'.*.'$ref'
-                    res = isinstance(pval_2, str) and jm_is_url_rel(pval_2, lpath_8 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Components'.responses.''.'|'.*.'$ref']", lpath_8 if path is not None else None))
-                    compats_2 &= 0x2
-                    must_1_2 += 1
                 elif prop_2 == "summary":
                     # .'$openapi#Components'.responses.''.'|'.*.summary
                     res = isinstance(pval_2, str)
@@ -691,7 +691,7 @@ def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Components'.responses.''.'|']", lpath_8 if path is not None else None))
                 if compats_2 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Components'.responses.''.'|']", lpath_8 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Components'.responses.''.'|']", lpath_8 if path is not None else None))
                 if not res:
                     break
             if res:
@@ -749,7 +749,14 @@ def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
             compats_3: int = 3
             must_1_3: int = 0
             for prop_3, pval_3 in pval.items():
-                if prop_3 == "summary":
+                if prop_3 == "$ref":
+                    # .'$openapi#Components'.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_3, str) and jm_is_url_rel(pval_3, lpath_13 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Components'.examples.''.'|'.*.'$ref']", lpath_13 if path is not None else None))
+                    compats_3 &= 0x2
+                    must_1_3 += 1
+                elif prop_3 == "summary":
                     # .'$openapi#Components'.examples.''.'|'.*.summary
                     res = isinstance(pval_3, str)
                     if not res:
@@ -769,13 +776,6 @@ def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
                     if not res:
                         rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Components'.examples.''.'|'.*.externalValue]", lpath_13 if path is not None else None))
                     compats_3 &= 0x1
-                elif prop_3 == "$ref":
-                    # .'$openapi#Components'.examples.''.'|'.*.'$ref'
-                    res = isinstance(pval_3, str) and jm_is_url_rel(pval_3, lpath_13 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Components'.examples.''.'|'.*.'$ref']", lpath_13 if path is not None else None))
-                    compats_3 &= 0x2
-                    must_1_3 += 1
                 elif prop_3.startswith("x-"):
                     # .'$openapi#Components'.examples.''.'|'.*.'/^x-/'
                     res = True
@@ -785,7 +785,7 @@ def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Components'.examples.''.'|']", lpath_13 if path is not None else None))
                 if compats_3 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Components'.examples.''.'|']", lpath_13 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Components'.examples.''.'|']", lpath_13 if path is not None else None))
                 if not res:
                     break
             if res:
@@ -834,7 +834,14 @@ def _jm_obj_9(val: Jsonable, path: Path, rep: Report) -> bool:
             compats_4: int = 3
             must_1_4: int = 0
             for prop_4, pval_4 in pval.items():
-                if prop_4 == "description":
+                if prop_4 == "$ref":
+                    # .'$openapi#Components'.requestBodies.''.'|'.*.'$ref'
+                    res = isinstance(pval_4, str) and jm_is_url_rel(pval_4, lpath_14 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Components'.requestBodies.''.'|'.*.'$ref']", lpath_14 if path is not None else None))
+                    compats_4 &= 0x2
+                    must_1_4 += 1
+                elif prop_4 == "description":
                     # .'$openapi#Components'.requestBodies.''.'|'.*.description
                     res = isinstance(pval_4, str)
                     if not res:
@@ -851,13 +858,6 @@ def _jm_obj_9(val: Jsonable, path: Path, rep: Report) -> bool:
                     if not res:
                         rep is None or rep.append(("not a bool [.'$openapi#Components'.requestBodies.''.'|'.*.required]", lpath_14 if path is not None else None))
                     compats_4 &= 0x1
-                elif prop_4 == "$ref":
-                    # .'$openapi#Components'.requestBodies.''.'|'.*.'$ref'
-                    res = isinstance(pval_4, str) and jm_is_url_rel(pval_4, lpath_14 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Components'.requestBodies.''.'|'.*.'$ref']", lpath_14 if path is not None else None))
-                    compats_4 &= 0x2
-                    must_1_4 += 1
                 elif prop_4 == "summary":
                     # .'$openapi#Components'.requestBodies.''.'|'.*.summary
                     res = isinstance(pval_4, str)
@@ -873,7 +873,7 @@ def _jm_obj_9(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Components'.requestBodies.''.'|']", lpath_14 if path is not None else None))
                 if compats_4 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Components'.requestBodies.''.'|']", lpath_14 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Components'.requestBodies.''.'|']", lpath_14 if path is not None else None))
                 if not res:
                     break
             if res:
@@ -1342,7 +1342,14 @@ def _jm_f_10(val: Jsonable, path: Path, rep: Report) -> bool:
         compats_5: int = 3
         must_1_5: int = 0
         for prop_5, pval_5 in val.items():
-            if prop_5 == "description":
+            if prop_5 == "$ref":
+                # .'$openapi#Operation'.requestBody.'|'.*.'$ref'
+                res = isinstance(pval_5, str) and jm_is_url_rel(pval_5, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Operation'.requestBody.'|'.*.'$ref']", path))
+                compats_5 &= 0x2
+                must_1_5 += 1
+            elif prop_5 == "description":
                 # .'$openapi#Operation'.requestBody.'|'.*.description
                 res = isinstance(pval_5, str)
                 if not res:
@@ -1359,13 +1366,6 @@ def _jm_f_10(val: Jsonable, path: Path, rep: Report) -> bool:
                 if not res:
                     rep is None or rep.append(("not a bool [.'$openapi#Operation'.requestBody.'|'.*.required]", path))
                 compats_5 &= 0x1
-            elif prop_5 == "$ref":
-                # .'$openapi#Operation'.requestBody.'|'.*.'$ref'
-                res = isinstance(pval_5, str) and jm_is_url_rel(pval_5, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Operation'.requestBody.'|'.*.'$ref']", path))
-                compats_5 &= 0x2
-                must_1_5 += 1
             elif prop_5 == "summary":
                 # .'$openapi#Operation'.requestBody.'|'.*.summary
                 res = isinstance(pval_5, str)
@@ -1381,7 +1381,7 @@ def _jm_f_10(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Operation'.requestBody.'|']", path))
             if compats_5 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'$openapi#Operation'.requestBody.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$openapi#Operation'.requestBody.'|']", path))
             if not res:
                 break
         if res:
@@ -1533,7 +1533,14 @@ def _jm_obj_18(val: Jsonable, path: Path, rep: Report) -> bool:
             compats_6: int = 3
             must_1_6: int = 0
             for prop_6, pval_6 in pval.items():
-                if prop_6 == "summary":
+                if prop_6 == "$ref":
+                    # .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_6, str) and jm_is_url_rel(pval_6, lpath_28 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'$ref']", lpath_28 if path is not None else None))
+                    compats_6 &= 0x2
+                    must_1_6 += 1
+                elif prop_6 == "summary":
                     # .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.summary
                     res = isinstance(pval_6, str)
                     if not res:
@@ -1553,13 +1560,6 @@ def _jm_obj_18(val: Jsonable, path: Path, rep: Report) -> bool:
                     if not res:
                         rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.*.externalValue]", lpath_28 if path is not None else None))
                     compats_6 &= 0x1
-                elif prop_6 == "$ref":
-                    # .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'$ref'
-                    res = isinstance(pval_6, str) and jm_is_url_rel(pval_6, lpath_28 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'$ref']", lpath_28 if path is not None else None))
-                    compats_6 &= 0x2
-                    must_1_6 += 1
                 elif prop_6.startswith("x-"):
                     # .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'/^x-/'
                     res = True
@@ -1569,7 +1569,7 @@ def _jm_obj_18(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Parameter'.'|'.0.examples.''.'|']", lpath_28 if path is not None else None))
                 if compats_6 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Parameter'.'|'.0.examples.''.'|']", lpath_28 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Parameter'.'|'.0.examples.''.'|']", lpath_28 if path is not None else None))
                 if not res:
                     break
             if res:
@@ -1859,7 +1859,14 @@ def _jm_obj_22(val: Jsonable, path: Path, rep: Report) -> bool:
             compats_7: int = 3
             must_1_7: int = 0
             for prop_7, pval_7 in pval.items():
-                if prop_7 == "summary":
+                if prop_7 == "$ref":
+                    # .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_7, str) and jm_is_url_rel(pval_7, lpath_32 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'$ref']", lpath_32 if path is not None else None))
+                    compats_7 &= 0x2
+                    must_1_7 += 1
+                elif prop_7 == "summary":
                     # .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.summary
                     res = isinstance(pval_7, str)
                     if not res:
@@ -1879,13 +1886,6 @@ def _jm_obj_22(val: Jsonable, path: Path, rep: Report) -> bool:
                     if not res:
                         rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.2.examples.''.'|'.*.externalValue]", lpath_32 if path is not None else None))
                     compats_7 &= 0x1
-                elif prop_7 == "$ref":
-                    # .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'$ref'
-                    res = isinstance(pval_7, str) and jm_is_url_rel(pval_7, lpath_32 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'$ref']", lpath_32 if path is not None else None))
-                    compats_7 &= 0x2
-                    must_1_7 += 1
                 elif prop_7.startswith("x-"):
                     # .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'/^x-/'
                     res = True
@@ -1895,7 +1895,7 @@ def _jm_obj_22(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Parameter'.'|'.2.examples.''.'|']", lpath_32 if path is not None else None))
                 if compats_7 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Parameter'.'|'.2.examples.''.'|']", lpath_32 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Parameter'.'|'.2.examples.''.'|']", lpath_32 if path is not None else None))
                 if not res:
                     break
             if res:
@@ -2185,7 +2185,14 @@ def _jm_obj_26(val: Jsonable, path: Path, rep: Report) -> bool:
             compats_8: int = 3
             must_1_8: int = 0
             for prop_8, pval_8 in pval.items():
-                if prop_8 == "summary":
+                if prop_8 == "$ref":
+                    # .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_8, str) and jm_is_url_rel(pval_8, lpath_36 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'$ref']", lpath_36 if path is not None else None))
+                    compats_8 &= 0x2
+                    must_1_8 += 1
+                elif prop_8 == "summary":
                     # .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.summary
                     res = isinstance(pval_8, str)
                     if not res:
@@ -2205,13 +2212,6 @@ def _jm_obj_26(val: Jsonable, path: Path, rep: Report) -> bool:
                     if not res:
                         rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.4.examples.''.'|'.*.externalValue]", lpath_36 if path is not None else None))
                     compats_8 &= 0x1
-                elif prop_8 == "$ref":
-                    # .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'$ref'
-                    res = isinstance(pval_8, str) and jm_is_url_rel(pval_8, lpath_36 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'$ref']", lpath_36 if path is not None else None))
-                    compats_8 &= 0x2
-                    must_1_8 += 1
                 elif prop_8.startswith("x-"):
                     # .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'/^x-/'
                     res = True
@@ -2221,7 +2221,7 @@ def _jm_obj_26(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Parameter'.'|'.4.examples.''.'|']", lpath_36 if path is not None else None))
                 if compats_8 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Parameter'.'|'.4.examples.''.'|']", lpath_36 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Parameter'.'|'.4.examples.''.'|']", lpath_36 if path is not None else None))
                 if not res:
                     break
             if res:
@@ -2511,7 +2511,14 @@ def _jm_obj_30(val: Jsonable, path: Path, rep: Report) -> bool:
             compats_9: int = 3
             must_1_9: int = 0
             for prop_9, pval_9 in pval.items():
-                if prop_9 == "summary":
+                if prop_9 == "$ref":
+                    # .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_9, str) and jm_is_url_rel(pval_9, lpath_40 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'$ref']", lpath_40 if path is not None else None))
+                    compats_9 &= 0x2
+                    must_1_9 += 1
+                elif prop_9 == "summary":
                     # .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.summary
                     res = isinstance(pval_9, str)
                     if not res:
@@ -2531,13 +2538,6 @@ def _jm_obj_30(val: Jsonable, path: Path, rep: Report) -> bool:
                     if not res:
                         rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.6.examples.''.'|'.*.externalValue]", lpath_40 if path is not None else None))
                     compats_9 &= 0x1
-                elif prop_9 == "$ref":
-                    # .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'$ref'
-                    res = isinstance(pval_9, str) and jm_is_url_rel(pval_9, lpath_40 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'$ref']", lpath_40 if path is not None else None))
-                    compats_9 &= 0x2
-                    must_1_9 += 1
                 elif prop_9.startswith("x-"):
                     # .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'/^x-/'
                     res = True
@@ -2547,7 +2547,7 @@ def _jm_obj_30(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Parameter'.'|'.6.examples.''.'|']", lpath_40 if path is not None else None))
                 if compats_9 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Parameter'.'|'.6.examples.''.'|']", lpath_40 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Parameter'.'|'.6.examples.''.'|']", lpath_40 if path is not None else None))
                 if not res:
                     break
             if res:
@@ -2821,125 +2821,335 @@ def _jm_obj_31(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 
-# check $openapi#Parameter (.'$openapi#Parameter')
-def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$openapi#Parameter'
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("in", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            if fun_0 != UNDEFINED:
-                res = fun_0(val, path, rep)
-            else:
-                res = False
-                rep is None or rep.append(("tag <in> value not found [.'$openapi#Parameter'.'|']", path))
-        else:
-            res = False
-            rep is None or rep.append(("tag prop <in> is missing [.'$openapi#Parameter'.'|']", path))
-    else:
-        rep is None or rep.append(("value is not an object [.'$openapi#Parameter'.'|']", path))
-    if not res:
-        # .'$openapi#Parameter'.'|'.1
-        res = _jm_obj_19(val, path, rep)
-        if not res:
-            rep is None or rep.append(("unexpected element [.'$openapi#Parameter'.'|'.1]", path))
-            # .'$openapi#Parameter'.'|'.3
-            res = _jm_obj_23(val, path, rep)
-            if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#Parameter'.'|'.3]", path))
-                # .'$openapi#Parameter'.'|'.5
-                res = _jm_obj_27(val, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$openapi#Parameter'.'|'.5]", path))
-                    # .'$openapi#Parameter'.'|'.7
-                    res = _jm_obj_31(val, path, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected element [.'$openapi#Parameter'.'|'.7]", path))
-    return res
-
-# object .'$openapi#MediaType'.examples
+# object .'$openapi#Parameter'.'|'.*.examples
 def _jm_obj_33(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$openapi#MediaType'.examples]", path))
+        rep is None or rep.append(("not an object [.'$openapi#Parameter'.'|'.*.examples]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_43: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
+        # .'$openapi#Parameter'.'|'.*.examples.''
+        if isinstance(pval, dict):
+            # .'$openapi#Parameter'.'|'.*.examples.''.'|'
+            res = True
+            compats_11: int = 3
+            must_1_11: int = 0
+            for prop_11, pval_11 in pval.items():
+                if prop_11 == "$ref":
+                    # .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_11, str) and jm_is_url_rel(pval_11, lpath_43 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'$ref']", lpath_43 if path is not None else None))
+                    compats_11 &= 0x2
+                    must_1_11 += 1
+                elif prop_11 == "summary":
+                    # .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.summary
+                    res = isinstance(pval_11, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.summary]", lpath_43 if path is not None else None))
+                elif prop_11 == "description":
+                    # .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.description
+                    res = isinstance(pval_11, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.description]", lpath_43 if path is not None else None))
+                elif prop_11 == "value":
+                    # .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.value
+                    res = True
+                    compats_11 &= 0x1
+                elif prop_11 == "externalValue":
+                    # .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.externalValue
+                    res = isinstance(pval_11, str)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.externalValue]", lpath_43 if path is not None else None))
+                    compats_11 &= 0x1
+                elif prop_11.startswith("x-"):
+                    # .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'/^x-/'
+                    res = True
+                else:
+                    # closed
+                    res = False
+                    rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Parameter'.'|'.*.examples.''.'|']", lpath_43 if path is not None else None))
+                if compats_11 == 0x0:
+                    res = False
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Parameter'.'|'.*.examples.''.'|']", lpath_43 if path is not None else None))
+                if not res:
+                    break
+            if res:
+                # must checks
+                res = (compats_11 & 0x1) != 0 or (compats_11 & 0x2) != 0 and must_1_11 == 1
+                if not res:
+                    rep is None or rep.append(("failed mandatory prop check [.'$openapi#Parameter'.'|'.*.examples.''.'|']", lpath_43 if path is not None else None))
+            else:
+                rep is None or rep.append(("unexpected object [.'$openapi#Parameter'.'|'.*.examples.''.'|']", lpath_43 if path is not None else None))
+        else:
+            res = False
+            rep is None or rep.append(("unexpected type [.'$openapi#Parameter'.'|'.*.examples.''.'|']", lpath_43 if path is not None else None))
+        if not res:
+            return False
+    return True
+
+# object .'$openapi#Parameter'.'|'.*.content.'@'
+def _jm_obj_34(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$openapi#Parameter'.'|'.*.content.'@']", path))
         return False
     res: bool
     for prop, pval in val.items():
         lpath_44: Path = (path + [ prop ]) if path is not None else None
         # handle other props
+        # .'$openapi#Parameter'.'|'.*.content.'@'.''
+        res = json_model_23(pval, lpath_44 if path is not None else None, rep)
+        if not res:
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.*.content.'@'.'']", lpath_44 if path is not None else None))
+            return False
+    return True
+
+# check $openapi#Parameter (.'$openapi#Parameter')
+def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
+    # .'$openapi#Parameter'
+    if isinstance(val, dict):
+        # .'$openapi#Parameter'.'|'
+        res = True
+        compats_10: int = 255
+        shared_must_10: int = 0
+        must_0_10: int = 0
+        must_1_10: int = 0
+        must_2_2: int = 0
+        must_3_0: int = 0
+        must_4_0: int = 0
+        must_5_0: int = 0
+        must_6_0: int = 0
+        must_7_0: int = 0
+        for prop_10, pval_10 in val.items():
+            if prop_10 == "name":
+                # .'$openapi#Parameter'.'|'.*.name
+                res = isinstance(pval_10, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.name]", path))
+                shared_must_10 += 1
+            elif prop_10 == "in":
+                # .'$openapi#Parameter'.'|'.*.in
+                if isinstance(pval_10, str):
+                    tpval_0: str = pval_10
+                    if tpval_0 == "path":
+                        compats_10 &= 0x3
+                        must_0_10 += 1
+                        must_1_10 += 1
+                    elif tpval_0 == "header":
+                        compats_10 &= 0xc
+                        must_2_2 += 1
+                        must_3_0 += 1
+                    elif tpval_0 == "query":
+                        compats_10 &= 0x30
+                        must_4_0 += 1
+                        must_5_0 += 1
+                    elif tpval_0 == "cookie":
+                        compats_10 &= 0xc0
+                        must_6_0 += 1
+                        must_7_0 += 1
+                    else:
+                        # unexpected const value
+                        res = False
+                else:
+                    # unexpected value type
+                    res = False
+            elif prop_10 == "style":
+                # .'$openapi#Parameter'.'|'.*.style
+                if isinstance(pval_10, str):
+                    tpval_1: str = pval_10
+                    if tpval_1 == "matrix":
+                        compats_10 &= 0x3
+                    elif tpval_1 == "label":
+                        compats_10 &= 0x3
+                    elif tpval_1 == "simple":
+                        compats_10 &= 0xf
+                    elif tpval_1 == "form":
+                        compats_10 &= 0xf0
+                    elif tpval_1 == "spaceDelimited":
+                        compats_10 &= 0x30
+                    elif tpval_1 == "pipeDelimited":
+                        compats_10 &= 0x30
+                    elif tpval_1 == "deepObject":
+                        compats_10 &= 0x30
+                    else:
+                        # unexpected const value
+                        res = False
+                else:
+                    # unexpected value type
+                    res = False
+            elif prop_10 == "content":
+                # .'$openapi#Parameter'.'|'.*.content
+                # .'$openapi#Parameter'.'|'.*.content.'@'
+                res = _jm_obj_34(pval_10, path, rep)
+                if res:
+                    ival_4: int = len(pval_10)
+                    res = ival_4 == 1
+                    if not res:
+                        rep is None or rep.append(("constraints failed [.'$openapi#Parameter'.'|'.*.content]", path))
+                else:
+                    rep is None or rep.append(("unexpected element [.'$openapi#Parameter'.'|'.*.content.'@']", path))
+                compats_10 &= 0xaa
+                must_1_10 += 1
+                must_3_0 += 1
+                must_5_0 += 1
+                must_7_0 += 1
+            elif prop_10 == "allowEmptyValue":
+                # .'$openapi#Parameter'.'|'.*.allowEmptyValue
+                res = isinstance(pval_10, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Parameter'.'|'.*.allowEmptyValue]", path))
+            elif prop_10 == "description":
+                # .'$openapi#Parameter'.'|'.*.description
+                res = isinstance(pval_10, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.description]", path))
+            elif prop_10 == "required":
+                # .'$openapi#Parameter'.'|'.*.required
+                res = isinstance(pval_10, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Parameter'.'|'.*.required]", path))
+            elif prop_10 == "deprecated":
+                # .'$openapi#Parameter'.'|'.*.deprecated
+                res = isinstance(pval_10, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Parameter'.'|'.*.deprecated]", path))
+            elif prop_10 == "explode":
+                # .'$openapi#Parameter'.'|'.*.explode
+                res = isinstance(pval_10, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Parameter'.'|'.*.explode]", path))
+                compats_10 &= 0x55
+            elif prop_10 == "allowReserved":
+                # .'$openapi#Parameter'.'|'.*.allowReserved
+                res = isinstance(pval_10, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Parameter'.'|'.*.allowReserved]", path))
+                compats_10 &= 0x55
+            elif prop_10 == "example":
+                # .'$openapi#Parameter'.'|'.*.example
+                res = True
+                compats_10 &= 0x55
+            elif prop_10 == "examples":
+                # .'$openapi#Parameter'.'|'.*.examples
+                res = _jm_obj_33(pval_10, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$openapi#Parameter'.'|'.*.examples]", path))
+                compats_10 &= 0x55
+            elif prop_10 == "model":
+                # .'$openapi#Parameter'.'|'.*.model
+                res = json_model_102(pval_10, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.*.model]", path))
+                compats_10 &= 0x55
+            elif prop_10.startswith("x-"):
+                # .'$openapi#Parameter'.'|'.*.'/^x-/'
+                res = True
+            else:
+                # closed
+                res = False
+                rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Parameter'.'|']", path))
+            if compats_10 == 0x0:
+                res = False
+                rep is None or rep.append(("no compatible object left [.'$openapi#Parameter'.'|']", path))
+            if not res:
+                break
+        if res:
+            # must checks
+            res = shared_must_10 == 1 and ((compats_10 & 0x1) != 0 and must_0_10 == 1 or (compats_10 & 0x2) != 0 and must_1_10 == 2 or (compats_10 & 0x4) != 0 and must_2_2 == 1 or (compats_10 & 0x8) != 0 and must_3_0 == 2 or (compats_10 & 0x10) != 0 and must_4_0 == 1 or (compats_10 & 0x20) != 0 and must_5_0 == 2 or (compats_10 & 0x40) != 0 and must_6_0 == 1 or (compats_10 & 0x80) != 0 and must_7_0 == 2)
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$openapi#Parameter'.'|']", path))
+        else:
+            rep is None or rep.append(("unexpected object [.'$openapi#Parameter'.'|']", path))
+    else:
+        res = False
+        rep is None or rep.append(("unexpected type [.'$openapi#Parameter'.'|']", path))
+    return res
+
+# object .'$openapi#MediaType'.examples
+def _jm_obj_35(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$openapi#MediaType'.examples]", path))
+        return False
+    res: bool
+    for prop, pval in val.items():
+        lpath_46: Path = (path + [ prop ]) if path is not None else None
+        # handle other props
         # .'$openapi#MediaType'.examples.''
         if isinstance(pval, dict):
             # .'$openapi#MediaType'.examples.''.'|'
             res = True
-            compats_10: int = 3
-            must_1_10: int = 0
-            for prop_10, pval_10 in pval.items():
-                if prop_10 == "summary":
+            compats_12: int = 3
+            must_1_12: int = 0
+            for prop_12, pval_12 in pval.items():
+                if prop_12 == "$ref":
+                    # .'$openapi#MediaType'.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_12, str) and jm_is_url_rel(pval_12, lpath_46 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#MediaType'.examples.''.'|'.*.'$ref']", lpath_46 if path is not None else None))
+                    compats_12 &= 0x2
+                    must_1_12 += 1
+                elif prop_12 == "summary":
                     # .'$openapi#MediaType'.examples.''.'|'.*.summary
-                    res = isinstance(pval_10, str)
+                    res = isinstance(pval_12, str)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.summary]", lpath_44 if path is not None else None))
-                elif prop_10 == "description":
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.summary]", lpath_46 if path is not None else None))
+                elif prop_12 == "description":
                     # .'$openapi#MediaType'.examples.''.'|'.*.description
-                    res = isinstance(pval_10, str)
+                    res = isinstance(pval_12, str)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.description]", lpath_44 if path is not None else None))
-                elif prop_10 == "value":
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.description]", lpath_46 if path is not None else None))
+                elif prop_12 == "value":
                     # .'$openapi#MediaType'.examples.''.'|'.*.value
                     res = True
-                    compats_10 &= 0x1
-                elif prop_10 == "externalValue":
+                    compats_12 &= 0x1
+                elif prop_12 == "externalValue":
                     # .'$openapi#MediaType'.examples.''.'|'.*.externalValue
-                    res = isinstance(pval_10, str)
+                    res = isinstance(pval_12, str)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.externalValue]", lpath_44 if path is not None else None))
-                    compats_10 &= 0x1
-                elif prop_10 == "$ref":
-                    # .'$openapi#MediaType'.examples.''.'|'.*.'$ref'
-                    res = isinstance(pval_10, str) and jm_is_url_rel(pval_10, lpath_44 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#MediaType'.examples.''.'|'.*.'$ref']", lpath_44 if path is not None else None))
-                    compats_10 &= 0x2
-                    must_1_10 += 1
-                elif prop_10.startswith("x-"):
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.externalValue]", lpath_46 if path is not None else None))
+                    compats_12 &= 0x1
+                elif prop_12.startswith("x-"):
                     # .'$openapi#MediaType'.examples.''.'|'.*.'/^x-/'
                     res = True
                 else:
                     # closed
                     res = False
-                    rep is None or rep.append(("unexpected prop on closed object [.'$openapi#MediaType'.examples.''.'|']", lpath_44 if path is not None else None))
-                if compats_10 == 0x0:
+                    rep is None or rep.append(("unexpected prop on closed object [.'$openapi#MediaType'.examples.''.'|']", lpath_46 if path is not None else None))
+                if compats_12 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#MediaType'.examples.''.'|']", lpath_44 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#MediaType'.examples.''.'|']", lpath_46 if path is not None else None))
                 if not res:
                     break
             if res:
                 # must checks
-                res = (compats_10 & 0x1) != 0 or (compats_10 & 0x2) != 0 and must_1_10 == 1
+                res = (compats_12 & 0x1) != 0 or (compats_12 & 0x2) != 0 and must_1_12 == 1
                 if not res:
-                    rep is None or rep.append(("failed mandatory prop check [.'$openapi#MediaType'.examples.''.'|']", lpath_44 if path is not None else None))
+                    rep is None or rep.append(("failed mandatory prop check [.'$openapi#MediaType'.examples.''.'|']", lpath_46 if path is not None else None))
             else:
-                rep is None or rep.append(("unexpected object [.'$openapi#MediaType'.examples.''.'|']", lpath_44 if path is not None else None))
+                rep is None or rep.append(("unexpected object [.'$openapi#MediaType'.examples.''.'|']", lpath_46 if path is not None else None))
         else:
             res = False
-            rep is None or rep.append(("unexpected type [.'$openapi#MediaType'.examples.''.'|']", lpath_44 if path is not None else None))
+            rep is None or rep.append(("unexpected type [.'$openapi#MediaType'.examples.''.'|']", lpath_46 if path is not None else None))
         if not res:
             return False
     return True
 
 # object .'$openapi#MediaType'.encoding
-def _jm_obj_34(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#MediaType'.encoding]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_45: Path = (path + [ prop ]) if path is not None else None
+        lpath_47: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#MediaType'.encoding.''
-        res = json_model_24(pval, lpath_45 if path is not None else None, rep)
+        res = json_model_24(pval, lpath_47 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", lpath_45 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", lpath_47 if path is not None else None))
             return False
     return True
 
@@ -2951,7 +3161,7 @@ def json_model_23(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_43: Path = (path + [ prop ]) if path is not None else None
+        lpath_45: Path = (path + [ prop ]) if path is not None else None
         if prop == "example":
             # handle may example property
             # .'$openapi#MediaType'.example
@@ -2960,28 +3170,28 @@ def json_model_23(val: Jsonable, path: Path, rep: Report) -> bool:
         elif prop == "examples":
             # handle may examples property
             # .'$openapi#MediaType'.examples
-            res = _jm_obj_33(pval, lpath_43 if path is not None else None, rep)
+            res = _jm_obj_35(pval, lpath_45 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#MediaType'.examples]", lpath_43 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#MediaType'.examples]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#MediaType'.examples]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#MediaType'.examples]", lpath_45 if path is not None else None))
                 return False
             continue
         elif prop == "encoding":
             # handle may encoding property
             # .'$openapi#MediaType'.encoding
-            res = _jm_obj_34(pval, lpath_43 if path is not None else None, rep)
+            res = _jm_obj_36(pval, lpath_45 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#MediaType'.encoding]", lpath_43 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#MediaType'.encoding]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#MediaType'.encoding]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#MediaType'.encoding]", lpath_45 if path is not None else None))
                 return False
             continue
         elif prop == "model":
             # handle may model property
             # .'$openapi#MediaType'.model
-            res = json_model_102(pval, lpath_43 if path is not None else None, rep)
+            res = json_model_102(pval, lpath_45 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", lpath_43 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#MediaType'.model]", lpath_43 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", lpath_45 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#MediaType'.model]", lpath_45 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -2989,32 +3199,32 @@ def json_model_23(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#MediaType'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#MediaType']", lpath_43 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#MediaType']", lpath_45 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Encoding'.headers
-def _jm_obj_35(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Encoding'.headers]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_47: Path = (path + [ prop ]) if path is not None else None
+        lpath_49: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Encoding'.headers.''
         # .'$openapi#Encoding'.headers.''.'|'.0
-        res = json_model_31(pval, lpath_47 if path is not None else None, rep)
+        res = json_model_31(pval, lpath_49 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", lpath_47 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", lpath_49 if path is not None else None))
             # .'$openapi#Encoding'.headers.''.'|'.1
-            res = json_model_33(pval, lpath_47 if path is not None else None, rep)
+            res = json_model_33(pval, lpath_49 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", lpath_47 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", lpath_49 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$openapi#Encoding'.headers.''.'|']", lpath_47 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$openapi#Encoding'.headers.''.'|']", lpath_49 if path is not None else None))
             return False
     return True
 
@@ -3027,23 +3237,23 @@ def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_46: Path = (path + [ prop ]) if path is not None else None
+        lpath_48: Path = (path + [ prop ]) if path is not None else None
         if prop == "contentType":
             # handle may contentType property
             # .'$openapi#Encoding'.contentType
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", lpath_46 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.contentType]", lpath_46 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", lpath_48 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.contentType]", lpath_48 if path is not None else None))
                 return False
             continue
         elif prop == "headers":
             # handle may headers property
             # .'$openapi#Encoding'.headers
-            res = _jm_obj_35(pval, lpath_46 if path is not None else None, rep)
+            res = _jm_obj_37(pval, lpath_48 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#Encoding'.headers]", lpath_46 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.headers]", lpath_46 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#Encoding'.headers]", lpath_48 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.headers]", lpath_48 if path is not None else None))
                 return False
             continue
         elif prop == "style":
@@ -3051,8 +3261,8 @@ def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Encoding'.style
             res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_4
             if not res:
-                rep is None or rep.append(("value not in enum [.'$openapi#Encoding'.style.'|']", lpath_46 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.style]", lpath_46 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.'$openapi#Encoding'.style.'|']", lpath_48 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.style]", lpath_48 if path is not None else None))
                 return False
             continue
         elif prop == "explode":
@@ -3060,8 +3270,8 @@ def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Encoding'.explode
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$openapi#Encoding'.explode]", lpath_46 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.explode]", lpath_46 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$openapi#Encoding'.explode]", lpath_48 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.explode]", lpath_48 if path is not None else None))
                 return False
             continue
         elif prop == "allowReserved":
@@ -3069,8 +3279,8 @@ def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Encoding'.allowReserved
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$openapi#Encoding'.allowReserved]", lpath_46 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.allowReserved]", lpath_46 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$openapi#Encoding'.allowReserved]", lpath_48 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Encoding'.allowReserved]", lpath_48 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3078,232 +3288,232 @@ def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Encoding'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#Encoding']", lpath_46 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#Encoding']", lpath_48 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Responses'.'&'.1.'^'.1
-def _jm_obj_36(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_38(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.1.'^'.1]", path))
         return False
     for prop, pval in val.items():
-        lpath_48: Path = (path + [ prop ]) if path is not None else None
+        lpath_50: Path = (path + [ prop ]) if path is not None else None
         if not prop.startswith("x-"):
-            rep is None or rep.append(("unexpected prop [.'$openapi#Responses'.'&'.1.'^'.1]", lpath_48 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#Responses'.'&'.1.'^'.1]", lpath_50 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Responses'.'&'.0.default.'|'.*.headers
-def _jm_obj_38(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_40(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.0.default.'|'.*.headers]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_50: Path = (path + [ prop ]) if path is not None else None
+        lpath_52: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Responses'.'&'.0.default.'|'.*.headers.''
         # .'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.0
-        res = json_model_31(pval, lpath_50 if path is not None else None, rep)
+        res = json_model_31(pval, lpath_52 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", lpath_50 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", lpath_52 if path is not None else None))
             # .'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.1
-            res = json_model_33(pval, lpath_50 if path is not None else None, rep)
+            res = json_model_33(pval, lpath_52 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", lpath_50 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", lpath_52 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|']", lpath_50 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|']", lpath_52 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Responses'.'&'.0.default.'|'.*.content
-def _jm_obj_39(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_41(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.0.default.'|'.*.content]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_51: Path = (path + [ prop ]) if path is not None else None
+        lpath_53: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Responses'.'&'.0.default.'|'.*.content.''
-        res = json_model_23(pval, lpath_51 if path is not None else None, rep)
+        res = json_model_23(pval, lpath_53 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.default.'|'.*.content.'']", lpath_51 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.default.'|'.*.content.'']", lpath_53 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Responses'.'&'.0.default.'|'.*.links
-def _jm_obj_40(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_42(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.0.default.'|'.*.links]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_52: Path = (path + [ prop ]) if path is not None else None
+        lpath_54: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Responses'.'&'.0.default.'|'.*.links.''
         # .'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.0
-        res = json_model_30(pval, lpath_52 if path is not None else None, rep)
+        res = json_model_30(pval, lpath_54 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", lpath_52 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", lpath_54 if path is not None else None))
             # .'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.1
-            res = json_model_33(pval, lpath_52 if path is not None else None, rep)
+            res = json_model_33(pval, lpath_54 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", lpath_52 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", lpath_54 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|']", lpath_52 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|']", lpath_54 if path is not None else None))
             return False
     return True
 
 
 # object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-def _jm_obj_41(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_43(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_53: Path = (path + [ prop ]) if path is not None else None
+        lpath_55: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''
         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.0
-        res = json_model_31(pval, lpath_53 if path is not None else None, rep)
+        res = json_model_31(pval, lpath_55 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.0]", lpath_53 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.0]", lpath_55 if path is not None else None))
             # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.1
-            res = json_model_33(pval, lpath_53 if path is not None else None, rep)
+            res = json_model_33(pval, lpath_55 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.1]", lpath_53 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.1]", lpath_55 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|']", lpath_53 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|']", lpath_55 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-def _jm_obj_42(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_44(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_54: Path = (path + [ prop ]) if path is not None else None
+        lpath_56: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content.''
-        res = json_model_23(pval, lpath_54 if path is not None else None, rep)
+        res = json_model_23(pval, lpath_56 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content.'']", lpath_54 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content.'']", lpath_56 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-def _jm_obj_43(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_45(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_55: Path = (path + [ prop ]) if path is not None else None
+        lpath_57: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''
         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.0
-        res = json_model_30(pval, lpath_55 if path is not None else None, rep)
+        res = json_model_30(pval, lpath_57 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.0]", lpath_55 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.0]", lpath_57 if path is not None else None))
             # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.1
-            res = json_model_33(pval, lpath_55 if path is not None else None, rep)
+            res = json_model_33(pval, lpath_57 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.1]", lpath_55 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.1]", lpath_57 if path is not None else None))
         if res:
             rep is None or rep.clear()
         else:
-            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|']", lpath_55 if path is not None else None))
+            rep is None or rep.append(("no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|']", lpath_57 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#Responses'.'&'.0
-def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_39(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Responses'.'&'.0]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_49: Path = (path + [ prop ]) if path is not None else None
+        lpath_51: Path = (path + [ prop ]) if path is not None else None
         if prop == "default":
             # handle may default property
             # .'$openapi#Responses'.'&'.0.default
             if isinstance(pval, dict):
                 # .'$openapi#Responses'.'&'.0.default.'|'
                 res = True
-                compats_11: int = 3
-                must_1_11: int = 0
-                for prop_11, pval_11 in pval.items():
-                    if prop_11 == "description":
-                        # .'$openapi#Responses'.'&'.0.default.'|'.*.description
-                        res = isinstance(pval_11, str)
-                        if not res:
-                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.description]", lpath_49 if path is not None else None))
-                    elif prop_11 == "headers":
-                        # .'$openapi#Responses'.'&'.0.default.'|'.*.headers
-                        res = _jm_obj_38(pval_11, lpath_49 if path is not None else None, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.headers]", lpath_49 if path is not None else None))
-                        compats_11 &= 0x1
-                    elif prop_11 == "content":
-                        # .'$openapi#Responses'.'&'.0.default.'|'.*.content
-                        res = _jm_obj_39(pval_11, lpath_49 if path is not None else None, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.content]", lpath_49 if path is not None else None))
-                        compats_11 &= 0x1
-                    elif prop_11 == "links":
-                        # .'$openapi#Responses'.'&'.0.default.'|'.*.links
-                        res = _jm_obj_40(pval_11, lpath_49 if path is not None else None, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.links]", lpath_49 if path is not None else None))
-                        compats_11 &= 0x1
-                    elif prop_11 == "$ref":
+                compats_13: int = 3
+                must_1_13: int = 0
+                for prop_13, pval_13 in pval.items():
+                    if prop_13 == "$ref":
                         # .'$openapi#Responses'.'&'.0.default.'|'.*.'$ref'
-                        res = isinstance(pval_11, str) and jm_is_url_rel(pval_11, lpath_49 if path is not None else None, rep)
+                        res = isinstance(pval_13, str) and jm_is_url_rel(pval_13, lpath_51 if path is not None else None, rep)
                         if not res:
-                            rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.default.'|'.*.'$ref']", lpath_49 if path is not None else None))
-                        compats_11 &= 0x2
-                        must_1_11 += 1
-                    elif prop_11 == "summary":
+                            rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.default.'|'.*.'$ref']", lpath_51 if path is not None else None))
+                        compats_13 &= 0x2
+                        must_1_13 += 1
+                    elif prop_13 == "description":
+                        # .'$openapi#Responses'.'&'.0.default.'|'.*.description
+                        res = isinstance(pval_13, str)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.description]", lpath_51 if path is not None else None))
+                    elif prop_13 == "headers":
+                        # .'$openapi#Responses'.'&'.0.default.'|'.*.headers
+                        res = _jm_obj_40(pval_13, lpath_51 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.headers]", lpath_51 if path is not None else None))
+                        compats_13 &= 0x1
+                    elif prop_13 == "content":
+                        # .'$openapi#Responses'.'&'.0.default.'|'.*.content
+                        res = _jm_obj_41(pval_13, lpath_51 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.content]", lpath_51 if path is not None else None))
+                        compats_13 &= 0x1
+                    elif prop_13 == "links":
+                        # .'$openapi#Responses'.'&'.0.default.'|'.*.links
+                        res = _jm_obj_42(pval_13, lpath_51 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.links]", lpath_51 if path is not None else None))
+                        compats_13 &= 0x1
+                    elif prop_13 == "summary":
                         # .'$openapi#Responses'.'&'.0.default.'|'.*.summary
-                        res = isinstance(pval_11, str)
+                        res = isinstance(pval_13, str)
                         if not res:
-                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.summary]", lpath_49 if path is not None else None))
-                        compats_11 &= 0x2
-                    elif prop_11.startswith("x-"):
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.summary]", lpath_51 if path is not None else None))
+                        compats_13 &= 0x2
+                    elif prop_13.startswith("x-"):
                         # .'$openapi#Responses'.'&'.0.default.'|'.*.'/^x-/'
                         res = True
                     else:
                         # closed
                         res = False
-                        rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Responses'.'&'.0.default.'|']", lpath_49 if path is not None else None))
-                    if compats_11 == 0x0:
+                        rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Responses'.'&'.0.default.'|']", lpath_51 if path is not None else None))
+                    if compats_13 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.'$openapi#Responses'.'&'.0.default.'|']", lpath_49 if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.'$openapi#Responses'.'&'.0.default.'|']", lpath_51 if path is not None else None))
                     if not res:
                         break
                 if res:
                     # must checks
-                    res = (compats_11 & 0x1) != 0 or (compats_11 & 0x2) != 0 and must_1_11 == 1
+                    res = (compats_13 & 0x1) != 0 or (compats_13 & 0x2) != 0 and must_1_13 == 1
                     if not res:
-                        rep is None or rep.append(("failed mandatory prop check [.'$openapi#Responses'.'&'.0.default.'|']", lpath_49 if path is not None else None))
+                        rep is None or rep.append(("failed mandatory prop check [.'$openapi#Responses'.'&'.0.default.'|']", lpath_51 if path is not None else None))
                 else:
-                    rep is None or rep.append(("unexpected object [.'$openapi#Responses'.'&'.0.default.'|']", lpath_49 if path is not None else None))
+                    rep is None or rep.append(("unexpected object [.'$openapi#Responses'.'&'.0.default.'|']", lpath_51 if path is not None else None))
             else:
                 res = False
-                rep is None or rep.append(("unexpected type [.'$openapi#Responses'.'&'.0.default.'|']", lpath_49 if path is not None else None))
+                rep is None or rep.append(("unexpected type [.'$openapi#Responses'.'&'.0.default.'|']", lpath_51 if path is not None else None))
             if not res:
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Responses'.'&'.0.default]", lpath_49 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Responses'.'&'.0.default]", lpath_51 if path is not None else None))
                 return False
             continue
         if _jm_re_3(prop, path, rep):
@@ -3312,67 +3522,67 @@ def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
             if isinstance(pval, dict):
                 # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
                 res = True
-                compats_12: int = 3
-                must_1_12: int = 0
-                for prop_12, pval_12 in pval.items():
-                    if prop_12 == "description":
-                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-                        res = isinstance(pval_12, str)
-                        if not res:
-                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", lpath_49 if path is not None else None))
-                    elif prop_12 == "headers":
-                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-                        res = _jm_obj_41(pval_12, lpath_49 if path is not None else None, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", lpath_49 if path is not None else None))
-                        compats_12 &= 0x1
-                    elif prop_12 == "content":
-                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-                        res = _jm_obj_42(pval_12, lpath_49 if path is not None else None, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", lpath_49 if path is not None else None))
-                        compats_12 &= 0x1
-                    elif prop_12 == "links":
-                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-                        res = _jm_obj_43(pval_12, lpath_49 if path is not None else None, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", lpath_49 if path is not None else None))
-                        compats_12 &= 0x1
-                    elif prop_12 == "$ref":
+                compats_14: int = 3
+                must_1_14: int = 0
+                for prop_14, pval_14 in pval.items():
+                    if prop_14 == "$ref":
                         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
-                        res = isinstance(pval_12, str) and jm_is_url_rel(pval_12, lpath_49 if path is not None else None, rep)
+                        res = isinstance(pval_14, str) and jm_is_url_rel(pval_14, lpath_51 if path is not None else None, rep)
                         if not res:
-                            rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", lpath_49 if path is not None else None))
-                        compats_12 &= 0x2
-                        must_1_12 += 1
-                    elif prop_12 == "summary":
+                            rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", lpath_51 if path is not None else None))
+                        compats_14 &= 0x2
+                        must_1_14 += 1
+                    elif prop_14 == "description":
+                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
+                        res = isinstance(pval_14, str)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", lpath_51 if path is not None else None))
+                    elif prop_14 == "headers":
+                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
+                        res = _jm_obj_43(pval_14, lpath_51 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", lpath_51 if path is not None else None))
+                        compats_14 &= 0x1
+                    elif prop_14 == "content":
+                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
+                        res = _jm_obj_44(pval_14, lpath_51 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", lpath_51 if path is not None else None))
+                        compats_14 &= 0x1
+                    elif prop_14 == "links":
+                        # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
+                        res = _jm_obj_45(pval_14, lpath_51 if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", lpath_51 if path is not None else None))
+                        compats_14 &= 0x1
+                    elif prop_14 == "summary":
                         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.summary
-                        res = isinstance(pval_12, str)
+                        res = isinstance(pval_14, str)
                         if not res:
-                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.summary]", lpath_49 if path is not None else None))
-                        compats_12 &= 0x2
-                    elif prop_12.startswith("x-"):
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.summary]", lpath_51 if path is not None else None))
+                        compats_14 &= 0x2
+                    elif prop_14.startswith("x-"):
                         # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'/^x-/'
                         res = True
                     else:
                         # closed
                         res = False
-                        rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_49 if path is not None else None))
-                    if compats_12 == 0x0:
+                        rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_51 if path is not None else None))
+                    if compats_14 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_49 if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_51 if path is not None else None))
                     if not res:
                         break
                 if res:
                     # must checks
-                    res = (compats_12 & 0x1) != 0 or (compats_12 & 0x2) != 0 and must_1_12 == 1
+                    res = (compats_14 & 0x1) != 0 or (compats_14 & 0x2) != 0 and must_1_14 == 1
                     if not res:
-                        rep is None or rep.append(("failed mandatory prop check [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_49 if path is not None else None))
+                        rep is None or rep.append(("failed mandatory prop check [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_51 if path is not None else None))
                 else:
-                    rep is None or rep.append(("unexpected object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_49 if path is not None else None))
+                    rep is None or rep.append(("unexpected object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_51 if path is not None else None))
             else:
                 res = False
-                rep is None or rep.append(("unexpected type [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_49 if path is not None else None))
+                rep is None or rep.append(("unexpected type [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", lpath_51 if path is not None else None))
             if not res:
                 return False
         elif prop.startswith("x-"):
@@ -3380,7 +3590,7 @@ def _jm_obj_37(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Responses'.'&'.0.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#Responses'.'&'.0]", lpath_49 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#Responses'.'&'.0]", lpath_51 if path is not None else None))
             return False
     return True
 
@@ -3390,12 +3600,12 @@ def json_model_25(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool = True
     if res:
         # .'$openapi#Responses'.'&'.0
-        res = _jm_obj_37(val, path, rep)
+        res = _jm_obj_39(val, path, rep)
         if res:
             # .'$openapi#Responses'.'&'.1
             # not-case xor list
             # .'$openapi#Responses'.'&'.1.'^'.1
-            is_0: bool = _jm_obj_36(val, path, rep)
+            is_0: bool = _jm_obj_38(val, path, rep)
             if not is_0:
                 rep is None or rep.append(("unexpected element [.'$openapi#Responses'.'&'.1.'^'.1]", path))
             res = not is_0
@@ -3419,29 +3629,29 @@ def json_model_27(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_56: Path = (path + [ prop ]) if path is not None else None
-        if json_model_29(prop, lpath_56 if path is not None else None, rep):
+        lpath_58: Path = (path + [ prop ]) if path is not None else None
+        if json_model_29(prop, lpath_58 if path is not None else None, rep):
             # handle 1 key props
             # .'$openapi#Callback'.'$Expression'
             # .'$openapi#Callback'.'$Expression'.'|'.0
-            res = json_model_14(pval, lpath_56 if path is not None else None, rep)
+            res = json_model_14(pval, lpath_58 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", lpath_56 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", lpath_58 if path is not None else None))
                 # .'$openapi#Callback'.'$Expression'.'|'.1
-                res = json_model_33(pval, lpath_56 if path is not None else None, rep)
+                res = json_model_33(pval, lpath_58 if path is not None else None, rep)
                 if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", lpath_56 if path is not None else None))
+                    rep is None or rep.append(("unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", lpath_58 if path is not None else None))
             if res:
                 rep is None or rep.clear()
             else:
-                rep is None or rep.append(("no model matched [.'$openapi#Callback'.'$Expression'.'|']", lpath_56 if path is not None else None))
+                rep is None or rep.append(("no model matched [.'$openapi#Callback'.'$Expression'.'|']", lpath_58 if path is not None else None))
                 return False
         elif prop.startswith("x-"):
             # handle 1 re props
             # .'$openapi#Callback'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#Callback']", lpath_56 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#Callback']", lpath_58 if path is not None else None))
             return False
     return True
 
@@ -3460,55 +3670,55 @@ def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
     if isinstance(val, dict):
         # .'$openapi#Link'.'|'
         res = True
-        compats_13: int = 3
-        must_0_13: int = 0
-        must_1_13: int = 0
-        for prop_13, pval_13 in val.items():
-            if prop_13 == "operationRef":
+        compats_15: int = 3
+        must_0_15: int = 0
+        must_1_15: int = 0
+        for prop_15, pval_15 in val.items():
+            if prop_15 == "operationRef":
                 # .'$openapi#Link'.'|'.*.operationRef
-                res = isinstance(pval_13, str)
+                res = isinstance(pval_15, str)
                 if not res:
                     rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Link'.'|'.*.operationRef]", path))
-                compats_13 &= 0x1
-                must_0_13 += 1
-            elif prop_13 == "parameters":
-                # .'$openapi#Link'.'|'.*.parameters
-                res = isinstance(pval_13, dict)
-            elif prop_13 == "requestBody":
-                # .'$openapi#Link'.'|'.*.requestBody
-                res = True
-            elif prop_13 == "description":
-                # .'$openapi#Link'.'|'.*.description
-                res = isinstance(pval_13, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Link'.'|'.*.description]", path))
-            elif prop_13 == "server":
-                # .'$openapi#Link'.'|'.*.server
-                res = json_model_10(pval_13, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.*.server]", path))
-            elif prop_13 == "operationId":
+                compats_15 &= 0x1
+                must_0_15 += 1
+            elif prop_15 == "operationId":
                 # .'$openapi#Link'.'|'.*.operationId
-                res = isinstance(pval_13, str)
+                res = isinstance(pval_15, str)
                 if not res:
                     rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Link'.'|'.*.operationId]", path))
-                compats_13 &= 0x2
-                must_1_13 += 1
-            elif prop_13.startswith("x-"):
+                compats_15 &= 0x2
+                must_1_15 += 1
+            elif prop_15 == "parameters":
+                # .'$openapi#Link'.'|'.*.parameters
+                res = isinstance(pval_15, dict)
+            elif prop_15 == "requestBody":
+                # .'$openapi#Link'.'|'.*.requestBody
+                res = True
+            elif prop_15 == "description":
+                # .'$openapi#Link'.'|'.*.description
+                res = isinstance(pval_15, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Link'.'|'.*.description]", path))
+            elif prop_15 == "server":
+                # .'$openapi#Link'.'|'.*.server
+                res = json_model_10(pval_15, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.*.server]", path))
+            elif prop_15.startswith("x-"):
                 # .'$openapi#Link'.'|'.*.'/^x-/'
                 res = True
             else:
                 # closed
                 res = False
                 rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Link'.'|']", path))
-            if compats_13 == 0x0:
+            if compats_15 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'$openapi#Link'.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$openapi#Link'.'|']", path))
             if not res:
                 break
         if res:
             # must checks
-            res = (compats_13 & 0x1) != 0 and must_0_13 == 1 or (compats_13 & 0x2) != 0 and must_1_13 == 1
+            res = (compats_15 & 0x1) != 0 and must_0_15 == 1 or (compats_15 & 0x2) != 0 and must_1_15 == 1
             if not res:
                 rep is None or rep.append(("failed mandatory prop check [.'$openapi#Link'.'|']", path))
         else:
@@ -3519,87 +3729,87 @@ def json_model_30(val: Jsonable, path: Path, rep: Report) -> bool:
     return res
 
 # object .'$openapi#Header'.'|'.*.examples
-def _jm_obj_44(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Header'.'|'.*.examples]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_57: Path = (path + [ prop ]) if path is not None else None
+        lpath_59: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Header'.'|'.*.examples.''
         if isinstance(pval, dict):
             # .'$openapi#Header'.'|'.*.examples.''.'|'
             res = True
-            compats_15: int = 3
-            must_1_15: int = 0
-            for prop_15, pval_15 in pval.items():
-                if prop_15 == "summary":
+            compats_17: int = 3
+            must_1_17: int = 0
+            for prop_17, pval_17 in pval.items():
+                if prop_17 == "$ref":
+                    # .'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref'
+                    res = isinstance(pval_17, str) and jm_is_url_rel(pval_17, lpath_59 if path is not None else None, rep)
+                    if not res:
+                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref']", lpath_59 if path is not None else None))
+                    compats_17 &= 0x2
+                    must_1_17 += 1
+                elif prop_17 == "summary":
                     # .'$openapi#Header'.'|'.*.examples.''.'|'.*.summary
-                    res = isinstance(pval_15, str)
+                    res = isinstance(pval_17, str)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.summary]", lpath_57 if path is not None else None))
-                elif prop_15 == "description":
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.summary]", lpath_59 if path is not None else None))
+                elif prop_17 == "description":
                     # .'$openapi#Header'.'|'.*.examples.''.'|'.*.description
-                    res = isinstance(pval_15, str)
+                    res = isinstance(pval_17, str)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.description]", lpath_57 if path is not None else None))
-                elif prop_15 == "value":
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.description]", lpath_59 if path is not None else None))
+                elif prop_17 == "value":
                     # .'$openapi#Header'.'|'.*.examples.''.'|'.*.value
                     res = True
-                    compats_15 &= 0x1
-                elif prop_15 == "externalValue":
+                    compats_17 &= 0x1
+                elif prop_17 == "externalValue":
                     # .'$openapi#Header'.'|'.*.examples.''.'|'.*.externalValue
-                    res = isinstance(pval_15, str)
+                    res = isinstance(pval_17, str)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.externalValue]", lpath_57 if path is not None else None))
-                    compats_15 &= 0x1
-                elif prop_15 == "$ref":
-                    # .'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = isinstance(pval_15, str) and jm_is_url_rel(pval_15, lpath_57 if path is not None else None, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref']", lpath_57 if path is not None else None))
-                    compats_15 &= 0x2
-                    must_1_15 += 1
-                elif prop_15.startswith("x-"):
+                        rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.externalValue]", lpath_59 if path is not None else None))
+                    compats_17 &= 0x1
+                elif prop_17.startswith("x-"):
                     # .'$openapi#Header'.'|'.*.examples.''.'|'.*.'/^x-/'
                     res = True
                 else:
                     # closed
                     res = False
-                    rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_57 if path is not None else None))
-                if compats_15 == 0x0:
+                    rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_59 if path is not None else None))
+                if compats_17 == 0x0:
                     res = False
-                    rep is None or rep.append(("no option left  [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_57 if path is not None else None))
+                    rep is None or rep.append(("no compatible object left [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_59 if path is not None else None))
                 if not res:
                     break
             if res:
                 # must checks
-                res = (compats_15 & 0x1) != 0 or (compats_15 & 0x2) != 0 and must_1_15 == 1
+                res = (compats_17 & 0x1) != 0 or (compats_17 & 0x2) != 0 and must_1_17 == 1
                 if not res:
-                    rep is None or rep.append(("failed mandatory prop check [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_57 if path is not None else None))
+                    rep is None or rep.append(("failed mandatory prop check [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_59 if path is not None else None))
             else:
-                rep is None or rep.append(("unexpected object [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_57 if path is not None else None))
+                rep is None or rep.append(("unexpected object [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_59 if path is not None else None))
         else:
             res = False
-            rep is None or rep.append(("unexpected type [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_57 if path is not None else None))
+            rep is None or rep.append(("unexpected type [.'$openapi#Header'.'|'.*.examples.''.'|']", lpath_59 if path is not None else None))
         if not res:
             return False
     return True
 
 # object .'$openapi#Header'.'|'.*.content.'@'
-def _jm_obj_45(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#Header'.'|'.*.content.'@']", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_58: Path = (path + [ prop ]) if path is not None else None
+        lpath_60: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#Header'.'|'.*.content.'@'.''
-        res = json_model_23(pval, lpath_58 if path is not None else None, rep)
+        res = json_model_23(pval, lpath_60 if path is not None else None, rep)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.*.content.'@'.'']", lpath_58 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.*.content.'@'.'']", lpath_60 if path is not None else None))
             return False
     return True
 
@@ -3611,85 +3821,85 @@ def json_model_31(val: Jsonable, path: Path, rep: Report) -> bool:
     if isinstance(val, dict):
         # .'$openapi#Header'.'|'
         res = True
-        compats_14: int = 3
-        must_1_14: int = 0
-        for prop_14, pval_14 in val.items():
-            if prop_14 == "description":
-                # .'$openapi#Header'.'|'.*.description
-                res = isinstance(pval_14, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.description]", path))
-            elif prop_14 == "required":
-                # .'$openapi#Header'.'|'.*.required
-                res = isinstance(pval_14, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.required]", path))
-            elif prop_14 == "deprecated":
-                # .'$openapi#Header'.'|'.*.deprecated
-                res = isinstance(pval_14, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.deprecated]", path))
-            elif prop_14 == "style":
-                # .'$openapi#Header'.'|'.*.style
-                res = isinstance(pval_14, str) and pval_14 == "simple"
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"_simple\" [.'$openapi#Header'.'|'.*.style]", path))
-            elif prop_14 == "explode":
-                # .'$openapi#Header'.'|'.*.explode
-                res = isinstance(pval_14, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.explode]", path))
-                compats_14 &= 0x1
-            elif prop_14 == "allowReserved":
-                # .'$openapi#Header'.'|'.*.allowReserved
-                res = isinstance(pval_14, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.allowReserved]", path))
-                compats_14 &= 0x1
-            elif prop_14 == "example":
-                # .'$openapi#Header'.'|'.*.example
-                res = True
-                compats_14 &= 0x1
-            elif prop_14 == "examples":
-                # .'$openapi#Header'.'|'.*.examples
-                res = _jm_obj_44(pval_14, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$openapi#Header'.'|'.*.examples]", path))
-                compats_14 &= 0x1
-            elif prop_14 == "model":
-                # .'$openapi#Header'.'|'.*.model
-                res = json_model_102(pval_14, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.*.model]", path))
-                compats_14 &= 0x1
-            elif prop_14 == "content":
+        compats_16: int = 3
+        must_1_16: int = 0
+        for prop_16, pval_16 in val.items():
+            if prop_16 == "content":
                 # .'$openapi#Header'.'|'.*.content
                 # .'$openapi#Header'.'|'.*.content.'@'
-                res = _jm_obj_45(pval_14, path, rep)
+                res = _jm_obj_47(pval_16, path, rep)
                 if res:
-                    ival_4: int = len(pval_14)
-                    res = ival_4 == 1
+                    ival_5: int = len(pval_16)
+                    res = ival_5 == 1
                     if not res:
                         rep is None or rep.append(("constraints failed [.'$openapi#Header'.'|'.*.content]", path))
                 else:
                     rep is None or rep.append(("unexpected element [.'$openapi#Header'.'|'.*.content.'@']", path))
-                compats_14 &= 0x2
-                must_1_14 += 1
-            elif prop_14.startswith("x-"):
+                compats_16 &= 0x2
+                must_1_16 += 1
+            elif prop_16 == "description":
+                # .'$openapi#Header'.'|'.*.description
+                res = isinstance(pval_16, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Header'.'|'.*.description]", path))
+            elif prop_16 == "required":
+                # .'$openapi#Header'.'|'.*.required
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.required]", path))
+            elif prop_16 == "deprecated":
+                # .'$openapi#Header'.'|'.*.deprecated
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.deprecated]", path))
+            elif prop_16 == "style":
+                # .'$openapi#Header'.'|'.*.style
+                res = isinstance(pval_16, str) and pval_16 == "simple"
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"_simple\" [.'$openapi#Header'.'|'.*.style]", path))
+            elif prop_16 == "explode":
+                # .'$openapi#Header'.'|'.*.explode
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.explode]", path))
+                compats_16 &= 0x1
+            elif prop_16 == "allowReserved":
+                # .'$openapi#Header'.'|'.*.allowReserved
+                res = isinstance(pval_16, bool)
+                if not res:
+                    rep is None or rep.append(("not a bool [.'$openapi#Header'.'|'.*.allowReserved]", path))
+                compats_16 &= 0x1
+            elif prop_16 == "example":
+                # .'$openapi#Header'.'|'.*.example
+                res = True
+                compats_16 &= 0x1
+            elif prop_16 == "examples":
+                # .'$openapi#Header'.'|'.*.examples
+                res = _jm_obj_46(pval_16, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected element [.'$openapi#Header'.'|'.*.examples]", path))
+                compats_16 &= 0x1
+            elif prop_16 == "model":
+                # .'$openapi#Header'.'|'.*.model
+                res = json_model_102(pval_16, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.*.model]", path))
+                compats_16 &= 0x1
+            elif prop_16.startswith("x-"):
                 # .'$openapi#Header'.'|'.*.'/^x-/'
                 res = True
             else:
                 # closed
                 res = False
                 rep is None or rep.append(("unexpected prop on closed object [.'$openapi#Header'.'|']", path))
-            if compats_14 == 0x0:
+            if compats_16 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'$openapi#Header'.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$openapi#Header'.'|']", path))
             if not res:
                 break
         if res:
             # must checks
-            res = (compats_14 & 0x1) != 0 or (compats_14 & 0x2) != 0 and must_1_14 == 1
+            res = (compats_16 & 0x1) != 0 or (compats_16 & 0x2) != 0 and must_1_16 == 1
             if not res:
                 rep is None or rep.append(("failed mandatory prop check [.'$openapi#Header'.'|']", path))
         else:
@@ -3708,15 +3918,15 @@ def json_model_32(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_59: Path = (path + [ prop ]) if path is not None else None
+        lpath_61: Path = (path + [ prop ]) if path is not None else None
         if prop == "name":
             # handle must name property
             must_count += 1
             # .'$openapi#Tag'.name
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Tag'.name]", lpath_59 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#Tag'.name]", lpath_59 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Tag'.name]", lpath_61 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#Tag'.name]", lpath_61 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -3724,17 +3934,17 @@ def json_model_32(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Tag'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Tag'.description]", lpath_59 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Tag'.description]", lpath_59 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Tag'.description]", lpath_61 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Tag'.description]", lpath_61 if path is not None else None))
                 return False
             continue
         elif prop == "externalDocs":
             # handle may externalDocs property
             # .'$openapi#Tag'.externalDocs
-            res = json_model_16(pval, lpath_59 if path is not None else None, rep)
+            res = json_model_16(pval, lpath_61 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", lpath_59 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Tag'.externalDocs]", lpath_59 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", lpath_61 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Tag'.externalDocs]", lpath_61 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3742,7 +3952,7 @@ def json_model_32(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Tag'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#Tag']", lpath_59 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#Tag']", lpath_61 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -3760,15 +3970,15 @@ def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_60: Path = (path + [ prop ]) if path is not None else None
+        lpath_62: Path = (path + [ prop ]) if path is not None else None
         if prop == "$ref":
             # handle must $ref property
             must_count += 1
             # .'$openapi#Reference'.'$ref'
-            res = isinstance(pval, str) and jm_is_url_rel(pval, lpath_60 if path is not None else None, rep)
+            res = isinstance(pval, str) and jm_is_url_rel(pval, lpath_62 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Reference'.'$ref']", lpath_60 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#Reference'.'$ref']", lpath_60 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL_REL\" [.'$openapi#Reference'.'$ref']", lpath_62 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#Reference'.'$ref']", lpath_62 if path is not None else None))
                 return False
             continue
         if prop == "summary":
@@ -3776,8 +3986,8 @@ def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Reference'.summary
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Reference'.summary]", lpath_60 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Reference'.summary]", lpath_60 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Reference'.summary]", lpath_62 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Reference'.summary]", lpath_62 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -3785,11 +3995,11 @@ def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#Reference'.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Reference'.description]", lpath_60 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#Reference'.description]", lpath_60 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#Reference'.description]", lpath_62 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#Reference'.description]", lpath_62 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.'$openapi#Reference']", lpath_60 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.'$openapi#Reference']", lpath_62 if path is not None else None))
         return False
     if must_count != 1:
         if rep is not None:
@@ -3800,22 +4010,22 @@ def json_model_33(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # object .'$openapi#SecurityScheme'.'|'.0
-def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#SecurityScheme'.'|'.0]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_61: Path = (path + [ prop ]) if path is not None else None
+        lpath_63: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.0.type
             res = isinstance(pval, str) and pval == "apiKey"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", lpath_61 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", lpath_61 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", lpath_63 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", lpath_63 if path is not None else None))
                 return False
             continue
         elif prop == "name":
@@ -3824,8 +4034,8 @@ def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.0.name
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", lpath_61 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", lpath_61 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", lpath_63 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", lpath_63 if path is not None else None))
                 return False
             continue
         elif prop == "in":
@@ -3834,8 +4044,8 @@ def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.0.in
             res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_5
             if not res:
-                rep is None or rep.append(("value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", lpath_61 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", lpath_61 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", lpath_63 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", lpath_63 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -3843,8 +4053,8 @@ def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.0.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", lpath_61 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", lpath_61 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", lpath_63 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", lpath_63 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3852,7 +4062,7 @@ def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.0.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", lpath_61 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", lpath_63 if path is not None else None))
             return False
     if must_count != 3:
         if rep is not None:
@@ -3867,22 +4077,22 @@ def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # object .'$openapi#SecurityScheme'.'|'.1
-def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#SecurityScheme'.'|'.1]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_62: Path = (path + [ prop ]) if path is not None else None
+        lpath_64: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.1.type
             res = isinstance(pval, str) and pval == "http"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", lpath_62 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", lpath_62 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", lpath_64 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", lpath_64 if path is not None else None))
                 return False
             continue
         elif prop == "scheme":
@@ -3890,10 +4100,10 @@ def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.1.scheme
             # "/bearer/i"
-            res = isinstance(pval, str) and _jm_re_4(pval, lpath_62 if path is not None else None, rep)
+            res = isinstance(pval, str) and _jm_re_4(pval, lpath_64 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", lpath_62 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", lpath_62 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", lpath_64 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", lpath_64 if path is not None else None))
                 return False
             continue
         if prop == "bearerFormat":
@@ -3901,8 +4111,8 @@ def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.1.bearerFormat
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", lpath_62 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", lpath_62 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", lpath_64 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", lpath_64 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -3910,8 +4120,8 @@ def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.1.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", lpath_62 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", lpath_62 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", lpath_64 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", lpath_64 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3919,7 +4129,7 @@ def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.1.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", lpath_62 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", lpath_64 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -3931,22 +4141,22 @@ def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#SecurityScheme'.'|'.2
-def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#SecurityScheme'.'|'.2]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_63: Path = (path + [ prop ]) if path is not None else None
+        lpath_65: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.2.type
             res = isinstance(pval, str) and pval == "http"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", lpath_63 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", lpath_63 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", lpath_65 if path is not None else None))
                 return False
             continue
         elif prop == "scheme":
@@ -3955,8 +4165,8 @@ def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.2.scheme
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", lpath_63 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", lpath_63 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", lpath_65 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -3964,8 +4174,8 @@ def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.2.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", lpath_63 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", lpath_63 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", lpath_65 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -3973,7 +4183,7 @@ def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.2.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", lpath_63 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", lpath_65 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -3985,22 +4195,22 @@ def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#SecurityScheme'.'|'.3
-def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_51(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#SecurityScheme'.'|'.3]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_64: Path = (path + [ prop ]) if path is not None else None
+        lpath_66: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.3.type
             res = isinstance(pval, str) and pval == "mutualTLS"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_mutualTLS\" [.'$openapi#SecurityScheme'.'|'.3.type]", lpath_64 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", lpath_64 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_mutualTLS\" [.'$openapi#SecurityScheme'.'|'.3.type]", lpath_66 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", lpath_66 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -4008,8 +4218,8 @@ def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.3.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", lpath_64 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", lpath_64 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", lpath_66 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", lpath_66 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4017,7 +4227,7 @@ def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.3.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", lpath_64 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", lpath_66 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -4027,32 +4237,32 @@ def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#SecurityScheme'.'|'.4
-def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_52(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#SecurityScheme'.'|'.4]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_65: Path = (path + [ prop ]) if path is not None else None
+        lpath_67: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.4.type
             res = isinstance(pval, str) and pval == "oauth2"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.4.type]", lpath_65 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.4.type]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", lpath_67 if path is not None else None))
                 return False
             continue
         elif prop == "flows":
             # handle must flows property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.4.flows
-            res = json_model_48(pval, lpath_65 if path is not None else None, rep)
+            res = json_model_48(pval, lpath_67 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.4.flows]", lpath_65 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.flows]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.4.flows]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.flows]", lpath_67 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -4060,8 +4270,8 @@ def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.4.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", lpath_65 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", lpath_65 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", lpath_67 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4069,7 +4279,7 @@ def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.4.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", lpath_65 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", lpath_67 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -4081,32 +4291,32 @@ def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#SecurityScheme'.'|'.5
-def _jm_obj_51(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_53(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#SecurityScheme'.'|'.5]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_66: Path = (path + [ prop ]) if path is not None else None
+        lpath_68: Path = (path + [ prop ]) if path is not None else None
         if prop == "type":
             # handle must type property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.5.type
             res = isinstance(pval, str) and pval == "openIdConnect"
             if not res:
-                rep is None or rep.append(("unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.5.type]", lpath_66 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.type]", lpath_66 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.5.type]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.type]", lpath_68 if path is not None else None))
                 return False
             continue
         elif prop == "openIdConnectUrl":
             # handle must openIdConnectUrl property
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl
-            res = is_valid_url(pval, lpath_66 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_68 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", lpath_66 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", lpath_66 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", lpath_68 if path is not None else None))
                 return False
             continue
         if prop == "description":
@@ -4114,8 +4324,8 @@ def _jm_obj_51(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.5.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", lpath_66 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", lpath_66 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", lpath_68 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4123,7 +4333,7 @@ def _jm_obj_51(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#SecurityScheme'.'|'.5.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", lpath_66 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", lpath_68 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -4155,63 +4365,63 @@ def json_model_44(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("value is not an object [.'$openapi#SecurityScheme'.'|']", path))
     if not res:
         # .'$openapi#SecurityScheme'.'|'.2
-        res = _jm_obj_48(val, path, rep)
+        res = _jm_obj_50(val, path, rep)
         if not res:
             rep is None or rep.append(("unexpected element [.'$openapi#SecurityScheme'.'|'.2]", path))
     return res
 
 # object .'$openapi#OAuthFlows'.implicit.scopes
-def _jm_obj_53(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_55(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.implicit.scopes]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_69: Path = (path + [ prop ]) if path is not None else None
+        lpath_71: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#OAuthFlows'.implicit.scopes.''
         res = isinstance(pval, str)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.implicit.scopes.'']", lpath_69 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.implicit.scopes.'']", lpath_71 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#OAuthFlows'.implicit
-def _jm_obj_52(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_54(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.implicit]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_68: Path = (path + [ prop ]) if path is not None else None
+        lpath_70: Path = (path + [ prop ]) if path is not None else None
         if prop == "authorizationUrl":
             # handle must authorizationUrl property
             must_count += 1
             # .'$openapi#OAuthFlows'.implicit.authorizationUrl
-            res = is_valid_url(pval, lpath_68 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_70 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", lpath_68 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", lpath_70 if path is not None else None))
                 return False
             continue
         elif prop == "scopes":
             # handle must scopes property
             must_count += 1
             # .'$openapi#OAuthFlows'.implicit.scopes
-            res = _jm_obj_53(pval, lpath_68 if path is not None else None, rep)
+            res = _jm_obj_55(pval, lpath_70 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.implicit.scopes]", lpath_68 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.scopes]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.implicit.scopes]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.scopes]", lpath_70 if path is not None else None))
                 return False
             continue
         if prop == "refreshUrl":
             # handle may refreshUrl property
             # .'$openapi#OAuthFlows'.implicit.refreshUrl
-            res = is_valid_url(pval, lpath_68 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_70 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.refreshUrl]", lpath_68 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.implicit.refreshUrl]", lpath_68 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.refreshUrl]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.implicit.refreshUrl]", lpath_70 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4219,7 +4429,7 @@ def _jm_obj_52(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#OAuthFlows'.implicit.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.implicit]", lpath_68 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.implicit]", lpath_70 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -4231,57 +4441,57 @@ def _jm_obj_52(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#OAuthFlows'.password.scopes
-def _jm_obj_55(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_57(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.password.scopes]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_71: Path = (path + [ prop ]) if path is not None else None
+        lpath_73: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#OAuthFlows'.password.scopes.''
         res = isinstance(pval, str)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.password.scopes.'']", lpath_71 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.password.scopes.'']", lpath_73 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#OAuthFlows'.password
-def _jm_obj_54(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_56(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.password]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_70: Path = (path + [ prop ]) if path is not None else None
+        lpath_72: Path = (path + [ prop ]) if path is not None else None
         if prop == "tokenUrl":
             # handle must tokenUrl property
             must_count += 1
             # .'$openapi#OAuthFlows'.password.tokenUrl
-            res = is_valid_url(pval, lpath_70 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_72 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.tokenUrl]", lpath_70 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.password.tokenUrl]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.tokenUrl]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.password.tokenUrl]", lpath_72 if path is not None else None))
                 return False
             continue
         elif prop == "scopes":
             # handle must scopes property
             must_count += 1
             # .'$openapi#OAuthFlows'.password.scopes
-            res = _jm_obj_55(pval, lpath_70 if path is not None else None, rep)
+            res = _jm_obj_57(pval, lpath_72 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.password.scopes]", lpath_70 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.password.scopes]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.password.scopes]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.password.scopes]", lpath_72 if path is not None else None))
                 return False
             continue
         if prop == "refreshUrl":
             # handle may refreshUrl property
             # .'$openapi#OAuthFlows'.password.refreshUrl
-            res = is_valid_url(pval, lpath_70 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_72 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.refreshUrl]", lpath_70 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.password.refreshUrl]", lpath_70 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.refreshUrl]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.password.refreshUrl]", lpath_72 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4289,7 +4499,7 @@ def _jm_obj_54(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#OAuthFlows'.password.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.password]", lpath_70 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.password]", lpath_72 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -4301,57 +4511,57 @@ def _jm_obj_54(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#OAuthFlows'.clientCredentials.scopes
-def _jm_obj_57(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_59(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.clientCredentials.scopes]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_73: Path = (path + [ prop ]) if path is not None else None
+        lpath_75: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#OAuthFlows'.clientCredentials.scopes.''
         res = isinstance(pval, str)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.clientCredentials.scopes.'']", lpath_73 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.clientCredentials.scopes.'']", lpath_75 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#OAuthFlows'.clientCredentials
-def _jm_obj_56(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_58(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.clientCredentials]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_72: Path = (path + [ prop ]) if path is not None else None
+        lpath_74: Path = (path + [ prop ]) if path is not None else None
         if prop == "tokenUrl":
             # handle must tokenUrl property
             must_count += 1
             # .'$openapi#OAuthFlows'.clientCredentials.tokenUrl
-            res = is_valid_url(pval, lpath_72 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_74 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", lpath_72 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", lpath_74 if path is not None else None))
                 return False
             continue
         elif prop == "scopes":
             # handle must scopes property
             must_count += 1
             # .'$openapi#OAuthFlows'.clientCredentials.scopes
-            res = _jm_obj_57(pval, lpath_72 if path is not None else None, rep)
+            res = _jm_obj_59(pval, lpath_74 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.clientCredentials.scopes]", lpath_72 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.scopes]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.clientCredentials.scopes]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.scopes]", lpath_74 if path is not None else None))
                 return False
             continue
         if prop == "refreshUrl":
             # handle may refreshUrl property
             # .'$openapi#OAuthFlows'.clientCredentials.refreshUrl
-            res = is_valid_url(pval, lpath_72 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_74 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", lpath_72 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", lpath_72 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", lpath_74 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4359,7 +4569,7 @@ def _jm_obj_56(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#OAuthFlows'.clientCredentials.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.clientCredentials]", lpath_72 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.clientCredentials]", lpath_74 if path is not None else None))
             return False
     if must_count != 2:
         if rep is not None:
@@ -4371,67 +4581,67 @@ def _jm_obj_56(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#OAuthFlows'.authorizationCode.scopes
-def _jm_obj_59(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_61(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.authorizationCode.scopes]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_75: Path = (path + [ prop ]) if path is not None else None
+        lpath_77: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#OAuthFlows'.authorizationCode.scopes.''
         res = isinstance(pval, str)
         if not res:
-            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.authorizationCode.scopes.'']", lpath_75 if path is not None else None))
+            rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#OAuthFlows'.authorizationCode.scopes.'']", lpath_77 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#OAuthFlows'.authorizationCode
-def _jm_obj_58(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_60(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'$openapi#OAuthFlows'.authorizationCode]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_74: Path = (path + [ prop ]) if path is not None else None
+        lpath_76: Path = (path + [ prop ]) if path is not None else None
         if prop == "authorizationUrl":
             # handle must authorizationUrl property
             must_count += 1
             # .'$openapi#OAuthFlows'.authorizationCode.authorizationUrl
-            res = is_valid_url(pval, lpath_74 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_76 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", lpath_74 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", lpath_76 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", lpath_76 if path is not None else None))
                 return False
             continue
         elif prop == "tokenUrl":
             # handle must tokenUrl property
             must_count += 1
             # .'$openapi#OAuthFlows'.authorizationCode.tokenUrl
-            res = is_valid_url(pval, lpath_74 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_76 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", lpath_74 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", lpath_76 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", lpath_76 if path is not None else None))
                 return False
             continue
         elif prop == "scopes":
             # handle must scopes property
             must_count += 1
             # .'$openapi#OAuthFlows'.authorizationCode.scopes
-            res = _jm_obj_59(pval, lpath_74 if path is not None else None, rep)
+            res = _jm_obj_61(pval, lpath_76 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.authorizationCode.scopes]", lpath_74 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.scopes]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.authorizationCode.scopes]", lpath_76 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.scopes]", lpath_76 if path is not None else None))
                 return False
             continue
         if prop == "refreshUrl":
             # handle may refreshUrl property
             # .'$openapi#OAuthFlows'.authorizationCode.refreshUrl
-            res = is_valid_url(pval, lpath_74 if path is not None else None, rep)
+            res = is_valid_url(pval, lpath_76 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", lpath_74 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", lpath_74 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", lpath_76 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", lpath_76 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4439,7 +4649,7 @@ def _jm_obj_58(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#OAuthFlows'.authorizationCode.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.authorizationCode]", lpath_74 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows'.authorizationCode]", lpath_76 if path is not None else None))
             return False
     if must_count != 3:
         if rep is not None:
@@ -4460,41 +4670,41 @@ def json_model_48(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_67: Path = (path + [ prop ]) if path is not None else None
+        lpath_69: Path = (path + [ prop ]) if path is not None else None
         if prop == "implicit":
             # handle may implicit property
             # .'$openapi#OAuthFlows'.implicit
-            res = _jm_obj_52(pval, lpath_67 if path is not None else None, rep)
+            res = _jm_obj_54(pval, lpath_69 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.implicit]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.implicit]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", lpath_69 if path is not None else None))
                 return False
             continue
         elif prop == "password":
             # handle may password property
             # .'$openapi#OAuthFlows'.password
-            res = _jm_obj_54(pval, lpath_67 if path is not None else None, rep)
+            res = _jm_obj_56(pval, lpath_69 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.password]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.password]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.password]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.password]", lpath_69 if path is not None else None))
                 return False
             continue
         elif prop == "clientCredentials":
             # handle may clientCredentials property
             # .'$openapi#OAuthFlows'.clientCredentials
-            res = _jm_obj_56(pval, lpath_67 if path is not None else None, rep)
+            res = _jm_obj_58(pval, lpath_69 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.clientCredentials]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.clientCredentials]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", lpath_69 if path is not None else None))
                 return False
             continue
         elif prop == "authorizationCode":
             # handle may authorizationCode property
             # .'$openapi#OAuthFlows'.authorizationCode
-            res = _jm_obj_58(pval, lpath_67 if path is not None else None, rep)
+            res = _jm_obj_60(pval, lpath_69 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.authorizationCode]", lpath_67 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", lpath_67 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.'$openapi#OAuthFlows'.authorizationCode]", lpath_69 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", lpath_69 if path is not None else None))
                 return False
             continue
         if prop.startswith("x-"):
@@ -4502,7 +4712,7 @@ def json_model_48(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#OAuthFlows'.'/^x-/'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows']", lpath_67 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#OAuthFlows']", lpath_69 if path is not None else None))
             return False
     return True
 
@@ -4514,20 +4724,20 @@ def json_model_49(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_76: Path = (path + [ prop ]) if path is not None else None
+        lpath_78: Path = (path + [ prop ]) if path is not None else None
         # handle other props
         # .'$openapi#SecurityRequirement'.''
         res = isinstance(pval, list)
         if res:
             for arr_10_idx, arr_10_item in enumerate(pval):
-                arr_10_lpath: Path = ((lpath_76 if path is not None else None) + [ arr_10_idx ]) if (lpath_76 if path is not None else None) is not None else None
+                arr_10_lpath: Path = ((lpath_78 if path is not None else None) + [ arr_10_idx ]) if (lpath_78 if path is not None else None) is not None else None
                 # .'$openapi#SecurityRequirement'.''.0
                 res = isinstance(arr_10_item, str)
                 if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", arr_10_lpath if (lpath_76 if path is not None else None) is not None else None))
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", arr_10_lpath if (lpath_78 if path is not None else None) is not None else None))
                     break
         if not res:
-            rep is None or rep.append(("not array or unexpected array [.'$openapi#SecurityRequirement'.'']", lpath_76 if path is not None else None))
+            rep is None or rep.append(("not array or unexpected array [.'$openapi#SecurityRequirement'.'']", lpath_78 if path is not None else None))
             return False
     return True
 
@@ -4604,43 +4814,43 @@ def json_model_73(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # object .'$openapi#model#Element'.'|'.5
-def _jm_obj_60(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_62(val: Jsonable, path: Path, rep: Report) -> bool:
     # value known to be an object
     res: bool
     for prop, pval in val.items():
-        lpath_77: Path = (path + [ prop ]) if path is not None else None
+        lpath_79: Path = (path + [ prop ]) if path is not None else None
         if prop == "#":
             # handle may # property
             # .'$openapi#model#Element'.'|'.5.'#'
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", lpath_77 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", lpath_77 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", lpath_79 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", lpath_79 if path is not None else None))
                 return False
             continue
-        if json_model_94(prop, lpath_77 if path is not None else None, rep):
+        if json_model_94(prop, lpath_79 if path is not None else None, rep):
             # handle 1 key props
             # .'$openapi#model#Element'.'|'.5.'$Prop'
-            res = json_model_102(pval, lpath_77 if path is not None else None, rep)
+            res = json_model_102(pval, lpath_79 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", lpath_77 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", lpath_79 if path is not None else None))
                 return False
         elif _jm_re_5(prop, path, rep):
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.5.'/^#./s'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.5]", lpath_77 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.5]", lpath_79 if path is not None else None))
             return False
     return True
 
 # object .'$openapi#model#Element'.'|'.4
-def _jm_obj_61(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_63(val: Jsonable, path: Path, rep: Report) -> bool:
     # value known to be an object
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_78: Path = (path + [ prop ]) if path is not None else None
+        lpath_80: Path = (path + [ prop ]) if path is not None else None
         if prop == "+":
             # handle must + property
             must_count += 1
@@ -4648,15 +4858,15 @@ def _jm_obj_61(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_12_idx, arr_12_item in enumerate(pval):
-                    arr_12_lpath: Path = ((lpath_78 if path is not None else None) + [ arr_12_idx ]) if (lpath_78 if path is not None else None) is not None else None
+                    arr_12_lpath: Path = ((lpath_80 if path is not None else None) + [ arr_12_idx ]) if (lpath_80 if path is not None else None) is not None else None
                     # .'$openapi#model#Element'.'|'.4.'+'.0
-                    res = json_model_86(arr_12_item, arr_12_lpath if (lpath_78 if path is not None else None) is not None else None, rep)
+                    res = json_model_86(arr_12_item, arr_12_lpath if (lpath_80 if path is not None else None) is not None else None, rep)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", arr_12_lpath if (lpath_78 if path is not None else None) is not None else None))
+                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", arr_12_lpath if (lpath_80 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", lpath_78 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", lpath_78 if path is not None else None))
+                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", lpath_80 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", lpath_80 if path is not None else None))
                 return False
             continue
         if prop == "#":
@@ -4664,8 +4874,8 @@ def _jm_obj_61(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.4.'#'
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", lpath_78 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", lpath_78 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", lpath_80 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", lpath_80 if path is not None else None))
                 return False
             continue
         if _jm_re_5(prop, path, rep):
@@ -4673,7 +4883,7 @@ def _jm_obj_61(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.4.'/^#./s'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.4]", lpath_78 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.4]", lpath_80 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -4683,12 +4893,12 @@ def _jm_obj_61(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#model#Element'.'|'.3
-def _jm_obj_62(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_64(val: Jsonable, path: Path, rep: Report) -> bool:
     # value known to be an object
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_79: Path = (path + [ prop ]) if path is not None else None
+        lpath_81: Path = (path + [ prop ]) if path is not None else None
         if prop == "^":
             # handle must ^ property
             must_count += 1
@@ -4696,15 +4906,15 @@ def _jm_obj_62(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_13_idx, arr_13_item in enumerate(pval):
-                    arr_13_lpath: Path = ((lpath_79 if path is not None else None) + [ arr_13_idx ]) if (lpath_79 if path is not None else None) is not None else None
+                    arr_13_lpath: Path = ((lpath_81 if path is not None else None) + [ arr_13_idx ]) if (lpath_81 if path is not None else None) is not None else None
                     # .'$openapi#model#Element'.'|'.3.'^'.0
-                    res = json_model_86(arr_13_item, arr_13_lpath if (lpath_79 if path is not None else None) is not None else None, rep)
+                    res = json_model_86(arr_13_item, arr_13_lpath if (lpath_81 if path is not None else None) is not None else None, rep)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", arr_13_lpath if (lpath_79 if path is not None else None) is not None else None))
+                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", arr_13_lpath if (lpath_81 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", lpath_79 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", lpath_79 if path is not None else None))
+                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", lpath_81 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", lpath_81 if path is not None else None))
                 return False
             continue
         if prop == "#":
@@ -4712,8 +4922,8 @@ def _jm_obj_62(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.3.'#'
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", lpath_79 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", lpath_79 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", lpath_81 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", lpath_81 if path is not None else None))
                 return False
             continue
         if _jm_re_5(prop, path, rep):
@@ -4721,7 +4931,7 @@ def _jm_obj_62(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.3.'/^#./s'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.3]", lpath_79 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.3]", lpath_81 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -4731,12 +4941,12 @@ def _jm_obj_62(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#model#Element'.'|'.2
-def _jm_obj_63(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_65(val: Jsonable, path: Path, rep: Report) -> bool:
     # value known to be an object
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_80: Path = (path + [ prop ]) if path is not None else None
+        lpath_82: Path = (path + [ prop ]) if path is not None else None
         if prop == "&":
             # handle must & property
             must_count += 1
@@ -4744,15 +4954,15 @@ def _jm_obj_63(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_14_idx, arr_14_item in enumerate(pval):
-                    arr_14_lpath: Path = ((lpath_80 if path is not None else None) + [ arr_14_idx ]) if (lpath_80 if path is not None else None) is not None else None
+                    arr_14_lpath: Path = ((lpath_82 if path is not None else None) + [ arr_14_idx ]) if (lpath_82 if path is not None else None) is not None else None
                     # .'$openapi#model#Element'.'|'.2.'&'.0
-                    res = json_model_86(arr_14_item, arr_14_lpath if (lpath_80 if path is not None else None) is not None else None, rep)
+                    res = json_model_86(arr_14_item, arr_14_lpath if (lpath_82 if path is not None else None) is not None else None, rep)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", arr_14_lpath if (lpath_80 if path is not None else None) is not None else None))
+                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", arr_14_lpath if (lpath_82 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", lpath_80 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", lpath_80 if path is not None else None))
+                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", lpath_82 if path is not None else None))
                 return False
             continue
         if prop == "#":
@@ -4760,8 +4970,8 @@ def _jm_obj_63(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.2.'#'
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", lpath_80 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", lpath_80 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", lpath_82 if path is not None else None))
                 return False
             continue
         if _jm_re_5(prop, path, rep):
@@ -4769,7 +4979,7 @@ def _jm_obj_63(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.2.'/^#./s'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.2]", lpath_80 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.2]", lpath_82 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -4779,12 +4989,12 @@ def _jm_obj_63(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'$openapi#model#Element'.'|'.1
-def _jm_obj_64(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_66(val: Jsonable, path: Path, rep: Report) -> bool:
     # value known to be an object
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_81: Path = (path + [ prop ]) if path is not None else None
+        lpath_83: Path = (path + [ prop ]) if path is not None else None
         if prop == "|":
             # handle must | property
             must_count += 1
@@ -4792,15 +5002,15 @@ def _jm_obj_64(val: Jsonable, path: Path, rep: Report) -> bool:
             res = isinstance(pval, list)
             if res:
                 for arr_15_idx, arr_15_item in enumerate(pval):
-                    arr_15_lpath: Path = ((lpath_81 if path is not None else None) + [ arr_15_idx ]) if (lpath_81 if path is not None else None) is not None else None
+                    arr_15_lpath: Path = ((lpath_83 if path is not None else None) + [ arr_15_idx ]) if (lpath_83 if path is not None else None) is not None else None
                     # .'$openapi#model#Element'.'|'.1.'|'.0
-                    res = json_model_86(arr_15_item, arr_15_lpath if (lpath_81 if path is not None else None) is not None else None, rep)
+                    res = json_model_86(arr_15_item, arr_15_lpath if (lpath_83 if path is not None else None) is not None else None, rep)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", arr_15_lpath if (lpath_81 if path is not None else None) is not None else None))
+                        rep is None or rep.append(("unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", arr_15_lpath if (lpath_83 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", lpath_81 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", lpath_81 if path is not None else None))
+                rep is None or rep.append(("not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", lpath_83 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", lpath_83 if path is not None else None))
                 return False
             continue
         if prop == "#":
@@ -4808,8 +5018,8 @@ def _jm_obj_64(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.1.'#'
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", lpath_81 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", lpath_81 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", lpath_83 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", lpath_83 if path is not None else None))
                 return False
             continue
         if _jm_re_5(prop, path, rep):
@@ -4817,7 +5027,7 @@ def _jm_obj_64(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.1.'/^#./s'
             res = True
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.1]", lpath_81 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.1]", lpath_83 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -4829,20 +5039,20 @@ def _jm_obj_64(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # object .'$openapi#model#Element'.'|'.0
-def _jm_obj_65(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_67(val: Jsonable, path: Path, rep: Report) -> bool:
     # value known to be an object
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_82: Path = (path + [ prop ]) if path is not None else None
+        lpath_84: Path = (path + [ prop ]) if path is not None else None
         if prop == "@":
             # handle must @ property
             must_count += 1
             # .'$openapi#model#Element'.'|'.0.'@'
-            res = json_model_102(pval, lpath_82 if path is not None else None, rep)
+            res = json_model_102(pval, lpath_84 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", lpath_82 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", lpath_84 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", lpath_84 if path is not None else None))
                 return False
             continue
         if prop == "#":
@@ -4850,8 +5060,8 @@ def _jm_obj_65(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.0.'#'
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", lpath_82 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", lpath_84 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", lpath_84 if path is not None else None))
                 return False
             continue
         elif prop == "!":
@@ -4859,8 +5069,8 @@ def _jm_obj_65(val: Jsonable, path: Path, rep: Report) -> bool:
             # .'$openapi#model#Element'.'|'.0.'!'
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.'$openapi#model#Element'.'|'.0.'!']", lpath_82 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("not a bool [.'$openapi#model#Element'.'|'.0.'!']", lpath_84 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", lpath_84 if path is not None else None))
                 return False
             continue
         if _jm_re_5(prop, path, rep):
@@ -4870,19 +5080,19 @@ def _jm_obj_65(val: Jsonable, path: Path, rep: Report) -> bool:
         elif _jm_re_6(prop, path, rep):
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
-            res = json_model_80(pval, lpath_82 if path is not None else None, rep)
+            res = json_model_80(pval, lpath_84 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", lpath_84 if path is not None else None))
                 return False
         elif _jm_re_7(prop, path, rep):
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
-            res = json_model_81(pval, lpath_82 if path is not None else None, rep)
+            res = json_model_81(pval, lpath_84 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", lpath_82 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", lpath_84 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.0]", lpath_82 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.'$openapi#model#Element'.'|'.0]", lpath_84 if path is not None else None))
             return False
     if must_count != 1:
         if rep is not None:
@@ -4897,27 +5107,27 @@ def json_model_97(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool = isinstance(val, dict)
     if res:
         # .'$openapi#model#Element'.'|'.0
-        res = _jm_obj_65(val, path, rep)
+        res = _jm_obj_67(val, path, rep)
         if not res:
             rep is None or rep.append(("unexpected element [.'$openapi#model#Element'.'|'.0]", path))
             # .'$openapi#model#Element'.'|'.1
-            res = _jm_obj_64(val, path, rep)
+            res = _jm_obj_66(val, path, rep)
             if not res:
                 rep is None or rep.append(("unexpected element [.'$openapi#model#Element'.'|'.1]", path))
                 # .'$openapi#model#Element'.'|'.2
-                res = _jm_obj_63(val, path, rep)
+                res = _jm_obj_65(val, path, rep)
                 if not res:
                     rep is None or rep.append(("unexpected element [.'$openapi#model#Element'.'|'.2]", path))
                     # .'$openapi#model#Element'.'|'.3
-                    res = _jm_obj_62(val, path, rep)
+                    res = _jm_obj_64(val, path, rep)
                     if not res:
                         rep is None or rep.append(("unexpected element [.'$openapi#model#Element'.'|'.3]", path))
                         # .'$openapi#model#Element'.'|'.4
-                        res = _jm_obj_61(val, path, rep)
+                        res = _jm_obj_63(val, path, rep)
                         if not res:
                             rep is None or rep.append(("unexpected element [.'$openapi#model#Element'.'|'.4]", path))
                             # .'$openapi#model#Element'.'|'.5
-                            res = _jm_obj_60(val, path, rep)
+                            res = _jm_obj_62(val, path, rep)
                             if not res:
                                 rep is None or rep.append(("unexpected element [.'$openapi#model#Element'.'|'.5]", path))
         if res:
@@ -5356,11 +5566,11 @@ def check_model_init():
         _jm_re_4 = lambda s, p, r: _jm_re_4_reco.search(s) is not None
         global _jm_map_1
         _jm_map_1 = {
-            "apiKey": _jm_obj_46,
-            "http": _jm_obj_47,
-            "mutualTLS": _jm_obj_49,
-            "oauth2": _jm_obj_50,
-            "openIdConnect": _jm_obj_51,
+            "apiKey": _jm_obj_48,
+            "http": _jm_obj_49,
+            "mutualTLS": _jm_obj_51,
+            "oauth2": _jm_obj_52,
+            "openIdConnect": _jm_obj_53,
         }
         global _jm_re_5_reco, _jm_re_5
         _jm_re_5_reco = re.compile("(?s)^#.")

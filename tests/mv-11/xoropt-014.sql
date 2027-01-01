@@ -170,8 +170,14 @@ DECLARE
   must_count INT;
   prop TEXT;
   pval JSONB;
-  tag_0 JSONB;
-  fun_0 TEXT;
+  compats_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  must_2_0 INT;
+  must_3_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
+  tpval_0 TEXT;
 BEGIN
   -- .
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
@@ -183,15 +189,76 @@ BEGIN
       -- handle must movie property
       must_count := must_count + 1;
       -- .movie
-      res := JSONB_TYPEOF(pval) = 'object';
-      IF res THEN
-        IF pval ? 't' THEN
-          tag_0 := pval -> 't';
-          fun_0 := jm_cmap_get('_jm_map_0', tag_0);
-          res := fun_0 IS NOT NULL AND jm_call(fun_0, pval, NULL, NULL);
-        ELSE
-          res := FALSE;
+      IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- .movie.'|'
+        res := TRUE;
+        compats_0 := 15;
+        must_0_0 := 0;
+        must_1_0 := 0;
+        must_2_0 := 0;
+        must_3_0 := 0;
+        FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_0 = 't' THEN
+            -- .movie.'|'.*.t
+            IF JSONB_TYPEOF(pval_0) = 'string' THEN
+              tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
+              IF tpval_0 = 'fr' THEN
+                compats_0 := compats_0 & 0x1;
+                must_0_0 := must_0_0 + 1;
+              ELSEIF tpval_0 = 'en' THEN
+                compats_0 := compats_0 & 0x2;
+                must_1_0 := must_1_0 + 1;
+              ELSEIF tpval_0 = 'de' THEN
+                compats_0 := compats_0 & 0x4;
+                must_2_0 := must_2_0 + 1;
+              ELSEIF tpval_0 = 'ru' THEN
+                compats_0 := compats_0 & 0x8;
+                must_3_0 := must_3_0 + 1;
+              ELSE
+                -- unexpected const value
+                res := FALSE;
+              END IF;
+            ELSE
+              -- unexpected value type
+              res := FALSE;
+            END IF;
+          ELSEIF prop_0 = 'titre' THEN
+            -- .movie.'|'.*.titre
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF prop_0 = 'title' THEN
+            -- .movie.'|'.*.title
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSEIF prop_0 = 'Title' THEN
+            -- .movie.'|'.*.Title
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            compats_0 := compats_0 & 0x4;
+            must_2_0 := must_2_0 + 1;
+          ELSEIF prop_0 = 'suti' THEN
+            -- .movie.'|'.*.suti
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            compats_0 := compats_0 & 0x8;
+            must_3_0 := must_3_0 + 1;
+          ELSE
+            -- closed
+            res := FALSE;
+          END IF;
+          IF compats_0 = 0x0 THEN
+            res := FALSE;
+          END IF;
+          IF NOT res THEN
+            EXIT;
+          END IF;
+        END LOOP;
+        IF res THEN
+          -- must checks
+          res := (compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 2 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 2 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 2;
         END IF;
+      ELSE
+        res := FALSE;
       END IF;
       IF NOT res THEN
         RETURN FALSE;

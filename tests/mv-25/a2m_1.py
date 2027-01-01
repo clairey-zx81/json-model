@@ -97,7 +97,15 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         compats_0: int = 3
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
-            if prop_0 == "a":
+            if prop_0 == "c":
+                # .'|'.*.c
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if res:
+                    must_1_0 += 1
+                else:
+                    compats_0 &= 0x1
+                    res = True
+            elif prop_0 == "a":
                 # .'|'.*.a
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                 if res:
@@ -112,14 +120,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     compats_0 &= 0x1
                 else:
                     compats_0 = 0x0
-                    res = True
-            elif prop_0 == "c":
-                # .'|'.*.c
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                if res:
-                    must_1_0 += 1
-                else:
-                    compats_0 &= 0x1
                     res = True
             else:
                 # unexpected prop

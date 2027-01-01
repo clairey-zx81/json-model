@@ -1154,7 +1154,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                         rep is None or rep.append(("unexpected prop on closed object [.merge.m1.'|']", lpath_8 if path is not None else None))
                     if compats_0 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.merge.m1.'|']", lpath_8 if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.merge.m1.'|']", lpath_8 if path is not None else None))
                     if not res:
                         break
                 if res:
@@ -1208,7 +1208,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                         rep is None or rep.append(("unexpected prop on closed object [.merge.m2.'|']", lpath_8 if path is not None else None))
                     if compats_1 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.merge.m2.'|']", lpath_8 if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.merge.m2.'|']", lpath_8 if path is not None else None))
                     if not res:
                         break
                 if res:
@@ -1275,7 +1275,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                         rep is None or rep.append(("unexpected prop on closed object [.merge.m3.'|']", lpath_8 if path is not None else None))
                     if compats_2 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.merge.m3.'|']", lpath_8 if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.merge.m3.'|']", lpath_8 if path is not None else None))
                     if not res:
                         break
                 if res:

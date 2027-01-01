@@ -27,15 +27,15 @@ BEGIN
     must_4_0 := 0;
     must_5_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 'b' THEN
+      IF prop_0 = 'a' THEN
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        shared_must_0 := shared_must_0 + 1;
+      ELSEIF prop_0 = 'b' THEN
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x7;
         must_0_0 := must_0_0 + 1;
         must_1_0 := must_1_0 + 1;
         must_2_0 := must_2_0 + 1;
-      ELSEIF prop_0 = 'a' THEN
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        shared_must_0 := shared_must_0 + 1;
       ELSEIF prop_0 = 'd' THEN
         res := JSONB_TYPEOF(pval_0) = 'boolean';
         compats_0 := compats_0 & 0x9;

@@ -14,24 +14,25 @@ const _jm_re_0_re = new runtime.RX("^#[0-9a-fA-F]{6}$", "")
 let _jm_cst_1 = new Set()
 let _jm_cst_2 = new Set()
 let _jm_map_0 = new Map()
-const _jm_re_1_re = new runtime.RX(".", "")
 let _jm_cst_3 = new Set()
+const _jm_re_1_re = new runtime.RX(".", "")
 let _jm_cst_4 = new Set()
 let _jm_cst_5 = new Set()
 let _jm_cst_6 = new Set()
 let _jm_cst_7 = new Set()
 let _jm_cst_8 = new Set()
-var _jm_obj_5_map = new Map()
 let _jm_cst_9 = new Set()
+var _jm_obj_6_map = new Map()
 let _jm_cst_10 = new Set()
 let _jm_cst_11 = new Set()
 let _jm_cst_12 = new Set()
 let _jm_cst_13 = new Set()
 let _jm_cst_14 = new Set()
-var _jm_obj_17_map = new Map()
-var _jm_obj_21_map = new Map()
-const _jm_re_2_re = new runtime.RX("^[^:]+:[^:]+$", "")
 let _jm_cst_15 = new Set()
+var _jm_obj_18_map = new Map()
+var _jm_obj_22_map = new Map()
+const _jm_re_2_re = new runtime.RX("^[^:]+:[^:]+$", "")
+let _jm_cst_16 = new Set()
 export var check_model_map = new Map()
 
 
@@ -313,7 +314,7 @@ function _jm_obj_0(val, path, rep)
                     if (compats_0 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no option left  [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
                     }
                     if (! res)
                         break
@@ -746,37 +747,316 @@ function _jm_obj_4(val, path, rep)
 }
 
 
+
+// object .'$Prompts'.'|'.*.options.'@'.0
+function _jm_obj_5(val, path, rep)
+{
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+    {
+        rep !== null && rep.push(["not an object [.'$Prompts'.'|'.*.options.'@'.0]", path])
+        return false
+    }
+    let res
+    let must_count = 0
+    for (const [prop, pval] of Object.entries(val))
+    {
+        let lpath_4 = path ? path.concat([prop]) : null
+        if (prop == "value")
+        {
+            // handle must value property
+            must_count += 1
+            // .'$Prompts'.'|'.*.options.'@'.0.value
+            res = json_model_8(pval, (path ? lpath_4 : null), rep)
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? lpath_4 : null)])
+                return false
+            }
+            continue
+        }
+        if (prop == "description")
+        {
+            // handle may description property
+            // .'$Prompts'.'|'.*.options.'@'.0.description
+            res = typeof pval == 'string'
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? lpath_4 : null)])
+                return false
+            }
+            continue
+        }
+        else if (prop == "name")
+        {
+            // handle may name property
+            // .'$Prompts'.'|'.*.options.'@'.0.name
+            res = typeof pval == 'string'
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? lpath_4 : null)])
+                return false
+            }
+            continue
+        }
+        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path ? lpath_4 : null)])
+        return false
+    }
+    if (must_count != 1)
+    {
+        if (rep !== null)
+        {
+            if (! (val.value !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path])
+        }
+        return false
+    }
+    return true
+}
+
 // check $Prompts (.'$Prompts')
 function json_model_10(val, path, rep)
 {
+    let res
     // .'$Prompts'
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        let tag_0
-        if ((tag_0 = val.type) != null)
+        // .'$Prompts'.'|'
+        res = true
+        let compats_1 = 15
+        let shared_must_1 = 0
+        let must_0_1 = 0
+        let must_1_1 = 0
+        let must_2_0 = 0
+        let must_3_0 = 0
+        for (const [prop_1, pval_1] of Object.entries(val))
         {
-            let fun_0 = _jm_map_0.get(tag_0)
-            if (fun_0 !== undefined)
-                res = fun_0(val, path, rep)
+            if (prop_1 == "title")
+            {
+                // .'$Prompts'.'|'.*.title
+                res = json_model_6(pval_1, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.*.title]", path])
+                shared_must_1 += 1
+            }
+            else if (prop_1 == "key")
+            {
+                // .'$Prompts'.'|'.*.key
+                res = json_model_7(pval_1, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.*.key]", path])
+                shared_must_1 += 1
+            }
+            else if (prop_1 == "type")
+            {
+                // .'$Prompts'.'|'.*.type
+                if (typeof pval_1 == 'string')
+                {
+                    let tpval_0 = pval_1
+                    if (tpval_0 == "input")
+                    {
+                        compats_1 &= 0x1
+                        must_0_1 += 1
+                    }
+                    else if (tpval_0 == "confirm")
+                    {
+                        compats_1 &= 0x2
+                        must_1_1 += 1
+                    }
+                    else if (tpval_0 == "menu")
+                    {
+                        compats_1 &= 0x4
+                        must_2_0 += 1
+                    }
+                    else if (tpval_0 == "menuFromCommand")
+                    {
+                        compats_1 &= 0x8
+                        must_3_0 += 1
+                    }
+                    else
+                        // unexpected const value
+                        res = false
+                }
+                else
+                    // unexpected value type
+                    res = false
+            }
+            else if (prop_1 == "options")
+            {
+                // .'$Prompts'.'|'.*.options
+                // .'$Prompts'.'|'.*.options.'@'
+                res = Array.isArray(pval_1)
+                if (res)
+                {
+                    for (let arr_3_idx = 0; arr_3_idx < pval_1.length; arr_3_idx++)
+                    {
+                        let arr_3_item = pval_1[arr_3_idx]
+                        let arr_3_lpath = path ? path.concat([arr_3_idx]) : null
+                        // .'$Prompts'.'|'.*.options.'@'.0
+                        res = _jm_obj_5(arr_3_item, (path ? arr_3_lpath : null), rep)
+                        if (! res)
+                        {
+                            rep !== null && rep.push(["unexpected element [.'$Prompts'.'|'.*.options.'@'.0]", (path ? arr_3_lpath : null)])
+                            break
+                        }
+                    }
+                }
+                if (res)
+                {
+                    res = runtime.jm_array_is_unique(pval_1, path, rep)
+                    if (! res)
+                        rep !== null && rep.push(["constraints failed [.'$Prompts'.'|'.*.options]", path])
+                }
+                else
+                    rep !== null && rep.push(["not array or unexpected array [.'$Prompts'.'|'.*.options.'@']", path])
+                compats_1 &= 0x4
+                must_2_0 += 1
+            }
+            else if (prop_1 == "command")
+            {
+                // .'$Prompts'.'|'.*.command
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.command]", path])
+                compats_1 &= 0x8
+                must_3_0 += 1
+            }
+            else if (prop_1 == "initialValue")
+            {
+                // .'$Prompts'.'|'.*.initialValue
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.initialValue]", path])
+                compats_1 &= 0x1
+            }
+            else if (prop_1 == "suggestions")
+            {
+                // .'$Prompts'.'|'.*.suggestions
+                if (pval_1 !== null && typeof pval_1 == 'object' && !Array.isArray(pval_1))
+                {
+                    // .'$Prompts'.'|'.*.suggestions.'|'
+                    res = true
+                    let compats_2 = 3
+                    let must_0_2 = 0
+                    let must_1_2 = 0
+                    for (const [prop_2, pval_2] of Object.entries(pval_1))
+                    {
+                        if (prop_2 == "preset")
+                        {
+                            // .'$Prompts'.'|'.*.suggestions.'|'.*.preset
+                            res = ((pval_2 === null || typeof pval_2 == 'number' || typeof pval_2 == 'boolean' || typeof pval_2 == 'string')) && _jm_cst_3.has(pval_2)
+                            if (! res)
+                                rep !== null && rep.push(["value not in enum [.'$Prompts'.'|'.*.suggestions.'|'.*.preset.'|']", path])
+                            compats_2 &= 0x1
+                            must_0_2 += 1
+                        }
+                        else if (prop_2 == "command")
+                        {
+                            // .'$Prompts'.'|'.*.suggestions.'|'.*.command
+                            res = typeof pval_2 == 'string'
+                            if (! res)
+                                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.suggestions.'|'.*.command]", path])
+                            compats_2 &= 0x2
+                            must_1_2 += 1
+                        }
+                        else
+                        {
+                            // closed
+                            res = false
+                            rep !== null && rep.push(["unexpected prop on closed object [.'$Prompts'.'|'.*.suggestions.'|']", path])
+                        }
+                        if (compats_2 == 0x0)
+                        {
+                            res = false
+                            rep !== null && rep.push(["no compatible object left [.'$Prompts'.'|'.*.suggestions.'|']", path])
+                        }
+                        if (! res)
+                            break
+                    }
+                    if (res)
+                    {
+                        // must checks
+                        res = (compats_2 & 0x1) != 0 && must_0_2 == 1 || (compats_2 & 0x2) != 0 && must_1_2 == 1
+                        if (! res)
+                            rep !== null && rep.push(["failed mandatory prop check [.'$Prompts'.'|'.*.suggestions.'|']", path])
+                    }
+                    else
+                        rep !== null && rep.push(["unexpected object [.'$Prompts'.'|'.*.suggestions.'|']", path])
+                }
+                else
+                {
+                    res = false
+                    rep !== null && rep.push(["unexpected type [.'$Prompts'.'|'.*.suggestions.'|']", path])
+                }
+                compats_1 &= 0x1
+            }
+            else if (prop_1 == "body")
+            {
+                // .'$Prompts'.'|'.*.body
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.body]", path])
+                compats_1 &= 0x2
+            }
+            else if (prop_1 == "filter")
+            {
+                // .'$Prompts'.'|'.*.filter
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.filter]", path])
+                compats_1 &= 0x8
+            }
+            else if (prop_1 == "valueFormat")
+            {
+                // .'$Prompts'.'|'.*.valueFormat
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.valueFormat]", path])
+                compats_1 &= 0x8
+            }
+            else if (prop_1 == "labelFormat")
+            {
+                // .'$Prompts'.'|'.*.labelFormat
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.labelFormat]", path])
+                compats_1 &= 0x8
+            }
             else
             {
+                // closed
                 res = false
-                rep !== null && rep.push(["tag <type> value not found [.'$Prompts'.'|']", path])
+                rep !== null && rep.push(["unexpected prop on closed object [.'$Prompts'.'|']", path])
             }
+            if (compats_1 == 0x0)
+            {
+                res = false
+                rep !== null && rep.push(["no compatible object left [.'$Prompts'.'|']", path])
+            }
+            if (! res)
+                break
+        }
+        if (res)
+        {
+            // must checks
+            res = shared_must_1 == 2 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1 || (compats_1 & 0x4) != 0 && must_2_0 == 2 || (compats_1 & 0x8) != 0 && must_3_0 == 2)
+            if (! res)
+                rep !== null && rep.push(["failed mandatory prop check [.'$Prompts'.'|']", path])
         }
         else
-        {
-            res = false
-            rep !== null && rep.push(["tag prop <type> is missing [.'$Prompts'.'|']", path])
-        }
+            rep !== null && rep.push(["unexpected object [.'$Prompts'.'|']", path])
     }
     else
-        rep !== null && rep.push(["value is not an object [.'$Prompts'.'|']", path])
+    {
+        res = false
+        rep !== null && rep.push(["unexpected type [.'$Prompts'.'|']", path])
+    }
     return res
 }
 
-// check _jm_obj_5_map_animateExplosion (.gui.animateExplosion)
+// check _jm_obj_6_map_animateExplosion (.gui.animateExplosion)
 function _jm_f_0(val, path, rep)
 {
     // .gui.animateExplosion
@@ -788,7 +1068,7 @@ function _jm_f_0(val, path, rep)
 
 const _jm_re_1 = (s) => _jm_re_1_re.exec(s) !== null
 
-// check _jm_obj_5_map_authorColors (.gui.authorColors)
+// check _jm_obj_6_map_authorColors (.gui.authorColors)
 function _jm_f_1(val, path, rep)
 {
     // .gui.authorColors
@@ -800,21 +1080,21 @@ function _jm_f_1(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_6 = path ? path.concat([prop]) : null
+        let lpath_7 = path ? path.concat([prop]) : null
         if (_jm_re_1(prop, path, rep))
         {
             // handle 1 re props
             // .gui.authorColors.'/./'
-            res = json_model_2(pval, (path ? lpath_6 : null), rep)
+            res = json_model_2(pval, (path ? lpath_7 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$color\" [.gui.authorColors.'/./']", (path ? lpath_6 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$color\" [.gui.authorColors.'/./']", (path ? lpath_7 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.gui.authorColors]", (path ? lpath_6 : null)])
+            rep !== null && rep.push(["unexpected prop [.gui.authorColors]", (path ? lpath_7 : null)])
             return false
         }
     }
@@ -822,17 +1102,17 @@ function _jm_f_1(val, path, rep)
 }
 
 
-// check _jm_obj_5_map_border (.gui.border)
+// check _jm_obj_6_map_border (.gui.border)
 function _jm_f_2(val, path, rep)
 {
     // .gui.border
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_3.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_4.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.gui.border.'|']", path])
     return res
 }
 
-// check _jm_obj_5_map_branchColors (.gui.branchColors)
+// check _jm_obj_6_map_branchColors (.gui.branchColors)
 function _jm_f_3(val, path, rep)
 {
     // .gui.branchColors
@@ -844,28 +1124,28 @@ function _jm_f_3(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_7 = path ? path.concat([prop]) : null
+        let lpath_8 = path ? path.concat([prop]) : null
         if (_jm_re_1(prop, path, rep))
         {
             // handle 1 re props
             // .gui.branchColors.'/./'
-            res = json_model_2(pval, (path ? lpath_7 : null), rep)
+            res = json_model_2(pval, (path ? lpath_8 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$color\" [.gui.branchColors.'/./']", (path ? lpath_7 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$color\" [.gui.branchColors.'/./']", (path ? lpath_8 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.gui.branchColors]", (path ? lpath_7 : null)])
+            rep !== null && rep.push(["unexpected prop [.gui.branchColors]", (path ? lpath_8 : null)])
             return false
         }
     }
     return true
 }
 
-// check _jm_obj_5_map_commandLogSize (.gui.commandLogSize)
+// check _jm_obj_6_map_commandLogSize (.gui.commandLogSize)
 function _jm_f_4(val, path, rep)
 {
     // .gui.commandLogSize
@@ -875,7 +1155,7 @@ function _jm_f_4(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_commitLength (.gui.commitLength)
+// check _jm_obj_6_map_commitLength (.gui.commitLength)
 function _jm_f_5(val, path, rep)
 {
     // .gui.commitLength
@@ -887,7 +1167,7 @@ function _jm_f_5(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_8 = path ? path.concat([prop]) : null
+        let lpath_9 = path ? path.concat([prop]) : null
         if (prop == "show")
         {
             // handle may show property
@@ -895,19 +1175,19 @@ function _jm_f_5(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.gui.commitLength.show]", (path ? lpath_8 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.commitLength.show]", (path ? lpath_8 : null)])
+                rep !== null && rep.push(["not a bool [.gui.commitLength.show]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.commitLength.show]", (path ? lpath_9 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.gui.commitLength]", (path ? lpath_8 : null)])
+        rep !== null && rep.push(["unexpected prop [.gui.commitLength]", (path ? lpath_9 : null)])
         return false
     }
     return true
 }
 
-// check _jm_obj_5_map_expandFocusedSidePanel (.gui.expandFocusedSidePanel)
+// check _jm_obj_6_map_expandFocusedSidePanel (.gui.expandFocusedSidePanel)
 function _jm_f_6(val, path, rep)
 {
     // .gui.expandFocusedSidePanel
@@ -918,28 +1198,28 @@ function _jm_f_6(val, path, rep)
 }
 
 
-// check _jm_obj_5_map_language (.gui.language)
+// check _jm_obj_6_map_language (.gui.language)
 function _jm_f_7(val, path, rep)
 {
     // .gui.language
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_4.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_5.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.gui.language.'|']", path])
     return res
 }
 
 
-// check _jm_obj_5_map_mainPanelSplitMode (.gui.mainPanelSplitMode)
+// check _jm_obj_6_map_mainPanelSplitMode (.gui.mainPanelSplitMode)
 function _jm_f_8(val, path, rep)
 {
     // .gui.mainPanelSplitMode
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_5.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_6.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.gui.mainPanelSplitMode.'|']", path])
     return res
 }
 
-// check _jm_obj_5_map_mouseEvents (.gui.mouseEvents)
+// check _jm_obj_6_map_mouseEvents (.gui.mouseEvents)
 function _jm_f_9(val, path, rep)
 {
     // .gui.mouseEvents
@@ -950,17 +1230,17 @@ function _jm_f_9(val, path, rep)
 }
 
 
-// check _jm_obj_5_map_nerdFontsVersion (.gui.nerdFontsVersion)
+// check _jm_obj_6_map_nerdFontsVersion (.gui.nerdFontsVersion)
 function _jm_f_10(val, path, rep)
 {
     // .gui.nerdFontsVersion
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_6.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_7.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.gui.nerdFontsVersion.'|']", path])
     return res
 }
 
-// check _jm_obj_5_map_scrollHeight (.gui.scrollHeight)
+// check _jm_obj_6_map_scrollHeight (.gui.scrollHeight)
 function _jm_f_11(val, path, rep)
 {
     // .gui.scrollHeight
@@ -970,7 +1250,7 @@ function _jm_f_11(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_scrollPastBottom (.gui.scrollPastBottom)
+// check _jm_obj_6_map_scrollPastBottom (.gui.scrollPastBottom)
 function _jm_f_12(val, path, rep)
 {
     // .gui.scrollPastBottom
@@ -980,7 +1260,7 @@ function _jm_f_12(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_shortTimeFormat (.gui.shortTimeFormat)
+// check _jm_obj_6_map_shortTimeFormat (.gui.shortTimeFormat)
 function _jm_f_13(val, path, rep)
 {
     // .gui.shortTimeFormat
@@ -990,7 +1270,7 @@ function _jm_f_13(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_showBottomLine (.gui.showBottomLine)
+// check _jm_obj_6_map_showBottomLine (.gui.showBottomLine)
 function _jm_f_14(val, path, rep)
 {
     // .gui.showBottomLine
@@ -1000,7 +1280,7 @@ function _jm_f_14(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_showBranchCommitHash (.gui.showBranchCommitHash)
+// check _jm_obj_6_map_showBranchCommitHash (.gui.showBranchCommitHash)
 function _jm_f_15(val, path, rep)
 {
     // .gui.showBranchCommitHash
@@ -1010,7 +1290,7 @@ function _jm_f_15(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_showCommandLog (.gui.showCommandLog)
+// check _jm_obj_6_map_showCommandLog (.gui.showCommandLog)
 function _jm_f_16(val, path, rep)
 {
     // .gui.showCommandLog
@@ -1020,7 +1300,7 @@ function _jm_f_16(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_showFileTree (.gui.showFileTree)
+// check _jm_obj_6_map_showFileTree (.gui.showFileTree)
 function _jm_f_17(val, path, rep)
 {
     // .gui.showFileTree
@@ -1030,7 +1310,7 @@ function _jm_f_17(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_showListFooter (.gui.showListFooter)
+// check _jm_obj_6_map_showListFooter (.gui.showListFooter)
 function _jm_f_18(val, path, rep)
 {
     // .gui.showListFooter
@@ -1040,7 +1320,7 @@ function _jm_f_18(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_showRandomTip (.gui.showRandomTip)
+// check _jm_obj_6_map_showRandomTip (.gui.showRandomTip)
 function _jm_f_19(val, path, rep)
 {
     // .gui.showRandomTip
@@ -1050,7 +1330,7 @@ function _jm_f_19(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_sidePanelWidth (.gui.sidePanelWidth)
+// check _jm_obj_6_map_sidePanelWidth (.gui.sidePanelWidth)
 function _jm_f_20(val, path, rep)
 {
     // .gui.sidePanelWidth
@@ -1068,7 +1348,7 @@ function _jm_f_20(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_skipDiscardChangeWarning (.gui.skipDiscardChangeWarning)
+// check _jm_obj_6_map_skipDiscardChangeWarning (.gui.skipDiscardChangeWarning)
 function _jm_f_21(val, path, rep)
 {
     // .gui.skipDiscardChangeWarning
@@ -1078,7 +1358,7 @@ function _jm_f_21(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_skipRewordInEditorWarning (.gui.skipRewordInEditorWarning)
+// check _jm_obj_6_map_skipRewordInEditorWarning (.gui.skipRewordInEditorWarning)
 function _jm_f_22(val, path, rep)
 {
     // .gui.skipRewordInEditorWarning
@@ -1088,7 +1368,7 @@ function _jm_f_22(val, path, rep)
     return res
 }
 
-// check _jm_obj_5_map_skipStashWarning (.gui.skipStashWarning)
+// check _jm_obj_6_map_skipStashWarning (.gui.skipStashWarning)
 function _jm_f_23(val, path, rep)
 {
     // .gui.skipStashWarning
@@ -1099,17 +1379,17 @@ function _jm_f_23(val, path, rep)
 }
 
 
-// check _jm_obj_5_map_splitDiff (.gui.splitDiff)
+// check _jm_obj_6_map_splitDiff (.gui.splitDiff)
 function _jm_f_24(val, path, rep)
 {
     // .gui.splitDiff
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_7.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_8.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.gui.splitDiff.'|']", path])
     return res
 }
 
-// check _jm_obj_5_map_theme (.gui.theme)
+// check _jm_obj_6_map_theme (.gui.theme)
 function _jm_f_25(val, path, rep)
 {
     // .gui.theme
@@ -1121,16 +1401,16 @@ function _jm_f_25(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_9 = path ? path.concat([prop]) : null
+        let lpath_10 = path ? path.concat([prop]) : null
         if (prop == "activeBorderColor")
         {
             // handle may activeBorderColor property
             // .gui.theme.activeBorderColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.activeBorderColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.activeBorderColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1139,11 +1419,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may inactiveBorderColor property
             // .gui.theme.inactiveBorderColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.inactiveBorderColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.inactiveBorderColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1152,11 +1432,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may searchingActiveBorderColor property
             // .gui.theme.searchingActiveBorderColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.searchingActiveBorderColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.searchingActiveBorderColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1165,11 +1445,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may optionsTextColor property
             // .gui.theme.optionsTextColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.optionsTextColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.optionsTextColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1178,11 +1458,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may selectedLineBgColor property
             // .gui.theme.selectedLineBgColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.selectedLineBgColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.selectedLineBgColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1191,11 +1471,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may selectedRangeBgColor property
             // .gui.theme.selectedRangeBgColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.selectedRangeBgColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.selectedRangeBgColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1204,11 +1484,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may cherryPickedCommitBgColor property
             // .gui.theme.cherryPickedCommitBgColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1217,11 +1497,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may cherryPickedCommitFgColor property
             // .gui.theme.cherryPickedCommitFgColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1230,11 +1510,11 @@ function _jm_f_25(val, path, rep)
         {
             // handle may unstagedChangesColor property
             // .gui.theme.unstagedChangesColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.unstagedChangesColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.unstagedChangesColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
@@ -1243,22 +1523,22 @@ function _jm_f_25(val, path, rep)
         {
             // handle may defaultFgColor property
             // .gui.theme.defaultFgColor
-            res = json_model_3(pval, (path ? lpath_9 : null), rep)
+            res = json_model_3(pval, (path ? lpath_10 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", (path ? lpath_9 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui.theme.defaultFgColor]", (path ? lpath_9 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui.theme.defaultFgColor]", (path ? lpath_10 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.gui.theme]", (path ? lpath_9 : null)])
+        rep !== null && rep.push(["unexpected prop [.gui.theme]", (path ? lpath_10 : null)])
         return false
     }
     return true
 }
 
-// check _jm_obj_5_map_timeFormat (.gui.timeFormat)
+// check _jm_obj_6_map_timeFormat (.gui.timeFormat)
 function _jm_f_26(val, path, rep)
 {
     // .gui.timeFormat
@@ -1269,11 +1549,11 @@ function _jm_f_26(val, path, rep)
 }
 
 
-// check _jm_obj_5_map_windowSize (.gui.windowSize)
+// check _jm_obj_6_map_windowSize (.gui.windowSize)
 function _jm_f_27(val, path, rep)
 {
     // .gui.windowSize
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_8.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_9.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.gui.windowSize.'|']", path])
     return res
@@ -1281,7 +1561,7 @@ function _jm_f_27(val, path, rep)
 
 
 // object .gui
-function _jm_obj_5(val, path, rep)
+function _jm_obj_6(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1291,18 +1571,18 @@ function _jm_obj_5(val, path, rep)
     let pfun
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_5 = path ? path.concat([prop]) : null
-        if ((pfun = _jm_obj_5_map.get(prop)))
+        let lpath_6 = path ? path.concat([prop]) : null
+        if ((pfun = _jm_obj_6_map.get(prop)))
         {
             // handle 28 may props
-            if (pfun !== undefined && ! pfun(pval, (path ? lpath_5 : null), rep))
+            if (pfun !== undefined && ! pfun(pval, (path ? lpath_6 : null), rep))
             {
-                rep !== null && rep.push(["invalid optional prop value [.gui]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui]", (path ? lpath_6 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.gui]", (path ? lpath_5 : null)])
+        rep !== null && rep.push(["unexpected prop [.gui]", (path ? lpath_6 : null)])
         return false
     }
     return true
@@ -1310,7 +1590,7 @@ function _jm_obj_5(val, path, rep)
 
 
 // object .git.paging
-function _jm_obj_7(val, path, rep)
+function _jm_obj_8(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1320,16 +1600,16 @@ function _jm_obj_7(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_11 = path ? path.concat([prop]) : null
+        let lpath_12 = path ? path.concat([prop]) : null
         if (prop == "colorArg")
         {
             // handle may colorArg property
             // .git.paging.colorArg
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_9.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_10.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.git.paging.colorArg.'|']", (path ? lpath_11 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.paging.colorArg]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["value not in enum [.git.paging.colorArg.'|']", (path ? lpath_12 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.paging.colorArg]", (path ? lpath_12 : null)])
                 return false
             }
             continue
@@ -1341,8 +1621,8 @@ function _jm_obj_7(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.paging.useConfig]", (path ? lpath_11 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.paging.useConfig]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["not a bool [.git.paging.useConfig]", (path ? lpath_12 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.paging.useConfig]", (path ? lpath_12 : null)])
                 return false
             }
             continue
@@ -1358,25 +1638,25 @@ function _jm_obj_7(val, path, rep)
                 let sval_1 = pval
                 res = sval_1 != ""
                 if (! res)
-                    rep !== null && rep.push(["constraints failed [.git.paging.pager]", (path ? lpath_11 : null)])
+                    rep !== null && rep.push(["constraints failed [.git.paging.pager]", (path ? lpath_12 : null)])
             }
             else
-                rep !== null && rep.push(["unexpected value for model \"\" [.git.paging.pager.'@']", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.git.paging.pager.'@']", (path ? lpath_12 : null)])
             if (! res)
             {
-                rep !== null && rep.push(["invalid optional prop value [.git.paging.pager]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.paging.pager]", (path ? lpath_12 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.git.paging]", (path ? lpath_11 : null)])
+        rep !== null && rep.push(["unexpected prop [.git.paging]", (path ? lpath_12 : null)])
         return false
     }
     return true
 }
 
 // object .git.commit
-function _jm_obj_8(val, path, rep)
+function _jm_obj_9(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1386,7 +1666,7 @@ function _jm_obj_8(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_12 = path ? path.concat([prop]) : null
+        let lpath_13 = path ? path.concat([prop]) : null
         if (prop == "signOff")
         {
             // handle may signOff property
@@ -1394,20 +1674,20 @@ function _jm_obj_8(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.commit.signOff]", (path ? lpath_12 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.commit.signOff]", (path ? lpath_12 : null)])
+                rep !== null && rep.push(["not a bool [.git.commit.signOff]", (path ? lpath_13 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.commit.signOff]", (path ? lpath_13 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.git.commit]", (path ? lpath_12 : null)])
+        rep !== null && rep.push(["unexpected prop [.git.commit]", (path ? lpath_13 : null)])
         return false
     }
     return true
 }
 
 // object .git.merging
-function _jm_obj_9(val, path, rep)
+function _jm_obj_10(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1417,7 +1697,7 @@ function _jm_obj_9(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_13 = path ? path.concat([prop]) : null
+        let lpath_14 = path ? path.concat([prop]) : null
         if (prop == "manualCommit")
         {
             // handle may manualCommit property
@@ -1425,8 +1705,8 @@ function _jm_obj_9(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.merging.manualCommit]", (path ? lpath_13 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.merging.manualCommit]", (path ? lpath_13 : null)])
+                rep !== null && rep.push(["not a bool [.git.merging.manualCommit]", (path ? lpath_14 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.merging.manualCommit]", (path ? lpath_14 : null)])
                 return false
             }
             continue
@@ -1438,13 +1718,13 @@ function _jm_obj_9(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.git.merging.args]", (path ? lpath_13 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.merging.args]", (path ? lpath_13 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.git.merging.args]", (path ? lpath_14 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.merging.args]", (path ? lpath_14 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.git.merging]", (path ? lpath_13 : null)])
+        rep !== null && rep.push(["unexpected prop [.git.merging]", (path ? lpath_14 : null)])
         return false
     }
     return true
@@ -1453,7 +1733,7 @@ function _jm_obj_9(val, path, rep)
 
 
 // object .git.log
-function _jm_obj_10(val, path, rep)
+function _jm_obj_11(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1463,16 +1743,16 @@ function _jm_obj_10(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_14 = path ? path.concat([prop]) : null
+        let lpath_15 = path ? path.concat([prop]) : null
         if (prop == "order")
         {
             // handle may order property
             // .git.log.order
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_10.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_11.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.git.log.order.'|']", (path ? lpath_14 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.log.order]", (path ? lpath_14 : null)])
+                rep !== null && rep.push(["value not in enum [.git.log.order.'|']", (path ? lpath_15 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.log.order]", (path ? lpath_15 : null)])
                 return false
             }
             continue
@@ -1481,11 +1761,11 @@ function _jm_obj_10(val, path, rep)
         {
             // handle may showGraph property
             // .git.log.showGraph
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_11.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_12.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.git.log.showGraph.'|']", (path ? lpath_14 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.log.showGraph]", (path ? lpath_14 : null)])
+                rep !== null && rep.push(["value not in enum [.git.log.showGraph.'|']", (path ? lpath_15 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.log.showGraph]", (path ? lpath_15 : null)])
                 return false
             }
             continue
@@ -1497,20 +1777,20 @@ function _jm_obj_10(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.log.showWholeGraph]", (path ? lpath_14 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.log.showWholeGraph]", (path ? lpath_14 : null)])
+                rep !== null && rep.push(["not a bool [.git.log.showWholeGraph]", (path ? lpath_15 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.log.showWholeGraph]", (path ? lpath_15 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.git.log]", (path ? lpath_14 : null)])
+        rep !== null && rep.push(["unexpected prop [.git.log]", (path ? lpath_15 : null)])
         return false
     }
     return true
 }
 
 // object .git.commitPrefixes.'/./'
-function _jm_obj_12(val, path, rep)
+function _jm_obj_13(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
@@ -1559,7 +1839,7 @@ function _jm_obj_12(val, path, rep)
 }
 
 // object .git.commitPrefixes
-function _jm_obj_11(val, path, rep)
+function _jm_obj_12(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1569,21 +1849,21 @@ function _jm_obj_11(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_15 = path ? path.concat([prop]) : null
+        let lpath_16 = path ? path.concat([prop]) : null
         if (_jm_re_1(prop, path, rep))
         {
             // handle 1 re props
             // .git.commitPrefixes.'/./'
-            res = _jm_obj_12(pval, (path ? lpath_15 : null), rep)
+            res = _jm_obj_13(pval, (path ? lpath_16 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.git.commitPrefixes.'/./']", (path ? lpath_15 : null)])
+                rep !== null && rep.push(["unexpected element [.git.commitPrefixes.'/./']", (path ? lpath_16 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.git.commitPrefixes]", (path ? lpath_15 : null)])
+            rep !== null && rep.push(["unexpected prop [.git.commitPrefixes]", (path ? lpath_16 : null)])
             return false
         }
     }
@@ -1591,7 +1871,7 @@ function _jm_obj_11(val, path, rep)
 }
 
 // object .git
-function _jm_obj_6(val, path, rep)
+function _jm_obj_7(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1601,16 +1881,16 @@ function _jm_obj_6(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_10 = path ? path.concat([prop]) : null
+        let lpath_11 = path ? path.concat([prop]) : null
         if (prop == "paging")
         {
             // handle may paging property
             // .git.paging
-            res = _jm_obj_7(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_8(pval, (path ? lpath_11 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.git.paging]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.paging]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected element [.git.paging]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.paging]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1619,11 +1899,11 @@ function _jm_obj_6(val, path, rep)
         {
             // handle may commit property
             // .git.commit
-            res = _jm_obj_8(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_9(pval, (path ? lpath_11 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.git.commit]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.commit]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected element [.git.commit]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.commit]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1632,11 +1912,11 @@ function _jm_obj_6(val, path, rep)
         {
             // handle may merging property
             // .git.merging
-            res = _jm_obj_9(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_10(pval, (path ? lpath_11 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.git.merging]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.merging]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected element [.git.merging]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.merging]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1645,11 +1925,11 @@ function _jm_obj_6(val, path, rep)
         {
             // handle may log property
             // .git.log
-            res = _jm_obj_10(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_11(pval, (path ? lpath_11 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.git.log]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.log]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected element [.git.log]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.log]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1661,8 +1941,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.git.skipHookPrefix]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.skipHookPrefix]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.git.skipHookPrefix]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.skipHookPrefix]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1671,11 +1951,11 @@ function _jm_obj_6(val, path, rep)
         {
             // handle may mainBranches property
             // .git.mainBranches
-            res = json_model_9(pval, (path ? lpath_10 : null), rep)
+            res = json_model_9(pval, (path ? lpath_11 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$stringArray\" [.git.mainBranches]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.mainBranches]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$stringArray\" [.git.mainBranches]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.mainBranches]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1687,8 +1967,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.autoFetch]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.autoFetch]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["not a bool [.git.autoFetch]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.autoFetch]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1700,8 +1980,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.autoRefresh]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.autoRefresh]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["not a bool [.git.autoRefresh]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.autoRefresh]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1713,8 +1993,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.fetchAll]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.fetchAll]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["not a bool [.git.fetchAll]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.fetchAll]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1726,8 +2006,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.git.branchLogCmd]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.branchLogCmd]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.git.branchLogCmd]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.branchLogCmd]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1739,8 +2019,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.git.allBranchesLogCmd]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.allBranchesLogCmd]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.git.allBranchesLogCmd]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.allBranchesLogCmd]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1752,8 +2032,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.overrideGpg]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.overrideGpg]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["not a bool [.git.overrideGpg]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.overrideGpg]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1765,8 +2045,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.disableForcePushing]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.disableForcePushing]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["not a bool [.git.disableForcePushing]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.disableForcePushing]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1778,8 +2058,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.git.parseEmoji]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.parseEmoji]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["not a bool [.git.parseEmoji]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.parseEmoji]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1791,8 +2071,8 @@ function _jm_obj_6(val, path, rep)
             res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
             if (! res)
             {
-                rep !== null && rep.push(["not a 0 strict int [.git.diffContextSize]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.diffContextSize]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["not a 0 strict int [.git.diffContextSize]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.diffContextSize]", (path ? lpath_11 : null)])
                 return false
             }
             continue
@@ -1801,16 +2081,16 @@ function _jm_obj_6(val, path, rep)
         {
             // handle may commitPrefixes property
             // .git.commitPrefixes
-            res = _jm_obj_11(pval, (path ? lpath_10 : null), rep)
+            res = _jm_obj_12(pval, (path ? lpath_11 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.git.commitPrefixes]", (path ? lpath_10 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git.commitPrefixes]", (path ? lpath_10 : null)])
+                rep !== null && rep.push(["unexpected element [.git.commitPrefixes]", (path ? lpath_11 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git.commitPrefixes]", (path ? lpath_11 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.git]", (path ? lpath_10 : null)])
+        rep !== null && rep.push(["unexpected prop [.git]", (path ? lpath_11 : null)])
         return false
     }
     return true
@@ -1818,7 +2098,7 @@ function _jm_obj_6(val, path, rep)
 
 
 // object .os
-function _jm_obj_13(val, path, rep)
+function _jm_obj_14(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1828,7 +2108,7 @@ function _jm_obj_13(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_16 = path ? path.concat([prop]) : null
+        let lpath_17 = path ? path.concat([prop]) : null
         if (prop == "copyToClipboardCmd")
         {
             // handle may copyToClipboardCmd property
@@ -1836,8 +2116,8 @@ function _jm_obj_13(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.os.copyToClipboardCmd]", (path ? lpath_16 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os.copyToClipboardCmd]", (path ? lpath_16 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.os.copyToClipboardCmd]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os.copyToClipboardCmd]", (path ? lpath_17 : null)])
                 return false
             }
             continue
@@ -1846,11 +2126,11 @@ function _jm_obj_13(val, path, rep)
         {
             // handle may editPreset property
             // .os.editPreset
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_12.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_13.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.os.editPreset.'|']", (path ? lpath_16 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os.editPreset]", (path ? lpath_16 : null)])
+                rep !== null && rep.push(["value not in enum [.os.editPreset.'|']", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os.editPreset]", (path ? lpath_17 : null)])
                 return false
             }
             continue
@@ -1862,8 +2142,8 @@ function _jm_obj_13(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.os.edit]", (path ? lpath_16 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os.edit]", (path ? lpath_16 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.os.edit]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os.edit]", (path ? lpath_17 : null)])
                 return false
             }
             continue
@@ -1875,8 +2155,8 @@ function _jm_obj_13(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.os.editAtLine]", (path ? lpath_16 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os.editAtLine]", (path ? lpath_16 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.os.editAtLine]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os.editAtLine]", (path ? lpath_17 : null)])
                 return false
             }
             continue
@@ -1888,8 +2168,8 @@ function _jm_obj_13(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.os.editAtLineAndWait]", (path ? lpath_16 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os.editAtLineAndWait]", (path ? lpath_16 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.os.editAtLineAndWait]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os.editAtLineAndWait]", (path ? lpath_17 : null)])
                 return false
             }
             continue
@@ -1901,8 +2181,8 @@ function _jm_obj_13(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.os.open]", (path ? lpath_16 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os.open]", (path ? lpath_16 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.os.open]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os.open]", (path ? lpath_17 : null)])
                 return false
             }
             continue
@@ -1914,20 +2194,20 @@ function _jm_obj_13(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.os.openLink]", (path ? lpath_16 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os.openLink]", (path ? lpath_16 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.os.openLink]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os.openLink]", (path ? lpath_17 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.os]", (path ? lpath_16 : null)])
+        rep !== null && rep.push(["unexpected prop [.os]", (path ? lpath_17 : null)])
         return false
     }
     return true
 }
 
 // object .refresher
-function _jm_obj_14(val, path, rep)
+function _jm_obj_15(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1937,7 +2217,7 @@ function _jm_obj_14(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_17 = path ? path.concat([prop]) : null
+        let lpath_18 = path ? path.concat([prop]) : null
         if (prop == "refreshInterval")
         {
             // handle may refreshInterval property
@@ -1945,8 +2225,8 @@ function _jm_obj_14(val, path, rep)
             res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
             if (! res)
             {
-                rep !== null && rep.push(["not a 0 strict int [.refresher.refreshInterval]", (path ? lpath_17 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.refresher.refreshInterval]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["not a 0 strict int [.refresher.refreshInterval]", (path ? lpath_18 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.refresher.refreshInterval]", (path ? lpath_18 : null)])
                 return false
             }
             continue
@@ -1958,13 +2238,13 @@ function _jm_obj_14(val, path, rep)
             res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
             if (! res)
             {
-                rep !== null && rep.push(["not a 0 strict int [.refresher.fetchInterval]", (path ? lpath_17 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.refresher.fetchInterval]", (path ? lpath_17 : null)])
+                rep !== null && rep.push(["not a 0 strict int [.refresher.fetchInterval]", (path ? lpath_18 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.refresher.fetchInterval]", (path ? lpath_18 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.refresher]", (path ? lpath_17 : null)])
+        rep !== null && rep.push(["unexpected prop [.refresher]", (path ? lpath_18 : null)])
         return false
     }
     return true
@@ -1972,7 +2252,7 @@ function _jm_obj_14(val, path, rep)
 
 
 // object .update
-function _jm_obj_15(val, path, rep)
+function _jm_obj_16(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -1982,16 +2262,16 @@ function _jm_obj_15(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_18 = path ? path.concat([prop]) : null
+        let lpath_19 = path ? path.concat([prop]) : null
         if (prop == "method")
         {
             // handle may method property
             // .update.method
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_13.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_14.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.update.method.'|']", (path ? lpath_18 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.update.method]", (path ? lpath_18 : null)])
+                rep !== null && rep.push(["value not in enum [.update.method.'|']", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.update.method]", (path ? lpath_19 : null)])
                 return false
             }
             continue
@@ -2003,20 +2283,20 @@ function _jm_obj_15(val, path, rep)
             res = typeof pval == 'number' && Number.isInteger(pval) && pval >= 0
             if (! res)
             {
-                rep !== null && rep.push(["not a 0 strict int [.update.days]", (path ? lpath_18 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.update.days]", (path ? lpath_18 : null)])
+                rep !== null && rep.push(["not a 0 strict int [.update.days]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.update.days]", (path ? lpath_19 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.update]", (path ? lpath_18 : null)])
+        rep !== null && rep.push(["unexpected prop [.update]", (path ? lpath_19 : null)])
         return false
     }
     return true
 }
 
 
-// check _jm_obj_17_map_jumpToBlock (.keybinding.universal.jumpToBlock)
+// check _jm_obj_18_map_jumpToBlock (.keybinding.universal.jumpToBlock)
 function _jm_f_28(val, path, rep)
 {
     // .keybinding.universal.jumpToBlock
@@ -2026,7 +2306,7 @@ function _jm_f_28(val, path, rep)
     return res
 }
 
-// check _jm_obj_17_map_optionMenu (.keybinding.universal.optionMenu)
+// check _jm_obj_18_map_optionMenu (.keybinding.universal.optionMenu)
 function _jm_f_29(val, path, rep)
 {
     // .keybinding.universal.optionMenu
@@ -2038,7 +2318,7 @@ function _jm_f_29(val, path, rep)
 
 
 // object .keybinding.universal
-function _jm_obj_17(val, path, rep)
+function _jm_obj_18(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2048,25 +2328,25 @@ function _jm_obj_17(val, path, rep)
     let pfun
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_20 = path ? path.concat([prop]) : null
-        if ((pfun = _jm_obj_17_map.get(prop)))
+        let lpath_21 = path ? path.concat([prop]) : null
+        if ((pfun = _jm_obj_18_map.get(prop)))
         {
             // handle 59 may props
-            if (pfun !== undefined && ! pfun(pval, (path ? lpath_20 : null), rep))
+            if (pfun !== undefined && ! pfun(pval, (path ? lpath_21 : null), rep))
             {
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.universal]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.universal]", (path ? lpath_21 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.universal]", (path ? lpath_20 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.universal]", (path ? lpath_21 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding.status
-function _jm_obj_18(val, path, rep)
+function _jm_obj_19(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2076,16 +2356,16 @@ function _jm_obj_18(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_21 = path ? path.concat([prop]) : null
+        let lpath_22 = path ? path.concat([prop]) : null
         if (prop == "checkForUpdate")
         {
             // handle may checkForUpdate property
             // .keybinding.status.checkForUpdate
-            res = json_model_4(pval, (path ? lpath_21 : null), rep)
+            res = json_model_4(pval, (path ? lpath_22 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", (path ? lpath_21 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.status.checkForUpdate]", (path ? lpath_21 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.status.checkForUpdate]", (path ? lpath_22 : null)])
                 return false
             }
             continue
@@ -2094,23 +2374,23 @@ function _jm_obj_18(val, path, rep)
         {
             // handle may recentRepos property
             // .keybinding.status.recentRepos
-            res = json_model_4(pval, (path ? lpath_21 : null), rep)
+            res = json_model_4(pval, (path ? lpath_22 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", (path ? lpath_21 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.status.recentRepos]", (path ? lpath_21 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.status.recentRepos]", (path ? lpath_22 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.status]", (path ? lpath_21 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.status]", (path ? lpath_22 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding.files
-function _jm_obj_19(val, path, rep)
+function _jm_obj_20(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2120,16 +2400,16 @@ function _jm_obj_19(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_22 = path ? path.concat([prop]) : null
+        let lpath_23 = path ? path.concat([prop]) : null
         if (prop == "commitChanges")
         {
             // handle may commitChanges property
             // .keybinding.files.commitChanges
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.commitChanges]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.commitChanges]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.commitChanges]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.commitChanges]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2138,11 +2418,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may commitChangesWithoutHook property
             // .keybinding.files.commitChangesWithoutHook
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithoutHook]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.commitChangesWithoutHook]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithoutHook]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.commitChangesWithoutHook]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2151,11 +2431,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may amendLastCommit property
             // .keybinding.files.amendLastCommit
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.amendLastCommit]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.amendLastCommit]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.amendLastCommit]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.amendLastCommit]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2164,11 +2444,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may commitChangesWithEditor property
             // .keybinding.files.commitChangesWithEditor
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithEditor]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.commitChangesWithEditor]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.commitChangesWithEditor]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.commitChangesWithEditor]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2177,11 +2457,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may ignoreFile property
             // .keybinding.files.ignoreFile
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.ignoreFile]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.ignoreFile]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.ignoreFile]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.ignoreFile]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2190,11 +2470,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may refreshFiles property
             // .keybinding.files.refreshFiles
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.refreshFiles]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.refreshFiles]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.refreshFiles]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.refreshFiles]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2203,11 +2483,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may stashAllChanges property
             // .keybinding.files.stashAllChanges
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.stashAllChanges]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.stashAllChanges]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.stashAllChanges]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.stashAllChanges]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2216,11 +2496,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may viewStashOptions property
             // .keybinding.files.viewStashOptions
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.viewStashOptions]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.viewStashOptions]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.viewStashOptions]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.viewStashOptions]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2229,11 +2509,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may toggleStagedAll property
             // .keybinding.files.toggleStagedAll
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.toggleStagedAll]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.toggleStagedAll]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.toggleStagedAll]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.toggleStagedAll]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2242,11 +2522,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may viewResetOptions property
             // .keybinding.files.viewResetOptions
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.viewResetOptions]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.viewResetOptions]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.viewResetOptions]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.viewResetOptions]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2255,11 +2535,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may fetch property
             // .keybinding.files.fetch
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.fetch]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.fetch]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.fetch]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.fetch]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2268,11 +2548,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may toggleTreeView property
             // .keybinding.files.toggleTreeView
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.toggleTreeView]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.toggleTreeView]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.toggleTreeView]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.toggleTreeView]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2281,11 +2561,11 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may openMergeTool property
             // .keybinding.files.openMergeTool
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.openMergeTool]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.openMergeTool]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.openMergeTool]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.openMergeTool]", (path ? lpath_23 : null)])
                 return false
             }
             continue
@@ -2294,23 +2574,23 @@ function _jm_obj_19(val, path, rep)
         {
             // handle may openStatusFilter property
             // .keybinding.files.openStatusFilter
-            res = json_model_4(pval, (path ? lpath_22 : null), rep)
+            res = json_model_4(pval, (path ? lpath_23 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.openStatusFilter]", (path ? lpath_22 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.openStatusFilter]", (path ? lpath_22 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.files.openStatusFilter]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files.openStatusFilter]", (path ? lpath_23 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.files]", (path ? lpath_22 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.files]", (path ? lpath_23 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding.branches
-function _jm_obj_20(val, path, rep)
+function _jm_obj_21(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2320,16 +2600,16 @@ function _jm_obj_20(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_23 = path ? path.concat([prop]) : null
+        let lpath_24 = path ? path.concat([prop]) : null
         if (prop == "createPullRequest")
         {
             // handle may createPullRequest property
             // .keybinding.branches.createPullRequest
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.createPullRequest]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.createPullRequest]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.createPullRequest]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.createPullRequest]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2338,11 +2618,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may viewPullRequestOptions property
             // .keybinding.branches.viewPullRequestOptions
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.viewPullRequestOptions]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.viewPullRequestOptions]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.viewPullRequestOptions]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.viewPullRequestOptions]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2351,11 +2631,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may checkoutBranchByName property
             // .keybinding.branches.checkoutBranchByName
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.checkoutBranchByName]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.checkoutBranchByName]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.checkoutBranchByName]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.checkoutBranchByName]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2364,11 +2644,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may forceCheckoutBranch property
             // .keybinding.branches.forceCheckoutBranch
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.forceCheckoutBranch]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.forceCheckoutBranch]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.forceCheckoutBranch]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.forceCheckoutBranch]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2377,11 +2657,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may rebaseBranch property
             // .keybinding.branches.rebaseBranch
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.rebaseBranch]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.rebaseBranch]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.rebaseBranch]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.rebaseBranch]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2390,11 +2670,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may renameBranch property
             // .keybinding.branches.renameBranch
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.renameBranch]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.renameBranch]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.renameBranch]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.renameBranch]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2403,11 +2683,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may mergeIntoCurrentBranch property
             // .keybinding.branches.mergeIntoCurrentBranch
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.mergeIntoCurrentBranch]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.mergeIntoCurrentBranch]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.mergeIntoCurrentBranch]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.mergeIntoCurrentBranch]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2416,11 +2696,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may viewGitFlowOptions property
             // .keybinding.branches.viewGitFlowOptions
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.viewGitFlowOptions]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.viewGitFlowOptions]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.viewGitFlowOptions]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.viewGitFlowOptions]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2429,11 +2709,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may fastForward property
             // .keybinding.branches.fastForward
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.fastForward]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.fastForward]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.fastForward]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.fastForward]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2442,11 +2722,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may createTag property
             // .keybinding.branches.createTag
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.createTag]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.createTag]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.createTag]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.createTag]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2455,11 +2735,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may pushTag property
             // .keybinding.branches.pushTag
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.pushTag]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.pushTag]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.pushTag]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.pushTag]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2468,11 +2748,11 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may setUpstream property
             // .keybinding.branches.setUpstream
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.setUpstream]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.setUpstream]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.setUpstream]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.setUpstream]", (path ? lpath_24 : null)])
                 return false
             }
             continue
@@ -2481,16 +2761,16 @@ function _jm_obj_20(val, path, rep)
         {
             // handle may fetchRemote property
             // .keybinding.branches.fetchRemote
-            res = json_model_4(pval, (path ? lpath_23 : null), rep)
+            res = json_model_4(pval, (path ? lpath_24 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.fetchRemote]", (path ? lpath_23 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.fetchRemote]", (path ? lpath_23 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.branches.fetchRemote]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches.fetchRemote]", (path ? lpath_24 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.branches]", (path ? lpath_23 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.branches]", (path ? lpath_24 : null)])
         return false
     }
     return true
@@ -2498,7 +2778,7 @@ function _jm_obj_20(val, path, rep)
 
 
 // object .keybinding.commits
-function _jm_obj_21(val, path, rep)
+function _jm_obj_22(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2508,25 +2788,25 @@ function _jm_obj_21(val, path, rep)
     let pfun
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_24 = path ? path.concat([prop]) : null
-        if ((pfun = _jm_obj_21_map.get(prop)))
+        let lpath_25 = path ? path.concat([prop]) : null
+        if ((pfun = _jm_obj_22_map.get(prop)))
         {
             // handle 21 may props
-            if (pfun !== undefined && ! pfun(pval, (path ? lpath_24 : null), rep))
+            if (pfun !== undefined && ! pfun(pval, (path ? lpath_25 : null), rep))
             {
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.commits]", (path ? lpath_24 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.commits]", (path ? lpath_25 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.commits]", (path ? lpath_24 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.commits]", (path ? lpath_25 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding.stash
-function _jm_obj_22(val, path, rep)
+function _jm_obj_23(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2536,16 +2816,16 @@ function _jm_obj_22(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_25 = path ? path.concat([prop]) : null
+        let lpath_26 = path ? path.concat([prop]) : null
         if (prop == "popStash")
         {
             // handle may popStash property
             // .keybinding.stash.popStash
-            res = json_model_4(pval, (path ? lpath_25 : null), rep)
+            res = json_model_4(pval, (path ? lpath_26 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", (path ? lpath_25 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.stash.popStash]", (path ? lpath_25 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", (path ? lpath_26 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.stash.popStash]", (path ? lpath_26 : null)])
                 return false
             }
             continue
@@ -2554,23 +2834,23 @@ function _jm_obj_22(val, path, rep)
         {
             // handle may renameStash property
             // .keybinding.stash.renameStash
-            res = json_model_4(pval, (path ? lpath_25 : null), rep)
+            res = json_model_4(pval, (path ? lpath_26 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", (path ? lpath_25 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.stash.renameStash]", (path ? lpath_25 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", (path ? lpath_26 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.stash.renameStash]", (path ? lpath_26 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.stash]", (path ? lpath_25 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.stash]", (path ? lpath_26 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding.commitFiles
-function _jm_obj_23(val, path, rep)
+function _jm_obj_24(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2580,28 +2860,28 @@ function _jm_obj_23(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_26 = path ? path.concat([prop]) : null
+        let lpath_27 = path ? path.concat([prop]) : null
         if (prop == "checkoutCommitFile")
         {
             // handle may checkoutCommitFile property
             // .keybinding.commitFiles.checkoutCommitFile
-            res = json_model_4(pval, (path ? lpath_26 : null), rep)
+            res = json_model_4(pval, (path ? lpath_27 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", (path ? lpath_26 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", (path ? lpath_26 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", (path ? lpath_27 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", (path ? lpath_27 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.commitFiles]", (path ? lpath_26 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.commitFiles]", (path ? lpath_27 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding.main
-function _jm_obj_24(val, path, rep)
+function _jm_obj_25(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2611,16 +2891,16 @@ function _jm_obj_24(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_27 = path ? path.concat([prop]) : null
+        let lpath_28 = path ? path.concat([prop]) : null
         if (prop == "toggleDragSelect")
         {
             // handle may toggleDragSelect property
             // .keybinding.main.toggleDragSelect
-            res = json_model_4(pval, (path ? lpath_27 : null), rep)
+            res = json_model_4(pval, (path ? lpath_28 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.toggleDragSelect]", (path ? lpath_27 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", (path ? lpath_28 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.toggleDragSelect]", (path ? lpath_28 : null)])
                 return false
             }
             continue
@@ -2629,11 +2909,11 @@ function _jm_obj_24(val, path, rep)
         {
             // handle may toggleDragSelect-alt property
             // .keybinding.main.'toggleDragSelect-alt'
-            res = json_model_4(pval, (path ? lpath_27 : null), rep)
+            res = json_model_4(pval, (path ? lpath_28 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", (path ? lpath_27 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", (path ? lpath_28 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", (path ? lpath_28 : null)])
                 return false
             }
             continue
@@ -2642,11 +2922,11 @@ function _jm_obj_24(val, path, rep)
         {
             // handle may toggleSelectHunk property
             // .keybinding.main.toggleSelectHunk
-            res = json_model_4(pval, (path ? lpath_27 : null), rep)
+            res = json_model_4(pval, (path ? lpath_28 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.toggleSelectHunk]", (path ? lpath_27 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", (path ? lpath_28 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.toggleSelectHunk]", (path ? lpath_28 : null)])
                 return false
             }
             continue
@@ -2655,23 +2935,23 @@ function _jm_obj_24(val, path, rep)
         {
             // handle may pickBothHunks property
             // .keybinding.main.pickBothHunks
-            res = json_model_4(pval, (path ? lpath_27 : null), rep)
+            res = json_model_4(pval, (path ? lpath_28 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.pickBothHunks]", (path ? lpath_27 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", (path ? lpath_28 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.main.pickBothHunks]", (path ? lpath_28 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.main]", (path ? lpath_27 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.main]", (path ? lpath_28 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding.submodules
-function _jm_obj_25(val, path, rep)
+function _jm_obj_26(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2681,16 +2961,16 @@ function _jm_obj_25(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_28 = path ? path.concat([prop]) : null
+        let lpath_29 = path ? path.concat([prop]) : null
         if (prop == "init")
         {
             // handle may init property
             // .keybinding.submodules.init
-            res = json_model_4(pval, (path ? lpath_28 : null), rep)
+            res = json_model_4(pval, (path ? lpath_29 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", (path ? lpath_28 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules.init]", (path ? lpath_28 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", (path ? lpath_29 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules.init]", (path ? lpath_29 : null)])
                 return false
             }
             continue
@@ -2699,11 +2979,11 @@ function _jm_obj_25(val, path, rep)
         {
             // handle may update property
             // .keybinding.submodules.update
-            res = json_model_4(pval, (path ? lpath_28 : null), rep)
+            res = json_model_4(pval, (path ? lpath_29 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", (path ? lpath_28 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules.update]", (path ? lpath_28 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", (path ? lpath_29 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules.update]", (path ? lpath_29 : null)])
                 return false
             }
             continue
@@ -2712,23 +2992,23 @@ function _jm_obj_25(val, path, rep)
         {
             // handle may bulkMenu property
             // .keybinding.submodules.bulkMenu
-            res = json_model_4(pval, (path ? lpath_28 : null), rep)
+            res = json_model_4(pval, (path ? lpath_29 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", (path ? lpath_28 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules.bulkMenu]", (path ? lpath_28 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", (path ? lpath_29 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules.bulkMenu]", (path ? lpath_29 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding.submodules]", (path ? lpath_28 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding.submodules]", (path ? lpath_29 : null)])
         return false
     }
     return true
 }
 
 // object .keybinding
-function _jm_obj_16(val, path, rep)
+function _jm_obj_17(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2738,16 +3018,16 @@ function _jm_obj_16(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_19 = path ? path.concat([prop]) : null
+        let lpath_20 = path ? path.concat([prop]) : null
         if (prop == "universal")
         {
             // handle may universal property
             // .keybinding.universal
-            res = _jm_obj_17(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_18(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.universal]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.universal]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.universal]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.universal]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2756,11 +3036,11 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may status property
             // .keybinding.status
-            res = _jm_obj_18(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_19(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.status]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.status]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.status]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.status]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2769,11 +3049,11 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may files property
             // .keybinding.files
-            res = _jm_obj_19(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_20(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.files]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.files]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.files]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.files]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2782,11 +3062,11 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may branches property
             // .keybinding.branches
-            res = _jm_obj_20(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_21(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.branches]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.branches]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.branches]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2795,11 +3075,11 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may commits property
             // .keybinding.commits
-            res = _jm_obj_21(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_22(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.commits]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.commits]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.commits]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.commits]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2808,11 +3088,11 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may stash property
             // .keybinding.stash
-            res = _jm_obj_22(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_23(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.stash]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.stash]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.stash]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.stash]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2821,11 +3101,11 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may commitFiles property
             // .keybinding.commitFiles
-            res = _jm_obj_23(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_24(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.commitFiles]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.commitFiles]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.commitFiles]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.commitFiles]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2834,11 +3114,11 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may main property
             // .keybinding.main
-            res = _jm_obj_24(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_25(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.main]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.main]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.main]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.main]", (path ? lpath_20 : null)])
                 return false
             }
             continue
@@ -2847,16 +3127,16 @@ function _jm_obj_16(val, path, rep)
         {
             // handle may submodules property
             // .keybinding.submodules
-            res = _jm_obj_25(pval, (path ? lpath_19 : null), rep)
+            res = _jm_obj_26(pval, (path ? lpath_20 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding.submodules]", (path ? lpath_19 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules]", (path ? lpath_19 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding.submodules]", (path ? lpath_20 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding.submodules]", (path ? lpath_20 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.keybinding]", (path ? lpath_19 : null)])
+        rep !== null && rep.push(["unexpected prop [.keybinding]", (path ? lpath_20 : null)])
         return false
     }
     return true
@@ -2865,7 +3145,7 @@ function _jm_obj_16(val, path, rep)
 const _jm_re_2 = (s) => _jm_re_2_re.exec(s) !== null
 
 // object .services
-function _jm_obj_26(val, path, rep)
+function _jm_obj_27(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2875,22 +3155,22 @@ function _jm_obj_26(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_29 = path ? path.concat([prop]) : null
+        let lpath_30 = path ? path.concat([prop]) : null
         if (_jm_re_1(prop, path, rep))
         {
             // handle 1 re props
             // .services.'/./'
             // "/^[^:]+:[^:]+$/"
-            res = typeof pval == 'string' && _jm_re_2(pval, (path ? lpath_29 : null), rep)
+            res = typeof pval == 'string' && _jm_re_2(pval, (path ? lpath_30 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", (path ? lpath_29 : null)])
+                rep !== null && rep.push(["unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", (path ? lpath_30 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.services]", (path ? lpath_29 : null)])
+            rep !== null && rep.push(["unexpected prop [.services]", (path ? lpath_30 : null)])
             return false
         }
     }
@@ -2899,7 +3179,7 @@ function _jm_obj_26(val, path, rep)
 
 
 // object .customCommands.'@'.0.after
-function _jm_obj_28(val, path, rep)
+function _jm_obj_29(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2909,7 +3189,7 @@ function _jm_obj_28(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_31 = path ? path.concat([prop]) : null
+        let lpath_32 = path ? path.concat([prop]) : null
         if (prop == "checkForConflicts")
         {
             // handle may checkForConflicts property
@@ -2917,20 +3197,20 @@ function _jm_obj_28(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.after.checkForConflicts]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.after.checkForConflicts]", (path ? lpath_32 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", (path ? lpath_32 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.customCommands.'@'.0.after]", (path ? lpath_31 : null)])
+        rep !== null && rep.push(["unexpected prop [.customCommands.'@'.0.after]", (path ? lpath_32 : null)])
         return false
     }
     return true
 }
 
 // object .customCommands.'@'.0
-function _jm_obj_27(val, path, rep)
+function _jm_obj_28(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2941,17 +3221,17 @@ function _jm_obj_27(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_30 = path ? path.concat([prop]) : null
+        let lpath_31 = path ? path.concat([prop]) : null
         if (prop == "key")
         {
             // handle must key property
             must_count += 1
             // .customCommands.'@'.0.key
-            res = json_model_4(pval, (path ? lpath_30 : null), rep)
+            res = json_model_4(pval, (path ? lpath_31 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.customCommands.'@'.0.key]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.customCommands.'@'.0.key]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -2964,8 +3244,8 @@ function _jm_obj_27(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.customCommands.'@'.0.command]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.customCommands.'@'.0.command]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.customCommands.'@'.0.command]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.customCommands.'@'.0.command]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -2975,11 +3255,11 @@ function _jm_obj_27(val, path, rep)
             // handle must context property
             must_count += 1
             // .customCommands.'@'.0.context
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_15.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_16.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.customCommands.'@'.0.context.'|']", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.customCommands.'@'.0.context]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["value not in enum [.customCommands.'@'.0.context.'|']", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.customCommands.'@'.0.context]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -2991,8 +3271,8 @@ function _jm_obj_27(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.subprocess]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.subprocess]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.subprocess]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.subprocess]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -3004,23 +3284,23 @@ function _jm_obj_27(val, path, rep)
             res = Array.isArray(pval)
             if (res)
             {
-                for (let arr_4_idx = 0; arr_4_idx < pval.length; arr_4_idx++)
+                for (let arr_5_idx = 0; arr_5_idx < pval.length; arr_5_idx++)
                 {
-                    let arr_4_item = pval[arr_4_idx]
-                    let arr_4_lpath = (path ? lpath_30 : null) ? (path ? lpath_30 : null).concat([arr_4_idx]) : null
+                    let arr_5_item = pval[arr_5_idx]
+                    let arr_5_lpath = (path ? lpath_31 : null) ? (path ? lpath_31 : null).concat([arr_5_idx]) : null
                     // .customCommands.'@'.0.prompts.0
-                    res = json_model_10(arr_4_item, ((path ? lpath_30 : null) ? arr_4_lpath : null), rep)
+                    res = json_model_10(arr_5_item, ((path ? lpath_31 : null) ? arr_5_lpath : null), rep)
                     if (! res)
                     {
-                        rep !== null && rep.push(["unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", ((path ? lpath_30 : null) ? arr_4_lpath : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", ((path ? lpath_31 : null) ? arr_5_lpath : null)])
                         break
                     }
                 }
             }
             if (! res)
             {
-                rep !== null && rep.push(["not array or unexpected array [.customCommands.'@'.0.prompts]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.prompts]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["not array or unexpected array [.customCommands.'@'.0.prompts]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.prompts]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -3032,8 +3312,8 @@ function _jm_obj_27(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.loadingText]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.loadingText]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -3045,8 +3325,8 @@ function _jm_obj_27(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.customCommands.'@'.0.description]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.description]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.customCommands.'@'.0.description]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.description]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -3058,8 +3338,8 @@ function _jm_obj_27(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.stream]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.stream]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.stream]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.stream]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -3071,8 +3351,8 @@ function _jm_obj_27(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.showOutput]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.showOutput]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["not a bool [.customCommands.'@'.0.showOutput]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.showOutput]", (path ? lpath_31 : null)])
                 return false
             }
             continue
@@ -3081,16 +3361,16 @@ function _jm_obj_27(val, path, rep)
         {
             // handle may after property
             // .customCommands.'@'.0.after
-            res = _jm_obj_28(pval, (path ? lpath_30 : null), rep)
+            res = _jm_obj_29(pval, (path ? lpath_31 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.customCommands.'@'.0.after]", (path ? lpath_30 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.after]", (path ? lpath_30 : null)])
+                rep !== null && rep.push(["unexpected element [.customCommands.'@'.0.after]", (path ? lpath_31 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands.'@'.0.after]", (path ? lpath_31 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.customCommands.'@'.0]", (path ? lpath_30 : null)])
+        rep !== null && rep.push(["unexpected prop [.customCommands.'@'.0]", (path ? lpath_31 : null)])
         return false
     }
     if (must_count != 3)
@@ -3122,16 +3402,16 @@ function json_model_1(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_4 = path ? path.concat([prop]) : null
+        let lpath_5 = path ? path.concat([prop]) : null
         if (prop == "gui")
         {
             // handle may gui property
             // .gui
-            res = _jm_obj_5(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_6(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.gui]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.gui]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["unexpected element [.gui]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.gui]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3140,11 +3420,11 @@ function json_model_1(val, path, rep)
         {
             // handle may git property
             // .git
-            res = _jm_obj_6(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_7(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.git]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.git]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["unexpected element [.git]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.git]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3153,11 +3433,11 @@ function json_model_1(val, path, rep)
         {
             // handle may os property
             // .os
-            res = _jm_obj_13(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_14(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.os]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.os]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["unexpected element [.os]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.os]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3166,11 +3446,11 @@ function json_model_1(val, path, rep)
         {
             // handle may refresher property
             // .refresher
-            res = _jm_obj_14(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_15(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.refresher]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.refresher]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["unexpected element [.refresher]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.refresher]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3179,11 +3459,11 @@ function json_model_1(val, path, rep)
         {
             // handle may update property
             // .update
-            res = _jm_obj_15(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_16(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.update]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.update]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["unexpected element [.update]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.update]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3195,8 +3475,8 @@ function json_model_1(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.confirmOnQuit]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.confirmOnQuit]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["not a bool [.confirmOnQuit]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.confirmOnQuit]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3208,8 +3488,8 @@ function json_model_1(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.quitOnTopLevelReturn]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.quitOnTopLevelReturn]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["not a bool [.quitOnTopLevelReturn]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.quitOnTopLevelReturn]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3221,8 +3501,8 @@ function json_model_1(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.disableStartupPopups]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.disableStartupPopups]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["not a bool [.disableStartupPopups]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.disableStartupPopups]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3231,11 +3511,11 @@ function json_model_1(val, path, rep)
         {
             // handle may notARepository property
             // .notARepository
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_14.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_15.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.notARepository.'|']", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.notARepository]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["value not in enum [.notARepository.'|']", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.notARepository]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3247,8 +3527,8 @@ function json_model_1(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.promptToReturnFromSubprocess]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.promptToReturnFromSubprocess]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["not a bool [.promptToReturnFromSubprocess]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.promptToReturnFromSubprocess]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3257,11 +3537,11 @@ function json_model_1(val, path, rep)
         {
             // handle may keybinding property
             // .keybinding
-            res = _jm_obj_16(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_17(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.keybinding]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.keybinding]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["unexpected element [.keybinding]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.keybinding]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3270,11 +3550,11 @@ function json_model_1(val, path, rep)
         {
             // handle may services property
             // .services
-            res = _jm_obj_26(pval, (path ? lpath_4 : null), rep)
+            res = _jm_obj_27(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.services]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.services]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["unexpected element [.services]", (path ? lpath_5 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.services]", (path ? lpath_5 : null)])
                 return false
             }
             continue
@@ -3287,35 +3567,35 @@ function json_model_1(val, path, rep)
             res = Array.isArray(pval)
             if (res)
             {
-                for (let arr_3_idx = 0; arr_3_idx < pval.length; arr_3_idx++)
+                for (let arr_4_idx = 0; arr_4_idx < pval.length; arr_4_idx++)
                 {
-                    let arr_3_item = pval[arr_3_idx]
-                    let arr_3_lpath = (path ? lpath_4 : null) ? (path ? lpath_4 : null).concat([arr_3_idx]) : null
+                    let arr_4_item = pval[arr_4_idx]
+                    let arr_4_lpath = (path ? lpath_5 : null) ? (path ? lpath_5 : null).concat([arr_4_idx]) : null
                     // .customCommands.'@'.0
-                    res = _jm_obj_27(arr_3_item, ((path ? lpath_4 : null) ? arr_3_lpath : null), rep)
+                    res = _jm_obj_28(arr_4_item, ((path ? lpath_5 : null) ? arr_4_lpath : null), rep)
                     if (! res)
                     {
-                        rep !== null && rep.push(["unexpected element [.customCommands.'@'.0]", ((path ? lpath_4 : null) ? arr_3_lpath : null)])
+                        rep !== null && rep.push(["unexpected element [.customCommands.'@'.0]", ((path ? lpath_5 : null) ? arr_4_lpath : null)])
                         break
                     }
                 }
             }
             if (res)
             {
-                res = runtime.jm_array_is_unique(pval, (path ? lpath_4 : null), rep)
+                res = runtime.jm_array_is_unique(pval, (path ? lpath_5 : null), rep)
                 if (! res)
-                    rep !== null && rep.push(["constraints failed [.customCommands]", (path ? lpath_4 : null)])
+                    rep !== null && rep.push(["constraints failed [.customCommands]", (path ? lpath_5 : null)])
             }
             else
-                rep !== null && rep.push(["not array or unexpected array [.customCommands.'@']", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["not array or unexpected array [.customCommands.'@']", (path ? lpath_5 : null)])
             if (! res)
             {
-                rep !== null && rep.push(["invalid optional prop value [.customCommands]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.customCommands]", (path ? lpath_5 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.]", (path ? lpath_4 : null)])
+        rep !== null && rep.push(["unexpected prop [.]", (path ? lpath_5 : null)])
         return false
     }
     return true
@@ -3359,178 +3639,185 @@ export function check_model_init()
         _jm_map_0.set("confirm", _jm_obj_1)
         _jm_map_0.set("menu", _jm_obj_2)
         _jm_map_0.set("menuFromCommand", _jm_obj_4)
-        _jm_cst_3.add("single")
-        _jm_cst_3.add("double")
-        _jm_cst_3.add("rounded")
-        _jm_cst_3.add("hidden")
-        _jm_cst_4.add("auto")
-        _jm_cst_4.add("en")
-        _jm_cst_4.add("zh-CN")
-        _jm_cst_4.add("zh-TW")
-        _jm_cst_4.add("pl")
-        _jm_cst_4.add("nl")
-        _jm_cst_4.add("ja")
-        _jm_cst_4.add("ko")
-        _jm_cst_4.add("ru")
-        _jm_cst_5.add("horizontal")
-        _jm_cst_5.add("flexible")
-        _jm_cst_5.add("vertical")
-        _jm_cst_6.add("2")
-        _jm_cst_6.add("3")
-        _jm_cst_6.add("")
-        _jm_cst_7.add("auto")
-        _jm_cst_7.add("always")
-        _jm_cst_8.add("normal")
-        _jm_cst_8.add("half")
-        _jm_cst_8.add("full")
-        _jm_obj_5_map.set("animateExplosion", _jm_f_0)
-        _jm_obj_5_map.set("authorColors", _jm_f_1)
-        _jm_obj_5_map.set("border", _jm_f_2)
-        _jm_obj_5_map.set("branchColors", _jm_f_3)
-        _jm_obj_5_map.set("commandLogSize", _jm_f_4)
-        _jm_obj_5_map.set("commitLength", _jm_f_5)
-        _jm_obj_5_map.set("expandFocusedSidePanel", _jm_f_6)
-        _jm_obj_5_map.set("language", _jm_f_7)
-        _jm_obj_5_map.set("mainPanelSplitMode", _jm_f_8)
-        _jm_obj_5_map.set("mouseEvents", _jm_f_9)
-        _jm_obj_5_map.set("nerdFontsVersion", _jm_f_10)
-        _jm_obj_5_map.set("scrollHeight", _jm_f_11)
-        _jm_obj_5_map.set("scrollPastBottom", _jm_f_12)
-        _jm_obj_5_map.set("shortTimeFormat", _jm_f_13)
-        _jm_obj_5_map.set("showBottomLine", _jm_f_14)
-        _jm_obj_5_map.set("showBranchCommitHash", _jm_f_15)
-        _jm_obj_5_map.set("showCommandLog", _jm_f_16)
-        _jm_obj_5_map.set("showFileTree", _jm_f_17)
-        _jm_obj_5_map.set("showListFooter", _jm_f_18)
-        _jm_obj_5_map.set("showRandomTip", _jm_f_19)
-        _jm_obj_5_map.set("sidePanelWidth", _jm_f_20)
-        _jm_obj_5_map.set("skipDiscardChangeWarning", _jm_f_21)
-        _jm_obj_5_map.set("skipRewordInEditorWarning", _jm_f_22)
-        _jm_obj_5_map.set("skipStashWarning", _jm_f_23)
-        _jm_obj_5_map.set("splitDiff", _jm_f_24)
-        _jm_obj_5_map.set("theme", _jm_f_25)
-        _jm_obj_5_map.set("timeFormat", _jm_f_26)
-        _jm_obj_5_map.set("windowSize", _jm_f_27)
-        _jm_cst_9.add("always")
-        _jm_cst_9.add("never")
-        _jm_cst_10.add("date-order")
-        _jm_cst_10.add("author-date-order")
-        _jm_cst_10.add("topo-order")
-        _jm_cst_10.add("default")
-        _jm_cst_11.add("always")
-        _jm_cst_11.add("never")
-        _jm_cst_11.add("when-maximised")
-        _jm_cst_12.add("vim")
-        _jm_cst_12.add("nvim")
-        _jm_cst_12.add("emacs")
-        _jm_cst_12.add("nano")
-        _jm_cst_12.add("vscode")
-        _jm_cst_12.add("sublime")
-        _jm_cst_12.add("bbedit")
-        _jm_cst_12.add("kakoune")
-        _jm_cst_12.add("helix")
-        _jm_cst_12.add("xcode")
-        _jm_cst_12.add("")
-        _jm_cst_13.add("prompt")
-        _jm_cst_13.add("background")
-        _jm_cst_13.add("never")
+        _jm_cst_3.add("authors")
+        _jm_cst_3.add("branches")
+        _jm_cst_3.add("files")
+        _jm_cst_3.add("refs")
+        _jm_cst_3.add("remotes")
+        _jm_cst_3.add("remoteBranches")
+        _jm_cst_3.add("tags")
+        _jm_cst_4.add("single")
+        _jm_cst_4.add("double")
+        _jm_cst_4.add("rounded")
+        _jm_cst_4.add("hidden")
+        _jm_cst_5.add("auto")
+        _jm_cst_5.add("en")
+        _jm_cst_5.add("zh-CN")
+        _jm_cst_5.add("zh-TW")
+        _jm_cst_5.add("pl")
+        _jm_cst_5.add("nl")
+        _jm_cst_5.add("ja")
+        _jm_cst_5.add("ko")
+        _jm_cst_5.add("ru")
+        _jm_cst_6.add("horizontal")
+        _jm_cst_6.add("flexible")
+        _jm_cst_6.add("vertical")
+        _jm_cst_7.add("2")
+        _jm_cst_7.add("3")
+        _jm_cst_7.add("")
+        _jm_cst_8.add("auto")
+        _jm_cst_8.add("always")
+        _jm_cst_9.add("normal")
+        _jm_cst_9.add("half")
+        _jm_cst_9.add("full")
+        _jm_obj_6_map.set("animateExplosion", _jm_f_0)
+        _jm_obj_6_map.set("authorColors", _jm_f_1)
+        _jm_obj_6_map.set("border", _jm_f_2)
+        _jm_obj_6_map.set("branchColors", _jm_f_3)
+        _jm_obj_6_map.set("commandLogSize", _jm_f_4)
+        _jm_obj_6_map.set("commitLength", _jm_f_5)
+        _jm_obj_6_map.set("expandFocusedSidePanel", _jm_f_6)
+        _jm_obj_6_map.set("language", _jm_f_7)
+        _jm_obj_6_map.set("mainPanelSplitMode", _jm_f_8)
+        _jm_obj_6_map.set("mouseEvents", _jm_f_9)
+        _jm_obj_6_map.set("nerdFontsVersion", _jm_f_10)
+        _jm_obj_6_map.set("scrollHeight", _jm_f_11)
+        _jm_obj_6_map.set("scrollPastBottom", _jm_f_12)
+        _jm_obj_6_map.set("shortTimeFormat", _jm_f_13)
+        _jm_obj_6_map.set("showBottomLine", _jm_f_14)
+        _jm_obj_6_map.set("showBranchCommitHash", _jm_f_15)
+        _jm_obj_6_map.set("showCommandLog", _jm_f_16)
+        _jm_obj_6_map.set("showFileTree", _jm_f_17)
+        _jm_obj_6_map.set("showListFooter", _jm_f_18)
+        _jm_obj_6_map.set("showRandomTip", _jm_f_19)
+        _jm_obj_6_map.set("sidePanelWidth", _jm_f_20)
+        _jm_obj_6_map.set("skipDiscardChangeWarning", _jm_f_21)
+        _jm_obj_6_map.set("skipRewordInEditorWarning", _jm_f_22)
+        _jm_obj_6_map.set("skipStashWarning", _jm_f_23)
+        _jm_obj_6_map.set("splitDiff", _jm_f_24)
+        _jm_obj_6_map.set("theme", _jm_f_25)
+        _jm_obj_6_map.set("timeFormat", _jm_f_26)
+        _jm_obj_6_map.set("windowSize", _jm_f_27)
+        _jm_cst_10.add("always")
+        _jm_cst_10.add("never")
+        _jm_cst_11.add("date-order")
+        _jm_cst_11.add("author-date-order")
+        _jm_cst_11.add("topo-order")
+        _jm_cst_11.add("default")
+        _jm_cst_12.add("always")
+        _jm_cst_12.add("never")
+        _jm_cst_12.add("when-maximised")
+        _jm_cst_13.add("vim")
+        _jm_cst_13.add("nvim")
+        _jm_cst_13.add("emacs")
+        _jm_cst_13.add("nano")
+        _jm_cst_13.add("vscode")
+        _jm_cst_13.add("sublime")
+        _jm_cst_13.add("bbedit")
+        _jm_cst_13.add("kakoune")
+        _jm_cst_13.add("helix")
+        _jm_cst_13.add("xcode")
+        _jm_cst_13.add("")
         _jm_cst_14.add("prompt")
-        _jm_cst_14.add("create")
-        _jm_cst_14.add("skip")
-        _jm_cst_14.add("quit")
-        _jm_obj_17_map.set("confirm", json_model_4)
-        _jm_obj_17_map.set("copyToClipboard", json_model_4)
-        _jm_obj_17_map.set("createPatchOptionsMenu", json_model_4)
-        _jm_obj_17_map.set("createRebaseOptionsMenu", json_model_4)
-        _jm_obj_17_map.set("decreaseContextInDiffView", json_model_4)
-        _jm_obj_17_map.set("diffingMenu", json_model_4)
-        _jm_obj_17_map.set("diffingMenu-alt", json_model_4)
-        _jm_obj_17_map.set("edit", json_model_4)
-        _jm_obj_17_map.set("executeCustomCommand", json_model_4)
-        _jm_obj_17_map.set("extrasMenu", json_model_4)
-        _jm_obj_17_map.set("filteringMenu", json_model_4)
-        _jm_obj_17_map.set("goInto", json_model_4)
-        _jm_obj_17_map.set("gotoBottom", json_model_4)
-        _jm_obj_17_map.set("gotoTop", json_model_4)
-        _jm_obj_17_map.set("increaseContextInDiffView", json_model_4)
-        _jm_obj_17_map.set("jumpToBlock", _jm_f_28)
-        _jm_obj_17_map.set("new", json_model_4)
-        _jm_obj_17_map.set("nextBlock", json_model_4)
-        _jm_obj_17_map.set("nextBlock-alt", json_model_4)
-        _jm_obj_17_map.set("nextItem", json_model_4)
-        _jm_obj_17_map.set("nextItem-alt", json_model_4)
-        _jm_obj_17_map.set("nextMatch", json_model_4)
-        _jm_obj_17_map.set("nextPage", json_model_4)
-        _jm_obj_17_map.set("nextScreenMode", json_model_4)
-        _jm_obj_17_map.set("nextTab", json_model_4)
-        _jm_obj_17_map.set("openFile", json_model_4)
-        _jm_obj_17_map.set("openRecentRepos", json_model_4)
-        _jm_obj_17_map.set("optionMenu", _jm_f_29)
-        _jm_obj_17_map.set("optionMenu-alt1", json_model_4)
-        _jm_obj_17_map.set("prevBlock", json_model_4)
-        _jm_obj_17_map.set("prevBlock-alt", json_model_4)
-        _jm_obj_17_map.set("prevItem", json_model_4)
-        _jm_obj_17_map.set("prevItem-alt", json_model_4)
-        _jm_obj_17_map.set("prevMatch", json_model_4)
-        _jm_obj_17_map.set("prevPage", json_model_4)
-        _jm_obj_17_map.set("prevScreenMode", json_model_4)
-        _jm_obj_17_map.set("prevTab", json_model_4)
-        _jm_obj_17_map.set("pullFiles", json_model_4)
-        _jm_obj_17_map.set("pushFiles", json_model_4)
-        _jm_obj_17_map.set("quit", json_model_4)
-        _jm_obj_17_map.set("quit-alt1", json_model_4)
-        _jm_obj_17_map.set("quitWithoutChangingDirectory", json_model_4)
-        _jm_obj_17_map.set("redo", json_model_4)
-        _jm_obj_17_map.set("refresh", json_model_4)
-        _jm_obj_17_map.set("remove", json_model_4)
-        _jm_obj_17_map.set("return", json_model_4)
-        _jm_obj_17_map.set("scrollDownMain", json_model_4)
-        _jm_obj_17_map.set("scrollDownMain-alt1", json_model_4)
-        _jm_obj_17_map.set("scrollDownMain-alt2", json_model_4)
-        _jm_obj_17_map.set("scrollLeft", json_model_4)
-        _jm_obj_17_map.set("scrollRight", json_model_4)
-        _jm_obj_17_map.set("scrollUpMain", json_model_4)
-        _jm_obj_17_map.set("scrollUpMain-alt1", json_model_4)
-        _jm_obj_17_map.set("scrollUpMain-alt2", json_model_4)
-        _jm_obj_17_map.set("select", json_model_4)
-        _jm_obj_17_map.set("submitEditorText", json_model_4)
-        _jm_obj_17_map.set("togglePanel", json_model_4)
-        _jm_obj_17_map.set("toggleWhitespaceInDiffView", json_model_4)
-        _jm_obj_17_map.set("undo", json_model_4)
-        _jm_obj_21_map.set("amendToCommit", json_model_4)
-        _jm_obj_21_map.set("checkoutCommit", json_model_4)
-        _jm_obj_21_map.set("cherryPickCopy", json_model_4)
-        _jm_obj_21_map.set("cherryPickCopyRange", json_model_4)
-        _jm_obj_21_map.set("copyCommitMessageToClipboard", json_model_4)
-        _jm_obj_21_map.set("createFixupCommit", json_model_4)
-        _jm_obj_21_map.set("markCommitAsFixup", json_model_4)
-        _jm_obj_21_map.set("moveDownCommit", json_model_4)
-        _jm_obj_21_map.set("moveUpCommit", json_model_4)
-        _jm_obj_21_map.set("openLogMenu", json_model_4)
-        _jm_obj_21_map.set("pasteCommits", json_model_4)
-        _jm_obj_21_map.set("pickCommit", json_model_4)
-        _jm_obj_21_map.set("renameCommit", json_model_4)
-        _jm_obj_21_map.set("renameCommitWithEditor", json_model_4)
-        _jm_obj_21_map.set("resetCherryPick", json_model_4)
-        _jm_obj_21_map.set("revertCommit", json_model_4)
-        _jm_obj_21_map.set("squashAboveCommits", json_model_4)
-        _jm_obj_21_map.set("squashDown", json_model_4)
-        _jm_obj_21_map.set("tagCommit", json_model_4)
-        _jm_obj_21_map.set("viewBisectOptions", json_model_4)
-        _jm_obj_21_map.set("viewResetOptions", json_model_4)
-        _jm_cst_15.add("status")
-        _jm_cst_15.add("files")
-        _jm_cst_15.add("worktrees")
-        _jm_cst_15.add("localBranches")
-        _jm_cst_15.add("remotes")
-        _jm_cst_15.add("remoteBranches")
-        _jm_cst_15.add("tags")
-        _jm_cst_15.add("commits")
-        _jm_cst_15.add("reflogCommits")
-        _jm_cst_15.add("subCommits")
-        _jm_cst_15.add("commitFiles")
-        _jm_cst_15.add("stash")
-        _jm_cst_15.add("global")
+        _jm_cst_14.add("background")
+        _jm_cst_14.add("never")
+        _jm_cst_15.add("prompt")
+        _jm_cst_15.add("create")
+        _jm_cst_15.add("skip")
+        _jm_cst_15.add("quit")
+        _jm_obj_18_map.set("confirm", json_model_4)
+        _jm_obj_18_map.set("copyToClipboard", json_model_4)
+        _jm_obj_18_map.set("createPatchOptionsMenu", json_model_4)
+        _jm_obj_18_map.set("createRebaseOptionsMenu", json_model_4)
+        _jm_obj_18_map.set("decreaseContextInDiffView", json_model_4)
+        _jm_obj_18_map.set("diffingMenu", json_model_4)
+        _jm_obj_18_map.set("diffingMenu-alt", json_model_4)
+        _jm_obj_18_map.set("edit", json_model_4)
+        _jm_obj_18_map.set("executeCustomCommand", json_model_4)
+        _jm_obj_18_map.set("extrasMenu", json_model_4)
+        _jm_obj_18_map.set("filteringMenu", json_model_4)
+        _jm_obj_18_map.set("goInto", json_model_4)
+        _jm_obj_18_map.set("gotoBottom", json_model_4)
+        _jm_obj_18_map.set("gotoTop", json_model_4)
+        _jm_obj_18_map.set("increaseContextInDiffView", json_model_4)
+        _jm_obj_18_map.set("jumpToBlock", _jm_f_28)
+        _jm_obj_18_map.set("new", json_model_4)
+        _jm_obj_18_map.set("nextBlock", json_model_4)
+        _jm_obj_18_map.set("nextBlock-alt", json_model_4)
+        _jm_obj_18_map.set("nextItem", json_model_4)
+        _jm_obj_18_map.set("nextItem-alt", json_model_4)
+        _jm_obj_18_map.set("nextMatch", json_model_4)
+        _jm_obj_18_map.set("nextPage", json_model_4)
+        _jm_obj_18_map.set("nextScreenMode", json_model_4)
+        _jm_obj_18_map.set("nextTab", json_model_4)
+        _jm_obj_18_map.set("openFile", json_model_4)
+        _jm_obj_18_map.set("openRecentRepos", json_model_4)
+        _jm_obj_18_map.set("optionMenu", _jm_f_29)
+        _jm_obj_18_map.set("optionMenu-alt1", json_model_4)
+        _jm_obj_18_map.set("prevBlock", json_model_4)
+        _jm_obj_18_map.set("prevBlock-alt", json_model_4)
+        _jm_obj_18_map.set("prevItem", json_model_4)
+        _jm_obj_18_map.set("prevItem-alt", json_model_4)
+        _jm_obj_18_map.set("prevMatch", json_model_4)
+        _jm_obj_18_map.set("prevPage", json_model_4)
+        _jm_obj_18_map.set("prevScreenMode", json_model_4)
+        _jm_obj_18_map.set("prevTab", json_model_4)
+        _jm_obj_18_map.set("pullFiles", json_model_4)
+        _jm_obj_18_map.set("pushFiles", json_model_4)
+        _jm_obj_18_map.set("quit", json_model_4)
+        _jm_obj_18_map.set("quit-alt1", json_model_4)
+        _jm_obj_18_map.set("quitWithoutChangingDirectory", json_model_4)
+        _jm_obj_18_map.set("redo", json_model_4)
+        _jm_obj_18_map.set("refresh", json_model_4)
+        _jm_obj_18_map.set("remove", json_model_4)
+        _jm_obj_18_map.set("return", json_model_4)
+        _jm_obj_18_map.set("scrollDownMain", json_model_4)
+        _jm_obj_18_map.set("scrollDownMain-alt1", json_model_4)
+        _jm_obj_18_map.set("scrollDownMain-alt2", json_model_4)
+        _jm_obj_18_map.set("scrollLeft", json_model_4)
+        _jm_obj_18_map.set("scrollRight", json_model_4)
+        _jm_obj_18_map.set("scrollUpMain", json_model_4)
+        _jm_obj_18_map.set("scrollUpMain-alt1", json_model_4)
+        _jm_obj_18_map.set("scrollUpMain-alt2", json_model_4)
+        _jm_obj_18_map.set("select", json_model_4)
+        _jm_obj_18_map.set("submitEditorText", json_model_4)
+        _jm_obj_18_map.set("togglePanel", json_model_4)
+        _jm_obj_18_map.set("toggleWhitespaceInDiffView", json_model_4)
+        _jm_obj_18_map.set("undo", json_model_4)
+        _jm_obj_22_map.set("amendToCommit", json_model_4)
+        _jm_obj_22_map.set("checkoutCommit", json_model_4)
+        _jm_obj_22_map.set("cherryPickCopy", json_model_4)
+        _jm_obj_22_map.set("cherryPickCopyRange", json_model_4)
+        _jm_obj_22_map.set("copyCommitMessageToClipboard", json_model_4)
+        _jm_obj_22_map.set("createFixupCommit", json_model_4)
+        _jm_obj_22_map.set("markCommitAsFixup", json_model_4)
+        _jm_obj_22_map.set("moveDownCommit", json_model_4)
+        _jm_obj_22_map.set("moveUpCommit", json_model_4)
+        _jm_obj_22_map.set("openLogMenu", json_model_4)
+        _jm_obj_22_map.set("pasteCommits", json_model_4)
+        _jm_obj_22_map.set("pickCommit", json_model_4)
+        _jm_obj_22_map.set("renameCommit", json_model_4)
+        _jm_obj_22_map.set("renameCommitWithEditor", json_model_4)
+        _jm_obj_22_map.set("resetCherryPick", json_model_4)
+        _jm_obj_22_map.set("revertCommit", json_model_4)
+        _jm_obj_22_map.set("squashAboveCommits", json_model_4)
+        _jm_obj_22_map.set("squashDown", json_model_4)
+        _jm_obj_22_map.set("tagCommit", json_model_4)
+        _jm_obj_22_map.set("viewBisectOptions", json_model_4)
+        _jm_obj_22_map.set("viewResetOptions", json_model_4)
+        _jm_cst_16.add("status")
+        _jm_cst_16.add("files")
+        _jm_cst_16.add("worktrees")
+        _jm_cst_16.add("localBranches")
+        _jm_cst_16.add("remotes")
+        _jm_cst_16.add("remoteBranches")
+        _jm_cst_16.add("tags")
+        _jm_cst_16.add("commits")
+        _jm_cst_16.add("reflogCommits")
+        _jm_cst_16.add("subCommits")
+        _jm_cst_16.add("commitFiles")
+        _jm_cst_16.add("stash")
+        _jm_cst_16.add("global")
         check_model_map.set("", json_model_1)
         check_model_map.set("color", json_model_2)
         check_model_map.set("colorArray", json_model_3)

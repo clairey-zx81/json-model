@@ -109,7 +109,19 @@ function json_model_1(val, path, rep)
         let must_1_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "a")
+            if (prop_0 == "c")
+            {
+                // .'|'.*.c
+                res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 1
+                if (res)
+                    must_1_0 += 1
+                else
+                {
+                    compats_0 &= 0x1
+                    res = true
+                }
+            }
+            else if (prop_0 == "a")
             {
                 // .'|'.*.a
                 res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 0
@@ -130,18 +142,6 @@ function json_model_1(val, path, rep)
                 else
                 {
                     compats_0 = 0x0
-                    res = true
-                }
-            }
-            else if (prop_0 == "c")
-            {
-                // .'|'.*.c
-                res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 1
-                if (res)
-                    must_1_0 += 1
-                else
-                {
-                    compats_0 &= 0x1
                     res = true
                 }
             }

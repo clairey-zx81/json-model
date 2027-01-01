@@ -1,6 +1,6 @@
 orob_00.values.json[0]: PASS
 orob_00.values.json[1]: PASS
-orob_00.values.json[2]: FAIL (: no option left  [.'|']; : unexpected object [.'|'])
+orob_00.values.json[2]: FAIL (: no compatible object left [.'|']; : unexpected object [.'|'])
 orob_00.values.json[3]: FAIL (: failed mandatory prop check [.'|'])
 orob_00.values.json[4]: FAIL (: unexpected prop on closed object [.'|']; : unexpected object [.'|'])
 orob_00.values.json[5]: FAIL (: unexpected type [.'|'])

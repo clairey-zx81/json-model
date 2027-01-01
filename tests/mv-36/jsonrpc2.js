@@ -304,7 +304,7 @@ function json_model_5(val, path, rep)
                     if (compats_0 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no option left  [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$BatchRequest'.'@'.0.'|']", (path ? arr_0_lpath : null)])
                     }
                     if (! res)
                         break
@@ -684,7 +684,7 @@ function json_model_9(val, path, rep)
                     if (compats_1 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no option left  [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$BatchResponse'.'@'.0.'|']", (path ? arr_1_lpath : null)])
                     }
                     if (! res)
                         break

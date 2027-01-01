@@ -98,19 +98,69 @@ CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  tag_0 JSONB;
-  fun_0 TEXT;
+  compats_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
+  tpval_0 TEXT;
 BEGIN
   -- .
-  res := JSONB_TYPEOF(val) = 'object';
-  IF res THEN
-    IF val ? 't' THEN
-      tag_0 := val -> 't';
-      fun_0 := jm_cmap_get('_jm_map_0', tag_0);
-      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
-    ELSE
-      res := FALSE;
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'|'
+    res := TRUE;
+    compats_0 := 3;
+    must_0_0 := 0;
+    must_1_0 := 0;
+    FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_0 = 't' THEN
+        -- .'|'.*.t
+        IF JSONB_TYPEOF(pval_0) = 'string' THEN
+          tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
+          IF tpval_0 = 'a' THEN
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF tpval_0 = 'b' THEN
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSEIF tpval_0 = 'c' THEN
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSE
+            -- unexpected const value
+            res := FALSE;
+          END IF;
+        ELSE
+          -- unexpected value type
+          res := FALSE;
+        END IF;
+      ELSEIF prop_0 = 'foo' THEN
+        -- .'|'.*.foo
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        compats_0 := compats_0 & 0x1;
+        must_0_0 := must_0_0 + 1;
+      ELSEIF prop_0 = 'bla' THEN
+        -- .'|'.*.bla
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        compats_0 := compats_0 & 0x2;
+        must_1_0 := must_1_0 + 1;
+      ELSE
+        -- closed
+        res := FALSE;
+      END IF;
+      IF compats_0 = 0x0 THEN
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := (compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 2;
     END IF;
+  ELSE
+    res := FALSE;
   END IF;
   RETURN res;
 END;

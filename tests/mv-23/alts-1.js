@@ -110,30 +110,87 @@ function json_model_3(val, path, rep)
 // check $oC (.'$oC')
 function json_model_4(val, path, rep)
 {
+    let res
     // .'$oC'
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        let tag_0
-        if ((tag_0 = val["t"]) != null)
+        // .'$oC'.'|'
+        res = true
+        let compats_0 = 3
+        let shared_must_0 = 0
+        let must_0_0 = 0
+        let must_1_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            let fun_0 = _jm_map_0.get(tag_0)
-            if (fun_0 !== undefined)
-                res = fun_0(val, path, rep)
+            if (prop_0 == "v")
+            {
+                // .'$oC'.'|'.*.v
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                if (res)
+                    shared_must_0 += 1
+                else
+                {
+                    rep !== null && rep.push(["not a 1 strict int [.'$oC'.'|'.*.v]", path])
+                    compats_0 = 0x0
+                    res = true
+                }
+            }
+            else if (prop_0 == "t")
+            {
+                // .'$oC'.'|'.*.t
+                if (typeof pval_0 == 'string')
+                {
+                    let tpval_0 = pval_0
+                    if (tpval_0 == "e")
+                    {
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (tpval_0 == "f")
+                    {
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (tpval_0 == "d")
+                    {
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    }
+                    else
+                        // unexpected const value
+                        compats_0 = 0x0
+                }
+                else
+                    // unexpected value type
+                    compats_0 = 0x0
+            }
             else
             {
-                res = false
-                rep !== null && rep.push(["tag <t> value not found [.'$oC'.'|']", path])
+                // unexpected prop
             }
+            if (compats_0 == 0x0)
+            {
+                res = false
+                rep !== null && rep.push(["no compatible object left [.'$oC'.'|']", path])
+            }
+            if (! res)
+                break
+        }
+        if (res)
+        {
+            // must checks
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1)
+            if (! res)
+                rep !== null && rep.push(["failed mandatory prop check [.'$oC'.'|']", path])
         }
         else
-        {
-            res = false
-            rep !== null && rep.push(["tag prop <t> is missing [.'$oC'.'|']", path])
-        }
+            rep !== null && rep.push(["unexpected object [.'$oC'.'|']", path])
     }
     else
-        rep !== null && rep.push(["value is not an object [.'$oC'.'|']", path])
+    {
+        res = false
+        rep !== null && rep.push(["unexpected type [.'$oC'.'|']", path])
+    }
     return res
 }
 

@@ -106,11 +106,6 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected value for model \"\" [.'$Ee'.'|'.*.X]", path))
                 compats_0 &= 0x1
                 must_0_0 += 1
-            elif prop_0 == "Z":
-                # .'$Ee'.'|'.*.Z
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path))
             elif prop_0 == "Y":
                 # .'$Ee'.'|'.*.Y
                 res = isinstance(pval_0, str)
@@ -118,13 +113,18 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected value for model \"\" [.'$Ee'.'|'.*.Y]", path))
                 compats_0 &= 0x2
                 must_1_0 += 1
+            elif prop_0 == "Z":
+                # .'$Ee'.'|'.*.Z
+                res = isinstance(pval_0, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path))
             else:
                 # closed
                 res = False
                 rep is None or rep.append(("unexpected prop on closed object [.'$Ee'.'|']", path))
             if compats_0 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'$Ee'.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$Ee'.'|']", path))
             if not res:
                 break
         if res:

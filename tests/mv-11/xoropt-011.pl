@@ -129,34 +129,82 @@ sub _jm_obj_2($$$)
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # ^ to | on constants
     # .
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"a"}))
+        # .'|'
+        $res = 1;
+        my $compats_0 = 7;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            if (defined($fun_0))
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "a")
             {
-                $res = &$fun_0($val, $path, $rep);
+                # .'|'.*.a
+                if (jm_is_integer($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 == 10)
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 == 1)
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 == 0)
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
             }
             else
             {
+                # closed
                 $res = 0;
-                push @$rep, ["tag <a> value not found [.'|']", $path] if defined $rep;
+                push @$rep, ["unexpected prop on closed object [.'|']", $path] if defined $rep;
             }
+            if ($compats_0 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no compatible object left [.'|']", $path] if defined $rep;
+            }
+            last unless $res;
+        }
+        if ($res)
+        {
+            # must checks
+            $res = ($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 1;
+            push @$rep, ["failed mandatory prop check [.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            $res = 0;
-            push @$rep, ["tag prop <a> is missing [.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        push @$rep, ["value is not an object [.'|']", $path] if defined $rep;
+        $res = 0;
+        push @$rep, ["unexpected type [.'|']", $path] if defined $rep;
     }
     return $res;
 }

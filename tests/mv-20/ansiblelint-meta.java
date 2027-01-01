@@ -7915,7 +7915,7 @@ public class ansiblelint_meta extends ModelChecker
                         if (compats_0 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no option left  [.'$DependencyModel'.'&'.1.'|']", path);
+                            if (rep != null) rep.addEntry("no compatible object left [.'$DependencyModel'.'&'.1.'|']", path);
                         }
                         if (! res)
                             break;

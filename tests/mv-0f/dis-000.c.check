@@ -1,9 +1,9 @@
 dis-000.values.json[0]: PASS
 dis-000.values.json[1]: PASS
-dis-000.values.json[2]: FAIL (.: unexpected object [.'|']; .: no option left  [.'|'])
+dis-000.values.json[2]: FAIL (.: unexpected object [.'|']; .: no compatible object left [.'|'])
 dis-000.values.json[3]: FAIL (.: failed mandatory prop check [.'|'])
 dis-000.values.json[4]: FAIL (.: failed mandatory prop check [.'|'])
-dis-000.values.json[5]: FAIL (.: unexpected object [.'|']; .: no option left  [.'|'])
+dis-000.values.json[5]: FAIL (.: unexpected object [.'|']; .: no compatible object left [.'|'])
 dis-000.values.json[6]: FAIL (.: unexpected object [.'|']; .: unexpected prop on closed object [.'|'])
 dis-000.values.json[7]: FAIL (.: unexpected type [.'|'])
 dis-000.values.json[8]: FAIL (.: unexpected type [.'|'])

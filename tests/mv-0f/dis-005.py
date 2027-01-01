@@ -53,7 +53,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("unexpected prop on closed object [.'|']", path))
             if compats_0 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'|']", path))
             if not res:
                 break
         if res:

@@ -143,22 +143,93 @@ static INLINE jm_check_fun_t _jm_map_0(json_t *val)
 // check $alternative (.'$alternative')
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
+    bool res;
     // expecting xor-to-or and tag detection, but not for u
     // .'$alternative'
-    bool res = json_is_object(val);
-    if (likely(res))
+    if (likely(json_is_object(val)))
     {
-        json_t * tag_0;
-        if (likely((tag_0 = json_object_get(val, "t")) != NULL))
+        // .'$alternative'.'|'
+        res = true;
+        int64_t compats_0 = 7;
+        int64_t must_0_0 = 0;
+        int64_t must_1_0 = 0;
+        int64_t must_2_0 = 0;
+        const char *prop_0;
+        json_t *pval_0;
+        json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            jm_check_fun_t fun_0 = _jm_map_0(tag_0);
-            res = fun_0 != NULL && fun_0(val, NULL, NULL);
+            if (jm_str_eq_2(prop_0, 0x00000075))
+            {
+                // .'$alternative'.'|'.*.u
+                res = json_is_string(pval_0) && jm_str_eq_2(jm_json_string_value(pval_0), 0x00000061);
+                compats_0 &= 0x1;
+                must_0_0 += 1;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000061))
+            {
+                // .'$alternative'.'|'.*.a
+                res = json_is_string(pval_0);
+                compats_0 &= 0x1;
+                must_0_0 += 1;
+            }
+            else if (jm_str_eq_3(prop_0, 0x00006362))
+            {
+                // .'$alternative'.'|'.*.bc
+                res = json_is_string(pval_0);
+                compats_0 &= 0x2;
+                must_1_0 += 1;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000064))
+            {
+                // .'$alternative'.'|'.*.d
+                res = json_is_string(pval_0);
+                compats_0 &= 0x4;
+                must_2_0 += 1;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000074))
+            {
+                // .'$alternative'.'|'.*.t
+                if (json_is_string(pval_0))
+                {
+                    const char * tpval_0 = jm_json_string_value(pval_0);
+                    if (jm_str_eq_2(tpval_0, 0x00000062))
+                    {
+                        compats_0 &= 0x2;
+                        must_1_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000063))
+                    {
+                        compats_0 &= 0x2;
+                        must_1_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000064))
+                    {
+                        compats_0 &= 0x4;
+                        must_2_0 += 1;
+                    }
+                    else
+                        // unexpected const value
+                        res = false;
+                }
+                else
+                    // unexpected value type
+                    res = false;
+            }
+            else
+                // closed
+                res = false;
+            if (unlikely(compats_0 == 0x0))
+                res = false;
+            if (unlikely(! res))
+                break;
         }
-        else
-            res = false;
+        if (res)
+            // must checks
+            res = (compats_0 & 0x1) && must_0_0 == 2 || (compats_0 & 0x2) && must_1_0 == 2 || (compats_0 & 0x4) && must_2_0 == 2;
     }
-    // .'$alternative'.'|'.0
-    return res || _jm_obj_0(val, NULL, NULL);
+    else
+        res = false;
+    return res;
 }
 
 // check $ (.)

@@ -93,22 +93,62 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
 
 # check $oC (.'$oC')
 def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$oC'
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            if fun_0 != UNDEFINED:
-                res = fun_0(val, path, rep)
+    if isinstance(val, dict):
+        # .'$oC'.'|'
+        res = True
+        compats_0: int = 3
+        shared_must_0: int = 0
+        must_0_0: int = 0
+        must_1_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "v":
+                # .'$oC'.'|'.*.v
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if res:
+                    shared_must_0 += 1
+                else:
+                    rep is None or rep.append(("not a 1 strict int [.'$oC'.'|'.*.v]", path))
+                    compats_0 = 0x0
+                    res = True
+            elif prop_0 == "t":
+                # .'$oC'.'|'.*.t
+                if isinstance(pval_0, str):
+                    tpval_0: str = pval_0
+                    if tpval_0 == "e":
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif tpval_0 == "f":
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif tpval_0 == "d":
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    else:
+                        # unexpected const value
+                        compats_0 = 0x0
+                else:
+                    # unexpected value type
+                    compats_0 = 0x0
             else:
+                # unexpected prop
+                pass
+            if compats_0 == 0x0:
                 res = False
-                rep is None or rep.append(("tag <t> value not found [.'$oC'.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$oC'.'|']", path))
+            if not res:
+                break
+        if res:
+            # must checks
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$oC'.'|']", path))
         else:
-            res = False
-            rep is None or rep.append(("tag prop <t> is missing [.'$oC'.'|']", path))
+            rep is None or rep.append(("unexpected object [.'$oC'.'|']", path))
     else:
-        rep is None or rep.append(("value is not an object [.'$oC'.'|']", path))
+        res = False
+        rep is None or rep.append(("unexpected type [.'$oC'.'|']", path))
     return res
 
 # check $oL (.'$oL')

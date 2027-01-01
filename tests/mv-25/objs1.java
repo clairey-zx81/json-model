@@ -71,19 +71,72 @@ public class objs1 extends ModelChecker
     // check $objs0#furniture (.'$objs0#furniture')
     public boolean json_model_6(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$objs0#furniture'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            Object tag_0;
-            if ((tag_0 = json.objectValue(val, "t")) != null)
+            // .'$objs0#furniture'.'|'
+            res = true;
+            long compats_0 = 3;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                res = fun_0 != null && fun_0.call(val, null, null);
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("t") == 0)
+                {
+                    // .'$objs0#furniture'.'|'.*.t
+                    if (json.isString(pval_0))
+                    {
+                        String tpval_0 = json.asString(pval_0);
+                        if (tpval_0.compareTo("table") == 0)
+                        {
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("chair") == 0)
+                        {
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
+                        }
+                        else
+                            // unexpected const value
+                            res = false;
+                    }
+                    else
+                        // unexpected value type
+                        res = false;
+                }
+                else if (prop_0.compareTo("legs") == 0)
+                {
+                    // .'$objs0#furniture'.'|'.*.legs
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
+                }
+                else if (prop_0.compareTo("color") == 0)
+                {
+                    // .'$objs0#furniture'.'|'.*.color
+                    res = json.isString(pval_0);
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
+                }
+                else
+                    // closed
+                    res = false;
+                if (compats_0 == 0x0)
+                    res = false;
+                if (! res)
+                    break;
             }
-            else
-                res = false;
+            if (res)
+                // must checks
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2;
         }
+        else
+            res = false;
         return res;
     }
 

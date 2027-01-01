@@ -23,26 +23,27 @@ public class lazygit extends ModelChecker
     Set<Object> _jm_cst_2_set;
     Map<Object, Checker> _jm_map_0_cmap;
     Set<Object> _jm_cst_3_set;
-    public Pattern _jm_re_1_pat = null;
     Set<Object> _jm_cst_4_set;
+    public Pattern _jm_re_1_pat = null;
     Set<Object> _jm_cst_5_set;
     Set<Object> _jm_cst_6_set;
-    Map<String, Checker> _jm_f_3_map_pmap;
     Set<Object> _jm_cst_7_set;
+    Map<String, Checker> _jm_f_3_map_pmap;
     Set<Object> _jm_cst_8_set;
     Set<Object> _jm_cst_9_set;
     Set<Object> _jm_cst_10_set;
     Set<Object> _jm_cst_11_set;
     Set<Object> _jm_cst_12_set;
+    Set<Object> _jm_cst_13_set;
     Map<String, Checker> _jm_f_19_map_pmap;
-    Map<String, Checker> _jm_obj_8_map_pmap;
-    Map<String, Checker> _jm_obj_10_map_pmap;
+    Map<String, Checker> _jm_obj_9_map_pmap;
     Map<String, Checker> _jm_obj_11_map_pmap;
     Map<String, Checker> _jm_obj_12_map_pmap;
-    Set<Object> _jm_cst_13_set;
+    Map<String, Checker> _jm_obj_13_map_pmap;
     Set<Object> _jm_cst_14_set;
-    public Pattern _jm_re_2_pat = null;
     Set<Object> _jm_cst_15_set;
+    public Pattern _jm_re_2_pat = null;
+    Set<Object> _jm_cst_16_set;
     Map<String, Checker> json_model_1_map_pmap;
     public Map<String, Checker> lazygit_map_pmap;
 
@@ -368,7 +369,7 @@ public class lazygit extends ModelChecker
                         if (compats_0 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no option left  [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                            if (rep != null) rep.addEntry("no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
                         }
                         if (! res)
                             break;
@@ -839,34 +840,357 @@ public class lazygit extends ModelChecker
     }
 
 
+
+    // object .'$Prompts'.'|'.*.options.'@'.0
+    public boolean _jm_obj_5(Object val, Path path, Report rep)
+    {
+        if (! json.isObject(val))
+        {
+            if (rep != null) rep.addEntry("not an object [.'$Prompts'.'|'.*.options.'@'.0]", path);
+            return false;
+        }
+        boolean res;
+        long must_count = 0;
+        Iterator<String> prop_loop = json.objectIterator(val);
+        while (prop_loop.hasNext())
+        {
+            String prop = prop_loop.next();
+            Object pval = json.objectValue(val, prop);
+            Path lpath_4 = new Path(prop, path);
+            if (prop.compareTo("value") == 0)
+            {
+                // handle must value property
+                must_count += 1;
+                // .'$Prompts'.'|'.*.options.'@'.0.value
+                res = json_model_8(pval, (path != null ? lpath_4 : null), rep);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path != null ? lpath_4 : null));
+                    return false;
+                }
+                continue;
+            }
+            if (prop.compareTo("description") == 0)
+            {
+                // handle may description property
+                // .'$Prompts'.'|'.*.options.'@'.0.description
+                res = json.isString(pval);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path != null ? lpath_4 : null));
+                    return false;
+                }
+                continue;
+            }
+            else if (prop.compareTo("name") == 0)
+            {
+                // handle may name property
+                // .'$Prompts'.'|'.*.options.'@'.0.name
+                res = json.isString(pval);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path != null ? lpath_4 : null));
+                    return false;
+                }
+                continue;
+            }
+            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path != null ? lpath_4 : null));
+            return false;
+        }
+        if (must_count != 1)
+        {
+            if (rep != null)
+            {
+                if (! json.objectHasProp(val, "value"))
+                {
+                    if (rep != null) rep.addEntry("missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path);
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
     // check $Prompts (.'$Prompts')
     public boolean json_model_10(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$Prompts'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            Object tag_0;
-            if ((tag_0 = json.objectValue(val, "type")) != null)
+            // .'$Prompts'.'|'
+            res = true;
+            long compats_1 = 15;
+            long shared_must_1 = 0;
+            long must_0_1 = 0;
+            long must_1_1 = 0;
+            long must_2_0 = 0;
+            long must_3_0 = 0;
+            Iterator<String> prop_1_loop = json.objectIterator(val);
+            while (prop_1_loop.hasNext())
             {
-                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                if (fun_0 != null)
-                    res = fun_0.call(val, path, rep);
+                String prop_1 = prop_1_loop.next();
+                Object pval_1 = json.objectValue(val, prop_1);
+                if (prop_1.compareTo("title") == 0)
+                {
+                    // .'$Prompts'.'|'.*.title
+                    res = json_model_6(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.*.title]", path);
+                    }
+                    shared_must_1 += 1;
+                }
+                else if (prop_1.compareTo("key") == 0)
+                {
+                    // .'$Prompts'.'|'.*.key
+                    res = json_model_7(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.*.key]", path);
+                    }
+                    shared_must_1 += 1;
+                }
+                else if (prop_1.compareTo("type") == 0)
+                {
+                    // .'$Prompts'.'|'.*.type
+                    if (json.isString(pval_1))
+                    {
+                        String tpval_0 = json.asString(pval_1);
+                        if (tpval_0.compareTo("input") == 0)
+                        {
+                            compats_1 &= 0x1;
+                            must_0_1 += 1;
+                        }
+                        else if (tpval_0.compareTo("confirm") == 0)
+                        {
+                            compats_1 &= 0x2;
+                            must_1_1 += 1;
+                        }
+                        else if (tpval_0.compareTo("menu") == 0)
+                        {
+                            compats_1 &= 0x4;
+                            must_2_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("menuFromCommand") == 0)
+                        {
+                            compats_1 &= 0x8;
+                            must_3_0 += 1;
+                        }
+                        else
+                            // unexpected const value
+                            res = false;
+                    }
+                    else
+                        // unexpected value type
+                        res = false;
+                }
+                else if (prop_1.compareTo("options") == 0)
+                {
+                    // .'$Prompts'.'|'.*.options
+                    // .'$Prompts'.'|'.*.options.'@'
+                    res = json.isArray(pval_1);
+                    if (res)
+                    {
+                        int arr_3_idx = -1;
+                        Iterator<Object> arr_3_item_loop = json.arrayIterator(pval_1);
+                        while (arr_3_item_loop.hasNext())
+                        {
+                            arr_3_idx++;
+                            Object arr_3_item = arr_3_item_loop.next();
+                            Path arr_3_lpath = new Path(arr_3_idx, path);
+                            // .'$Prompts'.'|'.*.options.'@'.0
+                            res = _jm_obj_5(arr_3_item, (path != null ? arr_3_lpath : null), rep);
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected element [.'$Prompts'.'|'.*.options.'@'.0]", (path != null ? arr_3_lpath : null));
+                                break;
+                            }
+                        }
+                    }
+                    if (res)
+                    {
+                        res = rt.array_is_unique(pval_1, path, rep);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("constraints failed [.'$Prompts'.'|'.*.options]", path);
+                        }
+                    }
+                    else
+                    {
+                        if (rep != null) rep.addEntry("not array or unexpected array [.'$Prompts'.'|'.*.options.'@']", path);
+                    }
+                    compats_1 &= 0x4;
+                    must_2_0 += 1;
+                }
+                else if (prop_1.compareTo("command") == 0)
+                {
+                    // .'$Prompts'.'|'.*.command
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.command]", path);
+                    }
+                    compats_1 &= 0x8;
+                    must_3_0 += 1;
+                }
+                else if (prop_1.compareTo("initialValue") == 0)
+                {
+                    // .'$Prompts'.'|'.*.initialValue
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.initialValue]", path);
+                    }
+                    compats_1 &= 0x1;
+                }
+                else if (prop_1.compareTo("suggestions") == 0)
+                {
+                    // .'$Prompts'.'|'.*.suggestions
+                    if (json.isObject(pval_1))
+                    {
+                        // .'$Prompts'.'|'.*.suggestions.'|'
+                        res = true;
+                        long compats_2 = 3;
+                        long must_0_2 = 0;
+                        long must_1_2 = 0;
+                        Iterator<String> prop_2_loop = json.objectIterator(pval_1);
+                        while (prop_2_loop.hasNext())
+                        {
+                            String prop_2 = prop_2_loop.next();
+                            Object pval_2 = json.objectValue(pval_1, prop_2);
+                            if (prop_2.compareTo("preset") == 0)
+                            {
+                                // .'$Prompts'.'|'.*.suggestions.'|'.*.preset
+                                res = json.isScalar(pval_2) && _jm_cst_3_set.contains(pval_2);
+                                if (! res)
+                                {
+                                    if (rep != null) rep.addEntry("value not in enum [.'$Prompts'.'|'.*.suggestions.'|'.*.preset.'|']", path);
+                                }
+                                compats_2 &= 0x1;
+                                must_0_2 += 1;
+                            }
+                            else if (prop_2.compareTo("command") == 0)
+                            {
+                                // .'$Prompts'.'|'.*.suggestions.'|'.*.command
+                                res = json.isString(pval_2);
+                                if (! res)
+                                {
+                                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.suggestions.'|'.*.command]", path);
+                                }
+                                compats_2 &= 0x2;
+                                must_1_2 += 1;
+                            }
+                            else
+                            {
+                                // closed
+                                res = false;
+                                if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Prompts'.'|'.*.suggestions.'|']", path);
+                            }
+                            if (compats_2 == 0x0)
+                            {
+                                res = false;
+                                if (rep != null) rep.addEntry("no compatible object left [.'$Prompts'.'|'.*.suggestions.'|']", path);
+                            }
+                            if (! res)
+                                break;
+                        }
+                        if (res)
+                        {
+                            // must checks
+                            res = (compats_2 & 0x1) != 0 && must_0_2 == 1 || (compats_2 & 0x2) != 0 && must_1_2 == 1;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("failed mandatory prop check [.'$Prompts'.'|'.*.suggestions.'|']", path);
+                            }
+                        }
+                        else
+                        {
+                            if (rep != null) rep.addEntry("unexpected object [.'$Prompts'.'|'.*.suggestions.'|']", path);
+                        }
+                    }
+                    else
+                    {
+                        res = false;
+                        if (rep != null) rep.addEntry("unexpected type [.'$Prompts'.'|'.*.suggestions.'|']", path);
+                    }
+                    compats_1 &= 0x1;
+                }
+                else if (prop_1.compareTo("body") == 0)
+                {
+                    // .'$Prompts'.'|'.*.body
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.body]", path);
+                    }
+                    compats_1 &= 0x2;
+                }
+                else if (prop_1.compareTo("filter") == 0)
+                {
+                    // .'$Prompts'.'|'.*.filter
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.filter]", path);
+                    }
+                    compats_1 &= 0x8;
+                }
+                else if (prop_1.compareTo("valueFormat") == 0)
+                {
+                    // .'$Prompts'.'|'.*.valueFormat
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.valueFormat]", path);
+                    }
+                    compats_1 &= 0x8;
+                }
+                else if (prop_1.compareTo("labelFormat") == 0)
+                {
+                    // .'$Prompts'.'|'.*.labelFormat
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.labelFormat]", path);
+                    }
+                    compats_1 &= 0x8;
+                }
                 else
                 {
+                    // closed
                     res = false;
-                    if (rep != null) rep.addEntry("tag <type> value not found [.'$Prompts'.'|']", path);
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Prompts'.'|']", path);
+                }
+                if (compats_1 == 0x0)
+                {
+                    res = false;
+                    if (rep != null) rep.addEntry("no compatible object left [.'$Prompts'.'|']", path);
+                }
+                if (! res)
+                    break;
+            }
+            if (res)
+            {
+                // must checks
+                res = shared_must_1 == 2 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1 || (compats_1 & 0x4) != 0 && must_2_0 == 2 || (compats_1 & 0x8) != 0 && must_3_0 == 2);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$Prompts'.'|']", path);
                 }
             }
             else
             {
-                res = false;
-                if (rep != null) rep.addEntry("tag prop <type> is missing [.'$Prompts'.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'$Prompts'.'|']", path);
             }
         }
         else
         {
-            if (rep != null) rep.addEntry("value is not an object [.'$Prompts'.'|']", path);
+            res = false;
+            if (rep != null) rep.addEntry("unexpected type [.'$Prompts'.'|']", path);
         }
         return res;
     }
@@ -885,7 +1209,7 @@ public class lazygit extends ModelChecker
 
 
     // object .customCommands.'@'.0.after
-    public boolean _jm_obj_6(Object val, Path path, Report rep)
+    public boolean _jm_obj_7(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -898,7 +1222,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_6 = new Path(prop, path);
+            Path lpath_7 = new Path(prop, path);
             if (prop.compareTo("checkForConflicts") == 0)
             {
                 // handle may checkForConflicts property
@@ -906,20 +1230,20 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.after.checkForConflicts]", (path != null ? lpath_6 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.after.checkForConflicts]", (path != null ? lpath_7 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", (path != null ? lpath_7 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.customCommands.'@'.0.after]", (path != null ? lpath_6 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.customCommands.'@'.0.after]", (path != null ? lpath_7 : null));
             return false;
         }
         return true;
     }
 
     // object .customCommands.'@'.0
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
+    public boolean _jm_obj_6(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -933,17 +1257,17 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_5 = new Path(prop, path);
+            Path lpath_6 = new Path(prop, path);
             if (prop.compareTo("key") == 0)
             {
                 // handle must key property
                 must_count += 1;
                 // .customCommands.'@'.0.key
-                res = json_model_4(pval, (path != null ? lpath_5 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_6 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.customCommands.'@'.0.key]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.customCommands.'@'.0.key]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -956,8 +1280,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.customCommands.'@'.0.command]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.customCommands.'@'.0.command]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.customCommands.'@'.0.command]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.customCommands.'@'.0.command]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -967,11 +1291,11 @@ public class lazygit extends ModelChecker
                 // handle must context property
                 must_count += 1;
                 // .customCommands.'@'.0.context
-                res = json.isScalar(pval) && _jm_cst_3_set.contains(pval);
+                res = json.isScalar(pval) && _jm_cst_4_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.customCommands.'@'.0.context.'|']", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.customCommands.'@'.0.context]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.customCommands.'@'.0.context.'|']", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.customCommands.'@'.0.context]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -983,8 +1307,8 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.subprocess]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.subprocess]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.subprocess]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.subprocess]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -996,26 +1320,26 @@ public class lazygit extends ModelChecker
                 res = json.isArray(pval);
                 if (res)
                 {
-                    int arr_4_idx = -1;
-                    Iterator<Object> arr_4_item_loop = json.arrayIterator(pval);
-                    while (arr_4_item_loop.hasNext())
+                    int arr_5_idx = -1;
+                    Iterator<Object> arr_5_item_loop = json.arrayIterator(pval);
+                    while (arr_5_item_loop.hasNext())
                     {
-                        arr_4_idx++;
-                        Object arr_4_item = arr_4_item_loop.next();
-                        Path arr_4_lpath = new Path(arr_4_idx, (path != null ? lpath_5 : null));
+                        arr_5_idx++;
+                        Object arr_5_item = arr_5_item_loop.next();
+                        Path arr_5_lpath = new Path(arr_5_idx, (path != null ? lpath_6 : null));
                         // .customCommands.'@'.0.prompts.0
-                        res = json_model_10(arr_4_item, ((path != null ? lpath_5 : null) != null ? arr_4_lpath : null), rep);
+                        res = json_model_10(arr_5_item, ((path != null ? lpath_6 : null) != null ? arr_5_lpath : null), rep);
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", ((path != null ? lpath_5 : null) != null ? arr_4_lpath : null));
+                            if (rep != null) rep.addEntry("unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", ((path != null ? lpath_6 : null) != null ? arr_5_lpath : null));
                             break;
                         }
                     }
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not array or unexpected array [.customCommands.'@'.0.prompts]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.prompts]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("not array or unexpected array [.customCommands.'@'.0.prompts]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.prompts]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -1027,8 +1351,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.loadingText]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.loadingText]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -1040,8 +1364,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.customCommands.'@'.0.description]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.description]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.customCommands.'@'.0.description]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.description]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -1053,8 +1377,8 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.stream]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.stream]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.stream]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.stream]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -1066,8 +1390,8 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.showOutput]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.showOutput]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("not a bool [.customCommands.'@'.0.showOutput]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.showOutput]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
@@ -1076,16 +1400,16 @@ public class lazygit extends ModelChecker
             {
                 // handle may after property
                 // .customCommands.'@'.0.after
-                res = _jm_obj_6(pval, (path != null ? lpath_5 : null), rep);
+                res = _jm_obj_7(pval, (path != null ? lpath_6 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.customCommands.'@'.0.after]", (path != null ? lpath_5 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.after]", (path != null ? lpath_5 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.customCommands.'@'.0.after]", (path != null ? lpath_6 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.customCommands.'@'.0.after]", (path != null ? lpath_6 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.customCommands.'@'.0]", (path != null ? lpath_5 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.customCommands.'@'.0]", (path != null ? lpath_6 : null));
             return false;
         }
         if (must_count != 3)
@@ -1118,18 +1442,18 @@ public class lazygit extends ModelChecker
         boolean res = json.isArray(val);
         if (res)
         {
-            int arr_3_idx = -1;
-            Iterator<Object> arr_3_item_loop = json.arrayIterator(val);
-            while (arr_3_item_loop.hasNext())
+            int arr_4_idx = -1;
+            Iterator<Object> arr_4_item_loop = json.arrayIterator(val);
+            while (arr_4_item_loop.hasNext())
             {
-                arr_3_idx++;
-                Object arr_3_item = arr_3_item_loop.next();
-                Path arr_3_lpath = new Path(arr_3_idx, path);
+                arr_4_idx++;
+                Object arr_4_item = arr_4_item_loop.next();
+                Path arr_4_lpath = new Path(arr_4_idx, path);
                 // .customCommands.'@'.0
-                res = _jm_obj_5(arr_3_item, (path != null ? arr_3_lpath : null), rep);
+                res = _jm_obj_6(arr_4_item, (path != null ? arr_4_lpath : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.customCommands.'@'.0]", (path != null ? arr_3_lpath : null));
+                    if (rep != null) rep.addEntry("unexpected element [.customCommands.'@'.0]", (path != null ? arr_4_lpath : null));
                     break;
                 }
             }
@@ -1224,7 +1548,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_8 = new Path(prop, path);
+            Path lpath_9 = new Path(prop, path);
             if (prop.compareTo("signOff") == 0)
             {
                 // handle may signOff property
@@ -1232,13 +1556,13 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.git.commit.signOff]", (path != null ? lpath_8 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.commit.signOff]", (path != null ? lpath_8 : null));
+                    if (rep != null) rep.addEntry("not a bool [.git.commit.signOff]", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.commit.signOff]", (path != null ? lpath_9 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.git.commit]", (path != null ? lpath_8 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.git.commit]", (path != null ? lpath_9 : null));
             return false;
         }
         return true;
@@ -1250,7 +1574,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .git.commitPrefixes.'/./'
-    public boolean _jm_obj_7(Object val, Path path, Report rep)
+    public boolean _jm_obj_8(Object val, Path path, Report rep)
     {
         // check close must only props
         if (! json.isObject(val))
@@ -1311,21 +1635,21 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_9 = new Path(prop, path);
+            Path lpath_10 = new Path(prop, path);
             if (_jm_re_1(prop, path, rep))
             {
                 // handle 1 re props
                 // .git.commitPrefixes.'/./'
-                res = _jm_obj_7(pval, (path != null ? lpath_9 : null), rep);
+                res = _jm_obj_8(pval, (path != null ? lpath_10 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.git.commitPrefixes.'/./']", (path != null ? lpath_9 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.git.commitPrefixes.'/./']", (path != null ? lpath_10 : null));
                     return false;
                 }
             }
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.git.commitPrefixes]", (path != null ? lpath_9 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.git.commitPrefixes]", (path != null ? lpath_10 : null));
                 return false;
             }
         }
@@ -1385,16 +1709,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_10 = new Path(prop, path);
+            Path lpath_11 = new Path(prop, path);
             if (prop.compareTo("order") == 0)
             {
                 // handle may order property
                 // .git.log.order
-                res = json.isScalar(pval) && _jm_cst_4_set.contains(pval);
+                res = json.isScalar(pval) && _jm_cst_5_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.git.log.order.'|']", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.log.order]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.git.log.order.'|']", (path != null ? lpath_11 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.log.order]", (path != null ? lpath_11 : null));
                     return false;
                 }
                 continue;
@@ -1403,11 +1727,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may showGraph property
                 // .git.log.showGraph
-                res = json.isScalar(pval) && _jm_cst_5_set.contains(pval);
+                res = json.isScalar(pval) && _jm_cst_6_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.git.log.showGraph.'|']", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.log.showGraph]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.git.log.showGraph.'|']", (path != null ? lpath_11 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.log.showGraph]", (path != null ? lpath_11 : null));
                     return false;
                 }
                 continue;
@@ -1419,13 +1743,13 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.git.log.showWholeGraph]", (path != null ? lpath_10 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.log.showWholeGraph]", (path != null ? lpath_10 : null));
+                    if (rep != null) rep.addEntry("not a bool [.git.log.showWholeGraph]", (path != null ? lpath_11 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.log.showWholeGraph]", (path != null ? lpath_11 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.git.log]", (path != null ? lpath_10 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.git.log]", (path != null ? lpath_11 : null));
             return false;
         }
         return true;
@@ -1446,7 +1770,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_11 = new Path(prop, path);
+            Path lpath_12 = new Path(prop, path);
             if (prop.compareTo("manualCommit") == 0)
             {
                 // handle may manualCommit property
@@ -1454,8 +1778,8 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.git.merging.manualCommit]", (path != null ? lpath_11 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.merging.manualCommit]", (path != null ? lpath_11 : null));
+                    if (rep != null) rep.addEntry("not a bool [.git.merging.manualCommit]", (path != null ? lpath_12 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.merging.manualCommit]", (path != null ? lpath_12 : null));
                     return false;
                 }
                 continue;
@@ -1467,13 +1791,13 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.git.merging.args]", (path != null ? lpath_11 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.merging.args]", (path != null ? lpath_11 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.git.merging.args]", (path != null ? lpath_12 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.merging.args]", (path != null ? lpath_12 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.git.merging]", (path != null ? lpath_11 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.git.merging]", (path != null ? lpath_12 : null));
             return false;
         }
         return true;
@@ -1507,16 +1831,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_12 = new Path(prop, path);
+            Path lpath_13 = new Path(prop, path);
             if (prop.compareTo("colorArg") == 0)
             {
                 // handle may colorArg property
                 // .git.paging.colorArg
-                res = json.isScalar(pval) && _jm_cst_6_set.contains(pval);
+                res = json.isScalar(pval) && _jm_cst_7_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.git.paging.colorArg.'|']", (path != null ? lpath_12 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.paging.colorArg]", (path != null ? lpath_12 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.git.paging.colorArg.'|']", (path != null ? lpath_13 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.paging.colorArg]", (path != null ? lpath_13 : null));
                     return false;
                 }
                 continue;
@@ -1528,8 +1852,8 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.git.paging.useConfig]", (path != null ? lpath_12 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.paging.useConfig]", (path != null ? lpath_12 : null));
+                    if (rep != null) rep.addEntry("not a bool [.git.paging.useConfig]", (path != null ? lpath_13 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.paging.useConfig]", (path != null ? lpath_13 : null));
                     return false;
                 }
                 continue;
@@ -1546,21 +1870,21 @@ public class lazygit extends ModelChecker
                     res = sval_1.compareTo("") != 0;
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("constraints failed [.git.paging.pager]", (path != null ? lpath_12 : null));
+                        if (rep != null) rep.addEntry("constraints failed [.git.paging.pager]", (path != null ? lpath_13 : null));
                     }
                 }
                 else
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.git.paging.pager.'@']", (path != null ? lpath_12 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.git.paging.pager.'@']", (path != null ? lpath_13 : null));
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git.paging.pager]", (path != null ? lpath_12 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git.paging.pager]", (path != null ? lpath_13 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.git.paging]", (path != null ? lpath_12 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.git.paging]", (path != null ? lpath_13 : null));
             return false;
         }
         return true;
@@ -1606,18 +1930,18 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_7 = new Path(prop, path);
+            Path lpath_8 = new Path(prop, path);
             if ((pfun = _jm_f_3_map_pmap.get(prop)) != null)
             {
                 // handle 16 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_7 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_8 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.git]", (path != null ? lpath_7 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.git]", (path != null ? lpath_8 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.git]", (path != null ? lpath_7 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.git]", (path != null ? lpath_8 : null));
             return false;
         }
         return true;
@@ -1650,21 +1974,21 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_14 = new Path(prop, path);
+            Path lpath_15 = new Path(prop, path);
             if (_jm_re_1(prop, path, rep))
             {
                 // handle 1 re props
                 // .gui.authorColors.'/./'
-                res = json_model_2(pval, (path != null ? lpath_14 : null), rep);
+                res = json_model_2(pval, (path != null ? lpath_15 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$color\" [.gui.authorColors.'/./']", (path != null ? lpath_14 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$color\" [.gui.authorColors.'/./']", (path != null ? lpath_15 : null));
                     return false;
                 }
             }
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.gui.authorColors]", (path != null ? lpath_14 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.gui.authorColors]", (path != null ? lpath_15 : null));
                 return false;
             }
         }
@@ -1676,7 +2000,7 @@ public class lazygit extends ModelChecker
     public boolean _jm_f_22(Object val, Path path, Report rep)
     {
         // .gui.border
-        boolean res = json.isScalar(val) && _jm_cst_7_set.contains(val);
+        boolean res = json.isScalar(val) && _jm_cst_8_set.contains(val);
         if (! res)
         {
             if (rep != null) rep.addEntry("value not in enum [.gui.border.'|']", path);
@@ -1699,21 +2023,21 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_15 = new Path(prop, path);
+            Path lpath_16 = new Path(prop, path);
             if (_jm_re_1(prop, path, rep))
             {
                 // handle 1 re props
                 // .gui.branchColors.'/./'
-                res = json_model_2(pval, (path != null ? lpath_15 : null), rep);
+                res = json_model_2(pval, (path != null ? lpath_16 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$color\" [.gui.branchColors.'/./']", (path != null ? lpath_15 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$color\" [.gui.branchColors.'/./']", (path != null ? lpath_16 : null));
                     return false;
                 }
             }
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.gui.branchColors]", (path != null ? lpath_15 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.gui.branchColors]", (path != null ? lpath_16 : null));
                 return false;
             }
         }
@@ -1747,7 +2071,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_16 = new Path(prop, path);
+            Path lpath_17 = new Path(prop, path);
             if (prop.compareTo("show") == 0)
             {
                 // handle may show property
@@ -1755,13 +2079,13 @@ public class lazygit extends ModelChecker
                 res = json.isBoolean(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a bool [.gui.commitLength.show]", (path != null ? lpath_16 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.commitLength.show]", (path != null ? lpath_16 : null));
+                    if (rep != null) rep.addEntry("not a bool [.gui.commitLength.show]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.commitLength.show]", (path != null ? lpath_17 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.gui.commitLength]", (path != null ? lpath_16 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.gui.commitLength]", (path != null ? lpath_17 : null));
             return false;
         }
         return true;
@@ -1784,7 +2108,7 @@ public class lazygit extends ModelChecker
     public boolean _jm_f_27(Object val, Path path, Report rep)
     {
         // .gui.language
-        boolean res = json.isScalar(val) && _jm_cst_8_set.contains(val);
+        boolean res = json.isScalar(val) && _jm_cst_9_set.contains(val);
         if (! res)
         {
             if (rep != null) rep.addEntry("value not in enum [.gui.language.'|']", path);
@@ -1797,7 +2121,7 @@ public class lazygit extends ModelChecker
     public boolean _jm_f_28(Object val, Path path, Report rep)
     {
         // .gui.mainPanelSplitMode
-        boolean res = json.isScalar(val) && _jm_cst_9_set.contains(val);
+        boolean res = json.isScalar(val) && _jm_cst_10_set.contains(val);
         if (! res)
         {
             if (rep != null) rep.addEntry("value not in enum [.gui.mainPanelSplitMode.'|']", path);
@@ -1822,7 +2146,7 @@ public class lazygit extends ModelChecker
     public boolean _jm_f_30(Object val, Path path, Report rep)
     {
         // .gui.nerdFontsVersion
-        boolean res = json.isScalar(val) && _jm_cst_10_set.contains(val);
+        boolean res = json.isScalar(val) && _jm_cst_11_set.contains(val);
         if (! res)
         {
             if (rep != null) rep.addEntry("value not in enum [.gui.nerdFontsVersion.'|']", path);
@@ -2001,7 +2325,7 @@ public class lazygit extends ModelChecker
     public boolean _jm_f_44(Object val, Path path, Report rep)
     {
         // .gui.splitDiff
-        boolean res = json.isScalar(val) && _jm_cst_11_set.contains(val);
+        boolean res = json.isScalar(val) && _jm_cst_12_set.contains(val);
         if (! res)
         {
             if (rep != null) rep.addEntry("value not in enum [.gui.splitDiff.'|']", path);
@@ -2024,16 +2348,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_17 = new Path(prop, path);
+            Path lpath_18 = new Path(prop, path);
             if (prop.compareTo("activeBorderColor") == 0)
             {
                 // handle may activeBorderColor property
                 // .gui.theme.activeBorderColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.activeBorderColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.activeBorderColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2042,11 +2366,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may inactiveBorderColor property
                 // .gui.theme.inactiveBorderColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.inactiveBorderColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.inactiveBorderColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2055,11 +2379,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may searchingActiveBorderColor property
                 // .gui.theme.searchingActiveBorderColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.searchingActiveBorderColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.searchingActiveBorderColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2068,11 +2392,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may optionsTextColor property
                 // .gui.theme.optionsTextColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.optionsTextColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.optionsTextColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2081,11 +2405,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may selectedLineBgColor property
                 // .gui.theme.selectedLineBgColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.selectedLineBgColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.selectedLineBgColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2094,11 +2418,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may selectedRangeBgColor property
                 // .gui.theme.selectedRangeBgColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.selectedRangeBgColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.selectedRangeBgColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2107,11 +2431,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may cherryPickedCommitBgColor property
                 // .gui.theme.cherryPickedCommitBgColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2120,11 +2444,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may cherryPickedCommitFgColor property
                 // .gui.theme.cherryPickedCommitFgColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2133,11 +2457,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may unstagedChangesColor property
                 // .gui.theme.unstagedChangesColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.unstagedChangesColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.unstagedChangesColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
@@ -2146,16 +2470,16 @@ public class lazygit extends ModelChecker
             {
                 // handle may defaultFgColor property
                 // .gui.theme.defaultFgColor
-                res = json_model_3(pval, (path != null ? lpath_17 : null), rep);
+                res = json_model_3(pval, (path != null ? lpath_18 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", (path != null ? lpath_17 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.defaultFgColor]", (path != null ? lpath_17 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui.theme.defaultFgColor]", (path != null ? lpath_18 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.gui.theme]", (path != null ? lpath_17 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.gui.theme]", (path != null ? lpath_18 : null));
             return false;
         }
         return true;
@@ -2178,7 +2502,7 @@ public class lazygit extends ModelChecker
     public boolean _jm_f_47(Object val, Path path, Report rep)
     {
         // .gui.windowSize
-        boolean res = json.isScalar(val) && _jm_cst_12_set.contains(val);
+        boolean res = json.isScalar(val) && _jm_cst_13_set.contains(val);
         if (! res)
         {
             if (rep != null) rep.addEntry("value not in enum [.gui.windowSize.'|']", path);
@@ -2202,24 +2526,24 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_13 = new Path(prop, path);
+            Path lpath_14 = new Path(prop, path);
             if ((pfun = _jm_f_19_map_pmap.get(prop)) != null)
             {
                 // handle 28 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_13 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_14 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.gui]", (path != null ? lpath_13 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.gui]", (path != null ? lpath_14 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.gui]", (path != null ? lpath_13 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.gui]", (path != null ? lpath_14 : null));
             return false;
         }
         return true;
     }
 
-    // check _jm_obj_8_map_jumpToBlock (.keybinding.universal.jumpToBlock)
+    // check _jm_obj_9_map_jumpToBlock (.keybinding.universal.jumpToBlock)
     public boolean _jm_f_49(Object val, Path path, Report rep)
     {
         // .keybinding.universal.jumpToBlock
@@ -2231,7 +2555,7 @@ public class lazygit extends ModelChecker
         return res;
     }
 
-    // check _jm_obj_8_map_optionMenu (.keybinding.universal.optionMenu)
+    // check _jm_obj_9_map_optionMenu (.keybinding.universal.optionMenu)
     public boolean _jm_f_50(Object val, Path path, Report rep)
     {
         // .keybinding.universal.optionMenu
@@ -2245,7 +2569,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.universal
-    public boolean _jm_obj_8(Object val, Path path, Report rep)
+    public boolean _jm_obj_9(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2258,25 +2582,25 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_19 = new Path(prop, path);
-            if ((pfun = _jm_obj_8_map_pmap.get(prop)) != null)
+            Path lpath_20 = new Path(prop, path);
+            if ((pfun = _jm_obj_9_map_pmap.get(prop)) != null)
             {
                 // handle 59 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_19 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_20 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.universal]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.universal]", (path != null ? lpath_20 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.universal]", (path != null ? lpath_19 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.universal]", (path != null ? lpath_20 : null));
             return false;
         }
         return true;
     }
 
     // object .keybinding.status
-    public boolean _jm_obj_9(Object val, Path path, Report rep)
+    public boolean _jm_obj_10(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2289,16 +2613,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_20 = new Path(prop, path);
+            Path lpath_21 = new Path(prop, path);
             if (prop.compareTo("checkForUpdate") == 0)
             {
                 // handle may checkForUpdate property
                 // .keybinding.status.checkForUpdate
-                res = json_model_4(pval, (path != null ? lpath_20 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_21 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.status.checkForUpdate]", (path != null ? lpath_20 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", (path != null ? lpath_21 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.status.checkForUpdate]", (path != null ? lpath_21 : null));
                     return false;
                 }
                 continue;
@@ -2307,16 +2631,16 @@ public class lazygit extends ModelChecker
             {
                 // handle may recentRepos property
                 // .keybinding.status.recentRepos
-                res = json_model_4(pval, (path != null ? lpath_20 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_21 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", (path != null ? lpath_20 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.status.recentRepos]", (path != null ? lpath_20 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", (path != null ? lpath_21 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.status.recentRepos]", (path != null ? lpath_21 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.status]", (path != null ? lpath_20 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.status]", (path != null ? lpath_21 : null));
             return false;
         }
         return true;
@@ -2324,7 +2648,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.files
-    public boolean _jm_obj_10(Object val, Path path, Report rep)
+    public boolean _jm_obj_11(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2337,18 +2661,18 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_21 = new Path(prop, path);
-            if ((pfun = _jm_obj_10_map_pmap.get(prop)) != null)
+            Path lpath_22 = new Path(prop, path);
+            if ((pfun = _jm_obj_11_map_pmap.get(prop)) != null)
             {
                 // handle 14 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_21 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_22 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.files]", (path != null ? lpath_21 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.files]", (path != null ? lpath_22 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.files]", (path != null ? lpath_21 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.files]", (path != null ? lpath_22 : null));
             return false;
         }
         return true;
@@ -2356,7 +2680,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.branches
-    public boolean _jm_obj_11(Object val, Path path, Report rep)
+    public boolean _jm_obj_12(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2369,18 +2693,18 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_22 = new Path(prop, path);
-            if ((pfun = _jm_obj_11_map_pmap.get(prop)) != null)
+            Path lpath_23 = new Path(prop, path);
+            if ((pfun = _jm_obj_12_map_pmap.get(prop)) != null)
             {
                 // handle 13 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_22 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_23 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.branches]", (path != null ? lpath_22 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.branches]", (path != null ? lpath_23 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.branches]", (path != null ? lpath_22 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.branches]", (path != null ? lpath_23 : null));
             return false;
         }
         return true;
@@ -2388,7 +2712,7 @@ public class lazygit extends ModelChecker
 
 
     // object .keybinding.commits
-    public boolean _jm_obj_12(Object val, Path path, Report rep)
+    public boolean _jm_obj_13(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2401,25 +2725,25 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_23 = new Path(prop, path);
-            if ((pfun = _jm_obj_12_map_pmap.get(prop)) != null)
+            Path lpath_24 = new Path(prop, path);
+            if ((pfun = _jm_obj_13_map_pmap.get(prop)) != null)
             {
                 // handle 21 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_23 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_24 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commits]", (path != null ? lpath_23 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commits]", (path != null ? lpath_24 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.commits]", (path != null ? lpath_23 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.commits]", (path != null ? lpath_24 : null));
             return false;
         }
         return true;
     }
 
     // object .keybinding.stash
-    public boolean _jm_obj_13(Object val, Path path, Report rep)
+    public boolean _jm_obj_14(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2432,16 +2756,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_24 = new Path(prop, path);
+            Path lpath_25 = new Path(prop, path);
             if (prop.compareTo("popStash") == 0)
             {
                 // handle may popStash property
                 // .keybinding.stash.popStash
-                res = json_model_4(pval, (path != null ? lpath_24 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_25 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.stash.popStash]", (path != null ? lpath_24 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.stash.popStash]", (path != null ? lpath_25 : null));
                     return false;
                 }
                 continue;
@@ -2450,23 +2774,23 @@ public class lazygit extends ModelChecker
             {
                 // handle may renameStash property
                 // .keybinding.stash.renameStash
-                res = json_model_4(pval, (path != null ? lpath_24 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_25 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", (path != null ? lpath_24 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.stash.renameStash]", (path != null ? lpath_24 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.stash.renameStash]", (path != null ? lpath_25 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.stash]", (path != null ? lpath_24 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.stash]", (path != null ? lpath_25 : null));
             return false;
         }
         return true;
     }
 
     // object .keybinding.commitFiles
-    public boolean _jm_obj_14(Object val, Path path, Report rep)
+    public boolean _jm_obj_15(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2479,28 +2803,28 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_25 = new Path(prop, path);
+            Path lpath_26 = new Path(prop, path);
             if (prop.compareTo("checkoutCommitFile") == 0)
             {
                 // handle may checkoutCommitFile property
                 // .keybinding.commitFiles.checkoutCommitFile
-                res = json_model_4(pval, (path != null ? lpath_25 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_26 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", (path != null ? lpath_25 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", (path != null ? lpath_25 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", (path != null ? lpath_26 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.commitFiles]", (path != null ? lpath_25 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.commitFiles]", (path != null ? lpath_26 : null));
             return false;
         }
         return true;
     }
 
     // object .keybinding.main
-    public boolean _jm_obj_15(Object val, Path path, Report rep)
+    public boolean _jm_obj_16(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2513,16 +2837,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_26 = new Path(prop, path);
+            Path lpath_27 = new Path(prop, path);
             if (prop.compareTo("toggleDragSelect") == 0)
             {
                 // handle may toggleDragSelect property
                 // .keybinding.main.toggleDragSelect
-                res = json_model_4(pval, (path != null ? lpath_26 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_27 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", (path != null ? lpath_26 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.toggleDragSelect]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.toggleDragSelect]", (path != null ? lpath_27 : null));
                     return false;
                 }
                 continue;
@@ -2531,11 +2855,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may toggleDragSelect-alt property
                 // .keybinding.main.'toggleDragSelect-alt'
-                res = json_model_4(pval, (path != null ? lpath_26 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_27 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", (path != null ? lpath_26 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", (path != null ? lpath_27 : null));
                     return false;
                 }
                 continue;
@@ -2544,11 +2868,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may toggleSelectHunk property
                 // .keybinding.main.toggleSelectHunk
-                res = json_model_4(pval, (path != null ? lpath_26 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_27 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", (path != null ? lpath_26 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.toggleSelectHunk]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.toggleSelectHunk]", (path != null ? lpath_27 : null));
                     return false;
                 }
                 continue;
@@ -2557,23 +2881,23 @@ public class lazygit extends ModelChecker
             {
                 // handle may pickBothHunks property
                 // .keybinding.main.pickBothHunks
-                res = json_model_4(pval, (path != null ? lpath_26 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_27 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", (path != null ? lpath_26 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.pickBothHunks]", (path != null ? lpath_26 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main.pickBothHunks]", (path != null ? lpath_27 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.main]", (path != null ? lpath_26 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.main]", (path != null ? lpath_27 : null));
             return false;
         }
         return true;
     }
 
     // object .keybinding.submodules
-    public boolean _jm_obj_16(Object val, Path path, Report rep)
+    public boolean _jm_obj_17(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -2586,16 +2910,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_27 = new Path(prop, path);
+            Path lpath_28 = new Path(prop, path);
             if (prop.compareTo("init") == 0)
             {
                 // handle may init property
                 // .keybinding.submodules.init
-                res = json_model_4(pval, (path != null ? lpath_27 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_28 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules.init]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules.init]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2604,11 +2928,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may update property
                 // .keybinding.submodules.update
-                res = json_model_4(pval, (path != null ? lpath_27 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_28 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules.update]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules.update]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
@@ -2617,16 +2941,16 @@ public class lazygit extends ModelChecker
             {
                 // handle may bulkMenu property
                 // .keybinding.submodules.bulkMenu
-                res = json_model_4(pval, (path != null ? lpath_27 : null), rep);
+                res = json_model_4(pval, (path != null ? lpath_28 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", (path != null ? lpath_27 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules.bulkMenu]", (path != null ? lpath_27 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules.bulkMenu]", (path != null ? lpath_28 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding.submodules]", (path != null ? lpath_27 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding.submodules]", (path != null ? lpath_28 : null));
             return false;
         }
         return true;
@@ -2647,16 +2971,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_18 = new Path(prop, path);
+            Path lpath_19 = new Path(prop, path);
             if (prop.compareTo("universal") == 0)
             {
                 // handle may universal property
                 // .keybinding.universal
-                res = _jm_obj_8(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_9(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.universal]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.universal]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.universal]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.universal]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2665,11 +2989,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may status property
                 // .keybinding.status
-                res = _jm_obj_9(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_10(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.status]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.status]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.status]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.status]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2678,11 +3002,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may files property
                 // .keybinding.files
-                res = _jm_obj_10(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_11(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.files]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.files]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.files]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.files]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2691,11 +3015,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may branches property
                 // .keybinding.branches
-                res = _jm_obj_11(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_12(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.branches]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.branches]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.branches]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.branches]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2704,11 +3028,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may commits property
                 // .keybinding.commits
-                res = _jm_obj_12(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_13(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.commits]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commits]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.commits]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commits]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2717,11 +3041,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may stash property
                 // .keybinding.stash
-                res = _jm_obj_13(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_14(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.stash]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.stash]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.stash]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.stash]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2730,11 +3054,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may commitFiles property
                 // .keybinding.commitFiles
-                res = _jm_obj_14(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_15(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.commitFiles]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commitFiles]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.commitFiles]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.commitFiles]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2743,11 +3067,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may main property
                 // .keybinding.main
-                res = _jm_obj_15(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_16(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.main]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.main]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.main]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
@@ -2756,16 +3080,16 @@ public class lazygit extends ModelChecker
             {
                 // handle may submodules property
                 // .keybinding.submodules
-                res = _jm_obj_16(pval, (path != null ? lpath_18 : null), rep);
+                res = _jm_obj_17(pval, (path != null ? lpath_19 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.keybinding.submodules]", (path != null ? lpath_18 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules]", (path != null ? lpath_18 : null));
+                    if (rep != null) rep.addEntry("unexpected element [.keybinding.submodules]", (path != null ? lpath_19 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.keybinding.submodules]", (path != null ? lpath_19 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.keybinding]", (path != null ? lpath_18 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.keybinding]", (path != null ? lpath_19 : null));
             return false;
         }
         return true;
@@ -2776,7 +3100,7 @@ public class lazygit extends ModelChecker
     public boolean _jm_f_51(Object val, Path path, Report rep)
     {
         // .notARepository
-        boolean res = json.isScalar(val) && _jm_cst_13_set.contains(val);
+        boolean res = json.isScalar(val) && _jm_cst_14_set.contains(val);
         if (! res)
         {
             if (rep != null) rep.addEntry("value not in enum [.notARepository.'|']", path);
@@ -2800,7 +3124,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_28 = new Path(prop, path);
+            Path lpath_29 = new Path(prop, path);
             if (prop.compareTo("copyToClipboardCmd") == 0)
             {
                 // handle may copyToClipboardCmd property
@@ -2808,8 +3132,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.copyToClipboardCmd]", (path != null ? lpath_28 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.os.copyToClipboardCmd]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.copyToClipboardCmd]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.os.copyToClipboardCmd]", (path != null ? lpath_29 : null));
                     return false;
                 }
                 continue;
@@ -2818,11 +3142,11 @@ public class lazygit extends ModelChecker
             {
                 // handle may editPreset property
                 // .os.editPreset
-                res = json.isScalar(pval) && _jm_cst_14_set.contains(pval);
+                res = json.isScalar(pval) && _jm_cst_15_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.os.editPreset.'|']", (path != null ? lpath_28 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.os.editPreset]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.os.editPreset.'|']", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.os.editPreset]", (path != null ? lpath_29 : null));
                     return false;
                 }
                 continue;
@@ -2834,8 +3158,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.edit]", (path != null ? lpath_28 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.os.edit]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.edit]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.os.edit]", (path != null ? lpath_29 : null));
                     return false;
                 }
                 continue;
@@ -2847,8 +3171,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.editAtLine]", (path != null ? lpath_28 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.os.editAtLine]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.editAtLine]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.os.editAtLine]", (path != null ? lpath_29 : null));
                     return false;
                 }
                 continue;
@@ -2860,8 +3184,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.editAtLineAndWait]", (path != null ? lpath_28 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.os.editAtLineAndWait]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.editAtLineAndWait]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.os.editAtLineAndWait]", (path != null ? lpath_29 : null));
                     return false;
                 }
                 continue;
@@ -2873,8 +3197,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.open]", (path != null ? lpath_28 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.os.open]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.open]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.os.open]", (path != null ? lpath_29 : null));
                     return false;
                 }
                 continue;
@@ -2886,13 +3210,13 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.openLink]", (path != null ? lpath_28 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.os.openLink]", (path != null ? lpath_28 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.os.openLink]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.os.openLink]", (path != null ? lpath_29 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.os]", (path != null ? lpath_28 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.os]", (path != null ? lpath_29 : null));
             return false;
         }
         return true;
@@ -2937,7 +3261,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_29 = new Path(prop, path);
+            Path lpath_30 = new Path(prop, path);
             if (prop.compareTo("refreshInterval") == 0)
             {
                 // handle may refreshInterval property
@@ -2945,8 +3269,8 @@ public class lazygit extends ModelChecker
                 res = json.isInteger(pval) && json.asLong(pval) >= 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a 0 strict int [.refresher.refreshInterval]", (path != null ? lpath_29 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.refresher.refreshInterval]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("not a 0 strict int [.refresher.refreshInterval]", (path != null ? lpath_30 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.refresher.refreshInterval]", (path != null ? lpath_30 : null));
                     return false;
                 }
                 continue;
@@ -2958,13 +3282,13 @@ public class lazygit extends ModelChecker
                 res = json.isInteger(pval) && json.asLong(pval) >= 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a 0 strict int [.refresher.fetchInterval]", (path != null ? lpath_29 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.refresher.fetchInterval]", (path != null ? lpath_29 : null));
+                    if (rep != null) rep.addEntry("not a 0 strict int [.refresher.fetchInterval]", (path != null ? lpath_30 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.refresher.fetchInterval]", (path != null ? lpath_30 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.refresher]", (path != null ? lpath_29 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.refresher]", (path != null ? lpath_30 : null));
             return false;
         }
         return true;
@@ -2990,22 +3314,22 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_30 = new Path(prop, path);
+            Path lpath_31 = new Path(prop, path);
             if (_jm_re_1(prop, path, rep))
             {
                 // handle 1 re props
                 // .services.'/./'
                 // "/^[^:]+:[^:]+$/"
-                res = json.isString(pval) && _jm_re_2(json.asString(pval), (path != null ? lpath_30 : null), rep);
+                res = json.isString(pval) && _jm_re_2(json.asString(pval), (path != null ? lpath_31 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", (path != null ? lpath_30 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", (path != null ? lpath_31 : null));
                     return false;
                 }
             }
             else
             {
-                if (rep != null) rep.addEntry("unexpected prop [.services]", (path != null ? lpath_30 : null));
+                if (rep != null) rep.addEntry("unexpected prop [.services]", (path != null ? lpath_31 : null));
                 return false;
             }
         }
@@ -3028,16 +3352,16 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_31 = new Path(prop, path);
+            Path lpath_32 = new Path(prop, path);
             if (prop.compareTo("method") == 0)
             {
                 // handle may method property
                 // .update.method
-                res = json.isScalar(pval) && _jm_cst_15_set.contains(pval);
+                res = json.isScalar(pval) && _jm_cst_16_set.contains(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("value not in enum [.update.method.'|']", (path != null ? lpath_31 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.update.method]", (path != null ? lpath_31 : null));
+                    if (rep != null) rep.addEntry("value not in enum [.update.method.'|']", (path != null ? lpath_32 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.update.method]", (path != null ? lpath_32 : null));
                     return false;
                 }
                 continue;
@@ -3049,13 +3373,13 @@ public class lazygit extends ModelChecker
                 res = json.isInteger(pval) && json.asLong(pval) >= 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("not a 0 strict int [.update.days]", (path != null ? lpath_31 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.update.days]", (path != null ? lpath_31 : null));
+                    if (rep != null) rep.addEntry("not a 0 strict int [.update.days]", (path != null ? lpath_32 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.update.days]", (path != null ? lpath_32 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.update]", (path != null ? lpath_31 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.update]", (path != null ? lpath_32 : null));
             return false;
         }
         return true;
@@ -3078,18 +3402,18 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_4 = new Path(prop, path);
+            Path lpath_5 = new Path(prop, path);
             if ((pfun = json_model_1_map_pmap.get(prop)) != null)
             {
                 // handle 13 may props
-                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_4 : null), rep)))
+                if (pfun != null && ! (pfun.call(pval, (path != null ? lpath_5 : null), rep)))
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.]", (path != null ? lpath_5 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.]", (path != null ? lpath_4 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.]", (path != null ? lpath_5 : null));
             return false;
         }
         return true;
@@ -3135,32 +3459,40 @@ public class lazygit extends ModelChecker
             _jm_map_0_cmap.put(json.safeJSON("\"menu\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_2(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"menuFromCommand\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
             _jm_cst_3_set = new HashSet<Object>();
-            _jm_cst_3_set.add(json.safeJSON("\"status\""));
+            _jm_cst_3_set.add(json.safeJSON("\"authors\""));
+            _jm_cst_3_set.add(json.safeJSON("\"branches\""));
             _jm_cst_3_set.add(json.safeJSON("\"files\""));
-            _jm_cst_3_set.add(json.safeJSON("\"worktrees\""));
-            _jm_cst_3_set.add(json.safeJSON("\"localBranches\""));
+            _jm_cst_3_set.add(json.safeJSON("\"refs\""));
             _jm_cst_3_set.add(json.safeJSON("\"remotes\""));
             _jm_cst_3_set.add(json.safeJSON("\"remoteBranches\""));
             _jm_cst_3_set.add(json.safeJSON("\"tags\""));
-            _jm_cst_3_set.add(json.safeJSON("\"commits\""));
-            _jm_cst_3_set.add(json.safeJSON("\"reflogCommits\""));
-            _jm_cst_3_set.add(json.safeJSON("\"subCommits\""));
-            _jm_cst_3_set.add(json.safeJSON("\"commitFiles\""));
-            _jm_cst_3_set.add(json.safeJSON("\"stash\""));
-            _jm_cst_3_set.add(json.safeJSON("\"global\""));
-            _jm_re_1_pat = Pattern.compile(".");
             _jm_cst_4_set = new HashSet<Object>();
-            _jm_cst_4_set.add(json.safeJSON("\"date-order\""));
-            _jm_cst_4_set.add(json.safeJSON("\"author-date-order\""));
-            _jm_cst_4_set.add(json.safeJSON("\"topo-order\""));
-            _jm_cst_4_set.add(json.safeJSON("\"default\""));
+            _jm_cst_4_set.add(json.safeJSON("\"status\""));
+            _jm_cst_4_set.add(json.safeJSON("\"files\""));
+            _jm_cst_4_set.add(json.safeJSON("\"worktrees\""));
+            _jm_cst_4_set.add(json.safeJSON("\"localBranches\""));
+            _jm_cst_4_set.add(json.safeJSON("\"remotes\""));
+            _jm_cst_4_set.add(json.safeJSON("\"remoteBranches\""));
+            _jm_cst_4_set.add(json.safeJSON("\"tags\""));
+            _jm_cst_4_set.add(json.safeJSON("\"commits\""));
+            _jm_cst_4_set.add(json.safeJSON("\"reflogCommits\""));
+            _jm_cst_4_set.add(json.safeJSON("\"subCommits\""));
+            _jm_cst_4_set.add(json.safeJSON("\"commitFiles\""));
+            _jm_cst_4_set.add(json.safeJSON("\"stash\""));
+            _jm_cst_4_set.add(json.safeJSON("\"global\""));
+            _jm_re_1_pat = Pattern.compile(".");
             _jm_cst_5_set = new HashSet<Object>();
-            _jm_cst_5_set.add(json.safeJSON("\"always\""));
-            _jm_cst_5_set.add(json.safeJSON("\"never\""));
-            _jm_cst_5_set.add(json.safeJSON("\"when-maximised\""));
+            _jm_cst_5_set.add(json.safeJSON("\"date-order\""));
+            _jm_cst_5_set.add(json.safeJSON("\"author-date-order\""));
+            _jm_cst_5_set.add(json.safeJSON("\"topo-order\""));
+            _jm_cst_5_set.add(json.safeJSON("\"default\""));
             _jm_cst_6_set = new HashSet<Object>();
             _jm_cst_6_set.add(json.safeJSON("\"always\""));
             _jm_cst_6_set.add(json.safeJSON("\"never\""));
+            _jm_cst_6_set.add(json.safeJSON("\"when-maximised\""));
+            _jm_cst_7_set = new HashSet<Object>();
+            _jm_cst_7_set.add(json.safeJSON("\"always\""));
+            _jm_cst_7_set.add(json.safeJSON("\"never\""));
             _jm_f_3_map_pmap = new HashMap<String, Checker>();
             _jm_f_3_map_pmap.put("allBranchesLogCmd", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_4(o, p, r);} });
             _jm_f_3_map_pmap.put("autoFetch", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_5(o, p, r);} });
@@ -3178,36 +3510,36 @@ public class lazygit extends ModelChecker
             _jm_f_3_map_pmap.put("paging", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_16(o, p, r);} });
             _jm_f_3_map_pmap.put("parseEmoji", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_17(o, p, r);} });
             _jm_f_3_map_pmap.put("skipHookPrefix", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_18(o, p, r);} });
-            _jm_cst_7_set = new HashSet<Object>();
-            _jm_cst_7_set.add(json.safeJSON("\"single\""));
-            _jm_cst_7_set.add(json.safeJSON("\"double\""));
-            _jm_cst_7_set.add(json.safeJSON("\"rounded\""));
-            _jm_cst_7_set.add(json.safeJSON("\"hidden\""));
             _jm_cst_8_set = new HashSet<Object>();
-            _jm_cst_8_set.add(json.safeJSON("\"auto\""));
-            _jm_cst_8_set.add(json.safeJSON("\"en\""));
-            _jm_cst_8_set.add(json.safeJSON("\"zh-CN\""));
-            _jm_cst_8_set.add(json.safeJSON("\"zh-TW\""));
-            _jm_cst_8_set.add(json.safeJSON("\"pl\""));
-            _jm_cst_8_set.add(json.safeJSON("\"nl\""));
-            _jm_cst_8_set.add(json.safeJSON("\"ja\""));
-            _jm_cst_8_set.add(json.safeJSON("\"ko\""));
-            _jm_cst_8_set.add(json.safeJSON("\"ru\""));
+            _jm_cst_8_set.add(json.safeJSON("\"single\""));
+            _jm_cst_8_set.add(json.safeJSON("\"double\""));
+            _jm_cst_8_set.add(json.safeJSON("\"rounded\""));
+            _jm_cst_8_set.add(json.safeJSON("\"hidden\""));
             _jm_cst_9_set = new HashSet<Object>();
-            _jm_cst_9_set.add(json.safeJSON("\"horizontal\""));
-            _jm_cst_9_set.add(json.safeJSON("\"flexible\""));
-            _jm_cst_9_set.add(json.safeJSON("\"vertical\""));
+            _jm_cst_9_set.add(json.safeJSON("\"auto\""));
+            _jm_cst_9_set.add(json.safeJSON("\"en\""));
+            _jm_cst_9_set.add(json.safeJSON("\"zh-CN\""));
+            _jm_cst_9_set.add(json.safeJSON("\"zh-TW\""));
+            _jm_cst_9_set.add(json.safeJSON("\"pl\""));
+            _jm_cst_9_set.add(json.safeJSON("\"nl\""));
+            _jm_cst_9_set.add(json.safeJSON("\"ja\""));
+            _jm_cst_9_set.add(json.safeJSON("\"ko\""));
+            _jm_cst_9_set.add(json.safeJSON("\"ru\""));
             _jm_cst_10_set = new HashSet<Object>();
-            _jm_cst_10_set.add(json.safeJSON("\"2\""));
-            _jm_cst_10_set.add(json.safeJSON("\"3\""));
-            _jm_cst_10_set.add(json.safeJSON("\"\""));
+            _jm_cst_10_set.add(json.safeJSON("\"horizontal\""));
+            _jm_cst_10_set.add(json.safeJSON("\"flexible\""));
+            _jm_cst_10_set.add(json.safeJSON("\"vertical\""));
             _jm_cst_11_set = new HashSet<Object>();
-            _jm_cst_11_set.add(json.safeJSON("\"auto\""));
-            _jm_cst_11_set.add(json.safeJSON("\"always\""));
+            _jm_cst_11_set.add(json.safeJSON("\"2\""));
+            _jm_cst_11_set.add(json.safeJSON("\"3\""));
+            _jm_cst_11_set.add(json.safeJSON("\"\""));
             _jm_cst_12_set = new HashSet<Object>();
-            _jm_cst_12_set.add(json.safeJSON("\"normal\""));
-            _jm_cst_12_set.add(json.safeJSON("\"half\""));
-            _jm_cst_12_set.add(json.safeJSON("\"full\""));
+            _jm_cst_12_set.add(json.safeJSON("\"auto\""));
+            _jm_cst_12_set.add(json.safeJSON("\"always\""));
+            _jm_cst_13_set = new HashSet<Object>();
+            _jm_cst_13_set.add(json.safeJSON("\"normal\""));
+            _jm_cst_13_set.add(json.safeJSON("\"half\""));
+            _jm_cst_13_set.add(json.safeJSON("\"full\""));
             _jm_f_19_map_pmap = new HashMap<String, Checker>();
             _jm_f_19_map_pmap.put("animateExplosion", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_20(o, p, r);} });
             _jm_f_19_map_pmap.put("authorColors", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_21(o, p, r);} });
@@ -3237,139 +3569,139 @@ public class lazygit extends ModelChecker
             _jm_f_19_map_pmap.put("theme", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_45(o, p, r);} });
             _jm_f_19_map_pmap.put("timeFormat", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_46(o, p, r);} });
             _jm_f_19_map_pmap.put("windowSize", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_47(o, p, r);} });
-            _jm_obj_8_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_8_map_pmap.put("confirm", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("copyToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("createPatchOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("createRebaseOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("decreaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("diffingMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("diffingMenu-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("edit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("executeCustomCommand", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("extrasMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("filteringMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("goInto", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("gotoBottom", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("gotoTop", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("increaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("jumpToBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_49(o, p, r);} });
-            _jm_obj_8_map_pmap.put("new", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("nextTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("openFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("openRecentRepos", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("optionMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_50(o, p, r);} });
-            _jm_obj_8_map_pmap.put("optionMenu-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("prevTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("pullFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("pushFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("quit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("quit-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("quitWithoutChangingDirectory", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("redo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("refresh", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("remove", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("return", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollDownMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollDownMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollDownMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollLeft", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollRight", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollUpMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollUpMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("scrollUpMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("select", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("submitEditorText", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("togglePanel", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("toggleWhitespaceInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_8_map_pmap.put("undo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_10_map_pmap.put("amendLastCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("commitChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("commitChangesWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("commitChangesWithoutHook", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("fetch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("ignoreFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("openMergeTool", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("openStatusFilter", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("refreshFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("stashAllChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("toggleStagedAll", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("toggleTreeView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("viewResetOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_10_map_pmap.put("viewStashOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap = new HashMap<String, Checker>();
+            _jm_obj_9_map_pmap.put("confirm", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("copyToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("createPatchOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("createRebaseOptionsMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("decreaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("diffingMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("diffingMenu-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("edit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("executeCustomCommand", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("extrasMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("filteringMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("goInto", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("gotoBottom", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("gotoTop", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("increaseContextInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("jumpToBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_49(o, p, r);} });
+            _jm_obj_9_map_pmap.put("new", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("nextTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("openFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("openRecentRepos", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("optionMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_50(o, p, r);} });
+            _jm_obj_9_map_pmap.put("optionMenu-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevBlock", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevBlock-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevItem", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevItem-alt", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevMatch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevPage", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevScreenMode", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("prevTab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("pullFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("pushFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("quit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("quit-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("quitWithoutChangingDirectory", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("redo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("refresh", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("remove", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("return", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollDownMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollDownMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollDownMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollLeft", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollRight", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollUpMain", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollUpMain-alt1", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("scrollUpMain-alt2", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("select", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("submitEditorText", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("togglePanel", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("toggleWhitespaceInDiffView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_9_map_pmap.put("undo", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             _jm_obj_11_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_11_map_pmap.put("checkoutBranchByName", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("createPullRequest", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("createTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("fastForward", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("fetchRemote", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("forceCheckoutBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("mergeIntoCurrentBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("pushTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("rebaseBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("renameBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("setUpstream", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("viewGitFlowOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_11_map_pmap.put("viewPullRequestOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("amendLastCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("commitChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("commitChangesWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("commitChangesWithoutHook", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("fetch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("ignoreFile", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("openMergeTool", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("openStatusFilter", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("refreshFiles", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("stashAllChanges", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("toggleStagedAll", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("toggleTreeView", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("viewResetOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_11_map_pmap.put("viewStashOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             _jm_obj_12_map_pmap = new HashMap<String, Checker>();
-            _jm_obj_12_map_pmap.put("amendToCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("checkoutCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("cherryPickCopy", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("cherryPickCopyRange", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("copyCommitMessageToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("createFixupCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("markCommitAsFixup", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("moveDownCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("moveUpCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("openLogMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("pasteCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("pickCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("renameCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("renameCommitWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("resetCherryPick", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("revertCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("squashAboveCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("squashDown", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("tagCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("viewBisectOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_obj_12_map_pmap.put("viewResetOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_cst_13_set = new HashSet<Object>();
-            _jm_cst_13_set.add(json.safeJSON("\"prompt\""));
-            _jm_cst_13_set.add(json.safeJSON("\"create\""));
-            _jm_cst_13_set.add(json.safeJSON("\"skip\""));
-            _jm_cst_13_set.add(json.safeJSON("\"quit\""));
+            _jm_obj_12_map_pmap.put("checkoutBranchByName", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("createPullRequest", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("createTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("fastForward", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("fetchRemote", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("forceCheckoutBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("mergeIntoCurrentBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("pushTag", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("rebaseBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("renameBranch", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("setUpstream", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("viewGitFlowOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_12_map_pmap.put("viewPullRequestOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap = new HashMap<String, Checker>();
+            _jm_obj_13_map_pmap.put("amendToCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("checkoutCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("cherryPickCopy", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("cherryPickCopyRange", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("copyCommitMessageToClipboard", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("createFixupCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("markCommitAsFixup", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("moveDownCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("moveUpCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("openLogMenu", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("pasteCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("pickCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("renameCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("renameCommitWithEditor", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("resetCherryPick", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("revertCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("squashAboveCommits", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("squashDown", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("tagCommit", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("viewBisectOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
+            _jm_obj_13_map_pmap.put("viewResetOptions", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             _jm_cst_14_set = new HashSet<Object>();
-            _jm_cst_14_set.add(json.safeJSON("\"vim\""));
-            _jm_cst_14_set.add(json.safeJSON("\"nvim\""));
-            _jm_cst_14_set.add(json.safeJSON("\"emacs\""));
-            _jm_cst_14_set.add(json.safeJSON("\"nano\""));
-            _jm_cst_14_set.add(json.safeJSON("\"vscode\""));
-            _jm_cst_14_set.add(json.safeJSON("\"sublime\""));
-            _jm_cst_14_set.add(json.safeJSON("\"bbedit\""));
-            _jm_cst_14_set.add(json.safeJSON("\"kakoune\""));
-            _jm_cst_14_set.add(json.safeJSON("\"helix\""));
-            _jm_cst_14_set.add(json.safeJSON("\"xcode\""));
-            _jm_cst_14_set.add(json.safeJSON("\"\""));
-            _jm_re_2_pat = Pattern.compile("^[^:]+:[^:]+$");
+            _jm_cst_14_set.add(json.safeJSON("\"prompt\""));
+            _jm_cst_14_set.add(json.safeJSON("\"create\""));
+            _jm_cst_14_set.add(json.safeJSON("\"skip\""));
+            _jm_cst_14_set.add(json.safeJSON("\"quit\""));
             _jm_cst_15_set = new HashSet<Object>();
-            _jm_cst_15_set.add(json.safeJSON("\"prompt\""));
-            _jm_cst_15_set.add(json.safeJSON("\"background\""));
-            _jm_cst_15_set.add(json.safeJSON("\"never\""));
+            _jm_cst_15_set.add(json.safeJSON("\"vim\""));
+            _jm_cst_15_set.add(json.safeJSON("\"nvim\""));
+            _jm_cst_15_set.add(json.safeJSON("\"emacs\""));
+            _jm_cst_15_set.add(json.safeJSON("\"nano\""));
+            _jm_cst_15_set.add(json.safeJSON("\"vscode\""));
+            _jm_cst_15_set.add(json.safeJSON("\"sublime\""));
+            _jm_cst_15_set.add(json.safeJSON("\"bbedit\""));
+            _jm_cst_15_set.add(json.safeJSON("\"kakoune\""));
+            _jm_cst_15_set.add(json.safeJSON("\"helix\""));
+            _jm_cst_15_set.add(json.safeJSON("\"xcode\""));
+            _jm_cst_15_set.add(json.safeJSON("\"\""));
+            _jm_re_2_pat = Pattern.compile("^[^:]+:[^:]+$");
+            _jm_cst_16_set = new HashSet<Object>();
+            _jm_cst_16_set.add(json.safeJSON("\"prompt\""));
+            _jm_cst_16_set.add(json.safeJSON("\"background\""));
+            _jm_cst_16_set.add(json.safeJSON("\"never\""));
             json_model_1_map_pmap = new HashMap<String, Checker>();
             json_model_1_map_pmap.put("confirmOnQuit", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_0(o, p, r);} });
             json_model_1_map_pmap.put("customCommands", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_1(o, p, r);} });
@@ -3414,26 +3746,27 @@ public class lazygit extends ModelChecker
             _jm_cst_2_set = null;
             _jm_map_0_cmap = null;
             _jm_cst_3_set = null;
-            _jm_re_1_pat = null;
             _jm_cst_4_set = null;
+            _jm_re_1_pat = null;
             _jm_cst_5_set = null;
             _jm_cst_6_set = null;
-            _jm_f_3_map_pmap = null;
             _jm_cst_7_set = null;
+            _jm_f_3_map_pmap = null;
             _jm_cst_8_set = null;
             _jm_cst_9_set = null;
             _jm_cst_10_set = null;
             _jm_cst_11_set = null;
             _jm_cst_12_set = null;
+            _jm_cst_13_set = null;
             _jm_f_19_map_pmap = null;
-            _jm_obj_8_map_pmap = null;
-            _jm_obj_10_map_pmap = null;
+            _jm_obj_9_map_pmap = null;
             _jm_obj_11_map_pmap = null;
             _jm_obj_12_map_pmap = null;
-            _jm_cst_13_set = null;
+            _jm_obj_13_map_pmap = null;
             _jm_cst_14_set = null;
-            _jm_re_2_pat = null;
             _jm_cst_15_set = null;
+            _jm_re_2_pat = null;
+            _jm_cst_16_set = null;
             json_model_1_map_pmap = null;
             lazygit_map_pmap = null;
         }

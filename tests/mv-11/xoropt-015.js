@@ -127,13 +127,6 @@ function json_model_5(val, path, rep)
                 compats_0 &= 0x1
                 must_0_0 += 1
             }
-            else if (prop_0 == "Z")
-            {
-                // .'$Ee'.'|'.*.Z
-                res = typeof pval_0 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path])
-            }
             else if (prop_0 == "Y")
             {
                 // .'$Ee'.'|'.*.Y
@@ -142,6 +135,13 @@ function json_model_5(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'$Ee'.'|'.*.Y]", path])
                 compats_0 &= 0x2
                 must_1_0 += 1
+            }
+            else if (prop_0 == "Z")
+            {
+                // .'$Ee'.'|'.*.Z
+                res = typeof pval_0 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path])
             }
             else
             {
@@ -152,7 +152,7 @@ function json_model_5(val, path, rep)
             if (compats_0 == 0x0)
             {
                 res = false
-                rep !== null && rep.push(["no option left  [.'$Ee'.'|']", path])
+                rep !== null && rep.push(["no compatible object left [.'$Ee'.'|']", path])
             }
             if (! res)
                 break

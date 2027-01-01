@@ -83,33 +83,82 @@ function _jm_obj_2(val, path, rep)
 // check $Int (.'$Int')
 function json_model_2(val, path, rep)
 {
+    let res
     // .'$Int'
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        let tag_0
-        if ((tag_0 = val["t"]) != null)
+        // .'$Int'.'|'
+        res = true
+        let compats_0 = 7
+        let must_0_0 = 0
+        let must_1_0 = 0
+        let must_2_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            let fun_0
-            if (typeof tag_0 == 'number' && Number.isInteger(tag_0))
+            if (prop_0 == "t")
             {
-                let vtag_0 = tag_0
-                if (vtag_0 == 0)
-                    fun_0 = _jm_obj_0
-                else if (vtag_0 == 1)
-                    fun_0 = _jm_obj_1
-                else if (vtag_0 == 2)
-                    fun_0 = _jm_obj_2
+                // .'$Int'.'|'.*.t
+                if (typeof pval_0 == 'number' && Number.isInteger(pval_0))
+                {
+                    let tpval_0 = pval_0
+                    if (tpval_0 == 0)
+                    {
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (tpval_0 == 1)
+                    {
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    }
+                    else if (tpval_0 == 2)
+                    {
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    }
+                    else
+                        // unexpected const value
+                        res = false
+                }
                 else
-                    fun_0 = undefined
+                    // unexpected value type
+                    res = false
+            }
+            else if (prop_0 == "a")
+            {
+                // .'$Int'.'|'.*.a
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x1
+                must_0_0 += 1
+            }
+            else if (prop_0 == "b")
+            {
+                // .'$Int'.'|'.*.b
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x2
+                must_1_0 += 1
+            }
+            else if (prop_0 == "c")
+            {
+                // .'$Int'.'|'.*.c
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x4
+                must_2_0 += 1
             }
             else
-                fun_0 = undefined
-            res = fun_0 !== undefined && fun_0(val, null, null)
+                // closed
+                res = false
+            if (compats_0 == 0x0)
+                res = false
+            if (! res)
+                break
         }
-        else
-            res = false
+        if (res)
+            // must checks
+            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2
     }
+    else
+        res = false
     return res
 }
 
@@ -185,33 +234,82 @@ function _jm_obj_5(val, path, rep)
 // check $Str (.'$Str')
 function json_model_3(val, path, rep)
 {
+    let res
     // .'$Str'
-    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
-    if (res)
+    if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        let tag_1
-        if ((tag_1 = val["t"]) != null)
+        // .'$Str'.'|'
+        res = true
+        let compats_1 = 7
+        let must_0_1 = 0
+        let must_1_1 = 0
+        let must_2_1 = 0
+        for (const [prop_1, pval_1] of Object.entries(val))
         {
-            let fun_1
-            if (typeof tag_1 == 'string')
+            if (prop_1 == "t")
             {
-                let vtag_1 = tag_1
-                if (vtag_1 == "a")
-                    fun_1 = _jm_obj_3
-                else if (vtag_1 == "b")
-                    fun_1 = _jm_obj_4
-                else if (vtag_1 == "c")
-                    fun_1 = _jm_obj_5
+                // .'$Str'.'|'.*.t
+                if (typeof pval_1 == 'string')
+                {
+                    let tpval_1 = pval_1
+                    if (tpval_1 == "a")
+                    {
+                        compats_1 &= 0x1
+                        must_0_1 += 1
+                    }
+                    else if (tpval_1 == "b")
+                    {
+                        compats_1 &= 0x2
+                        must_1_1 += 1
+                    }
+                    else if (tpval_1 == "c")
+                    {
+                        compats_1 &= 0x4
+                        must_2_1 += 1
+                    }
+                    else
+                        // unexpected const value
+                        res = false
+                }
                 else
-                    fun_1 = undefined
+                    // unexpected value type
+                    res = false
+            }
+            else if (prop_1 == "a")
+            {
+                // .'$Str'.'|'.*.a
+                res = typeof pval_1 == 'string'
+                compats_1 &= 0x1
+                must_0_1 += 1
+            }
+            else if (prop_1 == "b")
+            {
+                // .'$Str'.'|'.*.b
+                res = typeof pval_1 == 'string'
+                compats_1 &= 0x2
+                must_1_1 += 1
+            }
+            else if (prop_1 == "c")
+            {
+                // .'$Str'.'|'.*.c
+                res = typeof pval_1 == 'string'
+                compats_1 &= 0x4
+                must_2_1 += 1
             }
             else
-                fun_1 = undefined
-            res = fun_1 !== undefined && fun_1(val, null, null)
+                // closed
+                res = false
+            if (compats_1 == 0x0)
+                res = false
+            if (! res)
+                break
         }
-        else
-            res = false
+        if (res)
+            // must checks
+            res = (compats_1 & 0x1) != 0 && must_0_1 == 2 || (compats_1 & 0x2) != 0 && must_1_1 == 2 || (compats_1 & 0x4) != 0 && must_2_1 == 2
     }
+    else
+        res = false
     return res
 }
 

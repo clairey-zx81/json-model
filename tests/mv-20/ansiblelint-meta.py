@@ -4906,7 +4906,7 @@ def json_model_58(val: Jsonable, path: Path, rep: Report) -> bool:
                         pass
                     if compats_0 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.'$DependencyModel'.'&'.1.'|']", path))
+                        rep is None or rep.append(("no compatible object left [.'$DependencyModel'.'&'.1.'|']", path))
                     if not res:
                         break
                 if res:

@@ -1,7 +1,7 @@
 xoropt-002.values.json[0]: PASS
 xoropt-002.values.json[1]: PASS
 xoropt-002.values.json[2]: PASS
-xoropt-002.values.json[3]: FAIL (.: no option left  [.'|']; .: unexpected object [.'|'])
+xoropt-002.values.json[3]: FAIL (.: no compatible object left [.'|']; .: unexpected object [.'|'])
 xoropt-002.values.json[4]: FAIL (.: failed mandatory prop check [.'|'])
 xoropt-002.values.json[5]: FAIL (.: unexpected type [.'|'])
 xoropt-002.values.json[6]: FAIL (.: unexpected type [.'|'])

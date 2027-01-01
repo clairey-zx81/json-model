@@ -29,18 +29,18 @@ sub json_model_1($$$)
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "b")
+            if ($prop_0 eq "a")
+            {
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $shared_must_0++;
+            }
+            elsif ($prop_0 eq "b")
             {
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $compats_0 &= 0x7;
                 $must_0_0++;
                 $must_1_0++;
                 $must_2_0++;
-            }
-            elsif ($prop_0 eq "a")
-            {
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                $shared_must_0++;
             }
             elsif ($prop_0 eq "d")
             {

@@ -7786,7 +7786,7 @@ sub json_model_58($$$)
                     if ($compats_0 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.'\$DependencyModel'.'&'.1.'|']", $path] if defined $rep;
+                        push @$rep, ["no compatible object left [.'\$DependencyModel'.'&'.1.'|']", $path] if defined $rep;
                     }
                     last unless $res;
                 }

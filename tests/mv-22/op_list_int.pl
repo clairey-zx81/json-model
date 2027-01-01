@@ -301,33 +301,154 @@ sub _jm_obj_3($$$)
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"t"}))
+        # .'|'
+        $res = 1;
+        my $compats_0 = 15;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
+        my $must_3_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            if (defined($fun_0))
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
             {
-                $res = &$fun_0($val, $path, $rep);
+                # .'|'.*.t
+                if (jm_is_integer($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 == 0)
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 == 2)
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 == 4)
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 == 6)
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 == 8)
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 == 1)
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    elsif ($tpval_0 == 3)
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    elsif ($tpval_0 == 5)
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    elsif ($tpval_0 == 7)
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    elsif ($tpval_0 == 9)
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    elsif ($tpval_0 == 10)
+                    {
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_0 eq "z")
+            {
+                # .'|'.*.z
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                push @$rep, ["not a 1 strict int [.'|'.*.z]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x1;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "p")
+            {
+                # .'|'.*.p
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                push @$rep, ["not a 1 strict int [.'|'.*.p]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "i")
+            {
+                # .'|'.*.i
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                push @$rep, ["not a 1 strict int [.'|'.*.i]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x4;
+                $must_2_0++;
+            }
+            elsif ($prop_0 eq "d")
+            {
+                # .'|'.*.d
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                push @$rep, ["not a 1 strict int [.'|'.*.d]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x8;
+                $must_3_0++;
             }
             else
             {
+                # closed
                 $res = 0;
-                push @$rep, ["tag <t> value not found [.'|']", $path] if defined $rep;
+                push @$rep, ["unexpected prop on closed object [.'|']", $path] if defined $rep;
             }
+            if ($compats_0 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no compatible object left [.'|']", $path] if defined $rep;
+            }
+            last unless $res;
+        }
+        if ($res)
+        {
+            # must checks
+            $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 || ($compats_0 & 0x4) && $must_2_0 == 2 || ($compats_0 & 0x8) && $must_3_0 == 2;
+            push @$rep, ["failed mandatory prop check [.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            $res = 0;
-            push @$rep, ["tag prop <t> is missing [.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        push @$rep, ["value is not an object [.'|']", $path] if defined $rep;
+        $res = 0;
+        push @$rep, ["unexpected type [.'|']", $path] if defined $rep;
     }
     return $res;
 }

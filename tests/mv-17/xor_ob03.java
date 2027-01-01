@@ -180,6 +180,7 @@ public class xor_ob03 extends ModelChecker
         }
         Path lpath;
         Object pval;
+        boolean res;
         if (! ((pval = json.objectValue(val, "movie")) != null))
         {
             if (rep != null) rep.addEntry("missing mandatory prop <movie> [.]", path);
@@ -187,30 +188,113 @@ public class xor_ob03 extends ModelChecker
         }
         lpath = new Path("movie", path);
         // .movie
-        boolean res = json.isObject(pval);
-        if (res)
+        if (json.isObject(pval))
         {
-            Object tag_0;
-            if ((tag_0 = json.objectValue(pval, "t")) != null)
+            // .movie.'|'
+            res = true;
+            long compats_0 = 7;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            long must_2_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(pval);
+            while (prop_0_loop.hasNext())
             {
-                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                if (fun_0 != null)
-                    res = fun_0.call(pval, (path != null ? lpath : null), rep);
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(pval, prop_0);
+                if (prop_0.compareTo("t") == 0)
+                {
+                    // .movie.'|'.*.t
+                    if (json.isString(pval_0))
+                    {
+                        String tpval_0 = json.asString(pval_0);
+                        if (tpval_0.compareTo("fr") == 0)
+                        {
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("en") == 0)
+                        {
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("ru") == 0)
+                        {
+                            compats_0 &= 0x4;
+                            must_2_0 += 1;
+                        }
+                        else
+                            // unexpected const value
+                            res = false;
+                    }
+                    else
+                        // unexpected value type
+                        res = false;
+                }
+                else if (prop_0.compareTo("titre") == 0)
+                {
+                    // .movie.'|'.*.titre
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.*.titre]", (path != null ? lpath : null));
+                    }
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
+                }
+                else if (prop_0.compareTo("title") == 0)
+                {
+                    // .movie.'|'.*.title
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.*.title]", (path != null ? lpath : null));
+                    }
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("suti") == 0)
+                {
+                    // .movie.'|'.*.suti
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.*.suti]", (path != null ? lpath : null));
+                    }
+                    compats_0 &= 0x4;
+                    must_2_0 += 1;
+                }
                 else
                 {
+                    // closed
                     res = false;
-                    if (rep != null) rep.addEntry("tag <t> value not found [.movie.'|']", (path != null ? lpath : null));
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.movie.'|']", (path != null ? lpath : null));
+                }
+                if (compats_0 == 0x0)
+                {
+                    res = false;
+                    if (rep != null) rep.addEntry("no compatible object left [.movie.'|']", (path != null ? lpath : null));
+                }
+                if (! res)
+                    break;
+            }
+            if (res)
+            {
+                // must checks
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2;
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.movie.'|']", (path != null ? lpath : null));
                 }
             }
             else
             {
-                res = false;
-                if (rep != null) rep.addEntry("tag prop <t> is missing [.movie.'|']", (path != null ? lpath : null));
+                if (rep != null) rep.addEntry("unexpected object [.movie.'|']", (path != null ? lpath : null));
             }
         }
         else
         {
-            if (rep != null) rep.addEntry("value is not an object [.movie.'|']", (path != null ? lpath : null));
+            res = false;
+            if (rep != null) rep.addEntry("unexpected type [.movie.'|']", (path != null ? lpath : null));
         }
         if (! res)
         {

@@ -1,10 +1,10 @@
 dis-003.values.json[0]: PASS
 dis-003.values.json[1]: PASS
 dis-003.values.json[2]: PASS
-dis-003.values.json[3]: FAIL (.: unexpected object [.'|']; .: no option left  [.'|'])
+dis-003.values.json[3]: FAIL (.: unexpected object [.'|']; .: no compatible object left [.'|'])
 dis-003.values.json[4]: FAIL (.: failed mandatory prop check [.'|'])
 dis-003.values.json[5]: FAIL (.: failed mandatory prop check [.'|'])
-dis-003.values.json[6]: FAIL (.: unexpected object [.'|']; .: no option left  [.'|'])
+dis-003.values.json[6]: FAIL (.: unexpected object [.'|']; .: no compatible object left [.'|'])
 dis-003.values.json[7]: FAIL (.: unexpected object [.'|']; .: unexpected prop on closed object [.'|'])
 dis-003.values.json[8]: FAIL (.: unexpected type [.'|'])
 dis-003.values.json[9]: FAIL (.: unexpected type [.'|'])

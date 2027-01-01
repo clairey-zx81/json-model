@@ -54,7 +54,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("unexpected prop on closed object [.'$Aa'.'|']", path))
             if compats_0 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'$Aa'.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$Aa'.'|']", path))
             if not res:
                 break
         if res:
@@ -100,7 +100,7 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("unexpected prop on closed object [.'$Bb'.'|']", path))
             if compats_1 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'$Bb'.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'$Bb'.'|']", path))
             if not res:
                 break
         if res:
@@ -167,7 +167,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("unexpected prop on closed object [.'|']", path))
             if compats_2 == 0x0:
                 res = False
-                rep is None or rep.append(("no option left  [.'|']", path))
+                rep is None or rep.append(("no compatible object left [.'|']", path))
             if not res:
                 break
         if res:

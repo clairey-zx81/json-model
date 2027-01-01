@@ -456,12 +456,6 @@ BEGIN
         res := JSONB_TYPEOF(pval_1) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval_1);
         compats_1 := compats_1 & 0x1;
         must_0_1 := must_0_1 + 1;
-      ELSEIF prop_1 = 'metadata' THEN
-        -- .'$Schema'.'|'.*.metadata
-        res := json_model_2(pval_1, NULL, NULL);
-      ELSEIF prop_1 = 'nullable' THEN
-        -- .'$Schema'.'|'.*.nullable
-        res := JSONB_TYPEOF(pval_1) = 'boolean';
       ELSEIF prop_1 = 'ref' THEN
         -- .'$Schema'.'|'.*.ref
         res := JSONB_TYPEOF(pval_1) = 'string';
@@ -502,10 +496,6 @@ BEGIN
         res := json_model_4(pval_1, NULL, NULL);
         compats_1 := compats_1 & 0x30;
         must_5_0 := must_5_0 + 1;
-      ELSEIF prop_1 = 'additionalProperties' THEN
-        -- .'$Schema'.'|'.*.additionalProperties
-        res := JSONB_TYPEOF(pval_1) = 'boolean';
-        compats_1 := compats_1 & 0x30;
       ELSEIF prop_1 = 'values' THEN
         -- .'$Schema'.'|'.*.values
         res := json_model_14(pval_1, NULL, NULL);
@@ -521,6 +511,16 @@ BEGIN
         res := _jm_obj_1(pval_1, NULL, NULL);
         compats_1 := compats_1 & 0x80;
         must_7_0 := must_7_0 + 1;
+      ELSEIF prop_1 = 'metadata' THEN
+        -- .'$Schema'.'|'.*.metadata
+        res := json_model_2(pval_1, NULL, NULL);
+      ELSEIF prop_1 = 'nullable' THEN
+        -- .'$Schema'.'|'.*.nullable
+        res := JSONB_TYPEOF(pval_1) = 'boolean';
+      ELSEIF prop_1 = 'additionalProperties' THEN
+        -- .'$Schema'.'|'.*.additionalProperties
+        res := JSONB_TYPEOF(pval_1) = 'boolean';
+        compats_1 := compats_1 & 0x30;
       ELSE
         -- closed
         res := FALSE;
@@ -614,15 +614,6 @@ BEGIN
         res := JSONB_TYPEOF(pval_2) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval_2);
         compats_2 := compats_2 & 0x1;
         must_0_2 := must_0_2 + 1;
-      ELSEIF prop_2 = 'definitions' THEN
-        -- .'$RootSchema'.'|'.*.definitions
-        res := json_model_4(pval_2, NULL, NULL);
-      ELSEIF prop_2 = 'metadata' THEN
-        -- .'$RootSchema'.'|'.*.metadata
-        res := json_model_2(pval_2, NULL, NULL);
-      ELSEIF prop_2 = 'nullable' THEN
-        -- .'$RootSchema'.'|'.*.nullable
-        res := JSONB_TYPEOF(pval_2) = 'boolean';
       ELSEIF prop_2 = 'ref' THEN
         -- .'$RootSchema'.'|'.*.ref
         res := JSONB_TYPEOF(pval_2) = 'string';
@@ -663,10 +654,6 @@ BEGIN
         res := json_model_4(pval_2, NULL, NULL);
         compats_2 := compats_2 & 0x30;
         must_5_1 := must_5_1 + 1;
-      ELSEIF prop_2 = 'additionalProperties' THEN
-        -- .'$RootSchema'.'|'.*.additionalProperties
-        res := JSONB_TYPEOF(pval_2) = 'boolean';
-        compats_2 := compats_2 & 0x30;
       ELSEIF prop_2 = 'values' THEN
         -- .'$RootSchema'.'|'.*.values
         res := json_model_14(pval_2, NULL, NULL);
@@ -682,6 +669,19 @@ BEGIN
         res := _jm_obj_2(pval_2, NULL, NULL);
         compats_2 := compats_2 & 0x80;
         must_7_1 := must_7_1 + 1;
+      ELSEIF prop_2 = 'definitions' THEN
+        -- .'$RootSchema'.'|'.*.definitions
+        res := json_model_4(pval_2, NULL, NULL);
+      ELSEIF prop_2 = 'metadata' THEN
+        -- .'$RootSchema'.'|'.*.metadata
+        res := json_model_2(pval_2, NULL, NULL);
+      ELSEIF prop_2 = 'nullable' THEN
+        -- .'$RootSchema'.'|'.*.nullable
+        res := JSONB_TYPEOF(pval_2) = 'boolean';
+      ELSEIF prop_2 = 'additionalProperties' THEN
+        -- .'$RootSchema'.'|'.*.additionalProperties
+        res := JSONB_TYPEOF(pval_2) = 'boolean';
+        compats_2 := compats_2 & 0x30;
       ELSE
         -- closed
         res := FALSE;

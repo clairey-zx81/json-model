@@ -67,15 +67,53 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
 
 # check $furniture (.'$furniture')
 def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$furniture'
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            res = fun_0 != UNDEFINED and fun_0(val, None, None)
-        else:
-            res = False
+    if isinstance(val, dict):
+        # .'$furniture'.'|'
+        res = True
+        compats_0: int = 3
+        must_0_0: int = 0
+        must_1_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "t":
+                # .'$furniture'.'|'.*.t
+                if isinstance(pval_0, str):
+                    tpval_0: str = pval_0
+                    if tpval_0 == "table":
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif tpval_0 == "chair":
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    else:
+                        # unexpected const value
+                        res = False
+                else:
+                    # unexpected value type
+                    res = False
+            elif prop_0 == "legs":
+                # .'$furniture'.'|'.*.legs
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x1
+                must_0_0 += 1
+            elif prop_0 == "color":
+                # .'$furniture'.'|'.*.color
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x2
+                must_1_0 += 1
+            else:
+                # closed
+                res = False
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2
+    else:
+        res = False
     return res
 
 # check $ (.)

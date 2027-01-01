@@ -102,14 +102,14 @@ BEGIN
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x1;
         must_0_0 := must_0_0 + 1;
-      ELSEIF prop_0 = 'Z' THEN
-        -- .'$Ee'.'|'.*.Z
-        res := JSONB_TYPEOF(pval_0) = 'string';
       ELSEIF prop_0 = 'Y' THEN
         -- .'$Ee'.'|'.*.Y
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x2;
         must_1_0 := must_1_0 + 1;
+      ELSEIF prop_0 = 'Z' THEN
+        -- .'$Ee'.'|'.*.Z
+        res := JSONB_TYPEOF(pval_0) = 'string';
       ELSE
         -- closed
         res := FALSE;

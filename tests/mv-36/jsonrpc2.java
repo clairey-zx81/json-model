@@ -349,7 +349,7 @@ public class jsonrpc2 extends ModelChecker
                         if (compats_0 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no option left  [.'$BatchRequest'.'@'.0.'|']", (path != null ? arr_0_lpath : null));
+                            if (rep != null) rep.addEntry("no compatible object left [.'$BatchRequest'.'@'.0.'|']", (path != null ? arr_0_lpath : null));
                         }
                         if (! res)
                             break;
@@ -762,7 +762,7 @@ public class jsonrpc2 extends ModelChecker
                         if (compats_1 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no option left  [.'$BatchResponse'.'@'.0.'|']", (path != null ? arr_1_lpath : null));
+                            if (rep != null) rep.addEntry("no compatible object left [.'$BatchResponse'.'@'.0.'|']", (path != null ? arr_1_lpath : null));
                         }
                         if (! res)
                             break;

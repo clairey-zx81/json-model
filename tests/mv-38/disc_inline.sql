@@ -127,33 +127,76 @@ CREATE OR REPLACE FUNCTION json_model_2(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  tag_0 JSONB;
-  fun_0 TEXT;
-  vtag_0 INT;
+  compats_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  must_2_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
+  tpval_0 INT;
 BEGIN
   -- .'$Int'
-  res := JSONB_TYPEOF(val) = 'object';
-  IF res THEN
-    IF val ? 't' THEN
-      tag_0 := val -> 't';
-      IF JSONB_TYPEOF(tag_0) = 'number' AND (tag_0)::NUMERIC(24) = (tag_0)::FLOAT8 THEN
-        vtag_0 := (tag_0)::INT8;
-        IF vtag_0 = 0 THEN
-          fun_0 := '_jm_obj_0';
-        ELSEIF vtag_0 = 1 THEN
-          fun_0 := '_jm_obj_1';
-        ELSEIF vtag_0 = 2 THEN
-          fun_0 := '_jm_obj_2';
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'$Int'.'|'
+    res := TRUE;
+    compats_0 := 7;
+    must_0_0 := 0;
+    must_1_0 := 0;
+    must_2_0 := 0;
+    FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_0 = 't' THEN
+        -- .'$Int'.'|'.*.t
+        IF JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 THEN
+          tpval_0 := (pval_0)::INT8;
+          IF tpval_0 = 0 THEN
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF tpval_0 = 1 THEN
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSEIF tpval_0 = 2 THEN
+            compats_0 := compats_0 & 0x4;
+            must_2_0 := must_2_0 + 1;
+          ELSE
+            -- unexpected const value
+            res := FALSE;
+          END IF;
         ELSE
-          fun_0 := NULL;
+          -- unexpected value type
+          res := FALSE;
         END IF;
+      ELSEIF prop_0 = 'a' THEN
+        -- .'$Int'.'|'.*.a
+        res := JSONB_TYPEOF(pval_0) = 'string';
+        compats_0 := compats_0 & 0x1;
+        must_0_0 := must_0_0 + 1;
+      ELSEIF prop_0 = 'b' THEN
+        -- .'$Int'.'|'.*.b
+        res := JSONB_TYPEOF(pval_0) = 'string';
+        compats_0 := compats_0 & 0x2;
+        must_1_0 := must_1_0 + 1;
+      ELSEIF prop_0 = 'c' THEN
+        -- .'$Int'.'|'.*.c
+        res := JSONB_TYPEOF(pval_0) = 'string';
+        compats_0 := compats_0 & 0x4;
+        must_2_0 := must_2_0 + 1;
       ELSE
-        fun_0 := NULL;
+        -- closed
+        res := FALSE;
       END IF;
-      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
-    ELSE
-      res := FALSE;
+      IF compats_0 = 0x0 THEN
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := (compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 2 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 2;
     END IF;
+  ELSE
+    res := FALSE;
   END IF;
   RETURN res;
 END;
@@ -281,33 +324,76 @@ CREATE OR REPLACE FUNCTION json_model_3(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  tag_1 JSONB;
-  fun_1 TEXT;
-  vtag_1 TEXT;
+  compats_1 INT;
+  must_0_1 INT;
+  must_1_1 INT;
+  must_2_1 INT;
+  prop_1 TEXT;
+  pval_1 JSONB;
+  tpval_1 TEXT;
 BEGIN
   -- .'$Str'
-  res := JSONB_TYPEOF(val) = 'object';
-  IF res THEN
-    IF val ? 't' THEN
-      tag_1 := val -> 't';
-      IF JSONB_TYPEOF(tag_1) = 'string' THEN
-        vtag_1 := JSON_VALUE(tag_1, '$' RETURNING TEXT);
-        IF vtag_1 = 'a' THEN
-          fun_1 := '_jm_obj_3';
-        ELSEIF vtag_1 = 'b' THEN
-          fun_1 := '_jm_obj_4';
-        ELSEIF vtag_1 = 'c' THEN
-          fun_1 := '_jm_obj_5';
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'$Str'.'|'
+    res := TRUE;
+    compats_1 := 7;
+    must_0_1 := 0;
+    must_1_1 := 0;
+    must_2_1 := 0;
+    FOR prop_1, pval_1 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_1 = 't' THEN
+        -- .'$Str'.'|'.*.t
+        IF JSONB_TYPEOF(pval_1) = 'string' THEN
+          tpval_1 := JSON_VALUE(pval_1, '$' RETURNING TEXT);
+          IF tpval_1 = 'a' THEN
+            compats_1 := compats_1 & 0x1;
+            must_0_1 := must_0_1 + 1;
+          ELSEIF tpval_1 = 'b' THEN
+            compats_1 := compats_1 & 0x2;
+            must_1_1 := must_1_1 + 1;
+          ELSEIF tpval_1 = 'c' THEN
+            compats_1 := compats_1 & 0x4;
+            must_2_1 := must_2_1 + 1;
+          ELSE
+            -- unexpected const value
+            res := FALSE;
+          END IF;
         ELSE
-          fun_1 := NULL;
+          -- unexpected value type
+          res := FALSE;
         END IF;
+      ELSEIF prop_1 = 'a' THEN
+        -- .'$Str'.'|'.*.a
+        res := JSONB_TYPEOF(pval_1) = 'string';
+        compats_1 := compats_1 & 0x1;
+        must_0_1 := must_0_1 + 1;
+      ELSEIF prop_1 = 'b' THEN
+        -- .'$Str'.'|'.*.b
+        res := JSONB_TYPEOF(pval_1) = 'string';
+        compats_1 := compats_1 & 0x2;
+        must_1_1 := must_1_1 + 1;
+      ELSEIF prop_1 = 'c' THEN
+        -- .'$Str'.'|'.*.c
+        res := JSONB_TYPEOF(pval_1) = 'string';
+        compats_1 := compats_1 & 0x4;
+        must_2_1 := must_2_1 + 1;
       ELSE
-        fun_1 := NULL;
+        -- closed
+        res := FALSE;
       END IF;
-      res := fun_1 IS NOT NULL AND jm_call(fun_1, val, NULL, NULL);
-    ELSE
-      res := FALSE;
+      IF compats_1 = 0x0 THEN
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := (compats_1 & 0x1) <> 0 AND must_0_1 = 2 OR (compats_1 & 0x2) <> 0 AND must_1_1 = 2 OR (compats_1 & 0x4) <> 0 AND must_2_1 = 2;
     END IF;
+  ELSE
+    res := FALSE;
   END IF;
   RETURN res;
 END;

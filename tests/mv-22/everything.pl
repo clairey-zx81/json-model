@@ -1753,7 +1753,7 @@ sub _jm_f_52($$$)
                     if ($compats_0 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.merge.m1.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                     }
                     last unless $res;
                 }
@@ -1828,7 +1828,7 @@ sub _jm_f_52($$$)
                     if ($compats_1 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.merge.m2.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                     }
                     last unless $res;
                 }
@@ -1917,7 +1917,7 @@ sub _jm_f_52($$$)
                     if ($compats_2 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.merge.m3.'|']", defined $path ? $lpath_8 : undef] if defined $rep;
                     }
                     last unless $res;
                 }

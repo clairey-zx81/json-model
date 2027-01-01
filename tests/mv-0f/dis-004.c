@@ -40,7 +40,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 compats_0 &= 0x1;
                 must_0_0 += 1;
             }
-            else if (likely(jm_str_eq_2(prop_0, 0x00000062)))
+            else if (jm_str_eq_2(prop_0, 0x00000062))
             {
                 // .'$Aa'.'|'.*.b
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
@@ -60,7 +60,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
             if (unlikely(compats_0 == 0x0))
             {
                 res = false;
-                if (rep) jm_report_add_entry(rep, "no option left  [.'$Aa'.'|']", path);
+                if (rep) jm_report_add_entry(rep, "no compatible object left [.'$Aa'.'|']", path);
             }
             if (unlikely(! res))
                 break;

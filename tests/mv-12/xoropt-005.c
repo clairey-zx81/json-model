@@ -40,7 +40,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     res = true;
                 }
             }
-            else if (likely(jm_str_eq_2(prop_0, 0x00000062)))
+            else if (jm_str_eq_2(prop_0, 0x00000062))
             {
                 // .'|'.*.b
                 res = json_is_string(pval_0);
@@ -60,7 +60,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             if (unlikely(compats_0 == 0x0))
             {
                 res = false;
-                if (rep) jm_report_add_entry(rep, "no option left  [.'|']", path);
+                if (rep) jm_report_add_entry(rep, "no compatible object left [.'|']", path);
             }
             if (unlikely(! res))
                 break;

@@ -52,7 +52,7 @@ function json_model_2(val, path, rep)
             if (compats_0 == 0x0)
             {
                 res = false
-                rep !== null && rep.push(["no option left  [.'$Aa'.'|']", path])
+                rep !== null && rep.push(["no compatible object left [.'$Aa'.'|']", path])
             }
             if (! res)
                 break
@@ -116,7 +116,7 @@ function json_model_3(val, path, rep)
             if (compats_1 == 0x0)
             {
                 res = false
-                rep !== null && rep.push(["no option left  [.'$Bb'.'|']", path])
+                rep !== null && rep.push(["no compatible object left [.'$Bb'.'|']", path])
             }
             if (! res)
                 break
@@ -205,7 +205,7 @@ function json_model_1(val, path, rep)
             if (compats_2 == 0x0)
             {
                 res = false
-                rep !== null && rep.push(["no option left  [.'|']", path])
+                rep !== null && rep.push(["no compatible object left [.'|']", path])
             }
             if (! res)
                 break

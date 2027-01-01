@@ -102,19 +102,70 @@ CREATE OR REPLACE FUNCTION json_model_4(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  tag_0 JSONB;
-  fun_0 TEXT;
+  compats_0 INT;
+  shared_must_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
+  tpval_0 TEXT;
 BEGIN
   -- .'$oC'
-  res := JSONB_TYPEOF(val) = 'object';
-  IF res THEN
-    IF val ? 't' THEN
-      tag_0 := val -> 't';
-      fun_0 := jm_cmap_get('_jm_map_0', tag_0);
-      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
-    ELSE
-      res := FALSE;
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'$oC'.'|'
+    res := TRUE;
+    compats_0 := 3;
+    shared_must_0 := 0;
+    must_0_0 := 0;
+    must_1_0 := 0;
+    FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_0 = 'v' THEN
+        -- .'$oC'.'|'.*.v
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        IF res THEN
+          shared_must_0 := shared_must_0 + 1;
+        ELSE
+          compats_0 := 0x0;
+          res := TRUE;
+        END IF;
+      ELSEIF prop_0 = 't' THEN
+        -- .'$oC'.'|'.*.t
+        IF JSONB_TYPEOF(pval_0) = 'string' THEN
+          tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
+          IF tpval_0 = 'e' THEN
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF tpval_0 = 'f' THEN
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF tpval_0 = 'd' THEN
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSE
+            -- unexpected const value
+            compats_0 := 0x0;
+          END IF;
+        ELSE
+          -- unexpected value type
+          compats_0 := 0x0;
+        END IF;
+      ELSE
+        -- unexpected prop
+        NULL;
+      END IF;
+      IF compats_0 = 0x0 THEN
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1);
     END IF;
+  ELSE
+    res := FALSE;
   END IF;
   RETURN res;
 END;

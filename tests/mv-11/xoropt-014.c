@@ -299,30 +299,129 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // handle must movie property
             must_count += 1;
             // .movie
-            res = json_is_object(pval);
-            if (likely(res))
+            if (likely(json_is_object(pval)))
             {
-                json_t * tag_0;
-                if (likely((tag_0 = json_object_get(pval, "t")) != NULL))
+                // .movie.'|'
+                res = true;
+                int64_t compats_0 = 15;
+                int64_t must_0_0 = 0;
+                int64_t must_1_0 = 0;
+                int64_t must_2_0 = 0;
+                int64_t must_3_0 = 0;
+                const char *prop_0;
+                json_t *pval_0;
+                json_object_foreach((json_t *) pval, prop_0, pval_0)
                 {
-                    jm_check_fun_t fun_0 = _jm_map_0(tag_0);
-                    if (likely(fun_0 != NULL))
-                        res = fun_0(pval, (path ? &lpath_0 : NULL), rep);
+                    if (jm_str_eq_2(prop_0, 0x00000074))
+                    {
+                        // .movie.'|'.*.t
+                        if (json_is_string(pval_0))
+                        {
+                            const char * tpval_0 = jm_json_string_value(pval_0);
+                            if (jm_str_eq_3(tpval_0, 0x00007266))
+                            {
+                                compats_0 &= 0x1;
+                                must_0_0 += 1;
+                            }
+                            else if (jm_str_eq_3(tpval_0, 0x00006e65))
+                            {
+                                compats_0 &= 0x2;
+                                must_1_0 += 1;
+                            }
+                            else if (jm_str_eq_3(tpval_0, 0x00006564))
+                            {
+                                compats_0 &= 0x4;
+                                must_2_0 += 1;
+                            }
+                            else if (jm_str_eq_3(tpval_0, 0x00007572))
+                            {
+                                compats_0 &= 0x8;
+                                must_3_0 += 1;
+                            }
+                            else
+                                // unexpected const value
+                                res = false;
+                        }
+                        else
+                            // unexpected value type
+                            res = false;
+                    }
+                    else if (jm_str_eq_6(prop_0, 0x0000006572746974LL))
+                    {
+                        // .movie.'|'.*.titre
+                        res = json_is_string(pval_0);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.movie.'|'.*.titre]", (path ? &lpath_0 : NULL));
+                        }
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
+                    }
+                    else if (jm_str_eq_6(prop_0, 0x000000656c746974LL))
+                    {
+                        // .movie.'|'.*.title
+                        res = json_is_string(pval_0);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.movie.'|'.*.title]", (path ? &lpath_0 : NULL));
+                        }
+                        compats_0 &= 0x2;
+                        must_1_0 += 1;
+                    }
+                    else if (jm_str_eq_6(prop_0, 0x000000656c746954LL))
+                    {
+                        // .movie.'|'.*.Title
+                        res = json_is_string(pval_0);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.movie.'|'.*.Title]", (path ? &lpath_0 : NULL));
+                        }
+                        compats_0 &= 0x4;
+                        must_2_0 += 1;
+                    }
+                    else if (jm_str_eq_5(prop_0, 0x0000000069747573LL))
+                    {
+                        // .movie.'|'.*.suti
+                        res = json_is_string(pval_0);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.movie.'|'.*.suti]", (path ? &lpath_0 : NULL));
+                        }
+                        compats_0 &= 0x8;
+                        must_3_0 += 1;
+                    }
                     else
                     {
+                        // closed
                         res = false;
-                        if (rep) jm_report_add_entry(rep, "tag <t> value not found [.movie.'|']", (path ? &lpath_0 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.movie.'|']", (path ? &lpath_0 : NULL));
+                    }
+                    if (unlikely(compats_0 == 0x0))
+                    {
+                        res = false;
+                        if (rep) jm_report_add_entry(rep, "no compatible object left [.movie.'|']", (path ? &lpath_0 : NULL));
+                    }
+                    if (unlikely(! res))
+                        break;
+                }
+                if (res)
+                {
+                    // must checks
+                    res = (compats_0 & 0x1) && must_0_0 == 2 || (compats_0 & 0x2) && must_1_0 == 2 || (compats_0 & 0x4) && must_2_0 == 2 || (compats_0 & 0x8) && must_3_0 == 2;
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.movie.'|']", (path ? &lpath_0 : NULL));
                     }
                 }
                 else
                 {
-                    res = false;
-                    if (rep) jm_report_add_entry(rep, "tag prop <t> is missing [.movie.'|']", (path ? &lpath_0 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.movie.'|']", (path ? &lpath_0 : NULL));
                 }
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "value is not an object [.movie.'|']", (path ? &lpath_0 : NULL));
+                res = false;
+                if (rep) jm_report_add_entry(rep, "unexpected type [.movie.'|']", (path ? &lpath_0 : NULL));
             }
             if (unlikely(! res))
             {

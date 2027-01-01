@@ -42,6 +42,24 @@ BEGIN
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x1;
         must_0_0 := must_0_0 + 1;
+      ELSEIF prop_0 = 'c' THEN
+        -- .'|'.*.c
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x12;
+        must_1_0 := must_1_0 + 1;
+        must_4_0 := must_4_0 + 1;
+      ELSEIF prop_0 = 'd' THEN
+        -- .'|'.*.d
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x14;
+        must_2_0 := must_2_0 + 1;
+        must_4_0 := must_4_0 + 1;
+      ELSEIF prop_0 = 'e' THEN
+        -- .'|'.*.e
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x18;
+        must_3_0 := must_3_0 + 1;
+        must_4_0 := must_4_0 + 1;
       ELSEIF prop_0 = 'z' THEN
         -- .'|'.*.z
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
@@ -50,22 +68,10 @@ BEGIN
         -- .'|'.*.w
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x1;
-      ELSEIF prop_0 = 'c' THEN
-        -- .'|'.*.c
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x12;
-        must_1_0 := must_1_0 + 1;
-        must_4_0 := must_4_0 + 1;
       ELSEIF prop_0 = 'v' THEN
         -- .'|'.*.v
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x2;
-      ELSEIF prop_0 = 'd' THEN
-        -- .'|'.*.d
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x14;
-        must_2_0 := must_2_0 + 1;
-        must_4_0 := must_4_0 + 1;
       ELSEIF prop_0 = 'u' THEN
         -- .'|'.*.u
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
@@ -74,12 +80,6 @@ BEGIN
         -- .'|'.*.x
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x4;
-      ELSEIF prop_0 = 'e' THEN
-        -- .'|'.*.e
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x18;
-        must_3_0 := must_3_0 + 1;
-        must_4_0 := must_4_0 + 1;
       ELSEIF prop_0 = 's' THEN
         -- .'|'.*.s
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;

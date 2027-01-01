@@ -1,7 +1,7 @@
 dis-004.values.json[0]: PASS
 dis-004.values.json[1]: PASS
 dis-004.values.json[2]: PASS
-dis-004.values.json[3]: FAIL (: bad property count [.'$Bb'.'|'.0]; : unexpected element [.'$Bb'.'|'.0]; : no option left  [.'$Aa'.'|']; : unexpected object [.'$Aa'.'|']; : unexpected value for model "$Aa" [.'$Bb'.'|'.1]; : no model matched [.'$Bb'.'|'])
+dis-004.values.json[3]: FAIL (: bad property count [.'$Bb'.'|'.0]; : unexpected element [.'$Bb'.'|'.0]; : no compatible object left [.'$Aa'.'|']; : unexpected object [.'$Aa'.'|']; : unexpected value for model "$Aa" [.'$Bb'.'|'.1]; : no model matched [.'$Bb'.'|'])
 dis-004.values.json[4]: FAIL (: bad property count [.'$Bb'.'|'.0]; : unexpected element [.'$Bb'.'|'.0]; : failed mandatory prop check [.'$Aa'.'|']; : unexpected value for model "$Aa" [.'$Bb'.'|'.1]; : no model matched [.'$Bb'.'|'])
 dis-004.values.json[5]: FAIL (: not an object [.'$Bb'.'|'.0]; : unexpected element [.'$Bb'.'|'.0]; : unexpected type [.'$Aa'.'|']; : unexpected value for model "$Aa" [.'$Bb'.'|'.1]; : no model matched [.'$Bb'.'|'])
 dis-004.values.json[6]: FAIL (: not an object [.'$Bb'.'|'.0]; : unexpected element [.'$Bb'.'|'.0]; : unexpected type [.'$Aa'.'|']; : unexpected value for model "$Aa" [.'$Bb'.'|'.1]; : no model matched [.'$Bb'.'|'])

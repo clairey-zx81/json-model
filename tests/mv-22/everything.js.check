@@ -377,7 +377,7 @@ everything.values.json[375]: PASS
 everything.values.json[376]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m1: invalid optional prop value [.merge.m1]; .merge.m1: failed mandatory prop check [.merge.m1.'|'])
 everything.values.json[377]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m1: invalid optional prop value [.merge.m1]; .merge.m1: failed mandatory prop check [.merge.m1.'|'])
 everything.values.json[378]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m1: invalid optional prop value [.merge.m1]; .merge.m1: failed mandatory prop check [.merge.m1.'|'])
-everything.values.json[379]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m1: invalid optional prop value [.merge.m1]; .merge.m1: unexpected object [.merge.m1.'|']; .merge.m1: no option left  [.merge.m1.'|'])
+everything.values.json[379]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m1: invalid optional prop value [.merge.m1]; .merge.m1: unexpected object [.merge.m1.'|']; .merge.m1: no compatible object left [.merge.m1.'|'])
 everything.values.json[380]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m1: invalid optional prop value [.merge.m1]; .merge.m1: failed mandatory prop check [.merge.m1.'|'])
 everything.values.json[381]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m1: invalid optional prop value [.merge.m1]; .merge.m1: unexpected type [.merge.m1.'|'])
 everything.values.json[382]: PASS
@@ -385,16 +385,16 @@ everything.values.json[383]: PASS
 everything.values.json[384]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m2: invalid optional prop value [.merge.m2]; .merge.m2: failed mandatory prop check [.merge.m2.'|'])
 everything.values.json[385]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m2: invalid optional prop value [.merge.m2]; .merge.m2: failed mandatory prop check [.merge.m2.'|'])
 everything.values.json[386]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m2: invalid optional prop value [.merge.m2]; .merge.m2: failed mandatory prop check [.merge.m2.'|'])
-everything.values.json[387]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m2: invalid optional prop value [.merge.m2]; .merge.m2: unexpected object [.merge.m2.'|']; .merge.m2: no option left  [.merge.m2.'|'])
+everything.values.json[387]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m2: invalid optional prop value [.merge.m2]; .merge.m2: unexpected object [.merge.m2.'|']; .merge.m2: no compatible object left [.merge.m2.'|'])
 everything.values.json[388]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m2: invalid optional prop value [.merge.m2]; .merge.m2: failed mandatory prop check [.merge.m2.'|'])
 everything.values.json[389]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m2: invalid optional prop value [.merge.m2]; .merge.m2: unexpected type [.merge.m2.'|'])
 everything.values.json[390]: PASS
 everything.values.json[391]: PASS
 everything.values.json[392]: PASS
 everything.values.json[393]: PASS
-everything.values.json[394]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: no option left  [.merge.m3.'|'])
-everything.values.json[395]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: no option left  [.merge.m3.'|'])
-everything.values.json[396]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: no option left  [.merge.m3.'|'])
+everything.values.json[394]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: no compatible object left [.merge.m3.'|'])
+everything.values.json[395]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: no compatible object left [.merge.m3.'|'])
+everything.values.json[396]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: no compatible object left [.merge.m3.'|'])
 everything.values.json[397]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: unexpected prop on closed object [.merge.m3.'|'])
 everything.values.json[398]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: unexpected object [.merge.m3.'|']; .merge.m3: unexpected prop on closed object [.merge.m3.'|'])
 everything.values.json[399]: FAIL (.merge: invalid optional prop value [.merge]; .merge: unexpected element [.merge]; .merge.m3: invalid optional prop value [.merge.m3]; .merge.m3: failed mandatory prop check [.merge.m3.'|'])

@@ -53,7 +53,7 @@ function json_model_1(val, path, rep)
             if (compats_0 == 0x0)
             {
                 res = false
-                rep !== null && rep.push(["no option left  [.'|']", path])
+                rep !== null && rep.push(["no compatible object left [.'|']", path])
             }
             if (! res)
                 break

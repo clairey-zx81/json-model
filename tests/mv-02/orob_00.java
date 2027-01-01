@@ -68,7 +68,7 @@ public class orob_00 extends ModelChecker
                 if (compats_0 == 0x0)
                 {
                     res = false;
-                    if (rep != null) rep.addEntry("no option left  [.'|']", path);
+                    if (rep != null) rep.addEntry("no compatible object left [.'|']", path);
                 }
                 if (! res)
                     break;

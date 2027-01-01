@@ -239,6 +239,7 @@ sub json_model_1($$$)
     }
     my $lpath;
     my $pval;
+    my $res;
     unless (exists $$val{"movie"})
     {
         push @$rep, ["missing mandatory prop <movie> [.]", $path] if defined $rep;
@@ -247,32 +248,117 @@ sub json_model_1($$$)
     $lpath = defined $path ? [@{$path}, "movie"] : undef;
     $pval = $$val{"movie"};
     # .movie
-    my $res = jm_is_object($pval);
-    if ($res)
+    if (jm_is_object($pval))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$pval{"t"}))
+        # .movie.'|'
+        $res = 1;
+        my $compats_0 = 15;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
+        my $must_3_0 = 0;
+        scalar keys %$pval;
+        for my $prop_0 (sort keys %$pval)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            if (defined($fun_0))
+            my $pval_0 = $$pval{$prop_0};
+            if ($prop_0 eq "t")
             {
-                $res = &$fun_0($pval, defined $path ? $lpath : undef, $rep);
+                # .movie.'|'.*.t
+                if (jm_is_string($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 eq "fr")
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 eq "en")
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 eq "de")
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    elsif ($tpval_0 eq "ru")
+                    {
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_0 eq "titre")
+            {
+                # .movie.'|'.*.titre
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.movie.'|'.*.titre]", defined $path ? $lpath : undef] if defined $rep and not $res;
+                $compats_0 &= 0x1;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "title")
+            {
+                # .movie.'|'.*.title
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.movie.'|'.*.title]", defined $path ? $lpath : undef] if defined $rep and not $res;
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "Title")
+            {
+                # .movie.'|'.*.Title
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.movie.'|'.*.Title]", defined $path ? $lpath : undef] if defined $rep and not $res;
+                $compats_0 &= 0x4;
+                $must_2_0++;
+            }
+            elsif ($prop_0 eq "suti")
+            {
+                # .movie.'|'.*.suti
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.movie.'|'.*.suti]", defined $path ? $lpath : undef] if defined $rep and not $res;
+                $compats_0 &= 0x8;
+                $must_3_0++;
             }
             else
             {
+                # closed
                 $res = 0;
-                push @$rep, ["tag <t> value not found [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
+                push @$rep, ["unexpected prop on closed object [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
             }
+            if ($compats_0 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no compatible object left [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
+            }
+            last unless $res;
+        }
+        if ($res)
+        {
+            # must checks
+            $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 || ($compats_0 & 0x4) && $must_2_0 == 2 || ($compats_0 & 0x8) && $must_3_0 == 2;
+            push @$rep, ["failed mandatory prop check [.movie.'|']", defined $path ? $lpath : undef] if defined $rep and not $res;
         }
         else
         {
-            $res = 0;
-            push @$rep, ["tag prop <t> is missing [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
+            push @$rep, ["unexpected object [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
         }
     }
     else
     {
-        push @$rep, ["value is not an object [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
+        $res = 0;
+        push @$rep, ["unexpected type [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
     }
     unless ($res)
     {

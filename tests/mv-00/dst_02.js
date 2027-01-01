@@ -23,18 +23,18 @@ function json_model_1(val, path, rep)
         let must_5_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "b")
+            if (prop_0 == "a")
+            {
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                shared_must_0 += 1
+            }
+            else if (prop_0 == "b")
             {
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 compats_0 &= 0x7
                 must_0_0 += 1
                 must_1_0 += 1
                 must_2_0 += 1
-            }
-            else if (prop_0 == "a")
-            {
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
-                shared_must_0 += 1
             }
             else if (prop_0 == "d")
             {

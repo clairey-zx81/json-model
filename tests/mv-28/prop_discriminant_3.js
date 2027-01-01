@@ -43,6 +43,29 @@ function json_model_1(val, path, rep)
                 compats_0 &= 0x1
                 must_0_0 += 1
             }
+            else if (prop_0 == "c")
+            {
+                // .'|'.*.c
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x12
+                must_1_0 += 1
+                must_4_0 += 1
+            }
+            else if (prop_0 == "d")
+            {
+                // .'|'.*.d
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x4
+                must_2_0 += 1
+            }
+            else if (prop_0 == "e")
+            {
+                // .'|'.*.e
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
+            }
             else if (prop_0 == "z")
             {
                 // .'|'.*.z
@@ -55,26 +78,11 @@ function json_model_1(val, path, rep)
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 compats_0 &= 0x1
             }
-            else if (prop_0 == "c")
-            {
-                // .'|'.*.c
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x12
-                must_1_0 += 1
-                must_4_0 += 1
-            }
             else if (prop_0 == "v")
             {
                 // .'|'.*.v
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 compats_0 &= 0x2
-            }
-            else if (prop_0 == "d")
-            {
-                // .'|'.*.d
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x4
-                must_2_0 += 1
             }
             else if (prop_0 == "u")
             {
@@ -87,14 +95,6 @@ function json_model_1(val, path, rep)
                 // .'|'.*.x
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 compats_0 &= 0x4
-            }
-            else if (prop_0 == "e")
-            {
-                // .'|'.*.e
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x18
-                must_3_0 += 1
-                must_4_0 += 1
             }
             else if (prop_0 == "s")
             {

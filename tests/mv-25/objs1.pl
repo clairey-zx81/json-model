@@ -66,20 +66,75 @@ sub json_model_1($$$)
 sub json_model_6($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$objs0#furniture'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"t"}))
+        # .'$objs0#furniture'.'|'
+        $res = 1;
+        my $compats_0 = 3;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            $res = defined($fun_0) && &$fun_0($val, undef, undef);
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
+            {
+                # .'$objs0#furniture'.'|'.*.t
+                if (jm_is_string($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 eq "table")
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 eq "chair")
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_0 eq "legs")
+            {
+                # .'$objs0#furniture'.'|'.*.legs
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x1;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "color")
+            {
+                # .'$objs0#furniture'.'|'.*.color
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            else
+            {
+                # closed
+                $res = 0;
+            }
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
         }
-        else
-        {
-            $res = 0;
-        }
+        $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
     }
     return $res;
 }

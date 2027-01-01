@@ -67,7 +67,7 @@ public class dis_004 extends ModelChecker
                 if (compats_0 == 0x0)
                 {
                     res = false;
-                    if (rep != null) rep.addEntry("no option left  [.'$Aa'.'|']", path);
+                    if (rep != null) rep.addEntry("no compatible object left [.'$Aa'.'|']", path);
                 }
                 if (! res)
                     break;

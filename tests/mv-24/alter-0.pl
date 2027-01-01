@@ -108,21 +108,112 @@ sub _jm_obj_1($$$)
 sub json_model_4($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # expecting xor-to-or and tag detection
     # .'$alternative'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"t"}))
+        # .'$alternative'.'|'
+        $res = 1;
+        my $compats_0 = 15;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
+        my $must_3_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            $res = defined($fun_0) && &$fun_0($val, undef, undef);
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
+            {
+                # .'$alternative'.'|'.*.t
+                if (jm_is_string($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 eq "a")
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 eq "b")
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 eq "c")
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 eq "d")
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    elsif ($tpval_0 eq "e")
+                    {
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
+                    }
+                    elsif ($tpval_0 eq "f")
+                    {
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_0 eq "a")
+            {
+                # .'$alternative'.'|'.*.a
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x1;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "bc")
+            {
+                # .'$alternative'.'|'.*.bc
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "d")
+            {
+                # .'$alternative'.'|'.*.d
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x4;
+                $must_2_0++;
+            }
+            elsif ($prop_0 eq "ef")
+            {
+                # .'$alternative'.'|'.*.ef
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x8;
+                $must_3_0++;
+            }
+            else
+            {
+                # closed
+                $res = 0;
+            }
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
         }
-        else
-        {
-            $res = 0;
-        }
+        $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 || ($compats_0 & 0x4) && $must_2_0 == 2 || ($compats_0 & 0x8) && $must_3_0 == 2 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
     }
     return $res;
 }

@@ -52,6 +52,24 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 compats_0 &= 0x11
                 must_0_0 += 1
                 must_4_0 += 1
+            elif prop_0 == "c":
+                # .'|'.*.c
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x12
+                must_1_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "d":
+                # .'|'.*.d
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x14
+                must_2_0 += 1
+                must_4_0 += 1
+            elif prop_0 == "e":
+                # .'|'.*.e
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x18
+                must_3_0 += 1
+                must_4_0 += 1
             elif prop_0 == "z":
                 # .'|'.*.z
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
@@ -60,22 +78,10 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'|'.*.w
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                 compats_0 &= 0x1
-            elif prop_0 == "c":
-                # .'|'.*.c
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                compats_0 &= 0x12
-                must_1_0 += 1
-                must_4_0 += 1
             elif prop_0 == "v":
                 # .'|'.*.v
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                 compats_0 &= 0x2
-            elif prop_0 == "d":
-                # .'|'.*.d
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                compats_0 &= 0x14
-                must_2_0 += 1
-                must_4_0 += 1
             elif prop_0 == "u":
                 # .'|'.*.u
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
@@ -84,12 +90,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'|'.*.x
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                 compats_0 &= 0x4
-            elif prop_0 == "e":
-                # .'|'.*.e
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                compats_0 &= 0x18
-                must_3_0 += 1
-                must_4_0 += 1
             elif prop_0 == "s":
                 # .'|'.*.s
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0

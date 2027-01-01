@@ -142,15 +142,6 @@ public class xoropt_015 extends ModelChecker
                     compats_0 &= 0x1;
                     must_0_0 += 1;
                 }
-                else if (prop_0.compareTo("Z") == 0)
-                {
-                    // .'$Ee'.'|'.*.Z
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path);
-                    }
-                }
                 else if (prop_0.compareTo("Y") == 0)
                 {
                     // .'$Ee'.'|'.*.Y
@@ -162,6 +153,15 @@ public class xoropt_015 extends ModelChecker
                     compats_0 &= 0x2;
                     must_1_0 += 1;
                 }
+                else if (prop_0.compareTo("Z") == 0)
+                {
+                    // .'$Ee'.'|'.*.Z
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path);
+                    }
+                }
                 else
                 {
                     // closed
@@ -171,7 +171,7 @@ public class xoropt_015 extends ModelChecker
                 if (compats_0 == 0x0)
                 {
                     res = false;
-                    if (rep != null) rep.addEntry("no option left  [.'$Ee'.'|']", path);
+                    if (rep != null) rep.addEntry("no compatible object left [.'$Ee'.'|']", path);
                 }
                 if (! res)
                     break;

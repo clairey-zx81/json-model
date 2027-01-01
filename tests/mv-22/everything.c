@@ -3257,7 +3257,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                 json_t *pval_0;
                 json_object_foreach((json_t *) pval, prop_0, pval_0)
                 {
-                    if (unlikely(jm_str_eq_2(prop_0, 0x00000061)))
+                    if (jm_str_eq_2(prop_0, 0x00000061))
                     {
                         // .merge.m1.'|'.*.a
                         res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
@@ -3278,7 +3278,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                         compats_0 &= 0x1;
                         must_0_0 += 1;
                     }
-                    else if (likely(jm_str_eq_2(prop_0, 0x00000063)))
+                    else if (jm_str_eq_2(prop_0, 0x00000063))
                     {
                         // .merge.m1.'|'.*.c
                         res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
@@ -3298,7 +3298,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                     if (unlikely(compats_0 == 0x0))
                     {
                         res = false;
-                        if (rep) jm_report_add_entry(rep, "no option left  [.merge.m1.'|']", (path ? &lpath_25 : NULL));
+                        if (rep) jm_report_add_entry(rep, "no compatible object left [.merge.m1.'|']", (path ? &lpath_25 : NULL));
                     }
                     if (unlikely(! res))
                         break;
@@ -3345,7 +3345,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                 json_t *pval_1;
                 json_object_foreach((json_t *) pval, prop_1, pval_1)
                 {
-                    if (unlikely(jm_str_eq_2(prop_1, 0x00000061)))
+                    if (jm_str_eq_2(prop_1, 0x00000061))
                     {
                         // .merge.m2.'|'.*.a
                         res = json_is_integer(pval_1) && jm_json_integer_value(pval_1) >= 0;
@@ -3366,7 +3366,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                         compats_1 &= 0x1;
                         must_0_1 += 1;
                     }
-                    else if (likely(jm_str_eq_2(prop_1, 0x00000063)))
+                    else if (jm_str_eq_2(prop_1, 0x00000063))
                     {
                         // .merge.m2.'|'.*.c
                         res = json_is_integer(pval_1) && jm_json_integer_value(pval_1) >= 1;
@@ -3386,7 +3386,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                     if (unlikely(compats_1 == 0x0))
                     {
                         res = false;
-                        if (rep) jm_report_add_entry(rep, "no option left  [.merge.m2.'|']", (path ? &lpath_25 : NULL));
+                        if (rep) jm_report_add_entry(rep, "no compatible object left [.merge.m2.'|']", (path ? &lpath_25 : NULL));
                     }
                     if (unlikely(! res))
                         break;
@@ -3434,7 +3434,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                 json_t *pval_2;
                 json_object_foreach((json_t *) pval, prop_2, pval_2)
                 {
-                    if (unlikely(jm_str_eq_2(prop_2, 0x00000061)))
+                    if (jm_str_eq_2(prop_2, 0x00000061))
                     {
                         // .merge.m3.'|'.*.a
                         res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
@@ -3446,7 +3446,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                         must_0_2 += 1;
                         must_1_2 += 1;
                     }
-                    else if (unlikely(jm_str_eq_2(prop_2, 0x00000063)))
+                    else if (jm_str_eq_2(prop_2, 0x00000063))
                     {
                         // .merge.m3.'|'.*.c
                         res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 1;
@@ -3470,7 +3470,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                         must_1_2 += 1;
                         must_3_0 += 1;
                     }
-                    else if (likely(jm_str_eq_2(prop_2, 0x00000062)))
+                    else if (jm_str_eq_2(prop_2, 0x00000062))
                     {
                         // .merge.m3.'|'.*.b
                         res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
@@ -3491,7 +3491,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                     if (unlikely(compats_2 == 0x0))
                     {
                         res = false;
-                        if (rep) jm_report_add_entry(rep, "no option left  [.merge.m3.'|']", (path ? &lpath_25 : NULL));
+                        if (rep) jm_report_add_entry(rep, "no compatible object left [.merge.m3.'|']", (path ? &lpath_25 : NULL));
                     }
                     if (unlikely(! res))
                         break;

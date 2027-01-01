@@ -231,7 +231,7 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
                         rep is None or rep.append(("unexpected prop on closed object [.'$BatchRequest'.'@'.0.'|']", arr_0_lpath if path is not None else None))
                     if compats_0 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.'$BatchRequest'.'@'.0.'|']", arr_0_lpath if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.'$BatchRequest'.'@'.0.'|']", arr_0_lpath if path is not None else None))
                     if not res:
                         break
                 if res:
@@ -495,7 +495,7 @@ def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
                         rep is None or rep.append(("unexpected prop on closed object [.'$BatchResponse'.'@'.0.'|']", arr_1_lpath if path is not None else None))
                     if compats_1 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.'$BatchResponse'.'@'.0.'|']", arr_1_lpath if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.'$BatchResponse'.'@'.0.'|']", arr_1_lpath if path is not None else None))
                     if not res:
                         break
                 if res:

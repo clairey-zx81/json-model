@@ -226,6 +226,7 @@ function json_model_1(val, path, rep)
     }
     let lpath
     let pval
+    let res
     if (! (val.movie !== undefined))
     {
         rep !== null && rep.push(["missing mandatory prop <movie> [.]", path])
@@ -234,29 +235,116 @@ function json_model_1(val, path, rep)
     lpath = path ? path.concat(["movie"]) : null
     pval = val.movie
     // .movie
-    let res = pval !== null && typeof pval == 'object' && !Array.isArray(pval)
-    if (res)
+    if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
     {
-        let tag_0
-        if ((tag_0 = pval["t"]) != null)
+        // .movie.'|'
+        res = true
+        let compats_0 = 15
+        let must_0_0 = 0
+        let must_1_0 = 0
+        let must_2_0 = 0
+        let must_3_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(pval))
         {
-            let fun_0 = _jm_map_0.get(tag_0)
-            if (fun_0 !== undefined)
-                res = fun_0(pval, (path ? lpath : null), rep)
+            if (prop_0 == "t")
+            {
+                // .movie.'|'.*.t
+                if (typeof pval_0 == 'string')
+                {
+                    let tpval_0 = pval_0
+                    if (tpval_0 == "fr")
+                    {
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (tpval_0 == "en")
+                    {
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    }
+                    else if (tpval_0 == "de")
+                    {
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    }
+                    else if (tpval_0 == "ru")
+                    {
+                        compats_0 &= 0x8
+                        must_3_0 += 1
+                    }
+                    else
+                        // unexpected const value
+                        res = false
+                }
+                else
+                    // unexpected value type
+                    res = false
+            }
+            else if (prop_0 == "titre")
+            {
+                // .movie.'|'.*.titre
+                res = typeof pval_0 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.movie.'|'.*.titre]", (path ? lpath : null)])
+                compats_0 &= 0x1
+                must_0_0 += 1
+            }
+            else if (prop_0 == "title")
+            {
+                // .movie.'|'.*.title
+                res = typeof pval_0 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.movie.'|'.*.title]", (path ? lpath : null)])
+                compats_0 &= 0x2
+                must_1_0 += 1
+            }
+            else if (prop_0 == "Title")
+            {
+                // .movie.'|'.*.Title
+                res = typeof pval_0 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.movie.'|'.*.Title]", (path ? lpath : null)])
+                compats_0 &= 0x4
+                must_2_0 += 1
+            }
+            else if (prop_0 == "suti")
+            {
+                // .movie.'|'.*.suti
+                res = typeof pval_0 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.movie.'|'.*.suti]", (path ? lpath : null)])
+                compats_0 &= 0x8
+                must_3_0 += 1
+            }
             else
             {
+                // closed
                 res = false
-                rep !== null && rep.push(["tag <t> value not found [.movie.'|']", (path ? lpath : null)])
+                rep !== null && rep.push(["unexpected prop on closed object [.movie.'|']", (path ? lpath : null)])
             }
+            if (compats_0 == 0x0)
+            {
+                res = false
+                rep !== null && rep.push(["no compatible object left [.movie.'|']", (path ? lpath : null)])
+            }
+            if (! res)
+                break
+        }
+        if (res)
+        {
+            // must checks
+            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2
+            if (! res)
+                rep !== null && rep.push(["failed mandatory prop check [.movie.'|']", (path ? lpath : null)])
         }
         else
-        {
-            res = false
-            rep !== null && rep.push(["tag prop <t> is missing [.movie.'|']", (path ? lpath : null)])
-        }
+            rep !== null && rep.push(["unexpected object [.movie.'|']", (path ? lpath : null)])
     }
     else
-        rep !== null && rep.push(["value is not an object [.movie.'|']", (path ? lpath : null)])
+    {
+        res = false
+        rep !== null && rep.push(["unexpected type [.movie.'|']", (path ? lpath : null)])
+    }
     if (! res)
     {
         rep !== null && rep.push(["unexpected value for mandatory prop <movie> [.]", (path ? lpath : null)])

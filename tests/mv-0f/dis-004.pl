@@ -60,7 +60,7 @@ sub json_model_2($$$)
             if ($compats_0 == 0x0)
             {
                 $res = 0;
-                push @$rep, ["no option left  [.'\$Aa'.'|']", $path] if defined $rep;
+                push @$rep, ["no compatible object left [.'\$Aa'.'|']", $path] if defined $rep;
             }
             last unless $res;
         }

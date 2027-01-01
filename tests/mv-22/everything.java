@@ -1681,7 +1681,7 @@ public class everything extends ModelChecker
                         if (compats_0 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no option left  [.merge.m1.'|']", (path != null ? lpath_8 : null));
+                            if (rep != null) rep.addEntry("no compatible object left [.merge.m1.'|']", (path != null ? lpath_8 : null));
                         }
                         if (! res)
                             break;
@@ -1770,7 +1770,7 @@ public class everything extends ModelChecker
                         if (compats_1 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no option left  [.merge.m2.'|']", (path != null ? lpath_8 : null));
+                            if (rep != null) rep.addEntry("no compatible object left [.merge.m2.'|']", (path != null ? lpath_8 : null));
                         }
                         if (! res)
                             break;
@@ -1876,7 +1876,7 @@ public class everything extends ModelChecker
                         if (compats_2 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no option left  [.merge.m3.'|']", (path != null ? lpath_8 : null));
+                            if (rep != null) rep.addEntry("no compatible object left [.merge.m3.'|']", (path != null ? lpath_8 : null));
                         }
                         if (! res)
                             break;

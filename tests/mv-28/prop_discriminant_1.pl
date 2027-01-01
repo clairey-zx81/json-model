@@ -54,6 +54,30 @@ sub json_model_1($$$)
                 $must_0_0++;
                 $must_4_0++;
             }
+            elsif ($prop_0 eq "c")
+            {
+                # .'|'.*.c
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $compats_0 &= 0x12;
+                $must_1_0++;
+                $must_4_0++;
+            }
+            elsif ($prop_0 eq "d")
+            {
+                # .'|'.*.d
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $compats_0 &= 0x14;
+                $must_2_0++;
+                $must_4_0++;
+            }
+            elsif ($prop_0 eq "e")
+            {
+                # .'|'.*.e
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $compats_0 &= 0x18;
+                $must_3_0++;
+                $must_4_0++;
+            }
             elsif ($prop_0 eq "z")
             {
                 # .'|'.*.z
@@ -66,27 +90,11 @@ sub json_model_1($$$)
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $compats_0 &= 0x1;
             }
-            elsif ($prop_0 eq "c")
-            {
-                # .'|'.*.c
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                $compats_0 &= 0x12;
-                $must_1_0++;
-                $must_4_0++;
-            }
             elsif ($prop_0 eq "v")
             {
                 # .'|'.*.v
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $compats_0 &= 0x2;
-            }
-            elsif ($prop_0 eq "d")
-            {
-                # .'|'.*.d
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                $compats_0 &= 0x14;
-                $must_2_0++;
-                $must_4_0++;
             }
             elsif ($prop_0 eq "u")
             {
@@ -99,14 +107,6 @@ sub json_model_1($$$)
                 # .'|'.*.x
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $compats_0 &= 0x4;
-            }
-            elsif ($prop_0 eq "e")
-            {
-                # .'|'.*.e
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                $compats_0 &= 0x18;
-                $must_3_0++;
-                $must_4_0++;
             }
             elsif ($prop_0 eq "s")
             {

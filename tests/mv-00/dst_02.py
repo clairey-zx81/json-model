@@ -32,15 +32,15 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         must_4_0: int = 0
         must_5_0: int = 0
         for prop_0, pval_0 in val.items():
-            if prop_0 == "b":
+            if prop_0 == "a":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                shared_must_0 += 1
+            elif prop_0 == "b":
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                 compats_0 &= 0x7
                 must_0_0 += 1
                 must_1_0 += 1
                 must_2_0 += 1
-            elif prop_0 == "a":
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                shared_must_0 += 1
             elif prop_0 == "d":
                 res = isinstance(pval_0, bool)
                 compats_0 &= 0x9

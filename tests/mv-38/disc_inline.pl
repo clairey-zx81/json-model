@@ -89,44 +89,88 @@ sub _jm_obj_2($$$)
 sub json_model_2($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$Int'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"t"}))
+        # .'$Int'.'|'
+        $res = 1;
+        my $compats_0 = 7;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        my $must_2_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            my $fun_0;
-            if (jm_is_integer($tag_0))
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
             {
-                my $vtag_0 = $tag_0;
-                if ($vtag_0 == 0)
+                # .'$Int'.'|'.*.t
+                if (jm_is_integer($pval_0))
                 {
-                    $fun_0 = \&_jm_obj_0;
-                }
-                elsif ($vtag_0 == 1)
-                {
-                    $fun_0 = \&_jm_obj_1;
-                }
-                elsif ($vtag_0 == 2)
-                {
-                    $fun_0 = \&_jm_obj_2;
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 == 0)
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 == 1)
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 == 2)
+                    {
+                        $compats_0 &= 0x4;
+                        $must_2_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
                 }
                 else
                 {
-                    $fun_0 = undef;
+                    # unexpected value type
+                    $res = 0;
                 }
+            }
+            elsif ($prop_0 eq "a")
+            {
+                # .'$Int'.'|'.*.a
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x1;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "b")
+            {
+                # .'$Int'.'|'.*.b
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "c")
+            {
+                # .'$Int'.'|'.*.c
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x4;
+                $must_2_0++;
             }
             else
             {
-                $fun_0 = undef;
+                # closed
+                $res = 0;
             }
-            $res = defined($fun_0) && &$fun_0($val, undef, undef);
+            $res = 0 if $compats_0 == 0x0;
+            last unless $res;
         }
-        else
-        {
-            $res = 0;
-        }
+        $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 || ($compats_0 & 0x4) && $must_2_0 == 2 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
     }
     return $res;
 }
@@ -192,44 +236,88 @@ sub _jm_obj_5($$$)
 sub json_model_3($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .'$Str'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_1;
-        if (defined($tag_1 = $$val{"t"}))
+        # .'$Str'.'|'
+        $res = 1;
+        my $compats_1 = 7;
+        my $must_0_1 = 0;
+        my $must_1_1 = 0;
+        my $must_2_1 = 0;
+        scalar keys %$val;
+        for my $prop_1 (sort keys %$val)
         {
-            my $fun_1;
-            if (jm_is_string($tag_1))
+            my $pval_1 = $$val{$prop_1};
+            if ($prop_1 eq "t")
             {
-                my $vtag_1 = $tag_1;
-                if ($vtag_1 eq "a")
+                # .'$Str'.'|'.*.t
+                if (jm_is_string($pval_1))
                 {
-                    $fun_1 = \&_jm_obj_3;
-                }
-                elsif ($vtag_1 eq "b")
-                {
-                    $fun_1 = \&_jm_obj_4;
-                }
-                elsif ($vtag_1 eq "c")
-                {
-                    $fun_1 = \&_jm_obj_5;
+                    my $tpval_1 = $pval_1;
+                    if ($tpval_1 eq "a")
+                    {
+                        $compats_1 &= 0x1;
+                        $must_0_1++;
+                    }
+                    elsif ($tpval_1 eq "b")
+                    {
+                        $compats_1 &= 0x2;
+                        $must_1_1++;
+                    }
+                    elsif ($tpval_1 eq "c")
+                    {
+                        $compats_1 &= 0x4;
+                        $must_2_1++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
                 }
                 else
                 {
-                    $fun_1 = undef;
+                    # unexpected value type
+                    $res = 0;
                 }
+            }
+            elsif ($prop_1 eq "a")
+            {
+                # .'$Str'.'|'.*.a
+                $res = jm_is_string($pval_1);
+                $compats_1 &= 0x1;
+                $must_0_1++;
+            }
+            elsif ($prop_1 eq "b")
+            {
+                # .'$Str'.'|'.*.b
+                $res = jm_is_string($pval_1);
+                $compats_1 &= 0x2;
+                $must_1_1++;
+            }
+            elsif ($prop_1 eq "c")
+            {
+                # .'$Str'.'|'.*.c
+                $res = jm_is_string($pval_1);
+                $compats_1 &= 0x4;
+                $must_2_1++;
             }
             else
             {
-                $fun_1 = undef;
+                # closed
+                $res = 0;
             }
-            $res = defined($fun_1) && &$fun_1($val, undef, undef);
+            $res = 0 if $compats_1 == 0x0;
+            last unless $res;
         }
-        else
-        {
-            $res = 0;
-        }
+        $res = ($compats_1 & 0x1) && $must_0_1 == 2 || ($compats_1 & 0x2) && $must_1_1 == 2 || ($compats_1 & 0x4) && $must_2_1 == 2 if $res;
+        # must checks
+    }
+    else
+    {
+        $res = 0;
     }
     return $res;
 }

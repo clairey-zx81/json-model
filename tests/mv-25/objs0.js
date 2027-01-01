@@ -64,19 +64,69 @@ function json_model_3(val, path, rep)
 // check $furniture (.'$furniture')
 function json_model_4(val, path, rep)
 {
+    let res
     // .'$furniture'
-    let res = Object.prototype.toString.call(val) === '[object Object]'
-    if (res)
+    if (Object.prototype.toString.call(val) === '[object Object]')
     {
-        let tag_0
-        if ((tag_0 = val["t"]) != null)
+        // .'$furniture'.'|'
+        res = true
+        let compats_0 = 3
+        let must_0_0 = 0
+        let must_1_0 = 0
+        for (const [prop_0, pval_0] of Object.entries(val))
         {
-            let fun_0 = _jm_map_0.get(tag_0)
-            res = fun_0 !== undefined && fun_0(val, null, null)
+            if (prop_0 == "t")
+            {
+                // .'$furniture'.'|'.*.t
+                if ((typeof pval_0 == 'string' || pval_0 instanceof String))
+                {
+                    let tpval_0 = pval_0
+                    if (tpval_0 == "table")
+                    {
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (tpval_0 == "chair")
+                    {
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    }
+                    else
+                        // unexpected const value
+                        res = false
+                }
+                else
+                    // unexpected value type
+                    res = false
+            }
+            else if (prop_0 == "legs")
+            {
+                // .'$furniture'.'|'.*.legs
+                res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 1
+                compats_0 &= 0x1
+                must_0_0 += 1
+            }
+            else if (prop_0 == "color")
+            {
+                // .'$furniture'.'|'.*.color
+                res = (typeof pval_0 == 'string' || pval_0 instanceof String)
+                compats_0 &= 0x2
+                must_1_0 += 1
+            }
+            else
+                // closed
+                res = false
+            if (compats_0 == 0x0)
+                res = false
+            if (! res)
+                break
         }
-        else
-            res = false
+        if (res)
+            // must checks
+            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2
     }
+    else
+        res = false
     return res
 }
 

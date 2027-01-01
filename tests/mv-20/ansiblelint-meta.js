@@ -7502,7 +7502,7 @@ function json_model_58(val, path, rep)
                     if (compats_0 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no option left  [.'$DependencyModel'.'&'.1.'|']", path])
+                        rep !== null && rep.push(["no compatible object left [.'$DependencyModel'.'&'.1.'|']", path])
                     }
                     if (! res)
                         break

@@ -2234,7 +2234,7 @@ function _jm_obj_19(val, path, rep)
                     if (compats_0 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no option left  [.merge.m1.'|']", (path ? lpath_21 : null)])
+                        rep !== null && rep.push(["no compatible object left [.merge.m1.'|']", (path ? lpath_21 : null)])
                     }
                     if (! res)
                         break
@@ -2310,7 +2310,7 @@ function _jm_obj_19(val, path, rep)
                     if (compats_1 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no option left  [.merge.m2.'|']", (path ? lpath_21 : null)])
+                        rep !== null && rep.push(["no compatible object left [.merge.m2.'|']", (path ? lpath_21 : null)])
                     }
                     if (! res)
                         break
@@ -2401,7 +2401,7 @@ function _jm_obj_19(val, path, rep)
                     if (compats_2 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no option left  [.merge.m3.'|']", (path ? lpath_21 : null)])
+                        rep !== null && rep.push(["no compatible object left [.merge.m3.'|']", (path ? lpath_21 : null)])
                     }
                     if (! res)
                         break

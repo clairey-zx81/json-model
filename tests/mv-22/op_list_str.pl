@@ -125,33 +125,96 @@ sub _jm_obj_1($$$)
 sub json_model_1($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # .
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"t"}))
+        # .'|'
+        $res = 1;
+        my $compats_0 = 3;
+        my $must_0_0 = 0;
+        my $must_1_0 = 0;
+        scalar keys %$val;
+        for my $prop_0 (sort keys %$val)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            if (defined($fun_0))
+            my $pval_0 = $$val{$prop_0};
+            if ($prop_0 eq "t")
             {
-                $res = &$fun_0($val, $path, $rep);
+                # .'|'.*.t
+                if (jm_is_string($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 eq "a")
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 eq "b")
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    elsif ($tpval_0 eq "c")
+                    {
+                        $compats_0 &= 0x2;
+                        $must_1_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_0 eq "foo")
+            {
+                # .'|'.*.foo
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                push @$rep, ["not a 1 strict int [.'|'.*.foo]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x1;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "bla")
+            {
+                # .'|'.*.bla
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                push @$rep, ["not a 1 strict int [.'|'.*.bla]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x2;
+                $must_1_0++;
             }
             else
             {
+                # closed
                 $res = 0;
-                push @$rep, ["tag <t> value not found [.'|']", $path] if defined $rep;
+                push @$rep, ["unexpected prop on closed object [.'|']", $path] if defined $rep;
             }
+            if ($compats_0 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no compatible object left [.'|']", $path] if defined $rep;
+            }
+            last unless $res;
+        }
+        if ($res)
+        {
+            # must checks
+            $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2;
+            push @$rep, ["failed mandatory prop check [.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            $res = 0;
-            push @$rep, ["tag prop <t> is missing [.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        push @$rep, ["value is not an object [.'|']", $path] if defined $rep;
+        $res = 0;
+        push @$rep, ["unexpected type [.'|']", $path] if defined $rep;
     }
     return $res;
 }

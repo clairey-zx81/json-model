@@ -82,27 +82,62 @@ def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
 
 # check $Int (.'$Int')
 def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$Int'
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun
-            if isinstance(tag_0, int) and not isinstance(tag_0, bool):
-                vtag_0: int = tag_0
-                if vtag_0 == 0:
-                    fun_0 = _jm_obj_0
-                elif vtag_0 == 1:
-                    fun_0 = _jm_obj_1
-                elif vtag_0 == 2:
-                    fun_0 = _jm_obj_2
+    if isinstance(val, dict):
+        # .'$Int'.'|'
+        res = True
+        compats_0: int = 7
+        must_0_0: int = 0
+        must_1_0: int = 0
+        must_2_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "t":
+                # .'$Int'.'|'.*.t
+                if isinstance(pval_0, int) and not isinstance(pval_0, bool):
+                    tpval_0: int = pval_0
+                    if tpval_0 == 0:
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif tpval_0 == 1:
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == 2:
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    else:
+                        # unexpected const value
+                        res = False
                 else:
-                    fun_0 = UNDEFINED
+                    # unexpected value type
+                    res = False
+            elif prop_0 == "a":
+                # .'$Int'.'|'.*.a
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x1
+                must_0_0 += 1
+            elif prop_0 == "b":
+                # .'$Int'.'|'.*.b
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x2
+                must_1_0 += 1
+            elif prop_0 == "c":
+                # .'$Int'.'|'.*.c
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x4
+                must_2_0 += 1
             else:
-                fun_0 = UNDEFINED
-            res = fun_0 != UNDEFINED and fun_0(val, None, None)
-        else:
-            res = False
+                # closed
+                res = False
+            if compats_0 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2
+    else:
+        res = False
     return res
 
 # object .'$Str'.'|'.0
@@ -164,27 +199,62 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
 
 # check $Str (.'$Str')
 def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$Str'
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_1: Jsonable
-        if (tag_1 := val.get("t", UNDEFINED)) != UNDEFINED:
-            fun_1: CheckFun
-            if isinstance(tag_1, str):
-                vtag_1: str = tag_1
-                if vtag_1 == "a":
-                    fun_1 = _jm_obj_3
-                elif vtag_1 == "b":
-                    fun_1 = _jm_obj_4
-                elif vtag_1 == "c":
-                    fun_1 = _jm_obj_5
+    if isinstance(val, dict):
+        # .'$Str'.'|'
+        res = True
+        compats_1: int = 7
+        must_0_1: int = 0
+        must_1_1: int = 0
+        must_2_1: int = 0
+        for prop_1, pval_1 in val.items():
+            if prop_1 == "t":
+                # .'$Str'.'|'.*.t
+                if isinstance(pval_1, str):
+                    tpval_1: str = pval_1
+                    if tpval_1 == "a":
+                        compats_1 &= 0x1
+                        must_0_1 += 1
+                    elif tpval_1 == "b":
+                        compats_1 &= 0x2
+                        must_1_1 += 1
+                    elif tpval_1 == "c":
+                        compats_1 &= 0x4
+                        must_2_1 += 1
+                    else:
+                        # unexpected const value
+                        res = False
                 else:
-                    fun_1 = UNDEFINED
+                    # unexpected value type
+                    res = False
+            elif prop_1 == "a":
+                # .'$Str'.'|'.*.a
+                res = isinstance(pval_1, str)
+                compats_1 &= 0x1
+                must_0_1 += 1
+            elif prop_1 == "b":
+                # .'$Str'.'|'.*.b
+                res = isinstance(pval_1, str)
+                compats_1 &= 0x2
+                must_1_1 += 1
+            elif prop_1 == "c":
+                # .'$Str'.'|'.*.c
+                res = isinstance(pval_1, str)
+                compats_1 &= 0x4
+                must_2_1 += 1
             else:
-                fun_1 = UNDEFINED
-            res = fun_1 != UNDEFINED and fun_1(val, None, None)
-        else:
-            res = False
+                # closed
+                res = False
+            if compats_1 == 0x0:
+                res = False
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_1 & 0x1) != 0 and must_0_1 == 2 or (compats_1 & 0x2) != 0 and must_1_1 == 2 or (compats_1 & 0x4) != 0 and must_2_1 == 2
+    else:
+        res = False
     return res
 
 # object .'$Oops'.'|'.2

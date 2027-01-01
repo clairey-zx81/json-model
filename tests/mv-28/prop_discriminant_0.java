@@ -52,6 +52,20 @@ public class prop_discriminant_0 extends ModelChecker
                     compats_0 &= 0x1;
                     must_0_0 += 1;
                 }
+                else if (prop_0.compareTo("c") == 0)
+                {
+                    // .'|'.*.c
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("d") == 0)
+                {
+                    // .'|'.*.d
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x4;
+                    must_2_0 += 1;
+                }
                 else if (prop_0.compareTo("z") == 0)
                 {
                     // .'|'.*.z
@@ -64,25 +78,11 @@ public class prop_discriminant_0 extends ModelChecker
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x1;
                 }
-                else if (prop_0.compareTo("c") == 0)
-                {
-                    // .'|'.*.c
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x2;
-                    must_1_0 += 1;
-                }
                 else if (prop_0.compareTo("v") == 0)
                 {
                     // .'|'.*.v
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x2;
-                }
-                else if (prop_0.compareTo("d") == 0)
-                {
-                    // .'|'.*.d
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x4;
-                    must_2_0 += 1;
                 }
                 else if (prop_0.compareTo("u") == 0)
                 {

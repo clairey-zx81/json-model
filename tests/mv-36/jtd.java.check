@@ -12,7 +12,7 @@ jtd.values.json[10]: PASS
 jtd.values.json[11]: FAIL (: failed mandatory prop check [.'$RootSchema'.'|'])
 jtd.values.json[12]: FAIL (: unexpected array size [.'$RootSchema'.'|'.*.enum]; : unexpected object [.'$RootSchema'.'|'])
 jtd.values.json[13]: FAIL (: unexpected object [.'$RootSchema'.'|'])
-jtd.values.json[14]: FAIL (: no option left  [.'$RootSchema'.'|']; : unexpected object [.'$RootSchema'.'|'])
+jtd.values.json[14]: FAIL (: no compatible object left [.'$RootSchema'.'|']; : unexpected object [.'$RootSchema'.'|'])
 jtd.values.json[15]: FAIL (: unexpected prop on closed object [.'$RootSchema'.'|']; : unexpected object [.'$RootSchema'.'|'])
 jtd.values.json[16]: FAIL (: unexpected type [.'$RootSchema'.'|'])
 jtd.values.json[17]: FAIL (: unexpected type [.'$RootSchema'.'|'])

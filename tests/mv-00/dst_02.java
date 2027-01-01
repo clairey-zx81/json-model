@@ -34,18 +34,18 @@ public class dst_02 extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("b") == 0)
+                if (prop_0.compareTo("a") == 0)
+                {
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    shared_must_0 += 1;
+                }
+                else if (prop_0.compareTo("b") == 0)
                 {
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x7;
                     must_0_0 += 1;
                     must_1_0 += 1;
                     must_2_0 += 1;
-                }
-                else if (prop_0.compareTo("a") == 0)
-                {
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    shared_must_0 += 1;
                 }
                 else if (prop_0.compareTo("d") == 0)
                 {

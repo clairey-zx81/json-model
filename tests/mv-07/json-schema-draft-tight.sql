@@ -4258,27 +4258,416 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 
+-- object .'$ObjectSchema'.'|'.*.'$vocabulary'
+CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  prop TEXT;
+  pval JSONB;
+BEGIN
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
+    RETURN FALSE;
+  END IF;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    IF jm_is_valid_url(prop, NULL, NULL) THEN
+      -- handle 1 key props
+      -- .'$ObjectSchema'.'|'.*.'$vocabulary'.'$URI'
+      res := JSONB_TYPEOF(pval) = 'boolean';
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+    ELSE
+      RETURN FALSE;
+    END IF;
+  END LOOP;
+  RETURN TRUE;
+END;
+$$ LANGUAGE PLpgSQL;
+
+-- object .'$ObjectSchema'.'|'.*.'$defs'
+CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  prop TEXT;
+  pval JSONB;
+BEGIN
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
+    RETURN FALSE;
+  END IF;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    -- handle other props
+    -- .'$ObjectSchema'.'|'.*.'$defs'.''
+    res := json_model_25(pval, NULL, NULL);
+    IF NOT res THEN
+      RETURN FALSE;
+    END IF;
+  END LOOP;
+  RETURN TRUE;
+END;
+$$ LANGUAGE PLpgSQL;
+
+-- object .'$ObjectSchema'.'|'.*.definitions
+CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  prop TEXT;
+  pval JSONB;
+BEGIN
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
+    RETURN FALSE;
+  END IF;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    -- handle other props
+    -- .'$ObjectSchema'.'|'.*.definitions.''
+    res := json_model_25(pval, NULL, NULL);
+    IF NOT res THEN
+      RETURN FALSE;
+    END IF;
+  END LOOP;
+  RETURN TRUE;
+END;
+$$ LANGUAGE PLpgSQL;
+
+CREATE OR REPLACE FUNCTION _jm_cst_2(value JSONB)
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  constants JSONB = JSONB '["uri","uri-reference","iri","iri-reference","date","time","date-time","ipv4","ipv6","regex","uuid","hostname","email","idn-hostname","idn-email","duration","int32","int64","uint","uint32","uint64","json-pointer","relative-json-pointer","byte","double","int","mime-type"]';
+BEGIN
+  RETURN constants @> value;
+END;
+$$ LANGUAGE plpgsql;
+
+-- object .'$ObjectSchema'.'|'.*.properties
+CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  prop TEXT;
+  pval JSONB;
+BEGIN
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
+    RETURN FALSE;
+  END IF;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    -- handle other props
+    -- .'$ObjectSchema'.'|'.*.properties.''
+    res := json_model_25(pval, NULL, NULL);
+    IF NOT res THEN
+      RETURN FALSE;
+    END IF;
+  END LOOP;
+  RETURN TRUE;
+END;
+$$ LANGUAGE PLpgSQL;
+
+-- object .'$ObjectSchema'.'|'.*.patternProperties
+CREATE OR REPLACE FUNCTION _jm_obj_6(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  prop TEXT;
+  pval JSONB;
+BEGIN
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
+    RETURN FALSE;
+  END IF;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    IF jm_is_valid_regex(prop, NULL, NULL) THEN
+      -- handle 1 key props
+      -- .'$ObjectSchema'.'|'.*.patternProperties.'$REGEX'
+      res := json_model_25(pval, NULL, NULL);
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+    ELSE
+      RETURN FALSE;
+    END IF;
+  END LOOP;
+  RETURN TRUE;
+END;
+$$ LANGUAGE PLpgSQL;
+
 -- check $ObjectSchema (.'$ObjectSchema')
 CREATE OR REPLACE FUNCTION json_model_24(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  tag_0 JSONB;
-  fun_0 TEXT;
+  compats_0 INT;
+  must_0_0 INT;
+  must_1_0 INT;
+  must_2_0 INT;
+  must_3_0 INT;
+  must_4_0 INT;
+  must_5_0 INT;
+  must_6_0 INT;
+  must_7_0 INT;
+  must_8_0 INT;
+  must_9_0 INT;
+  must_10_0 INT;
+  must_11_0 INT;
+  must_12_0 INT;
+  must_13_0 INT;
+  prop_0 TEXT;
+  pval_0 JSONB;
+  tpval_0 TEXT;
+  arr_7_idx INT8;
+  arr_7_item JSONB;
 BEGIN
   -- we could use ^ instead of | below
   -- .'$ObjectSchema'
-  res := JSONB_TYPEOF(val) = 'object';
-  IF res THEN
-    IF val ? 'type' THEN
-      tag_0 := val -> 'type';
-      fun_0 := jm_cmap_get('_jm_map_0', tag_0);
-      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
-    ELSE
-      res := FALSE;
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- .'$ObjectSchema'.'|'
+    res := TRUE;
+    compats_0 := 32767;
+    must_0_0 := 0;
+    must_1_0 := 0;
+    must_2_0 := 0;
+    must_3_0 := 0;
+    must_4_0 := 0;
+    must_5_0 := 0;
+    must_6_0 := 0;
+    must_7_0 := 0;
+    must_8_0 := 0;
+    must_9_0 := 0;
+    must_10_0 := 0;
+    must_11_0 := 0;
+    must_12_0 := 0;
+    must_13_0 := 0;
+    FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_0 = 'const' THEN
+        -- .'$ObjectSchema'.'|'.*.const
+        res := json_model_2(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x4;
+        must_2_0 := must_2_0 + 1;
+      ELSEIF prop_0 = 'enum' THEN
+        -- .'$ObjectSchema'.'|'.*.enum
+        res := json_model_3(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x8;
+        must_3_0 := must_3_0 + 1;
+      ELSEIF prop_0 = 'allOf' THEN
+        -- .'$ObjectSchema'.'|'.*.allOf
+        res := json_model_4(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x200;
+        must_9_0 := must_9_0 + 1;
+      ELSEIF prop_0 = 'anyOf' THEN
+        -- .'$ObjectSchema'.'|'.*.anyOf
+        res := json_model_4(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x400;
+        must_10_0 := must_10_0 + 1;
+      ELSEIF prop_0 = 'oneOf' THEN
+        -- .'$ObjectSchema'.'|'.*.oneOf
+        res := json_model_4(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x800;
+        must_11_0 := must_11_0 + 1;
+      ELSEIF prop_0 = '$ref' THEN
+        -- .'$ObjectSchema'.'|'.*.'$ref'
+        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_valid_url(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+        compats_0 := compats_0 & 0x1000;
+        must_12_0 := must_12_0 + 1;
+      ELSEIF prop_0 = '$dynamicRef' THEN
+        -- .'$ObjectSchema'.'|'.*.'$dynamicRef'
+        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_valid_url(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+        compats_0 := compats_0 & 0x2000;
+        must_13_0 := must_13_0 + 1;
+      ELSEIF prop_0 = 'type' THEN
+        -- .'$ObjectSchema'.'|'.*.type
+        IF JSONB_TYPEOF(pval_0) = 'string' THEN
+          tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
+          IF tpval_0 = 'null' THEN
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF tpval_0 = 'boolean' THEN
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSEIF tpval_0 = 'integer' THEN
+            compats_0 := compats_0 & 0x10;
+            must_4_0 := must_4_0 + 1;
+          ELSEIF tpval_0 = 'number' THEN
+            compats_0 := compats_0 & 0x20;
+            must_5_0 := must_5_0 + 1;
+          ELSEIF tpval_0 = 'string' THEN
+            compats_0 := compats_0 & 0x40;
+            must_6_0 := must_6_0 + 1;
+          ELSEIF tpval_0 = 'array' THEN
+            compats_0 := compats_0 & 0x80;
+            must_7_0 := must_7_0 + 1;
+          ELSEIF tpval_0 = 'object' THEN
+            compats_0 := compats_0 & 0x100;
+            must_8_0 := must_8_0 + 1;
+          ELSE
+            -- unexpected const value
+            res := FALSE;
+          END IF;
+        ELSE
+          -- unexpected value type
+          res := FALSE;
+        END IF;
+      ELSEIF prop_0 = '$schema' THEN
+        -- .'$ObjectSchema'.'|'.*.'$schema'
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = '$id' THEN
+        -- .'$ObjectSchema'.'|'.*.'$id'
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = '$comment' THEN
+        -- .'$ObjectSchema'.'|'.*.'$comment'
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = '$vocabulary' THEN
+        -- .'$ObjectSchema'.'|'.*.'$vocabulary'
+        res := _jm_obj_2(pval_0, NULL, NULL);
+      ELSEIF prop_0 = 'title' THEN
+        -- .'$ObjectSchema'.'|'.*.title
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = 'default' THEN
+        -- .'$ObjectSchema'.'|'.*.default
+        res := TRUE;
+      ELSEIF prop_0 = 'examples' THEN
+        -- .'$ObjectSchema'.'|'.*.examples
+        res := JSONB_TYPEOF(pval_0) = 'array';
+      ELSEIF prop_0 = 'description' THEN
+        -- .'$ObjectSchema'.'|'.*.description
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = '$anchor' THEN
+        -- .'$ObjectSchema'.'|'.*.'$anchor'
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = '$dynamicAnchor' THEN
+        -- .'$ObjectSchema'.'|'.*.'$dynamicAnchor'
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = 'deprecated' THEN
+        -- .'$ObjectSchema'.'|'.*.deprecated
+        res := JSONB_TYPEOF(pval_0) = 'boolean';
+      ELSEIF prop_0 = 'readOnly' THEN
+        -- .'$ObjectSchema'.'|'.*.readOnly
+        res := JSONB_TYPEOF(pval_0) = 'boolean';
+      ELSEIF prop_0 = 'writeOnly' THEN
+        -- .'$ObjectSchema'.'|'.*.writeOnly
+        res := JSONB_TYPEOF(pval_0) = 'boolean';
+      ELSEIF prop_0 = '$defs' THEN
+        -- .'$ObjectSchema'.'|'.*.'$defs'
+        res := _jm_obj_3(pval_0, NULL, NULL);
+      ELSEIF prop_0 = 'id' THEN
+        -- .'$ObjectSchema'.'|'.*.id
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = 'definitions' THEN
+        -- .'$ObjectSchema'.'|'.*.definitions
+        res := _jm_obj_4(pval_0, NULL, NULL);
+      ELSEIF prop_0 = 'minimum' THEN
+        -- .'$ObjectSchema'.'|'.*.minimum
+        res := JSONB_TYPEOF(pval_0) = 'number';
+        compats_0 := compats_0 & 0x30;
+      ELSEIF prop_0 = 'maximum' THEN
+        -- .'$ObjectSchema'.'|'.*.maximum
+        res := JSONB_TYPEOF(pval_0) = 'number';
+        compats_0 := compats_0 & 0x30;
+      ELSEIF prop_0 = 'pattern' THEN
+        -- .'$ObjectSchema'.'|'.*.pattern
+        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_valid_regex(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+        compats_0 := compats_0 & 0x40;
+      ELSEIF prop_0 = 'minLength' THEN
+        -- .'$ObjectSchema'.'|'.*.minLength
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x40;
+      ELSEIF prop_0 = 'maxLength' THEN
+        -- .'$ObjectSchema'.'|'.*.maxLength
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x40;
+      ELSEIF prop_0 = 'format' THEN
+        -- .'$ObjectSchema'.'|'.*.format
+        res := JSONB_TYPEOF(pval_0) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval_0);
+        compats_0 := compats_0 & 0x40;
+      ELSEIF prop_0 = 'prefixItems' THEN
+        -- .'$ObjectSchema'.'|'.*.prefixItems
+        res := json_model_4(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x80;
+      ELSEIF prop_0 = 'items' THEN
+        -- .'$ObjectSchema'.'|'.*.items
+        -- .'$ObjectSchema'.'|'.*.items.'|'.0
+        -- .'$ObjectSchema'.'|'.*.items.'|'.1
+        res := json_model_25(pval_0, NULL, NULL) OR json_model_4(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x80;
+      ELSEIF prop_0 = 'additionalItems' THEN
+        -- .'$ObjectSchema'.'|'.*.additionalItems
+        res := json_model_25(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x80;
+      ELSEIF prop_0 = 'unevaluatedItems' THEN
+        -- .'$ObjectSchema'.'|'.*.unevaluatedItems
+        res := json_model_25(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x80;
+      ELSEIF prop_0 = 'minItems' THEN
+        -- .'$ObjectSchema'.'|'.*.minItems
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x80;
+      ELSEIF prop_0 = 'maxItems' THEN
+        -- .'$ObjectSchema'.'|'.*.maxItems
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x80;
+      ELSEIF prop_0 = 'uniqueItems' THEN
+        -- .'$ObjectSchema'.'|'.*.uniqueItems
+        res := JSONB_TYPEOF(pval_0) = 'boolean';
+        compats_0 := compats_0 & 0x80;
+      ELSEIF prop_0 = 'properties' THEN
+        -- .'$ObjectSchema'.'|'.*.properties
+        res := _jm_obj_5(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x100;
+      ELSEIF prop_0 = 'required' THEN
+        -- .'$ObjectSchema'.'|'.*.required
+        res := JSONB_TYPEOF(pval_0) = 'array';
+        IF res THEN
+          FOR arr_7_idx IN 0 .. JSONB_ARRAY_LENGTH(pval_0) - 1 LOOP
+            arr_7_item := pval_0 -> arr_7_idx;
+            -- .'$ObjectSchema'.'|'.*.required.0
+            res := JSONB_TYPEOF(arr_7_item) = 'string';
+            IF NOT res THEN
+              EXIT;
+            END IF;
+          END LOOP;
+        END IF;
+        compats_0 := compats_0 & 0x100;
+      ELSEIF prop_0 = 'additionalProperties' THEN
+        -- .'$ObjectSchema'.'|'.*.additionalProperties
+        res := json_model_25(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x100;
+      ELSEIF prop_0 = 'unevaluatedProperties' THEN
+        -- .'$ObjectSchema'.'|'.*.unevaluatedProperties
+        res := json_model_25(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x100;
+      ELSEIF prop_0 = 'minProperties' THEN
+        -- .'$ObjectSchema'.'|'.*.minProperties
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x100;
+      ELSEIF prop_0 = 'maxProperties' THEN
+        -- .'$ObjectSchema'.'|'.*.maxProperties
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x100;
+      ELSEIF prop_0 = 'patternProperties' THEN
+        -- .'$ObjectSchema'.'|'.*.patternProperties
+        res := _jm_obj_6(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x100;
+      ELSEIF prop_0 = 'propertyNames' THEN
+        -- .'$ObjectSchema'.'|'.*.propertyNames
+        res := json_model_24(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x100;
+      ELSE
+        -- closed
+        res := FALSE;
+      END IF;
+      IF compats_0 = 0x0 THEN
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := (compats_0 & 0x4000) <> 0 OR (compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 1 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 1 OR (compats_0 & 0x10) <> 0 AND must_4_0 = 1 OR (compats_0 & 0x20) <> 0 AND must_5_0 = 1 OR (compats_0 & 0x40) <> 0 AND must_6_0 = 1 OR (compats_0 & 0x80) <> 0 AND must_7_0 = 1 OR (compats_0 & 0x100) <> 0 AND must_8_0 = 1 OR (compats_0 & 0x200) <> 0 AND must_9_0 = 1 OR (compats_0 & 0x400) <> 0 AND must_10_0 = 1 OR (compats_0 & 0x800) <> 0 AND must_11_0 = 1 OR (compats_0 & 0x1000) <> 0 AND must_12_0 = 1 OR (compats_0 & 0x2000) <> 0 AND must_13_0 = 1;
     END IF;
+  ELSE
+    res := FALSE;
   END IF;
-  RETURN res OR json_model_9(val, NULL, NULL) OR json_model_21(val, NULL, NULL) OR json_model_20(val, NULL, NULL) OR json_model_17(val, NULL, NULL) OR json_model_18(val, NULL, NULL) OR json_model_19(val, NULL, NULL) OR json_model_22(val, NULL, NULL) OR json_model_23(val, NULL, NULL);
+  RETURN res;
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -4294,7 +4683,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$RootSchema'.'&'.0
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_7(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4332,7 +4721,7 @@ BEGIN
   -- .'$RootSchema'
   -- .'$RootSchema'.'&'.0
   -- .'$RootSchema'.'&'.1
-  RETURN _jm_obj_2(val, NULL, NULL) AND json_model_24(val, NULL, NULL);
+  RETURN _jm_obj_7(val, NULL, NULL) AND json_model_24(val, NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 

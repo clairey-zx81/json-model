@@ -25,7 +25,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (likely(jm_str_eq_5(prop_0, 0x00000000656d616eLL)))
+            if (jm_str_eq_5(prop_0, 0x00000000656d616eLL))
             {
                 // .'|'.*.name
                 res = json_is_string(pval_0);
@@ -45,7 +45,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             if (unlikely(compats_0 == 0x0))
             {
                 res = false;
-                if (rep) jm_report_add_entry(rep, "no option left  [.'|']", path);
+                if (rep) jm_report_add_entry(rep, "no compatible object left [.'|']", path);
             }
             if (unlikely(! res))
                 break;

@@ -207,22 +207,107 @@ def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED)
-            if fun_0 != UNDEFINED:
-                res = fun_0(val, path, rep)
+    if isinstance(val, dict):
+        # .'|'
+        res = True
+        compats_0: int = 15
+        must_0_0: int = 0
+        must_1_0: int = 0
+        must_2_0: int = 0
+        must_3_0: int = 0
+        for prop_0, pval_0 in val.items():
+            if prop_0 == "t":
+                # .'|'.*.t
+                if isinstance(pval_0, int) and not isinstance(pval_0, bool):
+                    tpval_0: int = pval_0
+                    if tpval_0 == 0:
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    elif tpval_0 == 2:
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == 4:
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == 6:
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == 8:
+                        compats_0 &= 0x2
+                        must_1_0 += 1
+                    elif tpval_0 == 1:
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    elif tpval_0 == 3:
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    elif tpval_0 == 5:
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    elif tpval_0 == 7:
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    elif tpval_0 == 9:
+                        compats_0 &= 0x4
+                        must_2_0 += 1
+                    elif tpval_0 == 10:
+                        compats_0 &= 0x8
+                        must_3_0 += 1
+                    else:
+                        # unexpected const value
+                        res = False
+                else:
+                    # unexpected value type
+                    res = False
+            elif prop_0 == "z":
+                # .'|'.*.z
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if not res:
+                    rep is None or rep.append(("not a 1 strict int [.'|'.*.z]", path))
+                compats_0 &= 0x1
+                must_0_0 += 1
+            elif prop_0 == "p":
+                # .'|'.*.p
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if not res:
+                    rep is None or rep.append(("not a 1 strict int [.'|'.*.p]", path))
+                compats_0 &= 0x2
+                must_1_0 += 1
+            elif prop_0 == "i":
+                # .'|'.*.i
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if not res:
+                    rep is None or rep.append(("not a 1 strict int [.'|'.*.i]", path))
+                compats_0 &= 0x4
+                must_2_0 += 1
+            elif prop_0 == "d":
+                # .'|'.*.d
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if not res:
+                    rep is None or rep.append(("not a 1 strict int [.'|'.*.d]", path))
+                compats_0 &= 0x8
+                must_3_0 += 1
             else:
+                # closed
                 res = False
-                rep is None or rep.append(("tag <t> value not found [.'|']", path))
+                rep is None or rep.append(("unexpected prop on closed object [.'|']", path))
+            if compats_0 == 0x0:
+                res = False
+                rep is None or rep.append(("no compatible object left [.'|']", path))
+            if not res:
+                break
+        if res:
+            # must checks
+            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'|']", path))
         else:
-            res = False
-            rep is None or rep.append(("tag prop <t> is missing [.'|']", path))
+            rep is None or rep.append(("unexpected object [.'|']", path))
     else:
-        rep is None or rep.append(("value is not an object [.'|']", path))
+        res = False
+        rep is None or rep.append(("unexpected type [.'|']", path))
     return res
 
 

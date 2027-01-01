@@ -3,10 +3,10 @@ xor_ob00.values.json[1]: PASS
 xor_ob00.values.json[2]: PASS
 xor_ob00.values.json[3]: PASS
 xor_ob00.values.json[4]: FAIL (: unexpected prop on closed object [.'|']; : unexpected object [.'|'])
-xor_ob00.values.json[5]: FAIL (: no option left  [.'|']; : unexpected object [.'|'])
-xor_ob00.values.json[6]: FAIL (: no option left  [.'|']; : unexpected object [.'|'])
+xor_ob00.values.json[5]: FAIL (: no compatible object left [.'|']; : unexpected object [.'|'])
+xor_ob00.values.json[6]: FAIL (: no compatible object left [.'|']; : unexpected object [.'|'])
 xor_ob00.values.json[7]: FAIL (: unexpected prop on closed object [.'|']; : unexpected object [.'|'])
-xor_ob00.values.json[8]: FAIL (: no option left  [.'|']; : unexpected object [.'|'])
+xor_ob00.values.json[8]: FAIL (: no compatible object left [.'|']; : unexpected object [.'|'])
 xor_ob00.values.json[9]: FAIL (: failed mandatory prop check [.'|'])
 xor_ob00.values.json[10]: FAIL (: failed mandatory prop check [.'|'])
 xor_ob00.values.json[11]: FAIL (: failed mandatory prop check [.'|'])

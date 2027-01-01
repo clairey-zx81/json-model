@@ -119,31 +119,98 @@ public class mixed_xor extends ModelChecker
     // check $cs (.'$cs')
     public boolean json_model_2(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$cs'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            Object tag_0;
-            if ((tag_0 = json.objectValue(val, "t")) != null)
+            // .'$cs'.'|'
+            res = true;
+            long compats_0 = 3;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                if (fun_0 != null)
-                    res = fun_0.call(val, path, rep);
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("t") == 0)
+                {
+                    // .'$cs'.'|'.*.t
+                    if (json.isString(pval_0))
+                    {
+                        String tpval_0 = json.asString(pval_0);
+                        if (tpval_0.compareTo("c") == 0)
+                        {
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("s") == 0)
+                        {
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
+                        }
+                        else
+                            // unexpected const value
+                            res = false;
+                    }
+                    else
+                        // unexpected value type
+                        res = false;
+                }
+                else if (prop_0.compareTo("cal") == 0)
+                {
+                    // .'$cs'.'|'.*.cal
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a 1 strict int [.'$cs'.'|'.*.cal]", path);
+                    }
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
+                }
+                else if (prop_0.compareTo("sus") == 0)
+                {
+                    // .'$cs'.'|'.*.sus
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a 1 strict int [.'$cs'.'|'.*.sus]", path);
+                    }
+                    compats_0 &= 0x2;
+                    must_1_0 += 1;
+                }
                 else
                 {
+                    // closed
                     res = false;
-                    if (rep != null) rep.addEntry("tag <t> value not found [.'$cs'.'|']", path);
+                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$cs'.'|']", path);
+                }
+                if (compats_0 == 0x0)
+                {
+                    res = false;
+                    if (rep != null) rep.addEntry("no compatible object left [.'$cs'.'|']", path);
+                }
+                if (! res)
+                    break;
+            }
+            if (res)
+            {
+                // must checks
+                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2;
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$cs'.'|']", path);
                 }
             }
             else
             {
-                res = false;
-                if (rep != null) rep.addEntry("tag prop <t> is missing [.'$cs'.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'$cs'.'|']", path);
             }
         }
         else
         {
-            if (rep != null) rep.addEntry("value is not an object [.'$cs'.'|']", path);
+            res = false;
+            if (rep != null) rep.addEntry("unexpected type [.'$cs'.'|']", path);
         }
         return res;
     }

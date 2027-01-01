@@ -28,28 +28,29 @@ _jm_cst_1: set[str]
 _jm_cst_2: set[str]
 _jm_map_0: dict[str, str]
 _jm_cst_3: set[str]
+_jm_cst_4: set[str]
 _jm_re_1_reco: object
 _jm_re_1: RegexFun
-_jm_cst_4: set[str]
 _jm_cst_5: set[str]
 _jm_cst_6: set[str]
-_jm_f_3_map: PropMap
 _jm_cst_7: set[str]
+_jm_f_3_map: PropMap
 _jm_cst_8: set[str]
 _jm_cst_9: set[str]
 _jm_cst_10: set[str]
 _jm_cst_11: set[str]
 _jm_cst_12: set[str]
+_jm_cst_13: set[str]
 _jm_f_19_map: PropMap
-_jm_obj_8_map: PropMap
-_jm_obj_10_map: PropMap
+_jm_obj_9_map: PropMap
 _jm_obj_11_map: PropMap
 _jm_obj_12_map: PropMap
-_jm_cst_13: set[str]
+_jm_obj_13_map: PropMap
 _jm_cst_14: set[str]
+_jm_cst_15: set[str]
 _jm_re_2_reco: object
 _jm_re_2: RegexFun
-_jm_cst_15: set[str]
+_jm_cst_16: set[str]
 json_model_1_map: PropMap
 check_model_map: PropMap
 
@@ -253,7 +254,7 @@ def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
                         rep is None or rep.append(("unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", lpath_0 if path is not None else None))
                     if compats_0 == 0x0:
                         res = False
-                        rep is None or rep.append(("no option left  [.'$Prompts'.'|'.0.suggestions.'|']", lpath_0 if path is not None else None))
+                        rep is None or rep.append(("no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", lpath_0 if path is not None else None))
                     if not res:
                         break
                 if res:
@@ -549,24 +550,220 @@ def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 
+
+# object .'$Prompts'.'|'.*.options.'@'.0
+def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'$Prompts'.'|'.*.options.'@'.0]", path))
+        return False
+    res: bool
+    must_count: int = 0
+    for prop, pval in val.items():
+        lpath_4: Path = (path + [ prop ]) if path is not None else None
+        if prop == "value":
+            # handle must value property
+            must_count += 1
+            # .'$Prompts'.'|'.*.options.'@'.0.value
+            res = json_model_8(pval, lpath_4 if path is not None else None, rep)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", lpath_4 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", lpath_4 if path is not None else None))
+                return False
+            continue
+        if prop == "description":
+            # handle may description property
+            # .'$Prompts'.'|'.*.options.'@'.0.description
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", lpath_4 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", lpath_4 if path is not None else None))
+                return False
+            continue
+        elif prop == "name":
+            # handle may name property
+            # .'$Prompts'.'|'.*.options.'@'.0.name
+            res = isinstance(pval, str)
+            if not res:
+                rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", lpath_4 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", lpath_4 if path is not None else None))
+                return False
+            continue
+        rep is None or rep.append(("unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", lpath_4 if path is not None else None))
+        return False
+    if must_count != 1:
+        if rep is not None:
+            if not "value" in val:
+                rep is None or rep.append(("missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path))
+        return False
+    return True
+
 # check $Prompts (.'$Prompts')
 def json_model_10(val: Jsonable, path: Path, rep: Report) -> bool:
+    res: bool
     # .'$Prompts'
-    res: bool = isinstance(val, dict)
-    if res:
-        tag_0: Jsonable
-        if (tag_0 := val.get("type", UNDEFINED)) != UNDEFINED:
-            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
-            if fun_0 != UNDEFINED:
-                res = fun_0(val, path, rep)
+    if isinstance(val, dict):
+        # .'$Prompts'.'|'
+        res = True
+        compats_1: int = 15
+        shared_must_1: int = 0
+        must_0_1: int = 0
+        must_1_1: int = 0
+        must_2_0: int = 0
+        must_3_0: int = 0
+        for prop_1, pval_1 in val.items():
+            if prop_1 == "title":
+                # .'$Prompts'.'|'.*.title
+                res = json_model_6(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.*.title]", path))
+                shared_must_1 += 1
+            elif prop_1 == "key":
+                # .'$Prompts'.'|'.*.key
+                res = json_model_7(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.*.key]", path))
+                shared_must_1 += 1
+            elif prop_1 == "type":
+                # .'$Prompts'.'|'.*.type
+                if isinstance(pval_1, str):
+                    tpval_0: str = pval_1
+                    if tpval_0 == "input":
+                        compats_1 &= 0x1
+                        must_0_1 += 1
+                    elif tpval_0 == "confirm":
+                        compats_1 &= 0x2
+                        must_1_1 += 1
+                    elif tpval_0 == "menu":
+                        compats_1 &= 0x4
+                        must_2_0 += 1
+                    elif tpval_0 == "menuFromCommand":
+                        compats_1 &= 0x8
+                        must_3_0 += 1
+                    else:
+                        # unexpected const value
+                        res = False
+                else:
+                    # unexpected value type
+                    res = False
+            elif prop_1 == "options":
+                # .'$Prompts'.'|'.*.options
+                # .'$Prompts'.'|'.*.options.'@'
+                res = isinstance(pval_1, list)
+                if res:
+                    for arr_3_idx, arr_3_item in enumerate(pval_1):
+                        arr_3_lpath: Path = (path + [ arr_3_idx ]) if path is not None else None
+                        # .'$Prompts'.'|'.*.options.'@'.0
+                        res = _jm_obj_5(arr_3_item, arr_3_lpath if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected element [.'$Prompts'.'|'.*.options.'@'.0]", arr_3_lpath if path is not None else None))
+                            break
+                if res:
+                    res = is_unique_array(pval_1, path, rep)
+                    if not res:
+                        rep is None or rep.append(("constraints failed [.'$Prompts'.'|'.*.options]", path))
+                else:
+                    rep is None or rep.append(("not array or unexpected array [.'$Prompts'.'|'.*.options.'@']", path))
+                compats_1 &= 0x4
+                must_2_0 += 1
+            elif prop_1 == "command":
+                # .'$Prompts'.'|'.*.command
+                res = isinstance(pval_1, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.command]", path))
+                compats_1 &= 0x8
+                must_3_0 += 1
+            elif prop_1 == "initialValue":
+                # .'$Prompts'.'|'.*.initialValue
+                res = isinstance(pval_1, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.initialValue]", path))
+                compats_1 &= 0x1
+            elif prop_1 == "suggestions":
+                # .'$Prompts'.'|'.*.suggestions
+                if isinstance(pval_1, dict):
+                    # .'$Prompts'.'|'.*.suggestions.'|'
+                    res = True
+                    compats_2: int = 3
+                    must_0_2: int = 0
+                    must_1_2: int = 0
+                    for prop_2, pval_2 in pval_1.items():
+                        if prop_2 == "preset":
+                            # .'$Prompts'.'|'.*.suggestions.'|'.*.preset
+                            res = ((pval_2 is None or isinstance(pval_2, (bool, int, float, str)))) and pval_2 in _jm_cst_3
+                            if not res:
+                                rep is None or rep.append(("value not in enum [.'$Prompts'.'|'.*.suggestions.'|'.*.preset.'|']", path))
+                            compats_2 &= 0x1
+                            must_0_2 += 1
+                        elif prop_2 == "command":
+                            # .'$Prompts'.'|'.*.suggestions.'|'.*.command
+                            res = isinstance(pval_2, str)
+                            if not res:
+                                rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.suggestions.'|'.*.command]", path))
+                            compats_2 &= 0x2
+                            must_1_2 += 1
+                        else:
+                            # closed
+                            res = False
+                            rep is None or rep.append(("unexpected prop on closed object [.'$Prompts'.'|'.*.suggestions.'|']", path))
+                        if compats_2 == 0x0:
+                            res = False
+                            rep is None or rep.append(("no compatible object left [.'$Prompts'.'|'.*.suggestions.'|']", path))
+                        if not res:
+                            break
+                    if res:
+                        # must checks
+                        res = (compats_2 & 0x1) != 0 and must_0_2 == 1 or (compats_2 & 0x2) != 0 and must_1_2 == 1
+                        if not res:
+                            rep is None or rep.append(("failed mandatory prop check [.'$Prompts'.'|'.*.suggestions.'|']", path))
+                    else:
+                        rep is None or rep.append(("unexpected object [.'$Prompts'.'|'.*.suggestions.'|']", path))
+                else:
+                    res = False
+                    rep is None or rep.append(("unexpected type [.'$Prompts'.'|'.*.suggestions.'|']", path))
+                compats_1 &= 0x1
+            elif prop_1 == "body":
+                # .'$Prompts'.'|'.*.body
+                res = isinstance(pval_1, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.body]", path))
+                compats_1 &= 0x2
+            elif prop_1 == "filter":
+                # .'$Prompts'.'|'.*.filter
+                res = isinstance(pval_1, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.filter]", path))
+                compats_1 &= 0x8
+            elif prop_1 == "valueFormat":
+                # .'$Prompts'.'|'.*.valueFormat
+                res = isinstance(pval_1, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.valueFormat]", path))
+                compats_1 &= 0x8
+            elif prop_1 == "labelFormat":
+                # .'$Prompts'.'|'.*.labelFormat
+                res = isinstance(pval_1, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Prompts'.'|'.*.labelFormat]", path))
+                compats_1 &= 0x8
             else:
+                # closed
                 res = False
-                rep is None or rep.append(("tag <type> value not found [.'$Prompts'.'|']", path))
+                rep is None or rep.append(("unexpected prop on closed object [.'$Prompts'.'|']", path))
+            if compats_1 == 0x0:
+                res = False
+                rep is None or rep.append(("no compatible object left [.'$Prompts'.'|']", path))
+            if not res:
+                break
+        if res:
+            # must checks
+            res = shared_must_1 == 2 and ((compats_1 & 0x1) != 0 and must_0_1 == 1 or (compats_1 & 0x2) != 0 and must_1_1 == 1 or (compats_1 & 0x4) != 0 and must_2_0 == 2 or (compats_1 & 0x8) != 0 and must_3_0 == 2)
+            if not res:
+                rep is None or rep.append(("failed mandatory prop check [.'$Prompts'.'|']", path))
         else:
-            res = False
-            rep is None or rep.append(("tag prop <type> is missing [.'$Prompts'.'|']", path))
+            rep is None or rep.append(("unexpected object [.'$Prompts'.'|']", path))
     else:
-        rep is None or rep.append(("value is not an object [.'$Prompts'.'|']", path))
+        res = False
+        rep is None or rep.append(("unexpected type [.'$Prompts'.'|']", path))
     return res
 
 # check json_model_1_map_confirmOnQuit (.confirmOnQuit)
@@ -579,43 +776,43 @@ def _jm_f_0(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # object .customCommands.'@'.0.after
-def _jm_obj_6(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_7(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.customCommands.'@'.0.after]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_6: Path = (path + [ prop ]) if path is not None else None
+        lpath_7: Path = (path + [ prop ]) if path is not None else None
         if prop == "checkForConflicts":
             # handle may checkForConflicts property
             # .customCommands.'@'.0.after.checkForConflicts
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.customCommands.'@'.0.after.checkForConflicts]", lpath_6 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("not a bool [.customCommands.'@'.0.after.checkForConflicts]", lpath_7 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.after.checkForConflicts]", lpath_7 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.customCommands.'@'.0.after]", lpath_6 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.customCommands.'@'.0.after]", lpath_7 if path is not None else None))
         return False
     return True
 
 # object .customCommands.'@'.0
-def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_6(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.customCommands.'@'.0]", path))
         return False
     res: bool
     must_count: int = 0
     for prop, pval in val.items():
-        lpath_5: Path = (path + [ prop ]) if path is not None else None
+        lpath_6: Path = (path + [ prop ]) if path is not None else None
         if prop == "key":
             # handle must key property
             must_count += 1
             # .customCommands.'@'.0.key
-            res = json_model_4(pval, lpath_5 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_6 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.customCommands.'@'.0.key]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.customCommands.'@'.0.key]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.customCommands.'@'.0.key]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "command":
@@ -624,18 +821,18 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
             # .customCommands.'@'.0.command
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.customCommands.'@'.0.command]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.customCommands.'@'.0.command]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.customCommands.'@'.0.command]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.customCommands.'@'.0.command]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "context":
             # handle must context property
             must_count += 1
             # .customCommands.'@'.0.context
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_3
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_4
             if not res:
-                rep is None or rep.append(("value not in enum [.customCommands.'@'.0.context.'|']", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid mandatory prop value [.customCommands.'@'.0.context]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.customCommands.'@'.0.context.'|']", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid mandatory prop value [.customCommands.'@'.0.context]", lpath_6 if path is not None else None))
                 return False
             continue
         if prop == "subprocess":
@@ -643,8 +840,8 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
             # .customCommands.'@'.0.subprocess
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.customCommands.'@'.0.subprocess]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.subprocess]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("not a bool [.customCommands.'@'.0.subprocess]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.subprocess]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "prompts":
@@ -652,16 +849,16 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
             # .customCommands.'@'.0.prompts
             res = isinstance(pval, list)
             if res:
-                for arr_4_idx, arr_4_item in enumerate(pval):
-                    arr_4_lpath: Path = ((lpath_5 if path is not None else None) + [ arr_4_idx ]) if (lpath_5 if path is not None else None) is not None else None
+                for arr_5_idx, arr_5_item in enumerate(pval):
+                    arr_5_lpath: Path = ((lpath_6 if path is not None else None) + [ arr_5_idx ]) if (lpath_6 if path is not None else None) is not None else None
                     # .customCommands.'@'.0.prompts.0
-                    res = json_model_10(arr_4_item, arr_4_lpath if (lpath_5 if path is not None else None) is not None else None, rep)
+                    res = json_model_10(arr_5_item, arr_5_lpath if (lpath_6 if path is not None else None) is not None else None, rep)
                     if not res:
-                        rep is None or rep.append(("unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", arr_4_lpath if (lpath_5 if path is not None else None) is not None else None))
+                        rep is None or rep.append(("unexpected value for model \"$Prompts\" [.customCommands.'@'.0.prompts.0]", arr_5_lpath if (lpath_6 if path is not None else None) is not None else None))
                         break
             if not res:
-                rep is None or rep.append(("not array or unexpected array [.customCommands.'@'.0.prompts]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.prompts]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("not array or unexpected array [.customCommands.'@'.0.prompts]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.prompts]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "loadingText":
@@ -669,8 +866,8 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
             # .customCommands.'@'.0.loadingText
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.loadingText]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.customCommands.'@'.0.loadingText]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.loadingText]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "description":
@@ -678,8 +875,8 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
             # .customCommands.'@'.0.description
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.customCommands.'@'.0.description]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.description]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.customCommands.'@'.0.description]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.description]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "stream":
@@ -687,8 +884,8 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
             # .customCommands.'@'.0.stream
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.customCommands.'@'.0.stream]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.stream]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("not a bool [.customCommands.'@'.0.stream]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.stream]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "showOutput":
@@ -696,20 +893,20 @@ def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
             # .customCommands.'@'.0.showOutput
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.customCommands.'@'.0.showOutput]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.showOutput]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("not a bool [.customCommands.'@'.0.showOutput]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.showOutput]", lpath_6 if path is not None else None))
                 return False
             continue
         elif prop == "after":
             # handle may after property
             # .customCommands.'@'.0.after
-            res = _jm_obj_6(pval, lpath_5 if path is not None else None, rep)
+            res = _jm_obj_7(pval, lpath_6 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.customCommands.'@'.0.after]", lpath_5 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.after]", lpath_5 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.customCommands.'@'.0.after]", lpath_6 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.customCommands.'@'.0.after]", lpath_6 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.customCommands.'@'.0]", lpath_5 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.customCommands.'@'.0]", lpath_6 if path is not None else None))
         return False
     if must_count != 3:
         if rep is not None:
@@ -728,12 +925,12 @@ def _jm_f_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # .customCommands.'@'
     res: bool = isinstance(val, list)
     if res:
-        for arr_3_idx, arr_3_item in enumerate(val):
-            arr_3_lpath: Path = (path + [ arr_3_idx ]) if path is not None else None
+        for arr_4_idx, arr_4_item in enumerate(val):
+            arr_4_lpath: Path = (path + [ arr_4_idx ]) if path is not None else None
             # .customCommands.'@'.0
-            res = _jm_obj_5(arr_3_item, arr_3_lpath if path is not None else None, rep)
+            res = _jm_obj_6(arr_4_item, arr_4_lpath if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.customCommands.'@'.0]", arr_3_lpath if path is not None else None))
+                rep is None or rep.append(("unexpected element [.customCommands.'@'.0]", arr_4_lpath if path is not None else None))
                 break
     if res:
         res = is_unique_array(val, path, rep)
@@ -791,23 +988,23 @@ def _jm_f_8(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_8: Path = (path + [ prop ]) if path is not None else None
+        lpath_9: Path = (path + [ prop ]) if path is not None else None
         if prop == "signOff":
             # handle may signOff property
             # .git.commit.signOff
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.git.commit.signOff]", lpath_8 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.commit.signOff]", lpath_8 if path is not None else None))
+                rep is None or rep.append(("not a bool [.git.commit.signOff]", lpath_9 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.commit.signOff]", lpath_9 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.git.commit]", lpath_8 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.git.commit]", lpath_9 if path is not None else None))
         return False
     return True
 
 
 # object .git.commitPrefixes.'/./'
-def _jm_obj_7(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.git.commitPrefixes.'/./']", path))
@@ -847,16 +1044,16 @@ def _jm_f_9(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_9: Path = (path + [ prop ]) if path is not None else None
+        lpath_10: Path = (path + [ prop ]) if path is not None else None
         if _jm_re_1(prop, path, rep):
             # handle 1 re props
             # .git.commitPrefixes.'/./'
-            res = _jm_obj_7(pval, lpath_9 if path is not None else None, rep)
+            res = _jm_obj_8(pval, lpath_10 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.git.commitPrefixes.'/./']", lpath_9 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.git.commitPrefixes.'/./']", lpath_10 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.git.commitPrefixes]", lpath_9 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.git.commitPrefixes]", lpath_10 if path is not None else None))
             return False
     return True
 
@@ -894,23 +1091,23 @@ def _jm_f_13(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_10: Path = (path + [ prop ]) if path is not None else None
+        lpath_11: Path = (path + [ prop ]) if path is not None else None
         if prop == "order":
             # handle may order property
             # .git.log.order
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_4
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_5
             if not res:
-                rep is None or rep.append(("value not in enum [.git.log.order.'|']", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.log.order]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.git.log.order.'|']", lpath_11 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.log.order]", lpath_11 if path is not None else None))
                 return False
             continue
         elif prop == "showGraph":
             # handle may showGraph property
             # .git.log.showGraph
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_5
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_6
             if not res:
-                rep is None or rep.append(("value not in enum [.git.log.showGraph.'|']", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.log.showGraph]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.git.log.showGraph.'|']", lpath_11 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.log.showGraph]", lpath_11 if path is not None else None))
                 return False
             continue
         elif prop == "showWholeGraph":
@@ -918,11 +1115,11 @@ def _jm_f_13(val: Jsonable, path: Path, rep: Report) -> bool:
             # .git.log.showWholeGraph
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.git.log.showWholeGraph]", lpath_10 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.log.showWholeGraph]", lpath_10 if path is not None else None))
+                rep is None or rep.append(("not a bool [.git.log.showWholeGraph]", lpath_11 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.log.showWholeGraph]", lpath_11 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.git.log]", lpath_10 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.git.log]", lpath_11 if path is not None else None))
         return False
     return True
 
@@ -934,14 +1131,14 @@ def _jm_f_14(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_11: Path = (path + [ prop ]) if path is not None else None
+        lpath_12: Path = (path + [ prop ]) if path is not None else None
         if prop == "manualCommit":
             # handle may manualCommit property
             # .git.merging.manualCommit
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.git.merging.manualCommit]", lpath_11 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.merging.manualCommit]", lpath_11 if path is not None else None))
+                rep is None or rep.append(("not a bool [.git.merging.manualCommit]", lpath_12 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.merging.manualCommit]", lpath_12 if path is not None else None))
                 return False
             continue
         elif prop == "args":
@@ -949,11 +1146,11 @@ def _jm_f_14(val: Jsonable, path: Path, rep: Report) -> bool:
             # .git.merging.args
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.git.merging.args]", lpath_11 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.merging.args]", lpath_11 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.git.merging.args]", lpath_12 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.merging.args]", lpath_12 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.git.merging]", lpath_11 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.git.merging]", lpath_12 if path is not None else None))
         return False
     return True
 
@@ -974,14 +1171,14 @@ def _jm_f_16(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_12: Path = (path + [ prop ]) if path is not None else None
+        lpath_13: Path = (path + [ prop ]) if path is not None else None
         if prop == "colorArg":
             # handle may colorArg property
             # .git.paging.colorArg
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_6
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_7
             if not res:
-                rep is None or rep.append(("value not in enum [.git.paging.colorArg.'|']", lpath_12 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.paging.colorArg]", lpath_12 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.git.paging.colorArg.'|']", lpath_13 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.paging.colorArg]", lpath_13 if path is not None else None))
                 return False
             continue
         elif prop == "useConfig":
@@ -989,8 +1186,8 @@ def _jm_f_16(val: Jsonable, path: Path, rep: Report) -> bool:
             # .git.paging.useConfig
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.git.paging.useConfig]", lpath_12 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.git.paging.useConfig]", lpath_12 if path is not None else None))
+                rep is None or rep.append(("not a bool [.git.paging.useConfig]", lpath_13 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.paging.useConfig]", lpath_13 if path is not None else None))
                 return False
             continue
         elif prop == "pager":
@@ -1002,14 +1199,14 @@ def _jm_f_16(val: Jsonable, path: Path, rep: Report) -> bool:
                 sval_1: str = pval
                 res = sval_1 != ""
                 if not res:
-                    rep is None or rep.append(("constraints failed [.git.paging.pager]", lpath_12 if path is not None else None))
+                    rep is None or rep.append(("constraints failed [.git.paging.pager]", lpath_13 if path is not None else None))
             else:
-                rep is None or rep.append(("unexpected value for model \"\" [.git.paging.pager.'@']", lpath_12 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.git.paging.pager.'@']", lpath_13 if path is not None else None))
             if not res:
-                rep is None or rep.append(("invalid optional prop value [.git.paging.pager]", lpath_12 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.git.paging.pager]", lpath_13 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.git.paging]", lpath_12 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.git.paging]", lpath_13 if path is not None else None))
         return False
     return True
 
@@ -1038,14 +1235,14 @@ def _jm_f_3(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_7: Path = (path + [ prop ]) if path is not None else None
+        lpath_8: Path = (path + [ prop ]) if path is not None else None
         if pfun := _jm_f_3_map.get(prop):
             # handle 16 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_7 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.git]", lpath_7 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_8 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.git]", lpath_8 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.git]", lpath_7 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.git]", lpath_8 if path is not None else None))
         return False
     return True
 
@@ -1065,16 +1262,16 @@ def _jm_f_21(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_14: Path = (path + [ prop ]) if path is not None else None
+        lpath_15: Path = (path + [ prop ]) if path is not None else None
         if _jm_re_1(prop, path, rep):
             # handle 1 re props
             # .gui.authorColors.'/./'
-            res = json_model_2(pval, lpath_14 if path is not None else None, rep)
+            res = json_model_2(pval, lpath_15 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$color\" [.gui.authorColors.'/./']", lpath_14 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$color\" [.gui.authorColors.'/./']", lpath_15 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.gui.authorColors]", lpath_14 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.gui.authorColors]", lpath_15 if path is not None else None))
             return False
     return True
 
@@ -1082,7 +1279,7 @@ def _jm_f_21(val: Jsonable, path: Path, rep: Report) -> bool:
 # check _jm_f_19_map_border (.gui.border)
 def _jm_f_22(val: Jsonable, path: Path, rep: Report) -> bool:
     # .gui.border
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_7
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_8
     if not res:
         rep is None or rep.append(("value not in enum [.gui.border.'|']", path))
     return res
@@ -1095,16 +1292,16 @@ def _jm_f_23(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_15: Path = (path + [ prop ]) if path is not None else None
+        lpath_16: Path = (path + [ prop ]) if path is not None else None
         if _jm_re_1(prop, path, rep):
             # handle 1 re props
             # .gui.branchColors.'/./'
-            res = json_model_2(pval, lpath_15 if path is not None else None, rep)
+            res = json_model_2(pval, lpath_16 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$color\" [.gui.branchColors.'/./']", lpath_15 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$color\" [.gui.branchColors.'/./']", lpath_16 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.gui.branchColors]", lpath_15 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.gui.branchColors]", lpath_16 if path is not None else None))
             return False
     return True
 
@@ -1124,17 +1321,17 @@ def _jm_f_25(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_16: Path = (path + [ prop ]) if path is not None else None
+        lpath_17: Path = (path + [ prop ]) if path is not None else None
         if prop == "show":
             # handle may show property
             # .gui.commitLength.show
             res = isinstance(pval, bool)
             if not res:
-                rep is None or rep.append(("not a bool [.gui.commitLength.show]", lpath_16 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.commitLength.show]", lpath_16 if path is not None else None))
+                rep is None or rep.append(("not a bool [.gui.commitLength.show]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.commitLength.show]", lpath_17 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.gui.commitLength]", lpath_16 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.gui.commitLength]", lpath_17 if path is not None else None))
         return False
     return True
 
@@ -1150,7 +1347,7 @@ def _jm_f_26(val: Jsonable, path: Path, rep: Report) -> bool:
 # check _jm_f_19_map_language (.gui.language)
 def _jm_f_27(val: Jsonable, path: Path, rep: Report) -> bool:
     # .gui.language
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_8
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_9
     if not res:
         rep is None or rep.append(("value not in enum [.gui.language.'|']", path))
     return res
@@ -1159,7 +1356,7 @@ def _jm_f_27(val: Jsonable, path: Path, rep: Report) -> bool:
 # check _jm_f_19_map_mainPanelSplitMode (.gui.mainPanelSplitMode)
 def _jm_f_28(val: Jsonable, path: Path, rep: Report) -> bool:
     # .gui.mainPanelSplitMode
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_9
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_10
     if not res:
         rep is None or rep.append(("value not in enum [.gui.mainPanelSplitMode.'|']", path))
     return res
@@ -1176,7 +1373,7 @@ def _jm_f_29(val: Jsonable, path: Path, rep: Report) -> bool:
 # check _jm_f_19_map_nerdFontsVersion (.gui.nerdFontsVersion)
 def _jm_f_30(val: Jsonable, path: Path, rep: Report) -> bool:
     # .gui.nerdFontsVersion
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_10
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_11
     if not res:
         rep is None or rep.append(("value not in enum [.gui.nerdFontsVersion.'|']", path))
     return res
@@ -1295,7 +1492,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
 # check _jm_f_19_map_splitDiff (.gui.splitDiff)
 def _jm_f_44(val: Jsonable, path: Path, rep: Report) -> bool:
     # .gui.splitDiff
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_11
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_12
     if not res:
         rep is None or rep.append(("value not in enum [.gui.splitDiff.'|']", path))
     return res
@@ -1308,98 +1505,98 @@ def _jm_f_45(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_17: Path = (path + [ prop ]) if path is not None else None
+        lpath_18: Path = (path + [ prop ]) if path is not None else None
         if prop == "activeBorderColor":
             # handle may activeBorderColor property
             # .gui.theme.activeBorderColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.activeBorderColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.activeBorderColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.activeBorderColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "inactiveBorderColor":
             # handle may inactiveBorderColor property
             # .gui.theme.inactiveBorderColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.inactiveBorderColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.inactiveBorderColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.inactiveBorderColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "searchingActiveBorderColor":
             # handle may searchingActiveBorderColor property
             # .gui.theme.searchingActiveBorderColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.searchingActiveBorderColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.searchingActiveBorderColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.searchingActiveBorderColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "optionsTextColor":
             # handle may optionsTextColor property
             # .gui.theme.optionsTextColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.optionsTextColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.optionsTextColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.optionsTextColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "selectedLineBgColor":
             # handle may selectedLineBgColor property
             # .gui.theme.selectedLineBgColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.selectedLineBgColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.selectedLineBgColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.selectedLineBgColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "selectedRangeBgColor":
             # handle may selectedRangeBgColor property
             # .gui.theme.selectedRangeBgColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.selectedRangeBgColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.selectedRangeBgColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.selectedRangeBgColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "cherryPickedCommitBgColor":
             # handle may cherryPickedCommitBgColor property
             # .gui.theme.cherryPickedCommitBgColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitBgColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.cherryPickedCommitBgColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "cherryPickedCommitFgColor":
             # handle may cherryPickedCommitFgColor property
             # .gui.theme.cherryPickedCommitFgColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.cherryPickedCommitFgColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.cherryPickedCommitFgColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "unstagedChangesColor":
             # handle may unstagedChangesColor property
             # .gui.theme.unstagedChangesColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.unstagedChangesColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.unstagedChangesColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.unstagedChangesColor]", lpath_18 if path is not None else None))
                 return False
             continue
         elif prop == "defaultFgColor":
             # handle may defaultFgColor property
             # .gui.theme.defaultFgColor
-            res = json_model_3(pval, lpath_17 if path is not None else None, rep)
+            res = json_model_3(pval, lpath_18 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", lpath_17 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.gui.theme.defaultFgColor]", lpath_17 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$colorArray\" [.gui.theme.defaultFgColor]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.gui.theme.defaultFgColor]", lpath_18 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.gui.theme]", lpath_17 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.gui.theme]", lpath_18 if path is not None else None))
         return False
     return True
 
@@ -1415,7 +1612,7 @@ def _jm_f_46(val: Jsonable, path: Path, rep: Report) -> bool:
 # check _jm_f_19_map_windowSize (.gui.windowSize)
 def _jm_f_47(val: Jsonable, path: Path, rep: Report) -> bool:
     # .gui.windowSize
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_12
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_13
     if not res:
         rep is None or rep.append(("value not in enum [.gui.windowSize.'|']", path))
     return res
@@ -1429,18 +1626,18 @@ def _jm_f_19(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_13: Path = (path + [ prop ]) if path is not None else None
+        lpath_14: Path = (path + [ prop ]) if path is not None else None
         if pfun := _jm_f_19_map.get(prop):
             # handle 28 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_13 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.gui]", lpath_13 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_14 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.gui]", lpath_14 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.gui]", lpath_13 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.gui]", lpath_14 if path is not None else None))
         return False
     return True
 
-# check _jm_obj_8_map_jumpToBlock (.keybinding.universal.jumpToBlock)
+# check _jm_obj_9_map_jumpToBlock (.keybinding.universal.jumpToBlock)
 def _jm_f_49(val: Jsonable, path: Path, rep: Report) -> bool:
     # .keybinding.universal.jumpToBlock
     res: bool = isinstance(val, list)
@@ -1448,7 +1645,7 @@ def _jm_f_49(val: Jsonable, path: Path, rep: Report) -> bool:
         rep is None or rep.append(("not array or unexpected array [.keybinding.universal.jumpToBlock]", path))
     return res
 
-# check _jm_obj_8_map_optionMenu (.keybinding.universal.optionMenu)
+# check _jm_obj_9_map_optionMenu (.keybinding.universal.optionMenu)
 def _jm_f_50(val: Jsonable, path: Path, rep: Report) -> bool:
     # .keybinding.universal.optionMenu
     res: bool = val is None
@@ -1458,245 +1655,245 @@ def _jm_f_50(val: Jsonable, path: Path, rep: Report) -> bool:
 
 
 # object .keybinding.universal
-def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_9(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.universal]", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_19: Path = (path + [ prop ]) if path is not None else None
-        if pfun := _jm_obj_8_map.get(prop):
+        lpath_20: Path = (path + [ prop ]) if path is not None else None
+        if pfun := _jm_obj_9_map.get(prop):
             # handle 59 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_19 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.keybinding.universal]", lpath_19 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_20 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.keybinding.universal]", lpath_20 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.universal]", lpath_19 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.universal]", lpath_20 if path is not None else None))
         return False
     return True
 
 # object .keybinding.status
-def _jm_obj_9(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_10(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.status]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_20: Path = (path + [ prop ]) if path is not None else None
+        lpath_21: Path = (path + [ prop ]) if path is not None else None
         if prop == "checkForUpdate":
             # handle may checkForUpdate property
             # .keybinding.status.checkForUpdate
-            res = json_model_4(pval, lpath_20 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_21 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", lpath_20 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.status.checkForUpdate]", lpath_20 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.status.checkForUpdate]", lpath_21 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.status.checkForUpdate]", lpath_21 if path is not None else None))
                 return False
             continue
         elif prop == "recentRepos":
             # handle may recentRepos property
             # .keybinding.status.recentRepos
-            res = json_model_4(pval, lpath_20 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_21 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", lpath_20 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.status.recentRepos]", lpath_20 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.status.recentRepos]", lpath_21 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.status.recentRepos]", lpath_21 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.status]", lpath_20 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.status]", lpath_21 if path is not None else None))
         return False
     return True
 
 
 # object .keybinding.files
-def _jm_obj_10(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_11(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.files]", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_21: Path = (path + [ prop ]) if path is not None else None
-        if pfun := _jm_obj_10_map.get(prop):
+        lpath_22: Path = (path + [ prop ]) if path is not None else None
+        if pfun := _jm_obj_11_map.get(prop):
             # handle 14 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_21 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.keybinding.files]", lpath_21 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_22 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.keybinding.files]", lpath_22 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.files]", lpath_21 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.files]", lpath_22 if path is not None else None))
         return False
     return True
 
 
 # object .keybinding.branches
-def _jm_obj_11(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_12(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.branches]", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_22: Path = (path + [ prop ]) if path is not None else None
-        if pfun := _jm_obj_11_map.get(prop):
+        lpath_23: Path = (path + [ prop ]) if path is not None else None
+        if pfun := _jm_obj_12_map.get(prop):
             # handle 13 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_22 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.keybinding.branches]", lpath_22 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_23 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.keybinding.branches]", lpath_23 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.branches]", lpath_22 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.branches]", lpath_23 if path is not None else None))
         return False
     return True
 
 
 # object .keybinding.commits
-def _jm_obj_12(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_13(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.commits]", path))
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_23: Path = (path + [ prop ]) if path is not None else None
-        if pfun := _jm_obj_12_map.get(prop):
+        lpath_24: Path = (path + [ prop ]) if path is not None else None
+        if pfun := _jm_obj_13_map.get(prop):
             # handle 21 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_23 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.keybinding.commits]", lpath_23 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_24 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.keybinding.commits]", lpath_24 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.commits]", lpath_23 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.commits]", lpath_24 if path is not None else None))
         return False
     return True
 
 # object .keybinding.stash
-def _jm_obj_13(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_14(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.stash]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_24: Path = (path + [ prop ]) if path is not None else None
+        lpath_25: Path = (path + [ prop ]) if path is not None else None
         if prop == "popStash":
             # handle may popStash property
             # .keybinding.stash.popStash
-            res = json_model_4(pval, lpath_24 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_25 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", lpath_24 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.stash.popStash]", lpath_24 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.stash.popStash]", lpath_25 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.stash.popStash]", lpath_25 if path is not None else None))
                 return False
             continue
         elif prop == "renameStash":
             # handle may renameStash property
             # .keybinding.stash.renameStash
-            res = json_model_4(pval, lpath_24 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_25 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", lpath_24 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.stash.renameStash]", lpath_24 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.stash.renameStash]", lpath_25 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.stash.renameStash]", lpath_25 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.stash]", lpath_24 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.stash]", lpath_25 if path is not None else None))
         return False
     return True
 
 # object .keybinding.commitFiles
-def _jm_obj_14(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_15(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.commitFiles]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_25: Path = (path + [ prop ]) if path is not None else None
+        lpath_26: Path = (path + [ prop ]) if path is not None else None
         if prop == "checkoutCommitFile":
             # handle may checkoutCommitFile property
             # .keybinding.commitFiles.checkoutCommitFile
-            res = json_model_4(pval, lpath_25 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_26 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", lpath_25 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", lpath_25 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.commitFiles.checkoutCommitFile]", lpath_26 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.commitFiles.checkoutCommitFile]", lpath_26 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.commitFiles]", lpath_25 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.commitFiles]", lpath_26 if path is not None else None))
         return False
     return True
 
 # object .keybinding.main
-def _jm_obj_15(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_16(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.main]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_26: Path = (path + [ prop ]) if path is not None else None
+        lpath_27: Path = (path + [ prop ]) if path is not None else None
         if prop == "toggleDragSelect":
             # handle may toggleDragSelect property
             # .keybinding.main.toggleDragSelect
-            res = json_model_4(pval, lpath_26 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_27 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.main.toggleDragSelect]", lpath_26 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.toggleDragSelect]", lpath_27 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.main.toggleDragSelect]", lpath_27 if path is not None else None))
                 return False
             continue
         elif prop == "toggleDragSelect-alt":
             # handle may toggleDragSelect-alt property
             # .keybinding.main.'toggleDragSelect-alt'
-            res = json_model_4(pval, lpath_26 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_27 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", lpath_26 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.'toggleDragSelect-alt']", lpath_27 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.main.'toggleDragSelect-alt']", lpath_27 if path is not None else None))
                 return False
             continue
         elif prop == "toggleSelectHunk":
             # handle may toggleSelectHunk property
             # .keybinding.main.toggleSelectHunk
-            res = json_model_4(pval, lpath_26 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_27 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.main.toggleSelectHunk]", lpath_26 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.toggleSelectHunk]", lpath_27 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.main.toggleSelectHunk]", lpath_27 if path is not None else None))
                 return False
             continue
         elif prop == "pickBothHunks":
             # handle may pickBothHunks property
             # .keybinding.main.pickBothHunks
-            res = json_model_4(pval, lpath_26 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_27 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", lpath_26 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.main.pickBothHunks]", lpath_26 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.main.pickBothHunks]", lpath_27 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.main.pickBothHunks]", lpath_27 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.main]", lpath_26 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.main]", lpath_27 if path is not None else None))
         return False
     return True
 
 # object .keybinding.submodules
-def _jm_obj_16(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_17(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.keybinding.submodules]", path))
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_27: Path = (path + [ prop ]) if path is not None else None
+        lpath_28: Path = (path + [ prop ]) if path is not None else None
         if prop == "init":
             # handle may init property
             # .keybinding.submodules.init
-            res = json_model_4(pval, lpath_27 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_28 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules.init]", lpath_27 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.submodules.init]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules.init]", lpath_28 if path is not None else None))
                 return False
             continue
         elif prop == "update":
             # handle may update property
             # .keybinding.submodules.update
-            res = json_model_4(pval, lpath_27 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_28 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules.update]", lpath_27 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.submodules.update]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules.update]", lpath_28 if path is not None else None))
                 return False
             continue
         elif prop == "bulkMenu":
             # handle may bulkMenu property
             # .keybinding.submodules.bulkMenu
-            res = json_model_4(pval, lpath_27 if path is not None else None, rep)
+            res = json_model_4(pval, lpath_28 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", lpath_27 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules.bulkMenu]", lpath_27 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"$keybinding\" [.keybinding.submodules.bulkMenu]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules.bulkMenu]", lpath_28 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding.submodules]", lpath_27 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding.submodules]", lpath_28 if path is not None else None))
         return False
     return True
 
@@ -1708,89 +1905,89 @@ def _jm_f_48(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_18: Path = (path + [ prop ]) if path is not None else None
+        lpath_19: Path = (path + [ prop ]) if path is not None else None
         if prop == "universal":
             # handle may universal property
             # .keybinding.universal
-            res = _jm_obj_8(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_9(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.universal]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.universal]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.universal]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.universal]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "status":
             # handle may status property
             # .keybinding.status
-            res = _jm_obj_9(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_10(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.status]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.status]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.status]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.status]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "files":
             # handle may files property
             # .keybinding.files
-            res = _jm_obj_10(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_11(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.files]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.files]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.files]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.files]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "branches":
             # handle may branches property
             # .keybinding.branches
-            res = _jm_obj_11(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_12(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.branches]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.branches]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.branches]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.branches]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "commits":
             # handle may commits property
             # .keybinding.commits
-            res = _jm_obj_12(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_13(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.commits]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.commits]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.commits]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.commits]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "stash":
             # handle may stash property
             # .keybinding.stash
-            res = _jm_obj_13(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_14(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.stash]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.stash]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.stash]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.stash]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "commitFiles":
             # handle may commitFiles property
             # .keybinding.commitFiles
-            res = _jm_obj_14(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_15(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.commitFiles]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.commitFiles]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.commitFiles]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.commitFiles]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "main":
             # handle may main property
             # .keybinding.main
-            res = _jm_obj_15(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_16(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.main]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.main]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.main]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.main]", lpath_19 if path is not None else None))
                 return False
             continue
         elif prop == "submodules":
             # handle may submodules property
             # .keybinding.submodules
-            res = _jm_obj_16(pval, lpath_18 if path is not None else None, rep)
+            res = _jm_obj_17(pval, lpath_19 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected element [.keybinding.submodules]", lpath_18 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules]", lpath_18 if path is not None else None))
+                rep is None or rep.append(("unexpected element [.keybinding.submodules]", lpath_19 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.keybinding.submodules]", lpath_19 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.keybinding]", lpath_18 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.keybinding]", lpath_19 if path is not None else None))
         return False
     return True
 
@@ -1798,7 +1995,7 @@ def _jm_f_48(val: Jsonable, path: Path, rep: Report) -> bool:
 # check json_model_1_map_notARepository (.notARepository)
 def _jm_f_51(val: Jsonable, path: Path, rep: Report) -> bool:
     # .notARepository
-    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_13
+    res: bool = ((val is None or isinstance(val, (bool, int, float, str)))) and val in _jm_cst_14
     if not res:
         rep is None or rep.append(("value not in enum [.notARepository.'|']", path))
     return res
@@ -1812,23 +2009,23 @@ def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_28: Path = (path + [ prop ]) if path is not None else None
+        lpath_29: Path = (path + [ prop ]) if path is not None else None
         if prop == "copyToClipboardCmd":
             # handle may copyToClipboardCmd property
             # .os.copyToClipboardCmd
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.os.copyToClipboardCmd]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.os.copyToClipboardCmd]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.os.copyToClipboardCmd]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.os.copyToClipboardCmd]", lpath_29 if path is not None else None))
                 return False
             continue
         elif prop == "editPreset":
             # handle may editPreset property
             # .os.editPreset
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_14
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_15
             if not res:
-                rep is None or rep.append(("value not in enum [.os.editPreset.'|']", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.os.editPreset]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.os.editPreset.'|']", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.os.editPreset]", lpath_29 if path is not None else None))
                 return False
             continue
         elif prop == "edit":
@@ -1836,8 +2033,8 @@ def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
             # .os.edit
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.os.edit]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.os.edit]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.os.edit]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.os.edit]", lpath_29 if path is not None else None))
                 return False
             continue
         elif prop == "editAtLine":
@@ -1845,8 +2042,8 @@ def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
             # .os.editAtLine
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.os.editAtLine]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.os.editAtLine]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.os.editAtLine]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.os.editAtLine]", lpath_29 if path is not None else None))
                 return False
             continue
         elif prop == "editAtLineAndWait":
@@ -1854,8 +2051,8 @@ def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
             # .os.editAtLineAndWait
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.os.editAtLineAndWait]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.os.editAtLineAndWait]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.os.editAtLineAndWait]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.os.editAtLineAndWait]", lpath_29 if path is not None else None))
                 return False
             continue
         elif prop == "open":
@@ -1863,8 +2060,8 @@ def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
             # .os.open
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.os.open]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.os.open]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.os.open]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.os.open]", lpath_29 if path is not None else None))
                 return False
             continue
         elif prop == "openLink":
@@ -1872,11 +2069,11 @@ def _jm_f_52(val: Jsonable, path: Path, rep: Report) -> bool:
             # .os.openLink
             res = isinstance(pval, str)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"\" [.os.openLink]", lpath_28 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.os.openLink]", lpath_28 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"\" [.os.openLink]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.os.openLink]", lpath_29 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.os]", lpath_28 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.os]", lpath_29 if path is not None else None))
         return False
     return True
 
@@ -1904,14 +2101,14 @@ def _jm_f_55(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_29: Path = (path + [ prop ]) if path is not None else None
+        lpath_30: Path = (path + [ prop ]) if path is not None else None
         if prop == "refreshInterval":
             # handle may refreshInterval property
             # .refresher.refreshInterval
             res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
             if not res:
-                rep is None or rep.append(("not a 0 strict int [.refresher.refreshInterval]", lpath_29 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.refresher.refreshInterval]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("not a 0 strict int [.refresher.refreshInterval]", lpath_30 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.refresher.refreshInterval]", lpath_30 if path is not None else None))
                 return False
             continue
         elif prop == "fetchInterval":
@@ -1919,11 +2116,11 @@ def _jm_f_55(val: Jsonable, path: Path, rep: Report) -> bool:
             # .refresher.fetchInterval
             res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
             if not res:
-                rep is None or rep.append(("not a 0 strict int [.refresher.fetchInterval]", lpath_29 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.refresher.fetchInterval]", lpath_29 if path is not None else None))
+                rep is None or rep.append(("not a 0 strict int [.refresher.fetchInterval]", lpath_30 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.refresher.fetchInterval]", lpath_30 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.refresher]", lpath_29 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.refresher]", lpath_30 if path is not None else None))
         return False
     return True
 
@@ -1936,17 +2133,17 @@ def _jm_f_56(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_30: Path = (path + [ prop ]) if path is not None else None
+        lpath_31: Path = (path + [ prop ]) if path is not None else None
         if _jm_re_1(prop, path, rep):
             # handle 1 re props
             # .services.'/./'
             # "/^[^:]+:[^:]+$/"
-            res = isinstance(pval, str) and _jm_re_2(pval, lpath_30 if path is not None else None, rep)
+            res = isinstance(pval, str) and _jm_re_2(pval, lpath_31 if path is not None else None, rep)
             if not res:
-                rep is None or rep.append(("unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", lpath_30 if path is not None else None))
+                rep is None or rep.append(("unexpected value for model \"/^[^:]+:[^:]+$/\" [.services.'/./']", lpath_31 if path is not None else None))
                 return False
         else:
-            rep is None or rep.append(("unexpected prop [.services]", lpath_30 if path is not None else None))
+            rep is None or rep.append(("unexpected prop [.services]", lpath_31 if path is not None else None))
             return False
     return True
 
@@ -1959,14 +2156,14 @@ def _jm_f_57(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     res: bool
     for prop, pval in val.items():
-        lpath_31: Path = (path + [ prop ]) if path is not None else None
+        lpath_32: Path = (path + [ prop ]) if path is not None else None
         if prop == "method":
             # handle may method property
             # .update.method
-            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_15
+            res = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_16
             if not res:
-                rep is None or rep.append(("value not in enum [.update.method.'|']", lpath_31 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.update.method]", lpath_31 if path is not None else None))
+                rep is None or rep.append(("value not in enum [.update.method.'|']", lpath_32 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.update.method]", lpath_32 if path is not None else None))
                 return False
             continue
         elif prop == "days":
@@ -1974,11 +2171,11 @@ def _jm_f_57(val: Jsonable, path: Path, rep: Report) -> bool:
             # .update.days
             res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 0
             if not res:
-                rep is None or rep.append(("not a 0 strict int [.update.days]", lpath_31 if path is not None else None))
-                rep is None or rep.append(("invalid optional prop value [.update.days]", lpath_31 if path is not None else None))
+                rep is None or rep.append(("not a 0 strict int [.update.days]", lpath_32 if path is not None else None))
+                rep is None or rep.append(("invalid optional prop value [.update.days]", lpath_32 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.update]", lpath_31 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.update]", lpath_32 if path is not None else None))
         return False
     return True
 
@@ -1992,14 +2189,14 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     pfun: CheckFun
     for prop, pval in val.items():
-        lpath_4: Path = (path + [ prop ]) if path is not None else None
+        lpath_5: Path = (path + [ prop ]) if path is not None else None
         if pfun := json_model_1_map.get(prop):
             # handle 13 may props
-            if pfun != UNDEFINED and not pfun(pval, lpath_4 if path is not None else None, rep):
-                rep is None or rep.append(("invalid optional prop value [.]", lpath_4 if path is not None else None))
+            if pfun != UNDEFINED and not pfun(pval, lpath_5 if path is not None else None, rep):
+                rep is None or rep.append(("invalid optional prop value [.]", lpath_5 if path is not None else None))
                 return False
             continue
-        rep is None or rep.append(("unexpected prop [.]", lpath_4 if path is not None else None))
+        rep is None or rep.append(("unexpected prop [.]", lpath_5 if path is not None else None))
         return False
     return True
 
@@ -2029,16 +2226,18 @@ def check_model_init():
             "menuFromCommand": _jm_obj_4,
         }
         global _jm_cst_3
-        _jm_cst_3 = {'commitFiles', 'commits', 'files', 'global', 'localBranches', 'reflogCommits', 'remoteBranches', 'remotes', 'stash', 'status', 'subCommits', 'tags', 'worktrees'}
+        _jm_cst_3 = {'authors', 'branches', 'files', 'refs', 'remoteBranches', 'remotes', 'tags'}
+        global _jm_cst_4
+        _jm_cst_4 = {'commitFiles', 'commits', 'files', 'global', 'localBranches', 'reflogCommits', 'remoteBranches', 'remotes', 'stash', 'status', 'subCommits', 'tags', 'worktrees'}
         global _jm_re_1_reco, _jm_re_1
         _jm_re_1_reco = re.compile(".")
         _jm_re_1 = lambda s, p, r: _jm_re_1_reco.search(s) is not None
-        global _jm_cst_4
-        _jm_cst_4 = {'author-date-order', 'date-order', 'default', 'topo-order'}
         global _jm_cst_5
-        _jm_cst_5 = {'always', 'never', 'when-maximised'}
+        _jm_cst_5 = {'author-date-order', 'date-order', 'default', 'topo-order'}
         global _jm_cst_6
-        _jm_cst_6 = {'always', 'never'}
+        _jm_cst_6 = {'always', 'never', 'when-maximised'}
+        global _jm_cst_7
+        _jm_cst_7 = {'always', 'never'}
         global _jm_f_3_map
         _jm_f_3_map = {
             "allBranchesLogCmd": _jm_f_4,
@@ -2058,18 +2257,18 @@ def check_model_init():
             "parseEmoji": _jm_f_17,
             "skipHookPrefix": _jm_f_18,
         }
-        global _jm_cst_7
-        _jm_cst_7 = {'double', 'hidden', 'rounded', 'single'}
         global _jm_cst_8
-        _jm_cst_8 = {'auto', 'en', 'ja', 'ko', 'nl', 'pl', 'ru', 'zh-CN', 'zh-TW'}
+        _jm_cst_8 = {'double', 'hidden', 'rounded', 'single'}
         global _jm_cst_9
-        _jm_cst_9 = {'flexible', 'horizontal', 'vertical'}
+        _jm_cst_9 = {'auto', 'en', 'ja', 'ko', 'nl', 'pl', 'ru', 'zh-CN', 'zh-TW'}
         global _jm_cst_10
-        _jm_cst_10 = {'', '2', '3'}
+        _jm_cst_10 = {'flexible', 'horizontal', 'vertical'}
         global _jm_cst_11
-        _jm_cst_11 = {'always', 'auto'}
+        _jm_cst_11 = {'', '2', '3'}
         global _jm_cst_12
-        _jm_cst_12 = {'full', 'half', 'normal'}
+        _jm_cst_12 = {'always', 'auto'}
+        global _jm_cst_13
+        _jm_cst_13 = {'full', 'half', 'normal'}
         global _jm_f_19_map
         _jm_f_19_map = {
             "animateExplosion": _jm_f_20,
@@ -2101,8 +2300,8 @@ def check_model_init():
             "timeFormat": _jm_f_46,
             "windowSize": _jm_f_47,
         }
-        global _jm_obj_8_map
-        _jm_obj_8_map = {
+        global _jm_obj_9_map
+        _jm_obj_9_map = {
             "confirm": json_model_4,
             "copyToClipboard": json_model_4,
             "createPatchOptionsMenu": json_model_4,
@@ -2163,8 +2362,8 @@ def check_model_init():
             "toggleWhitespaceInDiffView": json_model_4,
             "undo": json_model_4,
         }
-        global _jm_obj_10_map
-        _jm_obj_10_map = {
+        global _jm_obj_11_map
+        _jm_obj_11_map = {
             "amendLastCommit": json_model_4,
             "commitChanges": json_model_4,
             "commitChangesWithEditor": json_model_4,
@@ -2180,8 +2379,8 @@ def check_model_init():
             "viewResetOptions": json_model_4,
             "viewStashOptions": json_model_4,
         }
-        global _jm_obj_11_map
-        _jm_obj_11_map = {
+        global _jm_obj_12_map
+        _jm_obj_12_map = {
             "checkoutBranchByName": json_model_4,
             "createPullRequest": json_model_4,
             "createTag": json_model_4,
@@ -2196,8 +2395,8 @@ def check_model_init():
             "viewGitFlowOptions": json_model_4,
             "viewPullRequestOptions": json_model_4,
         }
-        global _jm_obj_12_map
-        _jm_obj_12_map = {
+        global _jm_obj_13_map
+        _jm_obj_13_map = {
             "amendToCommit": json_model_4,
             "checkoutCommit": json_model_4,
             "cherryPickCopy": json_model_4,
@@ -2220,15 +2419,15 @@ def check_model_init():
             "viewBisectOptions": json_model_4,
             "viewResetOptions": json_model_4,
         }
-        global _jm_cst_13
-        _jm_cst_13 = {'create', 'prompt', 'quit', 'skip'}
         global _jm_cst_14
-        _jm_cst_14 = {'', 'bbedit', 'emacs', 'helix', 'kakoune', 'nano', 'nvim', 'sublime', 'vim', 'vscode', 'xcode'}
+        _jm_cst_14 = {'create', 'prompt', 'quit', 'skip'}
+        global _jm_cst_15
+        _jm_cst_15 = {'', 'bbedit', 'emacs', 'helix', 'kakoune', 'nano', 'nvim', 'sublime', 'vim', 'vscode', 'xcode'}
         global _jm_re_2_reco, _jm_re_2
         _jm_re_2_reco = re.compile("^[^:]+:[^:]+$")
         _jm_re_2 = lambda s, p, r: _jm_re_2_reco.search(s) is not None
-        global _jm_cst_15
-        _jm_cst_15 = {'background', 'never', 'prompt'}
+        global _jm_cst_16
+        _jm_cst_16 = {'background', 'never', 'prompt'}
         global json_model_1_map
         json_model_1_map = {
             "confirmOnQuit": _jm_f_0,

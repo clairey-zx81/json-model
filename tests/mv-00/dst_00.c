@@ -20,7 +20,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (unlikely(jm_str_eq_2(prop_0, 0x00000061)))
+            if (jm_str_eq_2(prop_0, 0x00000061))
             {
                 res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 0;
                 shared_must_0 += 1;
@@ -31,7 +31,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 compats_0 &= 0x1;
                 must_0_0 += 1;
             }
-            else if (likely(jm_str_eq_2(prop_0, 0x00000063)))
+            else if (jm_str_eq_2(prop_0, 0x00000063))
             {
                 res = json_is_string(pval_0);
                 compats_0 &= 0x2;

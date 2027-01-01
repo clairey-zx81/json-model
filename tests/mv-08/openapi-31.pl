@@ -131,34 +131,36 @@ sub _jm_obj_23($$$);
 sub _jm_obj_25($$$);
 sub _jm_obj_24($$$);
 my %_jm_map_1;
-sub json_model_19($$$);
 sub _jm_obj_26($$$);
-sub json_model_20($$$);
 sub _jm_obj_27($$$);
+sub json_model_19($$$);
 sub _jm_obj_28($$$);
-sub json_model_21($$$);
+sub json_model_20($$$);
 sub _jm_obj_29($$$);
+sub _jm_obj_30($$$);
+sub json_model_21($$$);
+sub _jm_obj_31($$$);
 my %_jm_cst_6;
 sub json_model_22($$$);
-sub _jm_obj_30($$$);
 sub _jm_obj_32($$$);
-sub _jm_obj_33($$$);
 sub _jm_obj_34($$$);
 sub _jm_obj_35($$$);
 sub _jm_obj_36($$$);
 sub _jm_obj_37($$$);
-sub _jm_obj_31($$$);
-sub json_model_23($$$);
 sub _jm_obj_38($$$);
 sub _jm_obj_39($$$);
+sub _jm_obj_33($$$);
+sub json_model_23($$$);
 sub _jm_obj_40($$$);
+sub _jm_obj_41($$$);
+sub _jm_obj_42($$$);
 sub json_model_24($$$);
 sub json_model_25($$$);
 sub json_model_26($$$);
 sub json_model_27($$$);
 sub json_model_28($$$);
-sub _jm_obj_41($$$);
-sub _jm_obj_42($$$);
+sub _jm_obj_43($$$);
+sub _jm_obj_44($$$);
 sub json_model_29($$$);
 sub json_model_30($$$);
 sub json_model_31($$$);
@@ -194,7 +196,7 @@ sub _jm_f_88($$$);
 sub _jm_f_89($$$);
 my %json_model_33_map;
 sub json_model_33($$$);
-sub _jm_obj_43($$$);
+sub _jm_obj_45($$$);
 sub json_model_34($$$);
 sub json_model_35($$$);
 my %_jm_cst_7;
@@ -205,26 +207,26 @@ sub json_model_39($$$);
 sub json_model_40($$$);
 sub json_model_41($$$);
 my %_jm_cst_8;
-sub _jm_obj_44($$$);
-sub _jm_obj_45($$$);
 sub _jm_obj_46($$$);
 sub _jm_obj_47($$$);
 sub _jm_obj_48($$$);
 sub _jm_obj_49($$$);
+sub _jm_obj_50($$$);
+sub _jm_obj_51($$$);
 my %_jm_map_2;
 sub json_model_42($$$);
-sub _jm_obj_50($$$);
+sub _jm_obj_52($$$);
 sub json_model_43($$$);
 sub json_model_44($$$);
 sub json_model_45($$$);
-sub _jm_obj_52($$$);
-sub _jm_obj_51($$$);
 sub _jm_obj_54($$$);
 sub _jm_obj_53($$$);
 sub _jm_obj_56($$$);
 sub _jm_obj_55($$$);
 sub _jm_obj_58($$$);
 sub _jm_obj_57($$$);
+sub _jm_obj_60($$$);
+sub _jm_obj_59($$$);
 sub json_model_46($$$);
 sub json_model_47($$$);
 sub json_model_1($$$);
@@ -459,6 +461,20 @@ sub json_model_4($$$)
                 push @$rep, ["unexpected value for model \"\$Paths\" [.'\$OpenAPI'.'|'.*.paths]", $path] if defined $rep and not $res;
                 $must_0_1++;
             }
+            elsif ($prop_1 eq "webhooks")
+            {
+                # .'$OpenAPI'.'|'.*.webhooks
+                $res = _jm_obj_1($pval_1, $path, $rep);
+                push @$rep, ["unexpected element [.'\$OpenAPI'.'|'.*.webhooks]", $path] if defined $rep and not $res;
+                $must_1_1++;
+            }
+            elsif ($prop_1 eq "components")
+            {
+                # .'$OpenAPI'.'|'.*.components
+                $res = json_model_10($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Components\" [.'\$OpenAPI'.'|'.*.components]", $path] if defined $rep and not $res;
+                $must_2_1++;
+            }
             elsif ($prop_1 eq "jsonSchemaDialect")
             {
                 # .'$OpenAPI'.'|'.*.jsonSchemaDialect
@@ -533,20 +549,6 @@ sub json_model_4($$$)
                 # .'$OpenAPI'.'|'.*.externalDocs
                 $res = json_model_14($pval_1, $path, $rep);
                 push @$rep, ["unexpected value for model \"\$ExternalDocumentation\" [.'\$OpenAPI'.'|'.*.externalDocs]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_1 eq "webhooks")
-            {
-                # .'$OpenAPI'.'|'.*.webhooks
-                $res = _jm_obj_1($pval_1, $path, $rep);
-                push @$rep, ["unexpected element [.'\$OpenAPI'.'|'.*.webhooks]", $path] if defined $rep and not $res;
-                $must_1_1++;
-            }
-            elsif ($prop_1 eq "components")
-            {
-                # .'$OpenAPI'.'|'.*.components
-                $res = json_model_10($pval_1, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Components\" [.'\$OpenAPI'.'|'.*.components]", $path] if defined $rep and not $res;
-                $must_2_1++;
             }
             elsif (jm_starts_with($prop_1, "x-"))
             {
@@ -846,7 +848,7 @@ sub json_model_7($$$)
             if ($compats_2 == 0x0)
             {
                 $res = 0;
-                push @$rep, ["no option left  [.'\$License'.'|']", $path] if defined $rep;
+                push @$rep, ["no compatible object left [.'\$License'.'|']", $path] if defined $rep;
             }
             last unless $res;
         }
@@ -1147,7 +1149,15 @@ sub _jm_f_1($$$)
             for my $prop_3 (sort keys %$pval)
             {
                 my $pval_3 = $$pval{$prop_3};
-                if ($prop_3 eq "summary")
+                if ($prop_3 eq "\$ref")
+                {
+                    # .'$Components'.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_3) && jm_is_url_rel($pval_3, defined $path ? $lpath_10 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Components'.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_10 : undef] if defined $rep and not $res;
+                    $compats_3 &= 0x2;
+                    $must_1_3++;
+                }
+                elsif ($prop_3 eq "summary")
                 {
                     # .'$Components'.examples.''.'|'.*.summary
                     $res = jm_is_string($pval_3);
@@ -1172,14 +1182,6 @@ sub _jm_f_1($$$)
                     push @$rep, ["unexpected value for model \"\" [.'\$Components'.examples.''.'|'.*.externalValue]", defined $path ? $lpath_10 : undef] if defined $rep and not $res;
                     $compats_3 &= 0x1;
                 }
-                elsif ($prop_3 eq "\$ref")
-                {
-                    # .'$Components'.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_3) && jm_is_url_rel($pval_3, defined $path ? $lpath_10 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Components'.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_10 : undef] if defined $rep and not $res;
-                    $compats_3 &= 0x2;
-                    $must_1_3++;
-                }
                 elsif (jm_starts_with($prop_3, "x-"))
                 {
                     # .'$Components'.examples.''.'|'.*.'/^x-/'
@@ -1194,7 +1196,7 @@ sub _jm_f_1($$$)
                 if ($compats_3 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Components'.examples.''.'|']", defined $path ? $lpath_10 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Components'.examples.''.'|']", defined $path ? $lpath_10 : undef] if defined $rep;
                 }
                 last unless $res;
             }
@@ -1434,7 +1436,15 @@ sub _jm_f_6($$$)
             for my $prop_4 (sort keys %$pval)
             {
                 my $pval_4 = $$pval{$prop_4};
-                if ($prop_4 eq "description")
+                if ($prop_4 eq "\$ref")
+                {
+                    # .'$Components'.requestBodies.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_4) && jm_is_url_rel($pval_4, defined $path ? $lpath_15 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Components'.requestBodies.''.'|'.*.'\$ref']", defined $path ? $lpath_15 : undef] if defined $rep and not $res;
+                    $compats_4 &= 0x2;
+                    $must_1_4++;
+                }
+                elsif ($prop_4 eq "description")
                 {
                     # .'$Components'.requestBodies.''.'|'.*.description
                     $res = jm_is_string($pval_4);
@@ -1453,14 +1463,6 @@ sub _jm_f_6($$$)
                     $res = jm_is_boolean($pval_4);
                     push @$rep, ["not a bool [.'\$Components'.requestBodies.''.'|'.*.required]", defined $path ? $lpath_15 : undef] if defined $rep and not $res;
                     $compats_4 &= 0x1;
-                }
-                elsif ($prop_4 eq "\$ref")
-                {
-                    # .'$Components'.requestBodies.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_4) && jm_is_url_rel($pval_4, defined $path ? $lpath_15 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Components'.requestBodies.''.'|'.*.'\$ref']", defined $path ? $lpath_15 : undef] if defined $rep and not $res;
-                    $compats_4 &= 0x2;
-                    $must_1_4++;
                 }
                 elsif ($prop_4 eq "summary")
                 {
@@ -1483,7 +1485,7 @@ sub _jm_f_6($$$)
                 if ($compats_4 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Components'.requestBodies.''.'|']", defined $path ? $lpath_15 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Components'.requestBodies.''.'|']", defined $path ? $lpath_15 : undef] if defined $rep;
                 }
                 last unless $res;
             }
@@ -1641,7 +1643,15 @@ sub _jm_f_7($$$)
             for my $prop_5 (sort keys %$pval)
             {
                 my $pval_5 = $$pval{$prop_5};
-                if ($prop_5 eq "description")
+                if ($prop_5 eq "\$ref")
+                {
+                    # .'$Components'.responses.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_5) && jm_is_url_rel($pval_5, defined $path ? $lpath_17 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Components'.responses.''.'|'.*.'\$ref']", defined $path ? $lpath_17 : undef] if defined $rep and not $res;
+                    $compats_5 &= 0x2;
+                    $must_1_5++;
+                }
+                elsif ($prop_5 eq "description")
                 {
                     # .'$Components'.responses.''.'|'.*.description
                     $res = jm_is_string($pval_5);
@@ -1668,14 +1678,6 @@ sub _jm_f_7($$$)
                     push @$rep, ["unexpected element [.'\$Components'.responses.''.'|'.*.links]", defined $path ? $lpath_17 : undef] if defined $rep and not $res;
                     $compats_5 &= 0x1;
                 }
-                elsif ($prop_5 eq "\$ref")
-                {
-                    # .'$Components'.responses.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_5) && jm_is_url_rel($pval_5, defined $path ? $lpath_17 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Components'.responses.''.'|'.*.'\$ref']", defined $path ? $lpath_17 : undef] if defined $rep and not $res;
-                    $compats_5 &= 0x2;
-                    $must_1_5++;
-                }
                 elsif ($prop_5 eq "summary")
                 {
                     # .'$Components'.responses.''.'|'.*.summary
@@ -1697,7 +1699,7 @@ sub _jm_f_7($$$)
                 if ($compats_5 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Components'.responses.''.'|']", defined $path ? $lpath_17 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Components'.responses.''.'|']", defined $path ? $lpath_17 : undef] if defined $rep;
                 }
                 last unless $res;
             }
@@ -2146,7 +2148,15 @@ sub _jm_f_20($$$)
         for my $prop_6 (sort keys %$val)
         {
             my $pval_6 = $$val{$prop_6};
-            if ($prop_6 eq "description")
+            if ($prop_6 eq "\$ref")
+            {
+                # .'$Operation'.requestBody.'|'.*.'$ref'
+                $res = jm_is_string($pval_6) && jm_is_url_rel($pval_6, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Operation'.requestBody.'|'.*.'\$ref']", $path] if defined $rep and not $res;
+                $compats_6 &= 0x2;
+                $must_1_6++;
+            }
+            elsif ($prop_6 eq "description")
             {
                 # .'$Operation'.requestBody.'|'.*.description
                 $res = jm_is_string($pval_6);
@@ -2165,14 +2175,6 @@ sub _jm_f_20($$$)
                 $res = jm_is_boolean($pval_6);
                 push @$rep, ["not a bool [.'\$Operation'.requestBody.'|'.*.required]", $path] if defined $rep and not $res;
                 $compats_6 &= 0x1;
-            }
-            elsif ($prop_6 eq "\$ref")
-            {
-                # .'$Operation'.requestBody.'|'.*.'$ref'
-                $res = jm_is_string($pval_6) && jm_is_url_rel($pval_6, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Operation'.requestBody.'|'.*.'\$ref']", $path] if defined $rep and not $res;
-                $compats_6 &= 0x2;
-                $must_1_6++;
             }
             elsif ($prop_6 eq "summary")
             {
@@ -2195,7 +2197,7 @@ sub _jm_f_20($$$)
             if ($compats_6 == 0x0)
             {
                 $res = 0;
-                push @$rep, ["no option left  [.'\$Operation'.requestBody.'|']", $path] if defined $rep;
+                push @$rep, ["no compatible object left [.'\$Operation'.requestBody.'|']", $path] if defined $rep;
             }
             last unless $res;
         }
@@ -2504,7 +2506,15 @@ sub _jm_obj_8($$$)
             for my $prop_7 (sort keys %$pval)
             {
                 my $pval_7 = $$pval{$prop_7};
-                if ($prop_7 eq "summary")
+                if ($prop_7 eq "\$ref")
+                {
+                    # .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_7) && jm_is_url_rel($pval_7, defined $path ? $lpath_31 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$parameterSchemaOnly'.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_31 : undef] if defined $rep and not $res;
+                    $compats_7 &= 0x2;
+                    $must_1_7++;
+                }
+                elsif ($prop_7 eq "summary")
                 {
                     # .'$parameterSchemaOnly'.examples.''.'|'.*.summary
                     $res = jm_is_string($pval_7);
@@ -2529,14 +2539,6 @@ sub _jm_obj_8($$$)
                     push @$rep, ["unexpected value for model \"\" [.'\$parameterSchemaOnly'.examples.''.'|'.*.externalValue]", defined $path ? $lpath_31 : undef] if defined $rep and not $res;
                     $compats_7 &= 0x1;
                 }
-                elsif ($prop_7 eq "\$ref")
-                {
-                    # .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_7) && jm_is_url_rel($pval_7, defined $path ? $lpath_31 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$parameterSchemaOnly'.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_31 : undef] if defined $rep and not $res;
-                    $compats_7 &= 0x2;
-                    $must_1_7++;
-                }
                 elsif (jm_starts_with($prop_7, "x-"))
                 {
                     # .'$parameterSchemaOnly'.examples.''.'|'.*.'/^x-/'
@@ -2551,7 +2553,7 @@ sub _jm_obj_8($$$)
                 if ($compats_7 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$parameterSchemaOnly'.examples.''.'|']", defined $path ? $lpath_31 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$parameterSchemaOnly'.examples.''.'|']", defined $path ? $lpath_31 : undef] if defined $rep;
                 }
                 last unless $res;
             }
@@ -2975,34 +2977,134 @@ sub _jm_obj_13($$$)
 sub json_model_18($$$)
 {
     my ($val, $path, $rep) = @_;
+    my $res;
     # parameter in and styles consistency (4.8.12.3)
     # .'$inStyles'
-    my $res = jm_is_object($val);
-    if ($res)
+    if (jm_is_object($val))
     {
-        my $tag_0;
-        if (defined($tag_0 = $$val{"in"}))
+        # .'$inStyles'.'|'
+        $res = 1;
+        my $compats_8 = 15;
+        my $must_0_8 = 0;
+        my $must_1_8 = 0;
+        my $must_2_3 = 0;
+        my $must_3_0 = 0;
+        scalar keys %$val;
+        for my $prop_8 (sort keys %$val)
         {
-            my $fun_0 = $_jm_map_0{$tag_0};
-            if (defined($fun_0))
+            my $pval_8 = $$val{$prop_8};
+            if ($prop_8 eq "in")
             {
-                $res = &$fun_0($val, $path, $rep);
+                # .'$inStyles'.'|'.*.in
+                if (jm_is_string($pval_8))
+                {
+                    my $tpval_0 = $pval_8;
+                    if ($tpval_0 eq "path")
+                    {
+                        $compats_8 &= 0x1;
+                        $must_0_8++;
+                    }
+                    elsif ($tpval_0 eq "header")
+                    {
+                        $compats_8 &= 0x2;
+                        $must_1_8++;
+                    }
+                    elsif ($tpval_0 eq "query")
+                    {
+                        $compats_8 &= 0x4;
+                        $must_2_3++;
+                    }
+                    elsif ($tpval_0 eq "cookie")
+                    {
+                        $compats_8 &= 0x8;
+                        $must_3_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_8 eq "style")
+            {
+                # .'$inStyles'.'|'.*.style
+                if (jm_is_string($pval_8))
+                {
+                    my $tpval_1 = $pval_8;
+                    if ($tpval_1 eq "matrix")
+                    {
+                        $compats_8 &= 0x1;
+                    }
+                    elsif ($tpval_1 eq "label")
+                    {
+                        $compats_8 &= 0x1;
+                    }
+                    elsif ($tpval_1 eq "simple")
+                    {
+                        $compats_8 &= 0x3;
+                    }
+                    elsif ($tpval_1 eq "form")
+                    {
+                        $compats_8 &= 0xc;
+                    }
+                    elsif ($tpval_1 eq "spaceDelimited")
+                    {
+                        $compats_8 &= 0x4;
+                    }
+                    elsif ($tpval_1 eq "pipeDelimited")
+                    {
+                        $compats_8 &= 0x4;
+                    }
+                    elsif ($tpval_1 eq "deepObject")
+                    {
+                        $compats_8 &= 0x4;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
             }
             else
             {
+                # closed
                 $res = 0;
-                push @$rep, ["tag <in> value not found [.'\$inStyles'.'|']", $path] if defined $rep;
+                push @$rep, ["unexpected prop on closed object [.'\$inStyles'.'|']", $path] if defined $rep;
             }
+            if ($compats_8 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no compatible object left [.'\$inStyles'.'|']", $path] if defined $rep;
+            }
+            last unless $res;
+        }
+        if ($res)
+        {
+            # must checks
+            $res = ($compats_8 & 0x1) && $must_0_8 == 1 || ($compats_8 & 0x2) && $must_1_8 == 1 || ($compats_8 & 0x4) && $must_2_3 == 1 || ($compats_8 & 0x8) && $must_3_0 == 1;
+            push @$rep, ["failed mandatory prop check [.'\$inStyles'.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            $res = 0;
-            push @$rep, ["tag prop <in> is missing [.'\$inStyles'.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected object [.'\$inStyles'.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        push @$rep, ["value is not an object [.'\$inStyles'.'|']", $path] if defined $rep;
+        $res = 0;
+        push @$rep, ["unexpected type [.'\$inStyles'.'|']", $path] if defined $rep;
     }
     return $res;
 }
@@ -3077,46 +3179,46 @@ sub _jm_f_30($$$)
         {
             # .'$Parameter'.'|'.0.examples.''.'|'
             $res = 1;
-            my $compats_8 = 3;
-            my $must_1_8 = 0;
+            my $compats_9 = 3;
+            my $must_1_9 = 0;
             scalar keys %$pval;
-            for my $prop_8 (sort keys %$pval)
+            for my $prop_9 (sort keys %$pval)
             {
-                my $pval_8 = $$pval{$prop_8};
-                if ($prop_8 eq "summary")
+                my $pval_9 = $$pval{$prop_9};
+                if ($prop_9 eq "\$ref")
+                {
+                    # .'$Parameter'.'|'.0.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_9) && jm_is_url_rel($pval_9, defined $path ? $lpath_38 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.0.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_38 : undef] if defined $rep and not $res;
+                    $compats_9 &= 0x2;
+                    $must_1_9++;
+                }
+                elsif ($prop_9 eq "summary")
                 {
                     # .'$Parameter'.'|'.0.examples.''.'|'.*.summary
-                    $res = jm_is_string($pval_8);
+                    $res = jm_is_string($pval_9);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.0.examples.''.'|'.*.summary]", defined $path ? $lpath_38 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_8 eq "description")
+                elsif ($prop_9 eq "description")
                 {
                     # .'$Parameter'.'|'.0.examples.''.'|'.*.description
-                    $res = jm_is_string($pval_8);
+                    $res = jm_is_string($pval_9);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.0.examples.''.'|'.*.description]", defined $path ? $lpath_38 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_8 eq "value")
+                elsif ($prop_9 eq "value")
                 {
                     # .'$Parameter'.'|'.0.examples.''.'|'.*.value
                     $res = 1;
-                    $compats_8 &= 0x1;
+                    $compats_9 &= 0x1;
                 }
-                elsif ($prop_8 eq "externalValue")
+                elsif ($prop_9 eq "externalValue")
                 {
                     # .'$Parameter'.'|'.0.examples.''.'|'.*.externalValue
-                    $res = jm_is_string($pval_8);
+                    $res = jm_is_string($pval_9);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.0.examples.''.'|'.*.externalValue]", defined $path ? $lpath_38 : undef] if defined $rep and not $res;
-                    $compats_8 &= 0x1;
+                    $compats_9 &= 0x1;
                 }
-                elsif ($prop_8 eq "\$ref")
-                {
-                    # .'$Parameter'.'|'.0.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_8) && jm_is_url_rel($pval_8, defined $path ? $lpath_38 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.0.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_38 : undef] if defined $rep and not $res;
-                    $compats_8 &= 0x2;
-                    $must_1_8++;
-                }
-                elsif (jm_starts_with($prop_8, "x-"))
+                elsif (jm_starts_with($prop_9, "x-"))
                 {
                     # .'$Parameter'.'|'.0.examples.''.'|'.*.'/^x-/'
                     $res = 1;
@@ -3127,17 +3229,17 @@ sub _jm_f_30($$$)
                     $res = 0;
                     push @$rep, ["unexpected prop on closed object [.'\$Parameter'.'|'.0.examples.''.'|']", defined $path ? $lpath_38 : undef] if defined $rep;
                 }
-                if ($compats_8 == 0x0)
+                if ($compats_9 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Parameter'.'|'.0.examples.''.'|']", defined $path ? $lpath_38 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Parameter'.'|'.0.examples.''.'|']", defined $path ? $lpath_38 : undef] if defined $rep;
                 }
                 last unless $res;
             }
             if ($res)
             {
                 # must checks
-                $res = ($compats_8 & 0x1) || ($compats_8 & 0x2) && $must_1_8 == 1;
+                $res = ($compats_9 & 0x1) || ($compats_9 & 0x2) && $must_1_9 == 1;
                 push @$rep, ["failed mandatory prop check [.'\$Parameter'.'|'.0.examples.''.'|']", defined $path ? $lpath_38 : undef] if defined $rep and not $res;
             }
             else
@@ -3537,46 +3639,46 @@ sub _jm_f_39($$$)
         {
             # .'$Parameter'.'|'.2.examples.''.'|'
             $res = 1;
-            my $compats_9 = 3;
-            my $must_1_9 = 0;
+            my $compats_10 = 3;
+            my $must_1_10 = 0;
             scalar keys %$pval;
-            for my $prop_9 (sort keys %$pval)
+            for my $prop_10 (sort keys %$pval)
             {
-                my $pval_9 = $$pval{$prop_9};
-                if ($prop_9 eq "summary")
+                my $pval_10 = $$pval{$prop_10};
+                if ($prop_10 eq "\$ref")
+                {
+                    # .'$Parameter'.'|'.2.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_10) && jm_is_url_rel($pval_10, defined $path ? $lpath_42 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.2.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_42 : undef] if defined $rep and not $res;
+                    $compats_10 &= 0x2;
+                    $must_1_10++;
+                }
+                elsif ($prop_10 eq "summary")
                 {
                     # .'$Parameter'.'|'.2.examples.''.'|'.*.summary
-                    $res = jm_is_string($pval_9);
+                    $res = jm_is_string($pval_10);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.2.examples.''.'|'.*.summary]", defined $path ? $lpath_42 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_9 eq "description")
+                elsif ($prop_10 eq "description")
                 {
                     # .'$Parameter'.'|'.2.examples.''.'|'.*.description
-                    $res = jm_is_string($pval_9);
+                    $res = jm_is_string($pval_10);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.2.examples.''.'|'.*.description]", defined $path ? $lpath_42 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_9 eq "value")
+                elsif ($prop_10 eq "value")
                 {
                     # .'$Parameter'.'|'.2.examples.''.'|'.*.value
                     $res = 1;
-                    $compats_9 &= 0x1;
+                    $compats_10 &= 0x1;
                 }
-                elsif ($prop_9 eq "externalValue")
+                elsif ($prop_10 eq "externalValue")
                 {
                     # .'$Parameter'.'|'.2.examples.''.'|'.*.externalValue
-                    $res = jm_is_string($pval_9);
+                    $res = jm_is_string($pval_10);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.2.examples.''.'|'.*.externalValue]", defined $path ? $lpath_42 : undef] if defined $rep and not $res;
-                    $compats_9 &= 0x1;
+                    $compats_10 &= 0x1;
                 }
-                elsif ($prop_9 eq "\$ref")
-                {
-                    # .'$Parameter'.'|'.2.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_9) && jm_is_url_rel($pval_9, defined $path ? $lpath_42 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.2.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_42 : undef] if defined $rep and not $res;
-                    $compats_9 &= 0x2;
-                    $must_1_9++;
-                }
-                elsif (jm_starts_with($prop_9, "x-"))
+                elsif (jm_starts_with($prop_10, "x-"))
                 {
                     # .'$Parameter'.'|'.2.examples.''.'|'.*.'/^x-/'
                     $res = 1;
@@ -3587,17 +3689,17 @@ sub _jm_f_39($$$)
                     $res = 0;
                     push @$rep, ["unexpected prop on closed object [.'\$Parameter'.'|'.2.examples.''.'|']", defined $path ? $lpath_42 : undef] if defined $rep;
                 }
-                if ($compats_9 == 0x0)
+                if ($compats_10 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Parameter'.'|'.2.examples.''.'|']", defined $path ? $lpath_42 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Parameter'.'|'.2.examples.''.'|']", defined $path ? $lpath_42 : undef] if defined $rep;
                 }
                 last unless $res;
             }
             if ($res)
             {
                 # must checks
-                $res = ($compats_9 & 0x1) || ($compats_9 & 0x2) && $must_1_9 == 1;
+                $res = ($compats_10 & 0x1) || ($compats_10 & 0x2) && $must_1_10 == 1;
                 push @$rep, ["failed mandatory prop check [.'\$Parameter'.'|'.2.examples.''.'|']", defined $path ? $lpath_42 : undef] if defined $rep and not $res;
             }
             else
@@ -3995,46 +4097,46 @@ sub _jm_f_48($$$)
         {
             # .'$Parameter'.'|'.4.examples.''.'|'
             $res = 1;
-            my $compats_10 = 3;
-            my $must_1_10 = 0;
+            my $compats_11 = 3;
+            my $must_1_11 = 0;
             scalar keys %$pval;
-            for my $prop_10 (sort keys %$pval)
+            for my $prop_11 (sort keys %$pval)
             {
-                my $pval_10 = $$pval{$prop_10};
-                if ($prop_10 eq "summary")
+                my $pval_11 = $$pval{$prop_11};
+                if ($prop_11 eq "\$ref")
+                {
+                    # .'$Parameter'.'|'.4.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_11) && jm_is_url_rel($pval_11, defined $path ? $lpath_46 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.4.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_46 : undef] if defined $rep and not $res;
+                    $compats_11 &= 0x2;
+                    $must_1_11++;
+                }
+                elsif ($prop_11 eq "summary")
                 {
                     # .'$Parameter'.'|'.4.examples.''.'|'.*.summary
-                    $res = jm_is_string($pval_10);
+                    $res = jm_is_string($pval_11);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.4.examples.''.'|'.*.summary]", defined $path ? $lpath_46 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_10 eq "description")
+                elsif ($prop_11 eq "description")
                 {
                     # .'$Parameter'.'|'.4.examples.''.'|'.*.description
-                    $res = jm_is_string($pval_10);
+                    $res = jm_is_string($pval_11);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.4.examples.''.'|'.*.description]", defined $path ? $lpath_46 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_10 eq "value")
+                elsif ($prop_11 eq "value")
                 {
                     # .'$Parameter'.'|'.4.examples.''.'|'.*.value
                     $res = 1;
-                    $compats_10 &= 0x1;
+                    $compats_11 &= 0x1;
                 }
-                elsif ($prop_10 eq "externalValue")
+                elsif ($prop_11 eq "externalValue")
                 {
                     # .'$Parameter'.'|'.4.examples.''.'|'.*.externalValue
-                    $res = jm_is_string($pval_10);
+                    $res = jm_is_string($pval_11);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.4.examples.''.'|'.*.externalValue]", defined $path ? $lpath_46 : undef] if defined $rep and not $res;
-                    $compats_10 &= 0x1;
+                    $compats_11 &= 0x1;
                 }
-                elsif ($prop_10 eq "\$ref")
-                {
-                    # .'$Parameter'.'|'.4.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_10) && jm_is_url_rel($pval_10, defined $path ? $lpath_46 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.4.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_46 : undef] if defined $rep and not $res;
-                    $compats_10 &= 0x2;
-                    $must_1_10++;
-                }
-                elsif (jm_starts_with($prop_10, "x-"))
+                elsif (jm_starts_with($prop_11, "x-"))
                 {
                     # .'$Parameter'.'|'.4.examples.''.'|'.*.'/^x-/'
                     $res = 1;
@@ -4045,17 +4147,17 @@ sub _jm_f_48($$$)
                     $res = 0;
                     push @$rep, ["unexpected prop on closed object [.'\$Parameter'.'|'.4.examples.''.'|']", defined $path ? $lpath_46 : undef] if defined $rep;
                 }
-                if ($compats_10 == 0x0)
+                if ($compats_11 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Parameter'.'|'.4.examples.''.'|']", defined $path ? $lpath_46 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Parameter'.'|'.4.examples.''.'|']", defined $path ? $lpath_46 : undef] if defined $rep;
                 }
                 last unless $res;
             }
             if ($res)
             {
                 # must checks
-                $res = ($compats_10 & 0x1) || ($compats_10 & 0x2) && $must_1_10 == 1;
+                $res = ($compats_11 & 0x1) || ($compats_11 & 0x2) && $must_1_11 == 1;
                 push @$rep, ["failed mandatory prop check [.'\$Parameter'.'|'.4.examples.''.'|']", defined $path ? $lpath_46 : undef] if defined $rep and not $res;
             }
             else
@@ -4455,46 +4557,46 @@ sub _jm_f_57($$$)
         {
             # .'$Parameter'.'|'.6.examples.''.'|'
             $res = 1;
-            my $compats_11 = 3;
-            my $must_1_11 = 0;
+            my $compats_12 = 3;
+            my $must_1_12 = 0;
             scalar keys %$pval;
-            for my $prop_11 (sort keys %$pval)
+            for my $prop_12 (sort keys %$pval)
             {
-                my $pval_11 = $$pval{$prop_11};
-                if ($prop_11 eq "summary")
+                my $pval_12 = $$pval{$prop_12};
+                if ($prop_12 eq "\$ref")
+                {
+                    # .'$Parameter'.'|'.6.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_12) && jm_is_url_rel($pval_12, defined $path ? $lpath_50 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.6.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_50 : undef] if defined $rep and not $res;
+                    $compats_12 &= 0x2;
+                    $must_1_12++;
+                }
+                elsif ($prop_12 eq "summary")
                 {
                     # .'$Parameter'.'|'.6.examples.''.'|'.*.summary
-                    $res = jm_is_string($pval_11);
+                    $res = jm_is_string($pval_12);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.6.examples.''.'|'.*.summary]", defined $path ? $lpath_50 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_11 eq "description")
+                elsif ($prop_12 eq "description")
                 {
                     # .'$Parameter'.'|'.6.examples.''.'|'.*.description
-                    $res = jm_is_string($pval_11);
+                    $res = jm_is_string($pval_12);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.6.examples.''.'|'.*.description]", defined $path ? $lpath_50 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_11 eq "value")
+                elsif ($prop_12 eq "value")
                 {
                     # .'$Parameter'.'|'.6.examples.''.'|'.*.value
                     $res = 1;
-                    $compats_11 &= 0x1;
+                    $compats_12 &= 0x1;
                 }
-                elsif ($prop_11 eq "externalValue")
+                elsif ($prop_12 eq "externalValue")
                 {
                     # .'$Parameter'.'|'.6.examples.''.'|'.*.externalValue
-                    $res = jm_is_string($pval_11);
+                    $res = jm_is_string($pval_12);
                     push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.6.examples.''.'|'.*.externalValue]", defined $path ? $lpath_50 : undef] if defined $rep and not $res;
-                    $compats_11 &= 0x1;
+                    $compats_12 &= 0x1;
                 }
-                elsif ($prop_11 eq "\$ref")
-                {
-                    # .'$Parameter'.'|'.6.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_11) && jm_is_url_rel($pval_11, defined $path ? $lpath_50 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.6.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_50 : undef] if defined $rep and not $res;
-                    $compats_11 &= 0x2;
-                    $must_1_11++;
-                }
-                elsif (jm_starts_with($prop_11, "x-"))
+                elsif (jm_starts_with($prop_12, "x-"))
                 {
                     # .'$Parameter'.'|'.6.examples.''.'|'.*.'/^x-/'
                     $res = 1;
@@ -4505,17 +4607,17 @@ sub _jm_f_57($$$)
                     $res = 0;
                     push @$rep, ["unexpected prop on closed object [.'\$Parameter'.'|'.6.examples.''.'|']", defined $path ? $lpath_50 : undef] if defined $rep;
                 }
-                if ($compats_11 == 0x0)
+                if ($compats_12 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Parameter'.'|'.6.examples.''.'|']", defined $path ? $lpath_50 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Parameter'.'|'.6.examples.''.'|']", defined $path ? $lpath_50 : undef] if defined $rep;
                 }
                 last unless $res;
             }
             if ($res)
             {
                 # must checks
-                $res = ($compats_11 & 0x1) || ($compats_11 & 0x2) && $must_1_11 == 1;
+                $res = ($compats_12 & 0x1) || ($compats_12 & 0x2) && $must_1_12 == 1;
                 push @$rep, ["failed mandatory prop check [.'\$Parameter'.'|'.6.examples.''.'|']", defined $path ? $lpath_50 : undef] if defined $rep and not $res;
             }
             else
@@ -4844,67 +4946,373 @@ sub _jm_obj_24($$$)
 }
 
 
-# check $Parameter (.'$Parameter')
-sub json_model_19($$$)
+# object .'$Parameter'.'|'.*.examples
+sub _jm_obj_26($$$)
 {
     my ($val, $path, $rep) = @_;
-    # .'$Parameter'
-    my $res = jm_is_object($val);
-    if ($res)
+    unless (jm_is_object($val))
     {
-        my $tag_1;
-        if (defined($tag_1 = $$val{"in"}))
+        push @$rep, ["not an object [.'\$Parameter'.'|'.*.examples]", $path] if defined $rep;
+        return 0;
+    }
+    my $res;
+    scalar keys %$val;
+    for my $prop (sort keys %$val)
+    {
+        my $pval = $$val{$prop};
+        my $lpath_53 = defined $path ? [@{$path}, $prop] : undef;
+        # handle other props
+        # .'$Parameter'.'|'.*.examples.''
+        if (jm_is_object($pval))
         {
-            my $fun_1 = $_jm_map_1{$tag_1};
-            if (defined($fun_1))
+            # .'$Parameter'.'|'.*.examples.''.'|'
+            $res = 1;
+            my $compats_14 = 3;
+            my $must_1_14 = 0;
+            scalar keys %$pval;
+            for my $prop_14 (sort keys %$pval)
             {
-                $res = &$fun_1($val, $path, $rep);
+                my $pval_14 = $$pval{$prop_14};
+                if ($prop_14 eq "\$ref")
+                {
+                    # .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_14) && jm_is_url_rel($pval_14, defined $path ? $lpath_53 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Parameter'.'|'.*.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_53 : undef] if defined $rep and not $res;
+                    $compats_14 &= 0x2;
+                    $must_1_14++;
+                }
+                elsif ($prop_14 eq "summary")
+                {
+                    # .'$Parameter'.'|'.*.examples.''.'|'.*.summary
+                    $res = jm_is_string($pval_14);
+                    push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.*.examples.''.'|'.*.summary]", defined $path ? $lpath_53 : undef] if defined $rep and not $res;
+                }
+                elsif ($prop_14 eq "description")
+                {
+                    # .'$Parameter'.'|'.*.examples.''.'|'.*.description
+                    $res = jm_is_string($pval_14);
+                    push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.*.examples.''.'|'.*.description]", defined $path ? $lpath_53 : undef] if defined $rep and not $res;
+                }
+                elsif ($prop_14 eq "value")
+                {
+                    # .'$Parameter'.'|'.*.examples.''.'|'.*.value
+                    $res = 1;
+                    $compats_14 &= 0x1;
+                }
+                elsif ($prop_14 eq "externalValue")
+                {
+                    # .'$Parameter'.'|'.*.examples.''.'|'.*.externalValue
+                    $res = jm_is_string($pval_14);
+                    push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.*.examples.''.'|'.*.externalValue]", defined $path ? $lpath_53 : undef] if defined $rep and not $res;
+                    $compats_14 &= 0x1;
+                }
+                elsif (jm_starts_with($prop_14, "x-"))
+                {
+                    # .'$Parameter'.'|'.*.examples.''.'|'.*.'/^x-/'
+                    $res = 1;
+                }
+                else
+                {
+                    # closed
+                    $res = 0;
+                    push @$rep, ["unexpected prop on closed object [.'\$Parameter'.'|'.*.examples.''.'|']", defined $path ? $lpath_53 : undef] if defined $rep;
+                }
+                if ($compats_14 == 0x0)
+                {
+                    $res = 0;
+                    push @$rep, ["no compatible object left [.'\$Parameter'.'|'.*.examples.''.'|']", defined $path ? $lpath_53 : undef] if defined $rep;
+                }
+                last unless $res;
+            }
+            if ($res)
+            {
+                # must checks
+                $res = ($compats_14 & 0x1) || ($compats_14 & 0x2) && $must_1_14 == 1;
+                push @$rep, ["failed mandatory prop check [.'\$Parameter'.'|'.*.examples.''.'|']", defined $path ? $lpath_53 : undef] if defined $rep and not $res;
             }
             else
             {
-                $res = 0;
-                push @$rep, ["tag <in> value not found [.'\$Parameter'.'|']", $path] if defined $rep;
+                push @$rep, ["unexpected object [.'\$Parameter'.'|'.*.examples.''.'|']", defined $path ? $lpath_53 : undef] if defined $rep;
             }
         }
         else
         {
             $res = 0;
-            push @$rep, ["tag prop <in> is missing [.'\$Parameter'.'|']", $path] if defined $rep;
+            push @$rep, ["unexpected type [.'\$Parameter'.'|'.*.examples.''.'|']", defined $path ? $lpath_53 : undef] if defined $rep;
+        }
+        return 0 unless $res;
+    }
+    return 1;
+}
+
+# object .'$Parameter'.'|'.*.content.'@'
+sub _jm_obj_27($$$)
+{
+    my ($val, $path, $rep) = @_;
+    unless (jm_is_object($val))
+    {
+        push @$rep, ["not an object [.'\$Parameter'.'|'.*.content.'\@']", $path] if defined $rep;
+        return 0;
+    }
+    my $res;
+    scalar keys %$val;
+    for my $prop (sort keys %$val)
+    {
+        my $pval = $$val{$prop};
+        my $lpath_54 = defined $path ? [@{$path}, $prop] : undef;
+        # handle other props
+        # .'$Parameter'.'|'.*.content.'@'.''
+        $res = json_model_21($pval, defined $path ? $lpath_54 : undef, $rep);
+        unless ($res)
+        {
+            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Parameter'.'|'.*.content.'\@'.'']", defined $path ? $lpath_54 : undef] if defined $rep;
+            return 0;
+        }
+    }
+    return 1;
+}
+
+# check $Parameter (.'$Parameter')
+sub json_model_19($$$)
+{
+    my ($val, $path, $rep) = @_;
+    my $res;
+    # .'$Parameter'
+    if (jm_is_object($val))
+    {
+        # .'$Parameter'.'|'
+        $res = 1;
+        my $compats_13 = 255;
+        my $shared_must_13 = 0;
+        my $must_0_13 = 0;
+        my $must_1_13 = 0;
+        my $must_2_4 = 0;
+        my $must_3_1 = 0;
+        my $must_4_0 = 0;
+        my $must_5_0 = 0;
+        my $must_6_0 = 0;
+        my $must_7_0 = 0;
+        scalar keys %$val;
+        for my $prop_13 (sort keys %$val)
+        {
+            my $pval_13 = $$val{$prop_13};
+            if ($prop_13 eq "name")
+            {
+                # .'$Parameter'.'|'.*.name
+                $res = jm_is_string($pval_13);
+                push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.*.name]", $path] if defined $rep and not $res;
+                $shared_must_13++;
+            }
+            elsif ($prop_13 eq "in")
+            {
+                # .'$Parameter'.'|'.*.in
+                if (jm_is_string($pval_13))
+                {
+                    my $tpval_2 = $pval_13;
+                    if ($tpval_2 eq "path")
+                    {
+                        $compats_13 &= 0x3;
+                        $must_0_13++;
+                        $must_1_13++;
+                    }
+                    elsif ($tpval_2 eq "header")
+                    {
+                        $compats_13 &= 0xc;
+                        $must_2_4++;
+                        $must_3_1++;
+                    }
+                    elsif ($tpval_2 eq "query")
+                    {
+                        $compats_13 &= 0x30;
+                        $must_4_0++;
+                        $must_5_0++;
+                    }
+                    elsif ($tpval_2 eq "cookie")
+                    {
+                        $compats_13 &= 0xc0;
+                        $must_6_0++;
+                        $must_7_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_13 eq "style")
+            {
+                # .'$Parameter'.'|'.*.style
+                if (jm_is_string($pval_13))
+                {
+                    my $tpval_3 = $pval_13;
+                    if ($tpval_3 eq "matrix")
+                    {
+                        $compats_13 &= 0x3;
+                    }
+                    elsif ($tpval_3 eq "label")
+                    {
+                        $compats_13 &= 0x3;
+                    }
+                    elsif ($tpval_3 eq "simple")
+                    {
+                        $compats_13 &= 0xf;
+                    }
+                    elsif ($tpval_3 eq "form")
+                    {
+                        $compats_13 &= 0xf0;
+                    }
+                    elsif ($tpval_3 eq "spaceDelimited")
+                    {
+                        $compats_13 &= 0x30;
+                    }
+                    elsif ($tpval_3 eq "pipeDelimited")
+                    {
+                        $compats_13 &= 0x30;
+                    }
+                    elsif ($tpval_3 eq "deepObject")
+                    {
+                        $compats_13 &= 0x30;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_13 eq "schema")
+            {
+                # .'$Parameter'.'|'.*.schema
+                $res = json_model_33($pval_13, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Parameter'.'|'.*.schema]", $path] if defined $rep and not $res;
+                $compats_13 &= 0x55;
+                $must_0_13++;
+                $must_2_4++;
+                $must_4_0++;
+                $must_6_0++;
+            }
+            elsif ($prop_13 eq "content")
+            {
+                # .'$Parameter'.'|'.*.content
+                # .'$Parameter'.'|'.*.content.'@'
+                $res = _jm_obj_27($pval_13, $path, $rep);
+                if ($res)
+                {
+                    my $ival_5 = jm_obj_size($pval_13);
+                    $res = $ival_5 == 1;
+                    push @$rep, ["constraints failed [.'\$Parameter'.'|'.*.content]", $path] if defined $rep and not $res;
+                }
+                else
+                {
+                    push @$rep, ["unexpected element [.'\$Parameter'.'|'.*.content.'\@']", $path] if defined $rep;
+                }
+                $compats_13 &= 0xaa;
+                $must_1_13++;
+                $must_3_1++;
+                $must_5_0++;
+                $must_7_0++;
+            }
+            elsif ($prop_13 eq "allowEmptyValue")
+            {
+                # .'$Parameter'.'|'.*.allowEmptyValue
+                $res = jm_is_boolean($pval_13);
+                push @$rep, ["not a bool [.'\$Parameter'.'|'.*.allowEmptyValue]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_13 eq "description")
+            {
+                # .'$Parameter'.'|'.*.description
+                $res = jm_is_string($pval_13);
+                push @$rep, ["unexpected value for model \"\" [.'\$Parameter'.'|'.*.description]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_13 eq "required")
+            {
+                # .'$Parameter'.'|'.*.required
+                $res = jm_is_boolean($pval_13);
+                push @$rep, ["not a bool [.'\$Parameter'.'|'.*.required]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_13 eq "deprecated")
+            {
+                # .'$Parameter'.'|'.*.deprecated
+                $res = jm_is_boolean($pval_13);
+                push @$rep, ["not a bool [.'\$Parameter'.'|'.*.deprecated]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_13 eq "explode")
+            {
+                # .'$Parameter'.'|'.*.explode
+                $res = jm_is_boolean($pval_13);
+                push @$rep, ["not a bool [.'\$Parameter'.'|'.*.explode]", $path] if defined $rep and not $res;
+                $compats_13 &= 0x55;
+            }
+            elsif ($prop_13 eq "allowReserved")
+            {
+                # .'$Parameter'.'|'.*.allowReserved
+                $res = jm_is_boolean($pval_13);
+                push @$rep, ["not a bool [.'\$Parameter'.'|'.*.allowReserved]", $path] if defined $rep and not $res;
+                $compats_13 &= 0x55;
+            }
+            elsif ($prop_13 eq "example")
+            {
+                # .'$Parameter'.'|'.*.example
+                $res = 1;
+                $compats_13 &= 0x55;
+            }
+            elsif ($prop_13 eq "examples")
+            {
+                # .'$Parameter'.'|'.*.examples
+                $res = _jm_obj_26($pval_13, $path, $rep);
+                push @$rep, ["unexpected element [.'\$Parameter'.'|'.*.examples]", $path] if defined $rep and not $res;
+                $compats_13 &= 0x55;
+            }
+            elsif (jm_starts_with($prop_13, "x-"))
+            {
+                # .'$Parameter'.'|'.*.'/^x-/'
+                $res = 1;
+            }
+            else
+            {
+                # closed
+                $res = 0;
+                push @$rep, ["unexpected prop on closed object [.'\$Parameter'.'|']", $path] if defined $rep;
+            }
+            if ($compats_13 == 0x0)
+            {
+                $res = 0;
+                push @$rep, ["no compatible object left [.'\$Parameter'.'|']", $path] if defined $rep;
+            }
+            last unless $res;
+        }
+        if ($res)
+        {
+            # must checks
+            $res = $shared_must_13 == 1 && (($compats_13 & 0x1) && $must_0_13 == 2 || ($compats_13 & 0x2) && $must_1_13 == 2 || ($compats_13 & 0x4) && $must_2_4 == 2 || ($compats_13 & 0x8) && $must_3_1 == 2 || ($compats_13 & 0x10) && $must_4_0 == 2 || ($compats_13 & 0x20) && $must_5_0 == 2 || ($compats_13 & 0x40) && $must_6_0 == 2 || ($compats_13 & 0x80) && $must_7_0 == 2);
+            push @$rep, ["failed mandatory prop check [.'\$Parameter'.'|']", $path] if defined $rep and not $res;
+        }
+        else
+        {
+            push @$rep, ["unexpected object [.'\$Parameter'.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        push @$rep, ["value is not an object [.'\$Parameter'.'|']", $path] if defined $rep;
-    }
-    unless ($res)
-    {
-        # .'$Parameter'.'|'.1
-        $res = _jm_obj_15($val, $path, $rep);
-        unless ($res)
-        {
-            push @$rep, ["unexpected element [.'\$Parameter'.'|'.1]", $path] if defined $rep;
-            # .'$Parameter'.'|'.3
-            $res = _jm_obj_18($val, $path, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected element [.'\$Parameter'.'|'.3]", $path] if defined $rep;
-                # .'$Parameter'.'|'.5
-                $res = _jm_obj_21($val, $path, $rep);
-                unless ($res)
-                {
-                    push @$rep, ["unexpected element [.'\$Parameter'.'|'.5]", $path] if defined $rep;
-                    # .'$Parameter'.'|'.7
-                    $res = _jm_obj_24($val, $path, $rep);
-                    push @$rep, ["unexpected element [.'\$Parameter'.'|'.7]", $path] if defined $rep and not $res;
-                }
-            }
-        }
+        $res = 0;
+        push @$rep, ["unexpected type [.'\$Parameter'.'|']", $path] if defined $rep;
     }
     return $res;
 }
 
 # object .'$RequestBody'.content
-sub _jm_obj_26($$$)
+sub _jm_obj_28($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -4917,13 +5325,13 @@ sub _jm_obj_26($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_54 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_56 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$RequestBody'.content.''
-        $res = json_model_21($pval, defined $path ? $lpath_54 : undef, $rep);
+        $res = json_model_21($pval, defined $path ? $lpath_56 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$RequestBody'.content.'']", defined $path ? $lpath_54 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$RequestBody'.content.'']", defined $path ? $lpath_56 : undef] if defined $rep;
             return 0;
         }
     }
@@ -4945,7 +5353,7 @@ sub json_model_20($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_53 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_55 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "description")
         {
             # handle may description property
@@ -4953,8 +5361,8 @@ sub json_model_20($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$RequestBody'.description]", defined $path ? $lpath_53 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RequestBody'.description]", defined $path ? $lpath_53 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$RequestBody'.description]", defined $path ? $lpath_55 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$RequestBody'.description]", defined $path ? $lpath_55 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -4963,11 +5371,11 @@ sub json_model_20($$$)
         {
             # handle may content property
             # .'$RequestBody'.content
-            $res = _jm_obj_26($pval, defined $path ? $lpath_53 : undef, $rep);
+            $res = _jm_obj_28($pval, defined $path ? $lpath_55 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$RequestBody'.content]", defined $path ? $lpath_53 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RequestBody'.content]", defined $path ? $lpath_53 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$RequestBody'.content]", defined $path ? $lpath_55 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$RequestBody'.content]", defined $path ? $lpath_55 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -4979,8 +5387,8 @@ sub json_model_20($$$)
             $res = jm_is_boolean($pval);
             unless ($res)
             {
-                push @$rep, ["not a bool [.'\$RequestBody'.required]", defined $path ? $lpath_53 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$RequestBody'.required]", defined $path ? $lpath_53 : undef] if defined $rep;
+                push @$rep, ["not a bool [.'\$RequestBody'.required]", defined $path ? $lpath_55 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$RequestBody'.required]", defined $path ? $lpath_55 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -4993,7 +5401,7 @@ sub json_model_20($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$RequestBody']", defined $path ? $lpath_53 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$RequestBody']", defined $path ? $lpath_55 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5001,7 +5409,7 @@ sub json_model_20($$$)
 }
 
 # object .'$MediaType'.examples
-sub _jm_obj_27($$$)
+sub _jm_obj_29($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5014,53 +5422,53 @@ sub _jm_obj_27($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_56 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_58 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$MediaType'.examples.''
         if (jm_is_object($pval))
         {
             # .'$MediaType'.examples.''.'|'
             $res = 1;
-            my $compats_12 = 3;
-            my $must_1_12 = 0;
+            my $compats_15 = 3;
+            my $must_1_15 = 0;
             scalar keys %$pval;
-            for my $prop_12 (sort keys %$pval)
+            for my $prop_15 (sort keys %$pval)
             {
-                my $pval_12 = $$pval{$prop_12};
-                if ($prop_12 eq "summary")
+                my $pval_15 = $$pval{$prop_15};
+                if ($prop_15 eq "\$ref")
+                {
+                    # .'$MediaType'.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_15) && jm_is_url_rel($pval_15, defined $path ? $lpath_58 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$MediaType'.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_58 : undef] if defined $rep and not $res;
+                    $compats_15 &= 0x2;
+                    $must_1_15++;
+                }
+                elsif ($prop_15 eq "summary")
                 {
                     # .'$MediaType'.examples.''.'|'.*.summary
-                    $res = jm_is_string($pval_12);
-                    push @$rep, ["unexpected value for model \"\" [.'\$MediaType'.examples.''.'|'.*.summary]", defined $path ? $lpath_56 : undef] if defined $rep and not $res;
+                    $res = jm_is_string($pval_15);
+                    push @$rep, ["unexpected value for model \"\" [.'\$MediaType'.examples.''.'|'.*.summary]", defined $path ? $lpath_58 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_12 eq "description")
+                elsif ($prop_15 eq "description")
                 {
                     # .'$MediaType'.examples.''.'|'.*.description
-                    $res = jm_is_string($pval_12);
-                    push @$rep, ["unexpected value for model \"\" [.'\$MediaType'.examples.''.'|'.*.description]", defined $path ? $lpath_56 : undef] if defined $rep and not $res;
+                    $res = jm_is_string($pval_15);
+                    push @$rep, ["unexpected value for model \"\" [.'\$MediaType'.examples.''.'|'.*.description]", defined $path ? $lpath_58 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_12 eq "value")
+                elsif ($prop_15 eq "value")
                 {
                     # .'$MediaType'.examples.''.'|'.*.value
                     $res = 1;
-                    $compats_12 &= 0x1;
+                    $compats_15 &= 0x1;
                 }
-                elsif ($prop_12 eq "externalValue")
+                elsif ($prop_15 eq "externalValue")
                 {
                     # .'$MediaType'.examples.''.'|'.*.externalValue
-                    $res = jm_is_string($pval_12);
-                    push @$rep, ["unexpected value for model \"\" [.'\$MediaType'.examples.''.'|'.*.externalValue]", defined $path ? $lpath_56 : undef] if defined $rep and not $res;
-                    $compats_12 &= 0x1;
+                    $res = jm_is_string($pval_15);
+                    push @$rep, ["unexpected value for model \"\" [.'\$MediaType'.examples.''.'|'.*.externalValue]", defined $path ? $lpath_58 : undef] if defined $rep and not $res;
+                    $compats_15 &= 0x1;
                 }
-                elsif ($prop_12 eq "\$ref")
-                {
-                    # .'$MediaType'.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_12) && jm_is_url_rel($pval_12, defined $path ? $lpath_56 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$MediaType'.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_56 : undef] if defined $rep and not $res;
-                    $compats_12 &= 0x2;
-                    $must_1_12++;
-                }
-                elsif (jm_starts_with($prop_12, "x-"))
+                elsif (jm_starts_with($prop_15, "x-"))
                 {
                     # .'$MediaType'.examples.''.'|'.*.'/^x-/'
                     $res = 1;
@@ -5069,30 +5477,30 @@ sub _jm_obj_27($$$)
                 {
                     # closed
                     $res = 0;
-                    push @$rep, ["unexpected prop on closed object [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_56 : undef] if defined $rep;
+                    push @$rep, ["unexpected prop on closed object [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_58 : undef] if defined $rep;
                 }
-                if ($compats_12 == 0x0)
+                if ($compats_15 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_56 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_58 : undef] if defined $rep;
                 }
                 last unless $res;
             }
             if ($res)
             {
                 # must checks
-                $res = ($compats_12 & 0x1) || ($compats_12 & 0x2) && $must_1_12 == 1;
-                push @$rep, ["failed mandatory prop check [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_56 : undef] if defined $rep and not $res;
+                $res = ($compats_15 & 0x1) || ($compats_15 & 0x2) && $must_1_15 == 1;
+                push @$rep, ["failed mandatory prop check [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_58 : undef] if defined $rep and not $res;
             }
             else
             {
-                push @$rep, ["unexpected object [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_56 : undef] if defined $rep;
+                push @$rep, ["unexpected object [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_58 : undef] if defined $rep;
             }
         }
         else
         {
             $res = 0;
-            push @$rep, ["unexpected type [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_56 : undef] if defined $rep;
+            push @$rep, ["unexpected type [.'\$MediaType'.examples.''.'|']", defined $path ? $lpath_58 : undef] if defined $rep;
         }
         return 0 unless $res;
     }
@@ -5100,7 +5508,7 @@ sub _jm_obj_27($$$)
 }
 
 # object .'$MediaType'.encoding
-sub _jm_obj_28($$$)
+sub _jm_obj_30($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5113,13 +5521,13 @@ sub _jm_obj_28($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_57 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_59 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$MediaType'.encoding.''
-        $res = json_model_22($pval, defined $path ? $lpath_57 : undef, $rep);
+        $res = json_model_22($pval, defined $path ? $lpath_59 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Encoding\" [.'\$MediaType'.encoding.'']", defined $path ? $lpath_57 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Encoding\" [.'\$MediaType'.encoding.'']", defined $path ? $lpath_59 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5141,16 +5549,16 @@ sub json_model_21($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_55 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_57 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "schema")
         {
             # handle may schema property
             # .'$MediaType'.schema
-            $res = json_model_33($pval, defined $path ? $lpath_55 : undef, $rep);
+            $res = json_model_33($pval, defined $path ? $lpath_57 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$MediaType'.schema]", defined $path ? $lpath_55 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$MediaType'.schema]", defined $path ? $lpath_55 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$MediaType'.schema]", defined $path ? $lpath_57 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$MediaType'.schema]", defined $path ? $lpath_57 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5166,11 +5574,11 @@ sub json_model_21($$$)
         {
             # handle may examples property
             # .'$MediaType'.examples
-            $res = _jm_obj_27($pval, defined $path ? $lpath_55 : undef, $rep);
+            $res = _jm_obj_29($pval, defined $path ? $lpath_57 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$MediaType'.examples]", defined $path ? $lpath_55 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$MediaType'.examples]", defined $path ? $lpath_55 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$MediaType'.examples]", defined $path ? $lpath_57 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$MediaType'.examples]", defined $path ? $lpath_57 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5179,11 +5587,11 @@ sub json_model_21($$$)
         {
             # handle may encoding property
             # .'$MediaType'.encoding
-            $res = _jm_obj_28($pval, defined $path ? $lpath_55 : undef, $rep);
+            $res = _jm_obj_30($pval, defined $path ? $lpath_57 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$MediaType'.encoding]", defined $path ? $lpath_55 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$MediaType'.encoding]", defined $path ? $lpath_55 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$MediaType'.encoding]", defined $path ? $lpath_57 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$MediaType'.encoding]", defined $path ? $lpath_57 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5196,7 +5604,7 @@ sub json_model_21($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$MediaType']", defined $path ? $lpath_55 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$MediaType']", defined $path ? $lpath_57 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5204,7 +5612,7 @@ sub json_model_21($$$)
 }
 
 # object .'$Encoding'.headers
-sub _jm_obj_29($$$)
+sub _jm_obj_31($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5217,17 +5625,17 @@ sub _jm_obj_29($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_59 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_61 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Encoding'.headers.''
         # .'$Encoding'.headers.''.'|'.0
-        $res = json_model_29($pval, defined $path ? $lpath_59 : undef, $rep);
+        $res = json_model_29($pval, defined $path ? $lpath_61 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Encoding'.headers.''.'|'.0]", defined $path ? $lpath_59 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Encoding'.headers.''.'|'.0]", defined $path ? $lpath_61 : undef] if defined $rep;
             # .'$Encoding'.headers.''.'|'.1
-            $res = json_model_31($pval, defined $path ? $lpath_59 : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Encoding'.headers.''.'|'.1]", defined $path ? $lpath_59 : undef] if defined $rep and not $res;
+            $res = json_model_31($pval, defined $path ? $lpath_61 : undef, $rep);
+            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Encoding'.headers.''.'|'.1]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
         }
         if ($res)
         {
@@ -5235,7 +5643,7 @@ sub _jm_obj_29($$$)
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Encoding'.headers.''.'|']", defined $path ? $lpath_59 : undef] if defined $rep;
+            push @$rep, ["no model matched [.'\$Encoding'.headers.''.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5258,7 +5666,7 @@ sub json_model_22($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_58 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_60 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "contentType")
         {
             # handle may contentType property
@@ -5266,8 +5674,8 @@ sub json_model_22($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Encoding'.contentType]", defined $path ? $lpath_58 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Encoding'.contentType]", defined $path ? $lpath_58 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Encoding'.contentType]", defined $path ? $lpath_60 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Encoding'.contentType]", defined $path ? $lpath_60 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5276,11 +5684,11 @@ sub json_model_22($$$)
         {
             # handle may headers property
             # .'$Encoding'.headers
-            $res = _jm_obj_29($pval, defined $path ? $lpath_58 : undef, $rep);
+            $res = _jm_obj_31($pval, defined $path ? $lpath_60 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$Encoding'.headers]", defined $path ? $lpath_58 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Encoding'.headers]", defined $path ? $lpath_58 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$Encoding'.headers]", defined $path ? $lpath_60 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Encoding'.headers]", defined $path ? $lpath_60 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5292,8 +5700,8 @@ sub json_model_22($$$)
             $res = jm_is_string($pval) && exists $_jm_cst_6{$pval};
             unless ($res)
             {
-                push @$rep, ["value not in enum [.'\$Encoding'.style.'|']", defined $path ? $lpath_58 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Encoding'.style]", defined $path ? $lpath_58 : undef] if defined $rep;
+                push @$rep, ["value not in enum [.'\$Encoding'.style.'|']", defined $path ? $lpath_60 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Encoding'.style]", defined $path ? $lpath_60 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5305,8 +5713,8 @@ sub json_model_22($$$)
             $res = jm_is_boolean($pval);
             unless ($res)
             {
-                push @$rep, ["not a bool [.'\$Encoding'.explode]", defined $path ? $lpath_58 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Encoding'.explode]", defined $path ? $lpath_58 : undef] if defined $rep;
+                push @$rep, ["not a bool [.'\$Encoding'.explode]", defined $path ? $lpath_60 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Encoding'.explode]", defined $path ? $lpath_60 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5318,8 +5726,8 @@ sub json_model_22($$$)
             $res = jm_is_boolean($pval);
             unless ($res)
             {
-                push @$rep, ["not a bool [.'\$Encoding'.allowReserved]", defined $path ? $lpath_58 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Encoding'.allowReserved]", defined $path ? $lpath_58 : undef] if defined $rep;
+                push @$rep, ["not a bool [.'\$Encoding'.allowReserved]", defined $path ? $lpath_60 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Encoding'.allowReserved]", defined $path ? $lpath_60 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5332,7 +5740,7 @@ sub json_model_22($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Encoding']", defined $path ? $lpath_58 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Encoding']", defined $path ? $lpath_60 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5340,7 +5748,7 @@ sub json_model_22($$$)
 }
 
 # object .'$Responses'.'&'.1.'^'.1
-sub _jm_obj_30($$$)
+sub _jm_obj_32($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5352,10 +5760,10 @@ sub _jm_obj_30($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_60 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_62 = defined $path ? [@{$path}, $prop] : undef;
         unless (jm_starts_with($prop, "x-"))
         {
-            push @$rep, ["unexpected prop [.'\$Responses'.'&'.1.'^'.1]", defined $path ? $lpath_60 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Responses'.'&'.1.'^'.1]", defined $path ? $lpath_62 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5363,7 +5771,7 @@ sub _jm_obj_30($$$)
 }
 
 # object .'$Responses'.'&'.0.default.'|'.*.headers
-sub _jm_obj_32($$$)
+sub _jm_obj_34($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5376,17 +5784,17 @@ sub _jm_obj_32($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_62 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_64 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Responses'.'&'.0.default.'|'.*.headers.''
         # .'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0
-        $res = json_model_29($pval, defined $path ? $lpath_62 : undef, $rep);
+        $res = json_model_29($pval, defined $path ? $lpath_64 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", defined $path ? $lpath_62 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", defined $path ? $lpath_64 : undef] if defined $rep;
             # .'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1
-            $res = json_model_31($pval, defined $path ? $lpath_62 : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", defined $path ? $lpath_62 : undef] if defined $rep and not $res;
+            $res = json_model_31($pval, defined $path ? $lpath_64 : undef, $rep);
+            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", defined $path ? $lpath_64 : undef] if defined $rep and not $res;
         }
         if ($res)
         {
@@ -5394,7 +5802,7 @@ sub _jm_obj_32($$$)
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Responses'.'&'.0.default.'|'.*.headers.''.'|']", defined $path ? $lpath_62 : undef] if defined $rep;
+            push @$rep, ["no model matched [.'\$Responses'.'&'.0.default.'|'.*.headers.''.'|']", defined $path ? $lpath_64 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5402,7 +5810,7 @@ sub _jm_obj_32($$$)
 }
 
 # object .'$Responses'.'&'.0.default.'|'.*.content
-sub _jm_obj_33($$$)
+sub _jm_obj_35($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5415,13 +5823,13 @@ sub _jm_obj_33($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_63 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_65 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Responses'.'&'.0.default.'|'.*.content.''
-        $res = json_model_21($pval, defined $path ? $lpath_63 : undef, $rep);
+        $res = json_model_21($pval, defined $path ? $lpath_65 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Responses'.'&'.0.default.'|'.*.content.'']", defined $path ? $lpath_63 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Responses'.'&'.0.default.'|'.*.content.'']", defined $path ? $lpath_65 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5429,7 +5837,7 @@ sub _jm_obj_33($$$)
 }
 
 # object .'$Responses'.'&'.0.default.'|'.*.links
-sub _jm_obj_34($$$)
+sub _jm_obj_36($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5442,17 +5850,17 @@ sub _jm_obj_34($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_64 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_66 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Responses'.'&'.0.default.'|'.*.links.''
         # .'$Responses'.'&'.0.default.'|'.*.links.''.'|'.0
-        $res = json_model_28($pval, defined $path ? $lpath_64 : undef, $rep);
+        $res = json_model_28($pval, defined $path ? $lpath_66 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Link\" [.'\$Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", defined $path ? $lpath_64 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Link\" [.'\$Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", defined $path ? $lpath_66 : undef] if defined $rep;
             # .'$Responses'.'&'.0.default.'|'.*.links.''.'|'.1
-            $res = json_model_31($pval, defined $path ? $lpath_64 : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", defined $path ? $lpath_64 : undef] if defined $rep and not $res;
+            $res = json_model_31($pval, defined $path ? $lpath_66 : undef, $rep);
+            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", defined $path ? $lpath_66 : undef] if defined $rep and not $res;
         }
         if ($res)
         {
@@ -5460,7 +5868,7 @@ sub _jm_obj_34($$$)
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Responses'.'&'.0.default.'|'.*.links.''.'|']", defined $path ? $lpath_64 : undef] if defined $rep;
+            push @$rep, ["no model matched [.'\$Responses'.'&'.0.default.'|'.*.links.''.'|']", defined $path ? $lpath_66 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5475,7 +5883,7 @@ sub _jm_re_3($$$)
 }
 
 # object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-sub _jm_obj_35($$$)
+sub _jm_obj_37($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5488,17 +5896,17 @@ sub _jm_obj_35($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_65 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_67 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''
         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.0
-        $res = json_model_29($pval, defined $path ? $lpath_65 : undef, $rep);
+        $res = json_model_29($pval, defined $path ? $lpath_67 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers.''.'|'.0]", defined $path ? $lpath_65 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers.''.'|'.0]", defined $path ? $lpath_67 : undef] if defined $rep;
             # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.1
-            $res = json_model_31($pval, defined $path ? $lpath_65 : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers.''.'|'.1]", defined $path ? $lpath_65 : undef] if defined $rep and not $res;
+            $res = json_model_31($pval, defined $path ? $lpath_67 : undef, $rep);
+            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers.''.'|'.1]", defined $path ? $lpath_67 : undef] if defined $rep and not $res;
         }
         if ($res)
         {
@@ -5506,7 +5914,7 @@ sub _jm_obj_35($$$)
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers.''.'|']", defined $path ? $lpath_65 : undef] if defined $rep;
+            push @$rep, ["no model matched [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers.''.'|']", defined $path ? $lpath_67 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5514,7 +5922,7 @@ sub _jm_obj_35($$$)
 }
 
 # object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-sub _jm_obj_36($$$)
+sub _jm_obj_38($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5527,13 +5935,13 @@ sub _jm_obj_36($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_66 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_68 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content.''
-        $res = json_model_21($pval, defined $path ? $lpath_66 : undef, $rep);
+        $res = json_model_21($pval, defined $path ? $lpath_68 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.content.'']", defined $path ? $lpath_66 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.content.'']", defined $path ? $lpath_68 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5541,7 +5949,7 @@ sub _jm_obj_36($$$)
 }
 
 # object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-sub _jm_obj_37($$$)
+sub _jm_obj_39($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5554,17 +5962,17 @@ sub _jm_obj_37($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_67 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_69 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''
         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.0
-        $res = json_model_28($pval, defined $path ? $lpath_67 : undef, $rep);
+        $res = json_model_28($pval, defined $path ? $lpath_69 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Link\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links.''.'|'.0]", defined $path ? $lpath_67 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Link\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links.''.'|'.0]", defined $path ? $lpath_69 : undef] if defined $rep;
             # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.1
-            $res = json_model_31($pval, defined $path ? $lpath_67 : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links.''.'|'.1]", defined $path ? $lpath_67 : undef] if defined $rep and not $res;
+            $res = json_model_31($pval, defined $path ? $lpath_69 : undef, $rep);
+            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links.''.'|'.1]", defined $path ? $lpath_69 : undef] if defined $rep and not $res;
         }
         if ($res)
         {
@@ -5572,7 +5980,7 @@ sub _jm_obj_37($$$)
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links.''.'|']", defined $path ? $lpath_67 : undef] if defined $rep;
+            push @$rep, ["no model matched [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links.''.'|']", defined $path ? $lpath_69 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5580,7 +5988,7 @@ sub _jm_obj_37($$$)
 }
 
 # object .'$Responses'.'&'.0
-sub _jm_obj_31($$$)
+sub _jm_obj_33($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5593,7 +6001,7 @@ sub _jm_obj_31($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_61 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_63 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "default")
         {
             # handle may default property
@@ -5602,55 +6010,55 @@ sub _jm_obj_31($$$)
             {
                 # .'$Responses'.'&'.0.default.'|'
                 $res = 1;
-                my $compats_13 = 3;
-                my $must_1_13 = 0;
+                my $compats_16 = 3;
+                my $must_1_16 = 0;
                 scalar keys %$pval;
-                for my $prop_13 (sort keys %$pval)
+                for my $prop_16 (sort keys %$pval)
                 {
-                    my $pval_13 = $$pval{$prop_13};
-                    if ($prop_13 eq "description")
-                    {
-                        # .'$Responses'.'&'.0.default.'|'.*.description
-                        $res = jm_is_string($pval_13);
-                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.default.'|'.*.description]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                    }
-                    elsif ($prop_13 eq "headers")
-                    {
-                        # .'$Responses'.'&'.0.default.'|'.*.headers
-                        $res = _jm_obj_32($pval_13, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.default.'|'.*.headers]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_13 &= 0x1;
-                    }
-                    elsif ($prop_13 eq "content")
-                    {
-                        # .'$Responses'.'&'.0.default.'|'.*.content
-                        $res = _jm_obj_33($pval_13, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.default.'|'.*.content]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_13 &= 0x1;
-                    }
-                    elsif ($prop_13 eq "links")
-                    {
-                        # .'$Responses'.'&'.0.default.'|'.*.links
-                        $res = _jm_obj_34($pval_13, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.default.'|'.*.links]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_13 &= 0x1;
-                    }
-                    elsif ($prop_13 eq "\$ref")
+                    my $pval_16 = $$pval{$prop_16};
+                    if ($prop_16 eq "\$ref")
                     {
                         # .'$Responses'.'&'.0.default.'|'.*.'$ref'
-                        $res = jm_is_string($pval_13) && jm_is_url_rel($pval_13, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Responses'.'&'.0.default.'|'.*.'\$ref']", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_13 &= 0x2;
-                        $must_1_13++;
+                        $res = jm_is_string($pval_16) && jm_is_url_rel($pval_16, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Responses'.'&'.0.default.'|'.*.'\$ref']", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_16 &= 0x2;
+                        $must_1_16++;
                     }
-                    elsif ($prop_13 eq "summary")
+                    elsif ($prop_16 eq "description")
+                    {
+                        # .'$Responses'.'&'.0.default.'|'.*.description
+                        $res = jm_is_string($pval_16);
+                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.default.'|'.*.description]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                    }
+                    elsif ($prop_16 eq "headers")
+                    {
+                        # .'$Responses'.'&'.0.default.'|'.*.headers
+                        $res = _jm_obj_34($pval_16, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.default.'|'.*.headers]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_16 &= 0x1;
+                    }
+                    elsif ($prop_16 eq "content")
+                    {
+                        # .'$Responses'.'&'.0.default.'|'.*.content
+                        $res = _jm_obj_35($pval_16, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.default.'|'.*.content]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_16 &= 0x1;
+                    }
+                    elsif ($prop_16 eq "links")
+                    {
+                        # .'$Responses'.'&'.0.default.'|'.*.links
+                        $res = _jm_obj_36($pval_16, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.default.'|'.*.links]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_16 &= 0x1;
+                    }
+                    elsif ($prop_16 eq "summary")
                     {
                         # .'$Responses'.'&'.0.default.'|'.*.summary
-                        $res = jm_is_string($pval_13);
-                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.default.'|'.*.summary]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_13 &= 0x2;
+                        $res = jm_is_string($pval_16);
+                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.default.'|'.*.summary]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_16 &= 0x2;
                     }
-                    elsif (jm_starts_with($prop_13, "x-"))
+                    elsif (jm_starts_with($prop_16, "x-"))
                     {
                         # .'$Responses'.'&'.0.default.'|'.*.'/^x-/'
                         $res = 1;
@@ -5659,34 +6067,34 @@ sub _jm_obj_31($$$)
                     {
                         # closed
                         $res = 0;
-                        push @$rep, ["unexpected prop on closed object [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                        push @$rep, ["unexpected prop on closed object [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
                     }
-                    if ($compats_13 == 0x0)
+                    if ($compats_16 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
                     }
                     last unless $res;
                 }
                 if ($res)
                 {
                     # must checks
-                    $res = ($compats_13 & 0x1) || ($compats_13 & 0x2) && $must_1_13 == 1;
-                    push @$rep, ["failed mandatory prop check [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
+                    $res = ($compats_16 & 0x1) || ($compats_16 & 0x2) && $must_1_16 == 1;
+                    push @$rep, ["failed mandatory prop check [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
                 }
                 else
                 {
-                    push @$rep, ["unexpected object [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                    push @$rep, ["unexpected object [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
                 }
             }
             else
             {
                 $res = 0;
-                push @$rep, ["unexpected type [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                push @$rep, ["unexpected type [.'\$Responses'.'&'.0.default.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
             }
             unless ($res)
             {
-                push @$rep, ["invalid optional prop value [.'\$Responses'.'&'.0.default]", defined $path ? $lpath_61 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Responses'.'&'.0.default]", defined $path ? $lpath_63 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5699,55 +6107,55 @@ sub _jm_obj_31($$$)
             {
                 # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
                 $res = 1;
-                my $compats_14 = 3;
-                my $must_1_14 = 0;
+                my $compats_17 = 3;
+                my $must_1_17 = 0;
                 scalar keys %$pval;
-                for my $prop_14 (sort keys %$pval)
+                for my $prop_17 (sort keys %$pval)
                 {
-                    my $pval_14 = $$pval{$prop_14};
-                    if ($prop_14 eq "description")
-                    {
-                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-                        $res = jm_is_string($pval_14);
-                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.description]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                    }
-                    elsif ($prop_14 eq "headers")
-                    {
-                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-                        $res = _jm_obj_35($pval_14, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_14 &= 0x1;
-                    }
-                    elsif ($prop_14 eq "content")
-                    {
-                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-                        $res = _jm_obj_36($pval_14, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.content]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_14 &= 0x1;
-                    }
-                    elsif ($prop_14 eq "links")
-                    {
-                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-                        $res = _jm_obj_37($pval_14, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_14 &= 0x1;
-                    }
-                    elsif ($prop_14 eq "\$ref")
+                    my $pval_17 = $$pval{$prop_17};
+                    if ($prop_17 eq "\$ref")
                     {
                         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
-                        $res = jm_is_string($pval_14) && jm_is_url_rel($pval_14, defined $path ? $lpath_61 : undef, $rep);
-                        push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.'\$ref']", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_14 &= 0x2;
-                        $must_1_14++;
+                        $res = jm_is_string($pval_17) && jm_is_url_rel($pval_17, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.'\$ref']", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_17 &= 0x2;
+                        $must_1_17++;
                     }
-                    elsif ($prop_14 eq "summary")
+                    elsif ($prop_17 eq "description")
+                    {
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
+                        $res = jm_is_string($pval_17);
+                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.description]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                    }
+                    elsif ($prop_17 eq "headers")
+                    {
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
+                        $res = _jm_obj_37($pval_17, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.headers]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_17 &= 0x1;
+                    }
+                    elsif ($prop_17 eq "content")
+                    {
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
+                        $res = _jm_obj_38($pval_17, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.content]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_17 &= 0x1;
+                    }
+                    elsif ($prop_17 eq "links")
+                    {
+                        # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
+                        $res = _jm_obj_39($pval_17, defined $path ? $lpath_63 : undef, $rep);
+                        push @$rep, ["unexpected element [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.links]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_17 &= 0x1;
+                    }
+                    elsif ($prop_17 eq "summary")
                     {
                         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.summary
-                        $res = jm_is_string($pval_14);
-                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.summary]", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
-                        $compats_14 &= 0x2;
+                        $res = jm_is_string($pval_17);
+                        push @$rep, ["unexpected value for model \"\" [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|'.*.summary]", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
+                        $compats_17 &= 0x2;
                     }
-                    elsif (jm_starts_with($prop_14, "x-"))
+                    elsif (jm_starts_with($prop_17, "x-"))
                     {
                         # .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'/^x-/'
                         $res = 1;
@@ -5756,30 +6164,30 @@ sub _jm_obj_31($$$)
                     {
                         # closed
                         $res = 0;
-                        push @$rep, ["unexpected prop on closed object [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                        push @$rep, ["unexpected prop on closed object [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
                     }
-                    if ($compats_14 == 0x0)
+                    if ($compats_17 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no option left  [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
                     }
                     last unless $res;
                 }
                 if ($res)
                 {
                     # must checks
-                    $res = ($compats_14 & 0x1) || ($compats_14 & 0x2) && $must_1_14 == 1;
-                    push @$rep, ["failed mandatory prop check [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_61 : undef] if defined $rep and not $res;
+                    $res = ($compats_17 & 0x1) || ($compats_17 & 0x2) && $must_1_17 == 1;
+                    push @$rep, ["failed mandatory prop check [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_63 : undef] if defined $rep and not $res;
                 }
                 else
                 {
-                    push @$rep, ["unexpected object [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                    push @$rep, ["unexpected object [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
                 }
             }
             else
             {
                 $res = 0;
-                push @$rep, ["unexpected type [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_61 : undef] if defined $rep;
+                push @$rep, ["unexpected type [.'\$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)\$/'.'|']", defined $path ? $lpath_63 : undef] if defined $rep;
             }
             return 0 unless $res;
         }
@@ -5791,7 +6199,7 @@ sub _jm_obj_31($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Responses'.'&'.0]", defined $path ? $lpath_61 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Responses'.'&'.0]", defined $path ? $lpath_63 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5807,13 +6215,13 @@ sub json_model_23($$$)
     if ($res)
     {
         # .'$Responses'.'&'.0
-        $res = _jm_obj_31($val, $path, $rep);
+        $res = _jm_obj_33($val, $path, $rep);
         if ($res)
         {
             # .'$Responses'.'&'.1
             # not-case xor list
             # .'$Responses'.'&'.1.'^'.1
-            my $is_0 = _jm_obj_30($val, $path, $rep);
+            my $is_0 = _jm_obj_32($val, $path, $rep);
             push @$rep, ["unexpected element [.'\$Responses'.'&'.1.'^'.1]", $path] if defined $rep and not $is_0;
             $res = ! $is_0;
             if ($res)
@@ -5842,7 +6250,7 @@ sub json_model_23($$$)
 }
 
 # object .'$Response'.headers
-sub _jm_obj_38($$$)
+sub _jm_obj_40($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5855,17 +6263,17 @@ sub _jm_obj_38($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_69 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_71 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Response'.headers.''
         # .'$Response'.headers.''.'|'.0
-        $res = json_model_29($pval, defined $path ? $lpath_69 : undef, $rep);
+        $res = json_model_29($pval, defined $path ? $lpath_71 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Response'.headers.''.'|'.0]", defined $path ? $lpath_69 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Header\" [.'\$Response'.headers.''.'|'.0]", defined $path ? $lpath_71 : undef] if defined $rep;
             # .'$Response'.headers.''.'|'.1
-            $res = json_model_31($pval, defined $path ? $lpath_69 : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Response'.headers.''.'|'.1]", defined $path ? $lpath_69 : undef] if defined $rep and not $res;
+            $res = json_model_31($pval, defined $path ? $lpath_71 : undef, $rep);
+            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Response'.headers.''.'|'.1]", defined $path ? $lpath_71 : undef] if defined $rep and not $res;
         }
         if ($res)
         {
@@ -5873,7 +6281,7 @@ sub _jm_obj_38($$$)
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Response'.headers.''.'|']", defined $path ? $lpath_69 : undef] if defined $rep;
+            push @$rep, ["no model matched [.'\$Response'.headers.''.'|']", defined $path ? $lpath_71 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5881,7 +6289,7 @@ sub _jm_obj_38($$$)
 }
 
 # object .'$Response'.content
-sub _jm_obj_39($$$)
+sub _jm_obj_41($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5894,13 +6302,13 @@ sub _jm_obj_39($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_70 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_72 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Response'.content.''
-        $res = json_model_21($pval, defined $path ? $lpath_70 : undef, $rep);
+        $res = json_model_21($pval, defined $path ? $lpath_72 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Response'.content.'']", defined $path ? $lpath_70 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Response'.content.'']", defined $path ? $lpath_72 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5908,7 +6316,7 @@ sub _jm_obj_39($$$)
 }
 
 # object .'$Response'.links
-sub _jm_obj_40($$$)
+sub _jm_obj_42($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -5921,17 +6329,17 @@ sub _jm_obj_40($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_71 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_73 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Response'.links.''
         # .'$Response'.links.''.'|'.0
-        $res = json_model_28($pval, defined $path ? $lpath_71 : undef, $rep);
+        $res = json_model_28($pval, defined $path ? $lpath_73 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Link\" [.'\$Response'.links.''.'|'.0]", defined $path ? $lpath_71 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Link\" [.'\$Response'.links.''.'|'.0]", defined $path ? $lpath_73 : undef] if defined $rep;
             # .'$Response'.links.''.'|'.1
-            $res = json_model_31($pval, defined $path ? $lpath_71 : undef, $rep);
-            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Response'.links.''.'|'.1]", defined $path ? $lpath_71 : undef] if defined $rep and not $res;
+            $res = json_model_31($pval, defined $path ? $lpath_73 : undef, $rep);
+            push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Response'.links.''.'|'.1]", defined $path ? $lpath_73 : undef] if defined $rep and not $res;
         }
         if ($res)
         {
@@ -5939,7 +6347,7 @@ sub _jm_obj_40($$$)
         }
         else
         {
-            push @$rep, ["no model matched [.'\$Response'.links.''.'|']", defined $path ? $lpath_71 : undef] if defined $rep;
+            push @$rep, ["no model matched [.'\$Response'.links.''.'|']", defined $path ? $lpath_73 : undef] if defined $rep;
             return 0;
         }
     }
@@ -5961,7 +6369,7 @@ sub json_model_24($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_68 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_70 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "description")
         {
             # handle may description property
@@ -5969,8 +6377,8 @@ sub json_model_24($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Response'.description]", defined $path ? $lpath_68 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Response'.description]", defined $path ? $lpath_68 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Response'.description]", defined $path ? $lpath_70 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Response'.description]", defined $path ? $lpath_70 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5979,11 +6387,11 @@ sub json_model_24($$$)
         {
             # handle may headers property
             # .'$Response'.headers
-            $res = _jm_obj_38($pval, defined $path ? $lpath_68 : undef, $rep);
+            $res = _jm_obj_40($pval, defined $path ? $lpath_70 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$Response'.headers]", defined $path ? $lpath_68 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Response'.headers]", defined $path ? $lpath_68 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$Response'.headers]", defined $path ? $lpath_70 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Response'.headers]", defined $path ? $lpath_70 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -5992,11 +6400,11 @@ sub json_model_24($$$)
         {
             # handle may content property
             # .'$Response'.content
-            $res = _jm_obj_39($pval, defined $path ? $lpath_68 : undef, $rep);
+            $res = _jm_obj_41($pval, defined $path ? $lpath_70 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$Response'.content]", defined $path ? $lpath_68 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Response'.content]", defined $path ? $lpath_68 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$Response'.content]", defined $path ? $lpath_70 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Response'.content]", defined $path ? $lpath_70 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6005,11 +6413,11 @@ sub json_model_24($$$)
         {
             # handle may links property
             # .'$Response'.links
-            $res = _jm_obj_40($pval, defined $path ? $lpath_68 : undef, $rep);
+            $res = _jm_obj_42($pval, defined $path ? $lpath_70 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$Response'.links]", defined $path ? $lpath_68 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Response'.links]", defined $path ? $lpath_68 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$Response'.links]", defined $path ? $lpath_70 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Response'.links]", defined $path ? $lpath_70 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6022,7 +6430,7 @@ sub json_model_24($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Response']", defined $path ? $lpath_68 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Response']", defined $path ? $lpath_70 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6044,19 +6452,19 @@ sub json_model_25($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_72 = defined $path ? [@{$path}, $prop] : undef;
-        if (json_model_27($prop, defined $path ? $lpath_72 : undef, $rep))
+        my $lpath_74 = defined $path ? [@{$path}, $prop] : undef;
+        if (json_model_27($prop, defined $path ? $lpath_74 : undef, $rep))
         {
             # handle 1 key props
             # .'$Callback'.'$Expression'
             # .'$Callback'.'$Expression'.'|'.0
-            $res = json_model_12($pval, defined $path ? $lpath_72 : undef, $rep);
+            $res = json_model_12($pval, defined $path ? $lpath_74 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$PathItem\" [.'\$Callback'.'\$Expression'.'|'.0]", defined $path ? $lpath_72 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$PathItem\" [.'\$Callback'.'\$Expression'.'|'.0]", defined $path ? $lpath_74 : undef] if defined $rep;
                 # .'$Callback'.'$Expression'.'|'.1
-                $res = json_model_31($pval, defined $path ? $lpath_72 : undef, $rep);
-                push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Callback'.'\$Expression'.'|'.1]", defined $path ? $lpath_72 : undef] if defined $rep and not $res;
+                $res = json_model_31($pval, defined $path ? $lpath_74 : undef, $rep);
+                push @$rep, ["unexpected value for model \"\$Reference\" [.'\$Callback'.'\$Expression'.'|'.1]", defined $path ? $lpath_74 : undef] if defined $rep and not $res;
             }
             if ($res)
             {
@@ -6064,7 +6472,7 @@ sub json_model_25($$$)
             }
             else
             {
-                push @$rep, ["no model matched [.'\$Callback'.'\$Expression'.'|']", defined $path ? $lpath_72 : undef] if defined $rep;
+                push @$rep, ["no model matched [.'\$Callback'.'\$Expression'.'|']", defined $path ? $lpath_74 : undef] if defined $rep;
                 return 0;
             }
         }
@@ -6076,7 +6484,7 @@ sub json_model_25($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Callback']", defined $path ? $lpath_72 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Callback']", defined $path ? $lpath_74 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6098,7 +6506,7 @@ sub json_model_26($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_73 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_75 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "summary")
         {
             # handle may summary property
@@ -6106,8 +6514,8 @@ sub json_model_26($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Example'.summary]", defined $path ? $lpath_73 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Example'.summary]", defined $path ? $lpath_73 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Example'.summary]", defined $path ? $lpath_75 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Example'.summary]", defined $path ? $lpath_75 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6119,8 +6527,8 @@ sub json_model_26($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Example'.description]", defined $path ? $lpath_73 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Example'.description]", defined $path ? $lpath_73 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Example'.description]", defined $path ? $lpath_75 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Example'.description]", defined $path ? $lpath_75 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6139,8 +6547,8 @@ sub json_model_26($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Example'.externalValue]", defined $path ? $lpath_73 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Example'.externalValue]", defined $path ? $lpath_73 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Example'.externalValue]", defined $path ? $lpath_75 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Example'.externalValue]", defined $path ? $lpath_75 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6153,7 +6561,7 @@ sub json_model_26($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Example']", defined $path ? $lpath_73 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Example']", defined $path ? $lpath_75 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6180,52 +6588,52 @@ sub json_model_28($$$)
     {
         # .'$Link'.'|'
         $res = 1;
-        my $compats_15 = 3;
-        my $must_0_15 = 0;
-        my $must_1_15 = 0;
+        my $compats_18 = 3;
+        my $must_0_18 = 0;
+        my $must_1_18 = 0;
         scalar keys %$val;
-        for my $prop_15 (sort keys %$val)
+        for my $prop_18 (sort keys %$val)
         {
-            my $pval_15 = $$val{$prop_15};
-            if ($prop_15 eq "operationRef")
+            my $pval_18 = $$val{$prop_18};
+            if ($prop_18 eq "operationRef")
             {
                 # .'$Link'.'|'.*.operationRef
-                $res = jm_is_string($pval_15);
+                $res = jm_is_string($pval_18);
                 push @$rep, ["unexpected value for model \"\" [.'\$Link'.'|'.*.operationRef]", $path] if defined $rep and not $res;
-                $compats_15 &= 0x1;
-                $must_0_15++;
+                $compats_18 &= 0x1;
+                $must_0_18++;
             }
-            elsif ($prop_15 eq "parameters")
+            elsif ($prop_18 eq "operationId")
+            {
+                # .'$Link'.'|'.*.operationId
+                $res = jm_is_string($pval_18);
+                push @$rep, ["unexpected value for model \"\" [.'\$Link'.'|'.*.operationId]", $path] if defined $rep and not $res;
+                $compats_18 &= 0x2;
+                $must_1_18++;
+            }
+            elsif ($prop_18 eq "parameters")
             {
                 # .'$Link'.'|'.*.parameters
-                $res = jm_is_object($pval_15);
+                $res = jm_is_object($pval_18);
             }
-            elsif ($prop_15 eq "requestBody")
+            elsif ($prop_18 eq "requestBody")
             {
                 # .'$Link'.'|'.*.requestBody
                 $res = 1;
             }
-            elsif ($prop_15 eq "description")
+            elsif ($prop_18 eq "description")
             {
                 # .'$Link'.'|'.*.description
-                $res = jm_is_string($pval_15);
+                $res = jm_is_string($pval_18);
                 push @$rep, ["unexpected value for model \"\" [.'\$Link'.'|'.*.description]", $path] if defined $rep and not $res;
             }
-            elsif ($prop_15 eq "server")
+            elsif ($prop_18 eq "server")
             {
                 # .'$Link'.'|'.*.server
-                $res = json_model_8($pval_15, $path, $rep);
+                $res = json_model_8($pval_18, $path, $rep);
                 push @$rep, ["unexpected value for model \"\$Server\" [.'\$Link'.'|'.*.server]", $path] if defined $rep and not $res;
             }
-            elsif ($prop_15 eq "operationId")
-            {
-                # .'$Link'.'|'.*.operationId
-                $res = jm_is_string($pval_15);
-                push @$rep, ["unexpected value for model \"\" [.'\$Link'.'|'.*.operationId]", $path] if defined $rep and not $res;
-                $compats_15 &= 0x2;
-                $must_1_15++;
-            }
-            elsif (jm_starts_with($prop_15, "x-"))
+            elsif (jm_starts_with($prop_18, "x-"))
             {
                 # .'$Link'.'|'.*.'/^x-/'
                 $res = 1;
@@ -6236,17 +6644,17 @@ sub json_model_28($$$)
                 $res = 0;
                 push @$rep, ["unexpected prop on closed object [.'\$Link'.'|']", $path] if defined $rep;
             }
-            if ($compats_15 == 0x0)
+            if ($compats_18 == 0x0)
             {
                 $res = 0;
-                push @$rep, ["no option left  [.'\$Link'.'|']", $path] if defined $rep;
+                push @$rep, ["no compatible object left [.'\$Link'.'|']", $path] if defined $rep;
             }
             last unless $res;
         }
         if ($res)
         {
             # must checks
-            $res = ($compats_15 & 0x1) && $must_0_15 == 1 || ($compats_15 & 0x2) && $must_1_15 == 1;
+            $res = ($compats_18 & 0x1) && $must_0_18 == 1 || ($compats_18 & 0x2) && $must_1_18 == 1;
             push @$rep, ["failed mandatory prop check [.'\$Link'.'|']", $path] if defined $rep and not $res;
         }
         else
@@ -6263,7 +6671,7 @@ sub json_model_28($$$)
 }
 
 # object .'$Header'.'|'.*.examples
-sub _jm_obj_41($$$)
+sub _jm_obj_43($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -6276,53 +6684,53 @@ sub _jm_obj_41($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_74 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_76 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Header'.'|'.*.examples.''
         if (jm_is_object($pval))
         {
             # .'$Header'.'|'.*.examples.''.'|'
             $res = 1;
-            my $compats_17 = 3;
-            my $must_1_17 = 0;
+            my $compats_20 = 3;
+            my $must_1_20 = 0;
             scalar keys %$pval;
-            for my $prop_17 (sort keys %$pval)
+            for my $prop_20 (sort keys %$pval)
             {
-                my $pval_17 = $$pval{$prop_17};
-                if ($prop_17 eq "summary")
+                my $pval_20 = $$pval{$prop_20};
+                if ($prop_20 eq "\$ref")
+                {
+                    # .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
+                    $res = jm_is_string($pval_20) && jm_is_url_rel($pval_20, defined $path ? $lpath_76 : undef, $rep);
+                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Header'.'|'.*.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_76 : undef] if defined $rep and not $res;
+                    $compats_20 &= 0x2;
+                    $must_1_20++;
+                }
+                elsif ($prop_20 eq "summary")
                 {
                     # .'$Header'.'|'.*.examples.''.'|'.*.summary
-                    $res = jm_is_string($pval_17);
-                    push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.examples.''.'|'.*.summary]", defined $path ? $lpath_74 : undef] if defined $rep and not $res;
+                    $res = jm_is_string($pval_20);
+                    push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.examples.''.'|'.*.summary]", defined $path ? $lpath_76 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_17 eq "description")
+                elsif ($prop_20 eq "description")
                 {
                     # .'$Header'.'|'.*.examples.''.'|'.*.description
-                    $res = jm_is_string($pval_17);
-                    push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.examples.''.'|'.*.description]", defined $path ? $lpath_74 : undef] if defined $rep and not $res;
+                    $res = jm_is_string($pval_20);
+                    push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.examples.''.'|'.*.description]", defined $path ? $lpath_76 : undef] if defined $rep and not $res;
                 }
-                elsif ($prop_17 eq "value")
+                elsif ($prop_20 eq "value")
                 {
                     # .'$Header'.'|'.*.examples.''.'|'.*.value
                     $res = 1;
-                    $compats_17 &= 0x1;
+                    $compats_20 &= 0x1;
                 }
-                elsif ($prop_17 eq "externalValue")
+                elsif ($prop_20 eq "externalValue")
                 {
                     # .'$Header'.'|'.*.examples.''.'|'.*.externalValue
-                    $res = jm_is_string($pval_17);
-                    push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.examples.''.'|'.*.externalValue]", defined $path ? $lpath_74 : undef] if defined $rep and not $res;
-                    $compats_17 &= 0x1;
+                    $res = jm_is_string($pval_20);
+                    push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.examples.''.'|'.*.externalValue]", defined $path ? $lpath_76 : undef] if defined $rep and not $res;
+                    $compats_20 &= 0x1;
                 }
-                elsif ($prop_17 eq "\$ref")
-                {
-                    # .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
-                    $res = jm_is_string($pval_17) && jm_is_url_rel($pval_17, defined $path ? $lpath_74 : undef, $rep);
-                    push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Header'.'|'.*.examples.''.'|'.*.'\$ref']", defined $path ? $lpath_74 : undef] if defined $rep and not $res;
-                    $compats_17 &= 0x2;
-                    $must_1_17++;
-                }
-                elsif (jm_starts_with($prop_17, "x-"))
+                elsif (jm_starts_with($prop_20, "x-"))
                 {
                     # .'$Header'.'|'.*.examples.''.'|'.*.'/^x-/'
                     $res = 1;
@@ -6331,30 +6739,30 @@ sub _jm_obj_41($$$)
                 {
                     # closed
                     $res = 0;
-                    push @$rep, ["unexpected prop on closed object [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_74 : undef] if defined $rep;
+                    push @$rep, ["unexpected prop on closed object [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_76 : undef] if defined $rep;
                 }
-                if ($compats_17 == 0x0)
+                if ($compats_20 == 0x0)
                 {
                     $res = 0;
-                    push @$rep, ["no option left  [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_74 : undef] if defined $rep;
+                    push @$rep, ["no compatible object left [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_76 : undef] if defined $rep;
                 }
                 last unless $res;
             }
             if ($res)
             {
                 # must checks
-                $res = ($compats_17 & 0x1) || ($compats_17 & 0x2) && $must_1_17 == 1;
-                push @$rep, ["failed mandatory prop check [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_74 : undef] if defined $rep and not $res;
+                $res = ($compats_20 & 0x1) || ($compats_20 & 0x2) && $must_1_20 == 1;
+                push @$rep, ["failed mandatory prop check [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_76 : undef] if defined $rep and not $res;
             }
             else
             {
-                push @$rep, ["unexpected object [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_74 : undef] if defined $rep;
+                push @$rep, ["unexpected object [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_76 : undef] if defined $rep;
             }
         }
         else
         {
             $res = 0;
-            push @$rep, ["unexpected type [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_74 : undef] if defined $rep;
+            push @$rep, ["unexpected type [.'\$Header'.'|'.*.examples.''.'|']", defined $path ? $lpath_76 : undef] if defined $rep;
         }
         return 0 unless $res;
     }
@@ -6362,7 +6770,7 @@ sub _jm_obj_41($$$)
 }
 
 # object .'$Header'.'|'.*.content.'@'
-sub _jm_obj_42($$$)
+sub _jm_obj_44($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -6375,13 +6783,13 @@ sub _jm_obj_42($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_75 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_77 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Header'.'|'.*.content.'@'.''
-        $res = json_model_21($pval, defined $path ? $lpath_75 : undef, $rep);
+        $res = json_model_21($pval, defined $path ? $lpath_77 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Header'.'|'.*.content.'\@'.'']", defined $path ? $lpath_75 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$MediaType\" [.'\$Header'.'|'.*.content.'\@'.'']", defined $path ? $lpath_77 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6399,91 +6807,91 @@ sub json_model_29($$$)
     {
         # .'$Header'.'|'
         $res = 1;
-        my $compats_16 = 3;
-        my $must_0_16 = 0;
-        my $must_1_16 = 0;
+        my $compats_19 = 3;
+        my $must_0_19 = 0;
+        my $must_1_19 = 0;
         scalar keys %$val;
-        for my $prop_16 (sort keys %$val)
+        for my $prop_19 (sort keys %$val)
         {
-            my $pval_16 = $$val{$prop_16};
-            if ($prop_16 eq "schema")
+            my $pval_19 = $$val{$prop_19};
+            if ($prop_19 eq "schema")
             {
                 # .'$Header'.'|'.*.schema
-                $res = json_model_33($pval_16, $path, $rep);
+                $res = json_model_33($pval_19, $path, $rep);
                 push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Header'.'|'.*.schema]", $path] if defined $rep and not $res;
-                $compats_16 &= 0x1;
-                $must_0_16++;
+                $compats_19 &= 0x1;
+                $must_0_19++;
             }
-            elsif ($prop_16 eq "description")
-            {
-                # .'$Header'.'|'.*.description
-                $res = jm_is_string($pval_16);
-                push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.description]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_16 eq "required")
-            {
-                # .'$Header'.'|'.*.required
-                $res = jm_is_boolean($pval_16);
-                push @$rep, ["not a bool [.'\$Header'.'|'.*.required]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_16 eq "deprecated")
-            {
-                # .'$Header'.'|'.*.deprecated
-                $res = jm_is_boolean($pval_16);
-                push @$rep, ["not a bool [.'\$Header'.'|'.*.deprecated]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_16 eq "style")
-            {
-                # .'$Header'.'|'.*.style
-                $res = jm_is_string($pval_16) && $pval_16 eq "simple";
-                push @$rep, ["unexpected value for model \"_simple\" [.'\$Header'.'|'.*.style]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_16 eq "explode")
-            {
-                # .'$Header'.'|'.*.explode
-                $res = jm_is_boolean($pval_16);
-                push @$rep, ["not a bool [.'\$Header'.'|'.*.explode]", $path] if defined $rep and not $res;
-                $compats_16 &= 0x1;
-            }
-            elsif ($prop_16 eq "allowReserved")
-            {
-                # .'$Header'.'|'.*.allowReserved
-                $res = jm_is_boolean($pval_16);
-                push @$rep, ["not a bool [.'\$Header'.'|'.*.allowReserved]", $path] if defined $rep and not $res;
-                $compats_16 &= 0x1;
-            }
-            elsif ($prop_16 eq "example")
-            {
-                # .'$Header'.'|'.*.example
-                $res = 1;
-                $compats_16 &= 0x1;
-            }
-            elsif ($prop_16 eq "examples")
-            {
-                # .'$Header'.'|'.*.examples
-                $res = _jm_obj_41($pval_16, $path, $rep);
-                push @$rep, ["unexpected element [.'\$Header'.'|'.*.examples]", $path] if defined $rep and not $res;
-                $compats_16 &= 0x1;
-            }
-            elsif ($prop_16 eq "content")
+            elsif ($prop_19 eq "content")
             {
                 # .'$Header'.'|'.*.content
                 # .'$Header'.'|'.*.content.'@'
-                $res = _jm_obj_42($pval_16, $path, $rep);
+                $res = _jm_obj_44($pval_19, $path, $rep);
                 if ($res)
                 {
-                    my $ival_5 = jm_obj_size($pval_16);
-                    $res = $ival_5 == 1;
+                    my $ival_6 = jm_obj_size($pval_19);
+                    $res = $ival_6 == 1;
                     push @$rep, ["constraints failed [.'\$Header'.'|'.*.content]", $path] if defined $rep and not $res;
                 }
                 else
                 {
                     push @$rep, ["unexpected element [.'\$Header'.'|'.*.content.'\@']", $path] if defined $rep;
                 }
-                $compats_16 &= 0x2;
-                $must_1_16++;
+                $compats_19 &= 0x2;
+                $must_1_19++;
             }
-            elsif (jm_starts_with($prop_16, "x-"))
+            elsif ($prop_19 eq "description")
+            {
+                # .'$Header'.'|'.*.description
+                $res = jm_is_string($pval_19);
+                push @$rep, ["unexpected value for model \"\" [.'\$Header'.'|'.*.description]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_19 eq "required")
+            {
+                # .'$Header'.'|'.*.required
+                $res = jm_is_boolean($pval_19);
+                push @$rep, ["not a bool [.'\$Header'.'|'.*.required]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_19 eq "deprecated")
+            {
+                # .'$Header'.'|'.*.deprecated
+                $res = jm_is_boolean($pval_19);
+                push @$rep, ["not a bool [.'\$Header'.'|'.*.deprecated]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_19 eq "style")
+            {
+                # .'$Header'.'|'.*.style
+                $res = jm_is_string($pval_19) && $pval_19 eq "simple";
+                push @$rep, ["unexpected value for model \"_simple\" [.'\$Header'.'|'.*.style]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_19 eq "explode")
+            {
+                # .'$Header'.'|'.*.explode
+                $res = jm_is_boolean($pval_19);
+                push @$rep, ["not a bool [.'\$Header'.'|'.*.explode]", $path] if defined $rep and not $res;
+                $compats_19 &= 0x1;
+            }
+            elsif ($prop_19 eq "allowReserved")
+            {
+                # .'$Header'.'|'.*.allowReserved
+                $res = jm_is_boolean($pval_19);
+                push @$rep, ["not a bool [.'\$Header'.'|'.*.allowReserved]", $path] if defined $rep and not $res;
+                $compats_19 &= 0x1;
+            }
+            elsif ($prop_19 eq "example")
+            {
+                # .'$Header'.'|'.*.example
+                $res = 1;
+                $compats_19 &= 0x1;
+            }
+            elsif ($prop_19 eq "examples")
+            {
+                # .'$Header'.'|'.*.examples
+                $res = _jm_obj_43($pval_19, $path, $rep);
+                push @$rep, ["unexpected element [.'\$Header'.'|'.*.examples]", $path] if defined $rep and not $res;
+                $compats_19 &= 0x1;
+            }
+            elsif (jm_starts_with($prop_19, "x-"))
             {
                 # .'$Header'.'|'.*.'/^x-/'
                 $res = 1;
@@ -6494,17 +6902,17 @@ sub json_model_29($$$)
                 $res = 0;
                 push @$rep, ["unexpected prop on closed object [.'\$Header'.'|']", $path] if defined $rep;
             }
-            if ($compats_16 == 0x0)
+            if ($compats_19 == 0x0)
             {
                 $res = 0;
-                push @$rep, ["no option left  [.'\$Header'.'|']", $path] if defined $rep;
+                push @$rep, ["no compatible object left [.'\$Header'.'|']", $path] if defined $rep;
             }
             last unless $res;
         }
         if ($res)
         {
             # must checks
-            $res = ($compats_16 & 0x1) && $must_0_16 == 1 || ($compats_16 & 0x2) && $must_1_16 == 1;
+            $res = ($compats_19 & 0x1) && $must_0_19 == 1 || ($compats_19 & 0x2) && $must_1_19 == 1;
             push @$rep, ["failed mandatory prop check [.'\$Header'.'|']", $path] if defined $rep and not $res;
         }
         else
@@ -6536,7 +6944,7 @@ sub json_model_30($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_76 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_78 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "name")
         {
             # handle must name property
@@ -6545,8 +6953,8 @@ sub json_model_30($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Tag'.name]", defined $path ? $lpath_76 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Tag'.name]", defined $path ? $lpath_76 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Tag'.name]", defined $path ? $lpath_78 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Tag'.name]", defined $path ? $lpath_78 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6558,8 +6966,8 @@ sub json_model_30($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Tag'.description]", defined $path ? $lpath_76 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Tag'.description]", defined $path ? $lpath_76 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Tag'.description]", defined $path ? $lpath_78 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Tag'.description]", defined $path ? $lpath_78 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6568,11 +6976,11 @@ sub json_model_30($$$)
         {
             # handle may externalDocs property
             # .'$Tag'.externalDocs
-            $res = json_model_14($pval, defined $path ? $lpath_76 : undef, $rep);
+            $res = json_model_14($pval, defined $path ? $lpath_78 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$ExternalDocumentation\" [.'\$Tag'.externalDocs]", defined $path ? $lpath_76 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Tag'.externalDocs]", defined $path ? $lpath_76 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$ExternalDocumentation\" [.'\$Tag'.externalDocs]", defined $path ? $lpath_78 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Tag'.externalDocs]", defined $path ? $lpath_78 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6585,7 +6993,7 @@ sub json_model_30($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Tag']", defined $path ? $lpath_76 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Tag']", defined $path ? $lpath_78 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6616,17 +7024,17 @@ sub json_model_31($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_77 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_79 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "\$ref")
         {
             # handle must $ref property
             $must_count++;
             # .'$Reference'.'$ref'
-            $res = jm_is_string($pval) && jm_is_url_rel($pval, defined $path ? $lpath_77 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_url_rel($pval, defined $path ? $lpath_79 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Reference'.'\$ref']", defined $path ? $lpath_77 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Reference'.'\$ref']", defined $path ? $lpath_77 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL_REL\" [.'\$Reference'.'\$ref']", defined $path ? $lpath_79 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Reference'.'\$ref']", defined $path ? $lpath_79 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6638,8 +7046,8 @@ sub json_model_31($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Reference'.summary]", defined $path ? $lpath_77 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Reference'.summary]", defined $path ? $lpath_77 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Reference'.summary]", defined $path ? $lpath_79 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Reference'.summary]", defined $path ? $lpath_79 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -6651,13 +7059,13 @@ sub json_model_31($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Reference'.description]", defined $path ? $lpath_77 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Reference'.description]", defined $path ? $lpath_77 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Reference'.description]", defined $path ? $lpath_79 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Reference'.description]", defined $path ? $lpath_79 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Reference']", defined $path ? $lpath_77 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$Reference']", defined $path ? $lpath_79 : undef] if defined $rep;
         return 0;
     }
     if ($must_count != 1)
@@ -6708,13 +7116,13 @@ sub _jm_f_62($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_79 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_81 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Schema'.'$defs'.''
-        $res = json_model_63($pval, defined $path ? $lpath_79 : undef, $rep);
+        $res = json_model_63($pval, defined $path ? $lpath_81 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.'\$defs'.'']", defined $path ? $lpath_79 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.'\$defs'.'']", defined $path ? $lpath_81 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6746,21 +7154,21 @@ sub _jm_f_64($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_80 = defined $path ? [@{$path}, $prop] : undef;
-        if (jm_is_valid_url($prop, defined $path ? $lpath_80 : undef, $rep))
+        my $lpath_82 = defined $path ? [@{$path}, $prop] : undef;
+        if (jm_is_valid_url($prop, defined $path ? $lpath_82 : undef, $rep))
         {
             # handle 1 key props
             # .'$Schema'.'$vocabulary'.'$URI'
             $res = jm_is_boolean($pval);
             unless ($res)
             {
-                push @$rep, ["not a bool [.'\$Schema'.'\$vocabulary'.'\$URI']", defined $path ? $lpath_80 : undef] if defined $rep;
+                push @$rep, ["not a bool [.'\$Schema'.'\$vocabulary'.'\$URI']", defined $path ? $lpath_82 : undef] if defined $rep;
                 return 0;
             }
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Schema'.'\$vocabulary']", defined $path ? $lpath_80 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Schema'.'\$vocabulary']", defined $path ? $lpath_82 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6818,13 +7226,13 @@ sub _jm_f_69($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_81 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_83 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Schema'.dependentRequired.''
-        $res = json_model_57($pval, defined $path ? $lpath_81 : undef, $rep);
+        $res = json_model_57($pval, defined $path ? $lpath_83 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$schema#stringArray\" [.'\$Schema'.dependentRequired.'']", defined $path ? $lpath_81 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$schema#stringArray\" [.'\$Schema'.dependentRequired.'']", defined $path ? $lpath_83 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6846,13 +7254,13 @@ sub _jm_f_70($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_82 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_84 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Schema'.dependentSchemas.''
-        $res = json_model_63($pval, defined $path ? $lpath_82 : undef, $rep);
+        $res = json_model_63($pval, defined $path ? $lpath_84 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.dependentSchemas.'']", defined $path ? $lpath_82 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.dependentSchemas.'']", defined $path ? $lpath_84 : undef] if defined $rep;
             return 0;
         }
     }
@@ -6992,21 +7400,21 @@ sub _jm_f_83($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_83 = defined $path ? [@{$path}, $prop] : undef;
-        if (jm_is_valid_regex($prop, defined $path ? $lpath_83 : undef, $rep))
+        my $lpath_85 = defined $path ? [@{$path}, $prop] : undef;
+        if (jm_is_valid_regex($prop, defined $path ? $lpath_85 : undef, $rep))
         {
             # handle 1 key props
             # .'$Schema'.patternProperties.'$REGEX'
-            $res = json_model_63($pval, defined $path ? $lpath_83 : undef, $rep);
+            $res = json_model_63($pval, defined $path ? $lpath_85 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.patternProperties.'\$REGEX']", defined $path ? $lpath_83 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.patternProperties.'\$REGEX']", defined $path ? $lpath_85 : undef] if defined $rep;
                 return 0;
             }
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Schema'.patternProperties]", defined $path ? $lpath_83 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Schema'.patternProperties]", defined $path ? $lpath_85 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7028,13 +7436,13 @@ sub _jm_f_84($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_84 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_86 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Schema'.properties.''
-        $res = json_model_63($pval, defined $path ? $lpath_84 : undef, $rep);
+        $res = json_model_63($pval, defined $path ? $lpath_86 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.properties.'']", defined $path ? $lpath_84 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$schema#Schema\" [.'\$Schema'.properties.'']", defined $path ? $lpath_86 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7122,25 +7530,25 @@ sub json_model_33($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_78 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_80 = defined $path ? [@{$path}, $prop] : undef;
         if (($pfun = $json_model_33_map{$prop}))
         {
             # handle 61 may props
-            if (defined($pfun) && ! &$pfun($pval, defined $path ? $lpath_78 : undef, $rep))
+            if (defined($pfun) && ! &$pfun($pval, defined $path ? $lpath_80 : undef, $rep))
             {
-                push @$rep, ["invalid optional prop value [.'\$Schema']", defined $path ? $lpath_78 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Schema']", defined $path ? $lpath_80 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Schema']", defined $path ? $lpath_78 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$Schema']", defined $path ? $lpath_80 : undef] if defined $rep;
         return 0;
     }
     return 1;
 }
 
 # object .'$Discriminator'.mapping
-sub _jm_obj_43($$$)
+sub _jm_obj_45($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -7153,13 +7561,13 @@ sub _jm_obj_43($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_86 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_88 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$Discriminator'.mapping.''
         $res = jm_is_string($pval);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\" [.'\$Discriminator'.mapping.'']", defined $path ? $lpath_86 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\" [.'\$Discriminator'.mapping.'']", defined $path ? $lpath_88 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7182,7 +7590,7 @@ sub json_model_34($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_85 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_87 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "propertyName")
         {
             # handle must propertyName property
@@ -7191,8 +7599,8 @@ sub json_model_34($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Discriminator'.propertyName]", defined $path ? $lpath_85 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Discriminator'.propertyName]", defined $path ? $lpath_85 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Discriminator'.propertyName]", defined $path ? $lpath_87 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Discriminator'.propertyName]", defined $path ? $lpath_87 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7201,11 +7609,11 @@ sub json_model_34($$$)
         {
             # handle may mapping property
             # .'$Discriminator'.mapping
-            $res = _jm_obj_43($pval, defined $path ? $lpath_85 : undef, $rep);
+            $res = _jm_obj_45($pval, defined $path ? $lpath_87 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$Discriminator'.mapping]", defined $path ? $lpath_85 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Discriminator'.mapping]", defined $path ? $lpath_85 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$Discriminator'.mapping]", defined $path ? $lpath_87 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Discriminator'.mapping]", defined $path ? $lpath_87 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7218,7 +7626,7 @@ sub json_model_34($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$Discriminator']", defined $path ? $lpath_85 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$Discriminator']", defined $path ? $lpath_87 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7248,7 +7656,7 @@ sub json_model_35($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_87 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_89 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "name")
         {
             # handle may name property
@@ -7256,8 +7664,8 @@ sub json_model_35($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$xml'.name]", defined $path ? $lpath_87 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$xml'.name]", defined $path ? $lpath_87 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$xml'.name]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$xml'.name]", defined $path ? $lpath_89 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7269,8 +7677,8 @@ sub json_model_35($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$xml'.namespace]", defined $path ? $lpath_87 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$xml'.namespace]", defined $path ? $lpath_87 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$xml'.namespace]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$xml'.namespace]", defined $path ? $lpath_89 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7282,8 +7690,8 @@ sub json_model_35($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$xml'.prefix]", defined $path ? $lpath_87 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$xml'.prefix]", defined $path ? $lpath_87 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$xml'.prefix]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$xml'.prefix]", defined $path ? $lpath_89 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7295,8 +7703,8 @@ sub json_model_35($$$)
             $res = jm_is_boolean($pval);
             unless ($res)
             {
-                push @$rep, ["not a bool [.'\$xml'.attribute]", defined $path ? $lpath_87 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$xml'.attribute]", defined $path ? $lpath_87 : undef] if defined $rep;
+                push @$rep, ["not a bool [.'\$xml'.attribute]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$xml'.attribute]", defined $path ? $lpath_89 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7308,8 +7716,8 @@ sub json_model_35($$$)
             $res = jm_is_boolean($pval);
             unless ($res)
             {
-                push @$rep, ["not a bool [.'\$xml'.wrapped]", defined $path ? $lpath_87 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$xml'.wrapped]", defined $path ? $lpath_87 : undef] if defined $rep;
+                push @$rep, ["not a bool [.'\$xml'.wrapped]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$xml'.wrapped]", defined $path ? $lpath_89 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7322,7 +7730,7 @@ sub json_model_35($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$xml']", defined $path ? $lpath_87 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$xml']", defined $path ? $lpath_89 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7506,7 +7914,7 @@ sub json_model_39($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_88 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_90 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -7515,8 +7923,8 @@ sub json_model_39($$$)
             $res = jm_is_string($pval) && $pval eq "http";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"_http\" [.'\$SS-http-bearer'.type]", defined $path ? $lpath_88 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SS-http-bearer'.type]", defined $path ? $lpath_88 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"_http\" [.'\$SS-http-bearer'.type]", defined $path ? $lpath_90 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SS-http-bearer'.type]", defined $path ? $lpath_90 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7527,11 +7935,11 @@ sub json_model_39($$$)
             $must_count++;
             # .'$SS-http-bearer'.scheme
             # "/bearer/i"
-            $res = jm_is_string($pval) && _jm_re_4($pval, defined $path ? $lpath_88 : undef, $rep);
+            $res = jm_is_string($pval) && _jm_re_4($pval, defined $path ? $lpath_90 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"/bearer/i\" [.'\$SS-http-bearer'.scheme]", defined $path ? $lpath_88 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SS-http-bearer'.scheme]", defined $path ? $lpath_88 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"/bearer/i\" [.'\$SS-http-bearer'.scheme]", defined $path ? $lpath_90 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SS-http-bearer'.scheme]", defined $path ? $lpath_90 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7543,13 +7951,13 @@ sub json_model_39($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SS-http-bearer'.bearerFormat]", defined $path ? $lpath_88 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SS-http-bearer'.bearerFormat]", defined $path ? $lpath_88 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SS-http-bearer'.bearerFormat]", defined $path ? $lpath_90 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SS-http-bearer'.bearerFormat]", defined $path ? $lpath_90 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$SS-http-bearer']", defined $path ? $lpath_88 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$SS-http-bearer']", defined $path ? $lpath_90 : undef] if defined $rep;
         return 0;
     }
     if ($must_count != 2)
@@ -7668,7 +8076,7 @@ sub json_model_41($$$)
 
 
 # object .'$SecurityScheme'.'|'.0
-sub _jm_obj_44($$$)
+sub _jm_obj_46($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -7682,7 +8090,7 @@ sub _jm_obj_44($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_89 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_91 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -7691,8 +8099,8 @@ sub _jm_obj_44($$$)
             $res = jm_is_string($pval) && $pval eq "apiKey";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"_apiKey\" [.'\$SecurityScheme'.'|'.0.type]", defined $path ? $lpath_89 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.0.type]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"_apiKey\" [.'\$SecurityScheme'.'|'.0.type]", defined $path ? $lpath_91 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.0.type]", defined $path ? $lpath_91 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7705,8 +8113,8 @@ sub _jm_obj_44($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.0.name]", defined $path ? $lpath_89 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.0.name]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.0.name]", defined $path ? $lpath_91 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.0.name]", defined $path ? $lpath_91 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7719,8 +8127,8 @@ sub _jm_obj_44($$$)
             $res = jm_is_string($pval) && exists $_jm_cst_8{$pval};
             unless ($res)
             {
-                push @$rep, ["value not in enum [.'\$SecurityScheme'.'|'.0.in.'|']", defined $path ? $lpath_89 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.0.in]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["value not in enum [.'\$SecurityScheme'.'|'.0.in.'|']", defined $path ? $lpath_91 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.0.in]", defined $path ? $lpath_91 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7732,8 +8140,8 @@ sub _jm_obj_44($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.0.description]", defined $path ? $lpath_89 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.0.description]", defined $path ? $lpath_89 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.0.description]", defined $path ? $lpath_91 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.0.description]", defined $path ? $lpath_91 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7746,7 +8154,7 @@ sub _jm_obj_44($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.0]", defined $path ? $lpath_89 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.0]", defined $path ? $lpath_91 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7764,7 +8172,7 @@ sub _jm_obj_44($$$)
 }
 
 # object .'$SecurityScheme'.'|'.1
-sub _jm_obj_45($$$)
+sub _jm_obj_47($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -7778,7 +8186,7 @@ sub _jm_obj_45($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_90 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_92 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -7787,8 +8195,8 @@ sub _jm_obj_45($$$)
             $res = jm_is_string($pval) && $pval eq "http";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"_http\" [.'\$SecurityScheme'.'|'.1.type]", defined $path ? $lpath_90 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.1.type]", defined $path ? $lpath_90 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"_http\" [.'\$SecurityScheme'.'|'.1.type]", defined $path ? $lpath_92 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.1.type]", defined $path ? $lpath_92 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7799,11 +8207,11 @@ sub _jm_obj_45($$$)
             $must_count++;
             # .'$SecurityScheme'.'|'.1.scheme
             # "/bearer/i"
-            $res = jm_is_string($pval) && _jm_re_4($pval, defined $path ? $lpath_90 : undef, $rep);
+            $res = jm_is_string($pval) && _jm_re_4($pval, defined $path ? $lpath_92 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"/bearer/i\" [.'\$SecurityScheme'.'|'.1.scheme]", defined $path ? $lpath_90 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.1.scheme]", defined $path ? $lpath_90 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"/bearer/i\" [.'\$SecurityScheme'.'|'.1.scheme]", defined $path ? $lpath_92 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.1.scheme]", defined $path ? $lpath_92 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7815,8 +8223,8 @@ sub _jm_obj_45($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.1.bearerFormat]", defined $path ? $lpath_90 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.1.bearerFormat]", defined $path ? $lpath_90 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.1.bearerFormat]", defined $path ? $lpath_92 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.1.bearerFormat]", defined $path ? $lpath_92 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7828,8 +8236,8 @@ sub _jm_obj_45($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.1.description]", defined $path ? $lpath_90 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.1.description]", defined $path ? $lpath_90 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.1.description]", defined $path ? $lpath_92 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.1.description]", defined $path ? $lpath_92 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7842,7 +8250,7 @@ sub _jm_obj_45($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.1]", defined $path ? $lpath_90 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.1]", defined $path ? $lpath_92 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7859,7 +8267,7 @@ sub _jm_obj_45($$$)
 }
 
 # object .'$SecurityScheme'.'|'.2
-sub _jm_obj_46($$$)
+sub _jm_obj_48($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -7873,7 +8281,7 @@ sub _jm_obj_46($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_91 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_93 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -7882,8 +8290,8 @@ sub _jm_obj_46($$$)
             $res = jm_is_string($pval) && $pval eq "http";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"_http\" [.'\$SecurityScheme'.'|'.2.type]", defined $path ? $lpath_91 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.2.type]", defined $path ? $lpath_91 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"_http\" [.'\$SecurityScheme'.'|'.2.type]", defined $path ? $lpath_93 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.2.type]", defined $path ? $lpath_93 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7896,8 +8304,8 @@ sub _jm_obj_46($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.2.scheme]", defined $path ? $lpath_91 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.2.scheme]", defined $path ? $lpath_91 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.2.scheme]", defined $path ? $lpath_93 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.2.scheme]", defined $path ? $lpath_93 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7909,8 +8317,8 @@ sub _jm_obj_46($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.2.description]", defined $path ? $lpath_91 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.2.description]", defined $path ? $lpath_91 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.2.description]", defined $path ? $lpath_93 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.2.description]", defined $path ? $lpath_93 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7923,7 +8331,7 @@ sub _jm_obj_46($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.2]", defined $path ? $lpath_91 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.2]", defined $path ? $lpath_93 : undef] if defined $rep;
             return 0;
         }
     }
@@ -7940,7 +8348,7 @@ sub _jm_obj_46($$$)
 }
 
 # object .'$SecurityScheme'.'|'.3
-sub _jm_obj_47($$$)
+sub _jm_obj_49($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -7954,7 +8362,7 @@ sub _jm_obj_47($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_92 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_94 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -7963,8 +8371,8 @@ sub _jm_obj_47($$$)
             $res = jm_is_string($pval) && $pval eq "mutualTLS";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"_mutualTLS\" [.'\$SecurityScheme'.'|'.3.type]", defined $path ? $lpath_92 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.3.type]", defined $path ? $lpath_92 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"_mutualTLS\" [.'\$SecurityScheme'.'|'.3.type]", defined $path ? $lpath_94 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.3.type]", defined $path ? $lpath_94 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7976,8 +8384,8 @@ sub _jm_obj_47($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.3.description]", defined $path ? $lpath_92 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.3.description]", defined $path ? $lpath_92 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.3.description]", defined $path ? $lpath_94 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.3.description]", defined $path ? $lpath_94 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -7990,7 +8398,7 @@ sub _jm_obj_47($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.3]", defined $path ? $lpath_92 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.3]", defined $path ? $lpath_94 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8006,7 +8414,7 @@ sub _jm_obj_47($$$)
 }
 
 # object .'$SecurityScheme'.'|'.4
-sub _jm_obj_48($$$)
+sub _jm_obj_50($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8020,7 +8428,7 @@ sub _jm_obj_48($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_93 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_95 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -8029,8 +8437,8 @@ sub _jm_obj_48($$$)
             $res = jm_is_string($pval) && $pval eq "oauth2";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"_oauth2\" [.'\$SecurityScheme'.'|'.4.type]", defined $path ? $lpath_93 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.4.type]", defined $path ? $lpath_93 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"_oauth2\" [.'\$SecurityScheme'.'|'.4.type]", defined $path ? $lpath_95 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.4.type]", defined $path ? $lpath_95 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8040,11 +8448,11 @@ sub _jm_obj_48($$$)
             # handle must flows property
             $must_count++;
             # .'$SecurityScheme'.'|'.4.flows
-            $res = json_model_46($pval, defined $path ? $lpath_93 : undef, $rep);
+            $res = json_model_46($pval, defined $path ? $lpath_95 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$OAuthFlows\" [.'\$SecurityScheme'.'|'.4.flows]", defined $path ? $lpath_93 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.4.flows]", defined $path ? $lpath_93 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$OAuthFlows\" [.'\$SecurityScheme'.'|'.4.flows]", defined $path ? $lpath_95 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.4.flows]", defined $path ? $lpath_95 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8056,8 +8464,8 @@ sub _jm_obj_48($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.4.description]", defined $path ? $lpath_93 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.4.description]", defined $path ? $lpath_93 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.4.description]", defined $path ? $lpath_95 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.4.description]", defined $path ? $lpath_95 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8070,7 +8478,7 @@ sub _jm_obj_48($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.4]", defined $path ? $lpath_93 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.4]", defined $path ? $lpath_95 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8087,7 +8495,7 @@ sub _jm_obj_48($$$)
 }
 
 # object .'$SecurityScheme'.'|'.5
-sub _jm_obj_49($$$)
+sub _jm_obj_51($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8101,7 +8509,7 @@ sub _jm_obj_49($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_94 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_96 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -8110,8 +8518,8 @@ sub _jm_obj_49($$$)
             $res = jm_is_string($pval) && $pval eq "openIdConnect";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"_openIdConnect\" [.'\$SecurityScheme'.'|'.5.type]", defined $path ? $lpath_94 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.5.type]", defined $path ? $lpath_94 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"_openIdConnect\" [.'\$SecurityScheme'.'|'.5.type]", defined $path ? $lpath_96 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.5.type]", defined $path ? $lpath_96 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8121,11 +8529,11 @@ sub _jm_obj_49($$$)
             # handle must openIdConnectUrl property
             $must_count++;
             # .'$SecurityScheme'.'|'.5.openIdConnectUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_94 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_96 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$SecurityScheme'.'|'.5.openIdConnectUrl]", defined $path ? $lpath_94 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.5.openIdConnectUrl]", defined $path ? $lpath_94 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$SecurityScheme'.'|'.5.openIdConnectUrl]", defined $path ? $lpath_96 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$SecurityScheme'.'|'.5.openIdConnectUrl]", defined $path ? $lpath_96 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8137,8 +8545,8 @@ sub _jm_obj_49($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.5.description]", defined $path ? $lpath_94 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.5.description]", defined $path ? $lpath_94 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$SecurityScheme'.'|'.5.description]", defined $path ? $lpath_96 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$SecurityScheme'.'|'.5.description]", defined $path ? $lpath_96 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8151,7 +8559,7 @@ sub _jm_obj_49($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.5]", defined $path ? $lpath_94 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$SecurityScheme'.'|'.5]", defined $path ? $lpath_96 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8203,14 +8611,14 @@ sub json_model_42($$$)
     unless ($res)
     {
         # .'$SecurityScheme'.'|'.2
-        $res = _jm_obj_46($val, $path, $rep);
+        $res = _jm_obj_48($val, $path, $rep);
         push @$rep, ["unexpected element [.'\$SecurityScheme'.'|'.2]", $path] if defined $rep and not $res;
     }
     return $res;
 }
 
 # object .'$commonOAuthFlow'.scopes
-sub _jm_obj_50($$$)
+sub _jm_obj_52($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8223,13 +8631,13 @@ sub _jm_obj_50($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_96 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_98 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$commonOAuthFlow'.scopes.''
         $res = jm_is_string($pval);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\" [.'\$commonOAuthFlow'.scopes.'']", defined $path ? $lpath_96 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\" [.'\$commonOAuthFlow'.scopes.'']", defined $path ? $lpath_98 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8252,17 +8660,17 @@ sub json_model_43($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_95 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_97 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "scopes")
         {
             # handle must scopes property
             $must_count++;
             # .'$commonOAuthFlow'.scopes
-            $res = _jm_obj_50($pval, defined $path ? $lpath_95 : undef, $rep);
+            $res = _jm_obj_52($pval, defined $path ? $lpath_97 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$commonOAuthFlow'.scopes]", defined $path ? $lpath_95 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$commonOAuthFlow'.scopes]", defined $path ? $lpath_95 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$commonOAuthFlow'.scopes]", defined $path ? $lpath_97 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$commonOAuthFlow'.scopes]", defined $path ? $lpath_97 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8271,11 +8679,11 @@ sub json_model_43($$$)
         {
             # handle may refreshUrl property
             # .'$commonOAuthFlow'.refreshUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_95 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_97 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$commonOAuthFlow'.refreshUrl]", defined $path ? $lpath_95 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$commonOAuthFlow'.refreshUrl]", defined $path ? $lpath_95 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$commonOAuthFlow'.refreshUrl]", defined $path ? $lpath_97 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$commonOAuthFlow'.refreshUrl]", defined $path ? $lpath_97 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8288,7 +8696,7 @@ sub json_model_43($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$commonOAuthFlow']", defined $path ? $lpath_95 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$commonOAuthFlow']", defined $path ? $lpath_97 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8376,7 +8784,7 @@ sub json_model_45($$$)
 }
 
 # object .'$OAuthFlows'.implicit.scopes
-sub _jm_obj_52($$$)
+sub _jm_obj_54($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8389,13 +8797,13 @@ sub _jm_obj_52($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_99 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_101 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$OAuthFlows'.implicit.scopes.''
         $res = jm_is_string($pval);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.implicit.scopes.'']", defined $path ? $lpath_99 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.implicit.scopes.'']", defined $path ? $lpath_101 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8403,7 +8811,7 @@ sub _jm_obj_52($$$)
 }
 
 # object .'$OAuthFlows'.implicit
-sub _jm_obj_51($$$)
+sub _jm_obj_53($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8417,17 +8825,17 @@ sub _jm_obj_51($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_98 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_100 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "authorizationUrl")
         {
             # handle must authorizationUrl property
             $must_count++;
             # .'$OAuthFlows'.implicit.authorizationUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_98 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_100 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.implicit.authorizationUrl]", defined $path ? $lpath_98 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.implicit.authorizationUrl]", defined $path ? $lpath_98 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.implicit.authorizationUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.implicit.authorizationUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8437,11 +8845,11 @@ sub _jm_obj_51($$$)
             # handle must scopes property
             $must_count++;
             # .'$OAuthFlows'.implicit.scopes
-            $res = _jm_obj_52($pval, defined $path ? $lpath_98 : undef, $rep);
+            $res = _jm_obj_54($pval, defined $path ? $lpath_100 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.implicit.scopes]", defined $path ? $lpath_98 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.implicit.scopes]", defined $path ? $lpath_98 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.implicit.scopes]", defined $path ? $lpath_100 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.implicit.scopes]", defined $path ? $lpath_100 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8450,11 +8858,11 @@ sub _jm_obj_51($$$)
         {
             # handle may refreshUrl property
             # .'$OAuthFlows'.implicit.refreshUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_98 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_100 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.implicit.refreshUrl]", defined $path ? $lpath_98 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.implicit.refreshUrl]", defined $path ? $lpath_98 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.implicit.refreshUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.implicit.refreshUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8467,7 +8875,7 @@ sub _jm_obj_51($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$OAuthFlows'.implicit]", defined $path ? $lpath_98 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$OAuthFlows'.implicit]", defined $path ? $lpath_100 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8484,7 +8892,7 @@ sub _jm_obj_51($$$)
 }
 
 # object .'$OAuthFlows'.password.scopes
-sub _jm_obj_54($$$)
+sub _jm_obj_56($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8497,13 +8905,13 @@ sub _jm_obj_54($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_101 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_103 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$OAuthFlows'.password.scopes.''
         $res = jm_is_string($pval);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.password.scopes.'']", defined $path ? $lpath_101 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.password.scopes.'']", defined $path ? $lpath_103 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8511,7 +8919,7 @@ sub _jm_obj_54($$$)
 }
 
 # object .'$OAuthFlows'.password
-sub _jm_obj_53($$$)
+sub _jm_obj_55($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8525,17 +8933,17 @@ sub _jm_obj_53($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_100 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_102 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "tokenUrl")
         {
             # handle must tokenUrl property
             $must_count++;
             # .'$OAuthFlows'.password.tokenUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_100 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_102 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.password.tokenUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.password.tokenUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.password.tokenUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.password.tokenUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8545,11 +8953,11 @@ sub _jm_obj_53($$$)
             # handle must scopes property
             $must_count++;
             # .'$OAuthFlows'.password.scopes
-            $res = _jm_obj_54($pval, defined $path ? $lpath_100 : undef, $rep);
+            $res = _jm_obj_56($pval, defined $path ? $lpath_102 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.password.scopes]", defined $path ? $lpath_100 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.password.scopes]", defined $path ? $lpath_100 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.password.scopes]", defined $path ? $lpath_102 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.password.scopes]", defined $path ? $lpath_102 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8558,11 +8966,11 @@ sub _jm_obj_53($$$)
         {
             # handle may refreshUrl property
             # .'$OAuthFlows'.password.refreshUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_100 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_102 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.password.refreshUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.password.refreshUrl]", defined $path ? $lpath_100 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.password.refreshUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.password.refreshUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8575,7 +8983,7 @@ sub _jm_obj_53($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$OAuthFlows'.password]", defined $path ? $lpath_100 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$OAuthFlows'.password]", defined $path ? $lpath_102 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8592,7 +9000,7 @@ sub _jm_obj_53($$$)
 }
 
 # object .'$OAuthFlows'.clientCredentials.scopes
-sub _jm_obj_56($$$)
+sub _jm_obj_58($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8605,13 +9013,13 @@ sub _jm_obj_56($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_103 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_105 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$OAuthFlows'.clientCredentials.scopes.''
         $res = jm_is_string($pval);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.clientCredentials.scopes.'']", defined $path ? $lpath_103 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.clientCredentials.scopes.'']", defined $path ? $lpath_105 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8619,7 +9027,7 @@ sub _jm_obj_56($$$)
 }
 
 # object .'$OAuthFlows'.clientCredentials
-sub _jm_obj_55($$$)
+sub _jm_obj_57($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8633,17 +9041,17 @@ sub _jm_obj_55($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_102 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_104 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "tokenUrl")
         {
             # handle must tokenUrl property
             $must_count++;
             # .'$OAuthFlows'.clientCredentials.tokenUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_102 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_104 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.clientCredentials.tokenUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.clientCredentials.tokenUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.clientCredentials.tokenUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.clientCredentials.tokenUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8653,11 +9061,11 @@ sub _jm_obj_55($$$)
             # handle must scopes property
             $must_count++;
             # .'$OAuthFlows'.clientCredentials.scopes
-            $res = _jm_obj_56($pval, defined $path ? $lpath_102 : undef, $rep);
+            $res = _jm_obj_58($pval, defined $path ? $lpath_104 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.clientCredentials.scopes]", defined $path ? $lpath_102 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.clientCredentials.scopes]", defined $path ? $lpath_102 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.clientCredentials.scopes]", defined $path ? $lpath_104 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.clientCredentials.scopes]", defined $path ? $lpath_104 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8666,11 +9074,11 @@ sub _jm_obj_55($$$)
         {
             # handle may refreshUrl property
             # .'$OAuthFlows'.clientCredentials.refreshUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_102 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_104 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.clientCredentials.refreshUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.clientCredentials.refreshUrl]", defined $path ? $lpath_102 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.clientCredentials.refreshUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.clientCredentials.refreshUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8683,7 +9091,7 @@ sub _jm_obj_55($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$OAuthFlows'.clientCredentials]", defined $path ? $lpath_102 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$OAuthFlows'.clientCredentials]", defined $path ? $lpath_104 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8700,7 +9108,7 @@ sub _jm_obj_55($$$)
 }
 
 # object .'$OAuthFlows'.authorizationCode.scopes
-sub _jm_obj_58($$$)
+sub _jm_obj_60($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8713,13 +9121,13 @@ sub _jm_obj_58($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_105 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_107 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$OAuthFlows'.authorizationCode.scopes.''
         $res = jm_is_string($pval);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.authorizationCode.scopes.'']", defined $path ? $lpath_105 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\" [.'\$OAuthFlows'.authorizationCode.scopes.'']", defined $path ? $lpath_107 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8727,7 +9135,7 @@ sub _jm_obj_58($$$)
 }
 
 # object .'$OAuthFlows'.authorizationCode
-sub _jm_obj_57($$$)
+sub _jm_obj_59($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -8741,17 +9149,17 @@ sub _jm_obj_57($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_104 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_106 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "authorizationUrl")
         {
             # handle must authorizationUrl property
             $must_count++;
             # .'$OAuthFlows'.authorizationCode.authorizationUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_104 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_106 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.authorizationCode.authorizationUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.authorizationCode.authorizationUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.authorizationCode.authorizationUrl]", defined $path ? $lpath_106 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.authorizationCode.authorizationUrl]", defined $path ? $lpath_106 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8761,11 +9169,11 @@ sub _jm_obj_57($$$)
             # handle must tokenUrl property
             $must_count++;
             # .'$OAuthFlows'.authorizationCode.tokenUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_104 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_106 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.authorizationCode.tokenUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.authorizationCode.tokenUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.authorizationCode.tokenUrl]", defined $path ? $lpath_106 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.authorizationCode.tokenUrl]", defined $path ? $lpath_106 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8775,11 +9183,11 @@ sub _jm_obj_57($$$)
             # handle must scopes property
             $must_count++;
             # .'$OAuthFlows'.authorizationCode.scopes
-            $res = _jm_obj_58($pval, defined $path ? $lpath_104 : undef, $rep);
+            $res = _jm_obj_60($pval, defined $path ? $lpath_106 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.authorizationCode.scopes]", defined $path ? $lpath_104 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.authorizationCode.scopes]", defined $path ? $lpath_104 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.authorizationCode.scopes]", defined $path ? $lpath_106 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$OAuthFlows'.authorizationCode.scopes]", defined $path ? $lpath_106 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8788,11 +9196,11 @@ sub _jm_obj_57($$$)
         {
             # handle may refreshUrl property
             # .'$OAuthFlows'.authorizationCode.refreshUrl
-            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_104 : undef, $rep);
+            $res = jm_is_string($pval) && jm_is_valid_url($pval, defined $path ? $lpath_106 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.authorizationCode.refreshUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.authorizationCode.refreshUrl]", defined $path ? $lpath_104 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$URL\" [.'\$OAuthFlows'.authorizationCode.refreshUrl]", defined $path ? $lpath_106 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.authorizationCode.refreshUrl]", defined $path ? $lpath_106 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8805,7 +9213,7 @@ sub _jm_obj_57($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$OAuthFlows'.authorizationCode]", defined $path ? $lpath_104 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$OAuthFlows'.authorizationCode]", defined $path ? $lpath_106 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8837,16 +9245,16 @@ sub json_model_46($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_97 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_99 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "implicit")
         {
             # handle may implicit property
             # .'$OAuthFlows'.implicit
-            $res = _jm_obj_51($pval, defined $path ? $lpath_97 : undef, $rep);
+            $res = _jm_obj_53($pval, defined $path ? $lpath_99 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.implicit]", defined $path ? $lpath_97 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.implicit]", defined $path ? $lpath_97 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.implicit]", defined $path ? $lpath_99 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.implicit]", defined $path ? $lpath_99 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8855,11 +9263,11 @@ sub json_model_46($$$)
         {
             # handle may password property
             # .'$OAuthFlows'.password
-            $res = _jm_obj_53($pval, defined $path ? $lpath_97 : undef, $rep);
+            $res = _jm_obj_55($pval, defined $path ? $lpath_99 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.password]", defined $path ? $lpath_97 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.password]", defined $path ? $lpath_97 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.password]", defined $path ? $lpath_99 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.password]", defined $path ? $lpath_99 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8868,11 +9276,11 @@ sub json_model_46($$$)
         {
             # handle may clientCredentials property
             # .'$OAuthFlows'.clientCredentials
-            $res = _jm_obj_55($pval, defined $path ? $lpath_97 : undef, $rep);
+            $res = _jm_obj_57($pval, defined $path ? $lpath_99 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.clientCredentials]", defined $path ? $lpath_97 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.clientCredentials]", defined $path ? $lpath_97 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.clientCredentials]", defined $path ? $lpath_99 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.clientCredentials]", defined $path ? $lpath_99 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8881,11 +9289,11 @@ sub json_model_46($$$)
         {
             # handle may authorizationCode property
             # .'$OAuthFlows'.authorizationCode
-            $res = _jm_obj_57($pval, defined $path ? $lpath_97 : undef, $rep);
+            $res = _jm_obj_59($pval, defined $path ? $lpath_99 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$OAuthFlows'.authorizationCode]", defined $path ? $lpath_97 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.authorizationCode]", defined $path ? $lpath_97 : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$OAuthFlows'.authorizationCode]", defined $path ? $lpath_99 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$OAuthFlows'.authorizationCode]", defined $path ? $lpath_99 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -8898,7 +9306,7 @@ sub json_model_46($$$)
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$OAuthFlows']", defined $path ? $lpath_97 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$OAuthFlows']", defined $path ? $lpath_99 : undef] if defined $rep;
             return 0;
         }
     }
@@ -8920,7 +9328,7 @@ sub json_model_47($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_106 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_108 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$SecurityRequirement'.''
         $res = jm_is_array($pval);
@@ -8929,19 +9337,19 @@ sub json_model_47($$$)
             for my $arr_10_idx (0 .. $#$pval)
             {
                 my $arr_10_item = $$pval[$arr_10_idx];
-                my $arr_10_lpath = defined (defined $path ? $lpath_106 : undef) ? [@{(defined $path ? $lpath_106 : undef)}, $arr_10_idx] : undef;
+                my $arr_10_lpath = defined (defined $path ? $lpath_108 : undef) ? [@{(defined $path ? $lpath_108 : undef)}, $arr_10_idx] : undef;
                 # .'$SecurityRequirement'.''.0
                 $res = jm_is_string($arr_10_item);
                 unless ($res)
                 {
-                    push @$rep, ["unexpected value for model \"\" [.'\$SecurityRequirement'.''.0]", defined (defined $path ? $lpath_106 : undef) ? $arr_10_lpath : undef] if defined $rep;
+                    push @$rep, ["unexpected value for model \"\" [.'\$SecurityRequirement'.''.0]", defined (defined $path ? $lpath_108 : undef) ? $arr_10_lpath : undef] if defined $rep;
                     last;
                 }
             }
         }
         unless ($res)
         {
-            push @$rep, ["not array or unexpected array [.'\$SecurityRequirement'.'']", defined $path ? $lpath_106 : undef] if defined $rep;
+            push @$rep, ["not array or unexpected array [.'\$SecurityRequirement'.'']", defined $path ? $lpath_108 : undef] if defined $rep;
             return 0;
         }
     }
@@ -9003,8 +9411,8 @@ sub json_model_56($$$)
     }
     if ($res)
     {
-        my $ival_6 = scalar @$val;
-        $res = jm_is_unique_array($val, $path, $rep) && $ival_6 >= 1;
+        my $ival_7 = scalar @$val;
+        $res = jm_is_unique_array($val, $path, $rep) && $ival_7 >= 1;
         push @$rep, ["constraints failed [.'\$schema#simpleTypesArray']", $path] if defined $rep and not $res;
     }
     else
@@ -9082,8 +9490,8 @@ sub json_model_60($$$)
     }
     if ($res)
     {
-        my $ival_7 = scalar @$val;
-        $res = $ival_7 >= 1;
+        my $ival_8 = scalar @$val;
+        $res = $ival_8 >= 1;
         push @$rep, ["constraints failed [.'\$schema#schemaArray']", $path] if defined $rep and not $res;
     }
     else
@@ -9143,13 +9551,13 @@ sub _jm_f_91($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_108 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_110 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$schema#ObjectSchema'.'$defs'.''
-        $res = json_model_63($pval, defined $path ? $lpath_108 : undef, $rep);
+        $res = json_model_63($pval, defined $path ? $lpath_110 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.'\$defs'.'']", defined $path ? $lpath_108 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.'\$defs'.'']", defined $path ? $lpath_110 : undef] if defined $rep;
             return 0;
         }
     }
@@ -9181,21 +9589,21 @@ sub _jm_f_93($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_109 = defined $path ? [@{$path}, $prop] : undef;
-        if (jm_is_valid_url($prop, defined $path ? $lpath_109 : undef, $rep))
+        my $lpath_111 = defined $path ? [@{$path}, $prop] : undef;
+        if (jm_is_valid_url($prop, defined $path ? $lpath_111 : undef, $rep))
         {
             # handle 1 key props
             # .'$schema#ObjectSchema'.'$vocabulary'.'$URI'
             $res = jm_is_boolean($pval);
             unless ($res)
             {
-                push @$rep, ["not a bool [.'\$schema#ObjectSchema'.'\$vocabulary'.'\$URI']", defined $path ? $lpath_109 : undef] if defined $rep;
+                push @$rep, ["not a bool [.'\$schema#ObjectSchema'.'\$vocabulary'.'\$URI']", defined $path ? $lpath_111 : undef] if defined $rep;
                 return 0;
             }
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$schema#ObjectSchema'.'\$vocabulary']", defined $path ? $lpath_109 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$schema#ObjectSchema'.'\$vocabulary']", defined $path ? $lpath_111 : undef] if defined $rep;
             return 0;
         }
     }
@@ -9253,13 +9661,13 @@ sub _jm_f_98($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_110 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_112 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$schema#ObjectSchema'.dependentRequired.''
-        $res = json_model_57($pval, defined $path ? $lpath_110 : undef, $rep);
+        $res = json_model_57($pval, defined $path ? $lpath_112 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$stringArray\" [.'\$schema#ObjectSchema'.dependentRequired.'']", defined $path ? $lpath_110 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$stringArray\" [.'\$schema#ObjectSchema'.dependentRequired.'']", defined $path ? $lpath_112 : undef] if defined $rep;
             return 0;
         }
     }
@@ -9281,13 +9689,13 @@ sub _jm_f_99($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_111 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_113 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$schema#ObjectSchema'.dependentSchemas.''
-        $res = json_model_63($pval, defined $path ? $lpath_111 : undef, $rep);
+        $res = json_model_63($pval, defined $path ? $lpath_113 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.dependentSchemas.'']", defined $path ? $lpath_111 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.dependentSchemas.'']", defined $path ? $lpath_113 : undef] if defined $rep;
             return 0;
         }
     }
@@ -9419,21 +9827,21 @@ sub _jm_f_111($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_112 = defined $path ? [@{$path}, $prop] : undef;
-        if (jm_is_valid_regex($prop, defined $path ? $lpath_112 : undef, $rep))
+        my $lpath_114 = defined $path ? [@{$path}, $prop] : undef;
+        if (jm_is_valid_regex($prop, defined $path ? $lpath_114 : undef, $rep))
         {
             # handle 1 key props
             # .'$schema#ObjectSchema'.patternProperties.'$REGEX'
-            $res = json_model_63($pval, defined $path ? $lpath_112 : undef, $rep);
+            $res = json_model_63($pval, defined $path ? $lpath_114 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.patternProperties.'\$REGEX']", defined $path ? $lpath_112 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.patternProperties.'\$REGEX']", defined $path ? $lpath_114 : undef] if defined $rep;
                 return 0;
             }
         }
         else
         {
-            push @$rep, ["unexpected prop [.'\$schema#ObjectSchema'.patternProperties]", defined $path ? $lpath_112 : undef] if defined $rep;
+            push @$rep, ["unexpected prop [.'\$schema#ObjectSchema'.patternProperties]", defined $path ? $lpath_114 : undef] if defined $rep;
             return 0;
         }
     }
@@ -9455,13 +9863,13 @@ sub _jm_f_112($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_113 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_115 = defined $path ? [@{$path}, $prop] : undef;
         # handle other props
         # .'$schema#ObjectSchema'.properties.''
-        $res = json_model_63($pval, defined $path ? $lpath_113 : undef, $rep);
+        $res = json_model_63($pval, defined $path ? $lpath_115 : undef, $rep);
         unless ($res)
         {
-            push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.properties.'']", defined $path ? $lpath_113 : undef] if defined $rep;
+            push @$rep, ["unexpected value for model \"\$Schema\" [.'\$schema#ObjectSchema'.properties.'']", defined $path ? $lpath_115 : undef] if defined $rep;
             return 0;
         }
     }
@@ -9549,18 +9957,18 @@ sub json_model_62($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_107 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_109 = defined $path ? [@{$path}, $prop] : undef;
         if (($pfun = $json_model_62_map{$prop}))
         {
             # handle 57 may props
-            if (defined($pfun) && ! &$pfun($pval, defined $path ? $lpath_107 : undef, $rep))
+            if (defined($pfun) && ! &$pfun($pval, defined $path ? $lpath_109 : undef, $rep))
             {
-                push @$rep, ["invalid optional prop value [.'\$schema#ObjectSchema']", defined $path ? $lpath_107 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$schema#ObjectSchema']", defined $path ? $lpath_109 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$schema#ObjectSchema']", defined $path ? $lpath_107 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$schema#ObjectSchema']", defined $path ? $lpath_109 : undef] if defined $rep;
         return 0;
     }
     return 1;
@@ -9800,11 +10208,11 @@ sub check_model_init()
             "cookie" => 1,
         );
         %_jm_map_2 = (
-            "apiKey" => \&_jm_obj_44,
-            "http" => \&_jm_obj_45,
-            "mutualTLS" => \&_jm_obj_47,
-            "oauth2" => \&_jm_obj_48,
-            "openIdConnect" => \&_jm_obj_49,
+            "apiKey" => \&_jm_obj_46,
+            "http" => \&_jm_obj_47,
+            "mutualTLS" => \&_jm_obj_49,
+            "oauth2" => \&_jm_obj_50,
+            "openIdConnect" => \&_jm_obj_51,
         );
         %_jm_cst_9 = (
             "array" => 1,

@@ -115,7 +115,19 @@ public class a2m_1 extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("a") == 0)
+                if (prop_0.compareTo("c") == 0)
+                {
+                    // .'|'.*.c
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        must_1_0 += 1;
+                    else
+                    {
+                        compats_0 &= 0x1;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("a") == 0)
                 {
                     // .'|'.*.a
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
@@ -136,18 +148,6 @@ public class a2m_1 extends ModelChecker
                     else
                     {
                         compats_0 = 0x0;
-                        res = true;
-                    }
-                }
-                else if (prop_0.compareTo("c") == 0)
-                {
-                    // .'|'.*.c
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    if (res)
-                        must_1_0 += 1;
-                    else
-                    {
-                        compats_0 &= 0x1;
                         res = true;
                     }
                 }

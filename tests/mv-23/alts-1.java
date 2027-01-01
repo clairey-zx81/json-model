@@ -114,31 +114,93 @@ public class alts_1 extends ModelChecker
     // check $oC (.'$oC')
     public boolean json_model_4(Object val, Path path, Report rep)
     {
+        boolean res;
         // .'$oC'
-        boolean res = json.isObject(val);
-        if (res)
+        if (json.isObject(val))
         {
-            Object tag_0;
-            if ((tag_0 = json.objectValue(val, "t")) != null)
+            // .'$oC'.'|'
+            res = true;
+            long compats_0 = 3;
+            long shared_must_0 = 0;
+            long must_0_0 = 0;
+            long must_1_0 = 0;
+            Iterator<String> prop_0_loop = json.objectIterator(val);
+            while (prop_0_loop.hasNext())
             {
-                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
-                if (fun_0 != null)
-                    res = fun_0.call(val, path, rep);
+                String prop_0 = prop_0_loop.next();
+                Object pval_0 = json.objectValue(val, prop_0);
+                if (prop_0.compareTo("v") == 0)
+                {
+                    // .'$oC'.'|'.*.v
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (res)
+                        shared_must_0 += 1;
+                    else
+                    {
+                        if (rep != null) rep.addEntry("not a 1 strict int [.'$oC'.'|'.*.v]", path);
+                        compats_0 = 0x0;
+                        res = true;
+                    }
+                }
+                else if (prop_0.compareTo("t") == 0)
+                {
+                    // .'$oC'.'|'.*.t
+                    if (json.isString(pval_0))
+                    {
+                        String tpval_0 = json.asString(pval_0);
+                        if (tpval_0.compareTo("e") == 0)
+                        {
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("f") == 0)
+                        {
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("d") == 0)
+                        {
+                            compats_0 &= 0x2;
+                            must_1_0 += 1;
+                        }
+                        else
+                            // unexpected const value
+                            compats_0 = 0x0;
+                    }
+                    else
+                        // unexpected value type
+                        compats_0 = 0x0;
+                }
                 else
                 {
+                    // unexpected prop
+                }
+                if (compats_0 == 0x0)
+                {
                     res = false;
-                    if (rep != null) rep.addEntry("tag <t> value not found [.'$oC'.'|']", path);
+                    if (rep != null) rep.addEntry("no compatible object left [.'$oC'.'|']", path);
+                }
+                if (! res)
+                    break;
+            }
+            if (res)
+            {
+                // must checks
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$oC'.'|']", path);
                 }
             }
             else
             {
-                res = false;
-                if (rep != null) rep.addEntry("tag prop <t> is missing [.'$oC'.'|']", path);
+                if (rep != null) rep.addEntry("unexpected object [.'$oC'.'|']", path);
             }
         }
         else
         {
-            if (rep != null) rep.addEntry("value is not an object [.'$oC'.'|']", path);
+            res = false;
+            if (rep != null) rep.addEntry("unexpected type [.'$oC'.'|']", path);
         }
         return res;
     }
