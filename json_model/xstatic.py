@@ -859,7 +859,7 @@ class CodeGenerator:
 
             if open_models:
                 others = set(open_models) - pcompat
-                update_compat = update_compats_musts(prop, pcompat | set(open_models), set()),
+                update_compat = update_compats_musts(prop, pcompat | set(open_models), set())
                 if others:
                     valcode += gen.if_stmt(
                         res,
