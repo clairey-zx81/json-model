@@ -48,8 +48,7 @@ BENCH_IMG=docker.io/zx80/jmc-bench-docker:$JMC_BENCH
 CORVUS_IMG=docker.io/zx80/corvus-cli:$CORVUS
 
 # setup standard run
-# KO clang-22
-export JMC_OPTS="--single-line-regex --cc=clang --precompiled --short-version"
+export JMC_OPTS="--single-line-regex --cc=clang-22 --precompiled --short-version"
 # defaults are the next one with 2 exceptions
 # export JSU_OPTS="--id --fix --no-strict"
 # export JSU_OPTS="--id --no-fix --no-strict"

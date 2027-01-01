@@ -12,7 +12,7 @@
 - [x] static: support or-bag shared must on consts if possible
 - [x] static: or-bag better sort mif conditions
 - [x] static: or-bag shorten code when setting empty compats
-- [ ] bench: reactivate clang-22
+- [x] bench: reactivate clang-22
 - [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
