@@ -35,13 +35,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (jm_str_eq_5(prop_0, 0x0000000068746170LL))
-            {
-                // .'$Operation'.'|'.*.path
-                res = json_is_string(pval_0) && jm_is_jsonpt(jm_json_string_value(pval_0), NULL, NULL);
-                shared_must_0 += 1;
-            }
-            else if (jm_str_eq_3(prop_0, 0x0000706f))
+            if (jm_str_eq_3(prop_0, 0x0000706f))
             {
                 // .'$Operation'.'|'.*.op
                 if (json_is_string(pval_0))
@@ -84,6 +78,12 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 else
                     // unexpected value type
                     res = false;
+            }
+            else if (jm_str_eq_5(prop_0, 0x0000000068746170LL))
+            {
+                // .'$Operation'.'|'.*.path
+                res = json_is_string(pval_0) && jm_is_jsonpt(jm_json_string_value(pval_0), NULL, NULL);
+                shared_must_0 += 1;
             }
             else if (jm_str_eq_6(prop_0, 0x00000065756c6176LL))
             {

@@ -35,18 +35,18 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 shared_must_0 += 1;
             }
+            else if (jm_str_eq_2(prop_0, 0x00000076))
+            {
+                // .'|'.*.v
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                must_1_0 += 1;
+            }
             else if (jm_str_eq_2(prop_0, 0x00000075))
             {
                 // .'|'.*.u
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
                 compats_0 &= 0x3;
                 must_0_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000076))
-            {
-                // .'|'.*.v
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                must_1_0 += 1;
             }
             else if (jm_str_eq_2(prop_0, 0x00000077))
                 // .'|'.*.w

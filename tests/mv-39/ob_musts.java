@@ -39,42 +39,7 @@ public class ob_musts extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("v") == 0)
-                {
-                    // .'|'.*.v
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x3;
-                    must_0_0 += 1;
-                }
-                else if (prop_0.compareTo("w") == 0)
-                {
-                    // .'|'.*.w
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    compats_0 &= 0x3;
-                    must_1_0 += 1;
-                }
-                else if (prop_0.compareTo("z") == 0)
-                {
-                    // .'|'.*.z
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    compats_0 &= 0x5;
-                    must_2_0 += 1;
-                }
-                else if (prop_0.compareTo("k") == 0)
-                {
-                    // .'|'.*.k
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    compats_0 &= 0x6;
-                    must_2_0 += 1;
-                }
-                else if (prop_0.compareTo("u") == 0)
-                {
-                    // .'|'.*.u
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    compats_0 &= 0x4;
-                    must_2_0 += 1;
-                }
-                else if (prop_0.compareTo("t") == 0)
+                if (prop_0.compareTo("t") == 0)
                 {
                     // .'|'.*.t
                     if (json.isString(pval_0))
@@ -104,6 +69,41 @@ public class ob_musts extends ModelChecker
                     else
                         // unexpected value type
                         res = false;
+                }
+                else if (prop_0.compareTo("k") == 0)
+                {
+                    // .'|'.*.k
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x6;
+                    must_2_0 += 1;
+                }
+                else if (prop_0.compareTo("v") == 0)
+                {
+                    // .'|'.*.v
+                    res = json.isString(pval_0);
+                    compats_0 &= 0x3;
+                    must_0_0 += 1;
+                }
+                else if (prop_0.compareTo("w") == 0)
+                {
+                    // .'|'.*.w
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x3;
+                    must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("z") == 0)
+                {
+                    // .'|'.*.z
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x5;
+                    must_2_0 += 1;
+                }
+                else if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x4;
+                    must_2_0 += 1;
                 }
                 else
                     // closed

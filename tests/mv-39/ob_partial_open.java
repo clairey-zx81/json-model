@@ -38,7 +38,14 @@ public class ob_partial_open extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("t") == 0)
+                if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    // only true if res
+                    must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("t") == 0)
                 {
                     // .'|'.*.t
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
@@ -47,18 +54,6 @@ public class ob_partial_open extends ModelChecker
                     else
                     {
                         compats_0 &= 0x2;
-                        res = true;
-                    }
-                }
-                else if (prop_0.compareTo("u") == 0)
-                {
-                    // .'|'.*.u
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    if (res)
-                        must_1_0 += 1;
-                    else
-                    {
-                        compats_0 = 0x0;
                         res = true;
                     }
                 }

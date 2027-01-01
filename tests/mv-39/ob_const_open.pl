@@ -33,35 +33,7 @@ sub json_model_1($$$)
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "u")
-            {
-                # .'|'.*.u
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                if ($res)
-                {
-                    $compats_0 &= 0x5;
-                }
-                else
-                {
-                    $compats_0 = 0x0;
-                    $res = 1;
-                }
-            }
-            elsif ($prop_0 eq "v")
-            {
-                # .'|'.*.v
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                if ($res)
-                {
-                    $compats_0 &= 0x6;
-                }
-                else
-                {
-                    $compats_0 = 0x0;
-                    $res = 1;
-                }
-            }
-            elsif ($prop_0 eq "t")
+            if ($prop_0 eq "t")
             {
                 # .'|'.*.t
                 if (jm_is_integer($pval_0))
@@ -88,6 +60,20 @@ sub json_model_1($$$)
                     # unexpected value type
                     $compats_0 &= 0x4;
                 }
+            }
+            elsif ($prop_0 eq "u")
+            {
+                # .'|'.*.u
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                # only true if res
+                $compats_0 &= 0x5;
+            }
+            elsif ($prop_0 eq "v")
+            {
+                # .'|'.*.v
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                # only true if res
+                $compats_0 &= 0x6;
             }
             else
             {

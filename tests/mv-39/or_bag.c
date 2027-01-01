@@ -122,18 +122,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             else if (jm_str_eq_2(prop_0, 0x00000063))
                 // .'|'.*.c
                 res = json_is_boolean(pval_0);
-            else if (jm_str_eq_2(prop_0, 0x00000065))
-            {
-                // .'|'.*.e
-                res = _jm_obj_0(pval_0, NULL, NULL);
-                compats_0 &= 0x15;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000066))
-            {
-                // .'|'.*.f
-                res = _jm_obj_1(pval_0, NULL, NULL);
-                compats_0 &= 0x2a;
-            }
             else if (jm_str_eq_2(prop_0, 0x00000076))
             {
                 // .'|'.*.v
@@ -159,6 +147,18 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 else
                     // unexpected value type
                     res = false;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000065))
+            {
+                // .'|'.*.e
+                res = _jm_obj_0(pval_0, NULL, NULL);
+                compats_0 &= 0x15;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000066))
+            {
+                // .'|'.*.f
+                res = _jm_obj_1(pval_0, NULL, NULL);
+                compats_0 &= 0x2a;
             }
             else if (jm_str_eq_2(prop_0, 0x00002d78))
                 // .'|'.*.'/^x-/'

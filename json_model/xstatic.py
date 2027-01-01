@@ -451,7 +451,7 @@ class CodeGenerator:
                 cond,
                 icode,
                 gen.report(f"unexpected array size [{smpath}]", vpath) +
-                gen.bool_var(res, gen.const(False)),
+                gen.bool_var(res, gen.false()),
                 likely=True
             )
         )
@@ -461,7 +461,7 @@ class CodeGenerator:
             gen.if_stmt(res,
                 code,
                 gen.report(f"expecting an array [{smpath}.@]", vpath) +
-                gen.bool_var(res, gen.const(False)),
+                gen.bool_var(res, gen.false()),
                 likely=True
             )
         )
@@ -698,8 +698,6 @@ class CodeGenerator:
             ) -> tuple(Block, float)|None:
         """Generate optimized or-bag check, return None if failed."""
 
-        # TODO improve conds sort
-
         assert isinstance(model, dict) and "|" in model and isinstance(model["|"], list)
         ncases = len(model["|"])
 
@@ -758,9 +756,7 @@ class CodeGenerator:
             return code
 
         # build multi-if on property, must/shared/may-only
-        conds_must: Conditionals = []
-        conds_muma: Conditionals = []
-        conds_mays: Conditionals = []
+        conds: tuple[tuple[int, int, int, str], Conditionals] = []
 
         #
         # typed props
@@ -771,23 +767,26 @@ class CodeGenerator:
             if open_models:
                 # compatibility extends to open cases
                 # non compatibility only allows other open cases
-                valcode += gen.if_stmt(                                              # if
-                    res,                                                             #    res
-                    update_compats_musts(prop, pcompat | set(open_models), pmust),   # then update self + other opens
-                    update_compats_musts(prop, set(open_models) - pcompat, set()) +  # else updates other opens
-                    gen.bool_var(res, gen.const(True))                              #     & reset res
-                )
+                # otherwise we rely on compats to exit and reset res
+                others = set(open_models) - pcompat
+                update_compat = update_compats_musts(prop, pcompat | set(open_models), pmust)
+                if others:
+                    valcode += gen.if_stmt(                          # if
+                        res,                                         #    res
+                        update_compat,                               # then update self + other opens
+                        update_compats_musts(prop, others, set()) +  # else updates other opens
+                        gen.bool_var(res, gen.true())                #    & reset res
+                    )
+                else:
+                    # if others is empty, we simply keep the early exit
+                    valcode += gen.lcom("only true if res") + update_compat
             else:
                 valcode += update_compats_musts(prop, pcompat, pmust)
             # record this as fully shared if appropriate
-            cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
             if len(pmust) == ncases:
                 shared_must_props.add(prop)
-                conds_must.append(cond)
-            elif len(pmust):
-                conds_muma.append(cond)
-            else:
-                conds_mays.append(cond)
+            cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
+            conds.append(((-len(pmust), -len(pcompat), len(prop.encode("utf8")), prop), cond))
 
         #
         # const props
@@ -804,8 +803,8 @@ class CodeGenerator:
                 shared_must_props.add(prop)
             del pmust
         # proceed to generate constant handling code
-        p_musts: set[int] = set()
         for prop, (vtype, const_cases) in pconsts.items():
+            p_musts: set[int] = set()
             assert vtype in (str, int)
             tpval = gen.ident("tpval")  # extracted value
             valcode: Block = []
@@ -825,13 +824,14 @@ class CodeGenerator:
             for cval, (ccompat, cmust) in const_cases.items():
                 test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
                        gen.num_cmp(tpval, "=", gen.const(cval))
+                p_musts |= cmust
                 if len(cmust) == ncases:
                     value_dependent_shared_must = True
                 vconds.append((test, None, update_compats_musts(prop, ccompat | open_others, cmust)))
 
             # else final branch for non expected constants or type
             final = gen.iand_op(compats, gen.const(mask(open_others))) if open_models else \
-                    gen.bool_var(res, gen.const(False))
+                    gen.bool_var(res, gen.false())
 
             # ifs conds then code else final
             valcode += gen.mif_stmt(vconds,  gen.lcom("unexpected const value") + final)
@@ -849,12 +849,7 @@ class CodeGenerator:
             )
 
             cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
-            if prop in shared_must_props:
-                conds_must.append(cond)
-            elif len(p_musts):
-                conds_muma.append(cond)
-            else:
-                conds_mays.append(cond)
+            conds.append(((-len(p_musts), -len(vcompats), len(prop.encode("utf8")), prop), cond))
 
         for prop, (pmodel, pcompat) in pmiscs.items():
             lpath = mpath + [None, prop]
@@ -863,25 +858,36 @@ class CodeGenerator:
             valcode: Block = self._compileModel(jm, pmodel, lpath, res, pval, vpath, known)
 
             if open_models:
-                valcode += gen.if_stmt(
-                    res,
-                    update_compats_musts(prop, pcompat | set(open_models), set()),
-                    update_compats_musts(prop, set(open_models) - pcompat, set()) +
-                    gen.bool_var(res, gen.const(True))
-                )
+                others = set(open_models) - pcompat
+                update_compat = update_compats_musts(prop, pcompat | set(open_models), set()),
+                if others:
+                    valcode += gen.if_stmt(
+                        res,
+                        update_compat,
+                        update_compats_musts(prop, set(open_models) - pcompat, set()) +
+                        gen.bool_var(res, gen.true())
+                    )
+                else:
+                    valcode += gen.lcom("only true if res") + update_compat
             else:
                 # skip if res: compats/musts ignored on prop value rejection
                 update_compats_musts(prop, pcompat, set())
-            conds_mays.append((test, None, valcode))  # if prop ok then checks
+
+            cond = (test, None, valcode)
+            conds.append(((1, -len(pcompat), len(prop), prop), cond))
 
         # final else branch for unexpected props
         if open_models:  # allowed for open objects
             final = gen.lcom("unexpected prop") + update_compats_musts(None, set(open_models), set())
         else:  # closed
-            final = gen.lcom("closed") + gen.bool_var(res, gen.const(False)) + \
+            final = gen.lcom("closed") + gen.bool_var(res, gen.false()) + \
                 gen.report(f"unexpected prop on closed object [{smpath}]", vpath)
 
-        body: Block = gen.mif_stmt(conds_must + conds_muma + conds_mays, final)
+        # sort conditions
+        body: Block = gen.mif_stmt(
+            [ t[1] for t in sorted(conds, key=lambda t: t[0])],
+            final
+        )
 
         # TODO detect early exit on some open objects?
 
@@ -889,7 +895,7 @@ class CodeGenerator:
         if compats in needed:
             body += gen.if_stmt(                                              # if
                 gen.num_cmp(compats, "=", gen.const(0), hexa=True),           #   compats == 0
-                gen.bool_var(res, gen.const(False)) +                         # then res = F
+                gen.bool_var(res, gen.false()) +                              # then res = F
                 gen.report(f"no compatible object left [{smpath}]", vpath),   #    and report
                 likely=False,
             )
@@ -899,8 +905,8 @@ class CodeGenerator:
 
         # code declarations for an object
         code: Block = (
-            gen.lcom(smpath) +                                        # // path
-            gen.bool_var(res, gen.const(True), declare=False)         # res = False
+            gen.lcom(smpath) +                                   # // path
+            gen.bool_var(res, gen.true(), declare=False)         # res = False
         )
         if compats in needed:
             # TODO show const as hexadecimal
@@ -988,9 +994,9 @@ class CodeGenerator:
         return (
             gen.if_stmt(                                           # if
                 gen.is_a(val, dict),                               #   val is obj
-                gen.lcom(f"property pressure: {pressure:.03f}") +       # then // ...
+                gen.lcom(f"property pressure: {pressure:.03f}") +  # then // ...
                 code,                                              #    & checks
-                gen.bool_var(res, gen.const(False)) +              # else res = F
+                gen.bool_var(res, gen.false()) +                   # else res = F
                 gen.report(f"unexpected type [{smpath}]", vpath),
                 likely=True,
             )
@@ -1685,7 +1691,7 @@ class CodeGenerator:
                         # shortcut when expecting only one may props
                         if len(must) == 0 and len(may) == 1 and len(regs) == 0 and len(defs) == 0:
                             if is_open:
-                                ma_code += gen.ret(gen.const(True))
+                                ma_code += gen.ret(gen.true())
                             else:
                                 ma_code += gen.cont()
                         elif may_count:
@@ -1926,7 +1932,7 @@ class CodeGenerator:
                 else_code = []
             else:
                 tcode += gen.bool_var(res, type_test)
-                else_code = gen.bool_var(res, gen.const(True))
+                else_code = gen.bool_var(res, gen.true())
 
             check_code = self._compileModel(
                 jm, model, mpath + [im], res, val, vpath, known | {type_test}
@@ -1959,7 +1965,8 @@ class CodeGenerator:
         # or-bag optimization
         # cost: checks, some of which useless
         orb_code, orb_pressure = (
-            self._is_or_bag(jm, tmp, mpath, res, val, vpath, known) or (None, -1.0)) if self._or_bag else (None, -1.0)
+            self._is_or_bag(jm, tmp, mpath, res, val, vpath, known) or (None, -1.0)
+        ) if self._or_bag else (None, -1.0)
         # dis cost: log n or n search cost + call + needed checks
         # preference depends on pressure
         opt_code = orb_code if orb_pressure >= self._or_bag else (

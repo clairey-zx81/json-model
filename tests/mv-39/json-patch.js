@@ -31,13 +31,7 @@ function json_model_2(val, path, rep)
         let must_5_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "path")
-            {
-                // .'$Operation'.'|'.*.path
-                res = typeof pval_0 == 'string' && jm_is_jsonpt(pval_0, null, null)
-                shared_must_0 += 1
-            }
-            else if (prop_0 == "op")
+            if (prop_0 == "op")
             {
                 // .'$Operation'.'|'.*.op
                 if (typeof pval_0 == 'string')
@@ -80,6 +74,12 @@ function json_model_2(val, path, rep)
                 else
                     // unexpected value type
                     res = false
+            }
+            else if (prop_0 == "path")
+            {
+                // .'$Operation'.'|'.*.path
+                res = typeof pval_0 == 'string' && jm_is_jsonpt(pval_0, null, null)
+                shared_must_0 += 1
             }
             else if (prop_0 == "value")
             {

@@ -38,13 +38,7 @@ sub json_model_2($$$)
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "path")
-            {
-                # .'$Operation'.'|'.*.path
-                $res = jm_is_string($pval_0) && jm_is_jsonpt($pval_0, undef, undef);
-                $shared_must_0++;
-            }
-            elsif ($prop_0 eq "op")
+            if ($prop_0 eq "op")
             {
                 # .'$Operation'.'|'.*.op
                 if (jm_is_string($pval_0))
@@ -91,6 +85,12 @@ sub json_model_2($$$)
                     # unexpected value type
                     $res = 0;
                 }
+            }
+            elsif ($prop_0 eq "path")
+            {
+                # .'$Operation'.'|'.*.path
+                $res = jm_is_string($pval_0) && jm_is_jsonpt($pval_0, undef, undef);
+                $shared_must_0++;
             }
             elsif ($prop_0 eq "value")
             {

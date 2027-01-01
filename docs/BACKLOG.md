@@ -10,7 +10,8 @@
 - [x] static: add parametric pressure value limit to or-bag option
 - [x] static: skip disjunction if or-bag is prefered
 - [x] static: support or-bag shared must on consts if possible
-- [ ] static: or-bag better sort mif conditions (dec #case musts, inc prop len, inc ab order)
+- [x] static: or-bag better sort mif conditions
+- [x] static: or-bag shorten code when setting empty compats
 - [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
@@ -19,7 +20,6 @@
 - [ ] front: add compilation options as comments to generated code
 - [ ] front: add --clamp-ints on compiler input
 - [ ] static: devise per-language cost model to compare disjunct vs or-bag vs others
-- [ ] static: or-bag sort props by must / may / others
 - [ ] gen: move hexa hint to const
 - [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)
 - [ ] spec: edition _rename_ can _move_ using a path target

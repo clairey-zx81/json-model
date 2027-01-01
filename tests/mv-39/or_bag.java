@@ -108,18 +108,6 @@ public class or_bag extends ModelChecker
                 else if (prop_0.compareTo("c") == 0)
                     // .'|'.*.c
                     res = json.isBoolean(pval_0);
-                else if (prop_0.compareTo("e") == 0)
-                {
-                    // .'|'.*.e
-                    res = _jm_obj_0(pval_0, null, null);
-                    compats_0 &= 0x15;
-                }
-                else if (prop_0.compareTo("f") == 0)
-                {
-                    // .'|'.*.f
-                    res = _jm_obj_1(pval_0, null, null);
-                    compats_0 &= 0x2a;
-                }
                 else if (prop_0.compareTo("v") == 0)
                 {
                     // .'|'.*.v
@@ -145,6 +133,18 @@ public class or_bag extends ModelChecker
                     else
                         // unexpected value type
                         res = false;
+                }
+                else if (prop_0.compareTo("e") == 0)
+                {
+                    // .'|'.*.e
+                    res = _jm_obj_0(pval_0, null, null);
+                    compats_0 &= 0x15;
+                }
+                else if (prop_0.compareTo("f") == 0)
+                {
+                    // .'|'.*.f
+                    res = _jm_obj_1(pval_0, null, null);
+                    compats_0 &= 0x2a;
                 }
                 else if (prop_0.startsWith("x-"))
                     // .'|'.*.'/^x-/'

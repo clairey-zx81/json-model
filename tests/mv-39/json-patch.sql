@@ -34,11 +34,7 @@ BEGIN
     must_4_0 := 0;
     must_5_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 'path' THEN
-        -- .'$Operation'.'|'.*.path
-        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
-        shared_must_0 := shared_must_0 + 1;
-      ELSEIF prop_0 = 'op' THEN
+      IF prop_0 = 'op' THEN
         -- .'$Operation'.'|'.*.op
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
@@ -68,6 +64,10 @@ BEGIN
           -- unexpected value type
           res := FALSE;
         END IF;
+      ELSEIF prop_0 = 'path' THEN
+        -- .'$Operation'.'|'.*.path
+        res := JSONB_TYPEOF(pval_0) = 'string' AND jm_is_jsonpt(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
+        shared_must_0 := shared_must_0 + 1;
       ELSEIF prop_0 = 'value' THEN
         -- .'$Operation'.'|'.*.value
         res := TRUE;

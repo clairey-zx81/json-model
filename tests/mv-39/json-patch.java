@@ -42,13 +42,7 @@ public class json_patch extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("path") == 0)
-                {
-                    // .'$Operation'.'|'.*.path
-                    res = json.isString(pval_0) && jm_is_jsonpt(json.asString(pval_0), null, null);
-                    shared_must_0 += 1;
-                }
-                else if (prop_0.compareTo("op") == 0)
+                if (prop_0.compareTo("op") == 0)
                 {
                     // .'$Operation'.'|'.*.op
                     if (json.isString(pval_0))
@@ -91,6 +85,12 @@ public class json_patch extends ModelChecker
                     else
                         // unexpected value type
                         res = false;
+                }
+                else if (prop_0.compareTo("path") == 0)
+                {
+                    // .'$Operation'.'|'.*.path
+                    res = json.isString(pval_0) && jm_is_jsonpt(json.asString(pval_0), null, null);
+                    shared_must_0 += 1;
                 }
                 else if (prop_0.compareTo("value") == 0)
                 {

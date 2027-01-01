@@ -37,32 +37,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         must_1_0: int = 0
         must_2_0: int = 0
         for prop_0, pval_0 in val.items():
-            if prop_0 == "v":
-                # .'|'.*.v
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x3
-                must_0_0 += 1
-            elif prop_0 == "w":
-                # .'|'.*.w
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                compats_0 &= 0x3
-                must_1_0 += 1
-            elif prop_0 == "z":
-                # .'|'.*.z
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                compats_0 &= 0x5
-                must_2_0 += 1
-            elif prop_0 == "k":
-                # .'|'.*.k
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                compats_0 &= 0x6
-                must_2_0 += 1
-            elif prop_0 == "u":
-                # .'|'.*.u
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                compats_0 &= 0x4
-                must_2_0 += 1
-            elif prop_0 == "t":
+            if prop_0 == "t":
                 # .'|'.*.t
                 if isinstance(pval_0, str):
                     tpval_0: str = pval_0
@@ -83,6 +58,31 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 else:
                     # unexpected value type
                     res = False
+            elif prop_0 == "k":
+                # .'|'.*.k
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x6
+                must_2_0 += 1
+            elif prop_0 == "v":
+                # .'|'.*.v
+                res = isinstance(pval_0, str)
+                compats_0 &= 0x3
+                must_0_0 += 1
+            elif prop_0 == "w":
+                # .'|'.*.w
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x3
+                must_1_0 += 1
+            elif prop_0 == "z":
+                # .'|'.*.z
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x5
+                must_2_0 += 1
+            elif prop_0 == "u":
+                # .'|'.*.u
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x4
+                must_2_0 += 1
             else:
                 # closed
                 res = False

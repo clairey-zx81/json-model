@@ -45,18 +45,18 @@ public class ob_musts_opts extends ModelChecker
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
                     shared_must_0 += 1;
                 }
+                else if (prop_0.compareTo("v") == 0)
+                {
+                    // .'|'.*.v
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    must_1_0 += 1;
+                }
                 else if (prop_0.compareTo("u") == 0)
                 {
                     // .'|'.*.u
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
                     compats_0 &= 0x3;
                     must_0_0 += 1;
-                }
-                else if (prop_0.compareTo("v") == 0)
-                {
-                    // .'|'.*.v
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    must_1_0 += 1;
                 }
                 else if (prop_0.compareTo("w") == 0)
                     // .'|'.*.w

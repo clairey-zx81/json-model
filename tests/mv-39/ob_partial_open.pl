@@ -34,7 +34,14 @@ sub json_model_1($$$)
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "t")
+            if ($prop_0 eq "u")
+            {
+                # .'|'.*.u
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                # only true if res
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "t")
             {
                 # .'|'.*.t
                 $res = jm_is_integer($pval_0) && $pval_0 >= 1;
@@ -45,20 +52,6 @@ sub json_model_1($$$)
                 else
                 {
                     $compats_0 &= 0x2;
-                    $res = 1;
-                }
-            }
-            elsif ($prop_0 eq "u")
-            {
-                # .'|'.*.u
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                if ($res)
-                {
-                    $must_1_0++;
-                }
-                else
-                {
-                    $compats_0 = 0x0;
                     $res = 1;
                 }
             }

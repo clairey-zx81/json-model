@@ -32,15 +32,15 @@ BEGIN
         -- .'|'.*.t
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
         shared_must_0 := shared_must_0 + 1;
+      ELSEIF prop_0 = 'v' THEN
+        -- .'|'.*.v
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        must_1_0 := must_1_0 + 1;
       ELSEIF prop_0 = 'u' THEN
         -- .'|'.*.u
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
         compats_0 := compats_0 & 0x3;
         must_0_0 := must_0_0 + 1;
-      ELSEIF prop_0 = 'v' THEN
-        -- .'|'.*.v
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        must_1_0 := must_1_0 + 1;
       ELSEIF prop_0 = 'w' THEN
         -- .'|'.*.w
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;

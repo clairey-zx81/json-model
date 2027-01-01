@@ -28,42 +28,7 @@ function json_model_1(val, path, rep)
         let must_2_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "v")
-            {
-                // .'|'.*.v
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x3
-                must_0_0 += 1
-            }
-            else if (prop_0 == "w")
-            {
-                // .'|'.*.w
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
-                compats_0 &= 0x3
-                must_1_0 += 1
-            }
-            else if (prop_0 == "z")
-            {
-                // .'|'.*.z
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
-                compats_0 &= 0x5
-                must_2_0 += 1
-            }
-            else if (prop_0 == "k")
-            {
-                // .'|'.*.k
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
-                compats_0 &= 0x6
-                must_2_0 += 1
-            }
-            else if (prop_0 == "u")
-            {
-                // .'|'.*.u
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
-                compats_0 &= 0x4
-                must_2_0 += 1
-            }
-            else if (prop_0 == "t")
+            if (prop_0 == "t")
             {
                 // .'|'.*.t
                 if (typeof pval_0 == 'string')
@@ -93,6 +58,41 @@ function json_model_1(val, path, rep)
                 else
                     // unexpected value type
                     res = false
+            }
+            else if (prop_0 == "k")
+            {
+                // .'|'.*.k
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x6
+                must_2_0 += 1
+            }
+            else if (prop_0 == "v")
+            {
+                // .'|'.*.v
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x3
+                must_0_0 += 1
+            }
+            else if (prop_0 == "w")
+            {
+                // .'|'.*.w
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x3
+                must_1_0 += 1
+            }
+            else if (prop_0 == "z")
+            {
+                // .'|'.*.z
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x5
+                must_2_0 += 1
+            }
+            else if (prop_0 == "u")
+            {
+                // .'|'.*.u
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                compats_0 &= 0x4
+                must_2_0 += 1
             }
             else
                 // closed

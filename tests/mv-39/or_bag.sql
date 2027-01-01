@@ -117,14 +117,6 @@ BEGIN
       ELSEIF prop_0 = 'c' THEN
         -- .'|'.*.c
         res := JSONB_TYPEOF(pval_0) = 'boolean';
-      ELSEIF prop_0 = 'e' THEN
-        -- .'|'.*.e
-        res := _jm_obj_0(pval_0, NULL, NULL);
-        compats_0 := compats_0 & 0x15;
-      ELSEIF prop_0 = 'f' THEN
-        -- .'|'.*.f
-        res := _jm_obj_1(pval_0, NULL, NULL);
-        compats_0 := compats_0 & 0x2a;
       ELSEIF prop_0 = 'v' THEN
         -- .'|'.*.v
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
@@ -149,6 +141,14 @@ BEGIN
           -- unexpected value type
           res := FALSE;
         END IF;
+      ELSEIF prop_0 = 'e' THEN
+        -- .'|'.*.e
+        res := _jm_obj_0(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x15;
+      ELSEIF prop_0 = 'f' THEN
+        -- .'|'.*.f
+        res := _jm_obj_1(pval_0, NULL, NULL);
+        compats_0 := compats_0 & 0x2a;
       ELSEIF STARTS_WITH(prop_0, 'x-') THEN
         -- .'|'.*.'/^x-/'
         res := TRUE;

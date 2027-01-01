@@ -41,11 +41,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
         must_4_0: int = 0
         must_5_0: int = 0
         for prop_0, pval_0 in val.items():
-            if prop_0 == "path":
-                # .'$Operation'.'|'.*.path
-                res = isinstance(pval_0, str) and jm_is_jsonpt(pval_0, None, None)
-                shared_must_0 += 1
-            elif prop_0 == "op":
+            if prop_0 == "op":
                 # .'$Operation'.'|'.*.op
                 if isinstance(pval_0, str):
                     tpval_0: str = pval_0
@@ -73,6 +69,10 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 else:
                     # unexpected value type
                     res = False
+            elif prop_0 == "path":
+                # .'$Operation'.'|'.*.path
+                res = isinstance(pval_0, str) and jm_is_jsonpt(pval_0, None, None)
+                shared_must_0 += 1
             elif prop_0 == "value":
                 # .'$Operation'.'|'.*.value
                 res = True

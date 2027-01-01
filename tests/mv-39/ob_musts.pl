@@ -35,42 +35,7 @@ sub json_model_1($$$)
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "v")
-            {
-                # .'|'.*.v
-                $res = jm_is_string($pval_0);
-                $compats_0 &= 0x3;
-                $must_0_0++;
-            }
-            elsif ($prop_0 eq "w")
-            {
-                # .'|'.*.w
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                $compats_0 &= 0x3;
-                $must_1_0++;
-            }
-            elsif ($prop_0 eq "z")
-            {
-                # .'|'.*.z
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                $compats_0 &= 0x5;
-                $must_2_0++;
-            }
-            elsif ($prop_0 eq "k")
-            {
-                # .'|'.*.k
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                $compats_0 &= 0x6;
-                $must_2_0++;
-            }
-            elsif ($prop_0 eq "u")
-            {
-                # .'|'.*.u
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                $compats_0 &= 0x4;
-                $must_2_0++;
-            }
-            elsif ($prop_0 eq "t")
+            if ($prop_0 eq "t")
             {
                 # .'|'.*.t
                 if (jm_is_string($pval_0))
@@ -106,6 +71,41 @@ sub json_model_1($$$)
                     # unexpected value type
                     $res = 0;
                 }
+            }
+            elsif ($prop_0 eq "k")
+            {
+                # .'|'.*.k
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x6;
+                $must_2_0++;
+            }
+            elsif ($prop_0 eq "v")
+            {
+                # .'|'.*.v
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x3;
+                $must_0_0++;
+            }
+            elsif ($prop_0 eq "w")
+            {
+                # .'|'.*.w
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x3;
+                $must_1_0++;
+            }
+            elsif ($prop_0 eq "z")
+            {
+                # .'|'.*.z
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x5;
+                $must_2_0++;
+            }
+            elsif ($prop_0 eq "u")
+            {
+                # .'|'.*.u
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x4;
+                $must_2_0++;
             }
             else
             {

@@ -99,18 +99,6 @@ function json_model_1(val, path, rep)
             else if (prop_0 == "c")
                 // .'|'.*.c
                 res = typeof pval_0 == 'boolean'
-            else if (prop_0 == "e")
-            {
-                // .'|'.*.e
-                res = _jm_obj_0(pval_0, null, null)
-                compats_0 &= 0x15
-            }
-            else if (prop_0 == "f")
-            {
-                // .'|'.*.f
-                res = _jm_obj_1(pval_0, null, null)
-                compats_0 &= 0x2a
-            }
             else if (prop_0 == "v")
             {
                 // .'|'.*.v
@@ -136,6 +124,18 @@ function json_model_1(val, path, rep)
                 else
                     // unexpected value type
                     res = false
+            }
+            else if (prop_0 == "e")
+            {
+                // .'|'.*.e
+                res = _jm_obj_0(pval_0, null, null)
+                compats_0 &= 0x15
+            }
+            else if (prop_0 == "f")
+            {
+                // .'|'.*.f
+                res = _jm_obj_1(pval_0, null, null)
+                compats_0 &= 0x2a
             }
             else if (prop_0.startsWith("x-"))
                 // .'|'.*.'/^x-/'
