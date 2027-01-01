@@ -823,4 +823,4 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
     # sanity check, all properties are accounted for
     assert len(pmap) == len(props_models) + len(props_consts) + empty_values + len(miscs), "all props"
 
-    return props_models, props_consts, miscs, must_counts, open_models, pressure / nchecks
+    return props_models, props_consts, miscs, must_counts, open_models, pressure / nchecks / n_models

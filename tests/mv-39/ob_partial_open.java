@@ -27,6 +27,7 @@ public class ob_partial_open extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.667
             // .'|'
             res = true;
             long compats_0 = 3;

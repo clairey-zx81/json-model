@@ -19,6 +19,7 @@ BEGIN
   -- or-bag with compatibility not needed
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 1.000
     -- .'|'
     res := TRUE;
     shared_must_0 := 0;

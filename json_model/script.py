@@ -514,9 +514,9 @@ def jmc_script(xargs: list[str]|None = None) -> int:
         help="property map vs unrolling threshold, target-dependent default, 0 to force map")
     arg("--max-disc-inline", "-mdi", default=None, type=int,
         help="constant map (str or int) inlining up to size, 0 for no inlining")
-    arg("--or-bag", "-ob", default=True, action="store_true",
-        help="enable objects or-bag code generation")
-    arg("--no-or-bag", "-nob", dest="or_bag", action="store_false",
+    arg("--or-bag", "-ob", default=None, type=float,
+        help="minimal property pressure for object or-bag code generation, 0.0 to disable")
+    arg("--no-or-bag", "-nob", dest="or_bag", action="store_const", const=0.0,
         help="disable objects or-bag code generation")
     arg("--map-share", "-ms", default=False, action="store_true",
         help="property map sharing")
@@ -677,6 +677,9 @@ def jmc_script(xargs: list[str]|None = None) -> int:
 
     if args.from_ir:
         args.op = args.op or "C"
+
+    if args.or_bag is not None:
+        assert 0.0 <= args.or_bag <= 1.0, f"or-bag property pressure validity in [0.0, 1.0]: {args.or_bag}"
 
     # format/operation/gen guessing
     if args.output != "-":

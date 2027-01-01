@@ -27,6 +27,7 @@ public class json_patch extends ModelChecker
         // .'$Operation'
         if (json.isObject(val))
         {
+            // property pressure: 0.708
             // .'$Operation'.'|'
             res = true;
             long compats_0 = 63;

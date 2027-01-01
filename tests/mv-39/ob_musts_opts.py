@@ -29,6 +29,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # check for must optimizations
     # .
     if isinstance(val, dict):
+        # property pressure: 0.917
         # .'|'
         res = True
         compats_0: int = 7

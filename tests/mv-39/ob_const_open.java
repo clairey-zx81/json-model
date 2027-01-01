@@ -26,6 +26,7 @@ public class ob_const_open extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.778
             // .'|'
             res = true;
             long compats_0 = 7;

@@ -112,7 +112,8 @@ class Language:
         self._predefs: set[str] = predefs    # implemented by language runtime
 
         # code generator settings
-        self._settings: dict[str, int] = {
+        self._settings: dict[str, int|float] = {
+            "obp": 0.5,  # required property pressure for or-bag
             "mdi": 0,    # max discriminator inline size
             "mot": 8,    # must only threshold
             "mmo": 16,   # may must open threshold

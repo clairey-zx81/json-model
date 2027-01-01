@@ -1,1 +1,1 @@
-JMC.opts += --no-reporting --or-bag --no-disjunction
+JMC.opts += --no-reporting --or-bag=0.01 --no-disjunction

@@ -29,6 +29,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # or-bag with compatibility not needed
     # .
     if isinstance(val, dict):
+        # property pressure: 1.000
         # .'|'
         res = True
         shared_must_0: int = 0

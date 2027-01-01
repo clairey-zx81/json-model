@@ -24,6 +24,7 @@ sub json_model_1($$$)
     # .
     if (jm_is_object($val))
     {
+        # property pressure: 1.000
         # .'|'
         $res = 1;
         my $shared_must_0 = 0;

@@ -1,4 +1,6 @@
-# experimental static (ecstatic?) compiler
+#
+# multi language model compiler
+#
 
 import copy
 import re
@@ -53,7 +55,7 @@ class CodeGenerator:
     - regex_pattern: simplify simple regex patterns (starts with, ends with, equal…)
     - call_shortcut: shortcut function calls if possible
     - disjunction: try to detect disjunctions
-    - or_bag: try or-bag code generation optimization for closed objects
+    - or_bag: if > 0.0, required property pressure for or-bag code generation
     - max_disc_inline: maximum size for inlining a discriminator
     - all_but_one: detect any but one type
     - missing_basics: detect some missing basics
@@ -68,7 +70,7 @@ class CodeGenerator:
     def __init__(
                 self, globs: Symbols, language: Language, fname: str = "check_model", *,
                 prefix: str = "", mark: str|None = None,
-                map_threshold: int = 3, map_share: bool = False, or_bag: bool = True,
+                map_threshold: int = 3, map_share: bool = False, or_bag: float|None = None,
                 may_must_open_threshold: int = 5, must_only_threshold: int = 5,
                 may_only_open_threshold: int = 3,
                 array_unrolling_size: int = 8, partition_threshold: int = 0,
@@ -696,6 +698,8 @@ class CodeGenerator:
             ) -> tuple(Block, float)|None:
         """Generate optimized or-bag check, return None if failed."""
 
+        # TODO improve conds sort
+
         assert isinstance(model, dict) and "|" in model and isinstance(model["|"], list)
         ncases = len(model["|"])
 
@@ -964,7 +968,7 @@ class CodeGenerator:
             code += gen.if_stmt(                                    # if
                 res,                                                #    res
                 gen.lcom("must checks") +                           # then // ...
-                gen.bool_var(res, check) +                          #   and check
+                gen.bool_var(res, check) +                          #   & check
                 self._gen_report(res, f"failed mandatory prop check [{smpath}]", vpath),  # report?
                 gen.report(f"unexpected object [{smpath}]", vpath)   # else report
             )
@@ -973,7 +977,8 @@ class CodeGenerator:
         return (
             gen.if_stmt(                                           # if
                 gen.is_a(val, dict),                               #   val is obj
-                code,                                              # then checks...
+                gen.lcom(f"property pressure: {pressure:.03f}") +       # then // ...
+                code,                                              #    & checks
                 gen.bool_var(res, gen.const(False)) +              # else res = F
                 gen.report(f"unexpected type [{smpath}]", vpath),
                 likely=True,
@@ -1940,20 +1945,23 @@ class CodeGenerator:
             return code + self._gen_report(res, f"unexpected type [{smpath}]", vpath)
 
         tmp: ModelType = {"|": models}
-        # discriminant optimization for list of objects, None if fails or disabled
-        # cost: log n or n search cost + call + needed checks
-        dis_code = self._is_disjunction(jm, tmp, mpath, res, val, vpath, known)
         # or-bag optimization
         # cost: checks, some of which useless
-        orb_code, orb_pressure = self._is_or_bag(jm, tmp, mpath, res, val, vpath, known) or (None, 0.0)
-        # preference depends on pressure TODO parametric pressure?
-        opt_code = dis_code if orb_pressure <= 0.5 else orb_code
+        orb_code, orb_pressure = (
+            self._is_or_bag(jm, tmp, mpath, res, val, vpath, known) or (None, -1.0)) if self._or_bag else (None, -1.0)
+        # dis cost: log n or n search cost + call + needed checks
+        # preference depends on pressure
+        opt_code = orb_code if orb_pressure >= self._or_bag else (
+            self._is_disjunction(jm, tmp, mpath, res, val, vpath, known) or
+            orb_code
+        )
         if opt_code:
+            # add comment about or-bag pressure
             if need_if:
                 return code + gen.if_stmt(gen.not_op(res), opt_code)
             else:
                 return code + opt_code
-        del opt_code, dis_code, orb_code, orb_pressure, tmp
+        del opt_code, orb_code, orb_pressure, tmp
 
         # homogeneous typed list shortcut
         same, expected = all_model_type(models, mpath)
@@ -2811,7 +2819,7 @@ def xstatic_compile(
         unique_opt: bool = True,
         call_shortcut: bool = True,
         disjunction: bool = True,
-        or_bag: bool = True,
+        or_bag: float|None = None,
         all_but_one: bool = True,
         missing_basics: bool = True,
         xor_repeats: bool = True,
@@ -2859,7 +2867,7 @@ def xstatic_compile(
     - max_strcmp_cset: max size for direct str constant set
     - call_shortcut: shortcut function calls when possible
     - disjunction: try to detect disjunctions
-    - or_bag: try or-bag code generation
+    - or_bag: if set, required property pressure for or-bag code generation
     - all_but_one: detect any but one type
     - missing_basics: detect some missing basics
     - xor_repeats: extract repeated models inside a xor
@@ -2898,6 +2906,7 @@ def xstatic_compile(
     gen = CodeGenerator(
         model._globs, target, fname, prefix=prefix, mark=mark,  # type: ignore
         map_share=map_share,
+        or_bag=target.setting("obp", or_bag),
         map_threshold=target.setting("map", map_threshold),
         max_disc_inline=target.setting("mdi", max_disc_inline),
         may_must_open_threshold=target.setting("mmo", may_must_open_threshold),
@@ -2906,7 +2915,7 @@ def xstatic_compile(
         array_unrolling_size=target.setting("aun", array_unrolling_size),
         or_must_prop=target.setting("omu", or_must_prop),
         may_only_open_threshold=target.setting("moo", may_only_open_threshold),
-        sort_must=sort_must, sort_may=sort_may, or_bag=or_bag,
+        sort_must=sort_must, sort_may=sort_may,
         regex_pattern=regex_pattern, call_shortcut=call_shortcut,
         disjunction=disjunction, all_but_one=all_but_one, missing_basics=missing_basics,
         xor_repeats=xor_repeats, xor_is_not=xor_is_not, homogeneous_list=homogeneous_list,

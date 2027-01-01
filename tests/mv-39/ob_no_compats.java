@@ -27,6 +27,7 @@ public class ob_no_compats extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 1.000
             // .'|'
             res = true;
             long shared_must_0 = 0;

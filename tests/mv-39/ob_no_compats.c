@@ -18,6 +18,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     if (likely(json_is_object(val)))
     {
+        // property pressure: 1.000
         // .'|'
         res = true;
         int64_t shared_must_0 = 0;

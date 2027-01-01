@@ -27,6 +27,7 @@ public class ob_musts_opts extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.917
             // .'|'
             res = true;
             long compats_0 = 7;

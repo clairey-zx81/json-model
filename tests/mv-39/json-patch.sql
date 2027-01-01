@@ -24,6 +24,7 @@ DECLARE
 BEGIN
   -- .'$Operation'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.708
     -- .'$Operation'.'|'
     res := TRUE;
     compats_0 := 63;

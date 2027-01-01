@@ -55,6 +55,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # a bag of objects with commonalities
     # .
     if isinstance(val, dict):
+        # property pressure: 0.875
         # .'|'
         res = True
         compats_0: int = 63

@@ -291,9 +291,9 @@ EXPECT: dict[str, int] = {
     "mv-38:verrors:dynpy": 2,
     "mv-38:verrors:ir": 2,
     # mv-39
-    "mv-39:cmp-opts": {"report": False, "or_bag": True, "disjunction": False},
-    "mv-39:models": 8,
-    "mv-39:values": 182,
+    "mv-39:cmp-opts": {"report": False, "or_bag": 0.01, "disjunction": False},
+    "mv-39:models": 9,
+    "mv-39:values": 197,
     # miscellaneous tests
     "bads:models": 77,
     "bads:models:errors-jsm": 5,

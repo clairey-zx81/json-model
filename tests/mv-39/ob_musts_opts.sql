@@ -20,6 +20,7 @@ BEGIN
   -- check for must optimizations
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.917
     -- .'|'
     res := TRUE;
     compats_0 := 7;

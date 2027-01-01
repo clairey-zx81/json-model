@@ -19,6 +19,7 @@ function json_model_1(val, path, rep)
     // .
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 1.000
         // .'|'
         res = true
         let shared_must_0 = 0

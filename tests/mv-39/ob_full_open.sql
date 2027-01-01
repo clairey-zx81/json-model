@@ -19,6 +19,7 @@ BEGIN
   -- or-bag for fully open objects
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'|'
     res := TRUE;
     compats_0 := 3;

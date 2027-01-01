@@ -253,9 +253,9 @@ Maximum size of simple array unrolling.
 
 Whether to try to detect disjunctions, aka discriminating properties.
 
-=item B<--or-bag> B<--no-or-bag>
+=item B<--or-bag PRESSURE> B<--no-or-bag>
 
-Whether to try or-bag code generation.
+Required object property pressure to use or-bag code generation.
 
 =item B<--all-but-one> B<--no-all-but-one>
 
