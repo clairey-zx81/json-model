@@ -13,16 +13,18 @@
 - [x] static: or-bag better sort mif conditions
 - [x] static: or-bag shorten code when setting empty compats
 - [x] bench: reactivate clang-22
+- [x] model: fix or-bag unoptimized regex
+- [ ] gen: move hexa hint to const
+- [ ] front: add compilation options as comments to generated code
+- [ ] static: improve startswith regex option under singleline, eg `/^x\\-.*$/`?
 - [ ] bench: investigate why some python runs are so slow (helm, cypress, deno, jsconfig, stylecop, unreal)
 - [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
 - [ ] iropt: optimize "ifs ... then X ... then X ..." as "if or(...) then X"
 - [ ] static: extend or-bag to accept _typed_ fully open objects
-- [ ] front: add compilation options as comments to generated code
 - [ ] front: add --clamp-ints on compiler input
 - [ ] static: devise per-language cost model to compare disjunct vs or-bag vs others
-- [ ] gen: move hexa hint to const
 - [ ] langs: set "mdi" default setting depending on languages, currently disabled (probably minimal effect)
 - [ ] spec: edition _rename_ can _move_ using a path target
 - [ ] spec: edition could performe multiples copies at differing depth?

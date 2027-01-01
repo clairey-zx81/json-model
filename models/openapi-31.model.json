@@ -60,9 +60,9 @@
     },
     "License": {
       "|": [
-        { "name": "", "identifier": "", "/^x\\-.*$/": "$ANY" },
-        { "name": "", "url": "$URL", "/^x\\-.*$/": "$ANY" },
-        { "name": "", "/^x\\-.*$/": "$ANY" }
+        { "name": "", "identifier": "", "/^x-/": "$ANY" },
+        { "name": "", "url": "$URL", "/^x-/": "$ANY" },
+        { "name": "", "/^x-/": "$ANY" }
       ]
     },
     "Server": {

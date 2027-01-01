@@ -282,7 +282,7 @@ class CodeGenerator:
             elif seq := re.match(r"^/\^(([^[({|.+*?\\^$]|\\[([{|.+*?^$])+)\$/$", regex):  # streq
                 return gen.str_cmp(sval, "=", gen.const(unescape_re(seq.group(1))))
 
-        # genera case
+        # general case
         fun = self._regex(jm, regex, path)
         return gen.str_check_call(fun, sval, path)
 
