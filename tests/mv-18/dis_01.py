@@ -21,108 +21,7 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     checker = check_model_map[name]
     return checker(val, [], rep)
 
-_jm_map_0: ConstMap = ConstMap()
 check_model_map: PropMap
-
-# object .'|'.0
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'|'.0]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.'|'.0]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("tag", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <tag> [.'|'.0]", path))
-        return False
-    lpath = (path + [ "tag" ]) if path is not None else None
-    # .'|'.0.tag
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 18
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"=18\" [.'|'.0.tag]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <tag> [.'|'.0]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <a> [.'|'.0]", path))
-        return False
-    lpath = (path + [ "a" ]) if path is not None else None
-    # .'|'.0.a
-    res = isinstance(pval, str)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"\" [.'|'.0.a]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <a> [.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .'|'.1
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'|'.1]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.'|'.1]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("tag", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <tag> [.'|'.1]", path))
-        return False
-    lpath = (path + [ "tag" ]) if path is not None else None
-    # .'|'.1.tag
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 42
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"=42\" [.'|'.1.tag]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <tag> [.'|'.1]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <b> [.'|'.1]", path))
-        return False
-    lpath = (path + [ "b" ]) if path is not None else None
-    # .'|'.1.b
-    res = isinstance(pval, str)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"\" [.'|'.1.b]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <b> [.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .'|'.2
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'|'.2]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.'|'.2]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("tag", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <tag> [.'|'.2]", path))
-        return False
-    lpath = (path + [ "tag" ]) if path is not None else None
-    # .'|'.2.tag
-    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 1024
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"=1024\" [.'|'.2.tag]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <tag> [.'|'.2]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <c> [.'|'.2]", path))
-        return False
-    lpath = (path + [ "c" ]) if path is not None else None
-    # .'|'.2.c
-    res = isinstance(pval, str)
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"\" [.'|'.2.c]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <c> [.'|'.2]", lpath if path is not None else None))
-        return False
-    return True
-
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
@@ -130,9 +29,11 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # disjunction on an integer
     # .
     if isinstance(val, dict):
+        # property pressure: 0.500
         # .'|'
         res = True
         compats_0: int = 7
+        shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
         must_2_0: int = 0
@@ -143,13 +44,13 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: int = pval_0
                     if tpval_0 == 18:
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 42:
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 1024:
                         compats_0 &= 0x4
-                        must_2_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
@@ -188,7 +89,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 1)
             if not res:
                 rep is None or rep.append(("failed mandatory prop check [.'|']", path))
         else:
@@ -207,10 +108,6 @@ def check_model_init():
     global initialized
     if not initialized:
         initialized = True
-        global _jm_map_0
-        _jm_map_0[18] = _jm_obj_0
-        _jm_map_0[42] = _jm_obj_1
-        _jm_map_0[1024] = _jm_obj_2
         global check_model_map
         check_model_map = {
             "": json_model_1,

@@ -27,6 +27,7 @@ public class prop_discriminant_2 extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.323
             // .'|'
             res = true;
             long compats_0 = 31;
@@ -46,13 +47,6 @@ public class prop_discriminant_2 extends ModelChecker
                     // .'|'.*.a
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     shared_must_0 += 1;
-                }
-                else if (prop_0.compareTo("b") == 0)
-                {
-                    // .'|'.*.b
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x1;
-                    must_0_0 += 1;
                 }
                 else if (prop_0.compareTo("c") == 0)
                 {
@@ -78,41 +72,18 @@ public class prop_discriminant_2 extends ModelChecker
                     must_3_0 += 1;
                     must_4_0 += 1;
                 }
+                else if (prop_0.compareTo("b") == 0)
+                {
+                    // .'|'.*.b
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
+                }
                 else if (prop_0.compareTo("z") == 0)
                 {
                     // .'|'.*.z
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x3;
-                }
-                else if (prop_0.compareTo("w") == 0)
-                {
-                    // .'|'.*.w
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x1;
-                }
-                else if (prop_0.compareTo("v") == 0)
-                {
-                    // .'|'.*.v
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x2;
-                }
-                else if (prop_0.compareTo("u") == 0)
-                {
-                    // .'|'.*.u
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x4;
-                }
-                else if (prop_0.compareTo("x") == 0)
-                {
-                    // .'|'.*.x
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x4;
-                }
-                else if (prop_0.compareTo("s") == 0)
-                {
-                    // .'|'.*.s
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x8;
                 }
                 else if (prop_0.compareTo("q") == 0)
                 {
@@ -125,6 +96,36 @@ public class prop_discriminant_2 extends ModelChecker
                     // .'|'.*.r
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x10;
+                }
+                else if (prop_0.compareTo("s") == 0)
+                {
+                    // .'|'.*.s
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x8;
+                }
+                else if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x4;
+                }
+                else if (prop_0.compareTo("v") == 0)
+                {
+                    // .'|'.*.v
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x2;
+                }
+                else if (prop_0.compareTo("w") == 0)
+                {
+                    // .'|'.*.w
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x1;
+                }
+                else if (prop_0.compareTo("x") == 0)
+                {
+                    // .'|'.*.x
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x4;
                 }
                 else
                     // closed

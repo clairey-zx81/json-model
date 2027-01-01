@@ -10,9 +10,8 @@ import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
 let _jm_cst_0 = new Set()
-let _jm_map_0 = new Map()
 let _jm_cst_1 = new Set()
-let _jm_map_1 = new Map()
+let _jm_map_0 = new Map()
 export var check_model_map = new Map()
 
 // check $oA (.'$oA')
@@ -106,7 +105,6 @@ function json_model_3(val, path, rep)
     return true
 }
 
-
 // check $oC (.'$oC')
 function json_model_4(val, path, rep)
 {
@@ -114,28 +112,14 @@ function json_model_4(val, path, rep)
     // .'$oC'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 1.000
         // .'$oC'.'|'
         res = true
         let compats_0 = 3
         let shared_must_0 = 0
-        let must_0_0 = 0
-        let must_1_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "v")
-            {
-                // .'$oC'.'|'.*.v
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
-                if (res)
-                    shared_must_0 += 1
-                else
-                {
-                    rep !== null && rep.push(["not a 1 strict int [.'$oC'.'|'.*.v]", path])
-                    compats_0 = 0x0
-                    res = true
-                }
-            }
-            else if (prop_0 == "t")
+            if (prop_0 == "t")
             {
                 // .'$oC'.'|'.*.t
                 if (typeof pval_0 == 'string')
@@ -144,17 +128,17 @@ function json_model_4(val, path, rep)
                     if (tpval_0 == "e")
                     {
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "f")
                     {
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "d")
                     {
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     }
                     else
                         // unexpected const value
@@ -163,6 +147,15 @@ function json_model_4(val, path, rep)
                 else
                     // unexpected value type
                     compats_0 = 0x0
+            }
+            else if (prop_0 == "v")
+            {
+                // .'$oC'.'|'.*.v
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
+                if (! res)
+                    rep !== null && rep.push(["not a 1 strict int [.'$oC'.'|'.*.v]", path])
+                // only true if res
+                shared_must_0 += 1
             }
             else
             {
@@ -179,7 +172,7 @@ function json_model_4(val, path, rep)
         if (res)
         {
             // must checks
-            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1)
+            res = shared_must_0 == 2
             if (! res)
                 rep !== null && rep.push(["failed mandatory prop check [.'$oC'.'|']", path])
         }
@@ -293,12 +286,12 @@ function json_model_1(val, path, rep)
     let res = val !== null && typeof val == 'object' && !Array.isArray(val)
     if (res)
     {
-        let tag_1
-        if ((tag_1 = val["t"]) != null)
+        let tag_0
+        if ((tag_0 = val["t"]) != null)
         {
-            let fun_1 = _jm_map_1.get(tag_1)
-            if (fun_1 !== undefined)
-                res = fun_1(val, path, rep)
+            let fun_0 = _jm_map_0.get(tag_0)
+            if (fun_0 !== undefined)
+                res = fun_0(val, path, rep)
             else
             {
                 res = false
@@ -328,14 +321,11 @@ export function check_model_init()
         runtime.jm_set_rx(RegExp)
         _jm_cst_0.add("b")
         _jm_cst_0.add("c")
-        _jm_map_0.set("e", json_model_6)
-        _jm_map_0.set("f", json_model_6)
-        _jm_map_0.set("d", json_model_5)
         _jm_cst_1.add("e")
         _jm_cst_1.add("f")
-        _jm_map_1.set("a", json_model_2)
-        _jm_map_1.set("b", json_model_3)
-        _jm_map_1.set("c", json_model_3)
+        _jm_map_0.set("a", json_model_2)
+        _jm_map_0.set("b", json_model_3)
+        _jm_map_0.set("c", json_model_3)
         check_model_map.set("", json_model_1)
         check_model_map.set("oA", json_model_2)
         check_model_map.set("oB", json_model_3)

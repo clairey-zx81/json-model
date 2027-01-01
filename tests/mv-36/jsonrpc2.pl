@@ -267,6 +267,7 @@ sub json_model_5($$$)
             # .'$BatchRequest'.'@'.0
             if (jm_is_object($arr_0_item))
             {
+                # property pressure: 0.875
                 # .'$BatchRequest'.'@'.0.'|'
                 $res = 1;
                 my $compats_0 = 3;
@@ -276,19 +277,19 @@ sub json_model_5($$$)
                 for my $prop_0 (sort keys %$arr_0_item)
                 {
                     my $pval_0 = $$arr_0_item{$prop_0};
-                    if ($prop_0 eq "jsonrpc")
-                    {
-                        # .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
-                        $res = jm_is_string($pval_0) && $pval_0 eq "2.0";
-                        push @$rep, ["unexpected value for model \"_2.0\" [.'\$BatchRequest'.'\@'.0.'|'.*.jsonrpc]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
-                        $shared_must_0++;
-                    }
-                    elsif ($prop_0 eq "method")
+                    if ($prop_0 eq "method")
                     {
                         # .'$BatchRequest'.'@'.0.'|'.*.method
                         # "/./"
                         $res = jm_is_string($pval_0) && _jm_re_0($pval_0, defined $path ? $arr_0_lpath : undef, $rep);
                         push @$rep, ["unexpected value for model \"/./\" [.'\$BatchRequest'.'\@'.0.'|'.*.method]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
+                        $shared_must_0++;
+                    }
+                    elsif ($prop_0 eq "jsonrpc")
+                    {
+                        # .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                        $res = jm_is_string($pval_0) && $pval_0 eq "2.0";
+                        push @$rep, ["unexpected value for model \"_2.0\" [.'\$BatchRequest'.'\@'.0.'|'.*.jsonrpc]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
                         $shared_must_0++;
                     }
                     elsif ($prop_0 eq "id")
@@ -666,6 +667,7 @@ sub json_model_9($$$)
             # .'$BatchResponse'.'@'.0
             if (jm_is_object($arr_1_item))
             {
+                # property pressure: 0.750
                 # .'$BatchResponse'.'@'.0.'|'
                 $res = 1;
                 my $compats_1 = 3;
@@ -676,26 +678,19 @@ sub json_model_9($$$)
                 for my $prop_1 (sort keys %$arr_1_item)
                 {
                     my $pval_1 = $$arr_1_item{$prop_1};
-                    if ($prop_1 eq "jsonrpc")
-                    {
-                        # .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
-                        $res = jm_is_string($pval_1) && $pval_1 eq "2.0";
-                        push @$rep, ["unexpected value for model \"_2.0\" [.'\$BatchResponse'.'\@'.0.'|'.*.jsonrpc]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
-                        $shared_must_1++;
-                    }
-                    elsif ($prop_1 eq "id")
+                    if ($prop_1 eq "id")
                     {
                         # .'$BatchResponse'.'@'.0.'|'.*.id
                         $res = json_model_2($pval_1, defined $path ? $arr_1_lpath : undef, $rep);
                         push @$rep, ["unexpected value for model \"\$Id\" [.'\$BatchResponse'.'\@'.0.'|'.*.id]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
                         $shared_must_1++;
                     }
-                    elsif ($prop_1 eq "result")
+                    elsif ($prop_1 eq "jsonrpc")
                     {
-                        # .'$BatchResponse'.'@'.0.'|'.*.result
-                        $res = 1;
-                        $compats_1 &= 0x1;
-                        $must_0_1++;
+                        # .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                        $res = jm_is_string($pval_1) && $pval_1 eq "2.0";
+                        push @$rep, ["unexpected value for model \"_2.0\" [.'\$BatchResponse'.'\@'.0.'|'.*.jsonrpc]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
+                        $shared_must_1++;
                     }
                     elsif ($prop_1 eq "error")
                     {
@@ -704,6 +699,13 @@ sub json_model_9($$$)
                         push @$rep, ["unexpected element [.'\$BatchResponse'.'\@'.0.'|'.*.error]", defined $path ? $arr_1_lpath : undef] if defined $rep and not $res;
                         $compats_1 &= 0x2;
                         $must_1_1++;
+                    }
+                    elsif ($prop_1 eq "result")
+                    {
+                        # .'$BatchResponse'.'@'.0.'|'.*.result
+                        $res = 1;
+                        $compats_1 &= 0x1;
+                        $must_0_1++;
                     }
                     else
                     {

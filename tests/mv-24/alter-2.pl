@@ -15,11 +15,6 @@ use constant JMC_VERSION => "2";
 sub json_model_2($$$);
 my %_jm_cst_0;
 sub json_model_3($$$);
-sub _jm_obj_0($$$);
-my %_jm_cst_1;
-sub _jm_obj_1($$$);
-my %_jm_map_0;
-my %_jm_map_1;
 sub json_model_4($$$);
 sub json_model_1($$$);
 my %check_model_map;
@@ -65,47 +60,6 @@ sub json_model_3($$$)
     return jm_is_string($pval);
 }
 
-# object .'$alternative'.'|'.0
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$alternative'.'|'.0.t
-    my $res = jm_is_string($pval) && $pval eq "a";
-    return 0 unless $res;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    # .'$alternative'.'|'.0.a
-    return jm_is_string($pval);
-}
-
-
-# object .'$alternative'.'|'.1
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"u"};
-    $pval = $$val{"u"};
-    # .'$alternative'.'|'.1.u
-    my $res = jm_is_string($pval) && exists $_jm_cst_1{$pval};
-    return 0 unless $res;
-    return 0 unless exists $$val{"bc"};
-    $pval = $$val{"bc"};
-    # .'$alternative'.'|'.1.bc
-    return jm_is_string($pval);
-}
-
-
-
 # check $alternative (.'$alternative')
 sub json_model_4($$$)
 {
@@ -115,6 +69,7 @@ sub json_model_4($$$)
     # .'$alternative'
     if (jm_is_object($val))
     {
+        # property pressure: 0.500
         # .'$alternative'.'|'
         $res = 1;
         my $compats_0 = 15;
@@ -126,7 +81,45 @@ sub json_model_4($$$)
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "u")
+            if ($prop_0 eq "t")
+            {
+                # .'$alternative'.'|'.*.t
+                if (jm_is_string($pval_0))
+                {
+                    my $tpval_0 = $pval_0;
+                    if ($tpval_0 eq "a")
+                    {
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
+                    }
+                    elsif ($tpval_0 eq "e")
+                    {
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
+                    }
+                    elsif ($tpval_0 eq "f")
+                    {
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
+                    }
+                    elsif ($tpval_0 eq "g")
+                    {
+                        $compats_0 &= 0x8;
+                        $must_3_0++;
+                    }
+                    else
+                    {
+                        # unexpected const value
+                        $res = 0;
+                    }
+                }
+                else
+                {
+                    # unexpected value type
+                    $res = 0;
+                }
+            }
+            elsif ($prop_0 eq "u")
             {
                 # .'$alternative'.'|'.*.u
                 if (jm_is_string($pval_0))
@@ -166,13 +159,6 @@ sub json_model_4($$$)
                 $compats_0 &= 0x1;
                 $must_0_0++;
             }
-            elsif ($prop_0 eq "bc")
-            {
-                # .'$alternative'.'|'.*.bc
-                $res = jm_is_string($pval_0);
-                $compats_0 &= 0x2;
-                $must_1_0++;
-            }
             elsif ($prop_0 eq "d")
             {
                 # .'$alternative'.'|'.*.d
@@ -180,50 +166,19 @@ sub json_model_4($$$)
                 $compats_0 &= 0x4;
                 $must_2_0++;
             }
+            elsif ($prop_0 eq "bc")
+            {
+                # .'$alternative'.'|'.*.bc
+                $res = jm_is_string($pval_0);
+                $compats_0 &= 0x2;
+                $must_1_0++;
+            }
             elsif ($prop_0 eq "efg")
             {
                 # .'$alternative'.'|'.*.efg
                 $res = jm_is_string($pval_0);
                 $compats_0 &= 0x8;
                 $must_3_0++;
-            }
-            elsif ($prop_0 eq "t")
-            {
-                # .'$alternative'.'|'.*.t
-                if (jm_is_string($pval_0))
-                {
-                    my $tpval_0 = $pval_0;
-                    if ($tpval_0 eq "a")
-                    {
-                        $compats_0 &= 0x1;
-                        $must_0_0++;
-                    }
-                    elsif ($tpval_0 eq "e")
-                    {
-                        $compats_0 &= 0x8;
-                        $must_3_0++;
-                    }
-                    elsif ($tpval_0 eq "f")
-                    {
-                        $compats_0 &= 0x8;
-                        $must_3_0++;
-                    }
-                    elsif ($tpval_0 eq "g")
-                    {
-                        $compats_0 &= 0x8;
-                        $must_3_0++;
-                    }
-                    else
-                    {
-                        # unexpected const value
-                        $res = 0;
-                    }
-                }
-                else
-                {
-                    # unexpected value type
-                    $res = 0;
-                }
             }
             else
             {
@@ -266,21 +221,6 @@ sub check_model_init()
             "f" => 1,
             "g" => 1,
         );
-        %_jm_cst_1 = (
-            "b" => 1,
-            "c" => 1,
-        );
-        %_jm_map_0 = (
-            "a" => \&_jm_obj_0,
-            "e" => \&json_model_3,
-            "f" => \&json_model_3,
-            "g" => \&json_model_3,
-        );
-        %_jm_map_1 = (
-            "b" => \&_jm_obj_1,
-            "c" => \&_jm_obj_1,
-            "d" => \&json_model_2,
-        );
         %check_model_map = (
             "" => \&json_model_4,
             "d" => \&json_model_2,
@@ -296,9 +236,6 @@ sub check_model_free()
     {
         $initialized = 0;
         %_jm_cst_0 = ();
-        %_jm_cst_1 = ();
-        %_jm_map_0 = ();
-        %_jm_map_1 = ();
         %check_model_map = ();
     }
 }

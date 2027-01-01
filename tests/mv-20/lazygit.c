@@ -19,13 +19,13 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_2_str_test(const char *);
 static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static INLINE bool _jm_cst_3_str_test(const char *);
 static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static jm_constmap_t _jm_map_0_tab[4];
-static INLINE bool _jm_cst_3_str_test(const char *);
+static bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static jm_constmap_t _jm_map_0_tab[4];
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_4_str_test(const char *);
 static bool _jm_obj_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -320,8 +320,93 @@ static INLINE bool _jm_cst_2_str_test(const char *s)
     ;
 }
 
-// object .'$Prompts'.'|'.0
+// object .'$Prompts'.'|'.*.options.'@'.0
 static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    if (unlikely(! json_is_object(val)))
+    {
+        if (rep) jm_report_add_entry(rep, "not an object [.'$Prompts'.'|'.*.options.'@'.0]", path);
+        return false;
+    }
+    bool res;
+    int64_t must_count = 0;
+    const char *prop;
+    json_t *pval;
+    json_object_foreach((json_t *) val, prop, pval)
+    {
+        jm_path_t lpath_0 = (jm_path_t) { prop, 0, path, NULL };
+        if (jm_str_eq_6(prop, 0x00000065756c6176LL))
+        {
+            // handle must value property
+            must_count += 1;
+            // .'$Prompts'.'|'.*.options.'@'.0.value
+            res = json_model_8(pval, (path ? &lpath_0 : NULL), rep);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? &lpath_0 : NULL));
+                return false;
+            }
+            continue;
+        }
+        if (jm_str_eq_8(prop, 0x7470697263736564LL) && jm_str_eq_4(prop + 8, 0x006e6f69))
+        {
+            // handle may description property
+            // .'$Prompts'.'|'.*.options.'@'.0.description
+            res = json_is_string(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? &lpath_0 : NULL));
+                return false;
+            }
+            continue;
+        }
+        else if (likely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
+        {
+            // handle may name property
+            // .'$Prompts'.'|'.*.options.'@'.0.name
+            res = json_is_string(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? &lpath_0 : NULL));
+                return false;
+            }
+            continue;
+        }
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path ? &lpath_0 : NULL));
+        return false;
+    }
+    if (unlikely(must_count != 1))
+    {
+        if (likely(rep != NULL))
+        {
+            if (! (json_object_get(val, "value") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path);
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
+static INLINE bool _jm_cst_3_str_test(const char *s)
+{
+    return
+           jm_str_eq_5(s, 0x0000000073666572LL)  // "refs"
+        || jm_str_eq_5(s, 0x0000000073676174LL)  // "tags"
+        || jm_str_eq_6(s, 0x00000073656c6966LL)  // "files"
+        || jm_str_eq_8(s, 0x0073726f68747561LL)  // "authors"
+        || jm_str_eq_8(s, 0x007365746f6d6572LL)  // "remotes"
+        || jm_str_eq_8(s, 0x736568636e617262LL) && jm_str_eq_0(s + 8)  // "branches"
+        || jm_str_eq_8(s, 0x724265746f6d6572LL) && jm_str_eq_7(s + 8, 0x0000736568636e61LL)  // "remoteBranches"
+    ;
+}
+
+// object .'$Prompts'.'|'.0
+static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -334,7 +419,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_0 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_1 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -343,8 +428,8 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && jm_str_eq_6(jm_json_string_value(pval), 0x0000007475706e69LL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"input\" [.'$Prompts'.'|'.0.type]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.type]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"input\" [.'$Prompts'.'|'.0.type]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.type]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -354,11 +439,11 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must title property
             must_count += 1;
             // .'$Prompts'.'|'.0.title
-            res = json_model_6(pval, (path ? &lpath_0 : NULL), rep);
+            res = json_model_6(pval, (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.0.title]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.title]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.0.title]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.title]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -368,11 +453,11 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must key property
             must_count += 1;
             // .'$Prompts'.'|'.0.key
-            res = json_model_7(pval, (path ? &lpath_0 : NULL), rep);
+            res = json_model_7(pval, (path ? &lpath_1 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.0.key]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.key]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.0.key]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.0.key]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -384,8 +469,8 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.0.initialValue]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.0.initialValue]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.0.initialValue]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.0.initialValue]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -396,47 +481,48 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
             // .'$Prompts'.'|'.0.suggestions
             if (likely(json_is_object(pval)))
             {
+                // property pressure: 0.500
                 // .'$Prompts'.'|'.0.suggestions.'|'
                 res = true;
-                int64_t compats_0 = 3;
-                int64_t must_0_0 = 0;
-                int64_t must_1_0 = 0;
-                const char *prop_0;
-                json_t *pval_0;
-                json_object_foreach((json_t *) pval, prop_0, pval_0)
+                int64_t compats_2 = 3;
+                int64_t must_0_2 = 0;
+                int64_t must_1_2 = 0;
+                const char *prop_2;
+                json_t *pval_2;
+                json_object_foreach((json_t *) pval, prop_2, pval_2)
                 {
-                    if (jm_str_eq_7(prop_0, 0x0000746573657270LL))
+                    if (jm_str_eq_7(prop_2, 0x0000746573657270LL))
                     {
                         // .'$Prompts'.'|'.0.suggestions.'|'.*.preset
-                        res = json_is_string(pval_0) && _jm_cst_2_str_test(json_string_value(pval_0));
+                        res = json_is_string(pval_2) && _jm_cst_3_str_test(json_string_value(pval_2));
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path ? &lpath_0 : NULL));
+                            if (rep) jm_report_add_entry(rep, "value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path ? &lpath_1 : NULL));
                         }
-                        compats_0 &= 0x1;
-                        must_0_0 += 1;
+                        compats_2 &= 0x1;
+                        must_0_2 += 1;
                     }
-                    else if (jm_str_eq_8(prop_0, 0x00646e616d6d6f63LL))
+                    else if (jm_str_eq_8(prop_2, 0x00646e616d6d6f63LL))
                     {
                         // .'$Prompts'.'|'.0.suggestions.'|'.*.command
-                        res = json_is_string(pval_0);
+                        res = json_is_string(pval_2);
                         if (unlikely(! res))
                         {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path ? &lpath_0 : NULL));
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path ? &lpath_1 : NULL));
                         }
-                        compats_0 &= 0x2;
-                        must_1_0 += 1;
+                        compats_2 &= 0x2;
+                        must_1_2 += 1;
                     }
                     else
                     {
                         // closed
                         res = false;
-                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_1 : NULL));
                     }
-                    if (unlikely(compats_0 == 0x0))
+                    if (unlikely(compats_2 == 0x0))
                     {
                         res = false;
-                        if (rep) jm_report_add_entry(rep, "no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                        if (rep) jm_report_add_entry(rep, "no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_1 : NULL));
                     }
                     if (unlikely(! res))
                         break;
@@ -444,30 +530,30 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
                 if (res)
                 {
                     // must checks
-                    res = (compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1;
+                    res = (compats_2 & 0x1) && must_0_2 == 1 || (compats_2 & 0x2) && must_1_2 == 1;
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                        if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_1 : NULL));
                     }
                 }
                 else
                 {
-                    if (rep) jm_report_add_entry(rep, "unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                    if (rep) jm_report_add_entry(rep, "unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_1 : NULL));
                 }
             }
             else
             {
                 res = false;
-                if (rep) jm_report_add_entry(rep, "unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path ? &lpath_1 : NULL));
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.0.suggestions]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.0.suggestions]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.0]", (path ? &lpath_0 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.0]", (path ? &lpath_1 : NULL));
         return false;
     }
     if (unlikely(must_count != 3))
@@ -493,7 +579,7 @@ static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.1
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -506,7 +592,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_1 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_2 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -515,8 +601,8 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && jm_str_eq_8(jm_json_string_value(pval), 0x006d7269666e6f63LL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path ? &lpath_1 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
@@ -526,11 +612,11 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must title property
             must_count += 1;
             // .'$Prompts'.'|'.1.title
-            res = json_model_6(pval, (path ? &lpath_1 : NULL), rep);
+            res = json_model_6(pval, (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path ? &lpath_1 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
@@ -540,11 +626,11 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must key property
             must_count += 1;
             // .'$Prompts'.'|'.1.key
-            res = json_model_7(pval, (path ? &lpath_1 : NULL), rep);
+            res = json_model_7(pval, (path ? &lpath_2 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path ? &lpath_1 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
@@ -556,13 +642,13 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path ? &lpath_1 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.1.body]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.1.body]", (path ? &lpath_2 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.1]", (path ? &lpath_1 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.1]", (path ? &lpath_2 : NULL));
         return false;
     }
     if (unlikely(must_count != 3))
@@ -588,7 +674,7 @@ static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.2.options.'@'.0
-static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -601,17 +687,17 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_3 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_4 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_6(prop, 0x00000065756c6176LL))
         {
             // handle must value property
             must_count += 1;
             // .'$Prompts'.'|'.2.options.'@'.0.value
-            res = json_model_8(pval, (path ? &lpath_3 : NULL), rep);
+            res = json_model_8(pval, (path ? &lpath_4 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -623,8 +709,8 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
@@ -636,13 +722,13 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? &lpath_4 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path ? &lpath_3 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path ? &lpath_4 : NULL));
         return false;
     }
     if (unlikely(must_count != 1))
@@ -660,7 +746,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.2
-static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -673,7 +759,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_2 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_3 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -682,8 +768,8 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && jm_str_eq_5(jm_json_string_value(pval), 0x00000000756e656dLL);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menu\" [.'$Prompts'.'|'.2.type]", (path ? &lpath_2 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.type]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menu\" [.'$Prompts'.'|'.2.type]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.type]", (path ? &lpath_3 : NULL));
                 return false;
             }
             continue;
@@ -693,11 +779,11 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must title property
             must_count += 1;
             // .'$Prompts'.'|'.2.title
-            res = json_model_6(pval, (path ? &lpath_2 : NULL), rep);
+            res = json_model_6(pval, (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.2.title]", (path ? &lpath_2 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.title]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.2.title]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.title]", (path ? &lpath_3 : NULL));
                 return false;
             }
             continue;
@@ -707,11 +793,11 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must key property
             must_count += 1;
             // .'$Prompts'.'|'.2.key
-            res = json_model_7(pval, (path ? &lpath_2 : NULL), rep);
+            res = json_model_7(pval, (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.2.key]", (path ? &lpath_2 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.key]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.2.key]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.key]", (path ? &lpath_3 : NULL));
                 return false;
             }
             continue;
@@ -725,40 +811,40 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_array(pval);
             if (likely(res))
             {
-                size_t arr_2_idx;
-                json_t *arr_2_item;
-                jm_json_array_foreach(pval, arr_2_idx, arr_2_item)
+                size_t arr_3_idx;
+                json_t *arr_3_item;
+                jm_json_array_foreach(pval, arr_3_idx, arr_3_item)
                 {
-                    jm_path_t arr_2_lpath = (jm_path_t) { NULL, arr_2_idx, (path ? &lpath_2 : NULL), NULL };
+                    jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, (path ? &lpath_3 : NULL), NULL };
                     // .'$Prompts'.'|'.2.options.'@'.0
-                    res = _jm_obj_3(arr_2_item, ((path ? &lpath_2 : NULL) ? &arr_2_lpath : NULL), rep);
+                    res = _jm_obj_4(arr_3_item, ((path ? &lpath_3 : NULL) ? &arr_3_lpath : NULL), rep);
                     if (unlikely(! res))
                     {
-                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path ? &lpath_2 : NULL) ? &arr_2_lpath : NULL));
+                        if (rep) jm_report_add_entry(rep, "unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path ? &lpath_3 : NULL) ? &arr_3_lpath : NULL));
                         break;
                     }
                 }
             }
             if (likely(res))
             {
-                res = jm_obj_array_is_unique(pval, (path ? &lpath_2 : NULL), rep);
+                res = jm_obj_array_is_unique(pval, (path ? &lpath_3 : NULL), rep);
                 if (unlikely(! res))
                 {
-                    if (rep) jm_report_add_entry(rep, "constraints failed [.'$Prompts'.'|'.2.options]", (path ? &lpath_2 : NULL));
+                    if (rep) jm_report_add_entry(rep, "constraints failed [.'$Prompts'.'|'.2.options]", (path ? &lpath_3 : NULL));
                 }
             }
             else
             {
-                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Prompts'.'|'.2.options.'@']", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Prompts'.'|'.2.options.'@']", (path ? &lpath_3 : NULL));
             }
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.2.options]", (path ? &lpath_3 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2]", (path ? &lpath_2 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.2]", (path ? &lpath_3 : NULL));
         return false;
     }
     if (unlikely(must_count != 4))
@@ -788,7 +874,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'$Prompts'.'|'.3
-static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -801,7 +887,7 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_4 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_5 = (jm_path_t) { prop, 0, path, NULL };
         if (unlikely(jm_str_eq_5(prop, 0x0000000065707974LL)))
         {
             // handle must type property
@@ -811,8 +897,8 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && ((sval_0 = jm_json_string_value(pval)), jm_str_eq_8(sval_0, 0x6d6f7246756e656dLL) && jm_str_eq_8(sval_0 + 8, 0x00646e616d6d6f43LL));
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -822,11 +908,11 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must title property
             must_count += 1;
             // .'$Prompts'.'|'.3.title
-            res = json_model_6(pval, (path ? &lpath_4 : NULL), rep);
+            res = json_model_6(pval, (path ? &lpath_5 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -836,11 +922,11 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             // handle must key property
             must_count += 1;
             // .'$Prompts'.'|'.3.key
-            res = json_model_7(pval, (path ? &lpath_4 : NULL), rep);
+            res = json_model_7(pval, (path ? &lpath_5 : NULL), rep);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -853,8 +939,8 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -866,8 +952,8 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -879,8 +965,8 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
@@ -892,13 +978,13 @@ static INLINE bool _jm_obj_4(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_4 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_4 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_5 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path ? &lpath_5 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.3]", (path ? &lpath_4 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.3]", (path ? &lpath_5 : NULL));
         return false;
     }
     if (unlikely(must_count != 4))
@@ -934,364 +1020,34 @@ static INLINE jm_check_fun_t _jm_map_0(json_t *val)
     return jm_search_constmap(&cst, _jm_map_0_tab, 4);
 }
 
-static INLINE bool _jm_cst_3_str_test(const char *s)
-{
-    return
-           jm_str_eq_5(s, 0x0000000073666572LL)  // "refs"
-        || jm_str_eq_5(s, 0x0000000073676174LL)  // "tags"
-        || jm_str_eq_6(s, 0x00000073656c6966LL)  // "files"
-        || jm_str_eq_8(s, 0x0073726f68747561LL)  // "authors"
-        || jm_str_eq_8(s, 0x007365746f6d6572LL)  // "remotes"
-        || jm_str_eq_8(s, 0x736568636e617262LL) && jm_str_eq_0(s + 8)  // "branches"
-        || jm_str_eq_8(s, 0x724265746f6d6572LL) && jm_str_eq_7(s + 8, 0x0000736568636e61LL)  // "remoteBranches"
-    ;
-}
-
-// object .'$Prompts'.'|'.*.options.'@'.0
-static INLINE bool _jm_obj_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$Prompts'.'|'.*.options.'@'.0]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_5 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_6(prop, 0x00000065756c6176LL))
-        {
-            // handle must value property
-            must_count += 1;
-            // .'$Prompts'.'|'.*.options.'@'.0.value
-            res = json_model_8(pval, (path ? &lpath_5 : NULL), rep);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? &lpath_5 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (jm_str_eq_8(prop, 0x7470697263736564LL) && jm_str_eq_4(prop + 8, 0x006e6f69))
-        {
-            // handle may description property
-            // .'$Prompts'.'|'.*.options.'@'.0.description
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? &lpath_5 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_5(prop, 0x00000000656d616eLL)))
-        {
-            // handle may name property
-            // .'$Prompts'.'|'.*.options.'@'.0.name
-            res = json_is_string(pval);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? &lpath_5 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? &lpath_5 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path ? &lpath_5 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 1))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "value") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
 // check $Prompts (.'$Prompts')
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    bool res;
     // .'$Prompts'
-    if (likely(json_is_object(val)))
+    bool res = json_is_object(val);
+    if (likely(res))
     {
-        // .'$Prompts'.'|'
-        res = true;
-        int64_t compats_1 = 15;
-        int64_t shared_must_1 = 0;
-        int64_t must_0_1 = 0;
-        int64_t must_1_1 = 0;
-        int64_t must_2_0 = 0;
-        int64_t must_3_0 = 0;
-        const char *prop_1;
-        json_t *pval_1;
-        json_object_foreach((json_t *) val, prop_1, pval_1)
+        json_t * tag_0;
+        if (likely((tag_0 = json_object_get(val, "type")) != NULL))
         {
-            if (jm_str_eq_6(prop_1, 0x000000656c746974LL))
-            {
-                // .'$Prompts'.'|'.*.title
-                res = json_model_6(pval_1, path, rep);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.*.title]", path);
-                }
-                shared_must_1 += 1;
-            }
-            else if (jm_str_eq_4(prop_1, 0x0079656b))
-            {
-                // .'$Prompts'.'|'.*.key
-                res = json_model_7(pval_1, path, rep);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.*.key]", path);
-                }
-                shared_must_1 += 1;
-            }
-            else if (jm_str_eq_5(prop_1, 0x0000000065707974LL))
-            {
-                // .'$Prompts'.'|'.*.type
-                if (json_is_string(pval_1))
-                {
-                    const char * tpval_0 = jm_json_string_value(pval_1);
-                    if (jm_str_eq_6(tpval_0, 0x0000007475706e69LL))
-                    {
-                        compats_1 &= 0x1;
-                        must_0_1 += 1;
-                    }
-                    else if (jm_str_eq_8(tpval_0, 0x006d7269666e6f63LL))
-                    {
-                        compats_1 &= 0x2;
-                        must_1_1 += 1;
-                    }
-                    else if (jm_str_eq_5(tpval_0, 0x00000000756e656dLL))
-                    {
-                        compats_1 &= 0x4;
-                        must_2_0 += 1;
-                    }
-                    else if (jm_str_eq_8(tpval_0, 0x6d6f7246756e656dLL) && jm_str_eq_8(tpval_0 + 8, 0x00646e616d6d6f43LL))
-                    {
-                        compats_1 &= 0x8;
-                        must_3_0 += 1;
-                    }
-                    else
-                        // unexpected const value
-                        res = false;
-                }
-                else
-                    // unexpected value type
-                    res = false;
-            }
-            else if (jm_str_eq_8(prop_1, 0x00736e6f6974706fLL))
-            {
-                // .'$Prompts'.'|'.*.options
-                // .'$Prompts'.'|'.*.options.'@'
-                res = json_is_array(pval_1);
-                if (likely(res))
-                {
-                    size_t arr_3_idx;
-                    json_t *arr_3_item;
-                    jm_json_array_foreach(pval_1, arr_3_idx, arr_3_item)
-                    {
-                        jm_path_t arr_3_lpath = (jm_path_t) { NULL, arr_3_idx, path, NULL };
-                        // .'$Prompts'.'|'.*.options.'@'.0
-                        res = _jm_obj_5(arr_3_item, (path ? &arr_3_lpath : NULL), rep);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected element [.'$Prompts'.'|'.*.options.'@'.0]", (path ? &arr_3_lpath : NULL));
-                            break;
-                        }
-                    }
-                }
-                if (likely(res))
-                {
-                    res = jm_obj_array_is_unique(pval_1, path, rep);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "constraints failed [.'$Prompts'.'|'.*.options]", path);
-                    }
-                }
-                else
-                {
-                    if (rep) jm_report_add_entry(rep, "not array or unexpected array [.'$Prompts'.'|'.*.options.'@']", path);
-                }
-                compats_1 &= 0x4;
-                must_2_0 += 1;
-            }
-            else if (jm_str_eq_8(prop_1, 0x00646e616d6d6f63LL))
-            {
-                // .'$Prompts'.'|'.*.command
-                res = json_is_string(pval_1);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.command]", path);
-                }
-                compats_1 &= 0x8;
-                must_3_0 += 1;
-            }
-            else if (jm_str_eq_8(prop_1, 0x566c616974696e69LL) && jm_str_eq_5(prop_1 + 8, 0x0000000065756c61LL))
-            {
-                // .'$Prompts'.'|'.*.initialValue
-                res = json_is_string(pval_1);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.initialValue]", path);
-                }
-                compats_1 &= 0x1;
-            }
-            else if (jm_str_eq_8(prop_1, 0x6974736567677573LL) && jm_str_eq_4(prop_1 + 8, 0x00736e6f))
-            {
-                // .'$Prompts'.'|'.*.suggestions
-                if (likely(json_is_object(pval_1)))
-                {
-                    // .'$Prompts'.'|'.*.suggestions.'|'
-                    res = true;
-                    int64_t compats_2 = 3;
-                    int64_t must_0_2 = 0;
-                    int64_t must_1_2 = 0;
-                    const char *prop_2;
-                    json_t *pval_2;
-                    json_object_foreach((json_t *) pval_1, prop_2, pval_2)
-                    {
-                        if (jm_str_eq_7(prop_2, 0x0000746573657270LL))
-                        {
-                            // .'$Prompts'.'|'.*.suggestions.'|'.*.preset
-                            res = json_is_string(pval_2) && _jm_cst_3_str_test(json_string_value(pval_2));
-                            if (unlikely(! res))
-                            {
-                                if (rep) jm_report_add_entry(rep, "value not in enum [.'$Prompts'.'|'.*.suggestions.'|'.*.preset.'|']", path);
-                            }
-                            compats_2 &= 0x1;
-                            must_0_2 += 1;
-                        }
-                        else if (jm_str_eq_8(prop_2, 0x00646e616d6d6f63LL))
-                        {
-                            // .'$Prompts'.'|'.*.suggestions.'|'.*.command
-                            res = json_is_string(pval_2);
-                            if (unlikely(! res))
-                            {
-                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.suggestions.'|'.*.command]", path);
-                            }
-                            compats_2 &= 0x2;
-                            must_1_2 += 1;
-                        }
-                        else
-                        {
-                            // closed
-                            res = false;
-                            if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                        }
-                        if (unlikely(compats_2 == 0x0))
-                        {
-                            res = false;
-                            if (rep) jm_report_add_entry(rep, "no compatible object left [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                        }
-                        if (unlikely(! res))
-                            break;
-                    }
-                    if (res)
-                    {
-                        // must checks
-                        res = (compats_2 & 0x1) && must_0_2 == 1 || (compats_2 & 0x2) && must_1_2 == 1;
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                        }
-                    }
-                    else
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected object [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                    }
-                }
-                else
-                {
-                    res = false;
-                    if (rep) jm_report_add_entry(rep, "unexpected type [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                }
-                compats_1 &= 0x1;
-            }
-            else if (jm_str_eq_5(prop_1, 0x0000000079646f62LL))
-            {
-                // .'$Prompts'.'|'.*.body
-                res = json_is_string(pval_1);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.body]", path);
-                }
-                compats_1 &= 0x2;
-            }
-            else if (jm_str_eq_7(prop_1, 0x00007265746c6966LL))
-            {
-                // .'$Prompts'.'|'.*.filter
-                res = json_is_string(pval_1);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.filter]", path);
-                }
-                compats_1 &= 0x8;
-            }
-            else if (jm_str_eq_8(prop_1, 0x726f4665756c6176LL) && jm_str_eq_4(prop_1 + 8, 0x0074616d))
-            {
-                // .'$Prompts'.'|'.*.valueFormat
-                res = json_is_string(pval_1);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.valueFormat]", path);
-                }
-                compats_1 &= 0x8;
-            }
-            else if (jm_str_eq_8(prop_1, 0x726f466c6562616cLL) && jm_str_eq_4(prop_1 + 8, 0x0074616d))
-            {
-                // .'$Prompts'.'|'.*.labelFormat
-                res = json_is_string(pval_1);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Prompts'.'|'.*.labelFormat]", path);
-                }
-                compats_1 &= 0x8;
-            }
+            jm_check_fun_t fun_0 = _jm_map_0(tag_0);
+            if (likely(fun_0 != NULL))
+                res = fun_0(val, path, rep);
             else
             {
-                // closed
                 res = false;
-                if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'$Prompts'.'|']", path);
-            }
-            if (unlikely(compats_1 == 0x0))
-            {
-                res = false;
-                if (rep) jm_report_add_entry(rep, "no compatible object left [.'$Prompts'.'|']", path);
-            }
-            if (unlikely(! res))
-                break;
-        }
-        if (res)
-        {
-            // must checks
-            res = shared_must_1 == 2 && ((compats_1 & 0x1) && must_0_1 == 1 || (compats_1 & 0x2) && must_1_1 == 1 || (compats_1 & 0x4) && must_2_0 == 2 || (compats_1 & 0x8) && must_3_0 == 2);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$Prompts'.'|']", path);
+                if (rep) jm_report_add_entry(rep, "tag <type> value not found [.'$Prompts'.'|']", path);
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected object [.'$Prompts'.'|']", path);
+            res = false;
+            if (rep) jm_report_add_entry(rep, "tag prop <type> is missing [.'$Prompts'.'|']", path);
         }
     }
     else
     {
-        res = false;
-        if (rep) jm_report_add_entry(rep, "unexpected type [.'$Prompts'.'|']", path);
+        if (rep) jm_report_add_entry(rep, "value is not an object [.'$Prompts'.'|']", path);
     }
     return res;
 }
@@ -5334,10 +5090,10 @@ const char *check_model_init(void)
     {
         initialized = true;
         jm_version_string = JSON_MODEL_VERSION;
-        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 6, { .s = "input" } }, _jm_obj_0 };
-        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "confirm" } }, _jm_obj_1 };
-        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 5, { .s = "menu" } }, _jm_obj_2 };
-        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 16, { .s = "menuFromCommand" } }, _jm_obj_4 };
+        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 6, { .s = "input" } }, _jm_obj_1 };
+        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 8, { .s = "confirm" } }, _jm_obj_2 };
+        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 5, { .s = "menu" } }, _jm_obj_3 };
+        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 16, { .s = "menuFromCommand" } }, _jm_obj_5 };
         jm_sort_constmap(_jm_map_0_tab, 4);
         const char * _jm_re_2_rx = "^[^:]+:[^:]+$";
         _jm_re_2_re2 = cre2_new(_jm_re_2_rx, strlen(_jm_re_2_rx), NULL);

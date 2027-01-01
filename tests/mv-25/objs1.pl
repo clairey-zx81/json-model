@@ -14,10 +14,7 @@ use constant JMC_VERSION => "2";
 
 sub json_model_3($$$);
 sub json_model_1($$$);
-my %_jm_map_0;
 sub json_model_6($$$);
-sub json_model_4($$$);
-sub json_model_5($$$);
 my %check_model_map;
 
 # check $objs0 (.'$objs0')
@@ -61,7 +58,6 @@ sub json_model_1($$$)
     return json_model_3($pval, undef, undef);
 }
 
-
 # check $objs0#furniture (.'$objs0#furniture')
 sub json_model_6($$$)
 {
@@ -70,9 +66,11 @@ sub json_model_6($$$)
     # .'$objs0#furniture'
     if (jm_is_object($val))
     {
+        # property pressure: 0.667
         # .'$objs0#furniture'.'|'
         $res = 1;
         my $compats_0 = 3;
+        my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
         scalar keys %$val;
@@ -88,12 +86,12 @@ sub json_model_6($$$)
                     if ($tpval_0 eq "table")
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "chair")
                     {
                         $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -129,7 +127,7 @@ sub json_model_6($$$)
             $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 if $res;
+        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1) if $res;
         # must checks
     }
     else
@@ -137,46 +135,6 @@ sub json_model_6($$$)
         $res = 0;
     }
     return $res;
-}
-
-# check $objs0#table (.'$objs0#table')
-sub json_model_4($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # .'$objs0#table'
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$objs0#table'.t
-    my $res = jm_is_string($pval) && $pval eq "table";
-    return 0 unless $res;
-    return 0 unless exists $$val{"legs"};
-    $pval = $$val{"legs"};
-    # .'$objs0#table'.legs
-    return jm_is_integer($pval) && $pval >= 1;
-}
-
-# check $objs0#chair (.'$objs0#chair')
-sub json_model_5($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # .'$objs0#chair'
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$objs0#chair'.t
-    my $res = jm_is_string($pval) && $pval eq "chair";
-    return 0 unless $res;
-    return 0 unless exists $$val{"color"};
-    $pval = $$val{"color"};
-    # .'$objs0#chair'.color
-    return jm_is_string($pval);
 }
 
 
@@ -189,10 +147,6 @@ sub check_model_init()
     if (!$initialized)
     {
         $initialized = 1;
-        %_jm_map_0 = (
-            "table" => \&json_model_4,
-            "chair" => \&json_model_5,
-        );
         %check_model_map = (
             "" => \&json_model_1,
             "objs0" => \&json_model_3,
@@ -205,7 +159,6 @@ sub check_model_free()
     if ($initialized)
     {
         $initialized = 0;
-        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

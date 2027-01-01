@@ -28,6 +28,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .
     if isinstance(val, dict):
+        # property pressure: 0.667
         # .'|'
         res = True
         compats_0: int = 3
@@ -41,13 +42,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 if not res:
                     rep is None or rep.append(("unexpected value for model \"A\" [.'|'.*.t]", path))
                 shared_must_0 += 1
-            elif prop_0 == "foo":
-                # .'|'.*.foo
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'|'.*.foo]", path))
-                compats_0 &= 0x1
-                must_0_0 += 1
             elif prop_0 == "bla":
                 # .'|'.*.bla
                 res = isinstance(pval_0, str)
@@ -55,6 +49,13 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected value for model \"\" [.'|'.*.bla]", path))
                 compats_0 &= 0x2
                 must_1_0 += 1
+            elif prop_0 == "foo":
+                # .'|'.*.foo
+                res = isinstance(pval_0, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'|'.*.foo]", path))
+                compats_0 &= 0x1
+                must_0_0 += 1
             else:
                 # closed
                 res = False

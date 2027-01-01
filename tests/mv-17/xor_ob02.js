@@ -18,6 +18,7 @@ function json_model_2(val, path, rep)
     // .'$Aa'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.500
         // .'$Aa'.'|'
         res = true
         let compats_0 = 3
@@ -82,6 +83,7 @@ function json_model_3(val, path, rep)
     // .'$Bb'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.500
         // .'$Bb'.'|'
         res = true
         let compats_1 = 3
@@ -146,6 +148,7 @@ function json_model_4(val, path, rep)
     // .'$Cc'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.500
         // .'$Cc'.'|'
         res = true
         let compats_2 = 3
@@ -211,6 +214,7 @@ function json_model_1(val, path, rep)
     // .
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.750
         // .'|'
         res = true
         let compats_3 = 15
@@ -231,17 +235,6 @@ function json_model_1(val, path, rep)
                 must_1_3 += 1
                 must_2_0 += 1
             }
-            else if (prop_3 == "c")
-            {
-                // .'|'.*.c
-                res = typeof pval_3 == 'number' && Number.isInteger(pval_3) && pval_3 >= 0
-                if (! res)
-                    rep !== null && rep.push(["not a 0 strict int [.'|'.*.c]", path])
-                compats_3 &= 0xd
-                must_0_3 += 1
-                must_2_0 += 1
-                must_3_0 += 1
-            }
             else if (prop_3 == "b")
             {
                 // .'|'.*.b
@@ -250,6 +243,17 @@ function json_model_1(val, path, rep)
                     rep !== null && rep.push(["not a 0 strict int [.'|'.*.b]", path])
                 compats_3 &= 0xe
                 must_1_3 += 1
+                must_2_0 += 1
+                must_3_0 += 1
+            }
+            else if (prop_3 == "c")
+            {
+                // .'|'.*.c
+                res = typeof pval_3 == 'number' && Number.isInteger(pval_3) && pval_3 >= 0
+                if (! res)
+                    rep !== null && rep.push(["not a 0 strict int [.'|'.*.c]", path])
+                compats_3 &= 0xd
+                must_0_3 += 1
                 must_2_0 += 1
                 must_3_0 += 1
             }

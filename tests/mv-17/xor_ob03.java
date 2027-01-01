@@ -17,150 +17,7 @@ public class xor_ob03 extends ModelChecker
 {
     static public final String VERSION = "2";
 
-    Map<Object, Checker> _jm_map_0_cmap;
     public Map<String, Checker> xor_ob03_map_pmap;
-
-    // object .movie.'|'.0
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.movie.'|'.0]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.movie.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <t> [.movie.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("t", path);
-        // .movie.'|'.0.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("fr") == 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"fr\" [.movie.'|'.0.t]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <t> [.movie.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "titre")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <titre> [.movie.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("titre", path);
-        // .movie.'|'.0.titre
-        res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.0.titre]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <titre> [.movie.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .movie.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.movie.'|'.1]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.movie.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <t> [.movie.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("t", path);
-        // .movie.'|'.1.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("en") == 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"en\" [.movie.'|'.1.t]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <t> [.movie.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "title")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <title> [.movie.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("title", path);
-        // .movie.'|'.1.title
-        res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.1.title]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <title> [.movie.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .movie.'|'.2
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.movie.'|'.2]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.movie.'|'.2]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <t> [.movie.'|'.2]", path);
-            return false;
-        }
-        lpath = new Path("t", path);
-        // .movie.'|'.2.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("ru") == 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"ru\" [.movie.'|'.2.t]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <t> [.movie.'|'.2]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "suti")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <suti> [.movie.'|'.2]", path);
-            return false;
-        }
-        lpath = new Path("suti", path);
-        // .movie.'|'.2.suti
-        res = json.isString(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.2.suti]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <suti> [.movie.'|'.2]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
 
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
@@ -190,9 +47,11 @@ public class xor_ob03 extends ModelChecker
         // .movie
         if (json.isObject(pval))
         {
+            // property pressure: 0.500
             // .movie.'|'
             res = true;
             long compats_0 = 7;
+            long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;
             long must_2_0 = 0;
@@ -210,17 +69,17 @@ public class xor_ob03 extends ModelChecker
                         if (tpval_0.compareTo("fr") == 0)
                         {
                             compats_0 &= 0x1;
-                            must_0_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("en") == 0)
                         {
                             compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("ru") == 0)
                         {
                             compats_0 &= 0x4;
-                            must_2_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else
                             // unexpected const value
@@ -230,16 +89,16 @@ public class xor_ob03 extends ModelChecker
                         // unexpected value type
                         res = false;
                 }
-                else if (prop_0.compareTo("titre") == 0)
+                else if (prop_0.compareTo("suti") == 0)
                 {
-                    // .movie.'|'.*.titre
+                    // .movie.'|'.*.suti
                     res = json.isString(pval_0);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.*.titre]", (path != null ? lpath : null));
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.*.suti]", (path != null ? lpath : null));
                     }
-                    compats_0 &= 0x1;
-                    must_0_0 += 1;
+                    compats_0 &= 0x4;
+                    must_2_0 += 1;
                 }
                 else if (prop_0.compareTo("title") == 0)
                 {
@@ -252,16 +111,16 @@ public class xor_ob03 extends ModelChecker
                     compats_0 &= 0x2;
                     must_1_0 += 1;
                 }
-                else if (prop_0.compareTo("suti") == 0)
+                else if (prop_0.compareTo("titre") == 0)
                 {
-                    // .movie.'|'.*.suti
+                    // .movie.'|'.*.titre
                     res = json.isString(pval_0);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.*.suti]", (path != null ? lpath : null));
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.movie.'|'.*.titre]", (path != null ? lpath : null));
                     }
-                    compats_0 &= 0x4;
-                    must_2_0 += 1;
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
                 }
                 else
                 {
@@ -280,7 +139,7 @@ public class xor_ob03 extends ModelChecker
             if (res)
             {
                 // must checks
-                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2;
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("failed mandatory prop check [.movie.'|']", (path != null ? lpath : null));
@@ -310,10 +169,6 @@ public class xor_ob03 extends ModelChecker
         if (!initialized)
         {
             try {
-            _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"fr\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"en\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"ru\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_2(o, p, r);} });
             xor_ob03_map_pmap = new HashMap<String, Checker>();
             xor_ob03_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
                 super.init(json);
@@ -329,7 +184,6 @@ public class xor_ob03 extends ModelChecker
         if (initialized)
         {
             super.free();
-            _jm_map_0_cmap = null;
             xor_ob03_map_pmap = null;
         }
     }

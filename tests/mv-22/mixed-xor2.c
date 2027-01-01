@@ -6,151 +6,13 @@
 #include <json-model.h>
 #define JSON_MODEL_VERSION "2"
 
+static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static jm_constmap_t _jm_map_0_tab[2];
-static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static jm_constmap_t _jm_map_1_tab[2];
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[2];
 const size_t check_model_map_size = 2;
-
-// object .'$cs'.'|'.0
-static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$cs'.'|'.0]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_0 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$cs'.'|'.0.t
-            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000063);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"c\" [.'$cs'.'|'.0.t]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$cs'.'|'.0.t]", (path ? &lpath_0 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_4(prop, 0x006c6163)))
-        {
-            // handle must cal property
-            must_count += 1;
-            // .'$cs'.'|'.0.cal
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$cs'.'|'.0.cal]", (path ? &lpath_0 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$cs'.'|'.0.cal]", (path ? &lpath_0 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$cs'.'|'.0]", (path ? &lpath_0 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "cal") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <cal> [.'$cs'.'|'.0]", path);
-            }
-            if (! (json_object_get(val, "t") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <t> [.'$cs'.'|'.0]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-// object .'$cs'.'|'.1
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-    {
-        if (rep) jm_report_add_entry(rep, "not an object [.'$cs'.'|'.1]", path);
-        return false;
-    }
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        jm_path_t lpath_1 = (jm_path_t) { prop, 0, path, NULL };
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$cs'.'|'.1.t
-            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000073);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"s\" [.'$cs'.'|'.1.t]", (path ? &lpath_1 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$cs'.'|'.1.t]", (path ? &lpath_1 : NULL));
-                return false;
-            }
-            continue;
-        }
-        else if (likely(jm_str_eq_4(prop, 0x00737573)))
-        {
-            // handle must sus property
-            must_count += 1;
-            // .'$cs'.'|'.1.sus
-            res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$cs'.'|'.1.sus]", (path ? &lpath_1 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'$cs'.'|'.1.sus]", (path ? &lpath_1 : NULL));
-                return false;
-            }
-            continue;
-        }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'$cs'.'|'.1]", (path ? &lpath_1 : NULL));
-        return false;
-    }
-    if (unlikely(must_count != 2))
-    {
-        if (likely(rep != NULL))
-        {
-            if (! (json_object_get(val, "sus") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <sus> [.'$cs'.'|'.1]", path);
-            }
-            if (! (json_object_get(val, "t") != NULL))
-            {
-                if (rep) jm_report_add_entry(rep, "missing mandatory prop <t> [.'$cs'.'|'.1]", path);
-            }
-        }
-        return false;
-    }
-    return true;
-}
-
-static INLINE jm_check_fun_t _jm_map_0(json_t *val)
-{
-    jm_constant_t cst;
-    jm_set_cst(&cst, val);
-    return jm_search_constmap(&cst, _jm_map_0_tab, 2);
-}
 
 // check $cs (.'$cs')
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
@@ -159,9 +21,11 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$cs'
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.667
         // .'$cs'.'|'
         res = true;
         int64_t compats_0 = 3;
+        int64_t shared_must_0 = 0;
         int64_t must_0_0 = 0;
         int64_t must_1_0 = 0;
         const char *prop_0;
@@ -177,12 +41,12 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     if (jm_str_eq_2(tpval_0, 0x00000063))
                     {
                         compats_0 &= 0x1;
-                        must_0_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000073))
                     {
                         compats_0 &= 0x2;
-                        must_1_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else
                         // unexpected const value
@@ -231,7 +95,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (res)
         {
             // must checks
-            res = (compats_0 & 0x1) && must_0_0 == 2 || (compats_0 & 0x2) && must_1_0 == 2;
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$cs'.'|']", path);
@@ -251,7 +115,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
 }
 
 // object .'|'.0
-static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -264,7 +128,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_2 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_0 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_2(prop, 0x00000074))
         {
             // handle must t property
@@ -273,8 +137,8 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x0000006d);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"m\" [.'|'.0.t]", (path ? &lpath_2 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.0.t]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"m\" [.'|'.0.t]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.0.t]", (path ? &lpath_0 : NULL));
                 return false;
             }
             continue;
@@ -287,13 +151,13 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.0.moe]", (path ? &lpath_2 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.0.moe]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.0.moe]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.0.moe]", (path ? &lpath_0 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'|'.0]", (path ? &lpath_2 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'|'.0]", (path ? &lpath_0 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -315,7 +179,7 @@ static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *re
 }
 
 // object .'|'.1
-static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(! json_is_object(val)))
     {
@@ -328,7 +192,7 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
     json_t *pval;
     json_object_foreach((json_t *) val, prop, pval)
     {
-        jm_path_t lpath_3 = (jm_path_t) { prop, 0, path, NULL };
+        jm_path_t lpath_1 = (jm_path_t) { prop, 0, path, NULL };
         if (jm_str_eq_2(prop, 0x00000074))
         {
             // handle must t property
@@ -337,8 +201,8 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000068);
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "unexpected value for model \"h\" [.'|'.1.t]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.1.t]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"h\" [.'|'.1.t]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.1.t]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
@@ -351,13 +215,13 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
             res = json_is_integer(pval) && jm_json_integer_value(pval) >= 1;
             if (unlikely(! res))
             {
-                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.1.hob]", (path ? &lpath_3 : NULL));
-                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.1.hob]", (path ? &lpath_3 : NULL));
+                if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.1.hob]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.1.hob]", (path ? &lpath_1 : NULL));
                 return false;
             }
             continue;
         }
-        if (rep) jm_report_add_entry(rep, "unexpected prop [.'|'.1]", (path ? &lpath_3 : NULL));
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'|'.1]", (path ? &lpath_1 : NULL));
         return false;
     }
     if (unlikely(must_count != 2))
@@ -378,11 +242,11 @@ static INLINE bool _jm_obj_3(const json_t *val, jm_path_t *path, jm_report_t *re
     return true;
 }
 
-static INLINE jm_check_fun_t _jm_map_1(json_t *val)
+static INLINE jm_check_fun_t _jm_map_0(json_t *val)
 {
     jm_constant_t cst;
     jm_set_cst(&cst, val);
-    return jm_search_constmap(&cst, _jm_map_1_tab, 2);
+    return jm_search_constmap(&cst, _jm_map_0_tab, 2);
 }
 
 // check $ (.)
@@ -392,12 +256,12 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_object(val);
     if (likely(res))
     {
-        json_t * tag_1;
-        if (likely((tag_1 = json_object_get(val, "t")) != NULL))
+        json_t * tag_0;
+        if (likely((tag_0 = json_object_get(val, "t")) != NULL))
         {
-            jm_check_fun_t fun_1 = _jm_map_1(tag_1);
-            if (likely(fun_1 != NULL))
-                res = fun_1(val, path, rep);
+            jm_check_fun_t fun_0 = _jm_map_0(tag_0);
+            if (likely(fun_0 != NULL))
+                res = fun_0(val, path, rep);
             else
             {
                 res = false;
@@ -430,12 +294,9 @@ const char *check_model_init(void)
     {
         initialized = true;
         jm_version_string = JSON_MODEL_VERSION;
-        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "c" } }, _jm_obj_0 };
-        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "s" } }, _jm_obj_1 };
+        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "m" } }, _jm_obj_0 };
+        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "h" } }, _jm_obj_1 };
         jm_sort_constmap(_jm_map_0_tab, 2);
-        _jm_map_1_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "m" } }, _jm_obj_2 };
-        _jm_map_1_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "h" } }, _jm_obj_3 };
-        jm_sort_constmap(_jm_map_1_tab, 2);
         check_model_map_tab[0] = (jm_propmap_t) { "", json_model_1 };
         check_model_map_tab[1] = (jm_propmap_t) { "cs", json_model_2 };
         jm_sort_propmap(check_model_map_tab, 2);

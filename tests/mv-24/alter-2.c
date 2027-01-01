@@ -9,11 +9,6 @@
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_0_str_test(const char *);
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static INLINE bool _jm_cst_1_str_test(const char *);
-static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static jm_constmap_t _jm_map_0_tab[4];
-static jm_constmap_t _jm_map_1_tab[3];
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[4];
@@ -102,100 +97,6 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return must_count == 2;
 }
 
-// object .'$alternative'.'|'.0
-static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000074))
-        {
-            // handle must t property
-            must_count += 1;
-            // .'$alternative'.'|'.0.t
-            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_2(prop, 0x00000061)))
-        {
-            // handle must a property
-            must_count += 1;
-            // .'$alternative'.'|'.0.a
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-static INLINE bool _jm_cst_1_str_test(const char *s)
-{
-    return
-           jm_str_eq_2(s, 0x00000062)  // "b"
-        || jm_str_eq_2(s, 0x00000063)  // "c"
-    ;
-}
-
-// object .'$alternative'.'|'.1
-static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
-{
-    if (unlikely(! json_is_object(val)))
-        return false;
-    bool res;
-    int64_t must_count = 0;
-    const char *prop;
-    json_t *pval;
-    json_object_foreach((json_t *) val, prop, pval)
-    {
-        if (jm_str_eq_2(prop, 0x00000075))
-        {
-            // handle must u property
-            must_count += 1;
-            // .'$alternative'.'|'.1.u
-            res = json_is_string(pval) && _jm_cst_1_str_test(json_string_value(pval));
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        else if (likely(jm_str_eq_3(prop, 0x00006362)))
-        {
-            // handle must bc property
-            must_count += 1;
-            // .'$alternative'.'|'.1.bc
-            res = json_is_string(pval);
-            if (unlikely(! res))
-                return false;
-            continue;
-        }
-        return false;
-    }
-    return must_count == 2;
-}
-
-static INLINE jm_check_fun_t _jm_map_0(json_t *val)
-{
-    jm_constant_t cst;
-    jm_set_cst(&cst, val);
-    return jm_search_constmap(&cst, _jm_map_0_tab, 4);
-}
-
-static INLINE jm_check_fun_t _jm_map_1(json_t *val)
-{
-    jm_constant_t cst;
-    jm_set_cst(&cst, val);
-    return jm_search_constmap(&cst, _jm_map_1_tab, 3);
-}
-
 // check $alternative (.'$alternative')
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
@@ -204,6 +105,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$alternative'
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.500
         // .'$alternative'.'|'
         res = true;
         int64_t compats_0 = 15;
@@ -215,7 +117,41 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (jm_str_eq_2(prop_0, 0x00000075))
+            if (jm_str_eq_2(prop_0, 0x00000074))
+            {
+                // .'$alternative'.'|'.*.t
+                if (json_is_string(pval_0))
+                {
+                    const char * tpval_0 = jm_json_string_value(pval_0);
+                    if (jm_str_eq_2(tpval_0, 0x00000061))
+                    {
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000065))
+                    {
+                        compats_0 &= 0x8;
+                        must_3_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000066))
+                    {
+                        compats_0 &= 0x8;
+                        must_3_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000067))
+                    {
+                        compats_0 &= 0x8;
+                        must_3_0 += 1;
+                    }
+                    else
+                        // unexpected const value
+                        res = false;
+                }
+                else
+                    // unexpected value type
+                    res = false;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000075))
             {
                 // .'$alternative'.'|'.*.u
                 if (json_is_string(pval_0))
@@ -251,13 +187,6 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 compats_0 &= 0x1;
                 must_0_0 += 1;
             }
-            else if (jm_str_eq_3(prop_0, 0x00006362))
-            {
-                // .'$alternative'.'|'.*.bc
-                res = json_is_string(pval_0);
-                compats_0 &= 0x2;
-                must_1_0 += 1;
-            }
             else if (jm_str_eq_2(prop_0, 0x00000064))
             {
                 // .'$alternative'.'|'.*.d
@@ -265,46 +194,19 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 compats_0 &= 0x4;
                 must_2_0 += 1;
             }
+            else if (jm_str_eq_3(prop_0, 0x00006362))
+            {
+                // .'$alternative'.'|'.*.bc
+                res = json_is_string(pval_0);
+                compats_0 &= 0x2;
+                must_1_0 += 1;
+            }
             else if (jm_str_eq_4(prop_0, 0x00676665))
             {
                 // .'$alternative'.'|'.*.efg
                 res = json_is_string(pval_0);
                 compats_0 &= 0x8;
                 must_3_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000074))
-            {
-                // .'$alternative'.'|'.*.t
-                if (json_is_string(pval_0))
-                {
-                    const char * tpval_0 = jm_json_string_value(pval_0);
-                    if (jm_str_eq_2(tpval_0, 0x00000061))
-                    {
-                        compats_0 &= 0x1;
-                        must_0_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000065))
-                    {
-                        compats_0 &= 0x8;
-                        must_3_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000066))
-                    {
-                        compats_0 &= 0x8;
-                        must_3_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000067))
-                    {
-                        compats_0 &= 0x8;
-                        must_3_0 += 1;
-                    }
-                    else
-                        // unexpected const value
-                        res = false;
-                }
-                else
-                    // unexpected value type
-                    res = false;
             }
             else
                 // closed
@@ -343,15 +245,6 @@ const char *check_model_init(void)
     {
         initialized = true;
         jm_version_string = JSON_MODEL_VERSION;
-        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "a" } }, _jm_obj_0 };
-        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "e" } }, json_model_3 };
-        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "f" } }, json_model_3 };
-        _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "g" } }, json_model_3 };
-        jm_sort_constmap(_jm_map_0_tab, 4);
-        _jm_map_1_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "b" } }, _jm_obj_1 };
-        _jm_map_1_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "c" } }, _jm_obj_1 };
-        _jm_map_1_tab[2] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "d" } }, json_model_2 };
-        jm_sort_constmap(_jm_map_1_tab, 3);
         check_model_map_tab[0] = (jm_propmap_t) { "", json_model_4 };
         check_model_map_tab[1] = (jm_propmap_t) { "d", json_model_2 };
         check_model_map_tab[2] = (jm_propmap_t) { "efg", json_model_3 };

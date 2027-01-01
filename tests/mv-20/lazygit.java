@@ -21,8 +21,8 @@ public class lazygit extends ModelChecker
     public Pattern _jm_re_0_pat = null;
     Set<Object> _jm_cst_1_set;
     Set<Object> _jm_cst_2_set;
-    Map<Object, Checker> _jm_map_0_cmap;
     Set<Object> _jm_cst_3_set;
+    Map<Object, Checker> _jm_map_0_cmap;
     Set<Object> _jm_cst_4_set;
     public Pattern _jm_re_1_pat = null;
     Set<Object> _jm_cst_5_set;
@@ -251,8 +251,82 @@ public class lazygit extends ModelChecker
     }
 
 
-    // object .'$Prompts'.'|'.0
+    // object .'$Prompts'.'|'.*.options.'@'.0
     public boolean _jm_obj_0(Object val, Path path, Report rep)
+    {
+        if (! json.isObject(val))
+        {
+            if (rep != null) rep.addEntry("not an object [.'$Prompts'.'|'.*.options.'@'.0]", path);
+            return false;
+        }
+        boolean res;
+        long must_count = 0;
+        Iterator<String> prop_loop = json.objectIterator(val);
+        while (prop_loop.hasNext())
+        {
+            String prop = prop_loop.next();
+            Object pval = json.objectValue(val, prop);
+            Path lpath_0 = new Path(prop, path);
+            if (prop.compareTo("value") == 0)
+            {
+                // handle must value property
+                must_count += 1;
+                // .'$Prompts'.'|'.*.options.'@'.0.value
+                res = json_model_8(pval, (path != null ? lpath_0 : null), rep);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path != null ? lpath_0 : null));
+                    return false;
+                }
+                continue;
+            }
+            if (prop.compareTo("description") == 0)
+            {
+                // handle may description property
+                // .'$Prompts'.'|'.*.options.'@'.0.description
+                res = json.isString(pval);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path != null ? lpath_0 : null));
+                    return false;
+                }
+                continue;
+            }
+            else if (prop.compareTo("name") == 0)
+            {
+                // handle may name property
+                // .'$Prompts'.'|'.*.options.'@'.0.name
+                res = json.isString(pval);
+                if (! res)
+                {
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path != null ? lpath_0 : null));
+                    return false;
+                }
+                continue;
+            }
+            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path != null ? lpath_0 : null));
+            return false;
+        }
+        if (must_count != 1)
+        {
+            if (rep != null)
+            {
+                if (! json.objectHasProp(val, "value"))
+                {
+                    if (rep != null) rep.addEntry("missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path);
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+
+    // object .'$Prompts'.'|'.0
+    public boolean _jm_obj_1(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -266,7 +340,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_0 = new Path(prop, path);
+            Path lpath_1 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -275,8 +349,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("input") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"input\" [.'$Prompts'.'|'.0.type]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.0.type]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"input\" [.'$Prompts'.'|'.0.type]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.0.type]", (path != null ? lpath_1 : null));
                     return false;
                 }
                 continue;
@@ -286,11 +360,11 @@ public class lazygit extends ModelChecker
                 // handle must title property
                 must_count += 1;
                 // .'$Prompts'.'|'.0.title
-                res = json_model_6(pval, (path != null ? lpath_0 : null), rep);
+                res = json_model_6(pval, (path != null ? lpath_1 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.0.title]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.0.title]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.0.title]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.0.title]", (path != null ? lpath_1 : null));
                     return false;
                 }
                 continue;
@@ -300,11 +374,11 @@ public class lazygit extends ModelChecker
                 // handle must key property
                 must_count += 1;
                 // .'$Prompts'.'|'.0.key
-                res = json_model_7(pval, (path != null ? lpath_0 : null), rep);
+                res = json_model_7(pval, (path != null ? lpath_1 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.0.key]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.0.key]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.0.key]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.0.key]", (path != null ? lpath_1 : null));
                     return false;
                 }
                 continue;
@@ -316,8 +390,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.0.initialValue]", (path != null ? lpath_0 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.0.initialValue]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.0.initialValue]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.0.initialValue]", (path != null ? lpath_1 : null));
                     return false;
                 }
                 continue;
@@ -328,48 +402,49 @@ public class lazygit extends ModelChecker
                 // .'$Prompts'.'|'.0.suggestions
                 if (json.isObject(pval))
                 {
+                    // property pressure: 0.500
                     // .'$Prompts'.'|'.0.suggestions.'|'
                     res = true;
-                    long compats_0 = 3;
-                    long must_0_0 = 0;
-                    long must_1_0 = 0;
-                    Iterator<String> prop_0_loop = json.objectIterator(pval);
-                    while (prop_0_loop.hasNext())
+                    long compats_2 = 3;
+                    long must_0_2 = 0;
+                    long must_1_2 = 0;
+                    Iterator<String> prop_2_loop = json.objectIterator(pval);
+                    while (prop_2_loop.hasNext())
                     {
-                        String prop_0 = prop_0_loop.next();
-                        Object pval_0 = json.objectValue(pval, prop_0);
-                        if (prop_0.compareTo("preset") == 0)
+                        String prop_2 = prop_2_loop.next();
+                        Object pval_2 = json.objectValue(pval, prop_2);
+                        if (prop_2.compareTo("preset") == 0)
                         {
                             // .'$Prompts'.'|'.0.suggestions.'|'.*.preset
-                            res = json.isScalar(pval_0) && _jm_cst_2_set.contains(pval_0);
+                            res = json.isScalar(pval_2) && _jm_cst_3_set.contains(pval_2);
                             if (! res)
                             {
-                                if (rep != null) rep.addEntry("value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path != null ? lpath_0 : null));
+                                if (rep != null) rep.addEntry("value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path != null ? lpath_1 : null));
                             }
-                            compats_0 &= 0x1;
-                            must_0_0 += 1;
+                            compats_2 &= 0x1;
+                            must_0_2 += 1;
                         }
-                        else if (prop_0.compareTo("command") == 0)
+                        else if (prop_2.compareTo("command") == 0)
                         {
                             // .'$Prompts'.'|'.0.suggestions.'|'.*.command
-                            res = json.isString(pval_0);
+                            res = json.isString(pval_2);
                             if (! res)
                             {
-                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path != null ? lpath_0 : null));
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path != null ? lpath_1 : null));
                             }
-                            compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            compats_2 &= 0x2;
+                            must_1_2 += 1;
                         }
                         else
                         {
                             // closed
                             res = false;
-                            if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                            if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_1 : null));
                         }
-                        if (compats_0 == 0x0)
+                        if (compats_2 == 0x0)
                         {
                             res = false;
-                            if (rep != null) rep.addEntry("no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                            if (rep != null) rep.addEntry("no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_1 : null));
                         }
                         if (! res)
                             break;
@@ -377,30 +452,30 @@ public class lazygit extends ModelChecker
                     if (res)
                     {
                         // must checks
-                        res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1;
+                        res = (compats_2 & 0x1) != 0 && must_0_2 == 1 || (compats_2 & 0x2) != 0 && must_1_2 == 1;
                         if (! res)
                         {
-                            if (rep != null) rep.addEntry("failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                            if (rep != null) rep.addEntry("failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_1 : null));
                         }
                     }
                     else
                     {
-                        if (rep != null) rep.addEntry("unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                        if (rep != null) rep.addEntry("unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_1 : null));
                     }
                 }
                 else
                 {
                     res = false;
-                    if (rep != null) rep.addEntry("unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path != null ? lpath_1 : null));
                 }
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.0.suggestions]", (path != null ? lpath_0 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.0.suggestions]", (path != null ? lpath_1 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.0]", (path != null ? lpath_0 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.0]", (path != null ? lpath_1 : null));
             return false;
         }
         if (must_count != 3)
@@ -426,7 +501,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
+    public boolean _jm_obj_2(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -440,7 +515,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_1 = new Path(prop, path);
+            Path lpath_2 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -449,8 +524,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("confirm") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path != null ? lpath_2 : null));
                     return false;
                 }
                 continue;
@@ -460,11 +535,11 @@ public class lazygit extends ModelChecker
                 // handle must title property
                 must_count += 1;
                 // .'$Prompts'.'|'.1.title
-                res = json_model_6(pval, (path != null ? lpath_1 : null), rep);
+                res = json_model_6(pval, (path != null ? lpath_2 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path != null ? lpath_2 : null));
                     return false;
                 }
                 continue;
@@ -474,11 +549,11 @@ public class lazygit extends ModelChecker
                 // handle must key property
                 must_count += 1;
                 // .'$Prompts'.'|'.1.key
-                res = json_model_7(pval, (path != null ? lpath_1 : null), rep);
+                res = json_model_7(pval, (path != null ? lpath_2 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path != null ? lpath_2 : null));
                     return false;
                 }
                 continue;
@@ -490,13 +565,13 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path != null ? lpath_1 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.1.body]", (path != null ? lpath_1 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.1.body]", (path != null ? lpath_2 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.1]", (path != null ? lpath_1 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.1]", (path != null ? lpath_2 : null));
             return false;
         }
         if (must_count != 3)
@@ -522,7 +597,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.2.options.'@'.0
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
+    public boolean _jm_obj_4(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -536,17 +611,17 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_2 = new Path(prop, path);
+            Path lpath_3 = new Path(prop, path);
             if (prop.compareTo("value") == 0)
             {
                 // handle must value property
                 must_count += 1;
                 // .'$Prompts'.'|'.2.options.'@'.0.value
-                res = json_model_8(pval, (path != null ? lpath_2 : null), rep);
+                res = json_model_8(pval, (path != null ? lpath_3 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path != null ? lpath_3 : null));
                     return false;
                 }
                 continue;
@@ -558,8 +633,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path != null ? lpath_3 : null));
                     return false;
                 }
                 continue;
@@ -571,13 +646,13 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path != null ? lpath_2 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path != null ? lpath_2 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path != null ? lpath_3 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path != null ? lpath_2 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path != null ? lpath_3 : null));
             return false;
         }
         if (must_count != 1)
@@ -595,7 +670,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.2
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
+    public boolean _jm_obj_3(Object val, Path path, Report rep)
     {
         // check close must only props
         if (! json.isObject(val))
@@ -663,18 +738,18 @@ public class lazygit extends ModelChecker
         res = json.isArray(pval);
         if (res)
         {
-            int arr_2_idx = -1;
-            Iterator<Object> arr_2_item_loop = json.arrayIterator(pval);
-            while (arr_2_item_loop.hasNext())
+            int arr_3_idx = -1;
+            Iterator<Object> arr_3_item_loop = json.arrayIterator(pval);
+            while (arr_3_item_loop.hasNext())
             {
-                arr_2_idx++;
-                Object arr_2_item = arr_2_item_loop.next();
-                Path arr_2_lpath = new Path(arr_2_idx, (path != null ? lpath : null));
+                arr_3_idx++;
+                Object arr_3_item = arr_3_item_loop.next();
+                Path arr_3_lpath = new Path(arr_3_idx, (path != null ? lpath : null));
                 // .'$Prompts'.'|'.2.options.'@'.0
-                res = _jm_obj_3(arr_2_item, ((path != null ? lpath : null) != null ? arr_2_lpath : null), rep);
+                res = _jm_obj_4(arr_3_item, ((path != null ? lpath : null) != null ? arr_3_lpath : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path != null ? lpath : null) != null ? arr_2_lpath : null));
+                    if (rep != null) rep.addEntry("unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path != null ? lpath : null) != null ? arr_3_lpath : null));
                     break;
                 }
             }
@@ -700,7 +775,7 @@ public class lazygit extends ModelChecker
     }
 
     // object .'$Prompts'.'|'.3
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
+    public boolean _jm_obj_5(Object val, Path path, Report rep)
     {
         if (! json.isObject(val))
         {
@@ -714,7 +789,7 @@ public class lazygit extends ModelChecker
         {
             String prop = prop_loop.next();
             Object pval = json.objectValue(val, prop);
-            Path lpath_3 = new Path(prop, path);
+            Path lpath_4 = new Path(prop, path);
             if (prop.compareTo("type") == 0)
             {
                 // handle must type property
@@ -723,8 +798,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval) && json.asString(pval).compareTo("menuFromCommand") == 0;
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path != null ? lpath_4 : null));
                     return false;
                 }
                 continue;
@@ -734,11 +809,11 @@ public class lazygit extends ModelChecker
                 // handle must title property
                 must_count += 1;
                 // .'$Prompts'.'|'.3.title
-                res = json_model_6(pval, (path != null ? lpath_3 : null), rep);
+                res = json_model_6(pval, (path != null ? lpath_4 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path != null ? lpath_4 : null));
                     return false;
                 }
                 continue;
@@ -748,11 +823,11 @@ public class lazygit extends ModelChecker
                 // handle must key property
                 must_count += 1;
                 // .'$Prompts'.'|'.3.key
-                res = json_model_7(pval, (path != null ? lpath_3 : null), rep);
+                res = json_model_7(pval, (path != null ? lpath_4 : null), rep);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path != null ? lpath_4 : null));
                     return false;
                 }
                 continue;
@@ -765,8 +840,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path != null ? lpath_4 : null));
                     return false;
                 }
                 continue;
@@ -778,8 +853,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path != null ? lpath_4 : null));
                     return false;
                 }
                 continue;
@@ -791,8 +866,8 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path != null ? lpath_4 : null));
                     return false;
                 }
                 continue;
@@ -804,13 +879,13 @@ public class lazygit extends ModelChecker
                 res = json.isString(pval);
                 if (! res)
                 {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path != null ? lpath_3 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path != null ? lpath_3 : null));
+                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path != null ? lpath_4 : null));
+                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path != null ? lpath_4 : null));
                     return false;
                 }
                 continue;
             }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.3]", (path != null ? lpath_3 : null));
+            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.3]", (path != null ? lpath_4 : null));
             return false;
         }
         if (must_count != 4)
@@ -840,357 +915,34 @@ public class lazygit extends ModelChecker
     }
 
 
-
-    // object .'$Prompts'.'|'.*.options.'@'.0
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
-    {
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$Prompts'.'|'.*.options.'@'.0]", path);
-            return false;
-        }
-        boolean res;
-        long must_count = 0;
-        Iterator<String> prop_loop = json.objectIterator(val);
-        while (prop_loop.hasNext())
-        {
-            String prop = prop_loop.next();
-            Object pval = json.objectValue(val, prop);
-            Path lpath_4 = new Path(prop, path);
-            if (prop.compareTo("value") == 0)
-            {
-                // handle must value property
-                must_count += 1;
-                // .'$Prompts'.'|'.*.options.'@'.0.value
-                res = json_model_8(pval, (path != null ? lpath_4 : null), rep);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path != null ? lpath_4 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (prop.compareTo("description") == 0)
-            {
-                // handle may description property
-                // .'$Prompts'.'|'.*.options.'@'.0.description
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path != null ? lpath_4 : null));
-                    return false;
-                }
-                continue;
-            }
-            else if (prop.compareTo("name") == 0)
-            {
-                // handle may name property
-                // .'$Prompts'.'|'.*.options.'@'.0.name
-                res = json.isString(pval);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path != null ? lpath_4 : null));
-                    if (rep != null) rep.addEntry("invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path != null ? lpath_4 : null));
-                    return false;
-                }
-                continue;
-            }
-            if (rep != null) rep.addEntry("unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path != null ? lpath_4 : null));
-            return false;
-        }
-        if (must_count != 1)
-        {
-            if (rep != null)
-            {
-                if (! json.objectHasProp(val, "value"))
-                {
-                    if (rep != null) rep.addEntry("missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
     // check $Prompts (.'$Prompts')
     public boolean json_model_10(Object val, Path path, Report rep)
     {
-        boolean res;
         // .'$Prompts'
-        if (json.isObject(val))
+        boolean res = json.isObject(val);
+        if (res)
         {
-            // .'$Prompts'.'|'
-            res = true;
-            long compats_1 = 15;
-            long shared_must_1 = 0;
-            long must_0_1 = 0;
-            long must_1_1 = 0;
-            long must_2_0 = 0;
-            long must_3_0 = 0;
-            Iterator<String> prop_1_loop = json.objectIterator(val);
-            while (prop_1_loop.hasNext())
+            Object tag_0;
+            if ((tag_0 = json.objectValue(val, "type")) != null)
             {
-                String prop_1 = prop_1_loop.next();
-                Object pval_1 = json.objectValue(val, prop_1);
-                if (prop_1.compareTo("title") == 0)
-                {
-                    // .'$Prompts'.'|'.*.title
-                    res = json_model_6(pval_1, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.*.title]", path);
-                    }
-                    shared_must_1 += 1;
-                }
-                else if (prop_1.compareTo("key") == 0)
-                {
-                    // .'$Prompts'.'|'.*.key
-                    res = json_model_7(pval_1, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.*.key]", path);
-                    }
-                    shared_must_1 += 1;
-                }
-                else if (prop_1.compareTo("type") == 0)
-                {
-                    // .'$Prompts'.'|'.*.type
-                    if (json.isString(pval_1))
-                    {
-                        String tpval_0 = json.asString(pval_1);
-                        if (tpval_0.compareTo("input") == 0)
-                        {
-                            compats_1 &= 0x1;
-                            must_0_1 += 1;
-                        }
-                        else if (tpval_0.compareTo("confirm") == 0)
-                        {
-                            compats_1 &= 0x2;
-                            must_1_1 += 1;
-                        }
-                        else if (tpval_0.compareTo("menu") == 0)
-                        {
-                            compats_1 &= 0x4;
-                            must_2_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("menuFromCommand") == 0)
-                        {
-                            compats_1 &= 0x8;
-                            must_3_0 += 1;
-                        }
-                        else
-                            // unexpected const value
-                            res = false;
-                    }
-                    else
-                        // unexpected value type
-                        res = false;
-                }
-                else if (prop_1.compareTo("options") == 0)
-                {
-                    // .'$Prompts'.'|'.*.options
-                    // .'$Prompts'.'|'.*.options.'@'
-                    res = json.isArray(pval_1);
-                    if (res)
-                    {
-                        int arr_3_idx = -1;
-                        Iterator<Object> arr_3_item_loop = json.arrayIterator(pval_1);
-                        while (arr_3_item_loop.hasNext())
-                        {
-                            arr_3_idx++;
-                            Object arr_3_item = arr_3_item_loop.next();
-                            Path arr_3_lpath = new Path(arr_3_idx, path);
-                            // .'$Prompts'.'|'.*.options.'@'.0
-                            res = _jm_obj_5(arr_3_item, (path != null ? arr_3_lpath : null), rep);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected element [.'$Prompts'.'|'.*.options.'@'.0]", (path != null ? arr_3_lpath : null));
-                                break;
-                            }
-                        }
-                    }
-                    if (res)
-                    {
-                        res = rt.array_is_unique(pval_1, path, rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("constraints failed [.'$Prompts'.'|'.*.options]", path);
-                        }
-                    }
-                    else
-                    {
-                        if (rep != null) rep.addEntry("not array or unexpected array [.'$Prompts'.'|'.*.options.'@']", path);
-                    }
-                    compats_1 &= 0x4;
-                    must_2_0 += 1;
-                }
-                else if (prop_1.compareTo("command") == 0)
-                {
-                    // .'$Prompts'.'|'.*.command
-                    res = json.isString(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.command]", path);
-                    }
-                    compats_1 &= 0x8;
-                    must_3_0 += 1;
-                }
-                else if (prop_1.compareTo("initialValue") == 0)
-                {
-                    // .'$Prompts'.'|'.*.initialValue
-                    res = json.isString(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.initialValue]", path);
-                    }
-                    compats_1 &= 0x1;
-                }
-                else if (prop_1.compareTo("suggestions") == 0)
-                {
-                    // .'$Prompts'.'|'.*.suggestions
-                    if (json.isObject(pval_1))
-                    {
-                        // .'$Prompts'.'|'.*.suggestions.'|'
-                        res = true;
-                        long compats_2 = 3;
-                        long must_0_2 = 0;
-                        long must_1_2 = 0;
-                        Iterator<String> prop_2_loop = json.objectIterator(pval_1);
-                        while (prop_2_loop.hasNext())
-                        {
-                            String prop_2 = prop_2_loop.next();
-                            Object pval_2 = json.objectValue(pval_1, prop_2);
-                            if (prop_2.compareTo("preset") == 0)
-                            {
-                                // .'$Prompts'.'|'.*.suggestions.'|'.*.preset
-                                res = json.isScalar(pval_2) && _jm_cst_3_set.contains(pval_2);
-                                if (! res)
-                                {
-                                    if (rep != null) rep.addEntry("value not in enum [.'$Prompts'.'|'.*.suggestions.'|'.*.preset.'|']", path);
-                                }
-                                compats_2 &= 0x1;
-                                must_0_2 += 1;
-                            }
-                            else if (prop_2.compareTo("command") == 0)
-                            {
-                                // .'$Prompts'.'|'.*.suggestions.'|'.*.command
-                                res = json.isString(pval_2);
-                                if (! res)
-                                {
-                                    if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.suggestions.'|'.*.command]", path);
-                                }
-                                compats_2 &= 0x2;
-                                must_1_2 += 1;
-                            }
-                            else
-                            {
-                                // closed
-                                res = false;
-                                if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                            }
-                            if (compats_2 == 0x0)
-                            {
-                                res = false;
-                                if (rep != null) rep.addEntry("no compatible object left [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                            }
-                            if (! res)
-                                break;
-                        }
-                        if (res)
-                        {
-                            // must checks
-                            res = (compats_2 & 0x1) != 0 && must_0_2 == 1 || (compats_2 & 0x2) != 0 && must_1_2 == 1;
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("failed mandatory prop check [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                            }
-                        }
-                        else
-                        {
-                            if (rep != null) rep.addEntry("unexpected object [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                        }
-                    }
-                    else
-                    {
-                        res = false;
-                        if (rep != null) rep.addEntry("unexpected type [.'$Prompts'.'|'.*.suggestions.'|']", path);
-                    }
-                    compats_1 &= 0x1;
-                }
-                else if (prop_1.compareTo("body") == 0)
-                {
-                    // .'$Prompts'.'|'.*.body
-                    res = json.isString(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.body]", path);
-                    }
-                    compats_1 &= 0x2;
-                }
-                else if (prop_1.compareTo("filter") == 0)
-                {
-                    // .'$Prompts'.'|'.*.filter
-                    res = json.isString(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.filter]", path);
-                    }
-                    compats_1 &= 0x8;
-                }
-                else if (prop_1.compareTo("valueFormat") == 0)
-                {
-                    // .'$Prompts'.'|'.*.valueFormat
-                    res = json.isString(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.valueFormat]", path);
-                    }
-                    compats_1 &= 0x8;
-                }
-                else if (prop_1.compareTo("labelFormat") == 0)
-                {
-                    // .'$Prompts'.'|'.*.labelFormat
-                    res = json.isString(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Prompts'.'|'.*.labelFormat]", path);
-                    }
-                    compats_1 &= 0x8;
-                }
+                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
+                if (fun_0 != null)
+                    res = fun_0.call(val, path, rep);
                 else
                 {
-                    // closed
                     res = false;
-                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$Prompts'.'|']", path);
-                }
-                if (compats_1 == 0x0)
-                {
-                    res = false;
-                    if (rep != null) rep.addEntry("no compatible object left [.'$Prompts'.'|']", path);
-                }
-                if (! res)
-                    break;
-            }
-            if (res)
-            {
-                // must checks
-                res = shared_must_1 == 2 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1 || (compats_1 & 0x4) != 0 && must_2_0 == 2 || (compats_1 & 0x8) != 0 && must_3_0 == 2);
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$Prompts'.'|']", path);
+                    if (rep != null) rep.addEntry("tag <type> value not found [.'$Prompts'.'|']", path);
                 }
             }
             else
             {
-                if (rep != null) rep.addEntry("unexpected object [.'$Prompts'.'|']", path);
+                res = false;
+                if (rep != null) rep.addEntry("tag prop <type> is missing [.'$Prompts'.'|']", path);
             }
         }
         else
         {
-            res = false;
-            if (rep != null) rep.addEntry("unexpected type [.'$Prompts'.'|']", path);
+            if (rep != null) rep.addEntry("value is not an object [.'$Prompts'.'|']", path);
         }
         return res;
     }
@@ -3453,11 +3205,6 @@ public class lazygit extends ModelChecker
             _jm_cst_2_set.add(json.safeJSON("\"remotes\""));
             _jm_cst_2_set.add(json.safeJSON("\"remoteBranches\""));
             _jm_cst_2_set.add(json.safeJSON("\"tags\""));
-            _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"input\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"confirm\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"menu\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_2(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"menuFromCommand\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_4(o, p, r);} });
             _jm_cst_3_set = new HashSet<Object>();
             _jm_cst_3_set.add(json.safeJSON("\"authors\""));
             _jm_cst_3_set.add(json.safeJSON("\"branches\""));
@@ -3466,6 +3213,11 @@ public class lazygit extends ModelChecker
             _jm_cst_3_set.add(json.safeJSON("\"remotes\""));
             _jm_cst_3_set.add(json.safeJSON("\"remoteBranches\""));
             _jm_cst_3_set.add(json.safeJSON("\"tags\""));
+            _jm_map_0_cmap = new HashMap<Object, Checker>();
+            _jm_map_0_cmap.put(json.safeJSON("\"input\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"confirm\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_2(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"menu\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_3(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"menuFromCommand\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_5(o, p, r);} });
             _jm_cst_4_set = new HashSet<Object>();
             _jm_cst_4_set.add(json.safeJSON("\"status\""));
             _jm_cst_4_set.add(json.safeJSON("\"files\""));
@@ -3744,8 +3496,8 @@ public class lazygit extends ModelChecker
             _jm_re_0_pat = null;
             _jm_cst_1_set = null;
             _jm_cst_2_set = null;
-            _jm_map_0_cmap = null;
             _jm_cst_3_set = null;
+            _jm_map_0_cmap = null;
             _jm_cst_4_set = null;
             _jm_re_1_pat = null;
             _jm_cst_5_set = null;

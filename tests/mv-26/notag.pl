@@ -23,6 +23,7 @@ sub json_model_1($$$)
     # .
     if (jm_is_object($val))
     {
+        # property pressure: 0.667
         # .'|'
         $res = 1;
         my $compats_0 = 3;
@@ -40,14 +41,6 @@ sub json_model_1($$$)
                 push @$rep, ["unexpected value for model \"A\" [.'|'.*.t]", $path] if defined $rep and not $res;
                 $shared_must_0++;
             }
-            elsif ($prop_0 eq "foo")
-            {
-                # .'|'.*.foo
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'|'.*.foo]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x1;
-                $must_0_0++;
-            }
             elsif ($prop_0 eq "bla")
             {
                 # .'|'.*.bla
@@ -55,6 +48,14 @@ sub json_model_1($$$)
                 push @$rep, ["unexpected value for model \"\" [.'|'.*.bla]", $path] if defined $rep and not $res;
                 $compats_0 &= 0x2;
                 $must_1_0++;
+            }
+            elsif ($prop_0 eq "foo")
+            {
+                # .'|'.*.foo
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.'|'.*.foo]", $path] if defined $rep and not $res;
+                $compats_0 &= 0x1;
+                $must_0_0++;
             }
             else
             {

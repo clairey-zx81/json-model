@@ -14,7 +14,6 @@ use constant JMC_VERSION => "2";
 
 sub json_model_2($$$);
 sub json_model_3($$$);
-my %_jm_map_0;
 sub json_model_1($$$);
 my %check_model_map;
 
@@ -120,7 +119,6 @@ sub json_model_3($$$)
     return 1;
 }
 
-
 # check $ (.)
 sub json_model_1($$$)
 {
@@ -129,9 +127,11 @@ sub json_model_1($$$)
     # .
     if (jm_is_object($val))
     {
+        # property pressure: 0.667
         # .'|'
         $res = 1;
         my $compats_0 = 3;
+        my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
         scalar keys %$val;
@@ -147,12 +147,12 @@ sub json_model_1($$$)
                     if ($tpval_0 == 1)
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 == 2)
                     {
                         $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -198,7 +198,7 @@ sub json_model_1($$$)
         if ($res)
         {
             # must checks
-            $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2;
+            $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1);
             push @$rep, ["failed mandatory prop check [.'|']", $path] if defined $rep and not $res;
         }
         else
@@ -224,10 +224,6 @@ sub check_model_init()
     if (!$initialized)
     {
         $initialized = 1;
-        %_jm_map_0 = (
-            1 => \&json_model_2,
-            2 => \&json_model_3,
-        );
         %check_model_map = (
             "" => \&json_model_1,
             "Aa" => \&json_model_2,
@@ -241,7 +237,6 @@ sub check_model_free()
     if ($initialized)
     {
         $initialized = 0;
-        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

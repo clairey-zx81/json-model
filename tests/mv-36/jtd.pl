@@ -313,6 +313,7 @@ sub json_model_10($$$)
     # .'$Properties'
     if (jm_is_object($val))
     {
+        # property pressure: 1.000
         # .'$Properties'.'|'
         $res = 1;
         my $must_0_0 = 0;
@@ -539,6 +540,7 @@ sub json_model_14($$$)
     # .'$Schema'
     if (jm_is_object($val))
     {
+        # property pressure: 0.287
         # .'$Schema'.'|'
         $res = 1;
         my $compats_1 = 511;
@@ -554,13 +556,21 @@ sub json_model_14($$$)
         for my $prop_1 (sort keys %$val)
         {
             my $pval_1 = $$val{$prop_1};
-            if ($prop_1 eq "type")
+            if ($prop_1 eq "properties")
             {
-                # .'$Schema'.'|'.*.type
-                $res = jm_is_string($pval_1) && exists $_jm_cst_1{$pval_1};
-                push @$rep, ["value not in enum [.'\$Schema'.'|'.*.type.'|']", $path] if defined $rep and not $res;
-                $compats_1 &= 0x1;
-                $must_0_1++;
+                # .'$Schema'.'|'.*.properties
+                $res = json_model_4($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.*.properties]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x30;
+                $must_4_0++;
+            }
+            elsif ($prop_1 eq "optionalProperties")
+            {
+                # .'$Schema'.'|'.*.optionalProperties
+                $res = json_model_4($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x30;
+                $must_5_0++;
             }
             elsif ($prop_1 eq "ref")
             {
@@ -603,29 +613,13 @@ sub json_model_14($$$)
                 $compats_1 &= 0x4;
                 $must_2_0++;
             }
-            elsif ($prop_1 eq "elements")
+            elsif ($prop_1 eq "type")
             {
-                # .'$Schema'.'|'.*.elements
-                $res = json_model_14($pval_1, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Schema'.'|'.*.elements]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x8;
-                $must_3_0++;
-            }
-            elsif ($prop_1 eq "properties")
-            {
-                # .'$Schema'.'|'.*.properties
-                $res = json_model_4($pval_1, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.*.properties]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x30;
-                $must_4_0++;
-            }
-            elsif ($prop_1 eq "optionalProperties")
-            {
-                # .'$Schema'.'|'.*.optionalProperties
-                $res = json_model_4($pval_1, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x30;
-                $must_5_0++;
+                # .'$Schema'.'|'.*.type
+                $res = jm_is_string($pval_1) && exists $_jm_cst_1{$pval_1};
+                push @$rep, ["value not in enum [.'\$Schema'.'|'.*.type.'|']", $path] if defined $rep and not $res;
+                $compats_1 &= 0x1;
+                $must_0_1++;
             }
             elsif ($prop_1 eq "values")
             {
@@ -635,19 +629,27 @@ sub json_model_14($$$)
                 $compats_1 &= 0x40;
                 $must_6_0++;
             }
-            elsif ($prop_1 eq "discriminator")
-            {
-                # .'$Schema'.'|'.*.discriminator
-                $res = jm_is_string($pval_1);
-                push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.*.discriminator]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x80;
-                $must_7_0++;
-            }
             elsif ($prop_1 eq "mapping")
             {
                 # .'$Schema'.'|'.*.mapping
                 $res = _jm_obj_1($pval_1, $path, $rep);
                 push @$rep, ["unexpected element [.'\$Schema'.'|'.*.mapping]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x80;
+                $must_7_0++;
+            }
+            elsif ($prop_1 eq "elements")
+            {
+                # .'$Schema'.'|'.*.elements
+                $res = json_model_14($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$Schema'.'|'.*.elements]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x8;
+                $must_3_0++;
+            }
+            elsif ($prop_1 eq "discriminator")
+            {
+                # .'$Schema'.'|'.*.discriminator
+                $res = jm_is_string($pval_1);
+                push @$rep, ["unexpected value for model \"\" [.'\$Schema'.'|'.*.discriminator]", $path] if defined $rep and not $res;
                 $compats_1 &= 0x80;
                 $must_7_0++;
             }
@@ -738,6 +740,7 @@ sub json_model_15($$$)
     # .'$RootSchema'
     if (jm_is_object($val))
     {
+        # property pressure: 0.342
         # .'$RootSchema'.'|'
         $res = 1;
         my $compats_2 = 511;
@@ -753,13 +756,21 @@ sub json_model_15($$$)
         for my $prop_2 (sort keys %$val)
         {
             my $pval_2 = $$val{$prop_2};
-            if ($prop_2 eq "type")
+            if ($prop_2 eq "properties")
             {
-                # .'$RootSchema'.'|'.*.type
-                $res = jm_is_string($pval_2) && exists $_jm_cst_2{$pval_2};
-                push @$rep, ["value not in enum [.'\$RootSchema'.'|'.*.type.'|']", $path] if defined $rep and not $res;
-                $compats_2 &= 0x1;
-                $must_0_2++;
+                # .'$RootSchema'.'|'.*.properties
+                $res = json_model_4($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.*.properties]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x30;
+                $must_4_1++;
+            }
+            elsif ($prop_2 eq "optionalProperties")
+            {
+                # .'$RootSchema'.'|'.*.optionalProperties
+                $res = json_model_4($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x30;
+                $must_5_1++;
             }
             elsif ($prop_2 eq "ref")
             {
@@ -802,29 +813,13 @@ sub json_model_15($$$)
                 $compats_2 &= 0x4;
                 $must_2_1++;
             }
-            elsif ($prop_2 eq "elements")
+            elsif ($prop_2 eq "type")
             {
-                # .'$RootSchema'.'|'.*.elements
-                $res = json_model_14($pval_2, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$RootSchema'.'|'.*.elements]", $path] if defined $rep and not $res;
-                $compats_2 &= 0x8;
-                $must_3_1++;
-            }
-            elsif ($prop_2 eq "properties")
-            {
-                # .'$RootSchema'.'|'.*.properties
-                $res = json_model_4($pval_2, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.*.properties]", $path] if defined $rep and not $res;
-                $compats_2 &= 0x30;
-                $must_4_1++;
-            }
-            elsif ($prop_2 eq "optionalProperties")
-            {
-                # .'$RootSchema'.'|'.*.optionalProperties
-                $res = json_model_4($pval_2, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
-                $compats_2 &= 0x30;
-                $must_5_1++;
+                # .'$RootSchema'.'|'.*.type
+                $res = jm_is_string($pval_2) && exists $_jm_cst_2{$pval_2};
+                push @$rep, ["value not in enum [.'\$RootSchema'.'|'.*.type.'|']", $path] if defined $rep and not $res;
+                $compats_2 &= 0x1;
+                $must_0_2++;
             }
             elsif ($prop_2 eq "values")
             {
@@ -834,14 +829,6 @@ sub json_model_15($$$)
                 $compats_2 &= 0x40;
                 $must_6_1++;
             }
-            elsif ($prop_2 eq "discriminator")
-            {
-                # .'$RootSchema'.'|'.*.discriminator
-                $res = jm_is_string($pval_2);
-                push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.*.discriminator]", $path] if defined $rep and not $res;
-                $compats_2 &= 0x80;
-                $must_7_1++;
-            }
             elsif ($prop_2 eq "mapping")
             {
                 # .'$RootSchema'.'|'.*.mapping
@@ -850,11 +837,21 @@ sub json_model_15($$$)
                 $compats_2 &= 0x80;
                 $must_7_1++;
             }
-            elsif ($prop_2 eq "definitions")
+            elsif ($prop_2 eq "elements")
             {
-                # .'$RootSchema'.'|'.*.definitions
-                $res = json_model_4($pval_2, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.*.definitions]", $path] if defined $rep and not $res;
+                # .'$RootSchema'.'|'.*.elements
+                $res = json_model_14($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$RootSchema'.'|'.*.elements]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x8;
+                $must_3_1++;
+            }
+            elsif ($prop_2 eq "discriminator")
+            {
+                # .'$RootSchema'.'|'.*.discriminator
+                $res = jm_is_string($pval_2);
+                push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.*.discriminator]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x80;
+                $must_7_1++;
             }
             elsif ($prop_2 eq "metadata")
             {
@@ -867,6 +864,12 @@ sub json_model_15($$$)
                 # .'$RootSchema'.'|'.*.nullable
                 $res = jm_is_boolean($pval_2);
                 push @$rep, ["not a bool [.'\$RootSchema'.'|'.*.nullable]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_2 eq "definitions")
+            {
+                # .'$RootSchema'.'|'.*.definitions
+                $res = json_model_4($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.*.definitions]", $path] if defined $rep and not $res;
             }
             elsif ($prop_2 eq "additionalProperties")
             {

@@ -17,6 +17,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.667
         // .'|'
         res = true;
         int64_t compats_0 = 3;
@@ -37,17 +38,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 }
                 shared_must_0 += 1;
             }
-            else if (jm_str_eq_4(prop_0, 0x006f6f66))
-            {
-                // .'|'.*.foo
-                res = json_is_string(pval_0);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.*.foo]", path);
-                }
-                compats_0 &= 0x1;
-                must_0_0 += 1;
-            }
             else if (jm_str_eq_4(prop_0, 0x00616c62))
             {
                 // .'|'.*.bla
@@ -58,6 +48,17 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 }
                 compats_0 &= 0x2;
                 must_1_0 += 1;
+            }
+            else if (jm_str_eq_4(prop_0, 0x006f6f66))
+            {
+                // .'|'.*.foo
+                res = json_is_string(pval_0);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.*.foo]", path);
+                }
+                compats_0 &= 0x1;
+                must_0_0 += 1;
             }
             else
             {

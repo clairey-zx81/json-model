@@ -10,9 +10,6 @@ import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
 let _jm_cst_0 = new Set()
-let _jm_cst_1 = new Set()
-let _jm_map_0 = new Map()
-let _jm_map_1 = new Map()
 export var check_model_map = new Map()
 
 // check $d (.'$d')
@@ -64,55 +61,6 @@ function json_model_3(val, path, rep)
     return typeof pval == 'string'
 }
 
-// object .'$alternative'.'|'.0
-function _jm_obj_0(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$alternative'.'|'.0.t
-    let res = typeof pval == 'string' && pval == "a"
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    // .'$alternative'.'|'.0.a
-    return typeof pval == 'string'
-}
-
-
-// object .'$alternative'.'|'.1
-function _jm_obj_1(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("u"))
-        return false
-    pval = val["u"]
-    // .'$alternative'.'|'.1.u
-    let res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_1.has(pval)
-    if (! res)
-        return false
-    if (! (val.bc !== undefined))
-        return false
-    pval = val.bc
-    // .'$alternative'.'|'.1.bc
-    return typeof pval == 'string'
-}
-
-
-
 // check $alternative (.'$alternative')
 function json_model_4(val, path, rep)
 {
@@ -121,6 +69,7 @@ function json_model_4(val, path, rep)
     // .'$alternative'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.500
         // .'$alternative'.'|'
         res = true
         let compats_0 = 15
@@ -130,7 +79,41 @@ function json_model_4(val, path, rep)
         let must_3_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "u")
+            if (prop_0 == "t")
+            {
+                // .'$alternative'.'|'.*.t
+                if (typeof pval_0 == 'string')
+                {
+                    let tpval_0 = pval_0
+                    if (tpval_0 == "a")
+                    {
+                        compats_0 &= 0x1
+                        must_0_0 += 1
+                    }
+                    else if (tpval_0 == "e")
+                    {
+                        compats_0 &= 0x8
+                        must_3_0 += 1
+                    }
+                    else if (tpval_0 == "f")
+                    {
+                        compats_0 &= 0x8
+                        must_3_0 += 1
+                    }
+                    else if (tpval_0 == "g")
+                    {
+                        compats_0 &= 0x8
+                        must_3_0 += 1
+                    }
+                    else
+                        // unexpected const value
+                        res = false
+                }
+                else
+                    // unexpected value type
+                    res = false
+            }
+            else if (prop_0 == "u")
             {
                 // .'$alternative'.'|'.*.u
                 if (typeof pval_0 == 'string')
@@ -166,13 +149,6 @@ function json_model_4(val, path, rep)
                 compats_0 &= 0x1
                 must_0_0 += 1
             }
-            else if (prop_0 == "bc")
-            {
-                // .'$alternative'.'|'.*.bc
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x2
-                must_1_0 += 1
-            }
             else if (prop_0 == "d")
             {
                 // .'$alternative'.'|'.*.d
@@ -180,46 +156,19 @@ function json_model_4(val, path, rep)
                 compats_0 &= 0x4
                 must_2_0 += 1
             }
+            else if (prop_0 == "bc")
+            {
+                // .'$alternative'.'|'.*.bc
+                res = typeof pval_0 == 'string'
+                compats_0 &= 0x2
+                must_1_0 += 1
+            }
             else if (prop_0 == "efg")
             {
                 // .'$alternative'.'|'.*.efg
                 res = typeof pval_0 == 'string'
                 compats_0 &= 0x8
                 must_3_0 += 1
-            }
-            else if (prop_0 == "t")
-            {
-                // .'$alternative'.'|'.*.t
-                if (typeof pval_0 == 'string')
-                {
-                    let tpval_0 = pval_0
-                    if (tpval_0 == "a")
-                    {
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    }
-                    else if (tpval_0 == "e")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else if (tpval_0 == "f")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else if (tpval_0 == "g")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
             }
             else
                 // closed
@@ -258,15 +207,6 @@ export function check_model_init()
         _jm_cst_0.add("e")
         _jm_cst_0.add("f")
         _jm_cst_0.add("g")
-        _jm_cst_1.add("b")
-        _jm_cst_1.add("c")
-        _jm_map_0.set("a", _jm_obj_0)
-        _jm_map_0.set("e", json_model_3)
-        _jm_map_0.set("f", json_model_3)
-        _jm_map_0.set("g", json_model_3)
-        _jm_map_1.set("b", _jm_obj_1)
-        _jm_map_1.set("c", _jm_obj_1)
-        _jm_map_1.set("d", json_model_2)
         check_model_map.set("", json_model_4)
         check_model_map.set("d", json_model_2)
         check_model_map.set("efg", json_model_3)

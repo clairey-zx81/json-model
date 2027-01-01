@@ -4867,6 +4867,7 @@ def json_model_58(val: Jsonable, path: Path, rep: Report) -> bool:
         if res:
             # .'$DependencyModel'.'&'.1
             if isinstance(val, dict):
+                # property pressure: 0.333
                 # .'$DependencyModel'.'&'.1.'|'
                 res = True
                 compats_0: int = 7
@@ -4874,16 +4875,7 @@ def json_model_58(val: Jsonable, path: Path, rep: Report) -> bool:
                 must_1_0: int = 0
                 must_2_0: int = 0
                 for prop_0, pval_0 in val.items():
-                    if prop_0 == "role":
-                        # .'$DependencyModel'.'&'.1.'|'.*.role
-                        res = isinstance(pval_0, str)
-                        if res:
-                            must_0_0 += 1
-                        else:
-                            rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path))
-                            compats_0 &= 0x6
-                            res = True
-                    elif prop_0 == "src":
+                    if prop_0 == "src":
                         # .'$DependencyModel'.'&'.1.'|'.*.src
                         res = isinstance(pval_0, str)
                         if res:
@@ -4900,6 +4892,15 @@ def json_model_58(val: Jsonable, path: Path, rep: Report) -> bool:
                         else:
                             rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path))
                             compats_0 &= 0x3
+                            res = True
+                    elif prop_0 == "role":
+                        # .'$DependencyModel'.'&'.1.'|'.*.role
+                        res = isinstance(pval_0, str)
+                        if res:
+                            must_0_0 += 1
+                        else:
+                            rep is None or rep.append(("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path))
+                            compats_0 &= 0x6
                             res = True
                     else:
                         # unexpected prop

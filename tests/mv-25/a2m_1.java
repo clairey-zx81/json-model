@@ -106,6 +106,7 @@ public class a2m_1 extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'|'
             res = true;
             long compats_0 = 3;
@@ -131,25 +132,15 @@ public class a2m_1 extends ModelChecker
                 {
                     // .'|'.*.a
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (res)
-                        compats_0 &= 0x1;
-                    else
-                    {
-                        compats_0 = 0x0;
-                        res = true;
-                    }
+                    // only true if res
+                    compats_0 &= 0x1;
                 }
                 else if (prop_0.compareTo("b") == 0)
                 {
                     // .'|'.*.b
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (res)
-                        compats_0 &= 0x1;
-                    else
-                    {
-                        compats_0 = 0x0;
-                        res = true;
-                    }
+                    // only true if res
+                    compats_0 &= 0x1;
                 }
                 else
                     // unexpected prop

@@ -94,95 +94,6 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .'$alternative'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_0(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 't' THEN
-      -- handle must t property
-      must_count := must_count + 1;
-      -- .'$alternative'.'|'.0.t
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'a';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .'$alternative'.'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_cst_1(value JSONB)
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  constants JSONB = JSONB '["b","c"]';
-BEGIN
-  RETURN constants @> value;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$alternative'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'u' THEN
-      -- handle must u property
-      must_count := must_count + 1;
-      -- .'$alternative'.'|'.1.u
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'bc' THEN
-      -- handle must bc property
-      must_count := must_count + 1;
-      -- .'$alternative'.'|'.1.bc
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
-
-
 -- check $alternative (.'$alternative')
 CREATE OR REPLACE FUNCTION json_model_4(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
@@ -195,12 +106,13 @@ DECLARE
   must_3_0 INT;
   prop_0 TEXT;
   pval_0 JSONB;
-  tpval_1 TEXT;
   tpval_0 TEXT;
+  tpval_1 TEXT;
 BEGIN
   -- expecting xor-to-or and tag detection
   -- .'$alternative'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'$alternative'.'|'
     res := TRUE;
     compats_0 := 15;
@@ -209,7 +121,31 @@ BEGIN
     must_2_0 := 0;
     must_3_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 'u' THEN
+      IF prop_0 = 't' THEN
+        -- .'$alternative'.'|'.*.t
+        IF JSONB_TYPEOF(pval_0) = 'string' THEN
+          tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
+          IF tpval_0 = 'a' THEN
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
+          ELSEIF tpval_0 = 'e' THEN
+            compats_0 := compats_0 & 0x8;
+            must_3_0 := must_3_0 + 1;
+          ELSEIF tpval_0 = 'f' THEN
+            compats_0 := compats_0 & 0x8;
+            must_3_0 := must_3_0 + 1;
+          ELSEIF tpval_0 = 'g' THEN
+            compats_0 := compats_0 & 0x8;
+            must_3_0 := must_3_0 + 1;
+          ELSE
+            -- unexpected const value
+            res := FALSE;
+          END IF;
+        ELSE
+          -- unexpected value type
+          res := FALSE;
+        END IF;
+      ELSEIF prop_0 = 'u' THEN
         -- .'$alternative'.'|'.*.u
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_1 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
@@ -235,45 +171,21 @@ BEGIN
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x1;
         must_0_0 := must_0_0 + 1;
-      ELSEIF prop_0 = 'bc' THEN
-        -- .'$alternative'.'|'.*.bc
-        res := JSONB_TYPEOF(pval_0) = 'string';
-        compats_0 := compats_0 & 0x2;
-        must_1_0 := must_1_0 + 1;
       ELSEIF prop_0 = 'd' THEN
         -- .'$alternative'.'|'.*.d
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x4;
         must_2_0 := must_2_0 + 1;
+      ELSEIF prop_0 = 'bc' THEN
+        -- .'$alternative'.'|'.*.bc
+        res := JSONB_TYPEOF(pval_0) = 'string';
+        compats_0 := compats_0 & 0x2;
+        must_1_0 := must_1_0 + 1;
       ELSEIF prop_0 = 'efg' THEN
         -- .'$alternative'.'|'.*.efg
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x8;
         must_3_0 := must_3_0 + 1;
-      ELSEIF prop_0 = 't' THEN
-        -- .'$alternative'.'|'.*.t
-        IF JSONB_TYPEOF(pval_0) = 'string' THEN
-          tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
-          IF tpval_0 = 'a' THEN
-            compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
-          ELSEIF tpval_0 = 'e' THEN
-            compats_0 := compats_0 & 0x8;
-            must_3_0 := must_3_0 + 1;
-          ELSEIF tpval_0 = 'f' THEN
-            compats_0 := compats_0 & 0x8;
-            must_3_0 := must_3_0 + 1;
-          ELSEIF tpval_0 = 'g' THEN
-            compats_0 := compats_0 & 0x8;
-            must_3_0 := must_3_0 + 1;
-          ELSE
-            -- unexpected const value
-            res := FALSE;
-          END IF;
-        ELSE
-          -- unexpected value type
-          res := FALSE;
-        END IF;
       ELSE
         -- closed
         res := FALSE;
@@ -318,17 +230,6 @@ $$ LANGUAGE plpgsql;
 -- constant maps initialization
 --
 TRUNCATE jm_constant_maps;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"a"', '_jm_obj_0'),
-  ('_jm_map_0', JSONB '"e"', 'json_model_3'),
-  ('_jm_map_0', JSONB '"f"', 'json_model_3'),
-  ('_jm_map_0', JSONB '"g"', 'json_model_3')
-;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_1', JSONB '"b"', '_jm_obj_1'),
-  ('_jm_map_1', JSONB '"c"', '_jm_obj_1'),
-  ('_jm_map_1', JSONB '"d"', 'json_model_2')
-;
 
 --
 -- JSON Model checking entry point

@@ -9,7 +9,6 @@ const require = createRequire(import.meta.url);
 import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
-let _jm_map_0 = new Map()
 export var check_model_map = new Map()
 
 // check $Aa (.'$Aa')
@@ -112,7 +111,6 @@ function json_model_3(val, path, rep)
     return true
 }
 
-
 // check $ (.)
 function json_model_1(val, path, rep)
 {
@@ -120,9 +118,11 @@ function json_model_1(val, path, rep)
     // .
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.667
         // .'|'
         res = true
         let compats_0 = 3
+        let shared_must_0 = 0
         let must_0_0 = 0
         let must_1_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
@@ -136,12 +136,12 @@ function json_model_1(val, path, rep)
                     if (tpval_0 == 1)
                     {
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == 2)
                     {
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     }
                     else
                         // unexpected const value
@@ -186,7 +186,7 @@ function json_model_1(val, path, rep)
         if (res)
         {
             // must checks
-            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1)
             if (! res)
                 rep !== null && rep.push(["failed mandatory prop check [.'|']", path])
         }
@@ -211,8 +211,6 @@ export function check_model_init()
     {
         initialized = true;
         runtime.jm_set_rx(RegExp)
-        _jm_map_0.set(1, json_model_2)
-        _jm_map_0.set(2, json_model_3)
         check_model_map.set("", json_model_1)
         check_model_map.set("Aa", json_model_2)
         check_model_map.set("Bb", json_model_3)

@@ -26,6 +26,7 @@ public class xor_ob01 extends ModelChecker
         // .'$Bb'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Bb'.'|'
             res = true;
             long compats_0 = 3;
@@ -101,6 +102,7 @@ public class xor_ob01 extends ModelChecker
         // .'$Cc'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Cc'.'|'
             res = true;
             long compats_1 = 3;
@@ -177,6 +179,7 @@ public class xor_ob01 extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.583
             // .'|'
             res = true;
             long compats_2 = 15;
@@ -202,18 +205,6 @@ public class xor_ob01 extends ModelChecker
                     must_1_2 += 1;
                     must_2_0 += 1;
                 }
-                else if (prop_2.compareTo("c") == 0)
-                {
-                    // .'|'.*.c
-                    res = json.isInteger(pval_2) && json.asLong(pval_2) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'|'.*.c]", path);
-                    }
-                    compats_2 &= 0xa;
-                    must_1_2 += 1;
-                    must_3_0 += 1;
-                }
                 else if (prop_2.compareTo("b") == 0)
                 {
                     // .'|'.*.b
@@ -224,6 +215,18 @@ public class xor_ob01 extends ModelChecker
                     }
                     compats_2 &= 0xc;
                     must_2_0 += 1;
+                    must_3_0 += 1;
+                }
+                else if (prop_2.compareTo("c") == 0)
+                {
+                    // .'|'.*.c
+                    res = json.isInteger(pval_2) && json.asLong(pval_2) >= 0;
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a 0 strict int [.'|'.*.c]", path);
+                    }
+                    compats_2 &= 0xa;
+                    must_1_2 += 1;
                     must_3_0 += 1;
                 }
                 else

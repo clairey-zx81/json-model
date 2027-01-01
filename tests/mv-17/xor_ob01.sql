@@ -18,6 +18,7 @@ DECLARE
 BEGIN
   -- .'$Bb'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'$Bb'.'|'
     res := TRUE;
     compats_0 := 3;
@@ -69,6 +70,7 @@ DECLARE
 BEGIN
   -- .'$Cc'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'$Cc'.'|'
     res := TRUE;
     compats_1 := 3;
@@ -123,6 +125,7 @@ BEGIN
   -- CAUTION ba is currently valid…
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.583
     -- .'|'
     res := TRUE;
     compats_2 := 15;
@@ -138,17 +141,17 @@ BEGIN
         must_0_2 := must_0_2 + 1;
         must_1_2 := must_1_2 + 1;
         must_2_0 := must_2_0 + 1;
-      ELSEIF prop_2 = 'c' THEN
-        -- .'|'.*.c
-        res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 0;
-        compats_2 := compats_2 & 0xa;
-        must_1_2 := must_1_2 + 1;
-        must_3_0 := must_3_0 + 1;
       ELSEIF prop_2 = 'b' THEN
         -- .'|'.*.b
         res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 0;
         compats_2 := compats_2 & 0xc;
         must_2_0 := must_2_0 + 1;
+        must_3_0 := must_3_0 + 1;
+      ELSEIF prop_2 = 'c' THEN
+        -- .'|'.*.c
+        res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 0;
+        compats_2 := compats_2 & 0xa;
+        must_1_2 := must_1_2 + 1;
         must_3_0 := must_3_0 + 1;
       ELSE
         -- closed

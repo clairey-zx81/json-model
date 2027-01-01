@@ -5,124 +5,6 @@
 -- JSON_MODEL_VERSION is 2
 CREATE EXTENSION IF NOT EXISTS json_model;
 
--- object .movie.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_0(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 't' THEN
-      -- handle must t property
-      must_count := must_count + 1;
-      -- .movie.'|'.0.t
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'fr';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'titre' THEN
-      -- handle must titre property
-      must_count := must_count + 1;
-      -- .movie.'|'.0.titre
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .movie.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 't' THEN
-      -- handle must t property
-      must_count := must_count + 1;
-      -- .movie.'|'.1.t
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'en';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'title' THEN
-      -- handle must title property
-      must_count := must_count + 1;
-      -- .movie.'|'.1.title
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .movie.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 't' THEN
-      -- handle must t property
-      must_count := must_count + 1;
-      -- .movie.'|'.2.t
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'ru';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'suti' THEN
-      -- handle must suti property
-      must_count := must_count + 1;
-      -- .movie.'|'.2.suti
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
-
 -- check $ (.)
 CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
@@ -132,6 +14,7 @@ DECLARE
   prop TEXT;
   pval JSONB;
   compats_0 INT;
+  shared_must_0 INT;
   must_0_0 INT;
   must_1_0 INT;
   must_2_0 INT;
@@ -151,9 +34,11 @@ BEGIN
       must_count := must_count + 1;
       -- .movie
       IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- property pressure: 0.500
         -- .movie.'|'
         res := TRUE;
         compats_0 := 7;
+        shared_must_0 := 0;
         must_0_0 := 0;
         must_1_0 := 0;
         must_2_0 := 0;
@@ -164,13 +49,13 @@ BEGIN
               tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
               IF tpval_0 = 'fr' THEN
                 compats_0 := compats_0 & 0x1;
-                must_0_0 := must_0_0 + 1;
+                shared_must_0 := shared_must_0 + 1;
               ELSEIF tpval_0 = 'en' THEN
                 compats_0 := compats_0 & 0x2;
-                must_1_0 := must_1_0 + 1;
+                shared_must_0 := shared_must_0 + 1;
               ELSEIF tpval_0 = 'ru' THEN
                 compats_0 := compats_0 & 0x4;
-                must_2_0 := must_2_0 + 1;
+                shared_must_0 := shared_must_0 + 1;
               ELSE
                 -- unexpected const value
                 res := FALSE;
@@ -179,21 +64,21 @@ BEGIN
               -- unexpected value type
               res := FALSE;
             END IF;
-          ELSEIF prop_0 = 'titre' THEN
-            -- .movie.'|'.*.titre
-            res := JSONB_TYPEOF(pval_0) = 'string';
-            compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
-          ELSEIF prop_0 = 'title' THEN
-            -- .movie.'|'.*.title
-            res := JSONB_TYPEOF(pval_0) = 'string';
-            compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
           ELSEIF prop_0 = 'suti' THEN
             -- .movie.'|'.*.suti
             res := JSONB_TYPEOF(pval_0) = 'string';
             compats_0 := compats_0 & 0x4;
             must_2_0 := must_2_0 + 1;
+          ELSEIF prop_0 = 'title' THEN
+            -- .movie.'|'.*.title
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            compats_0 := compats_0 & 0x2;
+            must_1_0 := must_1_0 + 1;
+          ELSEIF prop_0 = 'titre' THEN
+            -- .movie.'|'.*.titre
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
           ELSE
             -- closed
             res := FALSE;
@@ -207,7 +92,7 @@ BEGIN
         END LOOP;
         IF res THEN
           -- must checks
-          res := (compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 2 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 2;
+          res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 1);
         END IF;
       ELSE
         res := FALSE;
@@ -236,11 +121,6 @@ $$ LANGUAGE plpgsql;
 -- constant maps initialization
 --
 TRUNCATE jm_constant_maps;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"fr"', '_jm_obj_0'),
-  ('_jm_map_0', JSONB '"en"', '_jm_obj_1'),
-  ('_jm_map_0', JSONB '"ru"', '_jm_obj_2')
-;
 
 --
 -- JSON Model checking entry point

@@ -41,6 +41,12 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 must_0_0 += 1
                 must_1_0 += 1
                 must_2_0 += 1
+            elif prop_0 == "c":
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                compats_0 &= 0x38
+                must_3_0 += 1
+                must_4_0 += 1
+                must_5_0 += 1
             elif prop_0 == "d":
                 res = isinstance(pval_0, str)
                 compats_0 &= 0x9
@@ -55,12 +61,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 res = isinstance(pval_0, str)
                 compats_0 &= 0x24
                 must_2_0 += 1
-                must_5_0 += 1
-            elif prop_0 == "c":
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                compats_0 &= 0x38
-                must_3_0 += 1
-                must_4_0 += 1
                 must_5_0 += 1
             else:
                 res = False

@@ -24,13 +24,13 @@ sub json_model_8($$$);
 sub json_model_9($$$);
 my %_jm_cst_2;
 sub _jm_obj_0($$$);
+my %_jm_cst_3;
 sub _jm_obj_1($$$);
-sub _jm_obj_3($$$);
 sub _jm_obj_2($$$);
 sub _jm_obj_4($$$);
-my %_jm_map_0;
-my %_jm_cst_3;
+sub _jm_obj_3($$$);
 sub _jm_obj_5($$$);
+my %_jm_map_0;
 sub json_model_10($$$);
 sub _jm_f_0($$$);
 my %_jm_cst_4;
@@ -314,8 +314,79 @@ sub json_model_9($$$)
 }
 
 
-# object .'$Prompts'.'|'.0
+# object .'$Prompts'.'|'.*.options.'@'.0
 sub _jm_obj_0($$$)
+{
+    my ($val, $path, $rep) = @_;
+    unless (jm_is_object($val))
+    {
+        push @$rep, ["not an object [.'\$Prompts'.'|'.*.options.'\@'.0]", $path] if defined $rep;
+        return 0;
+    }
+    my $res;
+    my $must_count = 0;
+    scalar keys %$val;
+    for my $prop (sort keys %$val)
+    {
+        my $pval = $$val{$prop};
+        my $lpath_0 = defined $path ? [@{$path}, $prop] : undef;
+        if ($prop eq "value")
+        {
+            # handle must value property
+            $must_count++;
+            # .'$Prompts'.'|'.*.options.'@'.0.value
+            $res = json_model_8($pval, defined $path ? $lpath_0 : undef, $rep);
+            unless ($res)
+            {
+                push @$rep, ["unexpected value for model \"\$neString\" [.'\$Prompts'.'|'.*.options.'\@'.0.value]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.*.options.'\@'.0.value]", defined $path ? $lpath_0 : undef] if defined $rep;
+                return 0;
+            }
+            next;
+        }
+        if ($prop eq "description")
+        {
+            # handle may description property
+            # .'$Prompts'.'|'.*.options.'@'.0.description
+            $res = jm_is_string($pval);
+            unless ($res)
+            {
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.options.'\@'.0.description]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.*.options.'\@'.0.description]", defined $path ? $lpath_0 : undef] if defined $rep;
+                return 0;
+            }
+            next;
+        }
+        elsif ($prop eq "name")
+        {
+            # handle may name property
+            # .'$Prompts'.'|'.*.options.'@'.0.name
+            $res = jm_is_string($pval);
+            unless ($res)
+            {
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.options.'\@'.0.name]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.*.options.'\@'.0.name]", defined $path ? $lpath_0 : undef] if defined $rep;
+                return 0;
+            }
+            next;
+        }
+        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.*.options.'\@'.0]", defined $path ? $lpath_0 : undef] if defined $rep;
+        return 0;
+    }
+    if ($must_count != 1)
+    {
+        if (defined $rep)
+        {
+            push @$rep, ["missing mandatory prop <value> [.'\$Prompts'.'|'.*.options.'\@'.0]", $path] if defined $rep and not exists $$val{"value"};
+        }
+        return 0;
+    }
+    return 1;
+}
+
+
+# object .'$Prompts'.'|'.0
+sub _jm_obj_1($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -329,7 +400,7 @@ sub _jm_obj_0($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_0 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_1 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -338,8 +409,8 @@ sub _jm_obj_0($$$)
             $res = jm_is_string($pval) && $pval eq "input";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"input\" [.'\$Prompts'.'|'.0.type]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.0.type]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"input\" [.'\$Prompts'.'|'.0.type]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.0.type]", defined $path ? $lpath_1 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -349,11 +420,11 @@ sub _jm_obj_0($$$)
             # handle must title property
             $must_count++;
             # .'$Prompts'.'|'.0.title
-            $res = json_model_6($pval, defined $path ? $lpath_0 : undef, $rep);
+            $res = json_model_6($pval, defined $path ? $lpath_1 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-title-property\" [.'\$Prompts'.'|'.0.title]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.0.title]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-title-property\" [.'\$Prompts'.'|'.0.title]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.0.title]", defined $path ? $lpath_1 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -363,11 +434,11 @@ sub _jm_obj_0($$$)
             # handle must key property
             $must_count++;
             # .'$Prompts'.'|'.0.key
-            $res = json_model_7($pval, defined $path ? $lpath_0 : undef, $rep);
+            $res = json_model_7($pval, defined $path ? $lpath_1 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-key-property\" [.'\$Prompts'.'|'.0.key]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.0.key]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-key-property\" [.'\$Prompts'.'|'.0.key]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.0.key]", defined $path ? $lpath_1 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -379,8 +450,8 @@ sub _jm_obj_0($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.0.initialValue]", defined $path ? $lpath_0 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.0.initialValue]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.0.initialValue]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.0.initialValue]", defined $path ? $lpath_1 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -391,68 +462,69 @@ sub _jm_obj_0($$$)
             # .'$Prompts'.'|'.0.suggestions
             if (jm_is_object($pval))
             {
+                # property pressure: 0.500
                 # .'$Prompts'.'|'.0.suggestions.'|'
                 $res = 1;
-                my $compats_0 = 3;
-                my $must_0_0 = 0;
-                my $must_1_0 = 0;
+                my $compats_2 = 3;
+                my $must_0_2 = 0;
+                my $must_1_2 = 0;
                 scalar keys %$pval;
-                for my $prop_0 (sort keys %$pval)
+                for my $prop_2 (sort keys %$pval)
                 {
-                    my $pval_0 = $$pval{$prop_0};
-                    if ($prop_0 eq "preset")
+                    my $pval_2 = $$pval{$prop_2};
+                    if ($prop_2 eq "preset")
                     {
                         # .'$Prompts'.'|'.0.suggestions.'|'.*.preset
-                        $res = jm_is_string($pval_0) && exists $_jm_cst_2{$pval_0};
-                        push @$rep, ["value not in enum [.'\$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", defined $path ? $lpath_0 : undef] if defined $rep and not $res;
-                        $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $res = jm_is_string($pval_2) && exists $_jm_cst_3{$pval_2};
+                        push @$rep, ["value not in enum [.'\$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", defined $path ? $lpath_1 : undef] if defined $rep and not $res;
+                        $compats_2 &= 0x1;
+                        $must_0_2++;
                     }
-                    elsif ($prop_0 eq "command")
+                    elsif ($prop_2 eq "command")
                     {
                         # .'$Prompts'.'|'.0.suggestions.'|'.*.command
-                        $res = jm_is_string($pval_0);
-                        push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.0.suggestions.'|'.*.command]", defined $path ? $lpath_0 : undef] if defined $rep and not $res;
-                        $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $res = jm_is_string($pval_2);
+                        push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.0.suggestions.'|'.*.command]", defined $path ? $lpath_1 : undef] if defined $rep and not $res;
+                        $compats_2 &= 0x2;
+                        $must_1_2++;
                     }
                     else
                     {
                         # closed
                         $res = 0;
-                        push @$rep, ["unexpected prop on closed object [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_0 : undef] if defined $rep;
+                        push @$rep, ["unexpected prop on closed object [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_1 : undef] if defined $rep;
                     }
-                    if ($compats_0 == 0x0)
+                    if ($compats_2 == 0x0)
                     {
                         $res = 0;
-                        push @$rep, ["no compatible object left [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_0 : undef] if defined $rep;
+                        push @$rep, ["no compatible object left [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_1 : undef] if defined $rep;
                     }
                     last unless $res;
                 }
                 if ($res)
                 {
                     # must checks
-                    $res = ($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1;
-                    push @$rep, ["failed mandatory prop check [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_0 : undef] if defined $rep and not $res;
+                    $res = ($compats_2 & 0x1) && $must_0_2 == 1 || ($compats_2 & 0x2) && $must_1_2 == 1;
+                    push @$rep, ["failed mandatory prop check [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_1 : undef] if defined $rep and not $res;
                 }
                 else
                 {
-                    push @$rep, ["unexpected object [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_0 : undef] if defined $rep;
+                    push @$rep, ["unexpected object [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_1 : undef] if defined $rep;
                 }
             }
             else
             {
                 $res = 0;
-                push @$rep, ["unexpected type [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["unexpected type [.'\$Prompts'.'|'.0.suggestions.'|']", defined $path ? $lpath_1 : undef] if defined $rep;
             }
             unless ($res)
             {
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.0.suggestions]", defined $path ? $lpath_0 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.0.suggestions]", defined $path ? $lpath_1 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.0]", defined $path ? $lpath_0 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.0]", defined $path ? $lpath_1 : undef] if defined $rep;
         return 0;
     }
     if ($must_count != 3)
@@ -469,7 +541,7 @@ sub _jm_obj_0($$$)
 }
 
 # object .'$Prompts'.'|'.1
-sub _jm_obj_1($$$)
+sub _jm_obj_2($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -483,7 +555,7 @@ sub _jm_obj_1($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_1 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_2 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -492,8 +564,8 @@ sub _jm_obj_1($$$)
             $res = jm_is_string($pval) && $pval eq "confirm";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"confirm\" [.'\$Prompts'.'|'.1.type]", defined $path ? $lpath_1 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.1.type]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"confirm\" [.'\$Prompts'.'|'.1.type]", defined $path ? $lpath_2 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.1.type]", defined $path ? $lpath_2 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -503,11 +575,11 @@ sub _jm_obj_1($$$)
             # handle must title property
             $must_count++;
             # .'$Prompts'.'|'.1.title
-            $res = json_model_6($pval, defined $path ? $lpath_1 : undef, $rep);
+            $res = json_model_6($pval, defined $path ? $lpath_2 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-title-property\" [.'\$Prompts'.'|'.1.title]", defined $path ? $lpath_1 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.1.title]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-title-property\" [.'\$Prompts'.'|'.1.title]", defined $path ? $lpath_2 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.1.title]", defined $path ? $lpath_2 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -517,11 +589,11 @@ sub _jm_obj_1($$$)
             # handle must key property
             $must_count++;
             # .'$Prompts'.'|'.1.key
-            $res = json_model_7($pval, defined $path ? $lpath_1 : undef, $rep);
+            $res = json_model_7($pval, defined $path ? $lpath_2 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-key-property\" [.'\$Prompts'.'|'.1.key]", defined $path ? $lpath_1 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.1.key]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-key-property\" [.'\$Prompts'.'|'.1.key]", defined $path ? $lpath_2 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.1.key]", defined $path ? $lpath_2 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -533,13 +605,13 @@ sub _jm_obj_1($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.1.body]", defined $path ? $lpath_1 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.1.body]", defined $path ? $lpath_1 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.1.body]", defined $path ? $lpath_2 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.1.body]", defined $path ? $lpath_2 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.1]", defined $path ? $lpath_1 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.1]", defined $path ? $lpath_2 : undef] if defined $rep;
         return 0;
     }
     if ($must_count != 3)
@@ -556,7 +628,7 @@ sub _jm_obj_1($$$)
 }
 
 # object .'$Prompts'.'|'.2.options.'@'.0
-sub _jm_obj_3($$$)
+sub _jm_obj_4($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -570,17 +642,17 @@ sub _jm_obj_3($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_2 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_3 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "value")
         {
             # handle must value property
             $must_count++;
             # .'$Prompts'.'|'.2.options.'@'.0.value
-            $res = json_model_8($pval, defined $path ? $lpath_2 : undef, $rep);
+            $res = json_model_8($pval, defined $path ? $lpath_3 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$neString\" [.'\$Prompts'.'|'.2.options.'\@'.0.value]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.2.options.'\@'.0.value]", defined $path ? $lpath_2 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$neString\" [.'\$Prompts'.'|'.2.options.'\@'.0.value]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.2.options.'\@'.0.value]", defined $path ? $lpath_3 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -592,8 +664,8 @@ sub _jm_obj_3($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.2.options.'\@'.0.description]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.2.options.'\@'.0.description]", defined $path ? $lpath_2 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.2.options.'\@'.0.description]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.2.options.'\@'.0.description]", defined $path ? $lpath_3 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -605,13 +677,13 @@ sub _jm_obj_3($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.2.options.'\@'.0.name]", defined $path ? $lpath_2 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.2.options.'\@'.0.name]", defined $path ? $lpath_2 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.2.options.'\@'.0.name]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.2.options.'\@'.0.name]", defined $path ? $lpath_3 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.2.options.'\@'.0]", defined $path ? $lpath_2 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.2.options.'\@'.0]", defined $path ? $lpath_3 : undef] if defined $rep;
         return 0;
     }
     if ($must_count != 1)
@@ -626,7 +698,7 @@ sub _jm_obj_3($$$)
 }
 
 # object .'$Prompts'.'|'.2
-sub _jm_obj_2($$$)
+sub _jm_obj_3($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -699,15 +771,15 @@ sub _jm_obj_2($$$)
     $res = jm_is_array($pval);
     if ($res)
     {
-        for my $arr_2_idx (0 .. $#$pval)
+        for my $arr_3_idx (0 .. $#$pval)
         {
-            my $arr_2_item = $$pval[$arr_2_idx];
-            my $arr_2_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_2_idx] : undef;
+            my $arr_3_item = $$pval[$arr_3_idx];
+            my $arr_3_lpath = defined (defined $path ? $lpath : undef) ? [@{(defined $path ? $lpath : undef)}, $arr_3_idx] : undef;
             # .'$Prompts'.'|'.2.options.'@'.0
-            $res = _jm_obj_3($arr_2_item, defined (defined $path ? $lpath : undef) ? $arr_2_lpath : undef, $rep);
+            $res = _jm_obj_4($arr_3_item, defined (defined $path ? $lpath : undef) ? $arr_3_lpath : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected element [.'\$Prompts'.'|'.2.options.'\@'.0]", defined (defined $path ? $lpath : undef) ? $arr_2_lpath : undef] if defined $rep;
+                push @$rep, ["unexpected element [.'\$Prompts'.'|'.2.options.'\@'.0]", defined (defined $path ? $lpath : undef) ? $arr_3_lpath : undef] if defined $rep;
                 last;
             }
         }
@@ -730,7 +802,7 @@ sub _jm_obj_2($$$)
 }
 
 # object .'$Prompts'.'|'.3
-sub _jm_obj_4($$$)
+sub _jm_obj_5($$$)
 {
     my ($val, $path, $rep) = @_;
     unless (jm_is_object($val))
@@ -744,7 +816,7 @@ sub _jm_obj_4($$$)
     for my $prop (sort keys %$val)
     {
         my $pval = $$val{$prop};
-        my $lpath_3 = defined $path ? [@{$path}, $prop] : undef;
+        my $lpath_4 = defined $path ? [@{$path}, $prop] : undef;
         if ($prop eq "type")
         {
             # handle must type property
@@ -753,8 +825,8 @@ sub _jm_obj_4($$$)
             $res = jm_is_string($pval) && $pval eq "menuFromCommand";
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"menuFromCommand\" [.'\$Prompts'.'|'.3.type]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.type]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"menuFromCommand\" [.'\$Prompts'.'|'.3.type]", defined $path ? $lpath_4 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.type]", defined $path ? $lpath_4 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -764,11 +836,11 @@ sub _jm_obj_4($$$)
             # handle must title property
             $must_count++;
             # .'$Prompts'.'|'.3.title
-            $res = json_model_6($pval, defined $path ? $lpath_3 : undef, $rep);
+            $res = json_model_6($pval, defined $path ? $lpath_4 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-title-property\" [.'\$Prompts'.'|'.3.title]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.title]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-title-property\" [.'\$Prompts'.'|'.3.title]", defined $path ? $lpath_4 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.title]", defined $path ? $lpath_4 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -778,11 +850,11 @@ sub _jm_obj_4($$$)
             # handle must key property
             $must_count++;
             # .'$Prompts'.'|'.3.key
-            $res = json_model_7($pval, defined $path ? $lpath_3 : undef, $rep);
+            $res = json_model_7($pval, defined $path ? $lpath_4 : undef, $rep);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-key-property\" [.'\$Prompts'.'|'.3.key]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.key]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-key-property\" [.'\$Prompts'.'|'.3.key]", defined $path ? $lpath_4 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.key]", defined $path ? $lpath_4 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -795,8 +867,8 @@ sub _jm_obj_4($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.command]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.command]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.command]", defined $path ? $lpath_4 : undef] if defined $rep;
+                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.3.command]", defined $path ? $lpath_4 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -808,8 +880,8 @@ sub _jm_obj_4($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.filter]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.3.filter]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.filter]", defined $path ? $lpath_4 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.3.filter]", defined $path ? $lpath_4 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -821,8 +893,8 @@ sub _jm_obj_4($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.valueFormat]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.3.valueFormat]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.valueFormat]", defined $path ? $lpath_4 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.3.valueFormat]", defined $path ? $lpath_4 : undef] if defined $rep;
                 return 0;
             }
             next;
@@ -834,13 +906,13 @@ sub _jm_obj_4($$$)
             $res = jm_is_string($pval);
             unless ($res)
             {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.labelFormat]", defined $path ? $lpath_3 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.3.labelFormat]", defined $path ? $lpath_3 : undef] if defined $rep;
+                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.3.labelFormat]", defined $path ? $lpath_4 : undef] if defined $rep;
+                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.3.labelFormat]", defined $path ? $lpath_4 : undef] if defined $rep;
                 return 0;
             }
             next;
         }
-        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.3]", defined $path ? $lpath_3 : undef] if defined $rep;
+        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.3]", defined $path ? $lpath_4 : undef] if defined $rep;
         return 0;
     }
     if ($must_count != 4)
@@ -858,313 +930,37 @@ sub _jm_obj_4($$$)
 }
 
 
-
-# object .'$Prompts'.'|'.*.options.'@'.0
-sub _jm_obj_5($$$)
-{
-    my ($val, $path, $rep) = @_;
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$Prompts'.'|'.*.options.'\@'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $res;
-    my $must_count = 0;
-    scalar keys %$val;
-    for my $prop (sort keys %$val)
-    {
-        my $pval = $$val{$prop};
-        my $lpath_4 = defined $path ? [@{$path}, $prop] : undef;
-        if ($prop eq "value")
-        {
-            # handle must value property
-            $must_count++;
-            # .'$Prompts'.'|'.*.options.'@'.0.value
-            $res = json_model_8($pval, defined $path ? $lpath_4 : undef, $rep);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\$neString\" [.'\$Prompts'.'|'.*.options.'\@'.0.value]", defined $path ? $lpath_4 : undef] if defined $rep;
-                push @$rep, ["invalid mandatory prop value [.'\$Prompts'.'|'.*.options.'\@'.0.value]", defined $path ? $lpath_4 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        if ($prop eq "description")
-        {
-            # handle may description property
-            # .'$Prompts'.'|'.*.options.'@'.0.description
-            $res = jm_is_string($pval);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.options.'\@'.0.description]", defined $path ? $lpath_4 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.*.options.'\@'.0.description]", defined $path ? $lpath_4 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        elsif ($prop eq "name")
-        {
-            # handle may name property
-            # .'$Prompts'.'|'.*.options.'@'.0.name
-            $res = jm_is_string($pval);
-            unless ($res)
-            {
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.options.'\@'.0.name]", defined $path ? $lpath_4 : undef] if defined $rep;
-                push @$rep, ["invalid optional prop value [.'\$Prompts'.'|'.*.options.'\@'.0.name]", defined $path ? $lpath_4 : undef] if defined $rep;
-                return 0;
-            }
-            next;
-        }
-        push @$rep, ["unexpected prop [.'\$Prompts'.'|'.*.options.'\@'.0]", defined $path ? $lpath_4 : undef] if defined $rep;
-        return 0;
-    }
-    if ($must_count != 1)
-    {
-        if (defined $rep)
-        {
-            push @$rep, ["missing mandatory prop <value> [.'\$Prompts'.'|'.*.options.'\@'.0]", $path] if defined $rep and not exists $$val{"value"};
-        }
-        return 0;
-    }
-    return 1;
-}
-
 # check $Prompts (.'$Prompts')
 sub json_model_10($$$)
 {
     my ($val, $path, $rep) = @_;
-    my $res;
     # .'$Prompts'
-    if (jm_is_object($val))
+    my $res = jm_is_object($val);
+    if ($res)
     {
-        # .'$Prompts'.'|'
-        $res = 1;
-        my $compats_1 = 15;
-        my $shared_must_1 = 0;
-        my $must_0_1 = 0;
-        my $must_1_1 = 0;
-        my $must_2_0 = 0;
-        my $must_3_0 = 0;
-        scalar keys %$val;
-        for my $prop_1 (sort keys %$val)
+        my $tag_0;
+        if (defined($tag_0 = $$val{"type"}))
         {
-            my $pval_1 = $$val{$prop_1};
-            if ($prop_1 eq "title")
+            my $fun_0 = $_jm_map_0{$tag_0};
+            if (defined($fun_0))
             {
-                # .'$Prompts'.'|'.*.title
-                $res = json_model_6($pval_1, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-title-property\" [.'\$Prompts'.'|'.*.title]", $path] if defined $rep and not $res;
-                $shared_must_1++;
-            }
-            elsif ($prop_1 eq "key")
-            {
-                # .'$Prompts'.'|'.*.key
-                $res = json_model_7($pval_1, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$custom-commands-prompts-key-property\" [.'\$Prompts'.'|'.*.key]", $path] if defined $rep and not $res;
-                $shared_must_1++;
-            }
-            elsif ($prop_1 eq "type")
-            {
-                # .'$Prompts'.'|'.*.type
-                if (jm_is_string($pval_1))
-                {
-                    my $tpval_0 = $pval_1;
-                    if ($tpval_0 eq "input")
-                    {
-                        $compats_1 &= 0x1;
-                        $must_0_1++;
-                    }
-                    elsif ($tpval_0 eq "confirm")
-                    {
-                        $compats_1 &= 0x2;
-                        $must_1_1++;
-                    }
-                    elsif ($tpval_0 eq "menu")
-                    {
-                        $compats_1 &= 0x4;
-                        $must_2_0++;
-                    }
-                    elsif ($tpval_0 eq "menuFromCommand")
-                    {
-                        $compats_1 &= 0x8;
-                        $must_3_0++;
-                    }
-                    else
-                    {
-                        # unexpected const value
-                        $res = 0;
-                    }
-                }
-                else
-                {
-                    # unexpected value type
-                    $res = 0;
-                }
-            }
-            elsif ($prop_1 eq "options")
-            {
-                # .'$Prompts'.'|'.*.options
-                # .'$Prompts'.'|'.*.options.'@'
-                $res = jm_is_array($pval_1);
-                if ($res)
-                {
-                    for my $arr_3_idx (0 .. $#$pval_1)
-                    {
-                        my $arr_3_item = $$pval_1[$arr_3_idx];
-                        my $arr_3_lpath = defined $path ? [@{$path}, $arr_3_idx] : undef;
-                        # .'$Prompts'.'|'.*.options.'@'.0
-                        $res = _jm_obj_5($arr_3_item, defined $path ? $arr_3_lpath : undef, $rep);
-                        unless ($res)
-                        {
-                            push @$rep, ["unexpected element [.'\$Prompts'.'|'.*.options.'\@'.0]", defined $path ? $arr_3_lpath : undef] if defined $rep;
-                            last;
-                        }
-                    }
-                }
-                if ($res)
-                {
-                    $res = jm_is_unique_array($pval_1, $path, $rep);
-                    push @$rep, ["constraints failed [.'\$Prompts'.'|'.*.options]", $path] if defined $rep and not $res;
-                }
-                else
-                {
-                    push @$rep, ["not array or unexpected array [.'\$Prompts'.'|'.*.options.'\@']", $path] if defined $rep;
-                }
-                $compats_1 &= 0x4;
-                $must_2_0++;
-            }
-            elsif ($prop_1 eq "command")
-            {
-                # .'$Prompts'.'|'.*.command
-                $res = jm_is_string($pval_1);
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.command]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x8;
-                $must_3_0++;
-            }
-            elsif ($prop_1 eq "initialValue")
-            {
-                # .'$Prompts'.'|'.*.initialValue
-                $res = jm_is_string($pval_1);
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.initialValue]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x1;
-            }
-            elsif ($prop_1 eq "suggestions")
-            {
-                # .'$Prompts'.'|'.*.suggestions
-                if (jm_is_object($pval_1))
-                {
-                    # .'$Prompts'.'|'.*.suggestions.'|'
-                    $res = 1;
-                    my $compats_2 = 3;
-                    my $must_0_2 = 0;
-                    my $must_1_2 = 0;
-                    scalar keys %$pval_1;
-                    for my $prop_2 (sort keys %$pval_1)
-                    {
-                        my $pval_2 = $$pval_1{$prop_2};
-                        if ($prop_2 eq "preset")
-                        {
-                            # .'$Prompts'.'|'.*.suggestions.'|'.*.preset
-                            $res = jm_is_string($pval_2) && exists $_jm_cst_3{$pval_2};
-                            push @$rep, ["value not in enum [.'\$Prompts'.'|'.*.suggestions.'|'.*.preset.'|']", $path] if defined $rep and not $res;
-                            $compats_2 &= 0x1;
-                            $must_0_2++;
-                        }
-                        elsif ($prop_2 eq "command")
-                        {
-                            # .'$Prompts'.'|'.*.suggestions.'|'.*.command
-                            $res = jm_is_string($pval_2);
-                            push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.suggestions.'|'.*.command]", $path] if defined $rep and not $res;
-                            $compats_2 &= 0x2;
-                            $must_1_2++;
-                        }
-                        else
-                        {
-                            # closed
-                            $res = 0;
-                            push @$rep, ["unexpected prop on closed object [.'\$Prompts'.'|'.*.suggestions.'|']", $path] if defined $rep;
-                        }
-                        if ($compats_2 == 0x0)
-                        {
-                            $res = 0;
-                            push @$rep, ["no compatible object left [.'\$Prompts'.'|'.*.suggestions.'|']", $path] if defined $rep;
-                        }
-                        last unless $res;
-                    }
-                    if ($res)
-                    {
-                        # must checks
-                        $res = ($compats_2 & 0x1) && $must_0_2 == 1 || ($compats_2 & 0x2) && $must_1_2 == 1;
-                        push @$rep, ["failed mandatory prop check [.'\$Prompts'.'|'.*.suggestions.'|']", $path] if defined $rep and not $res;
-                    }
-                    else
-                    {
-                        push @$rep, ["unexpected object [.'\$Prompts'.'|'.*.suggestions.'|']", $path] if defined $rep;
-                    }
-                }
-                else
-                {
-                    $res = 0;
-                    push @$rep, ["unexpected type [.'\$Prompts'.'|'.*.suggestions.'|']", $path] if defined $rep;
-                }
-                $compats_1 &= 0x1;
-            }
-            elsif ($prop_1 eq "body")
-            {
-                # .'$Prompts'.'|'.*.body
-                $res = jm_is_string($pval_1);
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.body]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x2;
-            }
-            elsif ($prop_1 eq "filter")
-            {
-                # .'$Prompts'.'|'.*.filter
-                $res = jm_is_string($pval_1);
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.filter]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x8;
-            }
-            elsif ($prop_1 eq "valueFormat")
-            {
-                # .'$Prompts'.'|'.*.valueFormat
-                $res = jm_is_string($pval_1);
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.valueFormat]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x8;
-            }
-            elsif ($prop_1 eq "labelFormat")
-            {
-                # .'$Prompts'.'|'.*.labelFormat
-                $res = jm_is_string($pval_1);
-                push @$rep, ["unexpected value for model \"\" [.'\$Prompts'.'|'.*.labelFormat]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x8;
+                $res = &$fun_0($val, $path, $rep);
             }
             else
             {
-                # closed
                 $res = 0;
-                push @$rep, ["unexpected prop on closed object [.'\$Prompts'.'|']", $path] if defined $rep;
+                push @$rep, ["tag <type> value not found [.'\$Prompts'.'|']", $path] if defined $rep;
             }
-            if ($compats_1 == 0x0)
-            {
-                $res = 0;
-                push @$rep, ["no compatible object left [.'\$Prompts'.'|']", $path] if defined $rep;
-            }
-            last unless $res;
-        }
-        if ($res)
-        {
-            # must checks
-            $res = $shared_must_1 == 2 && (($compats_1 & 0x1) && $must_0_1 == 1 || ($compats_1 & 0x2) && $must_1_1 == 1 || ($compats_1 & 0x4) && $must_2_0 == 2 || ($compats_1 & 0x8) && $must_3_0 == 2);
-            push @$rep, ["failed mandatory prop check [.'\$Prompts'.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            push @$rep, ["unexpected object [.'\$Prompts'.'|']", $path] if defined $rep;
+            $res = 0;
+            push @$rep, ["tag prop <type> is missing [.'\$Prompts'.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        $res = 0;
-        push @$rep, ["unexpected type [.'\$Prompts'.'|']", $path] if defined $rep;
+        push @$rep, ["value is not an object [.'\$Prompts'.'|']", $path] if defined $rep;
     }
     return $res;
 }
@@ -3122,12 +2918,6 @@ sub check_model_init()
             "remoteBranches" => 1,
             "tags" => 1,
         );
-        %_jm_map_0 = (
-            "input" => \&_jm_obj_0,
-            "confirm" => \&_jm_obj_1,
-            "menu" => \&_jm_obj_2,
-            "menuFromCommand" => \&_jm_obj_4,
-        );
         %_jm_cst_3 = (
             "authors" => 1,
             "branches" => 1,
@@ -3136,6 +2926,12 @@ sub check_model_init()
             "remotes" => 1,
             "remoteBranches" => 1,
             "tags" => 1,
+        );
+        %_jm_map_0 = (
+            "input" => \&_jm_obj_1,
+            "confirm" => \&_jm_obj_2,
+            "menu" => \&_jm_obj_3,
+            "menuFromCommand" => \&_jm_obj_5,
         );
         %_jm_cst_4 = (
             "status" => 1,
@@ -3451,8 +3247,8 @@ sub check_model_free()
         %_jm_cst_0 = ();
         %_jm_cst_1 = ();
         %_jm_cst_2 = ();
-        %_jm_map_0 = ();
         %_jm_cst_3 = ();
+        %_jm_map_0 = ();
         %_jm_cst_4 = ();
         %_jm_cst_5 = ();
         %_jm_cst_6 = ();

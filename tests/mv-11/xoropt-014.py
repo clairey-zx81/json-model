@@ -169,90 +169,26 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     lpath: Path
     pval: Jsonable
-    res: bool
     if not ((pval := val.get("movie", UNDEFINED)) != UNDEFINED):
         rep is None or rep.append(("missing mandatory prop <movie> [.]", path))
         return False
     lpath = (path + [ "movie" ]) if path is not None else None
     # .movie
-    if isinstance(pval, dict):
-        # .movie.'|'
-        res = True
-        compats_0: int = 15
-        must_0_0: int = 0
-        must_1_0: int = 0
-        must_2_0: int = 0
-        must_3_0: int = 0
-        for prop_0, pval_0 in pval.items():
-            if prop_0 == "t":
-                # .movie.'|'.*.t
-                if isinstance(pval_0, str):
-                    tpval_0: str = pval_0
-                    if tpval_0 == "fr":
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    elif tpval_0 == "en":
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    elif tpval_0 == "de":
-                        compats_0 &= 0x4
-                        must_2_0 += 1
-                    elif tpval_0 == "ru":
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    else:
-                        # unexpected const value
-                        res = False
-                else:
-                    # unexpected value type
-                    res = False
-            elif prop_0 == "titre":
-                # .movie.'|'.*.titre
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.movie.'|'.*.titre]", lpath if path is not None else None))
-                compats_0 &= 0x1
-                must_0_0 += 1
-            elif prop_0 == "title":
-                # .movie.'|'.*.title
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.movie.'|'.*.title]", lpath if path is not None else None))
-                compats_0 &= 0x2
-                must_1_0 += 1
-            elif prop_0 == "Title":
-                # .movie.'|'.*.Title
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.movie.'|'.*.Title]", lpath if path is not None else None))
-                compats_0 &= 0x4
-                must_2_0 += 1
-            elif prop_0 == "suti":
-                # .movie.'|'.*.suti
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.movie.'|'.*.suti]", lpath if path is not None else None))
-                compats_0 &= 0x8
-                must_3_0 += 1
+    res: bool = isinstance(pval, dict)
+    if res:
+        tag_0: Jsonable
+        if (tag_0 := pval.get("t", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
+            if fun_0 != UNDEFINED:
+                res = fun_0(pval, lpath if path is not None else None, rep)
             else:
-                # closed
                 res = False
-                rep is None or rep.append(("unexpected prop on closed object [.movie.'|']", lpath if path is not None else None))
-            if compats_0 == 0x0:
-                res = False
-                rep is None or rep.append(("no compatible object left [.movie.'|']", lpath if path is not None else None))
-            if not res:
-                break
-        if res:
-            # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2
-            if not res:
-                rep is None or rep.append(("failed mandatory prop check [.movie.'|']", lpath if path is not None else None))
+                rep is None or rep.append(("tag <t> value not found [.movie.'|']", lpath if path is not None else None))
         else:
-            rep is None or rep.append(("unexpected object [.movie.'|']", lpath if path is not None else None))
+            res = False
+            rep is None or rep.append(("tag prop <t> is missing [.movie.'|']", lpath if path is not None else None))
     else:
-        res = False
-        rep is None or rep.append(("unexpected type [.movie.'|']", lpath if path is not None else None))
+        rep is None or rep.append(("value is not an object [.movie.'|']", lpath if path is not None else None))
     if not res:
         rep is None or rep.append(("unexpected value for mandatory prop <movie> [.]", lpath if path is not None else None))
         return False

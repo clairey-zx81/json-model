@@ -18,6 +18,7 @@ DECLARE
 BEGIN
   -- .'$Aa'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'$Aa'.'|'
     res := TRUE;
     compats_0 := 3;
@@ -69,6 +70,7 @@ DECLARE
 BEGIN
   -- .'$Bb'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'$Bb'.'|'
     res := TRUE;
     compats_1 := 3;
@@ -120,6 +122,7 @@ DECLARE
 BEGIN
   -- .'$Cc'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'$Cc'.'|'
     res := TRUE;
     compats_2 := 3;
@@ -174,6 +177,7 @@ BEGIN
   -- props: a/b a/c b/c
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.750
     -- .'|'
     res := TRUE;
     compats_3 := 15;
@@ -189,18 +193,18 @@ BEGIN
         must_0_3 := must_0_3 + 1;
         must_1_3 := must_1_3 + 1;
         must_2_0 := must_2_0 + 1;
-      ELSEIF prop_3 = 'c' THEN
-        -- .'|'.*.c
-        res := JSONB_TYPEOF(pval_3) = 'number' AND (pval_3)::NUMERIC(24) = (pval_3)::FLOAT8 AND (pval_3)::INT8 >= 0;
-        compats_3 := compats_3 & 0xd;
-        must_0_3 := must_0_3 + 1;
-        must_2_0 := must_2_0 + 1;
-        must_3_0 := must_3_0 + 1;
       ELSEIF prop_3 = 'b' THEN
         -- .'|'.*.b
         res := JSONB_TYPEOF(pval_3) = 'number' AND (pval_3)::NUMERIC(24) = (pval_3)::FLOAT8 AND (pval_3)::INT8 >= 0;
         compats_3 := compats_3 & 0xe;
         must_1_3 := must_1_3 + 1;
+        must_2_0 := must_2_0 + 1;
+        must_3_0 := must_3_0 + 1;
+      ELSEIF prop_3 = 'c' THEN
+        -- .'|'.*.c
+        res := JSONB_TYPEOF(pval_3) = 'number' AND (pval_3)::NUMERIC(24) = (pval_3)::FLOAT8 AND (pval_3)::INT8 >= 0;
+        compats_3 := compats_3 & 0xd;
+        must_0_3 := must_0_3 + 1;
         must_2_0 := must_2_0 + 1;
         must_3_0 := must_3_0 + 1;
       ELSE

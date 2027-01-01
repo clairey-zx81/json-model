@@ -21,7 +21,6 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     checker = check_model_map[name]
     return checker(val, [], rep)
 
-_jm_map_0: ConstMap = ConstMap()
 check_model_map: PropMap
 
 # check $Aa (.'$Aa')
@@ -92,15 +91,16 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     return True
 
-
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .
     if isinstance(val, dict):
+        # property pressure: 0.667
         # .'|'
         res = True
         compats_0: int = 3
+        shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
@@ -110,10 +110,10 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: int = pval_0
                     if tpval_0 == 1:
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == 2:
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
@@ -145,7 +145,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
             if not res:
                 rep is None or rep.append(("failed mandatory prop check [.'|']", path))
         else:
@@ -164,9 +164,6 @@ def check_model_init():
     global initialized
     if not initialized:
         initialized = True
-        global _jm_map_0
-        _jm_map_0[1] = json_model_2
-        _jm_map_0[2] = json_model_3
         global check_model_map
         check_model_map = {
             "": json_model_1,

@@ -22,6 +22,7 @@ BEGIN
   -- objects with partial incompatible mandatory properties
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.323
     -- .'|'
     res := TRUE;
     compats_0 := 31;
@@ -67,26 +68,6 @@ BEGIN
         -- .'|'.*.z
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x3;
-      ELSEIF prop_0 = 'w' THEN
-        -- .'|'.*.w
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x1;
-      ELSEIF prop_0 = 'v' THEN
-        -- .'|'.*.v
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x2;
-      ELSEIF prop_0 = 'u' THEN
-        -- .'|'.*.u
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x4;
-      ELSEIF prop_0 = 'x' THEN
-        -- .'|'.*.x
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x4;
-      ELSEIF prop_0 = 's' THEN
-        -- .'|'.*.s
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x8;
       ELSEIF prop_0 = 'q' THEN
         -- .'|'.*.q
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
@@ -95,6 +76,26 @@ BEGIN
         -- .'|'.*.r
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x10;
+      ELSEIF prop_0 = 's' THEN
+        -- .'|'.*.s
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x8;
+      ELSEIF prop_0 = 'u' THEN
+        -- .'|'.*.u
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x4;
+      ELSEIF prop_0 = 'v' THEN
+        -- .'|'.*.v
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x2;
+      ELSEIF prop_0 = 'w' THEN
+        -- .'|'.*.w
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x1;
+      ELSEIF prop_0 = 'x' THEN
+        -- .'|'.*.x
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x4;
       ELSE
         -- closed
         res := FALSE;

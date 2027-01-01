@@ -21,7 +21,6 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     checker = check_model_map[name]
     return checker(val, [], rep)
 
-_jm_map_0: dict[str, str]
 check_model_map: PropMap
 
 # check $objs0 (.'$objs0')
@@ -59,15 +58,16 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # .foo
     return json_model_3(pval, None, None)
 
-
 # check $objs0#furniture (.'$objs0#furniture')
 def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$objs0#furniture'
     if isinstance(val, dict):
+        # property pressure: 0.667
         # .'$objs0#furniture'.'|'
         res = True
         compats_0: int = 3
+        shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
@@ -77,10 +77,10 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: str = pval_0
                     if tpval_0 == "table":
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "chair":
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
@@ -106,50 +106,10 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
     else:
         res = False
     return res
-
-# check $objs0#table (.'$objs0#table')
-def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$objs0#table'
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 2:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$objs0#table'.t
-    res: bool = isinstance(pval, str) and pval == "table"
-    if not res:
-        return False
-    if not ((pval := val.get("legs", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$objs0#table'.legs
-    return isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-
-# check $objs0#chair (.'$objs0#chair')
-def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
-    # .'$objs0#chair'
-    # check close must only props
-    if not isinstance(val, dict):
-        return False
-    if len(val) != 2:
-        return False
-    pval: Jsonable
-    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$objs0#chair'.t
-    res: bool = isinstance(pval, str) and pval == "chair"
-    if not res:
-        return False
-    if not ((pval := val.get("color", UNDEFINED)) != UNDEFINED):
-        return False
-    # .'$objs0#chair'.color
-    return isinstance(pval, str)
 
 
 # initialization guard
@@ -160,11 +120,6 @@ def check_model_init():
     global initialized
     if not initialized:
         initialized = True
-        global _jm_map_0
-        _jm_map_0 = {
-            "table": json_model_4,
-            "chair": json_model_5,
-        }
         global check_model_map
         check_model_map = {
             "": json_model_1,

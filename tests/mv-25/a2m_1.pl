@@ -106,6 +106,7 @@ sub json_model_1($$$)
     # .
     if (jm_is_object($val))
     {
+        # property pressure: 0.500
         # .'|'
         $res = 1;
         my $compats_0 = 3;
@@ -132,29 +133,15 @@ sub json_model_1($$$)
             {
                 # .'|'.*.a
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                if ($res)
-                {
-                    $compats_0 &= 0x1;
-                }
-                else
-                {
-                    $compats_0 = 0x0;
-                    $res = 1;
-                }
+                # only true if res
+                $compats_0 &= 0x1;
             }
             elsif ($prop_0 eq "b")
             {
                 # .'|'.*.b
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                if ($res)
-                {
-                    $compats_0 &= 0x1;
-                }
-                else
-                {
-                    $compats_0 = 0x0;
-                    $res = 1;
-                }
+                # only true if res
+                $compats_0 &= 0x1;
             }
             else
             {

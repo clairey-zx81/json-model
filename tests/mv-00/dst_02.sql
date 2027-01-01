@@ -36,6 +36,12 @@ BEGIN
         must_0_0 := must_0_0 + 1;
         must_1_0 := must_1_0 + 1;
         must_2_0 := must_2_0 + 1;
+      ELSEIF prop_0 = 'c' THEN
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x38;
+        must_3_0 := must_3_0 + 1;
+        must_4_0 := must_4_0 + 1;
+        must_5_0 := must_5_0 + 1;
       ELSEIF prop_0 = 'd' THEN
         res := JSONB_TYPEOF(pval_0) = 'boolean';
         compats_0 := compats_0 & 0x9;
@@ -50,12 +56,6 @@ BEGIN
         res := JSONB_TYPEOF(pval_0) = 'boolean';
         compats_0 := compats_0 & 0x24;
         must_2_0 := must_2_0 + 1;
-        must_5_0 := must_5_0 + 1;
-      ELSEIF prop_0 = 'c' THEN
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x38;
-        must_3_0 := must_3_0 + 1;
-        must_4_0 := must_4_0 + 1;
         must_5_0 := must_5_0 + 1;
       ELSE
         res := FALSE;

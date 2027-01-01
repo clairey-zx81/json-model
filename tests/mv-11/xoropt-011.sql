@@ -5,106 +5,13 @@
 -- JSON_MODEL_VERSION is 2
 CREATE EXTENSION IF NOT EXISTS json_model;
 
--- object .'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_0(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .'|'.0.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 = 10;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .'|'.1.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 = 1;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'a' THEN
-      -- handle must a property
-      must_count := must_count + 1;
-      -- .'|'.2.a
-      res := JSONB_TYPEOF(pval) = 'number' AND (pval)::NUMERIC(24) = (pval)::FLOAT8 AND (pval)::INT8 = 0;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
-
 -- check $ (.)
 CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   compats_0 INT;
-  must_0_0 INT;
-  must_1_0 INT;
-  must_2_0 INT;
+  shared_must_0 INT;
   prop_0 TEXT;
   pval_0 JSONB;
   tpval_0 INT;
@@ -112,12 +19,11 @@ BEGIN
   -- ^ to | on constants
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 1.000
     -- .'|'
     res := TRUE;
     compats_0 := 7;
-    must_0_0 := 0;
-    must_1_0 := 0;
-    must_2_0 := 0;
+    shared_must_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
       IF prop_0 = 'a' THEN
         -- .'|'.*.a
@@ -125,13 +31,13 @@ BEGIN
           tpval_0 := (pval_0)::INT8;
           IF tpval_0 = 10 THEN
             compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 1 THEN
             compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 0 THEN
             compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value
             res := FALSE;
@@ -153,7 +59,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := (compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 1;
+      res := shared_must_0 = 1;
     END IF;
   ELSE
     res := FALSE;
@@ -175,11 +81,6 @@ $$ LANGUAGE plpgsql;
 -- constant maps initialization
 --
 TRUNCATE jm_constant_maps;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '10', '_jm_obj_0'),
-  ('_jm_map_0', JSONB '1', '_jm_obj_1'),
-  ('_jm_map_0', JSONB '0', '_jm_obj_2')
-;
 
 --
 -- JSON Model checking entry point

@@ -17,103 +17,7 @@ public class inline_or_rec extends ModelChecker
 {
     static public final String VERSION = "2";
 
-    Map<Object, Checker> _jm_map_0_cmap;
     public Map<String, Checker> inline_or_rec_map_pmap;
-
-    // object .'$ab'.'|'.0
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$ab'.'|'.0]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$ab'.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <t> [.'$ab'.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("t", path);
-        // .'$ab'.'|'.0.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("a") == 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"a\" [.'$ab'.'|'.0.t]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <t> [.'$ab'.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "a")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <a> [.'$ab'.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("a", path);
-        // .'$ab'.'|'.0.a
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.'$ab'.'|'.0.a]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <a> [.'$ab'.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-    // object .'$ab'.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'$ab'.'|'.1]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'$ab'.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <t> [.'$ab'.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("t", path);
-        // .'$ab'.'|'.1.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("b") == 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"b\" [.'$ab'.'|'.1.t]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <t> [.'$ab'.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "b")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <b> [.'$ab'.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("b", path);
-        // .'$ab'.'|'.1.b
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.'$ab'.'|'.1.b]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <b> [.'$ab'.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
 
     // check $ab (.'$ab')
     public boolean json_model_2(Object val, Path path, Report rep)
@@ -122,9 +26,11 @@ public class inline_or_rec extends ModelChecker
         // .'$ab'
         if (json.isObject(val))
         {
+            // property pressure: 0.667
             // .'$ab'.'|'
             res = true;
             long compats_0 = 3;
+            long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
@@ -141,12 +47,12 @@ public class inline_or_rec extends ModelChecker
                         if (tpval_0.compareTo("a") == 0)
                         {
                             compats_0 &= 0x1;
-                            must_0_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("b") == 0)
                         {
                             compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else
                             // unexpected const value
@@ -195,7 +101,7 @@ public class inline_or_rec extends ModelChecker
             if (res)
             {
                 // must checks
-                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2;
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("failed mandatory prop check [.'$ab'.'|']", path);
@@ -232,9 +138,6 @@ public class inline_or_rec extends ModelChecker
         if (!initialized)
         {
             try {
-            _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"a\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"b\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
             inline_or_rec_map_pmap = new HashMap<String, Checker>();
             inline_or_rec_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
             inline_or_rec_map_pmap.put("ab", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
@@ -251,7 +154,6 @@ public class inline_or_rec extends ModelChecker
         if (initialized)
         {
             super.free();
-            _jm_map_0_cmap = null;
             inline_or_rec_map_pmap = null;
         }
     }

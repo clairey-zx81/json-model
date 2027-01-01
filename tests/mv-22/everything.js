@@ -2191,6 +2191,7 @@ function _jm_obj_19(val, path, rep)
             // .merge.m1
             if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
+                // property pressure: 0.667
                 // .merge.m1.'|'
                 res = true
                 let compats_0 = 3
@@ -2267,6 +2268,7 @@ function _jm_obj_19(val, path, rep)
             // .merge.m2
             if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
+                // property pressure: 0.667
                 // .merge.m2.'|'
                 res = true
                 let compats_1 = 3
@@ -2343,6 +2345,7 @@ function _jm_obj_19(val, path, rep)
             // .merge.m3
             if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
+                // property pressure: 0.500
                 // .merge.m3.'|'
                 res = true
                 let compats_2 = 15
@@ -2362,6 +2365,16 @@ function _jm_obj_19(val, path, rep)
                         must_0_2 += 1
                         must_1_2 += 1
                     }
+                    else if (prop_2 == "b")
+                    {
+                        // .merge.m3.'|'.*.b
+                        res = typeof pval_2 == 'number' && Number.isInteger(pval_2) && pval_2 >= 0
+                        if (! res)
+                            rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.*.b]", (path ? lpath_21 : null)])
+                        compats_2 &= 0xc
+                        must_2_0 += 1
+                        must_3_0 += 1
+                    }
                     else if (prop_2 == "c")
                     {
                         // .merge.m3.'|'.*.c
@@ -2380,16 +2393,6 @@ function _jm_obj_19(val, path, rep)
                             rep !== null && rep.push(["not a 1 strict int [.merge.m3.'|'.*.d]", (path ? lpath_21 : null)])
                         compats_2 &= 0xa
                         must_1_2 += 1
-                        must_3_0 += 1
-                    }
-                    else if (prop_2 == "b")
-                    {
-                        // .merge.m3.'|'.*.b
-                        res = typeof pval_2 == 'number' && Number.isInteger(pval_2) && pval_2 >= 0
-                        if (! res)
-                            rep !== null && rep.push(["not a 0 strict int [.merge.m3.'|'.*.b]", (path ? lpath_21 : null)])
-                        compats_2 &= 0xc
-                        must_2_0 += 1
                         must_3_0 += 1
                     }
                     else

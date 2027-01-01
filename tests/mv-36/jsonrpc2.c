@@ -272,6 +272,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // .'$BatchRequest'.'@'.0
             if (likely(json_is_object(arr_0_item)))
             {
+                // property pressure: 0.875
                 // .'$BatchRequest'.'@'.0.'|'
                 res = true;
                 int64_t compats_0 = 3;
@@ -281,17 +282,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 json_t *pval_0;
                 json_object_foreach((json_t *) arr_0_item, prop_0, pval_0)
                 {
-                    if (jm_str_eq_8(prop_0, 0x006370726e6f736aLL))
-                    {
-                        // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
-                        res = json_is_string(pval_0) && jm_str_eq_4(jm_json_string_value(pval_0), 0x00302e32);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path ? &arr_0_lpath : NULL));
-                        }
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_7(prop_0, 0x0000646f6874656dLL))
+                    if (jm_str_eq_7(prop_0, 0x0000646f6874656dLL))
                     {
                         // .'$BatchRequest'.'@'.0.'|'.*.method
                         // "/./"
@@ -299,6 +290,16 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         if (unlikely(! res))
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"/./\" [.'$BatchRequest'.'@'.0.'|'.*.method]", (path ? &arr_0_lpath : NULL));
+                        }
+                        shared_must_0 += 1;
+                    }
+                    else if (jm_str_eq_8(prop_0, 0x006370726e6f736aLL))
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                        res = json_is_string(pval_0) && jm_str_eq_4(jm_json_string_value(pval_0), 0x00302e32);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path ? &arr_0_lpath : NULL));
                         }
                         shared_must_0 += 1;
                     }
@@ -738,6 +739,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // .'$BatchResponse'.'@'.0
             if (likely(json_is_object(arr_1_item)))
             {
+                // property pressure: 0.750
                 // .'$BatchResponse'.'@'.0.'|'
                 res = true;
                 int64_t compats_1 = 3;
@@ -748,17 +750,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 json_t *pval_1;
                 json_object_foreach((json_t *) arr_1_item, prop_1, pval_1)
                 {
-                    if (jm_str_eq_8(prop_1, 0x006370726e6f736aLL))
-                    {
-                        // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
-                        res = json_is_string(pval_1) && jm_str_eq_4(jm_json_string_value(pval_1), 0x00302e32);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path ? &arr_1_lpath : NULL));
-                        }
-                        shared_must_1 += 1;
-                    }
-                    else if (jm_str_eq_3(prop_1, 0x00006469))
+                    if (jm_str_eq_3(prop_1, 0x00006469))
                     {
                         // .'$BatchResponse'.'@'.0.'|'.*.id
                         res = json_model_2(pval_1, (path ? &arr_1_lpath : NULL), rep);
@@ -768,12 +760,15 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         }
                         shared_must_1 += 1;
                     }
-                    else if (jm_str_eq_7(prop_1, 0x0000746c75736572LL))
+                    else if (jm_str_eq_8(prop_1, 0x006370726e6f736aLL))
                     {
-                        // .'$BatchResponse'.'@'.0.'|'.*.result
-                        res = true;
-                        compats_1 &= 0x1;
-                        must_0_1 += 1;
+                        // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                        res = json_is_string(pval_1) && jm_str_eq_4(jm_json_string_value(pval_1), 0x00302e32);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path ? &arr_1_lpath : NULL));
+                        }
+                        shared_must_1 += 1;
                     }
                     else if (jm_str_eq_6(prop_1, 0x000000726f727265LL))
                     {
@@ -785,6 +780,13 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         }
                         compats_1 &= 0x2;
                         must_1_1 += 1;
+                    }
+                    else if (jm_str_eq_7(prop_1, 0x0000746c75736572LL))
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.result
+                        res = true;
+                        compats_1 &= 0x1;
+                        must_0_1 += 1;
                     }
                     else
                     {

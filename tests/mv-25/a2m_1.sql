@@ -143,6 +143,7 @@ DECLARE
 BEGIN
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.500
     -- .'|'
     res := TRUE;
     compats_0 := 3;
@@ -160,21 +161,13 @@ BEGIN
       ELSEIF prop_0 = 'a' THEN
         -- .'|'.*.a
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        IF res THEN
-          compats_0 := compats_0 & 0x1;
-        ELSE
-          compats_0 := 0x0;
-          res := TRUE;
-        END IF;
+        -- only true if res
+        compats_0 := compats_0 & 0x1;
       ELSEIF prop_0 = 'b' THEN
         -- .'|'.*.b
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        IF res THEN
-          compats_0 := compats_0 & 0x1;
-        ELSE
-          compats_0 := 0x0;
-          res := TRUE;
-        END IF;
+        -- only true if res
+        compats_0 := compats_0 & 0x1;
       ELSE
         -- unexpected prop
         compats_0 := compats_0 & 0x1;

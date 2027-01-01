@@ -17,7 +17,6 @@ public class objs1 extends ModelChecker
 {
     static public final String VERSION = "2";
 
-    Map<Object, Checker> _jm_map_0_cmap;
     public Map<String, Checker> objs1_map_pmap;
 
     // check $objs0 (.'$objs0')
@@ -67,7 +66,6 @@ public class objs1 extends ModelChecker
         return json_model_3(pval, null, null);
     }
 
-
     // check $objs0#furniture (.'$objs0#furniture')
     public boolean json_model_6(Object val, Path path, Report rep)
     {
@@ -75,9 +73,11 @@ public class objs1 extends ModelChecker
         // .'$objs0#furniture'
         if (json.isObject(val))
         {
+            // property pressure: 0.667
             // .'$objs0#furniture'.'|'
             res = true;
             long compats_0 = 3;
+            long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
@@ -94,12 +94,12 @@ public class objs1 extends ModelChecker
                         if (tpval_0.compareTo("table") == 0)
                         {
                             compats_0 &= 0x1;
-                            must_0_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("chair") == 0)
                         {
                             compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else
                             // unexpected const value
@@ -133,55 +133,11 @@ public class objs1 extends ModelChecker
             }
             if (res)
                 // must checks
-                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2;
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1);
         }
         else
             res = false;
         return res;
-    }
-
-    // check $objs0#table (.'$objs0#table')
-    public boolean json_model_4(Object val, Path path, Report rep)
-    {
-        // .'$objs0#table'
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$objs0#table'.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("table") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "legs")) != null))
-            return false;
-        // .'$objs0#table'.legs
-        return json.isInteger(pval) && json.asLong(pval) >= 1;
-    }
-
-    // check $objs0#chair (.'$objs0#chair')
-    public boolean json_model_5(Object val, Path path, Report rep)
-    {
-        // .'$objs0#chair'
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$objs0#chair'.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("chair") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "color")) != null))
-            return false;
-        // .'$objs0#chair'.color
-        return json.isString(pval);
     }
 
 
@@ -190,9 +146,6 @@ public class objs1 extends ModelChecker
         if (!initialized)
         {
             try {
-            _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"table\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"chair\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_5(o, p, r);} });
             objs1_map_pmap = new HashMap<String, Checker>();
             objs1_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
             objs1_map_pmap.put("objs0", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
@@ -209,7 +162,6 @@ public class objs1 extends ModelChecker
         if (initialized)
         {
             super.free();
-            _jm_map_0_cmap = null;
             objs1_map_pmap = null;
         }
     }

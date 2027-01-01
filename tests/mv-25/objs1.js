@@ -9,7 +9,6 @@ const require = createRequire(import.meta.url);
 import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
-let _jm_map_0 = new Map()
 export var check_model_map = new Map()
 
 // check $objs0 (.'$objs0')
@@ -58,7 +57,6 @@ function json_model_1(val, path, rep)
     return json_model_3(pval, null, null)
 }
 
-
 // check $objs0#furniture (.'$objs0#furniture')
 function json_model_6(val, path, rep)
 {
@@ -66,9 +64,11 @@ function json_model_6(val, path, rep)
     // .'$objs0#furniture'
     if (Object.prototype.toString.call(val) === '[object Object]')
     {
+        // property pressure: 0.667
         // .'$objs0#furniture'.'|'
         res = true
         let compats_0 = 3
+        let shared_must_0 = 0
         let must_0_0 = 0
         let must_1_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
@@ -82,12 +82,12 @@ function json_model_6(val, path, rep)
                     if (tpval_0 == "table")
                     {
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == "chair")
                     {
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     }
                     else
                         // unexpected const value
@@ -121,59 +121,11 @@ function json_model_6(val, path, rep)
         }
         if (res)
             // must checks
-            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1)
     }
     else
         res = false
     return res
-}
-
-// check $objs0#table (.'$objs0#table')
-function json_model_4(val, path, rep)
-{
-    // .'$objs0#table'
-    // check close must only props
-    if (! (Object.prototype.toString.call(val) === '[object Object]'))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$objs0#table'.t
-    let res = ((typeof pval == 'string' || pval instanceof String)) && pval == "table"
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("legs"))
-        return false
-    pval = val["legs"]
-    // .'$objs0#table'.legs
-    return ((typeof pval == 'number' || pval instanceof Number) && Number.isInteger(pval)) && pval >= 1
-}
-
-// check $objs0#chair (.'$objs0#chair')
-function json_model_5(val, path, rep)
-{
-    // .'$objs0#chair'
-    // check close must only props
-    if (! (Object.prototype.toString.call(val) === '[object Object]'))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$objs0#chair'.t
-    let res = ((typeof pval == 'string' || pval instanceof String)) && pval == "chair"
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("color"))
-        return false
-    pval = val["color"]
-    // .'$objs0#chair'.color
-    return (typeof pval == 'string' || pval instanceof String)
 }
 
 
@@ -186,8 +138,6 @@ export function check_model_init()
     {
         initialized = true;
         runtime.jm_set_rx(RegExp)
-        _jm_map_0.set("table", json_model_4)
-        _jm_map_0.set("chair", json_model_5)
         check_model_map.set("", json_model_1)
         check_model_map.set("objs0", json_model_3)
     }

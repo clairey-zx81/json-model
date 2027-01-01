@@ -13,8 +13,8 @@ let _jm_cst_0 = new Set()
 const _jm_re_0_re = new runtime.RX("^#[0-9a-fA-F]{6}$", "")
 let _jm_cst_1 = new Set()
 let _jm_cst_2 = new Set()
-let _jm_map_0 = new Map()
 let _jm_cst_3 = new Set()
+let _jm_map_0 = new Map()
 const _jm_re_1_re = new runtime.RX(".", "")
 let _jm_cst_4 = new Set()
 let _jm_cst_5 = new Set()
@@ -206,8 +206,77 @@ function json_model_9(val, path, rep)
 }
 
 
-// object .'$Prompts'.'|'.0
+// object .'$Prompts'.'|'.*.options.'@'.0
 function _jm_obj_0(val, path, rep)
+{
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+    {
+        rep !== null && rep.push(["not an object [.'$Prompts'.'|'.*.options.'@'.0]", path])
+        return false
+    }
+    let res
+    let must_count = 0
+    for (const [prop, pval] of Object.entries(val))
+    {
+        let lpath_0 = path ? path.concat([prop]) : null
+        if (prop == "value")
+        {
+            // handle must value property
+            must_count += 1
+            // .'$Prompts'.'|'.*.options.'@'.0.value
+            res = json_model_8(pval, (path ? lpath_0 : null), rep)
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? lpath_0 : null)])
+                return false
+            }
+            continue
+        }
+        if (prop == "description")
+        {
+            // handle may description property
+            // .'$Prompts'.'|'.*.options.'@'.0.description
+            res = typeof pval == 'string'
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? lpath_0 : null)])
+                return false
+            }
+            continue
+        }
+        else if (prop == "name")
+        {
+            // handle may name property
+            // .'$Prompts'.'|'.*.options.'@'.0.name
+            res = typeof pval == 'string'
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? lpath_0 : null)])
+                return false
+            }
+            continue
+        }
+        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path ? lpath_0 : null)])
+        return false
+    }
+    if (must_count != 1)
+    {
+        if (rep !== null)
+        {
+            if (! (val.value !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path])
+        }
+        return false
+    }
+    return true
+}
+
+
+// object .'$Prompts'.'|'.0
+function _jm_obj_1(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -218,7 +287,7 @@ function _jm_obj_0(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_0 = path ? path.concat([prop]) : null
+        let lpath_1 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -227,8 +296,8 @@ function _jm_obj_0(val, path, rep)
             res = typeof pval == 'string' && pval == "input"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"input\" [.'$Prompts'.'|'.0.type]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.0.type]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["unexpected value for model \"input\" [.'$Prompts'.'|'.0.type]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.0.type]", (path ? lpath_1 : null)])
                 return false
             }
             continue
@@ -238,11 +307,11 @@ function _jm_obj_0(val, path, rep)
             // handle must title property
             must_count += 1
             // .'$Prompts'.'|'.0.title
-            res = json_model_6(pval, (path ? lpath_0 : null), rep)
+            res = json_model_6(pval, (path ? lpath_1 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.0.title]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.0.title]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.0.title]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.0.title]", (path ? lpath_1 : null)])
                 return false
             }
             continue
@@ -252,11 +321,11 @@ function _jm_obj_0(val, path, rep)
             // handle must key property
             must_count += 1
             // .'$Prompts'.'|'.0.key
-            res = json_model_7(pval, (path ? lpath_0 : null), rep)
+            res = json_model_7(pval, (path ? lpath_1 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.0.key]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.0.key]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.0.key]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.0.key]", (path ? lpath_1 : null)])
                 return false
             }
             continue
@@ -268,8 +337,8 @@ function _jm_obj_0(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.0.initialValue]", (path ? lpath_0 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.0.initialValue]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.0.initialValue]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.0.initialValue]", (path ? lpath_1 : null)])
                 return false
             }
             continue
@@ -280,41 +349,42 @@ function _jm_obj_0(val, path, rep)
             // .'$Prompts'.'|'.0.suggestions
             if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
+                // property pressure: 0.500
                 // .'$Prompts'.'|'.0.suggestions.'|'
                 res = true
-                let compats_0 = 3
-                let must_0_0 = 0
-                let must_1_0 = 0
-                for (const [prop_0, pval_0] of Object.entries(pval))
+                let compats_2 = 3
+                let must_0_2 = 0
+                let must_1_2 = 0
+                for (const [prop_2, pval_2] of Object.entries(pval))
                 {
-                    if (prop_0 == "preset")
+                    if (prop_2 == "preset")
                     {
                         // .'$Prompts'.'|'.0.suggestions.'|'.*.preset
-                        res = ((pval_0 === null || typeof pval_0 == 'number' || typeof pval_0 == 'boolean' || typeof pval_0 == 'string')) && _jm_cst_2.has(pval_0)
+                        res = ((pval_2 === null || typeof pval_2 == 'number' || typeof pval_2 == 'boolean' || typeof pval_2 == 'string')) && _jm_cst_3.has(pval_2)
                         if (! res)
-                            rep !== null && rep.push(["value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path ? lpath_0 : null)])
-                        compats_0 &= 0x1
-                        must_0_0 += 1
+                            rep !== null && rep.push(["value not in enum [.'$Prompts'.'|'.0.suggestions.'|'.*.preset.'|']", (path ? lpath_1 : null)])
+                        compats_2 &= 0x1
+                        must_0_2 += 1
                     }
-                    else if (prop_0 == "command")
+                    else if (prop_2 == "command")
                     {
                         // .'$Prompts'.'|'.0.suggestions.'|'.*.command
-                        res = typeof pval_0 == 'string'
+                        res = typeof pval_2 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path ? lpath_0 : null)])
-                        compats_0 &= 0x2
-                        must_1_0 += 1
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.0.suggestions.'|'.*.command]", (path ? lpath_1 : null)])
+                        compats_2 &= 0x2
+                        must_1_2 += 1
                     }
                     else
                     {
                         // closed
                         res = false
-                        rep !== null && rep.push(["unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_1 : null)])
                     }
-                    if (compats_0 == 0x0)
+                    if (compats_2 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_1 : null)])
                     }
                     if (! res)
                         break
@@ -322,26 +392,26 @@ function _jm_obj_0(val, path, rep)
                 if (res)
                 {
                     // must checks
-                    res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1
+                    res = (compats_2 & 0x1) != 0 && must_0_2 == 1 || (compats_2 & 0x2) != 0 && must_1_2 == 1
                     if (! res)
-                        rep !== null && rep.push(["failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                        rep !== null && rep.push(["failed mandatory prop check [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_1 : null)])
                 }
                 else
-                    rep !== null && rep.push(["unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                    rep !== null && rep.push(["unexpected object [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_1 : null)])
             }
             else
             {
                 res = false
-                rep !== null && rep.push(["unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["unexpected type [.'$Prompts'.'|'.0.suggestions.'|']", (path ? lpath_1 : null)])
             }
             if (! res)
             {
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.0.suggestions]", (path ? lpath_0 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.0.suggestions]", (path ? lpath_1 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.0]", (path ? lpath_0 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.0]", (path ? lpath_1 : null)])
         return false
     }
     if (must_count != 3)
@@ -361,7 +431,7 @@ function _jm_obj_0(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.1
-function _jm_obj_1(val, path, rep)
+function _jm_obj_2(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -372,7 +442,7 @@ function _jm_obj_1(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_1 = path ? path.concat([prop]) : null
+        let lpath_2 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -381,8 +451,8 @@ function _jm_obj_1(val, path, rep)
             res = typeof pval == 'string' && pval == "confirm"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path ? lpath_1 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["unexpected value for model \"confirm\" [.'$Prompts'.'|'.1.type]", (path ? lpath_2 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.1.type]", (path ? lpath_2 : null)])
                 return false
             }
             continue
@@ -392,11 +462,11 @@ function _jm_obj_1(val, path, rep)
             // handle must title property
             must_count += 1
             // .'$Prompts'.'|'.1.title
-            res = json_model_6(pval, (path ? lpath_1 : null), rep)
+            res = json_model_6(pval, (path ? lpath_2 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path ? lpath_1 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.1.title]", (path ? lpath_2 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.1.title]", (path ? lpath_2 : null)])
                 return false
             }
             continue
@@ -406,11 +476,11 @@ function _jm_obj_1(val, path, rep)
             // handle must key property
             must_count += 1
             // .'$Prompts'.'|'.1.key
-            res = json_model_7(pval, (path ? lpath_1 : null), rep)
+            res = json_model_7(pval, (path ? lpath_2 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path ? lpath_1 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.1.key]", (path ? lpath_2 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.1.key]", (path ? lpath_2 : null)])
                 return false
             }
             continue
@@ -422,13 +492,13 @@ function _jm_obj_1(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path ? lpath_1 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.1.body]", (path ? lpath_1 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.1.body]", (path ? lpath_2 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.1.body]", (path ? lpath_2 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.1]", (path ? lpath_1 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.1]", (path ? lpath_2 : null)])
         return false
     }
     if (must_count != 3)
@@ -448,7 +518,7 @@ function _jm_obj_1(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.2.options.'@'.0
-function _jm_obj_3(val, path, rep)
+function _jm_obj_4(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -459,17 +529,17 @@ function _jm_obj_3(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_2 = path ? path.concat([prop]) : null
+        let lpath_3 = path ? path.concat([prop]) : null
         if (prop == "value")
         {
             // handle must value property
             must_count += 1
             // .'$Prompts'.'|'.2.options.'@'.0.value
-            res = json_model_8(pval, (path ? lpath_2 : null), rep)
+            res = json_model_8(pval, (path ? lpath_3 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? lpath_2 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? lpath_2 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$neString\" [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.2.options.'@'.0.value]", (path ? lpath_3 : null)])
                 return false
             }
             continue
@@ -481,8 +551,8 @@ function _jm_obj_3(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? lpath_2 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? lpath_2 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.description]", (path ? lpath_3 : null)])
                 return false
             }
             continue
@@ -494,13 +564,13 @@ function _jm_obj_3(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? lpath_2 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? lpath_2 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.2.options.'@'.0.name]", (path ? lpath_3 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path ? lpath_2 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.2.options.'@'.0]", (path ? lpath_3 : null)])
         return false
     }
     if (must_count != 1)
@@ -516,7 +586,7 @@ function _jm_obj_3(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.2
-function _jm_obj_2(val, path, rep)
+function _jm_obj_3(val, path, rep)
 {
     // check close must only props
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
@@ -588,15 +658,15 @@ function _jm_obj_2(val, path, rep)
     res = Array.isArray(pval)
     if (res)
     {
-        for (let arr_2_idx = 0; arr_2_idx < pval.length; arr_2_idx++)
+        for (let arr_3_idx = 0; arr_3_idx < pval.length; arr_3_idx++)
         {
-            let arr_2_item = pval[arr_2_idx]
-            let arr_2_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_2_idx]) : null
+            let arr_3_item = pval[arr_3_idx]
+            let arr_3_lpath = (path ? lpath : null) ? (path ? lpath : null).concat([arr_3_idx]) : null
             // .'$Prompts'.'|'.2.options.'@'.0
-            res = _jm_obj_3(arr_2_item, ((path ? lpath : null) ? arr_2_lpath : null), rep)
+            res = _jm_obj_4(arr_3_item, ((path ? lpath : null) ? arr_3_lpath : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path ? lpath : null) ? arr_2_lpath : null)])
+                rep !== null && rep.push(["unexpected element [.'$Prompts'.'|'.2.options.'@'.0]", ((path ? lpath : null) ? arr_3_lpath : null)])
                 break
             }
         }
@@ -618,7 +688,7 @@ function _jm_obj_2(val, path, rep)
 }
 
 // object .'$Prompts'.'|'.3
-function _jm_obj_4(val, path, rep)
+function _jm_obj_5(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -629,7 +699,7 @@ function _jm_obj_4(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_3 = path ? path.concat([prop]) : null
+        let lpath_4 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -638,8 +708,8 @@ function _jm_obj_4(val, path, rep)
             res = typeof pval == 'string' && pval == "menuFromCommand"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path ? lpath_3 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["unexpected value for model \"menuFromCommand\" [.'$Prompts'.'|'.3.type]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.type]", (path ? lpath_4 : null)])
                 return false
             }
             continue
@@ -649,11 +719,11 @@ function _jm_obj_4(val, path, rep)
             // handle must title property
             must_count += 1
             // .'$Prompts'.'|'.3.title
-            res = json_model_6(pval, (path ? lpath_3 : null), rep)
+            res = json_model_6(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path ? lpath_3 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.3.title]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.title]", (path ? lpath_4 : null)])
                 return false
             }
             continue
@@ -663,11 +733,11 @@ function _jm_obj_4(val, path, rep)
             // handle must key property
             must_count += 1
             // .'$Prompts'.'|'.3.key
-            res = json_model_7(pval, (path ? lpath_3 : null), rep)
+            res = json_model_7(pval, (path ? lpath_4 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path ? lpath_3 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.3.key]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.key]", (path ? lpath_4 : null)])
                 return false
             }
             continue
@@ -680,8 +750,8 @@ function _jm_obj_4(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path ? lpath_3 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.command]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.3.command]", (path ? lpath_4 : null)])
                 return false
             }
             continue
@@ -693,8 +763,8 @@ function _jm_obj_4(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path ? lpath_3 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.filter]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.3.filter]", (path ? lpath_4 : null)])
                 return false
             }
             continue
@@ -706,8 +776,8 @@ function _jm_obj_4(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path ? lpath_3 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.valueFormat]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.3.valueFormat]", (path ? lpath_4 : null)])
                 return false
             }
             continue
@@ -719,13 +789,13 @@ function _jm_obj_4(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path ? lpath_3 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path ? lpath_3 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.3.labelFormat]", (path ? lpath_4 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.3.labelFormat]", (path ? lpath_4 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.3]", (path ? lpath_3 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.3]", (path ? lpath_4 : null)])
         return false
     }
     if (must_count != 4)
@@ -747,312 +817,33 @@ function _jm_obj_4(val, path, rep)
 }
 
 
-
-// object .'$Prompts'.'|'.*.options.'@'.0
-function _jm_obj_5(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$Prompts'.'|'.*.options.'@'.0]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_4 = path ? path.concat([prop]) : null
-        if (prop == "value")
-        {
-            // handle must value property
-            must_count += 1
-            // .'$Prompts'.'|'.*.options.'@'.0.value
-            res = json_model_8(pval, (path ? lpath_4 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"$neString\" [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Prompts'.'|'.*.options.'@'.0.value]", (path ? lpath_4 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "description")
-        {
-            // handle may description property
-            // .'$Prompts'.'|'.*.options.'@'.0.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.description]", (path ? lpath_4 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "name")
-        {
-            // handle may name property
-            // .'$Prompts'.'|'.*.options.'@'.0.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? lpath_4 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Prompts'.'|'.*.options.'@'.0.name]", (path ? lpath_4 : null)])
-                return false
-            }
-            continue
-        }
-        rep !== null && rep.push(["unexpected prop [.'$Prompts'.'|'.*.options.'@'.0]", (path ? lpath_4 : null)])
-        return false
-    }
-    if (must_count != 1)
-    {
-        if (rep !== null)
-        {
-            if (! (val.value !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <value> [.'$Prompts'.'|'.*.options.'@'.0]", path])
-        }
-        return false
-    }
-    return true
-}
-
 // check $Prompts (.'$Prompts')
 function json_model_10(val, path, rep)
 {
-    let res
     // .'$Prompts'
-    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
+    if (res)
     {
-        // .'$Prompts'.'|'
-        res = true
-        let compats_1 = 15
-        let shared_must_1 = 0
-        let must_0_1 = 0
-        let must_1_1 = 0
-        let must_2_0 = 0
-        let must_3_0 = 0
-        for (const [prop_1, pval_1] of Object.entries(val))
+        let tag_0
+        if ((tag_0 = val.type) != null)
         {
-            if (prop_1 == "title")
-            {
-                // .'$Prompts'.'|'.*.title
-                res = json_model_6(pval_1, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-title-property\" [.'$Prompts'.'|'.*.title]", path])
-                shared_must_1 += 1
-            }
-            else if (prop_1 == "key")
-            {
-                // .'$Prompts'.'|'.*.key
-                res = json_model_7(pval_1, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$custom-commands-prompts-key-property\" [.'$Prompts'.'|'.*.key]", path])
-                shared_must_1 += 1
-            }
-            else if (prop_1 == "type")
-            {
-                // .'$Prompts'.'|'.*.type
-                if (typeof pval_1 == 'string')
-                {
-                    let tpval_0 = pval_1
-                    if (tpval_0 == "input")
-                    {
-                        compats_1 &= 0x1
-                        must_0_1 += 1
-                    }
-                    else if (tpval_0 == "confirm")
-                    {
-                        compats_1 &= 0x2
-                        must_1_1 += 1
-                    }
-                    else if (tpval_0 == "menu")
-                    {
-                        compats_1 &= 0x4
-                        must_2_0 += 1
-                    }
-                    else if (tpval_0 == "menuFromCommand")
-                    {
-                        compats_1 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
-            }
-            else if (prop_1 == "options")
-            {
-                // .'$Prompts'.'|'.*.options
-                // .'$Prompts'.'|'.*.options.'@'
-                res = Array.isArray(pval_1)
-                if (res)
-                {
-                    for (let arr_3_idx = 0; arr_3_idx < pval_1.length; arr_3_idx++)
-                    {
-                        let arr_3_item = pval_1[arr_3_idx]
-                        let arr_3_lpath = path ? path.concat([arr_3_idx]) : null
-                        // .'$Prompts'.'|'.*.options.'@'.0
-                        res = _jm_obj_5(arr_3_item, (path ? arr_3_lpath : null), rep)
-                        if (! res)
-                        {
-                            rep !== null && rep.push(["unexpected element [.'$Prompts'.'|'.*.options.'@'.0]", (path ? arr_3_lpath : null)])
-                            break
-                        }
-                    }
-                }
-                if (res)
-                {
-                    res = runtime.jm_array_is_unique(pval_1, path, rep)
-                    if (! res)
-                        rep !== null && rep.push(["constraints failed [.'$Prompts'.'|'.*.options]", path])
-                }
-                else
-                    rep !== null && rep.push(["not array or unexpected array [.'$Prompts'.'|'.*.options.'@']", path])
-                compats_1 &= 0x4
-                must_2_0 += 1
-            }
-            else if (prop_1 == "command")
-            {
-                // .'$Prompts'.'|'.*.command
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.command]", path])
-                compats_1 &= 0x8
-                must_3_0 += 1
-            }
-            else if (prop_1 == "initialValue")
-            {
-                // .'$Prompts'.'|'.*.initialValue
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.initialValue]", path])
-                compats_1 &= 0x1
-            }
-            else if (prop_1 == "suggestions")
-            {
-                // .'$Prompts'.'|'.*.suggestions
-                if (pval_1 !== null && typeof pval_1 == 'object' && !Array.isArray(pval_1))
-                {
-                    // .'$Prompts'.'|'.*.suggestions.'|'
-                    res = true
-                    let compats_2 = 3
-                    let must_0_2 = 0
-                    let must_1_2 = 0
-                    for (const [prop_2, pval_2] of Object.entries(pval_1))
-                    {
-                        if (prop_2 == "preset")
-                        {
-                            // .'$Prompts'.'|'.*.suggestions.'|'.*.preset
-                            res = ((pval_2 === null || typeof pval_2 == 'number' || typeof pval_2 == 'boolean' || typeof pval_2 == 'string')) && _jm_cst_3.has(pval_2)
-                            if (! res)
-                                rep !== null && rep.push(["value not in enum [.'$Prompts'.'|'.*.suggestions.'|'.*.preset.'|']", path])
-                            compats_2 &= 0x1
-                            must_0_2 += 1
-                        }
-                        else if (prop_2 == "command")
-                        {
-                            // .'$Prompts'.'|'.*.suggestions.'|'.*.command
-                            res = typeof pval_2 == 'string'
-                            if (! res)
-                                rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.suggestions.'|'.*.command]", path])
-                            compats_2 &= 0x2
-                            must_1_2 += 1
-                        }
-                        else
-                        {
-                            // closed
-                            res = false
-                            rep !== null && rep.push(["unexpected prop on closed object [.'$Prompts'.'|'.*.suggestions.'|']", path])
-                        }
-                        if (compats_2 == 0x0)
-                        {
-                            res = false
-                            rep !== null && rep.push(["no compatible object left [.'$Prompts'.'|'.*.suggestions.'|']", path])
-                        }
-                        if (! res)
-                            break
-                    }
-                    if (res)
-                    {
-                        // must checks
-                        res = (compats_2 & 0x1) != 0 && must_0_2 == 1 || (compats_2 & 0x2) != 0 && must_1_2 == 1
-                        if (! res)
-                            rep !== null && rep.push(["failed mandatory prop check [.'$Prompts'.'|'.*.suggestions.'|']", path])
-                    }
-                    else
-                        rep !== null && rep.push(["unexpected object [.'$Prompts'.'|'.*.suggestions.'|']", path])
-                }
-                else
-                {
-                    res = false
-                    rep !== null && rep.push(["unexpected type [.'$Prompts'.'|'.*.suggestions.'|']", path])
-                }
-                compats_1 &= 0x1
-            }
-            else if (prop_1 == "body")
-            {
-                // .'$Prompts'.'|'.*.body
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.body]", path])
-                compats_1 &= 0x2
-            }
-            else if (prop_1 == "filter")
-            {
-                // .'$Prompts'.'|'.*.filter
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.filter]", path])
-                compats_1 &= 0x8
-            }
-            else if (prop_1 == "valueFormat")
-            {
-                // .'$Prompts'.'|'.*.valueFormat
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.valueFormat]", path])
-                compats_1 &= 0x8
-            }
-            else if (prop_1 == "labelFormat")
-            {
-                // .'$Prompts'.'|'.*.labelFormat
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Prompts'.'|'.*.labelFormat]", path])
-                compats_1 &= 0x8
-            }
+            let fun_0 = _jm_map_0.get(tag_0)
+            if (fun_0 !== undefined)
+                res = fun_0(val, path, rep)
             else
             {
-                // closed
                 res = false
-                rep !== null && rep.push(["unexpected prop on closed object [.'$Prompts'.'|']", path])
+                rep !== null && rep.push(["tag <type> value not found [.'$Prompts'.'|']", path])
             }
-            if (compats_1 == 0x0)
-            {
-                res = false
-                rep !== null && rep.push(["no compatible object left [.'$Prompts'.'|']", path])
-            }
-            if (! res)
-                break
-        }
-        if (res)
-        {
-            // must checks
-            res = shared_must_1 == 2 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1 || (compats_1 & 0x4) != 0 && must_2_0 == 2 || (compats_1 & 0x8) != 0 && must_3_0 == 2)
-            if (! res)
-                rep !== null && rep.push(["failed mandatory prop check [.'$Prompts'.'|']", path])
         }
         else
-            rep !== null && rep.push(["unexpected object [.'$Prompts'.'|']", path])
+        {
+            res = false
+            rep !== null && rep.push(["tag prop <type> is missing [.'$Prompts'.'|']", path])
+        }
     }
     else
-    {
-        res = false
-        rep !== null && rep.push(["unexpected type [.'$Prompts'.'|']", path])
-    }
+        rep !== null && rep.push(["value is not an object [.'$Prompts'.'|']", path])
     return res
 }
 
@@ -3635,10 +3426,6 @@ export function check_model_init()
         _jm_cst_2.add("remotes")
         _jm_cst_2.add("remoteBranches")
         _jm_cst_2.add("tags")
-        _jm_map_0.set("input", _jm_obj_0)
-        _jm_map_0.set("confirm", _jm_obj_1)
-        _jm_map_0.set("menu", _jm_obj_2)
-        _jm_map_0.set("menuFromCommand", _jm_obj_4)
         _jm_cst_3.add("authors")
         _jm_cst_3.add("branches")
         _jm_cst_3.add("files")
@@ -3646,6 +3433,10 @@ export function check_model_init()
         _jm_cst_3.add("remotes")
         _jm_cst_3.add("remoteBranches")
         _jm_cst_3.add("tags")
+        _jm_map_0.set("input", _jm_obj_1)
+        _jm_map_0.set("confirm", _jm_obj_2)
+        _jm_map_0.set("menu", _jm_obj_3)
+        _jm_map_0.set("menuFromCommand", _jm_obj_5)
         _jm_cst_4.add("single")
         _jm_cst_4.add("double")
         _jm_cst_4.add("rounded")

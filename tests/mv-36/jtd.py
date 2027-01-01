@@ -208,6 +208,7 @@ def json_model_10(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$Properties'
     if isinstance(val, dict):
+        # property pressure: 1.000
         # .'$Properties'.'|'
         res = True
         must_0_0: int = 0
@@ -356,6 +357,7 @@ def json_model_14(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$Schema'
     if isinstance(val, dict):
+        # property pressure: 0.287
         # .'$Schema'.'|'
         res = True
         compats_1: int = 511
@@ -368,13 +370,20 @@ def json_model_14(val: Jsonable, path: Path, rep: Report) -> bool:
         must_6_0: int = 0
         must_7_0: int = 0
         for prop_1, pval_1 in val.items():
-            if prop_1 == "type":
-                # .'$Schema'.'|'.*.type
-                res = ((pval_1 is None or isinstance(pval_1, (bool, int, float, str)))) and pval_1 in _jm_cst_1
+            if prop_1 == "properties":
+                # .'$Schema'.'|'.*.properties
+                res = json_model_4(pval_1, path, rep)
                 if not res:
-                    rep is None or rep.append(("value not in enum [.'$Schema'.'|'.*.type.'|']", path))
-                compats_1 &= 0x1
-                must_0_1 += 1
+                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path))
+                compats_1 &= 0x30
+                must_4_0 += 1
+            elif prop_1 == "optionalProperties":
+                # .'$Schema'.'|'.*.optionalProperties
+                res = json_model_4(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path))
+                compats_1 &= 0x30
+                must_5_0 += 1
             elif prop_1 == "ref":
                 # .'$Schema'.'|'.*.ref
                 res = isinstance(pval_1, str)
@@ -403,27 +412,13 @@ def json_model_14(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("not array or unexpected array [.'$Schema'.'|'.*.enum.'@']", path))
                 compats_1 &= 0x4
                 must_2_0 += 1
-            elif prop_1 == "elements":
-                # .'$Schema'.'|'.*.elements
-                res = json_model_14(pval_1, path, rep)
+            elif prop_1 == "type":
+                # .'$Schema'.'|'.*.type
+                res = ((pval_1 is None or isinstance(pval_1, (bool, int, float, str)))) and pval_1 in _jm_cst_1
                 if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path))
-                compats_1 &= 0x8
-                must_3_0 += 1
-            elif prop_1 == "properties":
-                # .'$Schema'.'|'.*.properties
-                res = json_model_4(pval_1, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path))
-                compats_1 &= 0x30
-                must_4_0 += 1
-            elif prop_1 == "optionalProperties":
-                # .'$Schema'.'|'.*.optionalProperties
-                res = json_model_4(pval_1, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path))
-                compats_1 &= 0x30
-                must_5_0 += 1
+                    rep is None or rep.append(("value not in enum [.'$Schema'.'|'.*.type.'|']", path))
+                compats_1 &= 0x1
+                must_0_1 += 1
             elif prop_1 == "values":
                 # .'$Schema'.'|'.*.values
                 res = json_model_14(pval_1, path, rep)
@@ -431,18 +426,25 @@ def json_model_14(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.values]", path))
                 compats_1 &= 0x40
                 must_6_0 += 1
-            elif prop_1 == "discriminator":
-                # .'$Schema'.'|'.*.discriminator
-                res = isinstance(pval_1, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path))
-                compats_1 &= 0x80
-                must_7_0 += 1
             elif prop_1 == "mapping":
                 # .'$Schema'.'|'.*.mapping
                 res = _jm_obj_1(pval_1, path, rep)
                 if not res:
                     rep is None or rep.append(("unexpected element [.'$Schema'.'|'.*.mapping]", path))
+                compats_1 &= 0x80
+                must_7_0 += 1
+            elif prop_1 == "elements":
+                # .'$Schema'.'|'.*.elements
+                res = json_model_14(pval_1, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path))
+                compats_1 &= 0x8
+                must_3_0 += 1
+            elif prop_1 == "discriminator":
+                # .'$Schema'.'|'.*.discriminator
+                res = isinstance(pval_1, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path))
                 compats_1 &= 0x80
                 must_7_0 += 1
             elif prop_1 == "metadata":
@@ -504,6 +506,7 @@ def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$RootSchema'
     if isinstance(val, dict):
+        # property pressure: 0.342
         # .'$RootSchema'.'|'
         res = True
         compats_2: int = 511
@@ -516,13 +519,20 @@ def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
         must_6_1: int = 0
         must_7_1: int = 0
         for prop_2, pval_2 in val.items():
-            if prop_2 == "type":
-                # .'$RootSchema'.'|'.*.type
-                res = ((pval_2 is None or isinstance(pval_2, (bool, int, float, str)))) and pval_2 in _jm_cst_2
+            if prop_2 == "properties":
+                # .'$RootSchema'.'|'.*.properties
+                res = json_model_4(pval_2, path, rep)
                 if not res:
-                    rep is None or rep.append(("value not in enum [.'$RootSchema'.'|'.*.type.'|']", path))
-                compats_2 &= 0x1
-                must_0_2 += 1
+                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path))
+                compats_2 &= 0x30
+                must_4_1 += 1
+            elif prop_2 == "optionalProperties":
+                # .'$RootSchema'.'|'.*.optionalProperties
+                res = json_model_4(pval_2, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path))
+                compats_2 &= 0x30
+                must_5_1 += 1
             elif prop_2 == "ref":
                 # .'$RootSchema'.'|'.*.ref
                 res = isinstance(pval_2, str)
@@ -551,27 +561,13 @@ def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("not array or unexpected array [.'$RootSchema'.'|'.*.enum.'@']", path))
                 compats_2 &= 0x4
                 must_2_1 += 1
-            elif prop_2 == "elements":
-                # .'$RootSchema'.'|'.*.elements
-                res = json_model_14(pval_2, path, rep)
+            elif prop_2 == "type":
+                # .'$RootSchema'.'|'.*.type
+                res = ((pval_2 is None or isinstance(pval_2, (bool, int, float, str)))) and pval_2 in _jm_cst_2
                 if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path))
-                compats_2 &= 0x8
-                must_3_1 += 1
-            elif prop_2 == "properties":
-                # .'$RootSchema'.'|'.*.properties
-                res = json_model_4(pval_2, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path))
-                compats_2 &= 0x30
-                must_4_1 += 1
-            elif prop_2 == "optionalProperties":
-                # .'$RootSchema'.'|'.*.optionalProperties
-                res = json_model_4(pval_2, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path))
-                compats_2 &= 0x30
-                must_5_1 += 1
+                    rep is None or rep.append(("value not in enum [.'$RootSchema'.'|'.*.type.'|']", path))
+                compats_2 &= 0x1
+                must_0_2 += 1
             elif prop_2 == "values":
                 # .'$RootSchema'.'|'.*.values
                 res = json_model_14(pval_2, path, rep)
@@ -579,13 +575,6 @@ def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.values]", path))
                 compats_2 &= 0x40
                 must_6_1 += 1
-            elif prop_2 == "discriminator":
-                # .'$RootSchema'.'|'.*.discriminator
-                res = isinstance(pval_2, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path))
-                compats_2 &= 0x80
-                must_7_1 += 1
             elif prop_2 == "mapping":
                 # .'$RootSchema'.'|'.*.mapping
                 res = _jm_obj_2(pval_2, path, rep)
@@ -593,11 +582,20 @@ def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected element [.'$RootSchema'.'|'.*.mapping]", path))
                 compats_2 &= 0x80
                 must_7_1 += 1
-            elif prop_2 == "definitions":
-                # .'$RootSchema'.'|'.*.definitions
-                res = json_model_4(pval_2, path, rep)
+            elif prop_2 == "elements":
+                # .'$RootSchema'.'|'.*.elements
+                res = json_model_14(pval_2, path, rep)
                 if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path))
+                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path))
+                compats_2 &= 0x8
+                must_3_1 += 1
+            elif prop_2 == "discriminator":
+                # .'$RootSchema'.'|'.*.discriminator
+                res = isinstance(pval_2, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path))
+                compats_2 &= 0x80
+                must_7_1 += 1
             elif prop_2 == "metadata":
                 # .'$RootSchema'.'|'.*.metadata
                 res = json_model_2(pval_2, path, rep)
@@ -608,6 +606,11 @@ def json_model_15(val: Jsonable, path: Path, rep: Report) -> bool:
                 res = isinstance(pval_2, bool)
                 if not res:
                     rep is None or rep.append(("not a bool [.'$RootSchema'.'|'.*.nullable]", path))
+            elif prop_2 == "definitions":
+                # .'$RootSchema'.'|'.*.definitions
+                res = json_model_4(pval_2, path, rep)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path))
             elif prop_2 == "additionalProperties":
                 # .'$RootSchema'.'|'.*.additionalProperties
                 res = isinstance(pval_2, bool)

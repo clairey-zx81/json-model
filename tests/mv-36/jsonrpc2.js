@@ -244,6 +244,7 @@ function json_model_5(val, path, rep)
             // .'$BatchRequest'.'@'.0
             if (arr_0_item !== null && typeof arr_0_item == 'object' && !Array.isArray(arr_0_item))
             {
+                // property pressure: 0.875
                 // .'$BatchRequest'.'@'.0.'|'
                 res = true
                 let compats_0 = 3
@@ -251,21 +252,21 @@ function json_model_5(val, path, rep)
                 let must_0_0 = 0
                 for (const [prop_0, pval_0] of Object.entries(arr_0_item))
                 {
-                    if (prop_0 == "jsonrpc")
-                    {
-                        // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
-                        res = typeof pval_0 == 'string' && pval_0 == "2.0"
-                        if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path ? arr_0_lpath : null)])
-                        shared_must_0 += 1
-                    }
-                    else if (prop_0 == "method")
+                    if (prop_0 == "method")
                     {
                         // .'$BatchRequest'.'@'.0.'|'.*.method
                         // "/./"
                         res = typeof pval_0 == 'string' && _jm_re_0(pval_0, (path ? arr_0_lpath : null), rep)
                         if (! res)
                             rep !== null && rep.push(["unexpected value for model \"/./\" [.'$BatchRequest'.'@'.0.'|'.*.method]", (path ? arr_0_lpath : null)])
+                        shared_must_0 += 1
+                    }
+                    else if (prop_0 == "jsonrpc")
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                        res = typeof pval_0 == 'string' && pval_0 == "2.0"
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path ? arr_0_lpath : null)])
                         shared_must_0 += 1
                     }
                     else if (prop_0 == "id")
@@ -635,6 +636,7 @@ function json_model_9(val, path, rep)
             // .'$BatchResponse'.'@'.0
             if (arr_1_item !== null && typeof arr_1_item == 'object' && !Array.isArray(arr_1_item))
             {
+                // property pressure: 0.750
                 // .'$BatchResponse'.'@'.0.'|'
                 res = true
                 let compats_1 = 3
@@ -643,15 +645,7 @@ function json_model_9(val, path, rep)
                 let must_1_1 = 0
                 for (const [prop_1, pval_1] of Object.entries(arr_1_item))
                 {
-                    if (prop_1 == "jsonrpc")
-                    {
-                        // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
-                        res = typeof pval_1 == 'string' && pval_1 == "2.0"
-                        if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path ? arr_1_lpath : null)])
-                        shared_must_1 += 1
-                    }
-                    else if (prop_1 == "id")
+                    if (prop_1 == "id")
                     {
                         // .'$BatchResponse'.'@'.0.'|'.*.id
                         res = json_model_2(pval_1, (path ? arr_1_lpath : null), rep)
@@ -659,12 +653,13 @@ function json_model_9(val, path, rep)
                             rep !== null && rep.push(["unexpected value for model \"$Id\" [.'$BatchResponse'.'@'.0.'|'.*.id]", (path ? arr_1_lpath : null)])
                         shared_must_1 += 1
                     }
-                    else if (prop_1 == "result")
+                    else if (prop_1 == "jsonrpc")
                     {
-                        // .'$BatchResponse'.'@'.0.'|'.*.result
-                        res = true
-                        compats_1 &= 0x1
-                        must_0_1 += 1
+                        // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                        res = typeof pval_1 == 'string' && pval_1 == "2.0"
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path ? arr_1_lpath : null)])
+                        shared_must_1 += 1
                     }
                     else if (prop_1 == "error")
                     {
@@ -674,6 +669,13 @@ function json_model_9(val, path, rep)
                             rep !== null && rep.push(["unexpected element [.'$BatchResponse'.'@'.0.'|'.*.error]", (path ? arr_1_lpath : null)])
                         compats_1 &= 0x2
                         must_1_1 += 1
+                    }
+                    else if (prop_1 == "result")
+                    {
+                        // .'$BatchResponse'.'@'.0.'|'.*.result
+                        res = true
+                        compats_1 &= 0x1
+                        must_0_1 += 1
                     }
                     else
                     {

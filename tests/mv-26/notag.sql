@@ -19,6 +19,7 @@ DECLARE
 BEGIN
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.667
     -- .'|'
     res := TRUE;
     compats_0 := 3;
@@ -30,16 +31,16 @@ BEGIN
         -- .'|'.*.t
         res := JSONB_TYPEOF(pval_0) = 'string' AND JSON_VALUE(pval_0, '$' RETURNING TEXT) = 'A';
         shared_must_0 := shared_must_0 + 1;
-      ELSEIF prop_0 = 'foo' THEN
-        -- .'|'.*.foo
-        res := JSONB_TYPEOF(pval_0) = 'string';
-        compats_0 := compats_0 & 0x1;
-        must_0_0 := must_0_0 + 1;
       ELSEIF prop_0 = 'bla' THEN
         -- .'|'.*.bla
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x2;
         must_1_0 := must_1_0 + 1;
+      ELSEIF prop_0 = 'foo' THEN
+        -- .'|'.*.foo
+        res := JSONB_TYPEOF(pval_0) = 'string';
+        compats_0 := compats_0 & 0x1;
+        must_0_0 := must_0_0 + 1;
       ELSE
         -- closed
         res := FALSE;

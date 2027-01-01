@@ -12,78 +12,15 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
+sub json_model_2($$$);
+sub json_model_3($$$);
 sub _jm_obj_0($$$);
 sub _jm_obj_1($$$);
 sub _jm_obj_2($$$);
-sub json_model_2($$$);
-sub _jm_obj_3($$$);
-sub _jm_obj_4($$$);
-sub _jm_obj_5($$$);
-sub json_model_3($$$);
-sub _jm_obj_6($$$);
-sub _jm_obj_7($$$);
-sub _jm_obj_8($$$);
 sub json_model_4($$$);
 sub json_model_5($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-# object .'$Int'.'|'.0
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Int'.'|'.0.t
-    my $res = jm_is_integer($pval) && $pval == 0;
-    return 0 unless $res;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    # .'$Int'.'|'.0.a
-    return jm_is_string($pval);
-}
-
-# object .'$Int'.'|'.1
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Int'.'|'.1.t
-    my $res = jm_is_integer($pval) && $pval == 1;
-    return 0 unless $res;
-    return 0 unless exists $$val{"b"};
-    $pval = $$val{"b"};
-    # .'$Int'.'|'.1.b
-    return jm_is_string($pval);
-}
-
-# object .'$Int'.'|'.2
-sub _jm_obj_2($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Int'.'|'.2.t
-    my $res = jm_is_integer($pval) && $pval == 2;
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    # .'$Int'.'|'.2.c
-    return jm_is_string($pval);
-}
 
 # check $Int (.'$Int')
 sub json_model_2($$$)
@@ -93,9 +30,11 @@ sub json_model_2($$$)
     # .'$Int'
     if (jm_is_object($val))
     {
+        # property pressure: 0.500
         # .'$Int'.'|'
         $res = 1;
         my $compats_0 = 7;
+        my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
         my $must_2_0 = 0;
@@ -112,17 +51,17 @@ sub json_model_2($$$)
                     if ($tpval_0 == 0)
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 == 1)
                     {
                         $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 == 2)
                     {
                         $compats_0 &= 0x4;
-                        $must_2_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -165,7 +104,7 @@ sub json_model_2($$$)
             $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 || ($compats_0 & 0x4) && $must_2_0 == 2 if $res;
+        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 1) if $res;
         # must checks
     }
     else
@@ -173,63 +112,6 @@ sub json_model_2($$$)
         $res = 0;
     }
     return $res;
-}
-
-# object .'$Str'.'|'.0
-sub _jm_obj_3($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Str'.'|'.0.t
-    my $res = jm_is_string($pval) && $pval eq "a";
-    return 0 unless $res;
-    return 0 unless exists $$val{"a"};
-    $pval = $$val{"a"};
-    # .'$Str'.'|'.0.a
-    return jm_is_string($pval);
-}
-
-# object .'$Str'.'|'.1
-sub _jm_obj_4($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Str'.'|'.1.t
-    my $res = jm_is_string($pval) && $pval eq "b";
-    return 0 unless $res;
-    return 0 unless exists $$val{"b"};
-    $pval = $$val{"b"};
-    # .'$Str'.'|'.1.b
-    return jm_is_string($pval);
-}
-
-# object .'$Str'.'|'.2
-sub _jm_obj_5($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    return 0 unless jm_is_object($val);
-    return 0 if jm_obj_size($val) != 2;
-    my $pval;
-    return 0 unless exists $$val{"t"};
-    $pval = $$val{"t"};
-    # .'$Str'.'|'.2.t
-    my $res = jm_is_string($pval) && $pval eq "c";
-    return 0 unless $res;
-    return 0 unless exists $$val{"c"};
-    $pval = $$val{"c"};
-    # .'$Str'.'|'.2.c
-    return jm_is_string($pval);
 }
 
 # check $Str (.'$Str')
@@ -240,9 +122,11 @@ sub json_model_3($$$)
     # .'$Str'
     if (jm_is_object($val))
     {
+        # property pressure: 0.500
         # .'$Str'.'|'
         $res = 1;
         my $compats_1 = 7;
+        my $shared_must_1 = 0;
         my $must_0_1 = 0;
         my $must_1_1 = 0;
         my $must_2_1 = 0;
@@ -259,17 +143,17 @@ sub json_model_3($$$)
                     if ($tpval_1 eq "a")
                     {
                         $compats_1 &= 0x1;
-                        $must_0_1++;
+                        $shared_must_1++;
                     }
                     elsif ($tpval_1 eq "b")
                     {
                         $compats_1 &= 0x2;
-                        $must_1_1++;
+                        $shared_must_1++;
                     }
                     elsif ($tpval_1 eq "c")
                     {
                         $compats_1 &= 0x4;
-                        $must_2_1++;
+                        $shared_must_1++;
                     }
                     else
                     {
@@ -312,7 +196,7 @@ sub json_model_3($$$)
             $res = 0 if $compats_1 == 0x0;
             last unless $res;
         }
-        $res = ($compats_1 & 0x1) && $must_0_1 == 2 || ($compats_1 & 0x2) && $must_1_1 == 2 || ($compats_1 & 0x4) && $must_2_1 == 2 if $res;
+        $res = $shared_must_1 == 1 && (($compats_1 & 0x1) && $must_0_1 == 1 || ($compats_1 & 0x2) && $must_1_1 == 1 || ($compats_1 & 0x4) && $must_2_1 == 1) if $res;
         # must checks
     }
     else
@@ -323,7 +207,7 @@ sub json_model_3($$$)
 }
 
 # object .'$Oops'.'|'.2
-sub _jm_obj_6($$$)
+sub _jm_obj_0($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -342,7 +226,7 @@ sub _jm_obj_6($$$)
 }
 
 # object .'$Oops'.'|'.1
-sub _jm_obj_7($$$)
+sub _jm_obj_1($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -361,7 +245,7 @@ sub _jm_obj_7($$$)
 }
 
 # object .'$Oops'.'|'.0
-sub _jm_obj_8($$$)
+sub _jm_obj_2($$$)
 {
     my ($val, $path, $rep) = @_;
     # check close must only props
@@ -391,18 +275,18 @@ sub json_model_4($$$)
         if (exists $$val{"a"})
         {
             # .'$Oops'.'|'.0
-            $res = _jm_obj_8($val, undef, undef);
+            $res = _jm_obj_2($val, undef, undef);
         }
         else
         {
             if (exists $$val{"b"})
             {
                 # .'$Oops'.'|'.1
-                $res = _jm_obj_7($val, undef, undef);
+                $res = _jm_obj_1($val, undef, undef);
             }
             else
             {
-                $res = exists $$val{"c"} && _jm_obj_6($val, undef, undef);
+                $res = exists $$val{"c"} && _jm_obj_0($val, undef, undef);
             }
         }
     }

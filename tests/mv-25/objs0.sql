@@ -85,13 +85,13 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-
 -- check $furniture (.'$furniture')
 CREATE OR REPLACE FUNCTION json_model_4(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   compats_0 INT;
+  shared_must_0 INT;
   must_0_0 INT;
   must_1_0 INT;
   prop_0 TEXT;
@@ -100,9 +100,11 @@ DECLARE
 BEGIN
   -- .'$furniture'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.667
     -- .'$furniture'.'|'
     res := TRUE;
     compats_0 := 3;
+    shared_must_0 := 0;
     must_0_0 := 0;
     must_1_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
@@ -112,10 +114,10 @@ BEGIN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'table' THEN
             compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'chair' THEN
             compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value
             res := FALSE;
@@ -147,7 +149,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := (compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 2;
+      res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1);
     END IF;
   ELSE
     res := FALSE;
@@ -212,10 +214,6 @@ $$ LANGUAGE plpgsql;
 -- constant maps initialization
 --
 TRUNCATE jm_constant_maps;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"table"', 'json_model_2'),
-  ('_jm_map_0', JSONB '"chair"', 'json_model_3')
-;
 
 --
 -- JSON Model checking entry point

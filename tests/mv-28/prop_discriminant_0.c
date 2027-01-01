@@ -18,6 +18,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.444
         // .'|'
         res = true;
         int64_t compats_0 = 7;
@@ -62,11 +63,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
                 compats_0 &= 0x3;
             }
-            else if (jm_str_eq_2(prop_0, 0x00000077))
+            else if (jm_str_eq_2(prop_0, 0x00000075))
             {
-                // .'|'.*.w
+                // .'|'.*.u
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x1;
+                compats_0 &= 0x4;
             }
             else if (jm_str_eq_2(prop_0, 0x00000076))
             {
@@ -74,11 +75,11 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
                 compats_0 &= 0x2;
             }
-            else if (jm_str_eq_2(prop_0, 0x00000075))
+            else if (jm_str_eq_2(prop_0, 0x00000077))
             {
-                // .'|'.*.u
+                // .'|'.*.w
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x4;
+                compats_0 &= 0x1;
             }
             else if (jm_str_eq_2(prop_0, 0x00000078))
             {

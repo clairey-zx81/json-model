@@ -22,84 +22,18 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     return checker(val, [], rep)
 
 _jm_map_0: dict[str, str]
-_jm_map_1: dict[str, str]
 check_model_map: PropMap
-
-# object .'$cs'.'|'.0
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$cs'.'|'.0]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.'$cs'.'|'.0]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <t> [.'$cs'.'|'.0]", path))
-        return False
-    lpath = (path + [ "t" ]) if path is not None else None
-    # .'$cs'.'|'.0.t
-    res: bool = isinstance(pval, str) and pval == "c"
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"c\" [.'$cs'.'|'.0.t]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <t> [.'$cs'.'|'.0]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("cal", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <cal> [.'$cs'.'|'.0]", path))
-        return False
-    lpath = (path + [ "cal" ]) if path is not None else None
-    # .'$cs'.'|'.0.cal
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.'$cs'.'|'.0.cal]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <cal> [.'$cs'.'|'.0]", lpath if path is not None else None))
-        return False
-    return True
-
-# object .'$cs'.'|'.1
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    # check close must only props
-    if not isinstance(val, dict):
-        rep is None or rep.append(("not an object [.'$cs'.'|'.1]", path))
-        return False
-    if len(val) != 2:
-        rep is None or rep.append(("bad property count [.'$cs'.'|'.1]", path))
-        return False
-    lpath: Path
-    pval: Jsonable
-    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <t> [.'$cs'.'|'.1]", path))
-        return False
-    lpath = (path + [ "t" ]) if path is not None else None
-    # .'$cs'.'|'.1.t
-    res: bool = isinstance(pval, str) and pval == "s"
-    if not res:
-        rep is None or rep.append(("unexpected value for model \"s\" [.'$cs'.'|'.1.t]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <t> [.'$cs'.'|'.1]", lpath if path is not None else None))
-        return False
-    if not ((pval := val.get("sus", UNDEFINED)) != UNDEFINED):
-        rep is None or rep.append(("missing mandatory prop <sus> [.'$cs'.'|'.1]", path))
-        return False
-    lpath = (path + [ "sus" ]) if path is not None else None
-    # .'$cs'.'|'.1.sus
-    res = isinstance(pval, int) and not isinstance(pval, bool) and pval >= 1
-    if not res:
-        rep is None or rep.append(("not a 1 strict int [.'$cs'.'|'.1.sus]", lpath if path is not None else None))
-        rep is None or rep.append(("unexpected value for mandatory prop <sus> [.'$cs'.'|'.1]", lpath if path is not None else None))
-        return False
-    return True
-
 
 # check $cs (.'$cs')
 def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$cs'
     if isinstance(val, dict):
+        # property pressure: 0.667
         # .'$cs'.'|'
         res = True
         compats_0: int = 3
+        shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
@@ -109,10 +43,10 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: str = pval_0
                     if tpval_0 == "c":
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "s":
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
@@ -144,7 +78,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
             if not res:
                 rep is None or rep.append(("failed mandatory prop check [.'$cs'.'|']", path))
         else:
@@ -155,7 +89,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
     return res
 
 # object .'|'.0
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'|'.0]", path))
@@ -188,7 +122,7 @@ def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
     return True
 
 # object .'|'.1
-def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     if not isinstance(val, dict):
         rep is None or rep.append(("not an object [.'|'.1]", path))
@@ -226,11 +160,11 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # .
     res: bool = isinstance(val, dict)
     if res:
-        tag_1: Jsonable
-        if (tag_1 := val.get("t", UNDEFINED)) != UNDEFINED:
-            fun_1: CheckFun = _jm_map_1.get(tag_1, UNDEFINED) if isinstance(tag_1, str) else UNDEFINED
-            if fun_1 != UNDEFINED:
-                res = fun_1(val, path, rep)
+        tag_0: Jsonable
+        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
+            if fun_0 != UNDEFINED:
+                res = fun_0(val, path, rep)
             else:
                 res = False
                 rep is None or rep.append(("tag <t> value not found [.'|']", path))
@@ -258,13 +192,8 @@ def check_model_init():
         initialized = True
         global _jm_map_0
         _jm_map_0 = {
-            "c": _jm_obj_0,
-            "s": _jm_obj_1,
-        }
-        global _jm_map_1
-        _jm_map_1 = {
-            "m": _jm_obj_2,
-            "h": _jm_obj_3,
+            "m": _jm_obj_0,
+            "h": _jm_obj_1,
         }
         global check_model_map
         check_model_map = {

@@ -18,6 +18,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.323
         // .'|'
         res = true;
         int64_t compats_0 = 31;
@@ -78,36 +79,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
                 compats_0 &= 0x3;
             }
-            else if (jm_str_eq_2(prop_0, 0x00000077))
-            {
-                // .'|'.*.w
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000076))
-            {
-                // .'|'.*.v
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x2;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000075))
-            {
-                // .'|'.*.u
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x4;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000078))
-            {
-                // .'|'.*.x
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x4;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000073))
-            {
-                // .'|'.*.s
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x8;
-            }
             else if (jm_str_eq_2(prop_0, 0x00000071))
             {
                 // .'|'.*.q
@@ -119,6 +90,36 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // .'|'.*.r
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
                 compats_0 &= 0x10;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000073))
+            {
+                // .'|'.*.s
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x8;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000075))
+            {
+                // .'|'.*.u
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x4;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000076))
+            {
+                // .'|'.*.v
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x2;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000077))
+            {
+                // .'|'.*.w
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x1;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000078))
+            {
+                // .'|'.*.x
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x4;
             }
             else
                 // closed

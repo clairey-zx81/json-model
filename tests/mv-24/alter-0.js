@@ -114,106 +114,20 @@ function _jm_obj_1(val, path, rep)
 // check $alternative (.'$alternative')
 function json_model_4(val, path, rep)
 {
-    let res
     // expecting xor-to-or and tag detection
     // .'$alternative'
-    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
+    if (res)
     {
-        // .'$alternative'.'|'
-        res = true
-        let compats_0 = 15
-        let must_0_0 = 0
-        let must_1_0 = 0
-        let must_2_0 = 0
-        let must_3_0 = 0
-        for (const [prop_0, pval_0] of Object.entries(val))
+        let tag_0
+        if ((tag_0 = val["t"]) != null)
         {
-            if (prop_0 == "t")
-            {
-                // .'$alternative'.'|'.*.t
-                if (typeof pval_0 == 'string')
-                {
-                    let tpval_0 = pval_0
-                    if (tpval_0 == "a")
-                    {
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    }
-                    else if (tpval_0 == "b")
-                    {
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    }
-                    else if (tpval_0 == "c")
-                    {
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    }
-                    else if (tpval_0 == "d")
-                    {
-                        compats_0 &= 0x4
-                        must_2_0 += 1
-                    }
-                    else if (tpval_0 == "e")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else if (tpval_0 == "f")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
-            }
-            else if (prop_0 == "a")
-            {
-                // .'$alternative'.'|'.*.a
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x1
-                must_0_0 += 1
-            }
-            else if (prop_0 == "bc")
-            {
-                // .'$alternative'.'|'.*.bc
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x2
-                must_1_0 += 1
-            }
-            else if (prop_0 == "d")
-            {
-                // .'$alternative'.'|'.*.d
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x4
-                must_2_0 += 1
-            }
-            else if (prop_0 == "ef")
-            {
-                // .'$alternative'.'|'.*.ef
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x8
-                must_3_0 += 1
-            }
-            else
-                // closed
-                res = false
-            if (compats_0 == 0x0)
-                res = false
-            if (! res)
-                break
+            let fun_0 = _jm_map_0.get(tag_0)
+            res = fun_0 !== undefined && fun_0(val, null, null)
         }
-        if (res)
-            // must checks
-            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2
+        else
+            res = false
     }
-    else
-        res = false
     return res
 }
 

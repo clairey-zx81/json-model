@@ -114,109 +114,20 @@ public class alter_0 extends ModelChecker
     // check $alternative (.'$alternative')
     public boolean json_model_4(Object val, Path path, Report rep)
     {
-        boolean res;
         // expecting xor-to-or and tag detection
         // .'$alternative'
-        if (json.isObject(val))
+        boolean res = json.isObject(val);
+        if (res)
         {
-            // .'$alternative'.'|'
-            res = true;
-            long compats_0 = 15;
-            long must_0_0 = 0;
-            long must_1_0 = 0;
-            long must_2_0 = 0;
-            long must_3_0 = 0;
-            Iterator<String> prop_0_loop = json.objectIterator(val);
-            while (prop_0_loop.hasNext())
+            Object tag_0;
+            if ((tag_0 = json.objectValue(val, "t")) != null)
             {
-                String prop_0 = prop_0_loop.next();
-                Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("t") == 0)
-                {
-                    // .'$alternative'.'|'.*.t
-                    if (json.isString(pval_0))
-                    {
-                        String tpval_0 = json.asString(pval_0);
-                        if (tpval_0.compareTo("a") == 0)
-                        {
-                            compats_0 &= 0x1;
-                            must_0_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("b") == 0)
-                        {
-                            compats_0 &= 0x2;
-                            must_1_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("c") == 0)
-                        {
-                            compats_0 &= 0x2;
-                            must_1_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("d") == 0)
-                        {
-                            compats_0 &= 0x4;
-                            must_2_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("e") == 0)
-                        {
-                            compats_0 &= 0x8;
-                            must_3_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("f") == 0)
-                        {
-                            compats_0 &= 0x8;
-                            must_3_0 += 1;
-                        }
-                        else
-                            // unexpected const value
-                            res = false;
-                    }
-                    else
-                        // unexpected value type
-                        res = false;
-                }
-                else if (prop_0.compareTo("a") == 0)
-                {
-                    // .'$alternative'.'|'.*.a
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x1;
-                    must_0_0 += 1;
-                }
-                else if (prop_0.compareTo("bc") == 0)
-                {
-                    // .'$alternative'.'|'.*.bc
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x2;
-                    must_1_0 += 1;
-                }
-                else if (prop_0.compareTo("d") == 0)
-                {
-                    // .'$alternative'.'|'.*.d
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x4;
-                    must_2_0 += 1;
-                }
-                else if (prop_0.compareTo("ef") == 0)
-                {
-                    // .'$alternative'.'|'.*.ef
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x8;
-                    must_3_0 += 1;
-                }
-                else
-                    // closed
-                    res = false;
-                if (compats_0 == 0x0)
-                    res = false;
-                if (! res)
-                    break;
+                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
+                res = fun_0 != null && fun_0.call(val, null, null);
             }
-            if (res)
-                // must checks
-                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2;
+            else
+                res = false;
         }
-        else
-            res = false;
         return res;
     }
 

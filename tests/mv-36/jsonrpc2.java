@@ -278,6 +278,7 @@ public class jsonrpc2 extends ModelChecker
                 // .'$BatchRequest'.'@'.0
                 if (json.isObject(arr_0_item))
                 {
+                    // property pressure: 0.875
                     // .'$BatchRequest'.'@'.0.'|'
                     res = true;
                     long compats_0 = 3;
@@ -288,17 +289,7 @@ public class jsonrpc2 extends ModelChecker
                     {
                         String prop_0 = prop_0_loop.next();
                         Object pval_0 = json.objectValue(arr_0_item, prop_0);
-                        if (prop_0.compareTo("jsonrpc") == 0)
-                        {
-                            // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
-                            res = json.isString(pval_0) && json.asString(pval_0).compareTo("2.0") == 0;
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path != null ? arr_0_lpath : null));
-                            }
-                            shared_must_0 += 1;
-                        }
-                        else if (prop_0.compareTo("method") == 0)
+                        if (prop_0.compareTo("method") == 0)
                         {
                             // .'$BatchRequest'.'@'.0.'|'.*.method
                             // "/./"
@@ -306,6 +297,16 @@ public class jsonrpc2 extends ModelChecker
                             if (! res)
                             {
                                 if (rep != null) rep.addEntry("unexpected value for model \"/./\" [.'$BatchRequest'.'@'.0.'|'.*.method]", (path != null ? arr_0_lpath : null));
+                            }
+                            shared_must_0 += 1;
+                        }
+                        else if (prop_0.compareTo("jsonrpc") == 0)
+                        {
+                            // .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                            res = json.isString(pval_0) && json.asString(pval_0).compareTo("2.0") == 0;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path != null ? arr_0_lpath : null));
                             }
                             shared_must_0 += 1;
                         }
@@ -704,6 +705,7 @@ public class jsonrpc2 extends ModelChecker
                 // .'$BatchResponse'.'@'.0
                 if (json.isObject(arr_1_item))
                 {
+                    // property pressure: 0.750
                     // .'$BatchResponse'.'@'.0.'|'
                     res = true;
                     long compats_1 = 3;
@@ -715,17 +717,7 @@ public class jsonrpc2 extends ModelChecker
                     {
                         String prop_1 = prop_1_loop.next();
                         Object pval_1 = json.objectValue(arr_1_item, prop_1);
-                        if (prop_1.compareTo("jsonrpc") == 0)
-                        {
-                            // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
-                            res = json.isString(pval_1) && json.asString(pval_1).compareTo("2.0") == 0;
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path != null ? arr_1_lpath : null));
-                            }
-                            shared_must_1 += 1;
-                        }
-                        else if (prop_1.compareTo("id") == 0)
+                        if (prop_1.compareTo("id") == 0)
                         {
                             // .'$BatchResponse'.'@'.0.'|'.*.id
                             res = json_model_2(pval_1, (path != null ? arr_1_lpath : null), rep);
@@ -735,12 +727,15 @@ public class jsonrpc2 extends ModelChecker
                             }
                             shared_must_1 += 1;
                         }
-                        else if (prop_1.compareTo("result") == 0)
+                        else if (prop_1.compareTo("jsonrpc") == 0)
                         {
-                            // .'$BatchResponse'.'@'.0.'|'.*.result
-                            res = true;
-                            compats_1 &= 0x1;
-                            must_0_1 += 1;
+                            // .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                            res = json.isString(pval_1) && json.asString(pval_1).compareTo("2.0") == 0;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", (path != null ? arr_1_lpath : null));
+                            }
+                            shared_must_1 += 1;
                         }
                         else if (prop_1.compareTo("error") == 0)
                         {
@@ -752,6 +747,13 @@ public class jsonrpc2 extends ModelChecker
                             }
                             compats_1 &= 0x2;
                             must_1_1 += 1;
+                        }
+                        else if (prop_1.compareTo("result") == 0)
+                        {
+                            // .'$BatchResponse'.'@'.0.'|'.*.result
+                            res = true;
+                            compats_1 &= 0x1;
+                            must_0_1 += 1;
                         }
                         else
                         {

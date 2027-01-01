@@ -26,6 +26,7 @@ public class xor_ob02 extends ModelChecker
         // .'$Aa'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Aa'.'|'
             res = true;
             long compats_0 = 3;
@@ -101,6 +102,7 @@ public class xor_ob02 extends ModelChecker
         // .'$Bb'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Bb'.'|'
             res = true;
             long compats_1 = 3;
@@ -176,6 +178,7 @@ public class xor_ob02 extends ModelChecker
         // .'$Cc'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Cc'.'|'
             res = true;
             long compats_2 = 3;
@@ -252,6 +255,7 @@ public class xor_ob02 extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.750
             // .'|'
             res = true;
             long compats_3 = 15;
@@ -277,19 +281,6 @@ public class xor_ob02 extends ModelChecker
                     must_1_3 += 1;
                     must_2_0 += 1;
                 }
-                else if (prop_3.compareTo("c") == 0)
-                {
-                    // .'|'.*.c
-                    res = json.isInteger(pval_3) && json.asLong(pval_3) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'|'.*.c]", path);
-                    }
-                    compats_3 &= 0xd;
-                    must_0_3 += 1;
-                    must_2_0 += 1;
-                    must_3_0 += 1;
-                }
                 else if (prop_3.compareTo("b") == 0)
                 {
                     // .'|'.*.b
@@ -300,6 +291,19 @@ public class xor_ob02 extends ModelChecker
                     }
                     compats_3 &= 0xe;
                     must_1_3 += 1;
+                    must_2_0 += 1;
+                    must_3_0 += 1;
+                }
+                else if (prop_3.compareTo("c") == 0)
+                {
+                    // .'|'.*.c
+                    res = json.isInteger(pval_3) && json.asLong(pval_3) >= 0;
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a 0 strict int [.'|'.*.c]", path);
+                    }
+                    compats_3 &= 0xd;
+                    must_0_3 += 1;
                     must_2_0 += 1;
                     must_3_0 += 1;
                 }

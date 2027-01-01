@@ -17,105 +17,7 @@ public class op_list_str extends ModelChecker
 {
     static public final String VERSION = "2";
 
-    Set<Object> _jm_cst_0_set;
-    Map<Object, Checker> _jm_map_0_cmap;
     public Map<String, Checker> op_list_str_map_pmap;
-
-    // object .'|'.0
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'|'.0]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'|'.0]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <t> [.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("t", path);
-        // .'|'.0.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("a") == 0;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("unexpected value for model \"_a\" [.'|'.0.t]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <t> [.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "foo")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <foo> [.'|'.0]", path);
-            return false;
-        }
-        lpath = new Path("foo", path);
-        // .'|'.0.foo
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.'|'.0.foo]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <foo> [.'|'.0]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
-
-    // object .'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-        {
-            if (rep != null) rep.addEntry("not an object [.'|'.1]", path);
-            return false;
-        }
-        if (json.objectSize(val) != 2)
-        {
-            if (rep != null) rep.addEntry("bad property count [.'|'.1]", path);
-            return false;
-        }
-        Path lpath;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <t> [.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("t", path);
-        // .'|'.1.t
-        boolean res = json.isScalar(pval) && _jm_cst_0_set.contains(pval);
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("value not in enum [.'|'.1.t.'|']", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <t> [.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        if (! ((pval = json.objectValue(val, "bla")) != null))
-        {
-            if (rep != null) rep.addEntry("missing mandatory prop <bla> [.'|'.1]", path);
-            return false;
-        }
-        lpath = new Path("bla", path);
-        // .'|'.1.bla
-        res = json.isInteger(pval) && json.asLong(pval) >= 1;
-        if (! res)
-        {
-            if (rep != null) rep.addEntry("not a 1 strict int [.'|'.1.bla]", (path != null ? lpath : null));
-            if (rep != null) rep.addEntry("unexpected value for mandatory prop <bla> [.'|'.1]", (path != null ? lpath : null));
-            return false;
-        }
-        return true;
-    }
-
 
     // check $ (.)
     public boolean json_model_1(Object val, Path path, Report rep)
@@ -124,9 +26,11 @@ public class op_list_str extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.667
             // .'|'
             res = true;
             long compats_0 = 3;
+            long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
@@ -143,17 +47,17 @@ public class op_list_str extends ModelChecker
                         if (tpval_0.compareTo("a") == 0)
                         {
                             compats_0 &= 0x1;
-                            must_0_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("b") == 0)
                         {
                             compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("c") == 0)
                         {
                             compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else
                             // unexpected const value
@@ -162,17 +66,6 @@ public class op_list_str extends ModelChecker
                     else
                         // unexpected value type
                         res = false;
-                }
-                else if (prop_0.compareTo("foo") == 0)
-                {
-                    // .'|'.*.foo
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 1 strict int [.'|'.*.foo]", path);
-                    }
-                    compats_0 &= 0x1;
-                    must_0_0 += 1;
                 }
                 else if (prop_0.compareTo("bla") == 0)
                 {
@@ -184,6 +77,17 @@ public class op_list_str extends ModelChecker
                     }
                     compats_0 &= 0x2;
                     must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("foo") == 0)
+                {
+                    // .'|'.*.foo
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a 1 strict int [.'|'.*.foo]", path);
+                    }
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
                 }
                 else
                 {
@@ -202,7 +106,7 @@ public class op_list_str extends ModelChecker
             if (res)
             {
                 // must checks
-                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2;
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("failed mandatory prop check [.'|']", path);
@@ -227,13 +131,6 @@ public class op_list_str extends ModelChecker
         if (!initialized)
         {
             try {
-            _jm_cst_0_set = new HashSet<Object>();
-            _jm_cst_0_set.add(json.safeJSON("\"b\""));
-            _jm_cst_0_set.add(json.safeJSON("\"c\""));
-            _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"a\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"b\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"c\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
             op_list_str_map_pmap = new HashMap<String, Checker>();
             op_list_str_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_1(o, p, r);} });
                 super.init(json);
@@ -249,8 +146,6 @@ public class op_list_str extends ModelChecker
         if (initialized)
         {
             super.free();
-            _jm_cst_0_set = null;
-            _jm_map_0_cmap = null;
             op_list_str_map_pmap = null;
         }
     }

@@ -91,6 +91,7 @@ DECLARE
 BEGIN
   -- .'$Ee'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.667
     -- .'$Ee'.'|'
     res := TRUE;
     compats_0 := 3;

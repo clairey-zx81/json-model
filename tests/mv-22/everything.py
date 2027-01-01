@@ -1121,6 +1121,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
             # handle may m1 property
             # .merge.m1
             if isinstance(pval, dict):
+                # property pressure: 0.667
                 # .merge.m1.'|'
                 res = True
                 compats_0: int = 3
@@ -1175,6 +1176,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
             # handle may m2 property
             # .merge.m2
             if isinstance(pval, dict):
+                # property pressure: 0.667
                 # .merge.m2.'|'
                 res = True
                 compats_1: int = 3
@@ -1229,6 +1231,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
             # handle may m3 property
             # .merge.m3
             if isinstance(pval, dict):
+                # property pressure: 0.500
                 # .merge.m3.'|'
                 res = True
                 compats_2: int = 15
@@ -1245,6 +1248,14 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                         compats_2 &= 0x3
                         must_0_2 += 1
                         must_1_2 += 1
+                    elif prop_2 == "b":
+                        # .merge.m3.'|'.*.b
+                        res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 0
+                        if not res:
+                            rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.*.b]", lpath_8 if path is not None else None))
+                        compats_2 &= 0xc
+                        must_2_0 += 1
+                        must_3_0 += 1
                     elif prop_2 == "c":
                         # .merge.m3.'|'.*.c
                         res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 1
@@ -1260,14 +1271,6 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                             rep is None or rep.append(("not a 1 strict int [.merge.m3.'|'.*.d]", lpath_8 if path is not None else None))
                         compats_2 &= 0xa
                         must_1_2 += 1
-                        must_3_0 += 1
-                    elif prop_2 == "b":
-                        # .merge.m3.'|'.*.b
-                        res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 0
-                        if not res:
-                            rep is None or rep.append(("not a 0 strict int [.merge.m3.'|'.*.b]", lpath_8 if path is not None else None))
-                        compats_2 &= 0xc
-                        must_2_0 += 1
                         must_3_0 += 1
                     else:
                         # closed

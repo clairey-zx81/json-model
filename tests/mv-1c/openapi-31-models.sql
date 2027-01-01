@@ -65,15 +65,16 @@ DECLARE
   must_2_0 INT;
   prop_0 TEXT;
   pval_0 JSONB;
+  arr_2_idx INT8;
+  arr_2_item JSONB;
   arr_0_idx INT8;
   arr_0_item JSONB;
   arr_1_idx INT8;
   arr_1_item JSONB;
-  arr_2_idx INT8;
-  arr_2_item JSONB;
 BEGIN
   -- .'$openapi#OpenAPI'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 1.000
     -- .'$openapi#OpenAPI'.'|'
     res := TRUE;
     shared_must_0 := 0;
@@ -81,14 +82,14 @@ BEGIN
     must_1_0 := 0;
     must_2_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 'openapi' THEN
+      IF prop_0 = 'info' THEN
+        -- .'$openapi#OpenAPI'.'|'.*.info
+        res := json_model_7(pval_0, NULL, NULL);
+        shared_must_0 := shared_must_0 + 1;
+      ELSEIF prop_0 = 'openapi' THEN
         -- .'$openapi#OpenAPI'.'|'.*.openapi
         -- "/^3\\.1\\.\\d+(-.+)?$/"
         res := JSONB_TYPEOF(pval_0) = 'string' AND _jm_re_0(JSON_VALUE(pval_0, '$' RETURNING TEXT), NULL, NULL);
-        shared_must_0 := shared_must_0 + 1;
-      ELSEIF prop_0 = 'info' THEN
-        -- .'$openapi#OpenAPI'.'|'.*.info
-        res := json_model_7(pval_0, NULL, NULL);
         shared_must_0 := shared_must_0 + 1;
       ELSEIF prop_0 = 'paths' THEN
         -- .'$openapi#OpenAPI'.'|'.*.paths
@@ -102,6 +103,19 @@ BEGIN
         -- .'$openapi#OpenAPI'.'|'.*.components
         res := json_model_12(pval_0, NULL, NULL);
         must_2_0 := must_2_0 + 1;
+      ELSEIF prop_0 = 'tags' THEN
+        -- .'$openapi#OpenAPI'.'|'.*.tags
+        res := JSONB_TYPEOF(pval_0) = 'array';
+        IF res THEN
+          FOR arr_2_idx IN 0 .. JSONB_ARRAY_LENGTH(pval_0) - 1 LOOP
+            arr_2_item := pval_0 -> arr_2_idx;
+            -- .'$openapi#OpenAPI'.'|'.*.tags.0
+            res := json_model_32(arr_2_item, NULL, NULL);
+            IF NOT res THEN
+              EXIT;
+            END IF;
+          END LOOP;
+        END IF;
       ELSEIF prop_0 = 'servers' THEN
         -- .'$openapi#OpenAPI'.'|'.*.servers
         res := JSONB_TYPEOF(pval_0) = 'array';
@@ -123,19 +137,6 @@ BEGIN
             arr_1_item := pval_0 -> arr_1_idx;
             -- .'$openapi#OpenAPI'.'|'.*.security.0
             res := json_model_49(arr_1_item, NULL, NULL);
-            IF NOT res THEN
-              EXIT;
-            END IF;
-          END LOOP;
-        END IF;
-      ELSEIF prop_0 = 'tags' THEN
-        -- .'$openapi#OpenAPI'.'|'.*.tags
-        res := JSONB_TYPEOF(pval_0) = 'array';
-        IF res THEN
-          FOR arr_2_idx IN 0 .. JSONB_ARRAY_LENGTH(pval_0) - 1 LOOP
-            arr_2_item := pval_0 -> arr_2_idx;
-            -- .'$openapi#OpenAPI'.'|'.*.tags.0
-            res := json_model_32(arr_2_item, NULL, NULL);
             IF NOT res THEN
               EXIT;
             END IF;
@@ -328,6 +329,7 @@ DECLARE
 BEGIN
   -- .'$openapi#License'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.667
     -- .'$openapi#License'.'|'
     res := TRUE;
     compats_1 := 7;
@@ -339,16 +341,16 @@ BEGIN
         -- .'$openapi#License'.'|'.*.name
         res := JSONB_TYPEOF(pval_1) = 'string';
         shared_must_1 := shared_must_1 + 1;
-      ELSEIF prop_1 = 'identifier' THEN
-        -- .'$openapi#License'.'|'.*.identifier
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x1;
-        must_0_1 := must_0_1 + 1;
       ELSEIF prop_1 = 'url' THEN
         -- .'$openapi#License'.'|'.*.url
         res := JSONB_TYPEOF(pval_1) = 'string' AND jm_is_valid_url(JSON_VALUE(pval_1, '$' RETURNING TEXT), NULL, NULL);
         compats_1 := compats_1 & 0x2;
         must_1_1 := must_1_1 + 1;
+      ELSEIF prop_1 = 'identifier' THEN
+        -- .'$openapi#License'.'|'.*.identifier
+        res := JSONB_TYPEOF(pval_1) = 'string';
+        compats_1 := compats_1 & 0x1;
+        must_0_1 := must_0_1 + 1;
       ELSEIF _jm_re_1(prop_1, NULL, NULL) THEN
         -- .'$openapi#License'.'|'.*.'/^x\\-.*$/'
         res := TRUE;
@@ -595,6 +597,7 @@ BEGIN
     -- handle other props
     -- .'$openapi#Components'.examples.''
     IF JSONB_TYPEOF(pval) = 'object' THEN
+      -- property pressure: 0.750
       -- .'$openapi#Components'.examples.''.'|'
       res := TRUE;
       compats_2 := 3;
@@ -795,6 +798,7 @@ BEGIN
     -- handle other props
     -- .'$openapi#Components'.requestBodies.''
     IF JSONB_TYPEOF(pval) = 'object' THEN
+      -- property pressure: 0.667
       -- .'$openapi#Components'.requestBodies.''.'|'
       res := TRUE;
       compats_3 := 3;
@@ -812,14 +816,14 @@ BEGIN
           -- .'$openapi#Components'.requestBodies.''.'|'.*.content
           res := _jm_obj_3(pval_3, NULL, NULL);
           compats_3 := compats_3 & 0x1;
-        ELSEIF prop_3 = 'required' THEN
-          -- .'$openapi#Components'.requestBodies.''.'|'.*.required
-          res := JSONB_TYPEOF(pval_3) = 'boolean';
-          compats_3 := compats_3 & 0x1;
         ELSEIF prop_3 = 'summary' THEN
           -- .'$openapi#Components'.requestBodies.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_3) = 'string';
           compats_3 := compats_3 & 0x2;
+        ELSEIF prop_3 = 'required' THEN
+          -- .'$openapi#Components'.requestBodies.''.'|'.*.required
+          res := JSONB_TYPEOF(pval_3) = 'boolean';
+          compats_3 := compats_3 & 0x1;
         ELSEIF STARTS_WITH(prop_3, 'x-') THEN
           -- .'$openapi#Components'.requestBodies.''.'|'.*.'/^x-/'
           res := TRUE;
@@ -942,6 +946,7 @@ BEGIN
     -- handle other props
     -- .'$openapi#Components'.responses.''
     IF JSONB_TYPEOF(pval) = 'object' THEN
+      -- property pressure: 0.643
       -- .'$openapi#Components'.responses.''.'|'
       res := TRUE;
       compats_4 := 3;
@@ -955,17 +960,17 @@ BEGIN
         ELSEIF prop_4 = 'description' THEN
           -- .'$openapi#Components'.responses.''.'|'.*.description
           res := JSONB_TYPEOF(pval_4) = 'string';
-        ELSEIF prop_4 = 'headers' THEN
-          -- .'$openapi#Components'.responses.''.'|'.*.headers
-          res := _jm_obj_4(pval_4, NULL, NULL);
+        ELSEIF prop_4 = 'links' THEN
+          -- .'$openapi#Components'.responses.''.'|'.*.links
+          res := _jm_obj_6(pval_4, NULL, NULL);
           compats_4 := compats_4 & 0x1;
         ELSEIF prop_4 = 'content' THEN
           -- .'$openapi#Components'.responses.''.'|'.*.content
           res := _jm_obj_5(pval_4, NULL, NULL);
           compats_4 := compats_4 & 0x1;
-        ELSEIF prop_4 = 'links' THEN
-          -- .'$openapi#Components'.responses.''.'|'.*.links
-          res := _jm_obj_6(pval_4, NULL, NULL);
+        ELSEIF prop_4 = 'headers' THEN
+          -- .'$openapi#Components'.responses.''.'|'.*.headers
+          res := _jm_obj_4(pval_4, NULL, NULL);
           compats_4 := compats_4 & 0x1;
         ELSEIF prop_4 = 'summary' THEN
           -- .'$openapi#Components'.responses.''.'|'.*.summary
@@ -1342,6 +1347,7 @@ DECLARE
 BEGIN
   -- .'$openapi#Operation'.requestBody
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.667
     -- .'$openapi#Operation'.requestBody.'|'
     res := TRUE;
     compats_5 := 3;
@@ -1359,14 +1365,14 @@ BEGIN
         -- .'$openapi#Operation'.requestBody.'|'.*.content
         res := _jm_obj_7(pval_5, NULL, NULL);
         compats_5 := compats_5 & 0x1;
-      ELSEIF prop_5 = 'required' THEN
-        -- .'$openapi#Operation'.requestBody.'|'.*.required
-        res := JSONB_TYPEOF(pval_5) = 'boolean';
-        compats_5 := compats_5 & 0x1;
       ELSEIF prop_5 = 'summary' THEN
         -- .'$openapi#Operation'.requestBody.'|'.*.summary
         res := JSONB_TYPEOF(pval_5) = 'string';
         compats_5 := compats_5 & 0x2;
+      ELSEIF prop_5 = 'required' THEN
+        -- .'$openapi#Operation'.requestBody.'|'.*.required
+        res := JSONB_TYPEOF(pval_5) = 'boolean';
+        compats_5 := compats_5 & 0x1;
       ELSEIF STARTS_WITH(prop_5, 'x-') THEN
         -- .'$openapi#Operation'.requestBody.'|'.*.'/^x-/'
         res := TRUE;
@@ -1557,403 +1563,8 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_8_map_allowEmptyValue (.'$openapi#Parameter'.'|'.0.allowEmptyValue)
-CREATE OR REPLACE FUNCTION _jm_f_24(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.allowEmptyValue
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_8_map_allowReserved (.'$openapi#Parameter'.'|'.0.allowReserved)
-CREATE OR REPLACE FUNCTION _jm_f_25(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.allowReserved
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_8_map_deprecated (.'$openapi#Parameter'.'|'.0.deprecated)
-CREATE OR REPLACE FUNCTION _jm_f_26(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.deprecated
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_8_map_description (.'$openapi#Parameter'.'|'.0.description)
-CREATE OR REPLACE FUNCTION _jm_f_27(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.description
-  RETURN JSONB_TYPEOF(val) = 'string';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_8_map_example (.'$openapi#Parameter'.'|'.0.example)
-CREATE OR REPLACE FUNCTION _jm_f_28(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.example
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_8_map_examples (.'$openapi#Parameter'.'|'.0.examples)
-CREATE OR REPLACE FUNCTION _jm_f_29(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-  compats_6 INT;
-  must_1_6 INT;
-  prop_6 TEXT;
-  pval_6 JSONB;
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.examples
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#Parameter'.'|'.0.examples.''
-    IF JSONB_TYPEOF(pval) = 'object' THEN
-      -- .'$openapi#Parameter'.'|'.0.examples.''.'|'
-      res := TRUE;
-      compats_6 := 3;
-      must_1_6 := 0;
-      FOR prop_6, pval_6 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_6 = '$ref' THEN
-          -- .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_6) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_6, '$' RETURNING TEXT), NULL, NULL);
-          compats_6 := compats_6 & 0x2;
-          must_1_6 := must_1_6 + 1;
-        ELSEIF prop_6 = 'summary' THEN
-          -- .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.summary
-          res := JSONB_TYPEOF(pval_6) = 'string';
-        ELSEIF prop_6 = 'description' THEN
-          -- .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.description
-          res := JSONB_TYPEOF(pval_6) = 'string';
-        ELSEIF prop_6 = 'value' THEN
-          -- .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.value
-          res := TRUE;
-          compats_6 := compats_6 & 0x1;
-        ELSEIF prop_6 = 'externalValue' THEN
-          -- .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.externalValue
-          res := JSONB_TYPEOF(pval_6) = 'string';
-          compats_6 := compats_6 & 0x1;
-        ELSEIF STARTS_WITH(prop_6, 'x-') THEN
-          -- .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'/^x-/'
-          res := TRUE;
-        ELSE
-          -- closed
-          res := FALSE;
-        END IF;
-        IF compats_6 = 0x0 THEN
-          res := FALSE;
-        END IF;
-        IF NOT res THEN
-          EXIT;
-        END IF;
-      END LOOP;
-      IF res THEN
-        -- must checks
-        res := (compats_6 & 0x1) <> 0 OR (compats_6 & 0x2) <> 0 AND must_1_6 = 1;
-      END IF;
-    ELSE
-      res := FALSE;
-    END IF;
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_8_map_explode (.'$openapi#Parameter'.'|'.0.explode)
-CREATE OR REPLACE FUNCTION _jm_f_30(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.explode
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_8_map_required (.'$openapi#Parameter'.'|'.0.required)
-CREATE OR REPLACE FUNCTION _jm_f_31(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.required
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_cst_0(value JSONB)
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  constants JSONB = JSONB '["matrix","label","simple"]';
-BEGIN
-  RETURN constants @> value;
-END;
-$$ LANGUAGE plpgsql;
-
--- check _jm_obj_8_map_style (.'$openapi#Parameter'.'|'.0.style)
-CREATE OR REPLACE FUNCTION _jm_f_32(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.0.style
-  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_0(val);
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_obj_8_map(name TEXT)
-RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  map JSONB := JSONB '{"allowEmptyValue":"_jm_f_24","allowReserved":"_jm_f_25","deprecated":"_jm_f_26","description":"_jm_f_27","example":"_jm_f_28","examples":"_jm_f_29","explode":"_jm_f_30","model":"json_model_67","required":"_jm_f_31","style":"_jm_f_32"}';
-BEGIN
-  RETURN map->>name;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$openapi#Parameter'.'|'.0
+-- object .'$openapi#Parameter'.'|'.*.examples
 CREATE OR REPLACE FUNCTION _jm_obj_8(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  pfun TEXT;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.0.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.0.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'path';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF _jm_obj_8_map(prop) IS NOT NULL THEN
-      -- handle 10 may props
-      pfun := _jm_obj_8_map(prop);
-      IF NOT jm_call(pfun, pval, NULL, NULL) THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.0.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$openapi#Parameter'.'|'.1.content.'@'
-CREATE OR REPLACE FUNCTION _jm_obj_10(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#Parameter'.'|'.1.content.'@'.''
-    res := json_model_23(pval, NULL, NULL);
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_cst_1(value JSONB)
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  constants JSONB = JSONB '["matrix","label","simple"]';
-BEGIN
-  RETURN constants @> value;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$openapi#Parameter'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_9(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-  ival_0 INT;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.1.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.1.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'path';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'content' THEN
-      -- handle must content property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.1.content
-      -- .'$openapi#Parameter'.'|'.1.content.'@'
-      res := _jm_obj_10(pval, NULL, NULL);
-      IF res THEN
-        ival_0 := jm_object_size(pval);
-        res := ival_0 = 1;
-      END IF;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'allowEmptyValue' THEN
-      -- handle may allowEmptyValue property
-      -- .'$openapi#Parameter'.'|'.1.allowEmptyValue
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'description' THEN
-      -- handle may description property
-      -- .'$openapi#Parameter'.'|'.1.description
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'required' THEN
-      -- handle may required property
-      -- .'$openapi#Parameter'.'|'.1.required
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'deprecated' THEN
-      -- handle may deprecated property
-      -- .'$openapi#Parameter'.'|'.1.deprecated
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'style' THEN
-      -- handle may style property
-      -- .'$openapi#Parameter'.'|'.1.style
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.1.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 3;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_allowEmptyValue (.'$openapi#Parameter'.'|'.2.allowEmptyValue)
-CREATE OR REPLACE FUNCTION _jm_f_33(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.allowEmptyValue
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_allowReserved (.'$openapi#Parameter'.'|'.2.allowReserved)
-CREATE OR REPLACE FUNCTION _jm_f_34(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.allowReserved
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_deprecated (.'$openapi#Parameter'.'|'.2.deprecated)
-CREATE OR REPLACE FUNCTION _jm_f_35(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.deprecated
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_description (.'$openapi#Parameter'.'|'.2.description)
-CREATE OR REPLACE FUNCTION _jm_f_36(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.description
-  RETURN JSONB_TYPEOF(val) = 'string';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_example (.'$openapi#Parameter'.'|'.2.example)
-CREATE OR REPLACE FUNCTION _jm_f_37(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.example
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_examples (.'$openapi#Parameter'.'|'.2.examples)
-CREATE OR REPLACE FUNCTION _jm_f_38(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -1964,40 +1575,40 @@ DECLARE
   prop_7 TEXT;
   pval_7 JSONB;
 BEGIN
-  -- .'$openapi#Parameter'.'|'.2.examples
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
   END IF;
   FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
     -- handle other props
-    -- .'$openapi#Parameter'.'|'.2.examples.''
+    -- .'$openapi#Parameter'.'|'.*.examples.''
     IF JSONB_TYPEOF(pval) = 'object' THEN
-      -- .'$openapi#Parameter'.'|'.2.examples.''.'|'
+      -- property pressure: 0.750
+      -- .'$openapi#Parameter'.'|'.*.examples.''.'|'
       res := TRUE;
       compats_7 := 3;
       must_1_7 := 0;
       FOR prop_7, pval_7 IN SELECT * FROM JSONB_EACH(pval) LOOP
         IF prop_7 = '$ref' THEN
-          -- .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'$ref'
+          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'$ref'
           res := JSONB_TYPEOF(pval_7) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_7, '$' RETURNING TEXT), NULL, NULL);
           compats_7 := compats_7 & 0x2;
           must_1_7 := must_1_7 + 1;
         ELSEIF prop_7 = 'summary' THEN
-          -- .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.summary
+          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_7) = 'string';
         ELSEIF prop_7 = 'description' THEN
-          -- .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.description
+          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.description
           res := JSONB_TYPEOF(pval_7) = 'string';
         ELSEIF prop_7 = 'value' THEN
-          -- .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.value
+          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.value
           res := TRUE;
           compats_7 := compats_7 & 0x1;
         ELSEIF prop_7 = 'externalValue' THEN
-          -- .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.externalValue
+          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.externalValue
           res := JSONB_TYPEOF(pval_7) = 'string';
           compats_7 := compats_7 & 0x1;
         ELSEIF STARTS_WITH(prop_7, 'x-') THEN
-          -- .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'/^x-/'
+          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'/^x-/'
           res := TRUE;
         ELSE
           -- closed
@@ -2025,98 +1636,8 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_11_map_explode (.'$openapi#Parameter'.'|'.2.explode)
-CREATE OR REPLACE FUNCTION _jm_f_39(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.explode
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_required (.'$openapi#Parameter'.'|'.2.required)
-CREATE OR REPLACE FUNCTION _jm_f_40(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.required
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_11_map_style (.'$openapi#Parameter'.'|'.2.style)
-CREATE OR REPLACE FUNCTION _jm_f_41(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.2.style
-  RETURN JSONB_TYPEOF(val) = 'string' AND JSON_VALUE(val, '$' RETURNING TEXT) = 'simple';
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_obj_11_map(name TEXT)
-RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  map JSONB := JSONB '{"allowEmptyValue":"_jm_f_33","allowReserved":"_jm_f_34","deprecated":"_jm_f_35","description":"_jm_f_36","example":"_jm_f_37","examples":"_jm_f_38","explode":"_jm_f_39","model":"json_model_67","required":"_jm_f_40","style":"_jm_f_41"}';
-BEGIN
-  RETURN map->>name;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$openapi#Parameter'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_11(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  pfun TEXT;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.2.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.2.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'header';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF _jm_obj_11_map(prop) IS NOT NULL THEN
-      -- handle 10 may props
-      pfun := _jm_obj_11_map(prop);
-      IF NOT jm_call(pfun, pval, NULL, NULL) THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.2.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$openapi#Parameter'.'|'.3.content.'@'
-CREATE OR REPLACE FUNCTION _jm_obj_13(val JSONB, path TEXT[], rep jm_report_entry[])
+-- object .'$openapi#Parameter'.'|'.*.content.'@'
+CREATE OR REPLACE FUNCTION _jm_obj_9(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2128,7 +1649,7 @@ BEGIN
   END IF;
   FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
     -- handle other props
-    -- .'$openapi#Parameter'.'|'.3.content.'@'.''
+    -- .'$openapi#Parameter'.'|'.*.content.'@'.''
     res := json_model_23(pval, NULL, NULL);
     IF NOT res THEN
       RETURN FALSE;
@@ -2138,154 +1659,161 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- object .'$openapi#Parameter'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_12(val JSONB, path TEXT[], rep jm_report_entry[])
+-- check $openapi#Parameter (.'$openapi#Parameter')
+CREATE OR REPLACE FUNCTION json_model_21(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-  ival_1 INT;
+  compats_6 INT;
+  shared_must_6 INT;
+  must_1_6 INT;
+  must_3_0 INT;
+  must_5_0 INT;
+  must_7_0 INT;
+  prop_6 TEXT;
+  pval_6 JSONB;
+  tpval_0 TEXT;
+  ival_0 INT;
+  tpval_1 TEXT;
 BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
+  -- .'$openapi#Parameter'
+  IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.786
+    -- .'$openapi#Parameter'.'|'
+    res := TRUE;
+    compats_6 := 255;
+    shared_must_6 := 0;
+    must_1_6 := 0;
+    must_3_0 := 0;
+    must_5_0 := 0;
+    must_7_0 := 0;
+    FOR prop_6, pval_6 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_6 = 'in' THEN
+        -- .'$openapi#Parameter'.'|'.*.in
+        IF JSONB_TYPEOF(pval_6) = 'string' THEN
+          tpval_0 := JSON_VALUE(pval_6, '$' RETURNING TEXT);
+          IF tpval_0 = 'path' THEN
+            compats_6 := compats_6 & 0x3;
+            shared_must_6 := shared_must_6 + 1;
+          ELSEIF tpval_0 = 'header' THEN
+            compats_6 := compats_6 & 0xc;
+            shared_must_6 := shared_must_6 + 1;
+          ELSEIF tpval_0 = 'query' THEN
+            compats_6 := compats_6 & 0x30;
+            shared_must_6 := shared_must_6 + 1;
+          ELSEIF tpval_0 = 'cookie' THEN
+            compats_6 := compats_6 & 0xc0;
+            shared_must_6 := shared_must_6 + 1;
+          ELSE
+            -- unexpected const value
+            res := FALSE;
+          END IF;
+        ELSE
+          -- unexpected value type
+          res := FALSE;
+        END IF;
+      ELSEIF prop_6 = 'name' THEN
+        -- .'$openapi#Parameter'.'|'.*.name
+        res := JSONB_TYPEOF(pval_6) = 'string';
+        shared_must_6 := shared_must_6 + 1;
+      ELSEIF prop_6 = 'content' THEN
+        -- .'$openapi#Parameter'.'|'.*.content
+        -- .'$openapi#Parameter'.'|'.*.content.'@'
+        res := _jm_obj_9(pval_6, NULL, NULL);
+        IF res THEN
+          ival_0 := jm_object_size(pval_6);
+          res := ival_0 = 1;
+        END IF;
+        compats_6 := compats_6 & 0xaa;
+        must_1_6 := must_1_6 + 1;
+        must_3_0 := must_3_0 + 1;
+        must_5_0 := must_5_0 + 1;
+        must_7_0 := must_7_0 + 1;
+      ELSEIF prop_6 = 'style' THEN
+        -- .'$openapi#Parameter'.'|'.*.style
+        IF JSONB_TYPEOF(pval_6) = 'string' THEN
+          tpval_1 := JSON_VALUE(pval_6, '$' RETURNING TEXT);
+          IF tpval_1 = 'matrix' THEN
+            compats_6 := compats_6 & 0x3;
+          ELSEIF tpval_1 = 'label' THEN
+            compats_6 := compats_6 & 0x3;
+          ELSEIF tpval_1 = 'simple' THEN
+            compats_6 := compats_6 & 0xf;
+          ELSEIF tpval_1 = 'form' THEN
+            compats_6 := compats_6 & 0xf0;
+          ELSEIF tpval_1 = 'spaceDelimited' THEN
+            compats_6 := compats_6 & 0x30;
+          ELSEIF tpval_1 = 'pipeDelimited' THEN
+            compats_6 := compats_6 & 0x30;
+          ELSEIF tpval_1 = 'deepObject' THEN
+            compats_6 := compats_6 & 0x30;
+          ELSE
+            -- unexpected const value
+            res := FALSE;
+          END IF;
+        ELSE
+          -- unexpected value type
+          res := FALSE;
+        END IF;
+      ELSEIF prop_6 = 'required' THEN
+        -- .'$openapi#Parameter'.'|'.*.required
+        res := JSONB_TYPEOF(pval_6) = 'boolean';
+      ELSEIF prop_6 = 'deprecated' THEN
+        -- .'$openapi#Parameter'.'|'.*.deprecated
+        res := JSONB_TYPEOF(pval_6) = 'boolean';
+      ELSEIF prop_6 = 'description' THEN
+        -- .'$openapi#Parameter'.'|'.*.description
+        res := JSONB_TYPEOF(pval_6) = 'string';
+      ELSEIF prop_6 = 'allowEmptyValue' THEN
+        -- .'$openapi#Parameter'.'|'.*.allowEmptyValue
+        res := JSONB_TYPEOF(pval_6) = 'boolean';
+      ELSEIF prop_6 = 'model' THEN
+        -- .'$openapi#Parameter'.'|'.*.model
+        res := json_model_102(pval_6, NULL, NULL);
+        compats_6 := compats_6 & 0x55;
+      ELSEIF prop_6 = 'example' THEN
+        -- .'$openapi#Parameter'.'|'.*.example
+        res := TRUE;
+        compats_6 := compats_6 & 0x55;
+      ELSEIF prop_6 = 'explode' THEN
+        -- .'$openapi#Parameter'.'|'.*.explode
+        res := JSONB_TYPEOF(pval_6) = 'boolean';
+        compats_6 := compats_6 & 0x55;
+      ELSEIF prop_6 = 'examples' THEN
+        -- .'$openapi#Parameter'.'|'.*.examples
+        res := _jm_obj_8(pval_6, NULL, NULL);
+        compats_6 := compats_6 & 0x55;
+      ELSEIF prop_6 = 'allowReserved' THEN
+        -- .'$openapi#Parameter'.'|'.*.allowReserved
+        res := JSONB_TYPEOF(pval_6) = 'boolean';
+        compats_6 := compats_6 & 0x55;
+      ELSEIF STARTS_WITH(prop_6, 'x-') THEN
+        -- .'$openapi#Parameter'.'|'.*.'/^x-/'
+        res := TRUE;
+      ELSE
+        -- closed
+        res := FALSE;
+      END IF;
+      IF compats_6 = 0x0 THEN
+        res := FALSE;
+      END IF;
+      IF NOT res THEN
+        EXIT;
+      END IF;
+    END LOOP;
+    IF res THEN
+      -- must checks
+      res := shared_must_6 = 2 AND ((compats_6 & 0x55) <> 0 OR (compats_6 & 0x2) <> 0 AND must_1_6 = 1 OR (compats_6 & 0x8) <> 0 AND must_3_0 = 1 OR (compats_6 & 0x20) <> 0 AND must_5_0 = 1 OR (compats_6 & 0x80) <> 0 AND must_7_0 = 1);
+    END IF;
+  ELSE
+    res := FALSE;
   END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.3.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.3.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'header';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'content' THEN
-      -- handle must content property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.3.content
-      -- .'$openapi#Parameter'.'|'.3.content.'@'
-      res := _jm_obj_13(pval, NULL, NULL);
-      IF res THEN
-        ival_1 := jm_object_size(pval);
-        res := ival_1 = 1;
-      END IF;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'allowEmptyValue' THEN
-      -- handle may allowEmptyValue property
-      -- .'$openapi#Parameter'.'|'.3.allowEmptyValue
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'description' THEN
-      -- handle may description property
-      -- .'$openapi#Parameter'.'|'.3.description
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'required' THEN
-      -- handle may required property
-      -- .'$openapi#Parameter'.'|'.3.required
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'deprecated' THEN
-      -- handle may deprecated property
-      -- .'$openapi#Parameter'.'|'.3.deprecated
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'style' THEN
-      -- handle may style property
-      -- .'$openapi#Parameter'.'|'.3.style
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'simple';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.3.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 3;
+  RETURN res;
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_14_map_allowEmptyValue (.'$openapi#Parameter'.'|'.4.allowEmptyValue)
-CREATE OR REPLACE FUNCTION _jm_f_42(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.allowEmptyValue
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_14_map_allowReserved (.'$openapi#Parameter'.'|'.4.allowReserved)
-CREATE OR REPLACE FUNCTION _jm_f_43(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.allowReserved
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_14_map_deprecated (.'$openapi#Parameter'.'|'.4.deprecated)
-CREATE OR REPLACE FUNCTION _jm_f_44(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.deprecated
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_14_map_description (.'$openapi#Parameter'.'|'.4.description)
-CREATE OR REPLACE FUNCTION _jm_f_45(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.description
-  RETURN JSONB_TYPEOF(val) = 'string';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_14_map_example (.'$openapi#Parameter'.'|'.4.example)
-CREATE OR REPLACE FUNCTION _jm_f_46(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.example
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_14_map_examples (.'$openapi#Parameter'.'|'.4.examples)
-CREATE OR REPLACE FUNCTION _jm_f_47(val JSONB, path TEXT[], rep jm_report_entry[])
+-- object .'$openapi#MediaType'.examples
+CREATE OR REPLACE FUNCTION _jm_obj_10(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -2296,40 +1824,40 @@ DECLARE
   prop_8 TEXT;
   pval_8 JSONB;
 BEGIN
-  -- .'$openapi#Parameter'.'|'.4.examples
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
   END IF;
   FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
     -- handle other props
-    -- .'$openapi#Parameter'.'|'.4.examples.''
+    -- .'$openapi#MediaType'.examples.''
     IF JSONB_TYPEOF(pval) = 'object' THEN
-      -- .'$openapi#Parameter'.'|'.4.examples.''.'|'
+      -- property pressure: 0.750
+      -- .'$openapi#MediaType'.examples.''.'|'
       res := TRUE;
       compats_8 := 3;
       must_1_8 := 0;
       FOR prop_8, pval_8 IN SELECT * FROM JSONB_EACH(pval) LOOP
         IF prop_8 = '$ref' THEN
-          -- .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'$ref'
+          -- .'$openapi#MediaType'.examples.''.'|'.*.'$ref'
           res := JSONB_TYPEOF(pval_8) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_8, '$' RETURNING TEXT), NULL, NULL);
           compats_8 := compats_8 & 0x2;
           must_1_8 := must_1_8 + 1;
         ELSEIF prop_8 = 'summary' THEN
-          -- .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.summary
+          -- .'$openapi#MediaType'.examples.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_8) = 'string';
         ELSEIF prop_8 = 'description' THEN
-          -- .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.description
+          -- .'$openapi#MediaType'.examples.''.'|'.*.description
           res := JSONB_TYPEOF(pval_8) = 'string';
         ELSEIF prop_8 = 'value' THEN
-          -- .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.value
+          -- .'$openapi#MediaType'.examples.''.'|'.*.value
           res := TRUE;
           compats_8 := compats_8 & 0x1;
         ELSEIF prop_8 = 'externalValue' THEN
-          -- .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.externalValue
+          -- .'$openapi#MediaType'.examples.''.'|'.*.externalValue
           res := JSONB_TYPEOF(pval_8) = 'string';
           compats_8 := compats_8 & 0x1;
         ELSEIF STARTS_WITH(prop_8, 'x-') THEN
-          -- .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'/^x-/'
+          -- .'$openapi#MediaType'.examples.''.'|'.*.'/^x-/'
           res := TRUE;
         ELSE
           -- closed
@@ -2357,904 +1885,8 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- check _jm_obj_14_map_explode (.'$openapi#Parameter'.'|'.4.explode)
-CREATE OR REPLACE FUNCTION _jm_f_48(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.explode
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_14_map_required (.'$openapi#Parameter'.'|'.4.required)
-CREATE OR REPLACE FUNCTION _jm_f_49(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.required
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_cst_2(value JSONB)
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  constants JSONB = JSONB '["form","spaceDelimited","pipeDelimited","deepObject"]';
-BEGIN
-  RETURN constants @> value;
-END;
-$$ LANGUAGE plpgsql;
-
--- check _jm_obj_14_map_style (.'$openapi#Parameter'.'|'.4.style)
-CREATE OR REPLACE FUNCTION _jm_f_50(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.4.style
-  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(val);
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_obj_14_map(name TEXT)
-RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  map JSONB := JSONB '{"allowEmptyValue":"_jm_f_42","allowReserved":"_jm_f_43","deprecated":"_jm_f_44","description":"_jm_f_45","example":"_jm_f_46","examples":"_jm_f_47","explode":"_jm_f_48","model":"json_model_67","required":"_jm_f_49","style":"_jm_f_50"}';
-BEGIN
-  RETURN map->>name;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$openapi#Parameter'.'|'.4
-CREATE OR REPLACE FUNCTION _jm_obj_14(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  pfun TEXT;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.4.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.4.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'query';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF _jm_obj_14_map(prop) IS NOT NULL THEN
-      -- handle 10 may props
-      pfun := _jm_obj_14_map(prop);
-      IF NOT jm_call(pfun, pval, NULL, NULL) THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.4.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$openapi#Parameter'.'|'.5.content.'@'
-CREATE OR REPLACE FUNCTION _jm_obj_16(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#Parameter'.'|'.5.content.'@'.''
-    res := json_model_23(pval, NULL, NULL);
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_cst_3(value JSONB)
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  constants JSONB = JSONB '["form","spaceDelimited","pipeDelimited","deepObject"]';
-BEGIN
-  RETURN constants @> value;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$openapi#Parameter'.'|'.5
-CREATE OR REPLACE FUNCTION _jm_obj_15(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-  ival_2 INT;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.5.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.5.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'query';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'content' THEN
-      -- handle must content property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.5.content
-      -- .'$openapi#Parameter'.'|'.5.content.'@'
-      res := _jm_obj_16(pval, NULL, NULL);
-      IF res THEN
-        ival_2 := jm_object_size(pval);
-        res := ival_2 = 1;
-      END IF;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'allowEmptyValue' THEN
-      -- handle may allowEmptyValue property
-      -- .'$openapi#Parameter'.'|'.5.allowEmptyValue
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'description' THEN
-      -- handle may description property
-      -- .'$openapi#Parameter'.'|'.5.description
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'required' THEN
-      -- handle may required property
-      -- .'$openapi#Parameter'.'|'.5.required
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'deprecated' THEN
-      -- handle may deprecated property
-      -- .'$openapi#Parameter'.'|'.5.deprecated
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'style' THEN
-      -- handle may style property
-      -- .'$openapi#Parameter'.'|'.5.style
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_3(pval);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.5.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 3;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_allowEmptyValue (.'$openapi#Parameter'.'|'.6.allowEmptyValue)
-CREATE OR REPLACE FUNCTION _jm_f_51(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.allowEmptyValue
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_allowReserved (.'$openapi#Parameter'.'|'.6.allowReserved)
-CREATE OR REPLACE FUNCTION _jm_f_52(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.allowReserved
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_deprecated (.'$openapi#Parameter'.'|'.6.deprecated)
-CREATE OR REPLACE FUNCTION _jm_f_53(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.deprecated
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_description (.'$openapi#Parameter'.'|'.6.description)
-CREATE OR REPLACE FUNCTION _jm_f_54(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.description
-  RETURN JSONB_TYPEOF(val) = 'string';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_example (.'$openapi#Parameter'.'|'.6.example)
-CREATE OR REPLACE FUNCTION _jm_f_55(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.example
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_examples (.'$openapi#Parameter'.'|'.6.examples)
-CREATE OR REPLACE FUNCTION _jm_f_56(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-  compats_9 INT;
-  must_1_9 INT;
-  prop_9 TEXT;
-  pval_9 JSONB;
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.examples
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#Parameter'.'|'.6.examples.''
-    IF JSONB_TYPEOF(pval) = 'object' THEN
-      -- .'$openapi#Parameter'.'|'.6.examples.''.'|'
-      res := TRUE;
-      compats_9 := 3;
-      must_1_9 := 0;
-      FOR prop_9, pval_9 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_9 = '$ref' THEN
-          -- .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_9) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_9, '$' RETURNING TEXT), NULL, NULL);
-          compats_9 := compats_9 & 0x2;
-          must_1_9 := must_1_9 + 1;
-        ELSEIF prop_9 = 'summary' THEN
-          -- .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.summary
-          res := JSONB_TYPEOF(pval_9) = 'string';
-        ELSEIF prop_9 = 'description' THEN
-          -- .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.description
-          res := JSONB_TYPEOF(pval_9) = 'string';
-        ELSEIF prop_9 = 'value' THEN
-          -- .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.value
-          res := TRUE;
-          compats_9 := compats_9 & 0x1;
-        ELSEIF prop_9 = 'externalValue' THEN
-          -- .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.externalValue
-          res := JSONB_TYPEOF(pval_9) = 'string';
-          compats_9 := compats_9 & 0x1;
-        ELSEIF STARTS_WITH(prop_9, 'x-') THEN
-          -- .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'/^x-/'
-          res := TRUE;
-        ELSE
-          -- closed
-          res := FALSE;
-        END IF;
-        IF compats_9 = 0x0 THEN
-          res := FALSE;
-        END IF;
-        IF NOT res THEN
-          EXIT;
-        END IF;
-      END LOOP;
-      IF res THEN
-        -- must checks
-        res := (compats_9 & 0x1) <> 0 OR (compats_9 & 0x2) <> 0 AND must_1_9 = 1;
-      END IF;
-    ELSE
-      res := FALSE;
-    END IF;
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_explode (.'$openapi#Parameter'.'|'.6.explode)
-CREATE OR REPLACE FUNCTION _jm_f_57(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.explode
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_required (.'$openapi#Parameter'.'|'.6.required)
-CREATE OR REPLACE FUNCTION _jm_f_58(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.required
-  RETURN JSONB_TYPEOF(val) = 'boolean';
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check _jm_obj_17_map_style (.'$openapi#Parameter'.'|'.6.style)
-CREATE OR REPLACE FUNCTION _jm_f_59(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  -- .'$openapi#Parameter'.'|'.6.style
-  RETURN JSONB_TYPEOF(val) = 'string' AND JSON_VALUE(val, '$' RETURNING TEXT) = 'form';
-END;
-$$ LANGUAGE PLpgSQL;
-
-CREATE OR REPLACE FUNCTION _jm_obj_17_map(name TEXT)
-RETURNS TEXT STRICT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  map JSONB := JSONB '{"allowEmptyValue":"_jm_f_51","allowReserved":"_jm_f_52","deprecated":"_jm_f_53","description":"_jm_f_54","example":"_jm_f_55","examples":"_jm_f_56","explode":"_jm_f_57","model":"json_model_67","required":"_jm_f_58","style":"_jm_f_59"}';
-BEGIN
-  RETURN map->>name;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$openapi#Parameter'.'|'.6
-CREATE OR REPLACE FUNCTION _jm_obj_17(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  pfun TEXT;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.6.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.6.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'cookie';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF _jm_obj_17_map(prop) IS NOT NULL THEN
-      -- handle 10 may props
-      pfun := _jm_obj_17_map(prop);
-      IF NOT jm_call(pfun, pval, NULL, NULL) THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.6.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 2;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$openapi#Parameter'.'|'.7.content.'@'
-CREATE OR REPLACE FUNCTION _jm_obj_19(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#Parameter'.'|'.7.content.'@'.''
-    res := json_model_23(pval, NULL, NULL);
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$openapi#Parameter'.'|'.7
-CREATE OR REPLACE FUNCTION _jm_obj_18(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-  ival_3 INT;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'name' THEN
-      -- handle must name property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.7.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'in' THEN
-      -- handle must in property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.7.in
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'cookie';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'content' THEN
-      -- handle must content property
-      must_count := must_count + 1;
-      -- .'$openapi#Parameter'.'|'.7.content
-      -- .'$openapi#Parameter'.'|'.7.content.'@'
-      res := _jm_obj_19(pval, NULL, NULL);
-      IF res THEN
-        ival_3 := jm_object_size(pval);
-        res := ival_3 = 1;
-      END IF;
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'allowEmptyValue' THEN
-      -- handle may allowEmptyValue property
-      -- .'$openapi#Parameter'.'|'.7.allowEmptyValue
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'description' THEN
-      -- handle may description property
-      -- .'$openapi#Parameter'.'|'.7.description
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'required' THEN
-      -- handle may required property
-      -- .'$openapi#Parameter'.'|'.7.required
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'deprecated' THEN
-      -- handle may deprecated property
-      -- .'$openapi#Parameter'.'|'.7.deprecated
-      res := JSONB_TYPEOF(pval) = 'boolean';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'style' THEN
-      -- handle may style property
-      -- .'$openapi#Parameter'.'|'.7.style
-      res := JSONB_TYPEOF(pval) = 'string' AND JSON_VALUE(pval, '$' RETURNING TEXT) = 'form';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF STARTS_WITH(prop, 'x-') THEN
-      -- handle 1 re props
-      -- .'$openapi#Parameter'.'|'.7.'/^x-/'
-      res := TRUE;
-    ELSE
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN must_count = 3;
-END;
-$$ LANGUAGE PLpgSQL;
-
-
--- object .'$openapi#Parameter'.'|'.*.examples
-CREATE OR REPLACE FUNCTION _jm_obj_20(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-  compats_11 INT;
-  must_1_11 INT;
-  prop_11 TEXT;
-  pval_11 JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#Parameter'.'|'.*.examples.''
-    IF JSONB_TYPEOF(pval) = 'object' THEN
-      -- .'$openapi#Parameter'.'|'.*.examples.''.'|'
-      res := TRUE;
-      compats_11 := 3;
-      must_1_11 := 0;
-      FOR prop_11, pval_11 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_11 = '$ref' THEN
-          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_11) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_11, '$' RETURNING TEXT), NULL, NULL);
-          compats_11 := compats_11 & 0x2;
-          must_1_11 := must_1_11 + 1;
-        ELSEIF prop_11 = 'summary' THEN
-          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.summary
-          res := JSONB_TYPEOF(pval_11) = 'string';
-        ELSEIF prop_11 = 'description' THEN
-          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.description
-          res := JSONB_TYPEOF(pval_11) = 'string';
-        ELSEIF prop_11 = 'value' THEN
-          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.value
-          res := TRUE;
-          compats_11 := compats_11 & 0x1;
-        ELSEIF prop_11 = 'externalValue' THEN
-          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.externalValue
-          res := JSONB_TYPEOF(pval_11) = 'string';
-          compats_11 := compats_11 & 0x1;
-        ELSEIF STARTS_WITH(prop_11, 'x-') THEN
-          -- .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'/^x-/'
-          res := TRUE;
-        ELSE
-          -- closed
-          res := FALSE;
-        END IF;
-        IF compats_11 = 0x0 THEN
-          res := FALSE;
-        END IF;
-        IF NOT res THEN
-          EXIT;
-        END IF;
-      END LOOP;
-      IF res THEN
-        -- must checks
-        res := (compats_11 & 0x1) <> 0 OR (compats_11 & 0x2) <> 0 AND must_1_11 = 1;
-      END IF;
-    ELSE
-      res := FALSE;
-    END IF;
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$openapi#Parameter'.'|'.*.content.'@'
-CREATE OR REPLACE FUNCTION _jm_obj_21(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#Parameter'.'|'.*.content.'@'.''
-    res := json_model_23(pval, NULL, NULL);
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- check $openapi#Parameter (.'$openapi#Parameter')
-CREATE OR REPLACE FUNCTION json_model_21(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  compats_10 INT;
-  shared_must_10 INT;
-  must_0_10 INT;
-  must_1_10 INT;
-  must_2_2 INT;
-  must_3_0 INT;
-  must_4_0 INT;
-  must_5_0 INT;
-  must_6_0 INT;
-  must_7_0 INT;
-  prop_10 TEXT;
-  pval_10 JSONB;
-  tpval_0 TEXT;
-  tpval_1 TEXT;
-  ival_4 INT;
-BEGIN
-  -- .'$openapi#Parameter'
-  IF JSONB_TYPEOF(val) = 'object' THEN
-    -- .'$openapi#Parameter'.'|'
-    res := TRUE;
-    compats_10 := 255;
-    shared_must_10 := 0;
-    must_0_10 := 0;
-    must_1_10 := 0;
-    must_2_2 := 0;
-    must_3_0 := 0;
-    must_4_0 := 0;
-    must_5_0 := 0;
-    must_6_0 := 0;
-    must_7_0 := 0;
-    FOR prop_10, pval_10 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_10 = 'name' THEN
-        -- .'$openapi#Parameter'.'|'.*.name
-        res := JSONB_TYPEOF(pval_10) = 'string';
-        shared_must_10 := shared_must_10 + 1;
-      ELSEIF prop_10 = 'in' THEN
-        -- .'$openapi#Parameter'.'|'.*.in
-        IF JSONB_TYPEOF(pval_10) = 'string' THEN
-          tpval_0 := JSON_VALUE(pval_10, '$' RETURNING TEXT);
-          IF tpval_0 = 'path' THEN
-            compats_10 := compats_10 & 0x3;
-            must_0_10 := must_0_10 + 1;
-            must_1_10 := must_1_10 + 1;
-          ELSEIF tpval_0 = 'header' THEN
-            compats_10 := compats_10 & 0xc;
-            must_2_2 := must_2_2 + 1;
-            must_3_0 := must_3_0 + 1;
-          ELSEIF tpval_0 = 'query' THEN
-            compats_10 := compats_10 & 0x30;
-            must_4_0 := must_4_0 + 1;
-            must_5_0 := must_5_0 + 1;
-          ELSEIF tpval_0 = 'cookie' THEN
-            compats_10 := compats_10 & 0xc0;
-            must_6_0 := must_6_0 + 1;
-            must_7_0 := must_7_0 + 1;
-          ELSE
-            -- unexpected const value
-            res := FALSE;
-          END IF;
-        ELSE
-          -- unexpected value type
-          res := FALSE;
-        END IF;
-      ELSEIF prop_10 = 'style' THEN
-        -- .'$openapi#Parameter'.'|'.*.style
-        IF JSONB_TYPEOF(pval_10) = 'string' THEN
-          tpval_1 := JSON_VALUE(pval_10, '$' RETURNING TEXT);
-          IF tpval_1 = 'matrix' THEN
-            compats_10 := compats_10 & 0x3;
-          ELSEIF tpval_1 = 'label' THEN
-            compats_10 := compats_10 & 0x3;
-          ELSEIF tpval_1 = 'simple' THEN
-            compats_10 := compats_10 & 0xf;
-          ELSEIF tpval_1 = 'form' THEN
-            compats_10 := compats_10 & 0xf0;
-          ELSEIF tpval_1 = 'spaceDelimited' THEN
-            compats_10 := compats_10 & 0x30;
-          ELSEIF tpval_1 = 'pipeDelimited' THEN
-            compats_10 := compats_10 & 0x30;
-          ELSEIF tpval_1 = 'deepObject' THEN
-            compats_10 := compats_10 & 0x30;
-          ELSE
-            -- unexpected const value
-            res := FALSE;
-          END IF;
-        ELSE
-          -- unexpected value type
-          res := FALSE;
-        END IF;
-      ELSEIF prop_10 = 'content' THEN
-        -- .'$openapi#Parameter'.'|'.*.content
-        -- .'$openapi#Parameter'.'|'.*.content.'@'
-        res := _jm_obj_21(pval_10, NULL, NULL);
-        IF res THEN
-          ival_4 := jm_object_size(pval_10);
-          res := ival_4 = 1;
-        END IF;
-        compats_10 := compats_10 & 0xaa;
-        must_1_10 := must_1_10 + 1;
-        must_3_0 := must_3_0 + 1;
-        must_5_0 := must_5_0 + 1;
-        must_7_0 := must_7_0 + 1;
-      ELSEIF prop_10 = 'allowEmptyValue' THEN
-        -- .'$openapi#Parameter'.'|'.*.allowEmptyValue
-        res := JSONB_TYPEOF(pval_10) = 'boolean';
-      ELSEIF prop_10 = 'description' THEN
-        -- .'$openapi#Parameter'.'|'.*.description
-        res := JSONB_TYPEOF(pval_10) = 'string';
-      ELSEIF prop_10 = 'required' THEN
-        -- .'$openapi#Parameter'.'|'.*.required
-        res := JSONB_TYPEOF(pval_10) = 'boolean';
-      ELSEIF prop_10 = 'deprecated' THEN
-        -- .'$openapi#Parameter'.'|'.*.deprecated
-        res := JSONB_TYPEOF(pval_10) = 'boolean';
-      ELSEIF prop_10 = 'explode' THEN
-        -- .'$openapi#Parameter'.'|'.*.explode
-        res := JSONB_TYPEOF(pval_10) = 'boolean';
-        compats_10 := compats_10 & 0x55;
-      ELSEIF prop_10 = 'allowReserved' THEN
-        -- .'$openapi#Parameter'.'|'.*.allowReserved
-        res := JSONB_TYPEOF(pval_10) = 'boolean';
-        compats_10 := compats_10 & 0x55;
-      ELSEIF prop_10 = 'example' THEN
-        -- .'$openapi#Parameter'.'|'.*.example
-        res := TRUE;
-        compats_10 := compats_10 & 0x55;
-      ELSEIF prop_10 = 'examples' THEN
-        -- .'$openapi#Parameter'.'|'.*.examples
-        res := _jm_obj_20(pval_10, NULL, NULL);
-        compats_10 := compats_10 & 0x55;
-      ELSEIF prop_10 = 'model' THEN
-        -- .'$openapi#Parameter'.'|'.*.model
-        res := json_model_102(pval_10, NULL, NULL);
-        compats_10 := compats_10 & 0x55;
-      ELSEIF STARTS_WITH(prop_10, 'x-') THEN
-        -- .'$openapi#Parameter'.'|'.*.'/^x-/'
-        res := TRUE;
-      ELSE
-        -- closed
-        res := FALSE;
-      END IF;
-      IF compats_10 = 0x0 THEN
-        res := FALSE;
-      END IF;
-      IF NOT res THEN
-        EXIT;
-      END IF;
-    END LOOP;
-    IF res THEN
-      -- must checks
-      res := shared_must_10 = 1 AND ((compats_10 & 0x1) <> 0 AND must_0_10 = 1 OR (compats_10 & 0x2) <> 0 AND must_1_10 = 2 OR (compats_10 & 0x4) <> 0 AND must_2_2 = 1 OR (compats_10 & 0x8) <> 0 AND must_3_0 = 2 OR (compats_10 & 0x10) <> 0 AND must_4_0 = 1 OR (compats_10 & 0x20) <> 0 AND must_5_0 = 2 OR (compats_10 & 0x40) <> 0 AND must_6_0 = 1 OR (compats_10 & 0x80) <> 0 AND must_7_0 = 2);
-    END IF;
-  ELSE
-    res := FALSE;
-  END IF;
-  RETURN res;
-END;
-$$ LANGUAGE PLpgSQL;
-
--- object .'$openapi#MediaType'.examples
-CREATE OR REPLACE FUNCTION _jm_obj_22(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  prop TEXT;
-  pval JSONB;
-  compats_12 INT;
-  must_1_12 INT;
-  prop_12 TEXT;
-  pval_12 JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    -- handle other props
-    -- .'$openapi#MediaType'.examples.''
-    IF JSONB_TYPEOF(pval) = 'object' THEN
-      -- .'$openapi#MediaType'.examples.''.'|'
-      res := TRUE;
-      compats_12 := 3;
-      must_1_12 := 0;
-      FOR prop_12, pval_12 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_12 = '$ref' THEN
-          -- .'$openapi#MediaType'.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_12) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_12, '$' RETURNING TEXT), NULL, NULL);
-          compats_12 := compats_12 & 0x2;
-          must_1_12 := must_1_12 + 1;
-        ELSEIF prop_12 = 'summary' THEN
-          -- .'$openapi#MediaType'.examples.''.'|'.*.summary
-          res := JSONB_TYPEOF(pval_12) = 'string';
-        ELSEIF prop_12 = 'description' THEN
-          -- .'$openapi#MediaType'.examples.''.'|'.*.description
-          res := JSONB_TYPEOF(pval_12) = 'string';
-        ELSEIF prop_12 = 'value' THEN
-          -- .'$openapi#MediaType'.examples.''.'|'.*.value
-          res := TRUE;
-          compats_12 := compats_12 & 0x1;
-        ELSEIF prop_12 = 'externalValue' THEN
-          -- .'$openapi#MediaType'.examples.''.'|'.*.externalValue
-          res := JSONB_TYPEOF(pval_12) = 'string';
-          compats_12 := compats_12 & 0x1;
-        ELSEIF STARTS_WITH(prop_12, 'x-') THEN
-          -- .'$openapi#MediaType'.examples.''.'|'.*.'/^x-/'
-          res := TRUE;
-        ELSE
-          -- closed
-          res := FALSE;
-        END IF;
-        IF compats_12 = 0x0 THEN
-          res := FALSE;
-        END IF;
-        IF NOT res THEN
-          EXIT;
-        END IF;
-      END LOOP;
-      IF res THEN
-        -- must checks
-        res := (compats_12 & 0x1) <> 0 OR (compats_12 & 0x2) <> 0 AND must_1_12 = 1;
-      END IF;
-    ELSE
-      res := FALSE;
-    END IF;
-    IF NOT res THEN
-      RETURN FALSE;
-    END IF;
-  END LOOP;
-  RETURN TRUE;
-END;
-$$ LANGUAGE PLpgSQL;
-
 -- object .'$openapi#MediaType'.encoding
-CREATE OR REPLACE FUNCTION _jm_obj_23(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_11(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3297,7 +1929,7 @@ BEGIN
     ELSEIF prop = 'examples' THEN
       -- handle may examples property
       -- .'$openapi#MediaType'.examples
-      res := _jm_obj_22(pval, NULL, NULL);
+      res := _jm_obj_10(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -3305,7 +1937,7 @@ BEGIN
     ELSEIF prop = 'encoding' THEN
       -- handle may encoding property
       -- .'$openapi#MediaType'.encoding
-      res := _jm_obj_23(pval, NULL, NULL);
+      res := _jm_obj_11(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -3332,7 +1964,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Encoding'.headers
-CREATE OR REPLACE FUNCTION _jm_obj_24(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_12(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3356,7 +1988,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-CREATE OR REPLACE FUNCTION _jm_cst_4(value JSONB)
+CREATE OR REPLACE FUNCTION _jm_cst_0(value JSONB)
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   constants JSONB = JSONB '["form","spaceDelimited","pipeDelimited","deepObject"]';
@@ -3389,7 +2021,7 @@ BEGIN
     ELSEIF prop = 'headers' THEN
       -- handle may headers property
       -- .'$openapi#Encoding'.headers
-      res := _jm_obj_24(pval, NULL, NULL);
+      res := _jm_obj_12(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -3397,7 +2029,7 @@ BEGIN
     ELSEIF prop = 'style' THEN
       -- handle may style property
       -- .'$openapi#Encoding'.style
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_4(pval);
+      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_0(pval);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -3432,7 +2064,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Responses'.'&'.1.'^'.1
-CREATE OR REPLACE FUNCTION _jm_obj_25(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_13(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   prop TEXT;
@@ -3451,7 +2083,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Responses'.'&'.0.default.'|'.*.headers
-CREATE OR REPLACE FUNCTION _jm_obj_27(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_15(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3476,7 +2108,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Responses'.'&'.0.default.'|'.*.content
-CREATE OR REPLACE FUNCTION _jm_obj_28(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_16(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3499,7 +2131,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Responses'.'&'.0.default.'|'.*.links
-CREATE OR REPLACE FUNCTION _jm_obj_29(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_17(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3532,7 +2164,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-CREATE OR REPLACE FUNCTION _jm_obj_30(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_18(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3557,7 +2189,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-CREATE OR REPLACE FUNCTION _jm_obj_31(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_19(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3580,7 +2212,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-CREATE OR REPLACE FUNCTION _jm_obj_32(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_20(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3605,20 +2237,20 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Responses'.'&'.0
-CREATE OR REPLACE FUNCTION _jm_obj_26(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_14(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   prop TEXT;
   pval JSONB;
-  compats_13 INT;
-  must_1_13 INT;
-  prop_13 TEXT;
-  pval_13 JSONB;
-  compats_14 INT;
-  must_1_14 INT;
-  prop_14 TEXT;
-  pval_14 JSONB;
+  compats_9 INT;
+  must_1_9 INT;
+  prop_9 TEXT;
+  pval_9 JSONB;
+  compats_10 INT;
+  must_1_10 INT;
+  prop_10 TEXT;
+  pval_10 JSONB;
 BEGIN
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
@@ -3628,43 +2260,44 @@ BEGIN
       -- handle may default property
       -- .'$openapi#Responses'.'&'.0.default
       IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- property pressure: 0.643
         -- .'$openapi#Responses'.'&'.0.default.'|'
         res := TRUE;
-        compats_13 := 3;
-        must_1_13 := 0;
-        FOR prop_13, pval_13 IN SELECT * FROM JSONB_EACH(pval) LOOP
-          IF prop_13 = '$ref' THEN
+        compats_9 := 3;
+        must_1_9 := 0;
+        FOR prop_9, pval_9 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_9 = '$ref' THEN
             -- .'$openapi#Responses'.'&'.0.default.'|'.*.'$ref'
-            res := JSONB_TYPEOF(pval_13) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_13, '$' RETURNING TEXT), NULL, NULL);
-            compats_13 := compats_13 & 0x2;
-            must_1_13 := must_1_13 + 1;
-          ELSEIF prop_13 = 'description' THEN
+            res := JSONB_TYPEOF(pval_9) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_9, '$' RETURNING TEXT), NULL, NULL);
+            compats_9 := compats_9 & 0x2;
+            must_1_9 := must_1_9 + 1;
+          ELSEIF prop_9 = 'description' THEN
             -- .'$openapi#Responses'.'&'.0.default.'|'.*.description
-            res := JSONB_TYPEOF(pval_13) = 'string';
-          ELSEIF prop_13 = 'headers' THEN
-            -- .'$openapi#Responses'.'&'.0.default.'|'.*.headers
-            res := _jm_obj_27(pval_13, NULL, NULL);
-            compats_13 := compats_13 & 0x1;
-          ELSEIF prop_13 = 'content' THEN
-            -- .'$openapi#Responses'.'&'.0.default.'|'.*.content
-            res := _jm_obj_28(pval_13, NULL, NULL);
-            compats_13 := compats_13 & 0x1;
-          ELSEIF prop_13 = 'links' THEN
+            res := JSONB_TYPEOF(pval_9) = 'string';
+          ELSEIF prop_9 = 'links' THEN
             -- .'$openapi#Responses'.'&'.0.default.'|'.*.links
-            res := _jm_obj_29(pval_13, NULL, NULL);
-            compats_13 := compats_13 & 0x1;
-          ELSEIF prop_13 = 'summary' THEN
+            res := _jm_obj_17(pval_9, NULL, NULL);
+            compats_9 := compats_9 & 0x1;
+          ELSEIF prop_9 = 'content' THEN
+            -- .'$openapi#Responses'.'&'.0.default.'|'.*.content
+            res := _jm_obj_16(pval_9, NULL, NULL);
+            compats_9 := compats_9 & 0x1;
+          ELSEIF prop_9 = 'headers' THEN
+            -- .'$openapi#Responses'.'&'.0.default.'|'.*.headers
+            res := _jm_obj_15(pval_9, NULL, NULL);
+            compats_9 := compats_9 & 0x1;
+          ELSEIF prop_9 = 'summary' THEN
             -- .'$openapi#Responses'.'&'.0.default.'|'.*.summary
-            res := JSONB_TYPEOF(pval_13) = 'string';
-            compats_13 := compats_13 & 0x2;
-          ELSEIF STARTS_WITH(prop_13, 'x-') THEN
+            res := JSONB_TYPEOF(pval_9) = 'string';
+            compats_9 := compats_9 & 0x2;
+          ELSEIF STARTS_WITH(prop_9, 'x-') THEN
             -- .'$openapi#Responses'.'&'.0.default.'|'.*.'/^x-/'
             res := TRUE;
           ELSE
             -- closed
             res := FALSE;
           END IF;
-          IF compats_13 = 0x0 THEN
+          IF compats_9 = 0x0 THEN
             res := FALSE;
           END IF;
           IF NOT res THEN
@@ -3673,7 +2306,7 @@ BEGIN
         END LOOP;
         IF res THEN
           -- must checks
-          res := (compats_13 & 0x1) <> 0 OR (compats_13 & 0x2) <> 0 AND must_1_13 = 1;
+          res := (compats_9 & 0x1) <> 0 OR (compats_9 & 0x2) <> 0 AND must_1_9 = 1;
         END IF;
       ELSE
         res := FALSE;
@@ -3687,43 +2320,44 @@ BEGIN
       -- handle 2 re props
       -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
       IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- property pressure: 0.643
         -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
         res := TRUE;
-        compats_14 := 3;
-        must_1_14 := 0;
-        FOR prop_14, pval_14 IN SELECT * FROM JSONB_EACH(pval) LOOP
-          IF prop_14 = '$ref' THEN
+        compats_10 := 3;
+        must_1_10 := 0;
+        FOR prop_10, pval_10 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_10 = '$ref' THEN
             -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
-            res := JSONB_TYPEOF(pval_14) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_14, '$' RETURNING TEXT), NULL, NULL);
-            compats_14 := compats_14 & 0x2;
-            must_1_14 := must_1_14 + 1;
-          ELSEIF prop_14 = 'description' THEN
+            res := JSONB_TYPEOF(pval_10) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_10, '$' RETURNING TEXT), NULL, NULL);
+            compats_10 := compats_10 & 0x2;
+            must_1_10 := must_1_10 + 1;
+          ELSEIF prop_10 = 'description' THEN
             -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-            res := JSONB_TYPEOF(pval_14) = 'string';
-          ELSEIF prop_14 = 'headers' THEN
-            -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-            res := _jm_obj_30(pval_14, NULL, NULL);
-            compats_14 := compats_14 & 0x1;
-          ELSEIF prop_14 = 'content' THEN
-            -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-            res := _jm_obj_31(pval_14, NULL, NULL);
-            compats_14 := compats_14 & 0x1;
-          ELSEIF prop_14 = 'links' THEN
+            res := JSONB_TYPEOF(pval_10) = 'string';
+          ELSEIF prop_10 = 'links' THEN
             -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-            res := _jm_obj_32(pval_14, NULL, NULL);
-            compats_14 := compats_14 & 0x1;
-          ELSEIF prop_14 = 'summary' THEN
+            res := _jm_obj_20(pval_10, NULL, NULL);
+            compats_10 := compats_10 & 0x1;
+          ELSEIF prop_10 = 'content' THEN
+            -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
+            res := _jm_obj_19(pval_10, NULL, NULL);
+            compats_10 := compats_10 & 0x1;
+          ELSEIF prop_10 = 'headers' THEN
+            -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
+            res := _jm_obj_18(pval_10, NULL, NULL);
+            compats_10 := compats_10 & 0x1;
+          ELSEIF prop_10 = 'summary' THEN
             -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.summary
-            res := JSONB_TYPEOF(pval_14) = 'string';
-            compats_14 := compats_14 & 0x2;
-          ELSEIF STARTS_WITH(prop_14, 'x-') THEN
+            res := JSONB_TYPEOF(pval_10) = 'string';
+            compats_10 := compats_10 & 0x2;
+          ELSEIF STARTS_WITH(prop_10, 'x-') THEN
             -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'/^x-/'
             res := TRUE;
           ELSE
             -- closed
             res := FALSE;
           END IF;
-          IF compats_14 = 0x0 THEN
+          IF compats_10 = 0x0 THEN
             res := FALSE;
           END IF;
           IF NOT res THEN
@@ -3732,7 +2366,7 @@ BEGIN
         END LOOP;
         IF res THEN
           -- must checks
-          res := (compats_14 & 0x1) <> 0 OR (compats_14 & 0x2) <> 0 AND must_1_14 = 1;
+          res := (compats_10 & 0x1) <> 0 OR (compats_10 & 0x2) <> 0 AND must_1_10 = 1;
         END IF;
       ELSE
         res := FALSE;
@@ -3761,7 +2395,7 @@ BEGIN
   -- .'$openapi#Responses'.'&'.1
   -- not-case xor list
   -- .'$openapi#Responses'.'&'.1.'^'.1
-  RETURN _jm_obj_26(val, NULL, NULL) AND NOT _jm_obj_25(val, NULL, NULL);
+  RETURN _jm_obj_14(val, NULL, NULL) AND NOT _jm_obj_13(val, NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -3813,50 +2447,51 @@ CREATE OR REPLACE FUNCTION json_model_30(val JSONB, path TEXT[], rep jm_report_e
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  compats_15 INT;
-  must_0_15 INT;
-  must_1_15 INT;
-  prop_15 TEXT;
-  pval_15 JSONB;
+  compats_11 INT;
+  must_0_11 INT;
+  must_1_11 INT;
+  prop_11 TEXT;
+  pval_11 JSONB;
 BEGIN
   -- .'$openapi#Link'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.857
     -- .'$openapi#Link'.'|'
     res := TRUE;
-    compats_15 := 3;
-    must_0_15 := 0;
-    must_1_15 := 0;
-    FOR prop_15, pval_15 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_15 = 'operationRef' THEN
-        -- .'$openapi#Link'.'|'.*.operationRef
-        res := JSONB_TYPEOF(pval_15) = 'string';
-        compats_15 := compats_15 & 0x1;
-        must_0_15 := must_0_15 + 1;
-      ELSEIF prop_15 = 'operationId' THEN
+    compats_11 := 3;
+    must_0_11 := 0;
+    must_1_11 := 0;
+    FOR prop_11, pval_11 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_11 = 'operationId' THEN
         -- .'$openapi#Link'.'|'.*.operationId
-        res := JSONB_TYPEOF(pval_15) = 'string';
-        compats_15 := compats_15 & 0x2;
-        must_1_15 := must_1_15 + 1;
-      ELSEIF prop_15 = 'parameters' THEN
+        res := JSONB_TYPEOF(pval_11) = 'string';
+        compats_11 := compats_11 & 0x2;
+        must_1_11 := must_1_11 + 1;
+      ELSEIF prop_11 = 'operationRef' THEN
+        -- .'$openapi#Link'.'|'.*.operationRef
+        res := JSONB_TYPEOF(pval_11) = 'string';
+        compats_11 := compats_11 & 0x1;
+        must_0_11 := must_0_11 + 1;
+      ELSEIF prop_11 = 'server' THEN
+        -- .'$openapi#Link'.'|'.*.server
+        res := json_model_10(pval_11, NULL, NULL);
+      ELSEIF prop_11 = 'parameters' THEN
         -- .'$openapi#Link'.'|'.*.parameters
-        res := JSONB_TYPEOF(pval_15) = 'object';
-      ELSEIF prop_15 = 'requestBody' THEN
+        res := JSONB_TYPEOF(pval_11) = 'object';
+      ELSEIF prop_11 = 'description' THEN
+        -- .'$openapi#Link'.'|'.*.description
+        res := JSONB_TYPEOF(pval_11) = 'string';
+      ELSEIF prop_11 = 'requestBody' THEN
         -- .'$openapi#Link'.'|'.*.requestBody
         res := TRUE;
-      ELSEIF prop_15 = 'description' THEN
-        -- .'$openapi#Link'.'|'.*.description
-        res := JSONB_TYPEOF(pval_15) = 'string';
-      ELSEIF prop_15 = 'server' THEN
-        -- .'$openapi#Link'.'|'.*.server
-        res := json_model_10(pval_15, NULL, NULL);
-      ELSEIF STARTS_WITH(prop_15, 'x-') THEN
+      ELSEIF STARTS_WITH(prop_11, 'x-') THEN
         -- .'$openapi#Link'.'|'.*.'/^x-/'
         res := TRUE;
       ELSE
         -- closed
         res := FALSE;
       END IF;
-      IF compats_15 = 0x0 THEN
+      IF compats_11 = 0x0 THEN
         res := FALSE;
       END IF;
       IF NOT res THEN
@@ -3865,7 +2500,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := (compats_15 & 0x1) <> 0 AND must_0_15 = 1 OR (compats_15 & 0x2) <> 0 AND must_1_15 = 1;
+      res := (compats_11 & 0x1) <> 0 AND must_0_11 = 1 OR (compats_11 & 0x2) <> 0 AND must_1_11 = 1;
     END IF;
   ELSE
     res := FALSE;
@@ -3875,16 +2510,16 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Header'.'|'.*.examples
-CREATE OR REPLACE FUNCTION _jm_obj_33(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_21(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   prop TEXT;
   pval JSONB;
-  compats_17 INT;
-  must_1_17 INT;
-  prop_17 TEXT;
-  pval_17 JSONB;
+  compats_13 INT;
+  must_1_13 INT;
+  prop_13 TEXT;
+  pval_13 JSONB;
 BEGIN
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
@@ -3893,38 +2528,39 @@ BEGIN
     -- handle other props
     -- .'$openapi#Header'.'|'.*.examples.''
     IF JSONB_TYPEOF(pval) = 'object' THEN
+      -- property pressure: 0.750
       -- .'$openapi#Header'.'|'.*.examples.''.'|'
       res := TRUE;
-      compats_17 := 3;
-      must_1_17 := 0;
-      FOR prop_17, pval_17 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_17 = '$ref' THEN
+      compats_13 := 3;
+      must_1_13 := 0;
+      FOR prop_13, pval_13 IN SELECT * FROM JSONB_EACH(pval) LOOP
+        IF prop_13 = '$ref' THEN
           -- .'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_17) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_17, '$' RETURNING TEXT), NULL, NULL);
-          compats_17 := compats_17 & 0x2;
-          must_1_17 := must_1_17 + 1;
-        ELSEIF prop_17 = 'summary' THEN
+          res := JSONB_TYPEOF(pval_13) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_13, '$' RETURNING TEXT), NULL, NULL);
+          compats_13 := compats_13 & 0x2;
+          must_1_13 := must_1_13 + 1;
+        ELSEIF prop_13 = 'summary' THEN
           -- .'$openapi#Header'.'|'.*.examples.''.'|'.*.summary
-          res := JSONB_TYPEOF(pval_17) = 'string';
-        ELSEIF prop_17 = 'description' THEN
+          res := JSONB_TYPEOF(pval_13) = 'string';
+        ELSEIF prop_13 = 'description' THEN
           -- .'$openapi#Header'.'|'.*.examples.''.'|'.*.description
-          res := JSONB_TYPEOF(pval_17) = 'string';
-        ELSEIF prop_17 = 'value' THEN
+          res := JSONB_TYPEOF(pval_13) = 'string';
+        ELSEIF prop_13 = 'value' THEN
           -- .'$openapi#Header'.'|'.*.examples.''.'|'.*.value
           res := TRUE;
-          compats_17 := compats_17 & 0x1;
-        ELSEIF prop_17 = 'externalValue' THEN
+          compats_13 := compats_13 & 0x1;
+        ELSEIF prop_13 = 'externalValue' THEN
           -- .'$openapi#Header'.'|'.*.examples.''.'|'.*.externalValue
-          res := JSONB_TYPEOF(pval_17) = 'string';
-          compats_17 := compats_17 & 0x1;
-        ELSEIF STARTS_WITH(prop_17, 'x-') THEN
+          res := JSONB_TYPEOF(pval_13) = 'string';
+          compats_13 := compats_13 & 0x1;
+        ELSEIF STARTS_WITH(prop_13, 'x-') THEN
           -- .'$openapi#Header'.'|'.*.examples.''.'|'.*.'/^x-/'
           res := TRUE;
         ELSE
           -- closed
           res := FALSE;
         END IF;
-        IF compats_17 = 0x0 THEN
+        IF compats_13 = 0x0 THEN
           res := FALSE;
         END IF;
         IF NOT res THEN
@@ -3933,7 +2569,7 @@ BEGIN
       END LOOP;
       IF res THEN
         -- must checks
-        res := (compats_17 & 0x1) <> 0 OR (compats_17 & 0x2) <> 0 AND must_1_17 = 1;
+        res := (compats_13 & 0x1) <> 0 OR (compats_13 & 0x2) <> 0 AND must_1_13 = 1;
       END IF;
     ELSE
       res := FALSE;
@@ -3947,7 +2583,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#Header'.'|'.*.content.'@'
-CREATE OR REPLACE FUNCTION _jm_obj_34(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_22(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -3974,70 +2610,71 @@ CREATE OR REPLACE FUNCTION json_model_31(val JSONB, path TEXT[], rep jm_report_e
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  compats_16 INT;
-  must_1_16 INT;
-  prop_16 TEXT;
-  pval_16 JSONB;
-  ival_5 INT;
+  compats_12 INT;
+  must_1_12 INT;
+  prop_12 TEXT;
+  pval_12 JSONB;
+  ival_1 INT;
 BEGIN
   -- more or less a parameter but without name, in and allowEmptyValue
   -- .'$openapi#Header'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.727
     -- .'$openapi#Header'.'|'
     res := TRUE;
-    compats_16 := 3;
-    must_1_16 := 0;
-    FOR prop_16, pval_16 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_16 = 'content' THEN
+    compats_12 := 3;
+    must_1_12 := 0;
+    FOR prop_12, pval_12 IN SELECT * FROM JSONB_EACH(val) LOOP
+      IF prop_12 = 'content' THEN
         -- .'$openapi#Header'.'|'.*.content
         -- .'$openapi#Header'.'|'.*.content.'@'
-        res := _jm_obj_34(pval_16, NULL, NULL);
+        res := _jm_obj_22(pval_12, NULL, NULL);
         IF res THEN
-          ival_5 := jm_object_size(pval_16);
-          res := ival_5 = 1;
+          ival_1 := jm_object_size(pval_12);
+          res := ival_1 = 1;
         END IF;
-        compats_16 := compats_16 & 0x2;
-        must_1_16 := must_1_16 + 1;
-      ELSEIF prop_16 = 'description' THEN
-        -- .'$openapi#Header'.'|'.*.description
-        res := JSONB_TYPEOF(pval_16) = 'string';
-      ELSEIF prop_16 = 'required' THEN
-        -- .'$openapi#Header'.'|'.*.required
-        res := JSONB_TYPEOF(pval_16) = 'boolean';
-      ELSEIF prop_16 = 'deprecated' THEN
-        -- .'$openapi#Header'.'|'.*.deprecated
-        res := JSONB_TYPEOF(pval_16) = 'boolean';
-      ELSEIF prop_16 = 'style' THEN
+        compats_12 := compats_12 & 0x2;
+        must_1_12 := must_1_12 + 1;
+      ELSEIF prop_12 = 'style' THEN
         -- .'$openapi#Header'.'|'.*.style
-        res := JSONB_TYPEOF(pval_16) = 'string' AND JSON_VALUE(pval_16, '$' RETURNING TEXT) = 'simple';
-      ELSEIF prop_16 = 'explode' THEN
-        -- .'$openapi#Header'.'|'.*.explode
-        res := JSONB_TYPEOF(pval_16) = 'boolean';
-        compats_16 := compats_16 & 0x1;
-      ELSEIF prop_16 = 'allowReserved' THEN
-        -- .'$openapi#Header'.'|'.*.allowReserved
-        res := JSONB_TYPEOF(pval_16) = 'boolean';
-        compats_16 := compats_16 & 0x1;
-      ELSEIF prop_16 = 'example' THEN
+        res := JSONB_TYPEOF(pval_12) = 'string' AND JSON_VALUE(pval_12, '$' RETURNING TEXT) = 'simple';
+      ELSEIF prop_12 = 'required' THEN
+        -- .'$openapi#Header'.'|'.*.required
+        res := JSONB_TYPEOF(pval_12) = 'boolean';
+      ELSEIF prop_12 = 'deprecated' THEN
+        -- .'$openapi#Header'.'|'.*.deprecated
+        res := JSONB_TYPEOF(pval_12) = 'boolean';
+      ELSEIF prop_12 = 'description' THEN
+        -- .'$openapi#Header'.'|'.*.description
+        res := JSONB_TYPEOF(pval_12) = 'string';
+      ELSEIF prop_12 = 'model' THEN
+        -- .'$openapi#Header'.'|'.*.model
+        res := json_model_102(pval_12, NULL, NULL);
+        compats_12 := compats_12 & 0x1;
+      ELSEIF prop_12 = 'example' THEN
         -- .'$openapi#Header'.'|'.*.example
         res := TRUE;
-        compats_16 := compats_16 & 0x1;
-      ELSEIF prop_16 = 'examples' THEN
+        compats_12 := compats_12 & 0x1;
+      ELSEIF prop_12 = 'explode' THEN
+        -- .'$openapi#Header'.'|'.*.explode
+        res := JSONB_TYPEOF(pval_12) = 'boolean';
+        compats_12 := compats_12 & 0x1;
+      ELSEIF prop_12 = 'examples' THEN
         -- .'$openapi#Header'.'|'.*.examples
-        res := _jm_obj_33(pval_16, NULL, NULL);
-        compats_16 := compats_16 & 0x1;
-      ELSEIF prop_16 = 'model' THEN
-        -- .'$openapi#Header'.'|'.*.model
-        res := json_model_102(pval_16, NULL, NULL);
-        compats_16 := compats_16 & 0x1;
-      ELSEIF STARTS_WITH(prop_16, 'x-') THEN
+        res := _jm_obj_21(pval_12, NULL, NULL);
+        compats_12 := compats_12 & 0x1;
+      ELSEIF prop_12 = 'allowReserved' THEN
+        -- .'$openapi#Header'.'|'.*.allowReserved
+        res := JSONB_TYPEOF(pval_12) = 'boolean';
+        compats_12 := compats_12 & 0x1;
+      ELSEIF STARTS_WITH(prop_12, 'x-') THEN
         -- .'$openapi#Header'.'|'.*.'/^x-/'
         res := TRUE;
       ELSE
         -- closed
         res := FALSE;
       END IF;
-      IF compats_16 = 0x0 THEN
+      IF compats_12 = 0x0 THEN
         res := FALSE;
       END IF;
       IF NOT res THEN
@@ -4046,7 +2683,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := (compats_16 & 0x1) <> 0 OR (compats_16 & 0x2) <> 0 AND must_1_16 = 1;
+      res := (compats_12 & 0x1) <> 0 OR (compats_12 & 0x2) <> 0 AND must_1_12 = 1;
     END IF;
   ELSE
     res := FALSE;
@@ -4157,7 +2794,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-CREATE OR REPLACE FUNCTION _jm_cst_5(value JSONB)
+CREATE OR REPLACE FUNCTION _jm_cst_1(value JSONB)
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   constants JSONB = JSONB '["query","header","cookie"]';
@@ -4167,7 +2804,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$openapi#SecurityScheme'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_35(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_23(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4202,7 +2839,7 @@ BEGIN
       -- handle must in property
       must_count := must_count + 1;
       -- .'$openapi#SecurityScheme'.'|'.0.in
-      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_5(pval);
+      res := JSONB_TYPEOF(pval) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4238,7 +2875,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$openapi#SecurityScheme'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_36(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_24(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4301,7 +2938,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#SecurityScheme'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_37(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_25(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4355,7 +2992,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#SecurityScheme'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_38(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_26(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4400,7 +3037,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#SecurityScheme'.'|'.4
-CREATE OR REPLACE FUNCTION _jm_obj_39(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_27(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4454,7 +3091,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#SecurityScheme'.'|'.5
-CREATE OR REPLACE FUNCTION _jm_obj_40(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_28(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4513,27 +3150,27 @@ CREATE OR REPLACE FUNCTION json_model_44(val JSONB, path TEXT[], rep jm_report_e
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  tag_1 JSONB;
-  fun_1 TEXT;
+  tag_0 JSONB;
+  fun_0 TEXT;
 BEGIN
   -- .'$openapi#SecurityScheme'
   res := JSONB_TYPEOF(val) = 'object';
   IF res THEN
     IF val ? 'type' THEN
-      tag_1 := val -> 'type';
-      fun_1 := jm_cmap_get('_jm_map_1', tag_1);
-      res := fun_1 IS NOT NULL AND jm_call(fun_1, val, NULL, NULL);
+      tag_0 := val -> 'type';
+      fun_0 := jm_cmap_get('_jm_map_0', tag_0);
+      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
     ELSE
       res := FALSE;
     END IF;
   END IF;
   -- .'$openapi#SecurityScheme'.'|'.2
-  RETURN res OR _jm_obj_37(val, NULL, NULL);
+  RETURN res OR _jm_obj_25(val, NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.implicit.scopes
-CREATE OR REPLACE FUNCTION _jm_obj_42(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_30(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4556,7 +3193,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.implicit
-CREATE OR REPLACE FUNCTION _jm_obj_41(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_29(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4582,7 +3219,7 @@ BEGIN
       -- handle must scopes property
       must_count := must_count + 1;
       -- .'$openapi#OAuthFlows'.implicit.scopes
-      res := _jm_obj_42(pval, NULL, NULL);
+      res := _jm_obj_30(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4610,7 +3247,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.password.scopes
-CREATE OR REPLACE FUNCTION _jm_obj_44(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_32(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4633,7 +3270,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.password
-CREATE OR REPLACE FUNCTION _jm_obj_43(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_31(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4659,7 +3296,7 @@ BEGIN
       -- handle must scopes property
       must_count := must_count + 1;
       -- .'$openapi#OAuthFlows'.password.scopes
-      res := _jm_obj_44(pval, NULL, NULL);
+      res := _jm_obj_32(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4687,7 +3324,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.clientCredentials.scopes
-CREATE OR REPLACE FUNCTION _jm_obj_46(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_34(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4710,7 +3347,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.clientCredentials
-CREATE OR REPLACE FUNCTION _jm_obj_45(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_33(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4736,7 +3373,7 @@ BEGIN
       -- handle must scopes property
       must_count := must_count + 1;
       -- .'$openapi#OAuthFlows'.clientCredentials.scopes
-      res := _jm_obj_46(pval, NULL, NULL);
+      res := _jm_obj_34(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4764,7 +3401,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.authorizationCode.scopes
-CREATE OR REPLACE FUNCTION _jm_obj_48(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_36(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4787,7 +3424,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#OAuthFlows'.authorizationCode
-CREATE OR REPLACE FUNCTION _jm_obj_47(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_35(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -4822,7 +3459,7 @@ BEGIN
       -- handle must scopes property
       must_count := must_count + 1;
       -- .'$openapi#OAuthFlows'.authorizationCode.scopes
-      res := _jm_obj_48(pval, NULL, NULL);
+      res := _jm_obj_36(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4865,7 +3502,7 @@ BEGIN
     IF prop = 'implicit' THEN
       -- handle may implicit property
       -- .'$openapi#OAuthFlows'.implicit
-      res := _jm_obj_41(pval, NULL, NULL);
+      res := _jm_obj_29(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4873,7 +3510,7 @@ BEGIN
     ELSEIF prop = 'password' THEN
       -- handle may password property
       -- .'$openapi#OAuthFlows'.password
-      res := _jm_obj_43(pval, NULL, NULL);
+      res := _jm_obj_31(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4881,7 +3518,7 @@ BEGIN
     ELSEIF prop = 'clientCredentials' THEN
       -- handle may clientCredentials property
       -- .'$openapi#OAuthFlows'.clientCredentials
-      res := _jm_obj_45(pval, NULL, NULL);
+      res := _jm_obj_33(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -4889,7 +3526,7 @@ BEGIN
     ELSEIF prop = 'authorizationCode' THEN
       -- handle may authorizationCode property
       -- .'$openapi#OAuthFlows'.authorizationCode
-      res := _jm_obj_47(pval, NULL, NULL);
+      res := _jm_obj_35(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -5018,7 +3655,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$openapi#model#Element'.'|'.5
-CREATE OR REPLACE FUNCTION _jm_obj_49(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_37(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -5056,7 +3693,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#model#Element'.'|'.4
-CREATE OR REPLACE FUNCTION _jm_obj_50(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_38(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -5111,7 +3748,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#model#Element'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_51(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_39(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -5166,7 +3803,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#model#Element'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_52(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_40(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -5221,7 +3858,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$openapi#model#Element'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_53(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_41(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -5292,7 +3929,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- object .'$openapi#model#Element'.'|'.0
-CREATE OR REPLACE FUNCTION _jm_obj_54(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_42(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -5367,7 +4004,7 @@ BEGIN
   -- .'$openapi#model#Element'.'|'.3
   -- .'$openapi#model#Element'.'|'.4
   -- .'$openapi#model#Element'.'|'.5
-  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_54(val, NULL, NULL) OR _jm_obj_53(val, NULL, NULL) OR _jm_obj_52(val, NULL, NULL) OR _jm_obj_51(val, NULL, NULL) OR _jm_obj_50(val, NULL, NULL) OR _jm_obj_49(val, NULL, NULL));
+  RETURN JSONB_TYPEOF(val) = 'object' AND (_jm_obj_42(val, NULL, NULL) OR _jm_obj_41(val, NULL, NULL) OR _jm_obj_40(val, NULL, NULL) OR _jm_obj_39(val, NULL, NULL) OR _jm_obj_38(val, NULL, NULL) OR _jm_obj_37(val, NULL, NULL));
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -5420,7 +4057,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-CREATE OR REPLACE FUNCTION _jm_cst_6(value JSONB)
+CREATE OR REPLACE FUNCTION _jm_cst_2(value JSONB)
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   constants JSONB = JSONB '["$STRING","$DATE","$TIME","$TIMETZ","$DATETIME","$DURATION","$URL","$URL_REL","$URI","$HOST","$IP4","$IP6","$ETH","$EMAIL","$UUID","$REGEX","$EXREG","$JSON","$JSONPT","$SEMVER","$CARD"]';
@@ -5434,7 +4071,7 @@ CREATE OR REPLACE FUNCTION json_model_70(val JSONB, path TEXT[], rep jm_report_e
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$openapi#model#StrPredef'
-  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_6(val);
+  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(val);
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -5662,7 +4299,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-CREATE OR REPLACE FUNCTION _jm_cst_7(value JSONB)
+CREATE OR REPLACE FUNCTION _jm_cst_3(value JSONB)
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   constants JSONB = JSONB '[null,true,0,1,-1,0.0,1.0,-1.0]';
@@ -5676,7 +4313,7 @@ CREATE OR REPLACE FUNCTION json_model_82(val JSONB, path TEXT[], rep jm_report_e
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$openapi#model#ValModel'
-  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_7(val);
+  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_3(val);
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -5695,7 +4332,7 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-CREATE OR REPLACE FUNCTION _jm_cst_8(value JSONB)
+CREATE OR REPLACE FUNCTION _jm_cst_4(value JSONB)
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   constants JSONB = JSONB '["$NULL","$BOOL","$BOOLEAN","$FLOAT","$F16","$F32","$F64","$NUMBER","$RATE","$INT","$INTEGER","$I8","$I16","$I32","$I64","$U8","$U16","$U32","$U64","$NONE","$ANY"]';
@@ -5710,7 +4347,7 @@ RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$openapi#model#PreDef'
   -- .'$openapi#model#PreDef'.'|'.0
-  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_8(val) OR json_model_70(val, NULL, NULL);
+  RETURN JSONB_TYPEOF(val) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_4(val) OR json_model_70(val, NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -5762,17 +4399,11 @@ $$ LANGUAGE plpgsql;
 --
 TRUNCATE jm_constant_maps;
 INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"path"', '_jm_obj_8'),
-  ('_jm_map_0', JSONB '"header"', '_jm_obj_11'),
-  ('_jm_map_0', JSONB '"query"', '_jm_obj_14'),
-  ('_jm_map_0', JSONB '"cookie"', '_jm_obj_17')
-;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_1', JSONB '"apiKey"', '_jm_obj_35'),
-  ('_jm_map_1', JSONB '"http"', '_jm_obj_36'),
-  ('_jm_map_1', JSONB '"mutualTLS"', '_jm_obj_38'),
-  ('_jm_map_1', JSONB '"oauth2"', '_jm_obj_39'),
-  ('_jm_map_1', JSONB '"openIdConnect"', '_jm_obj_40')
+  ('_jm_map_0', JSONB '"apiKey"', '_jm_obj_23'),
+  ('_jm_map_0', JSONB '"http"', '_jm_obj_24'),
+  ('_jm_map_0', JSONB '"mutualTLS"', '_jm_obj_26'),
+  ('_jm_map_0', JSONB '"oauth2"', '_jm_obj_27'),
+  ('_jm_map_0', JSONB '"openIdConnect"', '_jm_obj_28')
 ;
 
 --

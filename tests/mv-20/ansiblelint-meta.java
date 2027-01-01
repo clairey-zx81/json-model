@@ -7858,6 +7858,7 @@ public class ansiblelint_meta extends ModelChecker
                 // .'$DependencyModel'.'&'.1
                 if (json.isObject(val))
                 {
+                    // property pressure: 0.333
                     // .'$DependencyModel'.'&'.1.'|'
                     res = true;
                     long compats_0 = 7;
@@ -7869,20 +7870,7 @@ public class ansiblelint_meta extends ModelChecker
                     {
                         String prop_0 = prop_0_loop.next();
                         Object pval_0 = json.objectValue(val, prop_0);
-                        if (prop_0.compareTo("role") == 0)
-                        {
-                            // .'$DependencyModel'.'&'.1.'|'.*.role
-                            res = json.isString(pval_0);
-                            if (res)
-                                must_0_0 += 1;
-                            else
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path);
-                                compats_0 &= 0x6;
-                                res = true;
-                            }
-                        }
-                        else if (prop_0.compareTo("src") == 0)
+                        if (prop_0.compareTo("src") == 0)
                         {
                             // .'$DependencyModel'.'&'.1.'|'.*.src
                             res = json.isString(pval_0);
@@ -7905,6 +7893,19 @@ public class ansiblelint_meta extends ModelChecker
                             {
                                 if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path);
                                 compats_0 &= 0x3;
+                                res = true;
+                            }
+                        }
+                        else if (prop_0.compareTo("role") == 0)
+                        {
+                            // .'$DependencyModel'.'&'.1.'|'.*.role
+                            res = json.isString(pval_0);
+                            if (res)
+                                must_0_0 += 1;
+                            else
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path);
+                                compats_0 &= 0x6;
                                 res = true;
                             }
                         }

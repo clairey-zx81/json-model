@@ -26,6 +26,7 @@ sub json_model_2($$$)
     # .'$Aa'
     if (jm_is_object($val))
     {
+        # property pressure: 0.500
         # .'$Aa'.'|'
         $res = 1;
         my $compats_0 = 3;
@@ -91,6 +92,7 @@ sub json_model_3($$$)
     # .'$Bb'
     if (jm_is_object($val))
     {
+        # property pressure: 0.500
         # .'$Bb'.'|'
         $res = 1;
         my $compats_1 = 3;
@@ -156,6 +158,7 @@ sub json_model_4($$$)
     # .'$Cc'
     if (jm_is_object($val))
     {
+        # property pressure: 0.500
         # .'$Cc'.'|'
         $res = 1;
         my $compats_2 = 3;
@@ -222,6 +225,7 @@ sub json_model_1($$$)
     # .
     if (jm_is_object($val))
     {
+        # property pressure: 0.750
         # .'|'
         $res = 1;
         my $compats_3 = 15;
@@ -243,16 +247,6 @@ sub json_model_1($$$)
                 $must_1_3++;
                 $must_2_0++;
             }
-            elsif ($prop_3 eq "c")
-            {
-                # .'|'.*.c
-                $res = jm_is_integer($pval_3) && $pval_3 >= 0;
-                push @$rep, ["not a 0 strict int [.'|'.*.c]", $path] if defined $rep and not $res;
-                $compats_3 &= 0xd;
-                $must_0_3++;
-                $must_2_0++;
-                $must_3_0++;
-            }
             elsif ($prop_3 eq "b")
             {
                 # .'|'.*.b
@@ -260,6 +254,16 @@ sub json_model_1($$$)
                 push @$rep, ["not a 0 strict int [.'|'.*.b]", $path] if defined $rep and not $res;
                 $compats_3 &= 0xe;
                 $must_1_3++;
+                $must_2_0++;
+                $must_3_0++;
+            }
+            elsif ($prop_3 eq "c")
+            {
+                # .'|'.*.c
+                $res = jm_is_integer($pval_3) && $pval_3 >= 0;
+                push @$rep, ["not a 0 strict int [.'|'.*.c]", $path] if defined $rep and not $res;
+                $compats_3 &= 0xd;
+                $must_0_3++;
                 $must_2_0++;
                 $must_3_0++;
             }

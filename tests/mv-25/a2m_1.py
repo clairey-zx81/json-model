@@ -92,6 +92,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .
     if isinstance(val, dict):
+        # property pressure: 0.500
         # .'|'
         res = True
         compats_0: int = 3
@@ -108,19 +109,13 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
             elif prop_0 == "a":
                 # .'|'.*.a
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if res:
-                    compats_0 &= 0x1
-                else:
-                    compats_0 = 0x0
-                    res = True
+                # only true if res
+                compats_0 &= 0x1
             elif prop_0 == "b":
                 # .'|'.*.b
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if res:
-                    compats_0 &= 0x1
-                else:
-                    compats_0 = 0x0
-                    res = True
+                # only true if res
+                compats_0 &= 0x1
             else:
                 # unexpected prop
                 compats_0 &= 0x1

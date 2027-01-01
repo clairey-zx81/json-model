@@ -47,6 +47,14 @@ public class dst_01 extends ModelChecker
                     must_1_0 += 1;
                     must_2_0 += 1;
                 }
+                else if (prop_0.compareTo("c") == 0)
+                {
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
+                    compats_0 &= 0x38;
+                    must_3_0 += 1;
+                    must_4_0 += 1;
+                    must_5_0 += 1;
+                }
                 else if (prop_0.compareTo("d") == 0)
                 {
                     res = json.isString(pval_0);
@@ -66,14 +74,6 @@ public class dst_01 extends ModelChecker
                     res = json.isString(pval_0);
                     compats_0 &= 0x24;
                     must_2_0 += 1;
-                    must_5_0 += 1;
-                }
-                else if (prop_0.compareTo("c") == 0)
-                {
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
-                    compats_0 &= 0x38;
-                    must_3_0 += 1;
-                    must_4_0 += 1;
                     must_5_0 += 1;
                 }
                 else

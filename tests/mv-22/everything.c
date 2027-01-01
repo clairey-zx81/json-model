@@ -3247,6 +3247,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
             // .merge.m1
             if (likely(json_is_object(pval)))
             {
+                // property pressure: 0.667
                 // .merge.m1.'|'
                 res = true;
                 int64_t compats_0 = 3;
@@ -3335,6 +3336,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
             // .merge.m2
             if (likely(json_is_object(pval)))
             {
+                // property pressure: 0.667
                 // .merge.m2.'|'
                 res = true;
                 int64_t compats_1 = 3;
@@ -3423,6 +3425,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
             // .merge.m3
             if (likely(json_is_object(pval)))
             {
+                // property pressure: 0.500
                 // .merge.m3.'|'
                 res = true;
                 int64_t compats_2 = 15;
@@ -3446,6 +3449,18 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                         must_0_2 += 1;
                         must_1_2 += 1;
                     }
+                    else if (jm_str_eq_2(prop_2, 0x00000062))
+                    {
+                        // .merge.m3.'|'.*.b
+                        res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.*.b]", (path ? &lpath_25 : NULL));
+                        }
+                        compats_2 &= 0xc;
+                        must_2_0 += 1;
+                        must_3_0 += 1;
+                    }
                     else if (jm_str_eq_2(prop_2, 0x00000063))
                     {
                         // .merge.m3.'|'.*.c
@@ -3468,18 +3483,6 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                         }
                         compats_2 &= 0xa;
                         must_1_2 += 1;
-                        must_3_0 += 1;
-                    }
-                    else if (jm_str_eq_2(prop_2, 0x00000062))
-                    {
-                        // .merge.m3.'|'.*.b
-                        res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "not a 0 strict int [.merge.m3.'|'.*.b]", (path ? &lpath_25 : NULL));
-                        }
-                        compats_2 &= 0xc;
-                        must_2_0 += 1;
                         must_3_0 += 1;
                     }
                     else

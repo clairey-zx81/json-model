@@ -127,6 +127,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.500
         // .'|'
         res = true;
         int64_t compats_0 = 3;
@@ -151,25 +152,15 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
             {
                 // .'|'.*.a
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                if (res)
-                    compats_0 &= 0x1;
-                else
-                {
-                    compats_0 = 0x0;
-                    res = true;
-                }
+                // only true if res
+                compats_0 &= 0x1;
             }
             else if (jm_str_eq_2(prop_0, 0x00000062))
             {
                 // .'|'.*.b
                 res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 0;
-                if (res)
-                    compats_0 &= 0x1;
-                else
-                {
-                    compats_0 = 0x0;
-                    res = true;
-                }
+                // only true if res
+                compats_0 &= 0x1;
             }
             else
                 // unexpected prop

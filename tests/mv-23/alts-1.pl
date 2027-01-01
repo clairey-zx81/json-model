@@ -15,12 +15,11 @@ use constant JMC_VERSION => "2";
 sub json_model_2($$$);
 my %_jm_cst_0;
 sub json_model_3($$$);
-my %_jm_map_0;
 sub json_model_4($$$);
 sub json_model_5($$$);
 my %_jm_cst_1;
 sub json_model_6($$$);
-my %_jm_map_1;
+my %_jm_map_0;
 sub json_model_1($$$);
 my %check_model_map;
 
@@ -117,7 +116,6 @@ sub json_model_3($$$)
     return 1;
 }
 
-
 # check $oC (.'$oC')
 sub json_model_4($$$)
 {
@@ -126,32 +124,16 @@ sub json_model_4($$$)
     # .'$oC'
     if (jm_is_object($val))
     {
+        # property pressure: 1.000
         # .'$oC'.'|'
         $res = 1;
         my $compats_0 = 3;
         my $shared_must_0 = 0;
-        my $must_0_0 = 0;
-        my $must_1_0 = 0;
         scalar keys %$val;
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "v")
-            {
-                # .'$oC'.'|'.*.v
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                if ($res)
-                {
-                    $shared_must_0++;
-                }
-                else
-                {
-                    push @$rep, ["not a 1 strict int [.'\$oC'.'|'.*.v]", $path] if defined $rep;
-                    $compats_0 = 0x0;
-                    $res = 1;
-                }
-            }
-            elsif ($prop_0 eq "t")
+            if ($prop_0 eq "t")
             {
                 # .'$oC'.'|'.*.t
                 if (jm_is_string($pval_0))
@@ -160,17 +142,17 @@ sub json_model_4($$$)
                     if ($tpval_0 eq "e")
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "f")
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "d")
                     {
                         $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -183,6 +165,14 @@ sub json_model_4($$$)
                     # unexpected value type
                     $compats_0 = 0x0;
                 }
+            }
+            elsif ($prop_0 eq "v")
+            {
+                # .'$oC'.'|'.*.v
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                push @$rep, ["not a 1 strict int [.'\$oC'.'|'.*.v]", $path] if defined $rep and not $res;
+                # only true if res
+                $shared_must_0++;
             }
             else
             {
@@ -199,7 +189,7 @@ sub json_model_4($$$)
         if ($res)
         {
             # must checks
-            $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1);
+            $res = $shared_must_0 == 2;
             push @$rep, ["failed mandatory prop check [.'\$oC'.'|']", $path] if defined $rep and not $res;
         }
         else
@@ -317,13 +307,13 @@ sub json_model_1($$$)
     my $res = jm_is_object($val);
     if ($res)
     {
-        my $tag_1;
-        if (defined($tag_1 = $$val{"t"}))
+        my $tag_0;
+        if (defined($tag_0 = $$val{"t"}))
         {
-            my $fun_1 = $_jm_map_1{$tag_1};
-            if (defined($fun_1))
+            my $fun_0 = $_jm_map_0{$tag_0};
+            if (defined($fun_0))
             {
-                $res = &$fun_1($val, $path, $rep);
+                $res = &$fun_0($val, $path, $rep);
             }
             else
             {
@@ -358,16 +348,11 @@ sub check_model_init()
             "b" => 1,
             "c" => 1,
         );
-        %_jm_map_0 = (
-            "e" => \&json_model_6,
-            "f" => \&json_model_6,
-            "d" => \&json_model_5,
-        );
         %_jm_cst_1 = (
             "e" => 1,
             "f" => 1,
         );
-        %_jm_map_1 = (
+        %_jm_map_0 = (
             "a" => \&json_model_2,
             "b" => \&json_model_3,
             "c" => \&json_model_3,
@@ -389,9 +374,8 @@ sub check_model_free()
     {
         $initialized = 0;
         %_jm_cst_0 = ();
-        %_jm_map_0 = ();
         %_jm_cst_1 = ();
-        %_jm_map_1 = ();
+        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

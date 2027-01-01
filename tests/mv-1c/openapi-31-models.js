@@ -13,20 +13,15 @@ const _jm_re_0_re = new runtime.RX("^3\\.1\\.\\d+(-.+)?$", "")
 const _jm_re_1_re = new runtime.RX("^x\\-.*$", "")
 const _jm_re_2_re = new runtime.RX("^[^ ]+$", "")
 let _jm_cst_0 = new Set()
-let _jm_cst_1 = new Set()
-let _jm_cst_2 = new Set()
-let _jm_cst_3 = new Set()
-let _jm_map_0 = new Map()
-let _jm_cst_4 = new Set()
 const _jm_re_3_re = new runtime.RX("^[1-5](\\d\\d|XX)$", "")
-let _jm_cst_5 = new Set()
+let _jm_cst_1 = new Set()
 const _jm_re_4_re = new runtime.RX("bearer", "i")
-let _jm_map_1 = new Map()
+let _jm_map_0 = new Map()
 const _jm_re_5_re = new runtime.RX("^#.", "s")
 const _jm_re_6_re = new runtime.RX("^(<=|>=|<|>)$", "")
 const _jm_re_7_re = new runtime.RX("^(=|!=)$", "")
 const _jm_re_8_re = new runtime.RX("^[?!]", "")
-let _jm_cst_6 = new Set()
+let _jm_cst_2 = new Set()
 const _jm_xre_0_re_re = new runtime.RX("^\\$(?<s1>.*)$", "")
 const _jm_xre_1_re_re = new runtime.RX("^\\$(?<s1>.*)$", "")
 const _jm_re_9_re = new runtime.RX("^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$", "")
@@ -36,8 +31,8 @@ const _jm_re_12_re = new runtime.RX("^[A-Za-z0-9_]", "")
 const _jm_xre_2_re_re = new runtime.RX("^/(?<s1>.*)/[a-z]*$", "")
 const _jm_xre_3_re_re = new runtime.RX("^/(?<s1>.*)/[a-z]*X[a-z]*$", "")
 const _jm_re_13_re = new runtime.RX("^\\..+$", "")
-let _jm_cst_7 = new Set()
-let _jm_cst_8 = new Set()
+let _jm_cst_3 = new Set()
+let _jm_cst_4 = new Set()
 const _jm_re_14_re = new runtime.RX("^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$", "")
 export var check_model_map = new Map()
 const jm_is_email_re = new runtime.RX("^([-+!#$%&'`*/=?^{}|~_a-z0-9]+)(\\.([-+!#$%&'`*/=?^{}|~_a-z0-9]+))*@([a-z0-9][-a-z0-9]{0,62})(\\.([a-z0-9][-a-z0-9]{0,62}))*$", "i")
@@ -96,6 +91,7 @@ function json_model_6(val, path, rep)
     // .'$openapi#OpenAPI'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 1.000
         // .'$openapi#OpenAPI'.'|'
         res = true
         let shared_must_0 = 0
@@ -104,21 +100,21 @@ function json_model_6(val, path, rep)
         let must_2_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "openapi")
+            if (prop_0 == "info")
+            {
+                // .'$openapi#OpenAPI'.'|'.*.info
+                res = json_model_7(pval_0, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Info\" [.'$openapi#OpenAPI'.'|'.*.info]", path])
+                shared_must_0 += 1
+            }
+            else if (prop_0 == "openapi")
             {
                 // .'$openapi#OpenAPI'.'|'.*.openapi
                 // "/^3\\.1\\.\\d+(-.+)?$/"
                 res = typeof pval_0 == 'string' && _jm_re_0(pval_0, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected value for model \"/^3\\\\.1\\\\.\\\\d+(-.+)?$/\" [.'$openapi#OpenAPI'.'|'.*.openapi]", path])
-                shared_must_0 += 1
-            }
-            else if (prop_0 == "info")
-            {
-                // .'$openapi#OpenAPI'.'|'.*.info
-                res = json_model_7(pval_0, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Info\" [.'$openapi#OpenAPI'.'|'.*.info]", path])
                 shared_must_0 += 1
             }
             else if (prop_0 == "paths")
@@ -144,6 +140,28 @@ function json_model_6(val, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected value for model \"$Components\" [.'$openapi#OpenAPI'.'|'.*.components]", path])
                 must_2_0 += 1
+            }
+            else if (prop_0 == "tags")
+            {
+                // .'$openapi#OpenAPI'.'|'.*.tags
+                res = Array.isArray(pval_0)
+                if (res)
+                {
+                    for (let arr_2_idx = 0; arr_2_idx < pval_0.length; arr_2_idx++)
+                    {
+                        let arr_2_item = pval_0[arr_2_idx]
+                        let arr_2_lpath = path ? path.concat([arr_2_idx]) : null
+                        // .'$openapi#OpenAPI'.'|'.*.tags.0
+                        res = json_model_32(arr_2_item, (path ? arr_2_lpath : null), rep)
+                        if (! res)
+                        {
+                            rep !== null && rep.push(["unexpected value for model \"$Tag\" [.'$openapi#OpenAPI'.'|'.*.tags.0]", (path ? arr_2_lpath : null)])
+                            break
+                        }
+                    }
+                }
+                if (! res)
+                    rep !== null && rep.push(["not array or unexpected array [.'$openapi#OpenAPI'.'|'.*.tags]", path])
             }
             else if (prop_0 == "servers")
             {
@@ -188,28 +206,6 @@ function json_model_6(val, path, rep)
                 }
                 if (! res)
                     rep !== null && rep.push(["not array or unexpected array [.'$openapi#OpenAPI'.'|'.*.security]", path])
-            }
-            else if (prop_0 == "tags")
-            {
-                // .'$openapi#OpenAPI'.'|'.*.tags
-                res = Array.isArray(pval_0)
-                if (res)
-                {
-                    for (let arr_2_idx = 0; arr_2_idx < pval_0.length; arr_2_idx++)
-                    {
-                        let arr_2_item = pval_0[arr_2_idx]
-                        let arr_2_lpath = path ? path.concat([arr_2_idx]) : null
-                        // .'$openapi#OpenAPI'.'|'.*.tags.0
-                        res = json_model_32(arr_2_item, (path ? arr_2_lpath : null), rep)
-                        if (! res)
-                        {
-                            rep !== null && rep.push(["unexpected value for model \"$Tag\" [.'$openapi#OpenAPI'.'|'.*.tags.0]", (path ? arr_2_lpath : null)])
-                            break
-                        }
-                    }
-                }
-                if (! res)
-                    rep !== null && rep.push(["not array or unexpected array [.'$openapi#OpenAPI'.'|'.*.tags]", path])
             }
             else if (prop_0 == "externalDocs")
             {
@@ -460,6 +456,7 @@ function json_model_9(val, path, rep)
     // .'$openapi#License'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.667
         // .'$openapi#License'.'|'
         res = true
         let compats_1 = 7
@@ -476,15 +473,6 @@ function json_model_9(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#License'.'|'.*.name]", path])
                 shared_must_1 += 1
             }
-            else if (prop_1 == "identifier")
-            {
-                // .'$openapi#License'.'|'.*.identifier
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#License'.'|'.*.identifier]", path])
-                compats_1 &= 0x1
-                must_0_1 += 1
-            }
             else if (prop_1 == "url")
             {
                 // .'$openapi#License'.'|'.*.url
@@ -493,6 +481,15 @@ function json_model_9(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#License'.'|'.*.url]", path])
                 compats_1 &= 0x2
                 must_1_1 += 1
+            }
+            else if (prop_1 == "identifier")
+            {
+                // .'$openapi#License'.'|'.*.identifier
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#License'.'|'.*.identifier]", path])
+                compats_1 &= 0x1
+                must_0_1 += 1
             }
             else if (_jm_re_1(prop_1, path, rep))
                 // .'$openapi#License'.'|'.*.'/^x\\-.*$/'
@@ -861,6 +858,7 @@ function _jm_obj_3(val, path, rep)
         // .'$openapi#Components'.responses.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
         {
+            // property pressure: 0.643
             // .'$openapi#Components'.responses.''.'|'
             res = true
             let compats_2 = 3
@@ -883,12 +881,12 @@ function _jm_obj_3(val, path, rep)
                     if (! res)
                         rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Components'.responses.''.'|'.*.description]", (path ? lpath_8 : null)])
                 }
-                else if (prop_2 == "headers")
+                else if (prop_2 == "links")
                 {
-                    // .'$openapi#Components'.responses.''.'|'.*.headers
-                    res = _jm_obj_4(pval_2, (path ? lpath_8 : null), rep)
+                    // .'$openapi#Components'.responses.''.'|'.*.links
+                    res = _jm_obj_6(pval_2, (path ? lpath_8 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected element [.'$openapi#Components'.responses.''.'|'.*.headers]", (path ? lpath_8 : null)])
+                        rep !== null && rep.push(["unexpected element [.'$openapi#Components'.responses.''.'|'.*.links]", (path ? lpath_8 : null)])
                     compats_2 &= 0x1
                 }
                 else if (prop_2 == "content")
@@ -899,12 +897,12 @@ function _jm_obj_3(val, path, rep)
                         rep !== null && rep.push(["unexpected element [.'$openapi#Components'.responses.''.'|'.*.content]", (path ? lpath_8 : null)])
                     compats_2 &= 0x1
                 }
-                else if (prop_2 == "links")
+                else if (prop_2 == "headers")
                 {
-                    // .'$openapi#Components'.responses.''.'|'.*.links
-                    res = _jm_obj_6(pval_2, (path ? lpath_8 : null), rep)
+                    // .'$openapi#Components'.responses.''.'|'.*.headers
+                    res = _jm_obj_4(pval_2, (path ? lpath_8 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected element [.'$openapi#Components'.responses.''.'|'.*.links]", (path ? lpath_8 : null)])
+                        rep !== null && rep.push(["unexpected element [.'$openapi#Components'.responses.''.'|'.*.headers]", (path ? lpath_8 : null)])
                     compats_2 &= 0x1
                 }
                 else if (prop_2 == "summary")
@@ -1006,6 +1004,7 @@ function _jm_obj_8(val, path, rep)
         // .'$openapi#Components'.examples.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
         {
+            // property pressure: 0.750
             // .'$openapi#Components'.examples.''.'|'
             res = true
             let compats_3 = 3
@@ -1127,6 +1126,7 @@ function _jm_obj_9(val, path, rep)
         // .'$openapi#Components'.requestBodies.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
         {
+            // property pressure: 0.667
             // .'$openapi#Components'.requestBodies.''.'|'
             res = true
             let compats_4 = 3
@@ -1157,14 +1157,6 @@ function _jm_obj_9(val, path, rep)
                         rep !== null && rep.push(["unexpected element [.'$openapi#Components'.requestBodies.''.'|'.*.content]", (path ? lpath_14 : null)])
                     compats_4 &= 0x1
                 }
-                else if (prop_4 == "required")
-                {
-                    // .'$openapi#Components'.requestBodies.''.'|'.*.required
-                    res = typeof pval_4 == 'boolean'
-                    if (! res)
-                        rep !== null && rep.push(["not a bool [.'$openapi#Components'.requestBodies.''.'|'.*.required]", (path ? lpath_14 : null)])
-                    compats_4 &= 0x1
-                }
                 else if (prop_4 == "summary")
                 {
                     // .'$openapi#Components'.requestBodies.''.'|'.*.summary
@@ -1172,6 +1164,14 @@ function _jm_obj_9(val, path, rep)
                     if (! res)
                         rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Components'.requestBodies.''.'|'.*.summary]", (path ? lpath_14 : null)])
                     compats_4 &= 0x2
+                }
+                else if (prop_4 == "required")
+                {
+                    // .'$openapi#Components'.requestBodies.''.'|'.*.required
+                    res = typeof pval_4 == 'boolean'
+                    if (! res)
+                        rep !== null && rep.push(["not a bool [.'$openapi#Components'.requestBodies.''.'|'.*.required]", (path ? lpath_14 : null)])
+                    compats_4 &= 0x1
                 }
                 else if (prop_4.startsWith("x-"))
                     // .'$openapi#Components'.requestBodies.''.'|'.*.'/^x-/'
@@ -2039,6 +2039,7 @@ function json_model_15(val, path, rep)
             // .'$openapi#Operation'.requestBody
             if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
+                // property pressure: 0.667
                 // .'$openapi#Operation'.requestBody.'|'
                 res = true
                 let compats_5 = 3
@@ -2069,14 +2070,6 @@ function json_model_15(val, path, rep)
                             rep !== null && rep.push(["unexpected element [.'$openapi#Operation'.requestBody.'|'.*.content]", (path ? lpath_23 : null)])
                         compats_5 &= 0x1
                     }
-                    else if (prop_5 == "required")
-                    {
-                        // .'$openapi#Operation'.requestBody.'|'.*.required
-                        res = typeof pval_5 == 'boolean'
-                        if (! res)
-                            rep !== null && rep.push(["not a bool [.'$openapi#Operation'.requestBody.'|'.*.required]", (path ? lpath_23 : null)])
-                        compats_5 &= 0x1
-                    }
                     else if (prop_5 == "summary")
                     {
                         // .'$openapi#Operation'.requestBody.'|'.*.summary
@@ -2084,6 +2077,14 @@ function json_model_15(val, path, rep)
                         if (! res)
                             rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Operation'.requestBody.'|'.*.summary]", (path ? lpath_23 : null)])
                         compats_5 &= 0x2
+                    }
+                    else if (prop_5 == "required")
+                    {
+                        // .'$openapi#Operation'.requestBody.'|'.*.required
+                        res = typeof pval_5 == 'boolean'
+                        if (! res)
+                            rep !== null && rep.push(["not a bool [.'$openapi#Operation'.requestBody.'|'.*.required]", (path ? lpath_23 : null)])
+                        compats_5 &= 0x1
                     }
                     else if (prop_5.startsWith("x-"))
                         // .'$openapi#Operation'.requestBody.'|'.*.'/^x-/'
@@ -2295,1873 +2296,8 @@ function json_model_16(val, path, rep)
     return true
 }
 
-
-// object .'$openapi#Parameter'.'|'.0.examples
-function _jm_obj_19(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.0.examples]", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_28 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.0.examples.''
-        if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
-        {
-            // .'$openapi#Parameter'.'|'.0.examples.''.'|'
-            res = true
-            let compats_6 = 3
-            let must_1_6 = 0
-            for (const [prop_6, pval_6] of Object.entries(pval))
-            {
-                if (prop_6 == "$ref")
-                {
-                    // .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'$ref'
-                    res = typeof pval_6 == 'string' && jm_is_url_rel(pval_6, (path ? lpath_28 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'$ref']", (path ? lpath_28 : null)])
-                    compats_6 &= 0x2
-                    must_1_6 += 1
-                }
-                else if (prop_6 == "summary")
-                {
-                    // .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.summary
-                    res = typeof pval_6 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.*.summary]", (path ? lpath_28 : null)])
-                }
-                else if (prop_6 == "description")
-                {
-                    // .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.description
-                    res = typeof pval_6 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.*.description]", (path ? lpath_28 : null)])
-                }
-                else if (prop_6 == "value")
-                {
-                    // .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.value
-                    res = true
-                    compats_6 &= 0x1
-                }
-                else if (prop_6 == "externalValue")
-                {
-                    // .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.externalValue
-                    res = typeof pval_6 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.examples.''.'|'.*.externalValue]", (path ? lpath_28 : null)])
-                    compats_6 &= 0x1
-                }
-                else if (prop_6.startsWith("x-"))
-                    // .'$openapi#Parameter'.'|'.0.examples.''.'|'.*.'/^x-/'
-                    res = true
-                else
-                {
-                    // closed
-                    res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path ? lpath_28 : null)])
-                }
-                if (compats_6 == 0x0)
-                {
-                    res = false
-                    rep !== null && rep.push(["no compatible object left [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path ? lpath_28 : null)])
-                }
-                if (! res)
-                    break
-            }
-            if (res)
-            {
-                // must checks
-                res = (compats_6 & 0x1) != 0 || (compats_6 & 0x2) != 0 && must_1_6 == 1
-                if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path ? lpath_28 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected object [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path ? lpath_28 : null)])
-        }
-        else
-        {
-            res = false
-            rep !== null && rep.push(["unexpected type [.'$openapi#Parameter'.'|'.0.examples.''.'|']", (path ? lpath_28 : null)])
-        }
-        if (! res)
-            return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.0
-function _jm_obj_18(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.0]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_27 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.0.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.name]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.name]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.0.in
-            res = typeof pval == 'string' && pval == "path"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_path\" [.'$openapi#Parameter'.'|'.0.in]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.0.in]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.0.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowEmptyValue]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.0.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.0.description]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.description]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.0.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.0.required]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.required]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.0.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.0.deprecated]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.deprecated]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.0.style
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_0.has(pval)
-            if (! res)
-            {
-                rep !== null && rep.push(["value not in enum [.'$openapi#Parameter'.'|'.0.style.'|']", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.style]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "explode")
-        {
-            // handle may explode property
-            // .'$openapi#Parameter'.'|'.0.explode
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.0.explode]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.explode]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "allowReserved")
-        {
-            // handle may allowReserved property
-            // .'$openapi#Parameter'.'|'.0.allowReserved
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.0.allowReserved]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.allowReserved]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "example")
-        {
-            // handle may example property
-            // .'$openapi#Parameter'.'|'.0.example
-            res = true
-            continue
-        }
-        else if (prop == "examples")
-        {
-            // handle may examples property
-            // .'$openapi#Parameter'.'|'.0.examples
-            res = _jm_obj_19(pval, (path ? lpath_27 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.0.examples]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.examples]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "model")
-        {
-            // handle may model property
-            // .'$openapi#Parameter'.'|'.0.model
-            res = json_model_102(pval, (path ? lpath_27 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.0.model]", (path ? lpath_27 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.0.model]", (path ? lpath_27 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.0.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.0]", (path ? lpath_27 : null)])
-            return false
-        }
-    }
-    if (must_count != 2)
-    {
-        if (rep !== null)
-        {
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.0]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.0]", path])
-        }
-        return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.1.content.'@'
-function _jm_obj_21(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.1.content.'@']", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_30 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.1.content.'@'.''
-        res = json_model_23(pval, (path ? lpath_30 : null), rep)
-        if (! res)
-        {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.1.content.'@'.'']", (path ? lpath_30 : null)])
-            return false
-        }
-    }
-    return true
-}
-
-
-// object .'$openapi#Parameter'.'|'.1
-function _jm_obj_20(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.1]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_29 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.1.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.name]", (path ? lpath_29 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.name]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.1.in
-            res = typeof pval == 'string' && pval == "path"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_path\" [.'$openapi#Parameter'.'|'.1.in]", (path ? lpath_29 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.in]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "content")
-        {
-            // handle must content property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.1.content
-            // .'$openapi#Parameter'.'|'.1.content.'@'
-            res = _jm_obj_21(pval, (path ? lpath_29 : null), rep)
-            if (res)
-            {
-                let ival_0 = Object.keys(pval).length
-                res = ival_0 == 1
-                if (! res)
-                    rep !== null && rep.push(["constraints failed [.'$openapi#Parameter'.'|'.1.content]", (path ? lpath_29 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.1.content.'@']", (path ? lpath_29 : null)])
-            if (! res)
-            {
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.1.content]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.1.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path ? lpath_29 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.1.allowEmptyValue]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.1.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.1.description]", (path ? lpath_29 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.1.description]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.1.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.1.required]", (path ? lpath_29 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.1.required]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.1.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.1.deprecated]", (path ? lpath_29 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.1.deprecated]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.1.style
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_1.has(pval)
-            if (! res)
-            {
-                rep !== null && rep.push(["value not in enum [.'$openapi#Parameter'.'|'.1.style.'|']", (path ? lpath_29 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.1.style]", (path ? lpath_29 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.1.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.1]", (path ? lpath_29 : null)])
-            return false
-        }
-    }
-    if (must_count != 3)
-    {
-        if (rep !== null)
-        {
-            if (! (val.content !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <content> [.'$openapi#Parameter'.'|'.1]", path])
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.1]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.1]", path])
-        }
-        return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.2.examples
-function _jm_obj_23(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.2.examples]", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_32 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.2.examples.''
-        if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
-        {
-            // .'$openapi#Parameter'.'|'.2.examples.''.'|'
-            res = true
-            let compats_7 = 3
-            let must_1_7 = 0
-            for (const [prop_7, pval_7] of Object.entries(pval))
-            {
-                if (prop_7 == "$ref")
-                {
-                    // .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'$ref'
-                    res = typeof pval_7 == 'string' && jm_is_url_rel(pval_7, (path ? lpath_32 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'$ref']", (path ? lpath_32 : null)])
-                    compats_7 &= 0x2
-                    must_1_7 += 1
-                }
-                else if (prop_7 == "summary")
-                {
-                    // .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.summary
-                    res = typeof pval_7 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.2.examples.''.'|'.*.summary]", (path ? lpath_32 : null)])
-                }
-                else if (prop_7 == "description")
-                {
-                    // .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.description
-                    res = typeof pval_7 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.2.examples.''.'|'.*.description]", (path ? lpath_32 : null)])
-                }
-                else if (prop_7 == "value")
-                {
-                    // .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.value
-                    res = true
-                    compats_7 &= 0x1
-                }
-                else if (prop_7 == "externalValue")
-                {
-                    // .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.externalValue
-                    res = typeof pval_7 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.2.examples.''.'|'.*.externalValue]", (path ? lpath_32 : null)])
-                    compats_7 &= 0x1
-                }
-                else if (prop_7.startsWith("x-"))
-                    // .'$openapi#Parameter'.'|'.2.examples.''.'|'.*.'/^x-/'
-                    res = true
-                else
-                {
-                    // closed
-                    res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Parameter'.'|'.2.examples.''.'|']", (path ? lpath_32 : null)])
-                }
-                if (compats_7 == 0x0)
-                {
-                    res = false
-                    rep !== null && rep.push(["no compatible object left [.'$openapi#Parameter'.'|'.2.examples.''.'|']", (path ? lpath_32 : null)])
-                }
-                if (! res)
-                    break
-            }
-            if (res)
-            {
-                // must checks
-                res = (compats_7 & 0x1) != 0 || (compats_7 & 0x2) != 0 && must_1_7 == 1
-                if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Parameter'.'|'.2.examples.''.'|']", (path ? lpath_32 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected object [.'$openapi#Parameter'.'|'.2.examples.''.'|']", (path ? lpath_32 : null)])
-        }
-        else
-        {
-            res = false
-            rep !== null && rep.push(["unexpected type [.'$openapi#Parameter'.'|'.2.examples.''.'|']", (path ? lpath_32 : null)])
-        }
-        if (! res)
-            return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.2
-function _jm_obj_22(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.2]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_31 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.2.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.2.name]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.2.name]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.2.in
-            res = typeof pval == 'string' && pval == "header"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_header\" [.'$openapi#Parameter'.'|'.2.in]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.2.in]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.2.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.2.allowEmptyValue]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.allowEmptyValue]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.2.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.2.description]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.description]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.2.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.2.required]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.required]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.2.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.2.deprecated]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.deprecated]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.2.style
-            res = typeof pval == 'string' && pval == "simple"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_simple\" [.'$openapi#Parameter'.'|'.2.style]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.style]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "explode")
-        {
-            // handle may explode property
-            // .'$openapi#Parameter'.'|'.2.explode
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.2.explode]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.explode]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "allowReserved")
-        {
-            // handle may allowReserved property
-            // .'$openapi#Parameter'.'|'.2.allowReserved
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.2.allowReserved]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.allowReserved]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "example")
-        {
-            // handle may example property
-            // .'$openapi#Parameter'.'|'.2.example
-            res = true
-            continue
-        }
-        else if (prop == "examples")
-        {
-            // handle may examples property
-            // .'$openapi#Parameter'.'|'.2.examples
-            res = _jm_obj_23(pval, (path ? lpath_31 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.2.examples]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.examples]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "model")
-        {
-            // handle may model property
-            // .'$openapi#Parameter'.'|'.2.model
-            res = json_model_102(pval, (path ? lpath_31 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.2.model]", (path ? lpath_31 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.2.model]", (path ? lpath_31 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.2.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.2]", (path ? lpath_31 : null)])
-            return false
-        }
-    }
-    if (must_count != 2)
-    {
-        if (rep !== null)
-        {
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.2]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.2]", path])
-        }
-        return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.3.content.'@'
-function _jm_obj_25(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.3.content.'@']", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_34 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.3.content.'@'.''
-        res = json_model_23(pval, (path ? lpath_34 : null), rep)
-        if (! res)
-        {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.3.content.'@'.'']", (path ? lpath_34 : null)])
-            return false
-        }
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.3
-function _jm_obj_24(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.3]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_33 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.3.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.3.name]", (path ? lpath_33 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.3.name]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.3.in
-            res = typeof pval == 'string' && pval == "header"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_header\" [.'$openapi#Parameter'.'|'.3.in]", (path ? lpath_33 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.3.in]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "content")
-        {
-            // handle must content property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.3.content
-            // .'$openapi#Parameter'.'|'.3.content.'@'
-            res = _jm_obj_25(pval, (path ? lpath_33 : null), rep)
-            if (res)
-            {
-                let ival_1 = Object.keys(pval).length
-                res = ival_1 == 1
-                if (! res)
-                    rep !== null && rep.push(["constraints failed [.'$openapi#Parameter'.'|'.3.content]", (path ? lpath_33 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.3.content.'@']", (path ? lpath_33 : null)])
-            if (! res)
-            {
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.3.content]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.3.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.3.allowEmptyValue]", (path ? lpath_33 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.3.allowEmptyValue]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.3.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.3.description]", (path ? lpath_33 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.3.description]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.3.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.3.required]", (path ? lpath_33 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.3.required]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.3.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.3.deprecated]", (path ? lpath_33 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.3.deprecated]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.3.style
-            res = typeof pval == 'string' && pval == "simple"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_simple\" [.'$openapi#Parameter'.'|'.3.style]", (path ? lpath_33 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.3.style]", (path ? lpath_33 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.3.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.3]", (path ? lpath_33 : null)])
-            return false
-        }
-    }
-    if (must_count != 3)
-    {
-        if (rep !== null)
-        {
-            if (! (val.content !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <content> [.'$openapi#Parameter'.'|'.3]", path])
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.3]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.3]", path])
-        }
-        return false
-    }
-    return true
-}
-
-
-// object .'$openapi#Parameter'.'|'.4.examples
-function _jm_obj_27(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.4.examples]", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_36 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.4.examples.''
-        if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
-        {
-            // .'$openapi#Parameter'.'|'.4.examples.''.'|'
-            res = true
-            let compats_8 = 3
-            let must_1_8 = 0
-            for (const [prop_8, pval_8] of Object.entries(pval))
-            {
-                if (prop_8 == "$ref")
-                {
-                    // .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'$ref'
-                    res = typeof pval_8 == 'string' && jm_is_url_rel(pval_8, (path ? lpath_36 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'$ref']", (path ? lpath_36 : null)])
-                    compats_8 &= 0x2
-                    must_1_8 += 1
-                }
-                else if (prop_8 == "summary")
-                {
-                    // .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.summary
-                    res = typeof pval_8 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.4.examples.''.'|'.*.summary]", (path ? lpath_36 : null)])
-                }
-                else if (prop_8 == "description")
-                {
-                    // .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.description
-                    res = typeof pval_8 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.4.examples.''.'|'.*.description]", (path ? lpath_36 : null)])
-                }
-                else if (prop_8 == "value")
-                {
-                    // .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.value
-                    res = true
-                    compats_8 &= 0x1
-                }
-                else if (prop_8 == "externalValue")
-                {
-                    // .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.externalValue
-                    res = typeof pval_8 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.4.examples.''.'|'.*.externalValue]", (path ? lpath_36 : null)])
-                    compats_8 &= 0x1
-                }
-                else if (prop_8.startsWith("x-"))
-                    // .'$openapi#Parameter'.'|'.4.examples.''.'|'.*.'/^x-/'
-                    res = true
-                else
-                {
-                    // closed
-                    res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Parameter'.'|'.4.examples.''.'|']", (path ? lpath_36 : null)])
-                }
-                if (compats_8 == 0x0)
-                {
-                    res = false
-                    rep !== null && rep.push(["no compatible object left [.'$openapi#Parameter'.'|'.4.examples.''.'|']", (path ? lpath_36 : null)])
-                }
-                if (! res)
-                    break
-            }
-            if (res)
-            {
-                // must checks
-                res = (compats_8 & 0x1) != 0 || (compats_8 & 0x2) != 0 && must_1_8 == 1
-                if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Parameter'.'|'.4.examples.''.'|']", (path ? lpath_36 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected object [.'$openapi#Parameter'.'|'.4.examples.''.'|']", (path ? lpath_36 : null)])
-        }
-        else
-        {
-            res = false
-            rep !== null && rep.push(["unexpected type [.'$openapi#Parameter'.'|'.4.examples.''.'|']", (path ? lpath_36 : null)])
-        }
-        if (! res)
-            return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.4
-function _jm_obj_26(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.4]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_35 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.4.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.4.name]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.4.name]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.4.in
-            res = typeof pval == 'string' && pval == "query"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_query\" [.'$openapi#Parameter'.'|'.4.in]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.4.in]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.4.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.4.allowEmptyValue]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.allowEmptyValue]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.4.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.4.description]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.description]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.4.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.4.required]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.required]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.4.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.4.deprecated]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.deprecated]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.4.style
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_2.has(pval)
-            if (! res)
-            {
-                rep !== null && rep.push(["value not in enum [.'$openapi#Parameter'.'|'.4.style.'|']", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.style]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "explode")
-        {
-            // handle may explode property
-            // .'$openapi#Parameter'.'|'.4.explode
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.4.explode]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.explode]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "allowReserved")
-        {
-            // handle may allowReserved property
-            // .'$openapi#Parameter'.'|'.4.allowReserved
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.4.allowReserved]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.allowReserved]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "example")
-        {
-            // handle may example property
-            // .'$openapi#Parameter'.'|'.4.example
-            res = true
-            continue
-        }
-        else if (prop == "examples")
-        {
-            // handle may examples property
-            // .'$openapi#Parameter'.'|'.4.examples
-            res = _jm_obj_27(pval, (path ? lpath_35 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.4.examples]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.examples]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "model")
-        {
-            // handle may model property
-            // .'$openapi#Parameter'.'|'.4.model
-            res = json_model_102(pval, (path ? lpath_35 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.4.model]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.4.model]", (path ? lpath_35 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.4.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.4]", (path ? lpath_35 : null)])
-            return false
-        }
-    }
-    if (must_count != 2)
-    {
-        if (rep !== null)
-        {
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.4]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.4]", path])
-        }
-        return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.5.content.'@'
-function _jm_obj_29(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.5.content.'@']", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_38 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.5.content.'@'.''
-        res = json_model_23(pval, (path ? lpath_38 : null), rep)
-        if (! res)
-        {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.5.content.'@'.'']", (path ? lpath_38 : null)])
-            return false
-        }
-    }
-    return true
-}
-
-
-// object .'$openapi#Parameter'.'|'.5
-function _jm_obj_28(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.5]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_37 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.5.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.5.name]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.5.name]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.5.in
-            res = typeof pval == 'string' && pval == "query"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_query\" [.'$openapi#Parameter'.'|'.5.in]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.5.in]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "content")
-        {
-            // handle must content property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.5.content
-            // .'$openapi#Parameter'.'|'.5.content.'@'
-            res = _jm_obj_29(pval, (path ? lpath_37 : null), rep)
-            if (res)
-            {
-                let ival_2 = Object.keys(pval).length
-                res = ival_2 == 1
-                if (! res)
-                    rep !== null && rep.push(["constraints failed [.'$openapi#Parameter'.'|'.5.content]", (path ? lpath_37 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.5.content.'@']", (path ? lpath_37 : null)])
-            if (! res)
-            {
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.5.content]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.5.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.5.allowEmptyValue]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.5.allowEmptyValue]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.5.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.5.description]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.5.description]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.5.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.5.required]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.5.required]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.5.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.5.deprecated]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.5.deprecated]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.5.style
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_3.has(pval)
-            if (! res)
-            {
-                rep !== null && rep.push(["value not in enum [.'$openapi#Parameter'.'|'.5.style.'|']", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.5.style]", (path ? lpath_37 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.5.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.5]", (path ? lpath_37 : null)])
-            return false
-        }
-    }
-    if (must_count != 3)
-    {
-        if (rep !== null)
-        {
-            if (! (val.content !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <content> [.'$openapi#Parameter'.'|'.5]", path])
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.5]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.5]", path])
-        }
-        return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.6.examples
-function _jm_obj_31(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.6.examples]", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_40 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.6.examples.''
-        if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
-        {
-            // .'$openapi#Parameter'.'|'.6.examples.''.'|'
-            res = true
-            let compats_9 = 3
-            let must_1_9 = 0
-            for (const [prop_9, pval_9] of Object.entries(pval))
-            {
-                if (prop_9 == "$ref")
-                {
-                    // .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'$ref'
-                    res = typeof pval_9 == 'string' && jm_is_url_rel(pval_9, (path ? lpath_40 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'$ref']", (path ? lpath_40 : null)])
-                    compats_9 &= 0x2
-                    must_1_9 += 1
-                }
-                else if (prop_9 == "summary")
-                {
-                    // .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.summary
-                    res = typeof pval_9 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.6.examples.''.'|'.*.summary]", (path ? lpath_40 : null)])
-                }
-                else if (prop_9 == "description")
-                {
-                    // .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.description
-                    res = typeof pval_9 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.6.examples.''.'|'.*.description]", (path ? lpath_40 : null)])
-                }
-                else if (prop_9 == "value")
-                {
-                    // .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.value
-                    res = true
-                    compats_9 &= 0x1
-                }
-                else if (prop_9 == "externalValue")
-                {
-                    // .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.externalValue
-                    res = typeof pval_9 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.6.examples.''.'|'.*.externalValue]", (path ? lpath_40 : null)])
-                    compats_9 &= 0x1
-                }
-                else if (prop_9.startsWith("x-"))
-                    // .'$openapi#Parameter'.'|'.6.examples.''.'|'.*.'/^x-/'
-                    res = true
-                else
-                {
-                    // closed
-                    res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Parameter'.'|'.6.examples.''.'|']", (path ? lpath_40 : null)])
-                }
-                if (compats_9 == 0x0)
-                {
-                    res = false
-                    rep !== null && rep.push(["no compatible object left [.'$openapi#Parameter'.'|'.6.examples.''.'|']", (path ? lpath_40 : null)])
-                }
-                if (! res)
-                    break
-            }
-            if (res)
-            {
-                // must checks
-                res = (compats_9 & 0x1) != 0 || (compats_9 & 0x2) != 0 && must_1_9 == 1
-                if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Parameter'.'|'.6.examples.''.'|']", (path ? lpath_40 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected object [.'$openapi#Parameter'.'|'.6.examples.''.'|']", (path ? lpath_40 : null)])
-        }
-        else
-        {
-            res = false
-            rep !== null && rep.push(["unexpected type [.'$openapi#Parameter'.'|'.6.examples.''.'|']", (path ? lpath_40 : null)])
-        }
-        if (! res)
-            return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.6
-function _jm_obj_30(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.6]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_39 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.6.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.6.name]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.6.name]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.6.in
-            res = typeof pval == 'string' && pval == "cookie"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_cookie\" [.'$openapi#Parameter'.'|'.6.in]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.6.in]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.6.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.6.allowEmptyValue]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.allowEmptyValue]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.6.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.6.description]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.description]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.6.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.6.required]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.required]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.6.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.6.deprecated]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.deprecated]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.6.style
-            res = typeof pval == 'string' && pval == "form"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_form\" [.'$openapi#Parameter'.'|'.6.style]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.style]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "explode")
-        {
-            // handle may explode property
-            // .'$openapi#Parameter'.'|'.6.explode
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.6.explode]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.explode]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "allowReserved")
-        {
-            // handle may allowReserved property
-            // .'$openapi#Parameter'.'|'.6.allowReserved
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.6.allowReserved]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.allowReserved]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "example")
-        {
-            // handle may example property
-            // .'$openapi#Parameter'.'|'.6.example
-            res = true
-            continue
-        }
-        else if (prop == "examples")
-        {
-            // handle may examples property
-            // .'$openapi#Parameter'.'|'.6.examples
-            res = _jm_obj_31(pval, (path ? lpath_39 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.6.examples]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.examples]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "model")
-        {
-            // handle may model property
-            // .'$openapi#Parameter'.'|'.6.model
-            res = json_model_102(pval, (path ? lpath_39 : null), rep)
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.6.model]", (path ? lpath_39 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.6.model]", (path ? lpath_39 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.6.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.6]", (path ? lpath_39 : null)])
-            return false
-        }
-    }
-    if (must_count != 2)
-    {
-        if (rep !== null)
-        {
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.6]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.6]", path])
-        }
-        return false
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.7.content.'@'
-function _jm_obj_33(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.7.content.'@']", path])
-        return false
-    }
-    let res
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_42 = path ? path.concat([prop]) : null
-        // handle other props
-        // .'$openapi#Parameter'.'|'.7.content.'@'.''
-        res = json_model_23(pval, (path ? lpath_42 : null), rep)
-        if (! res)
-        {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.7.content.'@'.'']", (path ? lpath_42 : null)])
-            return false
-        }
-    }
-    return true
-}
-
-// object .'$openapi#Parameter'.'|'.7
-function _jm_obj_32(val, path, rep)
-{
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'$openapi#Parameter'.'|'.7]", path])
-        return false
-    }
-    let res
-    let must_count = 0
-    for (const [prop, pval] of Object.entries(val))
-    {
-        let lpath_41 = path ? path.concat([prop]) : null
-        if (prop == "name")
-        {
-            // handle must name property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.7.name
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.7.name]", (path ? lpath_41 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.7.name]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "in")
-        {
-            // handle must in property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.7.in
-            res = typeof pval == 'string' && pval == "cookie"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_cookie\" [.'$openapi#Parameter'.'|'.7.in]", (path ? lpath_41 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.7.in]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "content")
-        {
-            // handle must content property
-            must_count += 1
-            // .'$openapi#Parameter'.'|'.7.content
-            // .'$openapi#Parameter'.'|'.7.content.'@'
-            res = _jm_obj_33(pval, (path ? lpath_41 : null), rep)
-            if (res)
-            {
-                let ival_3 = Object.keys(pval).length
-                res = ival_3 == 1
-                if (! res)
-                    rep !== null && rep.push(["constraints failed [.'$openapi#Parameter'.'|'.7.content]", (path ? lpath_41 : null)])
-            }
-            else
-                rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.7.content.'@']", (path ? lpath_41 : null)])
-            if (! res)
-            {
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Parameter'.'|'.7.content]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop == "allowEmptyValue")
-        {
-            // handle may allowEmptyValue property
-            // .'$openapi#Parameter'.'|'.7.allowEmptyValue
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.7.allowEmptyValue]", (path ? lpath_41 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.7.allowEmptyValue]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "description")
-        {
-            // handle may description property
-            // .'$openapi#Parameter'.'|'.7.description
-            res = typeof pval == 'string'
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.7.description]", (path ? lpath_41 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.7.description]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "required")
-        {
-            // handle may required property
-            // .'$openapi#Parameter'.'|'.7.required
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.7.required]", (path ? lpath_41 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.7.required]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "deprecated")
-        {
-            // handle may deprecated property
-            // .'$openapi#Parameter'.'|'.7.deprecated
-            res = typeof pval == 'boolean'
-            if (! res)
-            {
-                rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.7.deprecated]", (path ? lpath_41 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.7.deprecated]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        else if (prop == "style")
-        {
-            // handle may style property
-            // .'$openapi#Parameter'.'|'.7.style
-            res = typeof pval == 'string' && pval == "form"
-            if (! res)
-            {
-                rep !== null && rep.push(["unexpected value for model \"_form\" [.'$openapi#Parameter'.'|'.7.style]", (path ? lpath_41 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Parameter'.'|'.7.style]", (path ? lpath_41 : null)])
-                return false
-            }
-            continue
-        }
-        if (prop.startsWith("x-"))
-            // handle 1 re props
-            // .'$openapi#Parameter'.'|'.7.'/^x-/'
-            res = true
-        else
-        {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Parameter'.'|'.7]", (path ? lpath_41 : null)])
-            return false
-        }
-    }
-    if (must_count != 3)
-    {
-        if (rep !== null)
-        {
-            if (! (val.content !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <content> [.'$openapi#Parameter'.'|'.7]", path])
-            if (! (val.in !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <in> [.'$openapi#Parameter'.'|'.7]", path])
-            if (! (val.name !== undefined))
-                rep !== null && rep.push(["missing mandatory prop <name> [.'$openapi#Parameter'.'|'.7]", path])
-        }
-        return false
-    }
-    return true
-}
-
-
 // object .'$openapi#Parameter'.'|'.*.examples
-function _jm_obj_34(val, path, rep)
+function _jm_obj_18(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4171,67 +2307,68 @@ function _jm_obj_34(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_43 = path ? path.concat([prop]) : null
+        let lpath_27 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Parameter'.'|'.*.examples.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
         {
+            // property pressure: 0.750
             // .'$openapi#Parameter'.'|'.*.examples.''.'|'
             res = true
-            let compats_11 = 3
-            let must_1_11 = 0
-            for (const [prop_11, pval_11] of Object.entries(pval))
+            let compats_7 = 3
+            let must_1_7 = 0
+            for (const [prop_7, pval_7] of Object.entries(pval))
             {
-                if (prop_11 == "$ref")
+                if (prop_7 == "$ref")
                 {
                     // .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = typeof pval_11 == 'string' && jm_is_url_rel(pval_11, (path ? lpath_43 : null), rep)
+                    res = typeof pval_7 == 'string' && jm_is_url_rel(pval_7, (path ? lpath_27 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_43 : null)])
-                    compats_11 &= 0x2
-                    must_1_11 += 1
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_27 : null)])
+                    compats_7 &= 0x2
+                    must_1_7 += 1
                 }
-                else if (prop_11 == "summary")
+                else if (prop_7 == "summary")
                 {
                     // .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.summary
-                    res = typeof pval_11 == 'string'
+                    res = typeof pval_7 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_27 : null)])
                 }
-                else if (prop_11 == "description")
+                else if (prop_7 == "description")
                 {
                     // .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.description
-                    res = typeof pval_11 == 'string'
+                    res = typeof pval_7 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_27 : null)])
                 }
-                else if (prop_11 == "value")
+                else if (prop_7 == "value")
                 {
                     // .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.value
                     res = true
-                    compats_11 &= 0x1
+                    compats_7 &= 0x1
                 }
-                else if (prop_11 == "externalValue")
+                else if (prop_7 == "externalValue")
                 {
                     // .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.externalValue
-                    res = typeof pval_11 == 'string'
+                    res = typeof pval_7 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_43 : null)])
-                    compats_11 &= 0x1
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_27 : null)])
+                    compats_7 &= 0x1
                 }
-                else if (prop_11.startsWith("x-"))
+                else if (prop_7.startsWith("x-"))
                     // .'$openapi#Parameter'.'|'.*.examples.''.'|'.*.'/^x-/'
                     res = true
                 else
                 {
                     // closed
                     res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
+                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_27 : null)])
                 }
-                if (compats_11 == 0x0)
+                if (compats_7 == 0x0)
                 {
                     res = false
-                    rep !== null && rep.push(["no compatible object left [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
+                    rep !== null && rep.push(["no compatible object left [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_27 : null)])
                 }
                 if (! res)
                     break
@@ -4239,17 +2376,17 @@ function _jm_obj_34(val, path, rep)
             if (res)
             {
                 // must checks
-                res = (compats_11 & 0x1) != 0 || (compats_11 & 0x2) != 0 && must_1_11 == 1
+                res = (compats_7 & 0x1) != 0 || (compats_7 & 0x2) != 0 && must_1_7 == 1
                 if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
+                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_27 : null)])
             }
             else
-                rep !== null && rep.push(["unexpected object [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
+                rep !== null && rep.push(["unexpected object [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_27 : null)])
         }
         else
         {
             res = false
-            rep !== null && rep.push(["unexpected type [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
+            rep !== null && rep.push(["unexpected type [.'$openapi#Parameter'.'|'.*.examples.''.'|']", (path ? lpath_27 : null)])
         }
         if (! res)
             return false
@@ -4258,7 +2395,7 @@ function _jm_obj_34(val, path, rep)
 }
 
 // object .'$openapi#Parameter'.'|'.*.content.'@'
-function _jm_obj_35(val, path, rep)
+function _jm_obj_19(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4268,13 +2405,13 @@ function _jm_obj_35(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_44 = path ? path.concat([prop]) : null
+        let lpath_28 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Parameter'.'|'.*.content.'@'.''
-        res = json_model_23(pval, (path ? lpath_44 : null), rep)
+        res = json_model_23(pval, (path ? lpath_28 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.*.content.'@'.'']", (path ? lpath_44 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Parameter'.'|'.*.content.'@'.'']", (path ? lpath_28 : null)])
             return false
         }
     }
@@ -4288,57 +2425,42 @@ function json_model_21(val, path, rep)
     // .'$openapi#Parameter'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.786
         // .'$openapi#Parameter'.'|'
         res = true
-        let compats_10 = 255
-        let shared_must_10 = 0
-        let must_0_10 = 0
-        let must_1_10 = 0
-        let must_2_2 = 0
+        let compats_6 = 255
+        let shared_must_6 = 0
+        let must_1_6 = 0
         let must_3_0 = 0
-        let must_4_0 = 0
         let must_5_0 = 0
-        let must_6_0 = 0
         let must_7_0 = 0
-        for (const [prop_10, pval_10] of Object.entries(val))
+        for (const [prop_6, pval_6] of Object.entries(val))
         {
-            if (prop_10 == "name")
-            {
-                // .'$openapi#Parameter'.'|'.*.name
-                res = typeof pval_10 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.name]", path])
-                shared_must_10 += 1
-            }
-            else if (prop_10 == "in")
+            if (prop_6 == "in")
             {
                 // .'$openapi#Parameter'.'|'.*.in
-                if (typeof pval_10 == 'string')
+                if (typeof pval_6 == 'string')
                 {
-                    let tpval_0 = pval_10
+                    let tpval_0 = pval_6
                     if (tpval_0 == "path")
                     {
-                        compats_10 &= 0x3
-                        must_0_10 += 1
-                        must_1_10 += 1
+                        compats_6 &= 0x3
+                        shared_must_6 += 1
                     }
                     else if (tpval_0 == "header")
                     {
-                        compats_10 &= 0xc
-                        must_2_2 += 1
-                        must_3_0 += 1
+                        compats_6 &= 0xc
+                        shared_must_6 += 1
                     }
                     else if (tpval_0 == "query")
                     {
-                        compats_10 &= 0x30
-                        must_4_0 += 1
-                        must_5_0 += 1
+                        compats_6 &= 0x30
+                        shared_must_6 += 1
                     }
                     else if (tpval_0 == "cookie")
                     {
-                        compats_10 &= 0xc0
-                        must_6_0 += 1
-                        must_7_0 += 1
+                        compats_6 &= 0xc0
+                        shared_must_6 += 1
                     }
                     else
                         // unexpected const value
@@ -4348,121 +2470,129 @@ function json_model_21(val, path, rep)
                     // unexpected value type
                     res = false
             }
-            else if (prop_10 == "style")
+            else if (prop_6 == "name")
             {
-                // .'$openapi#Parameter'.'|'.*.style
-                if (typeof pval_10 == 'string')
-                {
-                    let tpval_1 = pval_10
-                    if (tpval_1 == "matrix")
-                        compats_10 &= 0x3
-                    else if (tpval_1 == "label")
-                        compats_10 &= 0x3
-                    else if (tpval_1 == "simple")
-                        compats_10 &= 0xf
-                    else if (tpval_1 == "form")
-                        compats_10 &= 0xf0
-                    else if (tpval_1 == "spaceDelimited")
-                        compats_10 &= 0x30
-                    else if (tpval_1 == "pipeDelimited")
-                        compats_10 &= 0x30
-                    else if (tpval_1 == "deepObject")
-                        compats_10 &= 0x30
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
+                // .'$openapi#Parameter'.'|'.*.name
+                res = typeof pval_6 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.name]", path])
+                shared_must_6 += 1
             }
-            else if (prop_10 == "content")
+            else if (prop_6 == "content")
             {
                 // .'$openapi#Parameter'.'|'.*.content
                 // .'$openapi#Parameter'.'|'.*.content.'@'
-                res = _jm_obj_35(pval_10, path, rep)
+                res = _jm_obj_19(pval_6, path, rep)
                 if (res)
                 {
-                    let ival_4 = Object.keys(pval_10).length
-                    res = ival_4 == 1
+                    let ival_0 = Object.keys(pval_6).length
+                    res = ival_0 == 1
                     if (! res)
                         rep !== null && rep.push(["constraints failed [.'$openapi#Parameter'.'|'.*.content]", path])
                 }
                 else
                     rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.*.content.'@']", path])
-                compats_10 &= 0xaa
-                must_1_10 += 1
+                compats_6 &= 0xaa
+                must_1_6 += 1
                 must_3_0 += 1
                 must_5_0 += 1
                 must_7_0 += 1
             }
-            else if (prop_10 == "allowEmptyValue")
+            else if (prop_6 == "style")
             {
-                // .'$openapi#Parameter'.'|'.*.allowEmptyValue
-                res = typeof pval_10 == 'boolean'
-                if (! res)
-                    rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.allowEmptyValue]", path])
+                // .'$openapi#Parameter'.'|'.*.style
+                if (typeof pval_6 == 'string')
+                {
+                    let tpval_1 = pval_6
+                    if (tpval_1 == "matrix")
+                        compats_6 &= 0x3
+                    else if (tpval_1 == "label")
+                        compats_6 &= 0x3
+                    else if (tpval_1 == "simple")
+                        compats_6 &= 0xf
+                    else if (tpval_1 == "form")
+                        compats_6 &= 0xf0
+                    else if (tpval_1 == "spaceDelimited")
+                        compats_6 &= 0x30
+                    else if (tpval_1 == "pipeDelimited")
+                        compats_6 &= 0x30
+                    else if (tpval_1 == "deepObject")
+                        compats_6 &= 0x30
+                    else
+                        // unexpected const value
+                        res = false
+                }
+                else
+                    // unexpected value type
+                    res = false
             }
-            else if (prop_10 == "description")
-            {
-                // .'$openapi#Parameter'.'|'.*.description
-                res = typeof pval_10 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.description]", path])
-            }
-            else if (prop_10 == "required")
+            else if (prop_6 == "required")
             {
                 // .'$openapi#Parameter'.'|'.*.required
-                res = typeof pval_10 == 'boolean'
+                res = typeof pval_6 == 'boolean'
                 if (! res)
                     rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.required]", path])
             }
-            else if (prop_10 == "deprecated")
+            else if (prop_6 == "deprecated")
             {
                 // .'$openapi#Parameter'.'|'.*.deprecated
-                res = typeof pval_10 == 'boolean'
+                res = typeof pval_6 == 'boolean'
                 if (! res)
                     rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.deprecated]", path])
             }
-            else if (prop_10 == "explode")
+            else if (prop_6 == "description")
             {
-                // .'$openapi#Parameter'.'|'.*.explode
-                res = typeof pval_10 == 'boolean'
+                // .'$openapi#Parameter'.'|'.*.description
+                res = typeof pval_6 == 'string'
                 if (! res)
-                    rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.explode]", path])
-                compats_10 &= 0x55
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Parameter'.'|'.*.description]", path])
             }
-            else if (prop_10 == "allowReserved")
+            else if (prop_6 == "allowEmptyValue")
             {
-                // .'$openapi#Parameter'.'|'.*.allowReserved
-                res = typeof pval_10 == 'boolean'
+                // .'$openapi#Parameter'.'|'.*.allowEmptyValue
+                res = typeof pval_6 == 'boolean'
                 if (! res)
-                    rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.allowReserved]", path])
-                compats_10 &= 0x55
+                    rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.allowEmptyValue]", path])
             }
-            else if (prop_10 == "example")
+            else if (prop_6 == "model")
+            {
+                // .'$openapi#Parameter'.'|'.*.model
+                res = json_model_102(pval_6, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.*.model]", path])
+                compats_6 &= 0x55
+            }
+            else if (prop_6 == "example")
             {
                 // .'$openapi#Parameter'.'|'.*.example
                 res = true
-                compats_10 &= 0x55
+                compats_6 &= 0x55
             }
-            else if (prop_10 == "examples")
+            else if (prop_6 == "explode")
+            {
+                // .'$openapi#Parameter'.'|'.*.explode
+                res = typeof pval_6 == 'boolean'
+                if (! res)
+                    rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.explode]", path])
+                compats_6 &= 0x55
+            }
+            else if (prop_6 == "examples")
             {
                 // .'$openapi#Parameter'.'|'.*.examples
-                res = _jm_obj_34(pval_10, path, rep)
+                res = _jm_obj_18(pval_6, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected element [.'$openapi#Parameter'.'|'.*.examples]", path])
-                compats_10 &= 0x55
+                compats_6 &= 0x55
             }
-            else if (prop_10 == "model")
+            else if (prop_6 == "allowReserved")
             {
-                // .'$openapi#Parameter'.'|'.*.model
-                res = json_model_102(pval_10, path, rep)
+                // .'$openapi#Parameter'.'|'.*.allowReserved
+                res = typeof pval_6 == 'boolean'
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Parameter'.'|'.*.model]", path])
-                compats_10 &= 0x55
+                    rep !== null && rep.push(["not a bool [.'$openapi#Parameter'.'|'.*.allowReserved]", path])
+                compats_6 &= 0x55
             }
-            else if (prop_10.startsWith("x-"))
+            else if (prop_6.startsWith("x-"))
                 // .'$openapi#Parameter'.'|'.*.'/^x-/'
                 res = true
             else
@@ -4471,7 +2601,7 @@ function json_model_21(val, path, rep)
                 res = false
                 rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Parameter'.'|']", path])
             }
-            if (compats_10 == 0x0)
+            if (compats_6 == 0x0)
             {
                 res = false
                 rep !== null && rep.push(["no compatible object left [.'$openapi#Parameter'.'|']", path])
@@ -4482,7 +2612,7 @@ function json_model_21(val, path, rep)
         if (res)
         {
             // must checks
-            res = shared_must_10 == 1 && ((compats_10 & 0x1) != 0 && must_0_10 == 1 || (compats_10 & 0x2) != 0 && must_1_10 == 2 || (compats_10 & 0x4) != 0 && must_2_2 == 1 || (compats_10 & 0x8) != 0 && must_3_0 == 2 || (compats_10 & 0x10) != 0 && must_4_0 == 1 || (compats_10 & 0x20) != 0 && must_5_0 == 2 || (compats_10 & 0x40) != 0 && must_6_0 == 1 || (compats_10 & 0x80) != 0 && must_7_0 == 2)
+            res = shared_must_6 == 2 && ((compats_6 & 0x55) != 0 || (compats_6 & 0x2) != 0 && must_1_6 == 1 || (compats_6 & 0x8) != 0 && must_3_0 == 1 || (compats_6 & 0x20) != 0 && must_5_0 == 1 || (compats_6 & 0x80) != 0 && must_7_0 == 1)
             if (! res)
                 rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Parameter'.'|']", path])
         }
@@ -4498,7 +2628,7 @@ function json_model_21(val, path, rep)
 }
 
 // object .'$openapi#MediaType'.examples
-function _jm_obj_36(val, path, rep)
+function _jm_obj_20(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4508,67 +2638,68 @@ function _jm_obj_36(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_46 = path ? path.concat([prop]) : null
+        let lpath_30 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#MediaType'.examples.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
         {
+            // property pressure: 0.750
             // .'$openapi#MediaType'.examples.''.'|'
             res = true
-            let compats_12 = 3
-            let must_1_12 = 0
-            for (const [prop_12, pval_12] of Object.entries(pval))
+            let compats_8 = 3
+            let must_1_8 = 0
+            for (const [prop_8, pval_8] of Object.entries(pval))
             {
-                if (prop_12 == "$ref")
+                if (prop_8 == "$ref")
                 {
                     // .'$openapi#MediaType'.examples.''.'|'.*.'$ref'
-                    res = typeof pval_12 == 'string' && jm_is_url_rel(pval_12, (path ? lpath_46 : null), rep)
+                    res = typeof pval_8 == 'string' && jm_is_url_rel(pval_8, (path ? lpath_30 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#MediaType'.examples.''.'|'.*.'$ref']", (path ? lpath_46 : null)])
-                    compats_12 &= 0x2
-                    must_1_12 += 1
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#MediaType'.examples.''.'|'.*.'$ref']", (path ? lpath_30 : null)])
+                    compats_8 &= 0x2
+                    must_1_8 += 1
                 }
-                else if (prop_12 == "summary")
+                else if (prop_8 == "summary")
                 {
                     // .'$openapi#MediaType'.examples.''.'|'.*.summary
-                    res = typeof pval_12 == 'string'
+                    res = typeof pval_8 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.summary]", (path ? lpath_46 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.summary]", (path ? lpath_30 : null)])
                 }
-                else if (prop_12 == "description")
+                else if (prop_8 == "description")
                 {
                     // .'$openapi#MediaType'.examples.''.'|'.*.description
-                    res = typeof pval_12 == 'string'
+                    res = typeof pval_8 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.description]", (path ? lpath_46 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.description]", (path ? lpath_30 : null)])
                 }
-                else if (prop_12 == "value")
+                else if (prop_8 == "value")
                 {
                     // .'$openapi#MediaType'.examples.''.'|'.*.value
                     res = true
-                    compats_12 &= 0x1
+                    compats_8 &= 0x1
                 }
-                else if (prop_12 == "externalValue")
+                else if (prop_8 == "externalValue")
                 {
                     // .'$openapi#MediaType'.examples.''.'|'.*.externalValue
-                    res = typeof pval_12 == 'string'
+                    res = typeof pval_8 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.externalValue]", (path ? lpath_46 : null)])
-                    compats_12 &= 0x1
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#MediaType'.examples.''.'|'.*.externalValue]", (path ? lpath_30 : null)])
+                    compats_8 &= 0x1
                 }
-                else if (prop_12.startsWith("x-"))
+                else if (prop_8.startsWith("x-"))
                     // .'$openapi#MediaType'.examples.''.'|'.*.'/^x-/'
                     res = true
                 else
                 {
                     // closed
                     res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_46 : null)])
+                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_30 : null)])
                 }
-                if (compats_12 == 0x0)
+                if (compats_8 == 0x0)
                 {
                     res = false
-                    rep !== null && rep.push(["no compatible object left [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_46 : null)])
+                    rep !== null && rep.push(["no compatible object left [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_30 : null)])
                 }
                 if (! res)
                     break
@@ -4576,17 +2707,17 @@ function _jm_obj_36(val, path, rep)
             if (res)
             {
                 // must checks
-                res = (compats_12 & 0x1) != 0 || (compats_12 & 0x2) != 0 && must_1_12 == 1
+                res = (compats_8 & 0x1) != 0 || (compats_8 & 0x2) != 0 && must_1_8 == 1
                 if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_46 : null)])
+                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_30 : null)])
             }
             else
-                rep !== null && rep.push(["unexpected object [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_46 : null)])
+                rep !== null && rep.push(["unexpected object [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_30 : null)])
         }
         else
         {
             res = false
-            rep !== null && rep.push(["unexpected type [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_46 : null)])
+            rep !== null && rep.push(["unexpected type [.'$openapi#MediaType'.examples.''.'|']", (path ? lpath_30 : null)])
         }
         if (! res)
             return false
@@ -4595,7 +2726,7 @@ function _jm_obj_36(val, path, rep)
 }
 
 // object .'$openapi#MediaType'.encoding
-function _jm_obj_37(val, path, rep)
+function _jm_obj_21(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4605,13 +2736,13 @@ function _jm_obj_37(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_47 = path ? path.concat([prop]) : null
+        let lpath_31 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#MediaType'.encoding.''
-        res = json_model_24(pval, (path ? lpath_47 : null), rep)
+        res = json_model_24(pval, (path ? lpath_31 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", (path ? lpath_47 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Encoding\" [.'$openapi#MediaType'.encoding.'']", (path ? lpath_31 : null)])
             return false
         }
     }
@@ -4630,7 +2761,7 @@ function json_model_23(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_45 = path ? path.concat([prop]) : null
+        let lpath_29 = path ? path.concat([prop]) : null
         if (prop == "example")
         {
             // handle may example property
@@ -4642,11 +2773,11 @@ function json_model_23(val, path, rep)
         {
             // handle may examples property
             // .'$openapi#MediaType'.examples
-            res = _jm_obj_36(pval, (path ? lpath_45 : null), rep)
+            res = _jm_obj_20(pval, (path ? lpath_29 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#MediaType'.examples]", (path ? lpath_45 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#MediaType'.examples]", (path ? lpath_45 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#MediaType'.examples]", (path ? lpath_29 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#MediaType'.examples]", (path ? lpath_29 : null)])
                 return false
             }
             continue
@@ -4655,11 +2786,11 @@ function json_model_23(val, path, rep)
         {
             // handle may encoding property
             // .'$openapi#MediaType'.encoding
-            res = _jm_obj_37(pval, (path ? lpath_45 : null), rep)
+            res = _jm_obj_21(pval, (path ? lpath_29 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#MediaType'.encoding]", (path ? lpath_45 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#MediaType'.encoding]", (path ? lpath_45 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#MediaType'.encoding]", (path ? lpath_29 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#MediaType'.encoding]", (path ? lpath_29 : null)])
                 return false
             }
             continue
@@ -4668,11 +2799,11 @@ function json_model_23(val, path, rep)
         {
             // handle may model property
             // .'$openapi#MediaType'.model
-            res = json_model_102(pval, (path ? lpath_45 : null), rep)
+            res = json_model_102(pval, (path ? lpath_29 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", (path ? lpath_45 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#MediaType'.model]", (path ? lpath_45 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#MediaType'.model]", (path ? lpath_29 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#MediaType'.model]", (path ? lpath_29 : null)])
                 return false
             }
             continue
@@ -4683,7 +2814,7 @@ function json_model_23(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#MediaType']", (path ? lpath_45 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#MediaType']", (path ? lpath_29 : null)])
             return false
         }
     }
@@ -4691,7 +2822,7 @@ function json_model_23(val, path, rep)
 }
 
 // object .'$openapi#Encoding'.headers
-function _jm_obj_38(val, path, rep)
+function _jm_obj_22(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4701,18 +2832,18 @@ function _jm_obj_38(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_49 = path ? path.concat([prop]) : null
+        let lpath_33 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Encoding'.headers.''
         // .'$openapi#Encoding'.headers.''.'|'.0
-        res = json_model_31(pval, (path ? lpath_49 : null), rep)
+        res = json_model_31(pval, (path ? lpath_33 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", (path ? lpath_49 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$openapi#Encoding'.headers.''.'|'.0]", (path ? lpath_33 : null)])
             // .'$openapi#Encoding'.headers.''.'|'.1
-            res = json_model_33(pval, (path ? lpath_49 : null), rep)
+            res = json_model_33(pval, (path ? lpath_33 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", (path ? lpath_49 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Encoding'.headers.''.'|'.1]", (path ? lpath_33 : null)])
         }
         if (res)
         {
@@ -4720,7 +2851,7 @@ function _jm_obj_38(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$openapi#Encoding'.headers.''.'|']", (path ? lpath_49 : null)])
+            rep !== null && rep.push(["no model matched [.'$openapi#Encoding'.headers.''.'|']", (path ? lpath_33 : null)])
             return false
         }
     }
@@ -4740,7 +2871,7 @@ function json_model_24(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_48 = path ? path.concat([prop]) : null
+        let lpath_32 = path ? path.concat([prop]) : null
         if (prop == "contentType")
         {
             // handle may contentType property
@@ -4748,8 +2879,8 @@ function json_model_24(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", (path ? lpath_48 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.contentType]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Encoding'.contentType]", (path ? lpath_32 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.contentType]", (path ? lpath_32 : null)])
                 return false
             }
             continue
@@ -4758,11 +2889,11 @@ function json_model_24(val, path, rep)
         {
             // handle may headers property
             // .'$openapi#Encoding'.headers
-            res = _jm_obj_38(pval, (path ? lpath_48 : null), rep)
+            res = _jm_obj_22(pval, (path ? lpath_32 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#Encoding'.headers]", (path ? lpath_48 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.headers]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#Encoding'.headers]", (path ? lpath_32 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.headers]", (path ? lpath_32 : null)])
                 return false
             }
             continue
@@ -4771,11 +2902,11 @@ function json_model_24(val, path, rep)
         {
             // handle may style property
             // .'$openapi#Encoding'.style
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_4.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_0.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.'$openapi#Encoding'.style.'|']", (path ? lpath_48 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.style]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["value not in enum [.'$openapi#Encoding'.style.'|']", (path ? lpath_32 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.style]", (path ? lpath_32 : null)])
                 return false
             }
             continue
@@ -4787,8 +2918,8 @@ function json_model_24(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$openapi#Encoding'.explode]", (path ? lpath_48 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.explode]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["not a bool [.'$openapi#Encoding'.explode]", (path ? lpath_32 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.explode]", (path ? lpath_32 : null)])
                 return false
             }
             continue
@@ -4800,8 +2931,8 @@ function json_model_24(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$openapi#Encoding'.allowReserved]", (path ? lpath_48 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.allowReserved]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["not a bool [.'$openapi#Encoding'.allowReserved]", (path ? lpath_32 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Encoding'.allowReserved]", (path ? lpath_32 : null)])
                 return false
             }
             continue
@@ -4812,7 +2943,7 @@ function json_model_24(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Encoding']", (path ? lpath_48 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#Encoding']", (path ? lpath_32 : null)])
             return false
         }
     }
@@ -4820,7 +2951,7 @@ function json_model_24(val, path, rep)
 }
 
 // object .'$openapi#Responses'.'&'.1.'^'.1
-function _jm_obj_39(val, path, rep)
+function _jm_obj_23(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4829,10 +2960,10 @@ function _jm_obj_39(val, path, rep)
     }
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_50 = path ? path.concat([prop]) : null
+        let lpath_34 = path ? path.concat([prop]) : null
         if (! prop.startsWith("x-"))
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Responses'.'&'.1.'^'.1]", (path ? lpath_50 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#Responses'.'&'.1.'^'.1]", (path ? lpath_34 : null)])
             return false
         }
     }
@@ -4840,7 +2971,7 @@ function _jm_obj_39(val, path, rep)
 }
 
 // object .'$openapi#Responses'.'&'.0.default.'|'.*.headers
-function _jm_obj_41(val, path, rep)
+function _jm_obj_25(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4850,18 +2981,18 @@ function _jm_obj_41(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_52 = path ? path.concat([prop]) : null
+        let lpath_36 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Responses'.'&'.0.default.'|'.*.headers.''
         // .'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.0
-        res = json_model_31(pval, (path ? lpath_52 : null), rep)
+        res = json_model_31(pval, (path ? lpath_36 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", (path ? lpath_52 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", (path ? lpath_36 : null)])
             // .'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.1
-            res = json_model_33(pval, (path ? lpath_52 : null), rep)
+            res = json_model_33(pval, (path ? lpath_36 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", (path ? lpath_52 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", (path ? lpath_36 : null)])
         }
         if (res)
         {
@@ -4869,7 +3000,7 @@ function _jm_obj_41(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|']", (path ? lpath_52 : null)])
+            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.headers.''.'|']", (path ? lpath_36 : null)])
             return false
         }
     }
@@ -4877,7 +3008,7 @@ function _jm_obj_41(val, path, rep)
 }
 
 // object .'$openapi#Responses'.'&'.0.default.'|'.*.content
-function _jm_obj_42(val, path, rep)
+function _jm_obj_26(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4887,13 +3018,13 @@ function _jm_obj_42(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_53 = path ? path.concat([prop]) : null
+        let lpath_37 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Responses'.'&'.0.default.'|'.*.content.''
-        res = json_model_23(pval, (path ? lpath_53 : null), rep)
+        res = json_model_23(pval, (path ? lpath_37 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.default.'|'.*.content.'']", (path ? lpath_53 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.default.'|'.*.content.'']", (path ? lpath_37 : null)])
             return false
         }
     }
@@ -4901,7 +3032,7 @@ function _jm_obj_42(val, path, rep)
 }
 
 // object .'$openapi#Responses'.'&'.0.default.'|'.*.links
-function _jm_obj_43(val, path, rep)
+function _jm_obj_27(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4911,18 +3042,18 @@ function _jm_obj_43(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_54 = path ? path.concat([prop]) : null
+        let lpath_38 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Responses'.'&'.0.default.'|'.*.links.''
         // .'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.0
-        res = json_model_30(pval, (path ? lpath_54 : null), rep)
+        res = json_model_30(pval, (path ? lpath_38 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", (path ? lpath_54 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", (path ? lpath_38 : null)])
             // .'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.1
-            res = json_model_33(pval, (path ? lpath_54 : null), rep)
+            res = json_model_33(pval, (path ? lpath_38 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", (path ? lpath_38 : null)])
         }
         if (res)
         {
@@ -4930,7 +3061,7 @@ function _jm_obj_43(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|']", (path ? lpath_54 : null)])
+            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.default.'|'.*.links.''.'|']", (path ? lpath_38 : null)])
             return false
         }
     }
@@ -4940,7 +3071,7 @@ function _jm_obj_43(val, path, rep)
 const _jm_re_3 = (s) => _jm_re_3_re.exec(s) !== null
 
 // object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-function _jm_obj_44(val, path, rep)
+function _jm_obj_28(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4950,18 +3081,18 @@ function _jm_obj_44(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_55 = path ? path.concat([prop]) : null
+        let lpath_39 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''
         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.0
-        res = json_model_31(pval, (path ? lpath_55 : null), rep)
+        res = json_model_31(pval, (path ? lpath_39 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.0]", (path ? lpath_55 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.0]", (path ? lpath_39 : null)])
             // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.1
-            res = json_model_33(pval, (path ? lpath_55 : null), rep)
+            res = json_model_33(pval, (path ? lpath_39 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.1]", (path ? lpath_55 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.1]", (path ? lpath_39 : null)])
         }
         if (res)
         {
@@ -4969,7 +3100,7 @@ function _jm_obj_44(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|']", (path ? lpath_55 : null)])
+            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|']", (path ? lpath_39 : null)])
             return false
         }
     }
@@ -4977,7 +3108,7 @@ function _jm_obj_44(val, path, rep)
 }
 
 // object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-function _jm_obj_45(val, path, rep)
+function _jm_obj_29(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4987,13 +3118,13 @@ function _jm_obj_45(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_56 = path ? path.concat([prop]) : null
+        let lpath_40 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content.''
-        res = json_model_23(pval, (path ? lpath_56 : null), rep)
+        res = json_model_23(pval, (path ? lpath_40 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content.'']", (path ? lpath_56 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content.'']", (path ? lpath_40 : null)])
             return false
         }
     }
@@ -5001,7 +3132,7 @@ function _jm_obj_45(val, path, rep)
 }
 
 // object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-function _jm_obj_46(val, path, rep)
+function _jm_obj_30(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5011,18 +3142,18 @@ function _jm_obj_46(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_57 = path ? path.concat([prop]) : null
+        let lpath_41 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''
         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.0
-        res = json_model_30(pval, (path ? lpath_57 : null), rep)
+        res = json_model_30(pval, (path ? lpath_41 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.0]", (path ? lpath_57 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.0]", (path ? lpath_41 : null)])
             // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.1
-            res = json_model_33(pval, (path ? lpath_57 : null), rep)
+            res = json_model_33(pval, (path ? lpath_41 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.1]", (path ? lpath_57 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.1]", (path ? lpath_41 : null)])
         }
         if (res)
         {
@@ -5030,7 +3161,7 @@ function _jm_obj_46(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|']", (path ? lpath_57 : null)])
+            rep !== null && rep.push(["no model matched [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|']", (path ? lpath_41 : null)])
             return false
         }
     }
@@ -5038,7 +3169,7 @@ function _jm_obj_46(val, path, rep)
 }
 
 // object .'$openapi#Responses'.'&'.0
-function _jm_obj_40(val, path, rep)
+function _jm_obj_24(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5048,80 +3179,81 @@ function _jm_obj_40(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_51 = path ? path.concat([prop]) : null
+        let lpath_35 = path ? path.concat([prop]) : null
         if (prop == "default")
         {
             // handle may default property
             // .'$openapi#Responses'.'&'.0.default
             if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
+                // property pressure: 0.643
                 // .'$openapi#Responses'.'&'.0.default.'|'
                 res = true
-                let compats_13 = 3
-                let must_1_13 = 0
-                for (const [prop_13, pval_13] of Object.entries(pval))
+                let compats_9 = 3
+                let must_1_9 = 0
+                for (const [prop_9, pval_9] of Object.entries(pval))
                 {
-                    if (prop_13 == "$ref")
+                    if (prop_9 == "$ref")
                     {
                         // .'$openapi#Responses'.'&'.0.default.'|'.*.'$ref'
-                        res = typeof pval_13 == 'string' && jm_is_url_rel(pval_13, (path ? lpath_51 : null), rep)
+                        res = typeof pval_9 == 'string' && jm_is_url_rel(pval_9, (path ? lpath_35 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.default.'|'.*.'$ref']", (path ? lpath_51 : null)])
-                        compats_13 &= 0x2
-                        must_1_13 += 1
+                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.default.'|'.*.'$ref']", (path ? lpath_35 : null)])
+                        compats_9 &= 0x2
+                        must_1_9 += 1
                     }
-                    else if (prop_13 == "description")
+                    else if (prop_9 == "description")
                     {
                         // .'$openapi#Responses'.'&'.0.default.'|'.*.description
-                        res = typeof pval_13 == 'string'
+                        res = typeof pval_9 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.description]", (path ? lpath_51 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.description]", (path ? lpath_35 : null)])
                     }
-                    else if (prop_13 == "headers")
-                    {
-                        // .'$openapi#Responses'.'&'.0.default.'|'.*.headers
-                        res = _jm_obj_41(pval_13, (path ? lpath_51 : null), rep)
-                        if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.headers]", (path ? lpath_51 : null)])
-                        compats_13 &= 0x1
-                    }
-                    else if (prop_13 == "content")
-                    {
-                        // .'$openapi#Responses'.'&'.0.default.'|'.*.content
-                        res = _jm_obj_42(pval_13, (path ? lpath_51 : null), rep)
-                        if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.content]", (path ? lpath_51 : null)])
-                        compats_13 &= 0x1
-                    }
-                    else if (prop_13 == "links")
+                    else if (prop_9 == "links")
                     {
                         // .'$openapi#Responses'.'&'.0.default.'|'.*.links
-                        res = _jm_obj_43(pval_13, (path ? lpath_51 : null), rep)
+                        res = _jm_obj_27(pval_9, (path ? lpath_35 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.links]", (path ? lpath_51 : null)])
-                        compats_13 &= 0x1
+                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.links]", (path ? lpath_35 : null)])
+                        compats_9 &= 0x1
                     }
-                    else if (prop_13 == "summary")
+                    else if (prop_9 == "content")
+                    {
+                        // .'$openapi#Responses'.'&'.0.default.'|'.*.content
+                        res = _jm_obj_26(pval_9, (path ? lpath_35 : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.content]", (path ? lpath_35 : null)])
+                        compats_9 &= 0x1
+                    }
+                    else if (prop_9 == "headers")
+                    {
+                        // .'$openapi#Responses'.'&'.0.default.'|'.*.headers
+                        res = _jm_obj_25(pval_9, (path ? lpath_35 : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.default.'|'.*.headers]", (path ? lpath_35 : null)])
+                        compats_9 &= 0x1
+                    }
+                    else if (prop_9 == "summary")
                     {
                         // .'$openapi#Responses'.'&'.0.default.'|'.*.summary
-                        res = typeof pval_13 == 'string'
+                        res = typeof pval_9 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.summary]", (path ? lpath_51 : null)])
-                        compats_13 &= 0x2
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.default.'|'.*.summary]", (path ? lpath_35 : null)])
+                        compats_9 &= 0x2
                     }
-                    else if (prop_13.startsWith("x-"))
+                    else if (prop_9.startsWith("x-"))
                         // .'$openapi#Responses'.'&'.0.default.'|'.*.'/^x-/'
                         res = true
                     else
                     {
                         // closed
                         res = false
-                        rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_51 : null)])
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_35 : null)])
                     }
-                    if (compats_13 == 0x0)
+                    if (compats_9 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no compatible object left [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_51 : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_35 : null)])
                     }
                     if (! res)
                         break
@@ -5129,21 +3261,21 @@ function _jm_obj_40(val, path, rep)
                 if (res)
                 {
                     // must checks
-                    res = (compats_13 & 0x1) != 0 || (compats_13 & 0x2) != 0 && must_1_13 == 1
+                    res = (compats_9 & 0x1) != 0 || (compats_9 & 0x2) != 0 && must_1_9 == 1
                     if (! res)
-                        rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_51 : null)])
+                        rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_35 : null)])
                 }
                 else
-                    rep !== null && rep.push(["unexpected object [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_51 : null)])
+                    rep !== null && rep.push(["unexpected object [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_35 : null)])
             }
             else
             {
                 res = false
-                rep !== null && rep.push(["unexpected type [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_51 : null)])
+                rep !== null && rep.push(["unexpected type [.'$openapi#Responses'.'&'.0.default.'|']", (path ? lpath_35 : null)])
             }
             if (! res)
             {
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Responses'.'&'.0.default]", (path ? lpath_51 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Responses'.'&'.0.default]", (path ? lpath_35 : null)])
                 return false
             }
             continue
@@ -5154,73 +3286,74 @@ function _jm_obj_40(val, path, rep)
             // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
             if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
             {
+                // property pressure: 0.643
                 // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
                 res = true
-                let compats_14 = 3
-                let must_1_14 = 0
-                for (const [prop_14, pval_14] of Object.entries(pval))
+                let compats_10 = 3
+                let must_1_10 = 0
+                for (const [prop_10, pval_10] of Object.entries(pval))
                 {
-                    if (prop_14 == "$ref")
+                    if (prop_10 == "$ref")
                     {
                         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
-                        res = typeof pval_14 == 'string' && jm_is_url_rel(pval_14, (path ? lpath_51 : null), rep)
+                        res = typeof pval_10 == 'string' && jm_is_url_rel(pval_10, (path ? lpath_35 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", (path ? lpath_51 : null)])
-                        compats_14 &= 0x2
-                        must_1_14 += 1
+                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", (path ? lpath_35 : null)])
+                        compats_10 &= 0x2
+                        must_1_10 += 1
                     }
-                    else if (prop_14 == "description")
+                    else if (prop_10 == "description")
                     {
                         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-                        res = typeof pval_14 == 'string'
+                        res = typeof pval_10 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? lpath_51 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? lpath_35 : null)])
                     }
-                    else if (prop_14 == "headers")
-                    {
-                        // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-                        res = _jm_obj_44(pval_14, (path ? lpath_51 : null), rep)
-                        if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", (path ? lpath_51 : null)])
-                        compats_14 &= 0x1
-                    }
-                    else if (prop_14 == "content")
-                    {
-                        // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-                        res = _jm_obj_45(pval_14, (path ? lpath_51 : null), rep)
-                        if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", (path ? lpath_51 : null)])
-                        compats_14 &= 0x1
-                    }
-                    else if (prop_14 == "links")
+                    else if (prop_10 == "links")
                     {
                         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-                        res = _jm_obj_46(pval_14, (path ? lpath_51 : null), rep)
+                        res = _jm_obj_30(pval_10, (path ? lpath_35 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", (path ? lpath_51 : null)])
-                        compats_14 &= 0x1
+                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", (path ? lpath_35 : null)])
+                        compats_10 &= 0x1
                     }
-                    else if (prop_14 == "summary")
+                    else if (prop_10 == "content")
+                    {
+                        // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
+                        res = _jm_obj_29(pval_10, (path ? lpath_35 : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", (path ? lpath_35 : null)])
+                        compats_10 &= 0x1
+                    }
+                    else if (prop_10 == "headers")
+                    {
+                        // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
+                        res = _jm_obj_28(pval_10, (path ? lpath_35 : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", (path ? lpath_35 : null)])
+                        compats_10 &= 0x1
+                    }
+                    else if (prop_10 == "summary")
                     {
                         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.summary
-                        res = typeof pval_14 == 'string'
+                        res = typeof pval_10 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.summary]", (path ? lpath_51 : null)])
-                        compats_14 &= 0x2
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.summary]", (path ? lpath_35 : null)])
+                        compats_10 &= 0x2
                     }
-                    else if (prop_14.startsWith("x-"))
+                    else if (prop_10.startsWith("x-"))
                         // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'/^x-/'
                         res = true
                     else
                     {
                         // closed
                         res = false
-                        rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_51 : null)])
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_35 : null)])
                     }
-                    if (compats_14 == 0x0)
+                    if (compats_10 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no compatible object left [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_51 : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_35 : null)])
                     }
                     if (! res)
                         break
@@ -5228,17 +3361,17 @@ function _jm_obj_40(val, path, rep)
                 if (res)
                 {
                     // must checks
-                    res = (compats_14 & 0x1) != 0 || (compats_14 & 0x2) != 0 && must_1_14 == 1
+                    res = (compats_10 & 0x1) != 0 || (compats_10 & 0x2) != 0 && must_1_10 == 1
                     if (! res)
-                        rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_51 : null)])
+                        rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_35 : null)])
                 }
                 else
-                    rep !== null && rep.push(["unexpected object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_51 : null)])
+                    rep !== null && rep.push(["unexpected object [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_35 : null)])
             }
             else
             {
                 res = false
-                rep !== null && rep.push(["unexpected type [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_51 : null)])
+                rep !== null && rep.push(["unexpected type [.'$openapi#Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_35 : null)])
             }
             if (! res)
                 return false
@@ -5249,7 +3382,7 @@ function _jm_obj_40(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Responses'.'&'.0]", (path ? lpath_51 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#Responses'.'&'.0]", (path ? lpath_35 : null)])
             return false
         }
     }
@@ -5264,13 +3397,13 @@ function json_model_25(val, path, rep)
     if (res)
     {
         // .'$openapi#Responses'.'&'.0
-        res = _jm_obj_40(val, path, rep)
+        res = _jm_obj_24(val, path, rep)
         if (res)
         {
             // .'$openapi#Responses'.'&'.1
             // not-case xor list
             // .'$openapi#Responses'.'&'.1.'^'.1
-            let is_0 = _jm_obj_39(val, path, rep)
+            let is_0 = _jm_obj_23(val, path, rep)
             if (! is_0)
                 rep !== null && rep.push(["unexpected element [.'$openapi#Responses'.'&'.1.'^'.1]", path])
             res = ! is_0
@@ -5305,20 +3438,20 @@ function json_model_27(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_58 = path ? path.concat([prop]) : null
-        if (json_model_29(prop, (path ? lpath_58 : null), rep))
+        let lpath_42 = path ? path.concat([prop]) : null
+        if (json_model_29(prop, (path ? lpath_42 : null), rep))
         {
             // handle 1 key props
             // .'$openapi#Callback'.'$Expression'
             // .'$openapi#Callback'.'$Expression'.'|'.0
-            res = json_model_14(pval, (path ? lpath_58 : null), rep)
+            res = json_model_14(pval, (path ? lpath_42 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$PathItem\" [.'$openapi#Callback'.'$Expression'.'|'.0]", (path ? lpath_42 : null)])
                 // .'$openapi#Callback'.'$Expression'.'|'.1
-                res = json_model_33(pval, (path ? lpath_58 : null), rep)
+                res = json_model_33(pval, (path ? lpath_42 : null), rep)
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", (path ? lpath_58 : null)])
+                    rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$openapi#Callback'.'$Expression'.'|'.1]", (path ? lpath_42 : null)])
             }
             if (res)
             {
@@ -5326,7 +3459,7 @@ function json_model_27(val, path, rep)
             }
             else
             {
-                rep !== null && rep.push(["no model matched [.'$openapi#Callback'.'$Expression'.'|']", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["no model matched [.'$openapi#Callback'.'$Expression'.'|']", (path ? lpath_42 : null)])
                 return false
             }
         }
@@ -5336,7 +3469,7 @@ function json_model_27(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Callback']", (path ? lpath_58 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#Callback']", (path ? lpath_42 : null)])
             return false
         }
     }
@@ -5360,52 +3493,53 @@ function json_model_30(val, path, rep)
     // .'$openapi#Link'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.857
         // .'$openapi#Link'.'|'
         res = true
-        let compats_15 = 3
-        let must_0_15 = 0
-        let must_1_15 = 0
-        for (const [prop_15, pval_15] of Object.entries(val))
+        let compats_11 = 3
+        let must_0_11 = 0
+        let must_1_11 = 0
+        for (const [prop_11, pval_11] of Object.entries(val))
         {
-            if (prop_15 == "operationRef")
-            {
-                // .'$openapi#Link'.'|'.*.operationRef
-                res = typeof pval_15 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Link'.'|'.*.operationRef]", path])
-                compats_15 &= 0x1
-                must_0_15 += 1
-            }
-            else if (prop_15 == "operationId")
+            if (prop_11 == "operationId")
             {
                 // .'$openapi#Link'.'|'.*.operationId
-                res = typeof pval_15 == 'string'
+                res = typeof pval_11 == 'string'
                 if (! res)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Link'.'|'.*.operationId]", path])
-                compats_15 &= 0x2
-                must_1_15 += 1
+                compats_11 &= 0x2
+                must_1_11 += 1
             }
-            else if (prop_15 == "parameters")
-                // .'$openapi#Link'.'|'.*.parameters
-                res = pval_15 !== null && typeof pval_15 == 'object' && !Array.isArray(pval_15)
-            else if (prop_15 == "requestBody")
-                // .'$openapi#Link'.'|'.*.requestBody
-                res = true
-            else if (prop_15 == "description")
+            else if (prop_11 == "operationRef")
             {
-                // .'$openapi#Link'.'|'.*.description
-                res = typeof pval_15 == 'string'
+                // .'$openapi#Link'.'|'.*.operationRef
+                res = typeof pval_11 == 'string'
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Link'.'|'.*.description]", path])
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Link'.'|'.*.operationRef]", path])
+                compats_11 &= 0x1
+                must_0_11 += 1
             }
-            else if (prop_15 == "server")
+            else if (prop_11 == "server")
             {
                 // .'$openapi#Link'.'|'.*.server
-                res = json_model_10(pval_15, path, rep)
+                res = json_model_10(pval_11, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected value for model \"$Server\" [.'$openapi#Link'.'|'.*.server]", path])
             }
-            else if (prop_15.startsWith("x-"))
+            else if (prop_11 == "parameters")
+                // .'$openapi#Link'.'|'.*.parameters
+                res = pval_11 !== null && typeof pval_11 == 'object' && !Array.isArray(pval_11)
+            else if (prop_11 == "description")
+            {
+                // .'$openapi#Link'.'|'.*.description
+                res = typeof pval_11 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Link'.'|'.*.description]", path])
+            }
+            else if (prop_11 == "requestBody")
+                // .'$openapi#Link'.'|'.*.requestBody
+                res = true
+            else if (prop_11.startsWith("x-"))
                 // .'$openapi#Link'.'|'.*.'/^x-/'
                 res = true
             else
@@ -5414,7 +3548,7 @@ function json_model_30(val, path, rep)
                 res = false
                 rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Link'.'|']", path])
             }
-            if (compats_15 == 0x0)
+            if (compats_11 == 0x0)
             {
                 res = false
                 rep !== null && rep.push(["no compatible object left [.'$openapi#Link'.'|']", path])
@@ -5425,7 +3559,7 @@ function json_model_30(val, path, rep)
         if (res)
         {
             // must checks
-            res = (compats_15 & 0x1) != 0 && must_0_15 == 1 || (compats_15 & 0x2) != 0 && must_1_15 == 1
+            res = (compats_11 & 0x1) != 0 && must_0_11 == 1 || (compats_11 & 0x2) != 0 && must_1_11 == 1
             if (! res)
                 rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Link'.'|']", path])
         }
@@ -5441,7 +3575,7 @@ function json_model_30(val, path, rep)
 }
 
 // object .'$openapi#Header'.'|'.*.examples
-function _jm_obj_47(val, path, rep)
+function _jm_obj_31(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5451,67 +3585,68 @@ function _jm_obj_47(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_59 = path ? path.concat([prop]) : null
+        let lpath_43 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Header'.'|'.*.examples.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
         {
+            // property pressure: 0.750
             // .'$openapi#Header'.'|'.*.examples.''.'|'
             res = true
-            let compats_17 = 3
-            let must_1_17 = 0
-            for (const [prop_17, pval_17] of Object.entries(pval))
+            let compats_13 = 3
+            let must_1_13 = 0
+            for (const [prop_13, pval_13] of Object.entries(pval))
             {
-                if (prop_17 == "$ref")
+                if (prop_13 == "$ref")
                 {
                     // .'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = typeof pval_17 == 'string' && jm_is_url_rel(pval_17, (path ? lpath_59 : null), rep)
+                    res = typeof pval_13 == 'string' && jm_is_url_rel(pval_13, (path ? lpath_43 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_59 : null)])
-                    compats_17 &= 0x2
-                    must_1_17 += 1
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_43 : null)])
+                    compats_13 &= 0x2
+                    must_1_13 += 1
                 }
-                else if (prop_17 == "summary")
+                else if (prop_13 == "summary")
                 {
                     // .'$openapi#Header'.'|'.*.examples.''.'|'.*.summary
-                    res = typeof pval_17 == 'string'
+                    res = typeof pval_13 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_59 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_43 : null)])
                 }
-                else if (prop_17 == "description")
+                else if (prop_13 == "description")
                 {
                     // .'$openapi#Header'.'|'.*.examples.''.'|'.*.description
-                    res = typeof pval_17 == 'string'
+                    res = typeof pval_13 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_59 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_43 : null)])
                 }
-                else if (prop_17 == "value")
+                else if (prop_13 == "value")
                 {
                     // .'$openapi#Header'.'|'.*.examples.''.'|'.*.value
                     res = true
-                    compats_17 &= 0x1
+                    compats_13 &= 0x1
                 }
-                else if (prop_17 == "externalValue")
+                else if (prop_13 == "externalValue")
                 {
                     // .'$openapi#Header'.'|'.*.examples.''.'|'.*.externalValue
-                    res = typeof pval_17 == 'string'
+                    res = typeof pval_13 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_59 : null)])
-                    compats_17 &= 0x1
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_43 : null)])
+                    compats_13 &= 0x1
                 }
-                else if (prop_17.startsWith("x-"))
+                else if (prop_13.startsWith("x-"))
                     // .'$openapi#Header'.'|'.*.examples.''.'|'.*.'/^x-/'
                     res = true
                 else
                 {
                     // closed
                     res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_59 : null)])
+                    rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
                 }
-                if (compats_17 == 0x0)
+                if (compats_13 == 0x0)
                 {
                     res = false
-                    rep !== null && rep.push(["no compatible object left [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_59 : null)])
+                    rep !== null && rep.push(["no compatible object left [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
                 }
                 if (! res)
                     break
@@ -5519,17 +3654,17 @@ function _jm_obj_47(val, path, rep)
             if (res)
             {
                 // must checks
-                res = (compats_17 & 0x1) != 0 || (compats_17 & 0x2) != 0 && must_1_17 == 1
+                res = (compats_13 & 0x1) != 0 || (compats_13 & 0x2) != 0 && must_1_13 == 1
                 if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_59 : null)])
+                    rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
             }
             else
-                rep !== null && rep.push(["unexpected object [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_59 : null)])
+                rep !== null && rep.push(["unexpected object [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
         }
         else
         {
             res = false
-            rep !== null && rep.push(["unexpected type [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_59 : null)])
+            rep !== null && rep.push(["unexpected type [.'$openapi#Header'.'|'.*.examples.''.'|']", (path ? lpath_43 : null)])
         }
         if (! res)
             return false
@@ -5538,7 +3673,7 @@ function _jm_obj_47(val, path, rep)
 }
 
 // object .'$openapi#Header'.'|'.*.content.'@'
-function _jm_obj_48(val, path, rep)
+function _jm_obj_32(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5548,13 +3683,13 @@ function _jm_obj_48(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_60 = path ? path.concat([prop]) : null
+        let lpath_44 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#Header'.'|'.*.content.'@'.''
-        res = json_model_23(pval, (path ? lpath_60 : null), rep)
+        res = json_model_23(pval, (path ? lpath_44 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.*.content.'@'.'']", (path ? lpath_60 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$openapi#Header'.'|'.*.content.'@'.'']", (path ? lpath_44 : null)])
             return false
         }
     }
@@ -5569,96 +3704,97 @@ function json_model_31(val, path, rep)
     // .'$openapi#Header'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.727
         // .'$openapi#Header'.'|'
         res = true
-        let compats_16 = 3
-        let must_1_16 = 0
-        for (const [prop_16, pval_16] of Object.entries(val))
+        let compats_12 = 3
+        let must_1_12 = 0
+        for (const [prop_12, pval_12] of Object.entries(val))
         {
-            if (prop_16 == "content")
+            if (prop_12 == "content")
             {
                 // .'$openapi#Header'.'|'.*.content
                 // .'$openapi#Header'.'|'.*.content.'@'
-                res = _jm_obj_48(pval_16, path, rep)
+                res = _jm_obj_32(pval_12, path, rep)
                 if (res)
                 {
-                    let ival_5 = Object.keys(pval_16).length
-                    res = ival_5 == 1
+                    let ival_1 = Object.keys(pval_12).length
+                    res = ival_1 == 1
                     if (! res)
                         rep !== null && rep.push(["constraints failed [.'$openapi#Header'.'|'.*.content]", path])
                 }
                 else
                     rep !== null && rep.push(["unexpected element [.'$openapi#Header'.'|'.*.content.'@']", path])
-                compats_16 &= 0x2
-                must_1_16 += 1
+                compats_12 &= 0x2
+                must_1_12 += 1
             }
-            else if (prop_16 == "description")
-            {
-                // .'$openapi#Header'.'|'.*.description
-                res = typeof pval_16 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.description]", path])
-            }
-            else if (prop_16 == "required")
-            {
-                // .'$openapi#Header'.'|'.*.required
-                res = typeof pval_16 == 'boolean'
-                if (! res)
-                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.required]", path])
-            }
-            else if (prop_16 == "deprecated")
-            {
-                // .'$openapi#Header'.'|'.*.deprecated
-                res = typeof pval_16 == 'boolean'
-                if (! res)
-                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.deprecated]", path])
-            }
-            else if (prop_16 == "style")
+            else if (prop_12 == "style")
             {
                 // .'$openapi#Header'.'|'.*.style
-                res = typeof pval_16 == 'string' && pval_16 == "simple"
+                res = typeof pval_12 == 'string' && pval_12 == "simple"
                 if (! res)
                     rep !== null && rep.push(["unexpected value for model \"_simple\" [.'$openapi#Header'.'|'.*.style]", path])
             }
-            else if (prop_16 == "explode")
+            else if (prop_12 == "required")
             {
-                // .'$openapi#Header'.'|'.*.explode
-                res = typeof pval_16 == 'boolean'
+                // .'$openapi#Header'.'|'.*.required
+                res = typeof pval_12 == 'boolean'
                 if (! res)
-                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.explode]", path])
-                compats_16 &= 0x1
+                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.required]", path])
             }
-            else if (prop_16 == "allowReserved")
+            else if (prop_12 == "deprecated")
             {
-                // .'$openapi#Header'.'|'.*.allowReserved
-                res = typeof pval_16 == 'boolean'
+                // .'$openapi#Header'.'|'.*.deprecated
+                res = typeof pval_12 == 'boolean'
                 if (! res)
-                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.allowReserved]", path])
-                compats_16 &= 0x1
+                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.deprecated]", path])
             }
-            else if (prop_16 == "example")
+            else if (prop_12 == "description")
+            {
+                // .'$openapi#Header'.'|'.*.description
+                res = typeof pval_12 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Header'.'|'.*.description]", path])
+            }
+            else if (prop_12 == "model")
+            {
+                // .'$openapi#Header'.'|'.*.model
+                res = json_model_102(pval_12, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.*.model]", path])
+                compats_12 &= 0x1
+            }
+            else if (prop_12 == "example")
             {
                 // .'$openapi#Header'.'|'.*.example
                 res = true
-                compats_16 &= 0x1
+                compats_12 &= 0x1
             }
-            else if (prop_16 == "examples")
+            else if (prop_12 == "explode")
+            {
+                // .'$openapi#Header'.'|'.*.explode
+                res = typeof pval_12 == 'boolean'
+                if (! res)
+                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.explode]", path])
+                compats_12 &= 0x1
+            }
+            else if (prop_12 == "examples")
             {
                 // .'$openapi#Header'.'|'.*.examples
-                res = _jm_obj_47(pval_16, path, rep)
+                res = _jm_obj_31(pval_12, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected element [.'$openapi#Header'.'|'.*.examples]", path])
-                compats_16 &= 0x1
+                compats_12 &= 0x1
             }
-            else if (prop_16 == "model")
+            else if (prop_12 == "allowReserved")
             {
-                // .'$openapi#Header'.'|'.*.model
-                res = json_model_102(pval_16, path, rep)
+                // .'$openapi#Header'.'|'.*.allowReserved
+                res = typeof pval_12 == 'boolean'
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#Header'.'|'.*.model]", path])
-                compats_16 &= 0x1
+                    rep !== null && rep.push(["not a bool [.'$openapi#Header'.'|'.*.allowReserved]", path])
+                compats_12 &= 0x1
             }
-            else if (prop_16.startsWith("x-"))
+            else if (prop_12.startsWith("x-"))
                 // .'$openapi#Header'.'|'.*.'/^x-/'
                 res = true
             else
@@ -5667,7 +3803,7 @@ function json_model_31(val, path, rep)
                 res = false
                 rep !== null && rep.push(["unexpected prop on closed object [.'$openapi#Header'.'|']", path])
             }
-            if (compats_16 == 0x0)
+            if (compats_12 == 0x0)
             {
                 res = false
                 rep !== null && rep.push(["no compatible object left [.'$openapi#Header'.'|']", path])
@@ -5678,7 +3814,7 @@ function json_model_31(val, path, rep)
         if (res)
         {
             // must checks
-            res = (compats_16 & 0x1) != 0 || (compats_16 & 0x2) != 0 && must_1_16 == 1
+            res = (compats_12 & 0x1) != 0 || (compats_12 & 0x2) != 0 && must_1_12 == 1
             if (! res)
                 rep !== null && rep.push(["failed mandatory prop check [.'$openapi#Header'.'|']", path])
         }
@@ -5706,7 +3842,7 @@ function json_model_32(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_61 = path ? path.concat([prop]) : null
+        let lpath_45 = path ? path.concat([prop]) : null
         if (prop == "name")
         {
             // handle must name property
@@ -5715,8 +3851,8 @@ function json_model_32(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Tag'.name]", (path ? lpath_61 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Tag'.name]", (path ? lpath_61 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Tag'.name]", (path ? lpath_45 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Tag'.name]", (path ? lpath_45 : null)])
                 return false
             }
             continue
@@ -5728,8 +3864,8 @@ function json_model_32(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Tag'.description]", (path ? lpath_61 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Tag'.description]", (path ? lpath_61 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Tag'.description]", (path ? lpath_45 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Tag'.description]", (path ? lpath_45 : null)])
                 return false
             }
             continue
@@ -5738,11 +3874,11 @@ function json_model_32(val, path, rep)
         {
             // handle may externalDocs property
             // .'$openapi#Tag'.externalDocs
-            res = json_model_16(pval, (path ? lpath_61 : null), rep)
+            res = json_model_16(pval, (path ? lpath_45 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", (path ? lpath_61 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Tag'.externalDocs]", (path ? lpath_61 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$ExternalDocumentation\" [.'$openapi#Tag'.externalDocs]", (path ? lpath_45 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Tag'.externalDocs]", (path ? lpath_45 : null)])
                 return false
             }
             continue
@@ -5753,7 +3889,7 @@ function json_model_32(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#Tag']", (path ? lpath_61 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#Tag']", (path ? lpath_45 : null)])
             return false
         }
     }
@@ -5782,17 +3918,17 @@ function json_model_33(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_62 = path ? path.concat([prop]) : null
+        let lpath_46 = path ? path.concat([prop]) : null
         if (prop == "$ref")
         {
             // handle must $ref property
             must_count += 1
             // .'$openapi#Reference'.'$ref'
-            res = typeof pval == 'string' && jm_is_url_rel(pval, (path ? lpath_62 : null), rep)
+            res = typeof pval == 'string' && jm_is_url_rel(pval, (path ? lpath_46 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Reference'.'$ref']", (path ? lpath_62 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Reference'.'$ref']", (path ? lpath_62 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$openapi#Reference'.'$ref']", (path ? lpath_46 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#Reference'.'$ref']", (path ? lpath_46 : null)])
                 return false
             }
             continue
@@ -5804,8 +3940,8 @@ function json_model_33(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Reference'.summary]", (path ? lpath_62 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Reference'.summary]", (path ? lpath_62 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Reference'.summary]", (path ? lpath_46 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Reference'.summary]", (path ? lpath_46 : null)])
                 return false
             }
             continue
@@ -5817,13 +3953,13 @@ function json_model_33(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Reference'.description]", (path ? lpath_62 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Reference'.description]", (path ? lpath_62 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#Reference'.description]", (path ? lpath_46 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#Reference'.description]", (path ? lpath_46 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$openapi#Reference']", (path ? lpath_62 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$openapi#Reference']", (path ? lpath_46 : null)])
         return false
     }
     if (must_count != 1)
@@ -5840,7 +3976,7 @@ function json_model_33(val, path, rep)
 
 
 // object .'$openapi#SecurityScheme'.'|'.0
-function _jm_obj_49(val, path, rep)
+function _jm_obj_33(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5851,7 +3987,7 @@ function _jm_obj_49(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_63 = path ? path.concat([prop]) : null
+        let lpath_47 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -5860,8 +3996,8 @@ function _jm_obj_49(val, path, rep)
             res = typeof pval == 'string' && pval == "apiKey"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? lpath_63 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_apiKey\" [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? lpath_47 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.type]", (path ? lpath_47 : null)])
                 return false
             }
             continue
@@ -5874,8 +4010,8 @@ function _jm_obj_49(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? lpath_63 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? lpath_47 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.name]", (path ? lpath_47 : null)])
                 return false
             }
             continue
@@ -5885,11 +4021,11 @@ function _jm_obj_49(val, path, rep)
             // handle must in property
             must_count += 1
             // .'$openapi#SecurityScheme'.'|'.0.in
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_5.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_1.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", (path ? lpath_63 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["value not in enum [.'$openapi#SecurityScheme'.'|'.0.in.'|']", (path ? lpath_47 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.0.in]", (path ? lpath_47 : null)])
                 return false
             }
             continue
@@ -5901,8 +4037,8 @@ function _jm_obj_49(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? lpath_63 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? lpath_47 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.0.description]", (path ? lpath_47 : null)])
                 return false
             }
             continue
@@ -5913,7 +4049,7 @@ function _jm_obj_49(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", (path ? lpath_63 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.0]", (path ? lpath_47 : null)])
             return false
         }
     }
@@ -5936,7 +4072,7 @@ function _jm_obj_49(val, path, rep)
 const _jm_re_4 = (s) => _jm_re_4_re.exec(s) !== null
 
 // object .'$openapi#SecurityScheme'.'|'.1
-function _jm_obj_50(val, path, rep)
+function _jm_obj_34(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5947,7 +4083,7 @@ function _jm_obj_50(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_64 = path ? path.concat([prop]) : null
+        let lpath_48 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -5956,8 +4092,8 @@ function _jm_obj_50(val, path, rep)
             res = typeof pval == 'string' && pval == "http"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? lpath_64 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? lpath_64 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.type]", (path ? lpath_48 : null)])
                 return false
             }
             continue
@@ -5968,11 +4104,11 @@ function _jm_obj_50(val, path, rep)
             must_count += 1
             // .'$openapi#SecurityScheme'.'|'.1.scheme
             // "/bearer/i"
-            res = typeof pval == 'string' && _jm_re_4(pval, (path ? lpath_64 : null), rep)
+            res = typeof pval == 'string' && _jm_re_4(pval, (path ? lpath_48 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? lpath_64 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? lpath_64 : null)])
+                rep !== null && rep.push(["unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? lpath_48 : null)])
                 return false
             }
             continue
@@ -5984,8 +4120,8 @@ function _jm_obj_50(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_64 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_64 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_48 : null)])
                 return false
             }
             continue
@@ -5997,8 +4133,8 @@ function _jm_obj_50(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? lpath_64 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? lpath_64 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? lpath_48 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.1.description]", (path ? lpath_48 : null)])
                 return false
             }
             continue
@@ -6009,7 +4145,7 @@ function _jm_obj_50(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", (path ? lpath_64 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.1]", (path ? lpath_48 : null)])
             return false
         }
     }
@@ -6028,7 +4164,7 @@ function _jm_obj_50(val, path, rep)
 }
 
 // object .'$openapi#SecurityScheme'.'|'.2
-function _jm_obj_51(val, path, rep)
+function _jm_obj_35(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6039,7 +4175,7 @@ function _jm_obj_51(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_65 = path ? path.concat([prop]) : null
+        let lpath_49 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -6048,8 +4184,8 @@ function _jm_obj_51(val, path, rep)
             res = typeof pval == 'string' && pval == "http"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? lpath_65 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? lpath_65 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? lpath_49 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.type]", (path ? lpath_49 : null)])
                 return false
             }
             continue
@@ -6062,8 +4198,8 @@ function _jm_obj_51(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? lpath_65 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? lpath_65 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? lpath_49 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.2.scheme]", (path ? lpath_49 : null)])
                 return false
             }
             continue
@@ -6075,8 +4211,8 @@ function _jm_obj_51(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? lpath_65 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? lpath_65 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? lpath_49 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.2.description]", (path ? lpath_49 : null)])
                 return false
             }
             continue
@@ -6087,7 +4223,7 @@ function _jm_obj_51(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", (path ? lpath_65 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.2]", (path ? lpath_49 : null)])
             return false
         }
     }
@@ -6106,7 +4242,7 @@ function _jm_obj_51(val, path, rep)
 }
 
 // object .'$openapi#SecurityScheme'.'|'.3
-function _jm_obj_52(val, path, rep)
+function _jm_obj_36(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6117,7 +4253,7 @@ function _jm_obj_52(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_66 = path ? path.concat([prop]) : null
+        let lpath_50 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -6126,8 +4262,8 @@ function _jm_obj_52(val, path, rep)
             res = typeof pval == 'string' && pval == "mutualTLS"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_mutualTLS\" [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? lpath_66 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? lpath_66 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_mutualTLS\" [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? lpath_50 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.3.type]", (path ? lpath_50 : null)])
                 return false
             }
             continue
@@ -6139,8 +4275,8 @@ function _jm_obj_52(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? lpath_66 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? lpath_66 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? lpath_50 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.3.description]", (path ? lpath_50 : null)])
                 return false
             }
             continue
@@ -6151,7 +4287,7 @@ function _jm_obj_52(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", (path ? lpath_66 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.3]", (path ? lpath_50 : null)])
             return false
         }
     }
@@ -6168,7 +4304,7 @@ function _jm_obj_52(val, path, rep)
 }
 
 // object .'$openapi#SecurityScheme'.'|'.4
-function _jm_obj_53(val, path, rep)
+function _jm_obj_37(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6179,7 +4315,7 @@ function _jm_obj_53(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_67 = path ? path.concat([prop]) : null
+        let lpath_51 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -6188,8 +4324,8 @@ function _jm_obj_53(val, path, rep)
             res = typeof pval == 'string' && pval == "oauth2"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? lpath_67 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? lpath_67 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_oauth2\" [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? lpath_51 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.type]", (path ? lpath_51 : null)])
                 return false
             }
             continue
@@ -6199,11 +4335,11 @@ function _jm_obj_53(val, path, rep)
             // handle must flows property
             must_count += 1
             // .'$openapi#SecurityScheme'.'|'.4.flows
-            res = json_model_48(pval, (path ? lpath_67 : null), rep)
+            res = json_model_48(pval, (path ? lpath_51 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.4.flows]", (path ? lpath_67 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.flows]", (path ? lpath_67 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$OAuthFlows\" [.'$openapi#SecurityScheme'.'|'.4.flows]", (path ? lpath_51 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.4.flows]", (path ? lpath_51 : null)])
                 return false
             }
             continue
@@ -6215,8 +4351,8 @@ function _jm_obj_53(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? lpath_67 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? lpath_67 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? lpath_51 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.4.description]", (path ? lpath_51 : null)])
                 return false
             }
             continue
@@ -6227,7 +4363,7 @@ function _jm_obj_53(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", (path ? lpath_67 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.4]", (path ? lpath_51 : null)])
             return false
         }
     }
@@ -6246,7 +4382,7 @@ function _jm_obj_53(val, path, rep)
 }
 
 // object .'$openapi#SecurityScheme'.'|'.5
-function _jm_obj_54(val, path, rep)
+function _jm_obj_38(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6257,7 +4393,7 @@ function _jm_obj_54(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_68 = path ? path.concat([prop]) : null
+        let lpath_52 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -6266,8 +4402,8 @@ function _jm_obj_54(val, path, rep)
             res = typeof pval == 'string' && pval == "openIdConnect"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.5.type]", (path ? lpath_68 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.type]", (path ? lpath_68 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_openIdConnect\" [.'$openapi#SecurityScheme'.'|'.5.type]", (path ? lpath_52 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.type]", (path ? lpath_52 : null)])
                 return false
             }
             continue
@@ -6277,11 +4413,11 @@ function _jm_obj_54(val, path, rep)
             // handle must openIdConnectUrl property
             must_count += 1
             // .'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_68 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_52 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_68 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_68 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_52 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_52 : null)])
                 return false
             }
             continue
@@ -6293,8 +4429,8 @@ function _jm_obj_54(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? lpath_68 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? lpath_68 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? lpath_52 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#SecurityScheme'.'|'.5.description]", (path ? lpath_52 : null)])
                 return false
             }
             continue
@@ -6305,7 +4441,7 @@ function _jm_obj_54(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", (path ? lpath_68 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#SecurityScheme'.'|'.5]", (path ? lpath_52 : null)])
             return false
         }
     }
@@ -6331,12 +4467,12 @@ function json_model_44(val, path, rep)
     let res = val !== null && typeof val == 'object' && !Array.isArray(val)
     if (res)
     {
-        let tag_1
-        if ((tag_1 = val.type) != null)
+        let tag_0
+        if ((tag_0 = val.type) != null)
         {
-            let fun_1 = _jm_map_1.get(tag_1)
-            if (fun_1 !== undefined)
-                res = fun_1(val, path, rep)
+            let fun_0 = _jm_map_0.get(tag_0)
+            if (fun_0 !== undefined)
+                res = fun_0(val, path, rep)
             else
             {
                 res = false
@@ -6354,7 +4490,7 @@ function json_model_44(val, path, rep)
     if (! res)
     {
         // .'$openapi#SecurityScheme'.'|'.2
-        res = _jm_obj_51(val, path, rep)
+        res = _jm_obj_35(val, path, rep)
         if (! res)
             rep !== null && rep.push(["unexpected element [.'$openapi#SecurityScheme'.'|'.2]", path])
     }
@@ -6362,7 +4498,7 @@ function json_model_44(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.implicit.scopes
-function _jm_obj_56(val, path, rep)
+function _jm_obj_40(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6372,13 +4508,13 @@ function _jm_obj_56(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_71 = path ? path.concat([prop]) : null
+        let lpath_55 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#OAuthFlows'.implicit.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.implicit.scopes.'']", (path ? lpath_71 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.implicit.scopes.'']", (path ? lpath_55 : null)])
             return false
         }
     }
@@ -6386,7 +4522,7 @@ function _jm_obj_56(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.implicit
-function _jm_obj_55(val, path, rep)
+function _jm_obj_39(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6397,17 +4533,17 @@ function _jm_obj_55(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_70 = path ? path.concat([prop]) : null
+        let lpath_54 = path ? path.concat([prop]) : null
         if (prop == "authorizationUrl")
         {
             // handle must authorizationUrl property
             must_count += 1
             // .'$openapi#OAuthFlows'.implicit.authorizationUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_70 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_54 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_70 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_70 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_54 : null)])
                 return false
             }
             continue
@@ -6417,11 +4553,11 @@ function _jm_obj_55(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$openapi#OAuthFlows'.implicit.scopes
-            res = _jm_obj_56(pval, (path ? lpath_70 : null), rep)
+            res = _jm_obj_40(pval, (path ? lpath_54 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.implicit.scopes]", (path ? lpath_70 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.scopes]", (path ? lpath_70 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.implicit.scopes]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.implicit.scopes]", (path ? lpath_54 : null)])
                 return false
             }
             continue
@@ -6430,11 +4566,11 @@ function _jm_obj_55(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$openapi#OAuthFlows'.implicit.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_70 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_54 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.refreshUrl]", (path ? lpath_70 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.implicit.refreshUrl]", (path ? lpath_70 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.implicit.refreshUrl]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.implicit.refreshUrl]", (path ? lpath_54 : null)])
                 return false
             }
             continue
@@ -6445,7 +4581,7 @@ function _jm_obj_55(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.implicit]", (path ? lpath_70 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.implicit]", (path ? lpath_54 : null)])
             return false
         }
     }
@@ -6464,7 +4600,7 @@ function _jm_obj_55(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.password.scopes
-function _jm_obj_58(val, path, rep)
+function _jm_obj_42(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6474,13 +4610,13 @@ function _jm_obj_58(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_73 = path ? path.concat([prop]) : null
+        let lpath_57 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#OAuthFlows'.password.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.password.scopes.'']", (path ? lpath_73 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.password.scopes.'']", (path ? lpath_57 : null)])
             return false
         }
     }
@@ -6488,7 +4624,7 @@ function _jm_obj_58(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.password
-function _jm_obj_57(val, path, rep)
+function _jm_obj_41(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6499,17 +4635,17 @@ function _jm_obj_57(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_72 = path ? path.concat([prop]) : null
+        let lpath_56 = path ? path.concat([prop]) : null
         if (prop == "tokenUrl")
         {
             // handle must tokenUrl property
             must_count += 1
             // .'$openapi#OAuthFlows'.password.tokenUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_72 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_56 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.tokenUrl]", (path ? lpath_72 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.password.tokenUrl]", (path ? lpath_72 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.tokenUrl]", (path ? lpath_56 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.password.tokenUrl]", (path ? lpath_56 : null)])
                 return false
             }
             continue
@@ -6519,11 +4655,11 @@ function _jm_obj_57(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$openapi#OAuthFlows'.password.scopes
-            res = _jm_obj_58(pval, (path ? lpath_72 : null), rep)
+            res = _jm_obj_42(pval, (path ? lpath_56 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.password.scopes]", (path ? lpath_72 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.password.scopes]", (path ? lpath_72 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.password.scopes]", (path ? lpath_56 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.password.scopes]", (path ? lpath_56 : null)])
                 return false
             }
             continue
@@ -6532,11 +4668,11 @@ function _jm_obj_57(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$openapi#OAuthFlows'.password.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_72 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_56 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.refreshUrl]", (path ? lpath_72 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.password.refreshUrl]", (path ? lpath_72 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.password.refreshUrl]", (path ? lpath_56 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.password.refreshUrl]", (path ? lpath_56 : null)])
                 return false
             }
             continue
@@ -6547,7 +4683,7 @@ function _jm_obj_57(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.password]", (path ? lpath_72 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.password]", (path ? lpath_56 : null)])
             return false
         }
     }
@@ -6566,7 +4702,7 @@ function _jm_obj_57(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.clientCredentials.scopes
-function _jm_obj_60(val, path, rep)
+function _jm_obj_44(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6576,13 +4712,13 @@ function _jm_obj_60(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_75 = path ? path.concat([prop]) : null
+        let lpath_59 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#OAuthFlows'.clientCredentials.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.clientCredentials.scopes.'']", (path ? lpath_75 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.clientCredentials.scopes.'']", (path ? lpath_59 : null)])
             return false
         }
     }
@@ -6590,7 +4726,7 @@ function _jm_obj_60(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.clientCredentials
-function _jm_obj_59(val, path, rep)
+function _jm_obj_43(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6601,17 +4737,17 @@ function _jm_obj_59(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_74 = path ? path.concat([prop]) : null
+        let lpath_58 = path ? path.concat([prop]) : null
         if (prop == "tokenUrl")
         {
             // handle must tokenUrl property
             must_count += 1
             // .'$openapi#OAuthFlows'.clientCredentials.tokenUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_74 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_58 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_74 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_58 : null)])
                 return false
             }
             continue
@@ -6621,11 +4757,11 @@ function _jm_obj_59(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$openapi#OAuthFlows'.clientCredentials.scopes
-            res = _jm_obj_60(pval, (path ? lpath_74 : null), rep)
+            res = _jm_obj_44(pval, (path ? lpath_58 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.clientCredentials.scopes]", (path ? lpath_74 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.scopes]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.clientCredentials.scopes]", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.clientCredentials.scopes]", (path ? lpath_58 : null)])
                 return false
             }
             continue
@@ -6634,11 +4770,11 @@ function _jm_obj_59(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$openapi#OAuthFlows'.clientCredentials.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_74 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_58 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_74 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_58 : null)])
                 return false
             }
             continue
@@ -6649,7 +4785,7 @@ function _jm_obj_59(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.clientCredentials]", (path ? lpath_74 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.clientCredentials]", (path ? lpath_58 : null)])
             return false
         }
     }
@@ -6668,7 +4804,7 @@ function _jm_obj_59(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.authorizationCode.scopes
-function _jm_obj_62(val, path, rep)
+function _jm_obj_46(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6678,13 +4814,13 @@ function _jm_obj_62(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_77 = path ? path.concat([prop]) : null
+        let lpath_61 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#OAuthFlows'.authorizationCode.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.authorizationCode.scopes.'']", (path ? lpath_77 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#OAuthFlows'.authorizationCode.scopes.'']", (path ? lpath_61 : null)])
             return false
         }
     }
@@ -6692,7 +4828,7 @@ function _jm_obj_62(val, path, rep)
 }
 
 // object .'$openapi#OAuthFlows'.authorizationCode
-function _jm_obj_61(val, path, rep)
+function _jm_obj_45(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6703,17 +4839,17 @@ function _jm_obj_61(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_76 = path ? path.concat([prop]) : null
+        let lpath_60 = path ? path.concat([prop]) : null
         if (prop == "authorizationUrl")
         {
             // handle must authorizationUrl property
             must_count += 1
             // .'$openapi#OAuthFlows'.authorizationCode.authorizationUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_76 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_60 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_76 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_60 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_60 : null)])
                 return false
             }
             continue
@@ -6723,11 +4859,11 @@ function _jm_obj_61(val, path, rep)
             // handle must tokenUrl property
             must_count += 1
             // .'$openapi#OAuthFlows'.authorizationCode.tokenUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_76 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_60 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_76 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_60 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_60 : null)])
                 return false
             }
             continue
@@ -6737,11 +4873,11 @@ function _jm_obj_61(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$openapi#OAuthFlows'.authorizationCode.scopes
-            res = _jm_obj_62(pval, (path ? lpath_76 : null), rep)
+            res = _jm_obj_46(pval, (path ? lpath_60 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.authorizationCode.scopes]", (path ? lpath_76 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.scopes]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.authorizationCode.scopes]", (path ? lpath_60 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#OAuthFlows'.authorizationCode.scopes]", (path ? lpath_60 : null)])
                 return false
             }
             continue
@@ -6750,11 +4886,11 @@ function _jm_obj_61(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$openapi#OAuthFlows'.authorizationCode.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_76 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_60 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_76 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_60 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_60 : null)])
                 return false
             }
             continue
@@ -6765,7 +4901,7 @@ function _jm_obj_61(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.authorizationCode]", (path ? lpath_76 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows'.authorizationCode]", (path ? lpath_60 : null)])
             return false
         }
     }
@@ -6797,16 +4933,16 @@ function json_model_48(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_69 = path ? path.concat([prop]) : null
+        let lpath_53 = path ? path.concat([prop]) : null
         if (prop == "implicit")
         {
             // handle may implicit property
             // .'$openapi#OAuthFlows'.implicit
-            res = _jm_obj_55(pval, (path ? lpath_69 : null), rep)
+            res = _jm_obj_39(pval, (path ? lpath_53 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.implicit]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.implicit]", (path ? lpath_53 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.implicit]", (path ? lpath_53 : null)])
                 return false
             }
             continue
@@ -6815,11 +4951,11 @@ function json_model_48(val, path, rep)
         {
             // handle may password property
             // .'$openapi#OAuthFlows'.password
-            res = _jm_obj_57(pval, (path ? lpath_69 : null), rep)
+            res = _jm_obj_41(pval, (path ? lpath_53 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.password]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.password]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.password]", (path ? lpath_53 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.password]", (path ? lpath_53 : null)])
                 return false
             }
             continue
@@ -6828,11 +4964,11 @@ function json_model_48(val, path, rep)
         {
             // handle may clientCredentials property
             // .'$openapi#OAuthFlows'.clientCredentials
-            res = _jm_obj_59(pval, (path ? lpath_69 : null), rep)
+            res = _jm_obj_43(pval, (path ? lpath_53 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.clientCredentials]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.clientCredentials]", (path ? lpath_53 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.clientCredentials]", (path ? lpath_53 : null)])
                 return false
             }
             continue
@@ -6841,11 +4977,11 @@ function json_model_48(val, path, rep)
         {
             // handle may authorizationCode property
             // .'$openapi#OAuthFlows'.authorizationCode
-            res = _jm_obj_61(pval, (path ? lpath_69 : null), rep)
+            res = _jm_obj_45(pval, (path ? lpath_53 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.authorizationCode]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["unexpected element [.'$openapi#OAuthFlows'.authorizationCode]", (path ? lpath_53 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#OAuthFlows'.authorizationCode]", (path ? lpath_53 : null)])
                 return false
             }
             continue
@@ -6856,7 +4992,7 @@ function json_model_48(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows']", (path ? lpath_69 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#OAuthFlows']", (path ? lpath_53 : null)])
             return false
         }
     }
@@ -6875,7 +5011,7 @@ function json_model_49(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_78 = path ? path.concat([prop]) : null
+        let lpath_62 = path ? path.concat([prop]) : null
         // handle other props
         // .'$openapi#SecurityRequirement'.''
         res = Array.isArray(pval)
@@ -6884,19 +5020,19 @@ function json_model_49(val, path, rep)
             for (let arr_10_idx = 0; arr_10_idx < pval.length; arr_10_idx++)
             {
                 let arr_10_item = pval[arr_10_idx]
-                let arr_10_lpath = (path ? lpath_78 : null) ? (path ? lpath_78 : null).concat([arr_10_idx]) : null
+                let arr_10_lpath = (path ? lpath_62 : null) ? (path ? lpath_62 : null).concat([arr_10_idx]) : null
                 // .'$openapi#SecurityRequirement'.''.0
                 res = typeof arr_10_item == 'string'
                 if (! res)
                 {
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", ((path ? lpath_78 : null) ? arr_10_lpath : null)])
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#SecurityRequirement'.''.0]", ((path ? lpath_62 : null) ? arr_10_lpath : null)])
                     break
                 }
             }
         }
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$openapi#SecurityRequirement'.'']", (path ? lpath_78 : null)])
+            rep !== null && rep.push(["not array or unexpected array [.'$openapi#SecurityRequirement'.'']", (path ? lpath_62 : null)])
             return false
         }
     }
@@ -7004,13 +5140,13 @@ function json_model_73(val, path, rep)
 const _jm_re_5 = (s) => _jm_re_5_re.exec(s) !== null
 
 // object .'$openapi#model#Element'.'|'.5
-function _jm_obj_63(val, path, rep)
+function _jm_obj_47(val, path, rep)
 {
     // value known to be an object
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_79 = path ? path.concat([prop]) : null
+        let lpath_63 = path ? path.concat([prop]) : null
         if (prop == "#")
         {
             // handle may # property
@@ -7018,20 +5154,20 @@ function _jm_obj_63(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", (path ? lpath_79 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.5.'#']", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.5.'#']", (path ? lpath_63 : null)])
                 return false
             }
             continue
         }
-        if (json_model_94(prop, (path ? lpath_79 : null), rep))
+        if (json_model_94(prop, (path ? lpath_63 : null), rep))
         {
             // handle 1 key props
             // .'$openapi#model#Element'.'|'.5.'$Prop'
-            res = json_model_102(pval, (path ? lpath_79 : null), rep)
+            res = json_model_102(pval, (path ? lpath_63 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", (path ? lpath_63 : null)])
                 return false
             }
         }
@@ -7041,7 +5177,7 @@ function _jm_obj_63(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.5]", (path ? lpath_79 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.5]", (path ? lpath_63 : null)])
             return false
         }
     }
@@ -7049,14 +5185,14 @@ function _jm_obj_63(val, path, rep)
 }
 
 // object .'$openapi#model#Element'.'|'.4
-function _jm_obj_64(val, path, rep)
+function _jm_obj_48(val, path, rep)
 {
     // value known to be an object
     let res
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_80 = path ? path.concat([prop]) : null
+        let lpath_64 = path ? path.concat([prop]) : null
         if (prop == "+")
         {
             // handle must + property
@@ -7068,20 +5204,20 @@ function _jm_obj_64(val, path, rep)
                 for (let arr_12_idx = 0; arr_12_idx < pval.length; arr_12_idx++)
                 {
                     let arr_12_item = pval[arr_12_idx]
-                    let arr_12_lpath = (path ? lpath_80 : null) ? (path ? lpath_80 : null).concat([arr_12_idx]) : null
+                    let arr_12_lpath = (path ? lpath_64 : null) ? (path ? lpath_64 : null).concat([arr_12_idx]) : null
                     // .'$openapi#model#Element'.'|'.4.'+'.0
-                    res = json_model_86(arr_12_item, ((path ? lpath_80 : null) ? arr_12_lpath : null), rep)
+                    res = json_model_86(arr_12_item, ((path ? lpath_64 : null) ? arr_12_lpath : null), rep)
                     if (! res)
                     {
-                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", ((path ? lpath_80 : null) ? arr_12_lpath : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.4.'+'.0]", ((path ? lpath_64 : null) ? arr_12_lpath : null)])
                         break
                     }
                 }
             }
             if (! res)
             {
-                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", (path ? lpath_80 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.4.'+']", (path ? lpath_64 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.4.'+']", (path ? lpath_64 : null)])
                 return false
             }
             continue
@@ -7093,8 +5229,8 @@ function _jm_obj_64(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", (path ? lpath_80 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.4.'#']", (path ? lpath_64 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", (path ? lpath_64 : null)])
                 return false
             }
             continue
@@ -7105,7 +5241,7 @@ function _jm_obj_64(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.4]", (path ? lpath_80 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.4]", (path ? lpath_64 : null)])
             return false
         }
     }
@@ -7122,14 +5258,14 @@ function _jm_obj_64(val, path, rep)
 }
 
 // object .'$openapi#model#Element'.'|'.3
-function _jm_obj_65(val, path, rep)
+function _jm_obj_49(val, path, rep)
 {
     // value known to be an object
     let res
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_81 = path ? path.concat([prop]) : null
+        let lpath_65 = path ? path.concat([prop]) : null
         if (prop == "^")
         {
             // handle must ^ property
@@ -7141,20 +5277,20 @@ function _jm_obj_65(val, path, rep)
                 for (let arr_13_idx = 0; arr_13_idx < pval.length; arr_13_idx++)
                 {
                     let arr_13_item = pval[arr_13_idx]
-                    let arr_13_lpath = (path ? lpath_81 : null) ? (path ? lpath_81 : null).concat([arr_13_idx]) : null
+                    let arr_13_lpath = (path ? lpath_65 : null) ? (path ? lpath_65 : null).concat([arr_13_idx]) : null
                     // .'$openapi#model#Element'.'|'.3.'^'.0
-                    res = json_model_86(arr_13_item, ((path ? lpath_81 : null) ? arr_13_lpath : null), rep)
+                    res = json_model_86(arr_13_item, ((path ? lpath_65 : null) ? arr_13_lpath : null), rep)
                     if (! res)
                     {
-                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", ((path ? lpath_81 : null) ? arr_13_lpath : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.3.'^'.0]", ((path ? lpath_65 : null) ? arr_13_lpath : null)])
                         break
                     }
                 }
             }
             if (! res)
             {
-                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", (path ? lpath_81 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", (path ? lpath_81 : null)])
+                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.3.'^']", (path ? lpath_65 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.3.'^']", (path ? lpath_65 : null)])
                 return false
             }
             continue
@@ -7166,8 +5302,8 @@ function _jm_obj_65(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", (path ? lpath_81 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", (path ? lpath_81 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.3.'#']", (path ? lpath_65 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", (path ? lpath_65 : null)])
                 return false
             }
             continue
@@ -7178,7 +5314,7 @@ function _jm_obj_65(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.3]", (path ? lpath_81 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.3]", (path ? lpath_65 : null)])
             return false
         }
     }
@@ -7195,14 +5331,14 @@ function _jm_obj_65(val, path, rep)
 }
 
 // object .'$openapi#model#Element'.'|'.2
-function _jm_obj_66(val, path, rep)
+function _jm_obj_50(val, path, rep)
 {
     // value known to be an object
     let res
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_82 = path ? path.concat([prop]) : null
+        let lpath_66 = path ? path.concat([prop]) : null
         if (prop == "&")
         {
             // handle must & property
@@ -7214,20 +5350,20 @@ function _jm_obj_66(val, path, rep)
                 for (let arr_14_idx = 0; arr_14_idx < pval.length; arr_14_idx++)
                 {
                     let arr_14_item = pval[arr_14_idx]
-                    let arr_14_lpath = (path ? lpath_82 : null) ? (path ? lpath_82 : null).concat([arr_14_idx]) : null
+                    let arr_14_lpath = (path ? lpath_66 : null) ? (path ? lpath_66 : null).concat([arr_14_idx]) : null
                     // .'$openapi#model#Element'.'|'.2.'&'.0
-                    res = json_model_86(arr_14_item, ((path ? lpath_82 : null) ? arr_14_lpath : null), rep)
+                    res = json_model_86(arr_14_item, ((path ? lpath_66 : null) ? arr_14_lpath : null), rep)
                     if (! res)
                     {
-                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", ((path ? lpath_82 : null) ? arr_14_lpath : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.2.'&'.0]", ((path ? lpath_66 : null) ? arr_14_lpath : null)])
                         break
                     }
                 }
             }
             if (! res)
             {
-                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", (path ? lpath_82 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", (path ? lpath_82 : null)])
+                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.2.'&']", (path ? lpath_66 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.2.'&']", (path ? lpath_66 : null)])
                 return false
             }
             continue
@@ -7239,8 +5375,8 @@ function _jm_obj_66(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", (path ? lpath_82 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", (path ? lpath_82 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.2.'#']", (path ? lpath_66 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", (path ? lpath_66 : null)])
                 return false
             }
             continue
@@ -7251,7 +5387,7 @@ function _jm_obj_66(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.2]", (path ? lpath_82 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.2]", (path ? lpath_66 : null)])
             return false
         }
     }
@@ -7268,14 +5404,14 @@ function _jm_obj_66(val, path, rep)
 }
 
 // object .'$openapi#model#Element'.'|'.1
-function _jm_obj_67(val, path, rep)
+function _jm_obj_51(val, path, rep)
 {
     // value known to be an object
     let res
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_83 = path ? path.concat([prop]) : null
+        let lpath_67 = path ? path.concat([prop]) : null
         if (prop == "|")
         {
             // handle must | property
@@ -7287,20 +5423,20 @@ function _jm_obj_67(val, path, rep)
                 for (let arr_15_idx = 0; arr_15_idx < pval.length; arr_15_idx++)
                 {
                     let arr_15_item = pval[arr_15_idx]
-                    let arr_15_lpath = (path ? lpath_83 : null) ? (path ? lpath_83 : null).concat([arr_15_idx]) : null
+                    let arr_15_lpath = (path ? lpath_67 : null) ? (path ? lpath_67 : null).concat([arr_15_idx]) : null
                     // .'$openapi#model#Element'.'|'.1.'|'.0
-                    res = json_model_86(arr_15_item, ((path ? lpath_83 : null) ? arr_15_lpath : null), rep)
+                    res = json_model_86(arr_15_item, ((path ? lpath_67 : null) ? arr_15_lpath : null), rep)
                     if (! res)
                     {
-                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", ((path ? lpath_83 : null) ? arr_15_lpath : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$CModel\" [.'$openapi#model#Element'.'|'.1.'|'.0]", ((path ? lpath_67 : null) ? arr_15_lpath : null)])
                         break
                     }
                 }
             }
             if (! res)
             {
-                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", (path ? lpath_83 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", (path ? lpath_83 : null)])
+                rep !== null && rep.push(["not array or unexpected array [.'$openapi#model#Element'.'|'.1.'|']", (path ? lpath_67 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.1.'|']", (path ? lpath_67 : null)])
                 return false
             }
             continue
@@ -7312,8 +5448,8 @@ function _jm_obj_67(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", (path ? lpath_83 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", (path ? lpath_83 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.1.'#']", (path ? lpath_67 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", (path ? lpath_67 : null)])
                 return false
             }
             continue
@@ -7324,7 +5460,7 @@ function _jm_obj_67(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.1]", (path ? lpath_83 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.1]", (path ? lpath_67 : null)])
             return false
         }
     }
@@ -7345,24 +5481,24 @@ const _jm_re_6 = (s) => _jm_re_6_re.exec(s) !== null
 const _jm_re_7 = (s) => _jm_re_7_re.exec(s) !== null
 
 // object .'$openapi#model#Element'.'|'.0
-function _jm_obj_68(val, path, rep)
+function _jm_obj_52(val, path, rep)
 {
     // value known to be an object
     let res
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_84 = path ? path.concat([prop]) : null
+        let lpath_68 = path ? path.concat([prop]) : null
         if (prop == "@")
         {
             // handle must @ property
             must_count += 1
             // .'$openapi#model#Element'.'|'.0.'@'
-            res = json_model_102(pval, (path ? lpath_84 : null), rep)
+            res = json_model_102(pval, (path ? lpath_68 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", (path ? lpath_84 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.0.'@']", (path ? lpath_68 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$openapi#model#Element'.'|'.0.'@']", (path ? lpath_68 : null)])
                 return false
             }
             continue
@@ -7374,8 +5510,8 @@ function _jm_obj_68(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", (path ? lpath_84 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$openapi#model#Element'.'|'.0.'#']", (path ? lpath_68 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.0.'#']", (path ? lpath_68 : null)])
                 return false
             }
             continue
@@ -7387,8 +5523,8 @@ function _jm_obj_68(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$openapi#model#Element'.'|'.0.'!']", (path ? lpath_84 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["not a bool [.'$openapi#model#Element'.'|'.0.'!']", (path ? lpath_68 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", (path ? lpath_68 : null)])
                 return false
             }
             continue
@@ -7401,10 +5537,10 @@ function _jm_obj_68(val, path, rep)
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
-            res = json_model_80(pval, (path ? lpath_84 : null), rep)
+            res = json_model_80(pval, (path ? lpath_68 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", (path ? lpath_68 : null)])
                 return false
             }
         }
@@ -7412,16 +5548,16 @@ function _jm_obj_68(val, path, rep)
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
-            res = json_model_81(pval, (path ? lpath_84 : null), rep)
+            res = json_model_81(pval, (path ? lpath_68 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$EqValue\" [.'$openapi#model#Element'.'|'.0.'/^(=|!=)$/']", (path ? lpath_68 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.0]", (path ? lpath_84 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$openapi#model#Element'.'|'.0]", (path ? lpath_68 : null)])
             return false
         }
     }
@@ -7445,32 +5581,32 @@ function json_model_97(val, path, rep)
     if (res)
     {
         // .'$openapi#model#Element'.'|'.0
-        res = _jm_obj_68(val, path, rep)
+        res = _jm_obj_52(val, path, rep)
         if (! res)
         {
             rep !== null && rep.push(["unexpected element [.'$openapi#model#Element'.'|'.0]", path])
             // .'$openapi#model#Element'.'|'.1
-            res = _jm_obj_67(val, path, rep)
+            res = _jm_obj_51(val, path, rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected element [.'$openapi#model#Element'.'|'.1]", path])
                 // .'$openapi#model#Element'.'|'.2
-                res = _jm_obj_66(val, path, rep)
+                res = _jm_obj_50(val, path, rep)
                 if (! res)
                 {
                     rep !== null && rep.push(["unexpected element [.'$openapi#model#Element'.'|'.2]", path])
                     // .'$openapi#model#Element'.'|'.3
-                    res = _jm_obj_65(val, path, rep)
+                    res = _jm_obj_49(val, path, rep)
                     if (! res)
                     {
                         rep !== null && rep.push(["unexpected element [.'$openapi#model#Element'.'|'.3]", path])
                         // .'$openapi#model#Element'.'|'.4
-                        res = _jm_obj_64(val, path, rep)
+                        res = _jm_obj_48(val, path, rep)
                         if (! res)
                         {
                             rep !== null && rep.push(["unexpected element [.'$openapi#model#Element'.'|'.4]", path])
                             // .'$openapi#model#Element'.'|'.5
-                            res = _jm_obj_63(val, path, rep)
+                            res = _jm_obj_47(val, path, rep)
                             if (! res)
                                 rep !== null && rep.push(["unexpected element [.'$openapi#model#Element'.'|'.5]", path])
                         }
@@ -7609,7 +5745,7 @@ function json_model_94(val, path, rep)
 function json_model_70(val, path, rep)
 {
     // .'$openapi#model#StrPredef'
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_6.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_2.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.'$openapi#model#StrPredef'.'|']", path])
     return res
@@ -7834,7 +5970,7 @@ function json_model_101(val, path, rep)
 function json_model_82(val, path, rep)
 {
     // .'$openapi#model#ValModel'
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_7.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_3.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.'$openapi#model#ValModel'.'|']", path])
     return res
@@ -7892,7 +6028,7 @@ function json_model_83(val, path, rep)
 function json_model_71(val, path, rep)
 {
     // .'$openapi#model#PreDef'
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_8.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_4.has(val)
     if (! res)
     {
         rep !== null && rep.push(["value not in enum [.'$openapi#model#PreDef'.'|']", path])
@@ -7938,86 +6074,68 @@ export function check_model_init()
     {
         initialized = true;
         runtime.jm_set_rx(RegExp)
-        _jm_cst_0.add("matrix")
-        _jm_cst_0.add("label")
-        _jm_cst_0.add("simple")
-        _jm_cst_1.add("matrix")
-        _jm_cst_1.add("label")
-        _jm_cst_1.add("simple")
-        _jm_cst_2.add("form")
-        _jm_cst_2.add("spaceDelimited")
-        _jm_cst_2.add("pipeDelimited")
-        _jm_cst_2.add("deepObject")
-        _jm_cst_3.add("form")
-        _jm_cst_3.add("spaceDelimited")
-        _jm_cst_3.add("pipeDelimited")
-        _jm_cst_3.add("deepObject")
-        _jm_map_0.set("path", _jm_obj_18)
-        _jm_map_0.set("header", _jm_obj_22)
-        _jm_map_0.set("query", _jm_obj_26)
-        _jm_map_0.set("cookie", _jm_obj_30)
-        _jm_cst_4.add("form")
-        _jm_cst_4.add("spaceDelimited")
-        _jm_cst_4.add("pipeDelimited")
-        _jm_cst_4.add("deepObject")
-        _jm_cst_5.add("query")
-        _jm_cst_5.add("header")
-        _jm_cst_5.add("cookie")
-        _jm_map_1.set("apiKey", _jm_obj_49)
-        _jm_map_1.set("http", _jm_obj_50)
-        _jm_map_1.set("mutualTLS", _jm_obj_52)
-        _jm_map_1.set("oauth2", _jm_obj_53)
-        _jm_map_1.set("openIdConnect", _jm_obj_54)
-        _jm_cst_6.add("$STRING")
-        _jm_cst_6.add("$DATE")
-        _jm_cst_6.add("$TIME")
-        _jm_cst_6.add("$TIMETZ")
-        _jm_cst_6.add("$DATETIME")
-        _jm_cst_6.add("$DURATION")
-        _jm_cst_6.add("$URL")
-        _jm_cst_6.add("$URL_REL")
-        _jm_cst_6.add("$URI")
-        _jm_cst_6.add("$HOST")
-        _jm_cst_6.add("$IP4")
-        _jm_cst_6.add("$IP6")
-        _jm_cst_6.add("$ETH")
-        _jm_cst_6.add("$EMAIL")
-        _jm_cst_6.add("$UUID")
-        _jm_cst_6.add("$REGEX")
-        _jm_cst_6.add("$EXREG")
-        _jm_cst_6.add("$JSON")
-        _jm_cst_6.add("$JSONPT")
-        _jm_cst_6.add("$SEMVER")
-        _jm_cst_6.add("$CARD")
-        _jm_cst_7.add(null)
-        _jm_cst_7.add(true)
-        _jm_cst_7.add(0)
-        _jm_cst_7.add(1)
-        _jm_cst_7.add(-1)
-        _jm_cst_7.add(0.0)
-        _jm_cst_7.add(1.0)
-        _jm_cst_7.add(-1.0)
-        _jm_cst_8.add("$NULL")
-        _jm_cst_8.add("$BOOL")
-        _jm_cst_8.add("$BOOLEAN")
-        _jm_cst_8.add("$FLOAT")
-        _jm_cst_8.add("$F16")
-        _jm_cst_8.add("$F32")
-        _jm_cst_8.add("$F64")
-        _jm_cst_8.add("$NUMBER")
-        _jm_cst_8.add("$RATE")
-        _jm_cst_8.add("$INT")
-        _jm_cst_8.add("$INTEGER")
-        _jm_cst_8.add("$I8")
-        _jm_cst_8.add("$I16")
-        _jm_cst_8.add("$I32")
-        _jm_cst_8.add("$I64")
-        _jm_cst_8.add("$U8")
-        _jm_cst_8.add("$U16")
-        _jm_cst_8.add("$U32")
-        _jm_cst_8.add("$U64")
-        _jm_cst_8.add("$NONE")
-        _jm_cst_8.add("$ANY")
+        _jm_cst_0.add("form")
+        _jm_cst_0.add("spaceDelimited")
+        _jm_cst_0.add("pipeDelimited")
+        _jm_cst_0.add("deepObject")
+        _jm_cst_1.add("query")
+        _jm_cst_1.add("header")
+        _jm_cst_1.add("cookie")
+        _jm_map_0.set("apiKey", _jm_obj_33)
+        _jm_map_0.set("http", _jm_obj_34)
+        _jm_map_0.set("mutualTLS", _jm_obj_36)
+        _jm_map_0.set("oauth2", _jm_obj_37)
+        _jm_map_0.set("openIdConnect", _jm_obj_38)
+        _jm_cst_2.add("$STRING")
+        _jm_cst_2.add("$DATE")
+        _jm_cst_2.add("$TIME")
+        _jm_cst_2.add("$TIMETZ")
+        _jm_cst_2.add("$DATETIME")
+        _jm_cst_2.add("$DURATION")
+        _jm_cst_2.add("$URL")
+        _jm_cst_2.add("$URL_REL")
+        _jm_cst_2.add("$URI")
+        _jm_cst_2.add("$HOST")
+        _jm_cst_2.add("$IP4")
+        _jm_cst_2.add("$IP6")
+        _jm_cst_2.add("$ETH")
+        _jm_cst_2.add("$EMAIL")
+        _jm_cst_2.add("$UUID")
+        _jm_cst_2.add("$REGEX")
+        _jm_cst_2.add("$EXREG")
+        _jm_cst_2.add("$JSON")
+        _jm_cst_2.add("$JSONPT")
+        _jm_cst_2.add("$SEMVER")
+        _jm_cst_2.add("$CARD")
+        _jm_cst_3.add(null)
+        _jm_cst_3.add(true)
+        _jm_cst_3.add(0)
+        _jm_cst_3.add(1)
+        _jm_cst_3.add(-1)
+        _jm_cst_3.add(0.0)
+        _jm_cst_3.add(1.0)
+        _jm_cst_3.add(-1.0)
+        _jm_cst_4.add("$NULL")
+        _jm_cst_4.add("$BOOL")
+        _jm_cst_4.add("$BOOLEAN")
+        _jm_cst_4.add("$FLOAT")
+        _jm_cst_4.add("$F16")
+        _jm_cst_4.add("$F32")
+        _jm_cst_4.add("$F64")
+        _jm_cst_4.add("$NUMBER")
+        _jm_cst_4.add("$RATE")
+        _jm_cst_4.add("$INT")
+        _jm_cst_4.add("$INTEGER")
+        _jm_cst_4.add("$I8")
+        _jm_cst_4.add("$I16")
+        _jm_cst_4.add("$I32")
+        _jm_cst_4.add("$I64")
+        _jm_cst_4.add("$U8")
+        _jm_cst_4.add("$U16")
+        _jm_cst_4.add("$U32")
+        _jm_cst_4.add("$U64")
+        _jm_cst_4.add("$NONE")
+        _jm_cst_4.add("$ANY")
         check_model_map.set("", json_model_6)
         check_model_map.set("openapi", json_model_6)
     }

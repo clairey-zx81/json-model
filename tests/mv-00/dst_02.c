@@ -37,6 +37,14 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 must_1_0 += 1;
                 must_2_0 += 1;
             }
+            else if (jm_str_eq_2(prop_0, 0x00000063))
+            {
+                res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 0;
+                compats_0 &= 0x38;
+                must_3_0 += 1;
+                must_4_0 += 1;
+                must_5_0 += 1;
+            }
             else if (jm_str_eq_2(prop_0, 0x00000064))
             {
                 res = json_is_boolean(pval_0);
@@ -56,14 +64,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 res = json_is_boolean(pval_0);
                 compats_0 &= 0x24;
                 must_2_0 += 1;
-                must_5_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000063))
-            {
-                res = json_is_integer(pval_0) && json_integer_value(pval_0) >= 0;
-                compats_0 &= 0x38;
-                must_3_0 += 1;
-                must_4_0 += 1;
                 must_5_0 += 1;
             }
             else

@@ -6668,6 +6668,7 @@ BEGIN
     IF res THEN
       -- .'$DependencyModel'.'&'.1
       IF JSONB_TYPEOF(val) = 'object' THEN
+        -- property pressure: 0.333
         -- .'$DependencyModel'.'&'.1.'|'
         res := TRUE;
         compats_0 := 7;
@@ -6675,16 +6676,7 @@ BEGIN
         must_1_0 := 0;
         must_2_0 := 0;
         FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-          IF prop_0 = 'role' THEN
-            -- .'$DependencyModel'.'&'.1.'|'.*.role
-            res := JSONB_TYPEOF(pval_0) = 'string';
-            IF res THEN
-              must_0_0 := must_0_0 + 1;
-            ELSE
-              compats_0 := compats_0 & 0x6;
-              res := TRUE;
-            END IF;
-          ELSEIF prop_0 = 'src' THEN
+          IF prop_0 = 'src' THEN
             -- .'$DependencyModel'.'&'.1.'|'.*.src
             res := JSONB_TYPEOF(pval_0) = 'string';
             IF res THEN
@@ -6700,6 +6692,15 @@ BEGIN
               must_2_0 := must_2_0 + 1;
             ELSE
               compats_0 := compats_0 & 0x3;
+              res := TRUE;
+            END IF;
+          ELSEIF prop_0 = 'role' THEN
+            -- .'$DependencyModel'.'&'.1.'|'.*.role
+            res := JSONB_TYPEOF(pval_0) = 'string';
+            IF res THEN
+              must_0_0 := must_0_0 + 1;
+            ELSE
+              compats_0 := compats_0 & 0x6;
               res := TRUE;
             END IF;
           ELSE

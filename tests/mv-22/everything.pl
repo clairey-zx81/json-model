@@ -1711,6 +1711,7 @@ sub _jm_f_52($$$)
             # .merge.m1
             if (jm_is_object($pval))
             {
+                # property pressure: 0.667
                 # .merge.m1.'|'
                 $res = 1;
                 my $compats_0 = 3;
@@ -1786,6 +1787,7 @@ sub _jm_f_52($$$)
             # .merge.m2
             if (jm_is_object($pval))
             {
+                # property pressure: 0.667
                 # .merge.m2.'|'
                 $res = 1;
                 my $compats_1 = 3;
@@ -1861,6 +1863,7 @@ sub _jm_f_52($$$)
             # .merge.m3
             if (jm_is_object($pval))
             {
+                # property pressure: 0.500
                 # .merge.m3.'|'
                 $res = 1;
                 my $compats_2 = 15;
@@ -1881,6 +1884,15 @@ sub _jm_f_52($$$)
                         $must_0_2++;
                         $must_1_2++;
                     }
+                    elsif ($prop_2 eq "b")
+                    {
+                        # .merge.m3.'|'.*.b
+                        $res = jm_is_integer($pval_2) && $pval_2 >= 0;
+                        push @$rep, ["not a 0 strict int [.merge.m3.'|'.*.b]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
+                        $compats_2 &= 0xc;
+                        $must_2_0++;
+                        $must_3_0++;
+                    }
                     elsif ($prop_2 eq "c")
                     {
                         # .merge.m3.'|'.*.c
@@ -1897,15 +1909,6 @@ sub _jm_f_52($$$)
                         push @$rep, ["not a 1 strict int [.merge.m3.'|'.*.d]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
                         $compats_2 &= 0xa;
                         $must_1_2++;
-                        $must_3_0++;
-                    }
-                    elsif ($prop_2 eq "b")
-                    {
-                        # .merge.m3.'|'.*.b
-                        $res = jm_is_integer($pval_2) && $pval_2 >= 0;
-                        push @$rep, ["not a 0 strict int [.merge.m3.'|'.*.b]", defined $path ? $lpath_8 : undef] if defined $rep and not $res;
-                        $compats_2 &= 0xc;
-                        $must_2_0++;
                         $must_3_0++;
                     }
                     else

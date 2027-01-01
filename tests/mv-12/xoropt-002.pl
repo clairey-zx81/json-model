@@ -24,6 +24,7 @@ sub json_model_1($$$)
     # .
     if (jm_is_object($val))
     {
+        # property pressure: 0.333
         # .'|'
         $res = 1;
         my $compats_0 = 7;

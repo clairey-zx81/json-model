@@ -1296,6 +1296,7 @@ BEGIN
       -- handle may m1 property
       -- .merge.m1
       IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- property pressure: 0.667
         -- .merge.m1.'|'
         res := TRUE;
         compats_0 := 3;
@@ -1343,6 +1344,7 @@ BEGIN
       -- handle may m2 property
       -- .merge.m2
       IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- property pressure: 0.667
         -- .merge.m2.'|'
         res := TRUE;
         compats_1 := 3;
@@ -1390,6 +1392,7 @@ BEGIN
       -- handle may m3 property
       -- .merge.m3
       IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- property pressure: 0.500
         -- .merge.m3.'|'
         res := TRUE;
         compats_2 := 15;
@@ -1404,6 +1407,12 @@ BEGIN
             compats_2 := compats_2 & 0x3;
             must_0_2 := must_0_2 + 1;
             must_1_2 := must_1_2 + 1;
+          ELSEIF prop_2 = 'b' THEN
+            -- .merge.m3.'|'.*.b
+            res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 0;
+            compats_2 := compats_2 & 0xc;
+            must_2_0 := must_2_0 + 1;
+            must_3_0 := must_3_0 + 1;
           ELSEIF prop_2 = 'c' THEN
             -- .merge.m3.'|'.*.c
             res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 1;
@@ -1415,12 +1424,6 @@ BEGIN
             res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 1;
             compats_2 := compats_2 & 0xa;
             must_1_2 := must_1_2 + 1;
-            must_3_0 := must_3_0 + 1;
-          ELSEIF prop_2 = 'b' THEN
-            -- .merge.m3.'|'.*.b
-            res := JSONB_TYPEOF(pval_2) = 'number' AND (pval_2)::NUMERIC(24) = (pval_2)::FLOAT8 AND (pval_2)::INT8 >= 0;
-            compats_2 := compats_2 & 0xc;
-            must_2_0 := must_2_0 + 1;
             must_3_0 := must_3_0 + 1;
           ELSE
             -- closed

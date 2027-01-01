@@ -21,7 +21,6 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     checker = check_model_map[name]
     return checker(val, [], rep)
 
-_jm_map_0: dict[str, str]
 check_model_map: PropMap
 
 # check $table (.'$table')
@@ -64,15 +63,16 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$chair'.color
     return isinstance(pval, str)
 
-
 # check $furniture (.'$furniture')
 def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$furniture'
     if isinstance(val, dict):
+        # property pressure: 0.667
         # .'$furniture'.'|'
         res = True
         compats_0: int = 3
+        shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
@@ -82,10 +82,10 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
                     tpval_0: str = pval_0
                     if tpval_0 == "table":
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "chair":
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         res = False
@@ -111,7 +111,7 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2
+            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
     else:
         res = False
     return res
@@ -146,11 +146,6 @@ def check_model_init():
     global initialized
     if not initialized:
         initialized = True
-        global _jm_map_0
-        _jm_map_0 = {
-            "table": json_model_2,
-            "chair": json_model_3,
-        }
         global check_model_map
         check_model_map = {
             "": json_model_1,

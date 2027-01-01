@@ -165,7 +165,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- object .'$Prompts'.'|'.0
+-- object .'$Prompts'.'|'.*.options.'@'.0
 CREATE OR REPLACE FUNCTION _jm_obj_0(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
@@ -173,11 +173,67 @@ DECLARE
   must_count INT;
   prop TEXT;
   pval JSONB;
-  compats_0 INT;
-  must_0_0 INT;
-  must_1_0 INT;
-  prop_0 TEXT;
-  pval_0 JSONB;
+BEGIN
+  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
+    RETURN FALSE;
+  END IF;
+  must_count := 0;
+  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
+    IF prop = 'value' THEN
+      -- handle must value property
+      must_count := must_count + 1;
+      -- .'$Prompts'.'|'.*.options.'@'.0.value
+      res := json_model_8(pval, NULL, NULL);
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+      CONTINUE;
+    END IF;
+    IF prop = 'description' THEN
+      -- handle may description property
+      -- .'$Prompts'.'|'.*.options.'@'.0.description
+      res := JSONB_TYPEOF(pval) = 'string';
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+      CONTINUE;
+    ELSEIF prop = 'name' THEN
+      -- handle may name property
+      -- .'$Prompts'.'|'.*.options.'@'.0.name
+      res := JSONB_TYPEOF(pval) = 'string';
+      IF NOT res THEN
+        RETURN FALSE;
+      END IF;
+      CONTINUE;
+    END IF;
+    RETURN FALSE;
+  END LOOP;
+  RETURN must_count = 1;
+END;
+$$ LANGUAGE PLpgSQL;
+
+CREATE OR REPLACE FUNCTION _jm_cst_3(value JSONB)
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  constants JSONB = JSONB '["authors","branches","files","refs","remotes","remoteBranches","tags"]';
+BEGIN
+  RETURN constants @> value;
+END;
+$$ LANGUAGE plpgsql;
+
+-- object .'$Prompts'.'|'.0
+CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
+RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  res BOOL;
+  must_count INT;
+  prop TEXT;
+  pval JSONB;
+  compats_2 INT;
+  must_0_2 INT;
+  must_1_2 INT;
+  prop_2 TEXT;
+  pval_2 JSONB;
 BEGIN
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
@@ -224,27 +280,28 @@ BEGIN
       -- handle may suggestions property
       -- .'$Prompts'.'|'.0.suggestions
       IF JSONB_TYPEOF(pval) = 'object' THEN
+        -- property pressure: 0.500
         -- .'$Prompts'.'|'.0.suggestions.'|'
         res := TRUE;
-        compats_0 := 3;
-        must_0_0 := 0;
-        must_1_0 := 0;
-        FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(pval) LOOP
-          IF prop_0 = 'preset' THEN
+        compats_2 := 3;
+        must_0_2 := 0;
+        must_1_2 := 0;
+        FOR prop_2, pval_2 IN SELECT * FROM JSONB_EACH(pval) LOOP
+          IF prop_2 = 'preset' THEN
             -- .'$Prompts'.'|'.0.suggestions.'|'.*.preset
-            res := JSONB_TYPEOF(pval_0) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval_0);
-            compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
-          ELSEIF prop_0 = 'command' THEN
+            res := JSONB_TYPEOF(pval_2) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_3(pval_2);
+            compats_2 := compats_2 & 0x1;
+            must_0_2 := must_0_2 + 1;
+          ELSEIF prop_2 = 'command' THEN
             -- .'$Prompts'.'|'.0.suggestions.'|'.*.command
-            res := JSONB_TYPEOF(pval_0) = 'string';
-            compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
+            res := JSONB_TYPEOF(pval_2) = 'string';
+            compats_2 := compats_2 & 0x2;
+            must_1_2 := must_1_2 + 1;
           ELSE
             -- closed
             res := FALSE;
           END IF;
-          IF compats_0 = 0x0 THEN
+          IF compats_2 = 0x0 THEN
             res := FALSE;
           END IF;
           IF NOT res THEN
@@ -253,7 +310,7 @@ BEGIN
         END LOOP;
         IF res THEN
           -- must checks
-          res := (compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1;
+          res := (compats_2 & 0x1) <> 0 AND must_0_2 = 1 OR (compats_2 & 0x2) <> 0 AND must_1_2 = 1;
         END IF;
       ELSE
         res := FALSE;
@@ -270,7 +327,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.1
-CREATE OR REPLACE FUNCTION _jm_obj_1(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -327,7 +384,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.2.options.'@'.0
-CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -374,15 +431,15 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.2
-CREATE OR REPLACE FUNCTION _jm_obj_2(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_3(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
   must_count INT;
   prop TEXT;
   pval JSONB;
-  arr_2_idx INT8;
-  arr_2_item JSONB;
+  arr_3_idx INT8;
+  arr_3_item JSONB;
 BEGIN
   IF NOT (JSONB_TYPEOF(val) = 'object') THEN
     RETURN FALSE;
@@ -423,10 +480,10 @@ BEGIN
       -- .'$Prompts'.'|'.2.options.'@'
       res := JSONB_TYPEOF(pval) = 'array';
       IF res THEN
-        FOR arr_2_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
-          arr_2_item := pval -> arr_2_idx;
+        FOR arr_3_idx IN 0 .. JSONB_ARRAY_LENGTH(pval) - 1 LOOP
+          arr_3_item := pval -> arr_3_idx;
           -- .'$Prompts'.'|'.2.options.'@'.0
-          res := _jm_obj_3(arr_2_item, NULL, NULL);
+          res := _jm_obj_4(arr_3_item, NULL, NULL);
           IF NOT res THEN
             EXIT;
           END IF;
@@ -447,7 +504,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- object .'$Prompts'.'|'.3
-CREATE OR REPLACE FUNCTION _jm_obj_4(val JSONB, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
@@ -529,226 +586,24 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 
-CREATE OR REPLACE FUNCTION _jm_cst_3(value JSONB)
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  constants JSONB = JSONB '["authors","branches","files","refs","remotes","remoteBranches","tags"]';
-BEGIN
-  RETURN constants @> value;
-END;
-$$ LANGUAGE plpgsql;
-
--- object .'$Prompts'.'|'.*.options.'@'.0
-CREATE OR REPLACE FUNCTION _jm_obj_5(val JSONB, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-DECLARE
-  res BOOL;
-  must_count INT;
-  prop TEXT;
-  pval JSONB;
-BEGIN
-  IF NOT (JSONB_TYPEOF(val) = 'object') THEN
-    RETURN FALSE;
-  END IF;
-  must_count := 0;
-  FOR prop, pval IN SELECT * FROM JSONB_EACH(val) LOOP
-    IF prop = 'value' THEN
-      -- handle must value property
-      must_count := must_count + 1;
-      -- .'$Prompts'.'|'.*.options.'@'.0.value
-      res := json_model_8(pval, NULL, NULL);
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    IF prop = 'description' THEN
-      -- handle may description property
-      -- .'$Prompts'.'|'.*.options.'@'.0.description
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    ELSEIF prop = 'name' THEN
-      -- handle may name property
-      -- .'$Prompts'.'|'.*.options.'@'.0.name
-      res := JSONB_TYPEOF(pval) = 'string';
-      IF NOT res THEN
-        RETURN FALSE;
-      END IF;
-      CONTINUE;
-    END IF;
-    RETURN FALSE;
-  END LOOP;
-  RETURN must_count = 1;
-END;
-$$ LANGUAGE PLpgSQL;
-
 -- check $Prompts (.'$Prompts')
 CREATE OR REPLACE FUNCTION json_model_10(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  compats_1 INT;
-  shared_must_1 INT;
-  must_0_1 INT;
-  must_1_1 INT;
-  must_2_0 INT;
-  must_3_0 INT;
-  prop_1 TEXT;
-  pval_1 JSONB;
-  tpval_0 TEXT;
-  arr_3_idx INT8;
-  arr_3_item JSONB;
-  compats_2 INT;
-  must_0_2 INT;
-  must_1_2 INT;
-  prop_2 TEXT;
-  pval_2 JSONB;
+  tag_0 JSONB;
+  fun_0 TEXT;
 BEGIN
   -- .'$Prompts'
-  IF JSONB_TYPEOF(val) = 'object' THEN
-    -- .'$Prompts'.'|'
-    res := TRUE;
-    compats_1 := 15;
-    shared_must_1 := 0;
-    must_0_1 := 0;
-    must_1_1 := 0;
-    must_2_0 := 0;
-    must_3_0 := 0;
-    FOR prop_1, pval_1 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_1 = 'title' THEN
-        -- .'$Prompts'.'|'.*.title
-        res := json_model_6(pval_1, NULL, NULL);
-        shared_must_1 := shared_must_1 + 1;
-      ELSEIF prop_1 = 'key' THEN
-        -- .'$Prompts'.'|'.*.key
-        res := json_model_7(pval_1, NULL, NULL);
-        shared_must_1 := shared_must_1 + 1;
-      ELSEIF prop_1 = 'type' THEN
-        -- .'$Prompts'.'|'.*.type
-        IF JSONB_TYPEOF(pval_1) = 'string' THEN
-          tpval_0 := JSON_VALUE(pval_1, '$' RETURNING TEXT);
-          IF tpval_0 = 'input' THEN
-            compats_1 := compats_1 & 0x1;
-            must_0_1 := must_0_1 + 1;
-          ELSEIF tpval_0 = 'confirm' THEN
-            compats_1 := compats_1 & 0x2;
-            must_1_1 := must_1_1 + 1;
-          ELSEIF tpval_0 = 'menu' THEN
-            compats_1 := compats_1 & 0x4;
-            must_2_0 := must_2_0 + 1;
-          ELSEIF tpval_0 = 'menuFromCommand' THEN
-            compats_1 := compats_1 & 0x8;
-            must_3_0 := must_3_0 + 1;
-          ELSE
-            -- unexpected const value
-            res := FALSE;
-          END IF;
-        ELSE
-          -- unexpected value type
-          res := FALSE;
-        END IF;
-      ELSEIF prop_1 = 'options' THEN
-        -- .'$Prompts'.'|'.*.options
-        -- .'$Prompts'.'|'.*.options.'@'
-        res := JSONB_TYPEOF(pval_1) = 'array';
-        IF res THEN
-          FOR arr_3_idx IN 0 .. JSONB_ARRAY_LENGTH(pval_1) - 1 LOOP
-            arr_3_item := pval_1 -> arr_3_idx;
-            -- .'$Prompts'.'|'.*.options.'@'.0
-            res := _jm_obj_5(arr_3_item, NULL, NULL);
-            IF NOT res THEN
-              EXIT;
-            END IF;
-          END LOOP;
-        END IF;
-        IF res THEN
-          res := jm_array_is_unique(pval_1, NULL, NULL);
-        END IF;
-        compats_1 := compats_1 & 0x4;
-        must_2_0 := must_2_0 + 1;
-      ELSEIF prop_1 = 'command' THEN
-        -- .'$Prompts'.'|'.*.command
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x8;
-        must_3_0 := must_3_0 + 1;
-      ELSEIF prop_1 = 'initialValue' THEN
-        -- .'$Prompts'.'|'.*.initialValue
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x1;
-      ELSEIF prop_1 = 'suggestions' THEN
-        -- .'$Prompts'.'|'.*.suggestions
-        IF JSONB_TYPEOF(pval_1) = 'object' THEN
-          -- .'$Prompts'.'|'.*.suggestions.'|'
-          res := TRUE;
-          compats_2 := 3;
-          must_0_2 := 0;
-          must_1_2 := 0;
-          FOR prop_2, pval_2 IN SELECT * FROM JSONB_EACH(pval_1) LOOP
-            IF prop_2 = 'preset' THEN
-              -- .'$Prompts'.'|'.*.suggestions.'|'.*.preset
-              res := JSONB_TYPEOF(pval_2) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_3(pval_2);
-              compats_2 := compats_2 & 0x1;
-              must_0_2 := must_0_2 + 1;
-            ELSEIF prop_2 = 'command' THEN
-              -- .'$Prompts'.'|'.*.suggestions.'|'.*.command
-              res := JSONB_TYPEOF(pval_2) = 'string';
-              compats_2 := compats_2 & 0x2;
-              must_1_2 := must_1_2 + 1;
-            ELSE
-              -- closed
-              res := FALSE;
-            END IF;
-            IF compats_2 = 0x0 THEN
-              res := FALSE;
-            END IF;
-            IF NOT res THEN
-              EXIT;
-            END IF;
-          END LOOP;
-          IF res THEN
-            -- must checks
-            res := (compats_2 & 0x1) <> 0 AND must_0_2 = 1 OR (compats_2 & 0x2) <> 0 AND must_1_2 = 1;
-          END IF;
-        ELSE
-          res := FALSE;
-        END IF;
-        compats_1 := compats_1 & 0x1;
-      ELSEIF prop_1 = 'body' THEN
-        -- .'$Prompts'.'|'.*.body
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x2;
-      ELSEIF prop_1 = 'filter' THEN
-        -- .'$Prompts'.'|'.*.filter
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x8;
-      ELSEIF prop_1 = 'valueFormat' THEN
-        -- .'$Prompts'.'|'.*.valueFormat
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x8;
-      ELSEIF prop_1 = 'labelFormat' THEN
-        -- .'$Prompts'.'|'.*.labelFormat
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x8;
-      ELSE
-        -- closed
-        res := FALSE;
-      END IF;
-      IF compats_1 = 0x0 THEN
-        res := FALSE;
-      END IF;
-      IF NOT res THEN
-        EXIT;
-      END IF;
-    END LOOP;
-    IF res THEN
-      -- must checks
-      res := shared_must_1 = 2 AND ((compats_1 & 0x1) <> 0 AND must_0_1 = 1 OR (compats_1 & 0x2) <> 0 AND must_1_1 = 1 OR (compats_1 & 0x4) <> 0 AND must_2_0 = 2 OR (compats_1 & 0x8) <> 0 AND must_3_0 = 2);
+  res := JSONB_TYPEOF(val) = 'object';
+  IF res THEN
+    IF val ? 'type' THEN
+      tag_0 := val -> 'type';
+      fun_0 := jm_cmap_get('_jm_map_0', tag_0);
+      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
+    ELSE
+      res := FALSE;
     END IF;
-  ELSE
-    res := FALSE;
   END IF;
   RETURN res;
 END;
@@ -2458,10 +2313,10 @@ $$ LANGUAGE plpgsql;
 --
 TRUNCATE jm_constant_maps;
 INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"input"', '_jm_obj_0'),
-  ('_jm_map_0', JSONB '"confirm"', '_jm_obj_1'),
-  ('_jm_map_0', JSONB '"menu"', '_jm_obj_2'),
-  ('_jm_map_0', JSONB '"menuFromCommand"', '_jm_obj_4')
+  ('_jm_map_0', JSONB '"input"', '_jm_obj_1'),
+  ('_jm_map_0', JSONB '"confirm"', '_jm_obj_2'),
+  ('_jm_map_0', JSONB '"menu"', '_jm_obj_3'),
+  ('_jm_map_0', JSONB '"menuFromCommand"', '_jm_obj_5')
 ;
 
 --

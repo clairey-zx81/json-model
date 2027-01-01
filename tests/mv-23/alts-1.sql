@@ -96,7 +96,6 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
-
 -- check $oC (.'$oC')
 CREATE OR REPLACE FUNCTION json_model_4(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
@@ -104,43 +103,31 @@ DECLARE
   res BOOL;
   compats_0 INT;
   shared_must_0 INT;
-  must_0_0 INT;
-  must_1_0 INT;
   prop_0 TEXT;
   pval_0 JSONB;
   tpval_0 TEXT;
 BEGIN
   -- .'$oC'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 1.000
     -- .'$oC'.'|'
     res := TRUE;
     compats_0 := 3;
     shared_must_0 := 0;
-    must_0_0 := 0;
-    must_1_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 'v' THEN
-        -- .'$oC'.'|'.*.v
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        IF res THEN
-          shared_must_0 := shared_must_0 + 1;
-        ELSE
-          compats_0 := 0x0;
-          res := TRUE;
-        END IF;
-      ELSEIF prop_0 = 't' THEN
+      IF prop_0 = 't' THEN
         -- .'$oC'.'|'.*.t
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'e' THEN
             compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'f' THEN
             compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'd' THEN
             compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
+            shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value
             compats_0 := 0x0;
@@ -149,6 +136,11 @@ BEGIN
           -- unexpected value type
           compats_0 := 0x0;
         END IF;
+      ELSEIF prop_0 = 'v' THEN
+        -- .'$oC'.'|'.*.v
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
+        -- only true if res
+        shared_must_0 := shared_must_0 + 1;
       ELSE
         -- unexpected prop
         NULL;
@@ -162,7 +154,7 @@ BEGIN
     END LOOP;
     IF res THEN
       -- must checks
-      res := shared_must_0 = 1 AND ((compats_0 & 0x1) <> 0 AND must_0_0 = 1 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 1);
+      res := shared_must_0 = 2;
     END IF;
   ELSE
     res := FALSE;
@@ -268,16 +260,16 @@ CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  tag_1 JSONB;
-  fun_1 TEXT;
+  tag_0 JSONB;
+  fun_0 TEXT;
 BEGIN
   -- .
   res := JSONB_TYPEOF(val) = 'object';
   IF res THEN
     IF val ? 't' THEN
-      tag_1 := val -> 't';
-      fun_1 := jm_cmap_get('_jm_map_1', tag_1);
-      res := fun_1 IS NOT NULL AND jm_call(fun_1, val, NULL, NULL);
+      tag_0 := val -> 't';
+      fun_0 := jm_cmap_get('_jm_map_0', tag_0);
+      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
     ELSE
       res := FALSE;
     END IF;
@@ -300,14 +292,9 @@ $$ LANGUAGE plpgsql;
 --
 TRUNCATE jm_constant_maps;
 INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_0', JSONB '"e"', 'json_model_6'),
-  ('_jm_map_0', JSONB '"f"', 'json_model_6'),
-  ('_jm_map_0', JSONB '"d"', 'json_model_5')
-;
-INSERT INTO jm_constant_maps(mapname, tagval, value) VALUES
-  ('_jm_map_1', JSONB '"a"', 'json_model_2'),
-  ('_jm_map_1', JSONB '"b"', 'json_model_3'),
-  ('_jm_map_1', JSONB '"c"', 'json_model_3')
+  ('_jm_map_0', JSONB '"a"', 'json_model_2'),
+  ('_jm_map_0', JSONB '"b"', 'json_model_3'),
+  ('_jm_map_0', JSONB '"c"', 'json_model_3')
 ;
 
 --

@@ -247,6 +247,7 @@ DECLARE
 BEGIN
   -- .'$Properties'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 1.000
     -- .'$Properties'.'|'
     res := TRUE;
     must_0_0 := 0;
@@ -439,6 +440,7 @@ DECLARE
 BEGIN
   -- .'$Schema'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.287
     -- .'$Schema'.'|'
     res := TRUE;
     compats_1 := 511;
@@ -451,11 +453,16 @@ BEGIN
     must_6_0 := 0;
     must_7_0 := 0;
     FOR prop_1, pval_1 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_1 = 'type' THEN
-        -- .'$Schema'.'|'.*.type
-        res := JSONB_TYPEOF(pval_1) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval_1);
-        compats_1 := compats_1 & 0x1;
-        must_0_1 := must_0_1 + 1;
+      IF prop_1 = 'properties' THEN
+        -- .'$Schema'.'|'.*.properties
+        res := json_model_4(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x30;
+        must_4_0 := must_4_0 + 1;
+      ELSEIF prop_1 = 'optionalProperties' THEN
+        -- .'$Schema'.'|'.*.optionalProperties
+        res := json_model_4(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x30;
+        must_5_0 := must_5_0 + 1;
       ELSEIF prop_1 = 'ref' THEN
         -- .'$Schema'.'|'.*.ref
         res := JSONB_TYPEOF(pval_1) = 'string';
@@ -481,34 +488,29 @@ BEGIN
         END IF;
         compats_1 := compats_1 & 0x4;
         must_2_0 := must_2_0 + 1;
-      ELSEIF prop_1 = 'elements' THEN
-        -- .'$Schema'.'|'.*.elements
-        res := json_model_14(pval_1, NULL, NULL);
-        compats_1 := compats_1 & 0x8;
-        must_3_0 := must_3_0 + 1;
-      ELSEIF prop_1 = 'properties' THEN
-        -- .'$Schema'.'|'.*.properties
-        res := json_model_4(pval_1, NULL, NULL);
-        compats_1 := compats_1 & 0x30;
-        must_4_0 := must_4_0 + 1;
-      ELSEIF prop_1 = 'optionalProperties' THEN
-        -- .'$Schema'.'|'.*.optionalProperties
-        res := json_model_4(pval_1, NULL, NULL);
-        compats_1 := compats_1 & 0x30;
-        must_5_0 := must_5_0 + 1;
+      ELSEIF prop_1 = 'type' THEN
+        -- .'$Schema'.'|'.*.type
+        res := JSONB_TYPEOF(pval_1) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_1(pval_1);
+        compats_1 := compats_1 & 0x1;
+        must_0_1 := must_0_1 + 1;
       ELSEIF prop_1 = 'values' THEN
         -- .'$Schema'.'|'.*.values
         res := json_model_14(pval_1, NULL, NULL);
         compats_1 := compats_1 & 0x40;
         must_6_0 := must_6_0 + 1;
-      ELSEIF prop_1 = 'discriminator' THEN
-        -- .'$Schema'.'|'.*.discriminator
-        res := JSONB_TYPEOF(pval_1) = 'string';
-        compats_1 := compats_1 & 0x80;
-        must_7_0 := must_7_0 + 1;
       ELSEIF prop_1 = 'mapping' THEN
         -- .'$Schema'.'|'.*.mapping
         res := _jm_obj_1(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x80;
+        must_7_0 := must_7_0 + 1;
+      ELSEIF prop_1 = 'elements' THEN
+        -- .'$Schema'.'|'.*.elements
+        res := json_model_14(pval_1, NULL, NULL);
+        compats_1 := compats_1 & 0x8;
+        must_3_0 := must_3_0 + 1;
+      ELSEIF prop_1 = 'discriminator' THEN
+        -- .'$Schema'.'|'.*.discriminator
+        res := JSONB_TYPEOF(pval_1) = 'string';
         compats_1 := compats_1 & 0x80;
         must_7_0 := must_7_0 + 1;
       ELSEIF prop_1 = 'metadata' THEN
@@ -597,6 +599,7 @@ DECLARE
 BEGIN
   -- .'$RootSchema'
   IF JSONB_TYPEOF(val) = 'object' THEN
+    -- property pressure: 0.342
     -- .'$RootSchema'.'|'
     res := TRUE;
     compats_2 := 511;
@@ -609,11 +612,16 @@ BEGIN
     must_6_1 := 0;
     must_7_1 := 0;
     FOR prop_2, pval_2 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_2 = 'type' THEN
-        -- .'$RootSchema'.'|'.*.type
-        res := JSONB_TYPEOF(pval_2) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval_2);
-        compats_2 := compats_2 & 0x1;
-        must_0_2 := must_0_2 + 1;
+      IF prop_2 = 'properties' THEN
+        -- .'$RootSchema'.'|'.*.properties
+        res := json_model_4(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x30;
+        must_4_1 := must_4_1 + 1;
+      ELSEIF prop_2 = 'optionalProperties' THEN
+        -- .'$RootSchema'.'|'.*.optionalProperties
+        res := json_model_4(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x30;
+        must_5_1 := must_5_1 + 1;
       ELSEIF prop_2 = 'ref' THEN
         -- .'$RootSchema'.'|'.*.ref
         res := JSONB_TYPEOF(pval_2) = 'string';
@@ -639,45 +647,40 @@ BEGIN
         END IF;
         compats_2 := compats_2 & 0x4;
         must_2_1 := must_2_1 + 1;
-      ELSEIF prop_2 = 'elements' THEN
-        -- .'$RootSchema'.'|'.*.elements
-        res := json_model_14(pval_2, NULL, NULL);
-        compats_2 := compats_2 & 0x8;
-        must_3_1 := must_3_1 + 1;
-      ELSEIF prop_2 = 'properties' THEN
-        -- .'$RootSchema'.'|'.*.properties
-        res := json_model_4(pval_2, NULL, NULL);
-        compats_2 := compats_2 & 0x30;
-        must_4_1 := must_4_1 + 1;
-      ELSEIF prop_2 = 'optionalProperties' THEN
-        -- .'$RootSchema'.'|'.*.optionalProperties
-        res := json_model_4(pval_2, NULL, NULL);
-        compats_2 := compats_2 & 0x30;
-        must_5_1 := must_5_1 + 1;
+      ELSEIF prop_2 = 'type' THEN
+        -- .'$RootSchema'.'|'.*.type
+        res := JSONB_TYPEOF(pval_2) IN ('null', 'boolean', 'number', 'string') AND _jm_cst_2(pval_2);
+        compats_2 := compats_2 & 0x1;
+        must_0_2 := must_0_2 + 1;
       ELSEIF prop_2 = 'values' THEN
         -- .'$RootSchema'.'|'.*.values
         res := json_model_14(pval_2, NULL, NULL);
         compats_2 := compats_2 & 0x40;
         must_6_1 := must_6_1 + 1;
-      ELSEIF prop_2 = 'discriminator' THEN
-        -- .'$RootSchema'.'|'.*.discriminator
-        res := JSONB_TYPEOF(pval_2) = 'string';
-        compats_2 := compats_2 & 0x80;
-        must_7_1 := must_7_1 + 1;
       ELSEIF prop_2 = 'mapping' THEN
         -- .'$RootSchema'.'|'.*.mapping
         res := _jm_obj_2(pval_2, NULL, NULL);
         compats_2 := compats_2 & 0x80;
         must_7_1 := must_7_1 + 1;
-      ELSEIF prop_2 = 'definitions' THEN
-        -- .'$RootSchema'.'|'.*.definitions
-        res := json_model_4(pval_2, NULL, NULL);
+      ELSEIF prop_2 = 'elements' THEN
+        -- .'$RootSchema'.'|'.*.elements
+        res := json_model_14(pval_2, NULL, NULL);
+        compats_2 := compats_2 & 0x8;
+        must_3_1 := must_3_1 + 1;
+      ELSEIF prop_2 = 'discriminator' THEN
+        -- .'$RootSchema'.'|'.*.discriminator
+        res := JSONB_TYPEOF(pval_2) = 'string';
+        compats_2 := compats_2 & 0x80;
+        must_7_1 := must_7_1 + 1;
       ELSEIF prop_2 = 'metadata' THEN
         -- .'$RootSchema'.'|'.*.metadata
         res := json_model_2(pval_2, NULL, NULL);
       ELSEIF prop_2 = 'nullable' THEN
         -- .'$RootSchema'.'|'.*.nullable
         res := JSONB_TYPEOF(pval_2) = 'boolean';
+      ELSEIF prop_2 = 'definitions' THEN
+        -- .'$RootSchema'.'|'.*.definitions
+        res := json_model_4(pval_2, NULL, NULL);
       ELSEIF prop_2 = 'additionalProperties' THEN
         -- .'$RootSchema'.'|'.*.additionalProperties
         res := JSONB_TYPEOF(pval_2) = 'boolean';

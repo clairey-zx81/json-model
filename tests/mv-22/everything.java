@@ -1629,6 +1629,7 @@ public class everything extends ModelChecker
                 // .merge.m1
                 if (json.isObject(pval))
                 {
+                    // property pressure: 0.667
                     // .merge.m1.'|'
                     res = true;
                     long compats_0 = 3;
@@ -1718,6 +1719,7 @@ public class everything extends ModelChecker
                 // .merge.m2
                 if (json.isObject(pval))
                 {
+                    // property pressure: 0.667
                     // .merge.m2.'|'
                     res = true;
                     long compats_1 = 3;
@@ -1807,6 +1809,7 @@ public class everything extends ModelChecker
                 // .merge.m3
                 if (json.isObject(pval))
                 {
+                    // property pressure: 0.500
                     // .merge.m3.'|'
                     res = true;
                     long compats_2 = 15;
@@ -1831,6 +1834,18 @@ public class everything extends ModelChecker
                             must_0_2 += 1;
                             must_1_2 += 1;
                         }
+                        else if (prop_2.compareTo("b") == 0)
+                        {
+                            // .merge.m3.'|'.*.b
+                            res = json.isInteger(pval_2) && json.asLong(pval_2) >= 0;
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.*.b]", (path != null ? lpath_8 : null));
+                            }
+                            compats_2 &= 0xc;
+                            must_2_0 += 1;
+                            must_3_0 += 1;
+                        }
                         else if (prop_2.compareTo("c") == 0)
                         {
                             // .merge.m3.'|'.*.c
@@ -1853,18 +1868,6 @@ public class everything extends ModelChecker
                             }
                             compats_2 &= 0xa;
                             must_1_2 += 1;
-                            must_3_0 += 1;
-                        }
-                        else if (prop_2.compareTo("b") == 0)
-                        {
-                            // .merge.m3.'|'.*.b
-                            res = json.isInteger(pval_2) && json.asLong(pval_2) >= 0;
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("not a 0 strict int [.merge.m3.'|'.*.b]", (path != null ? lpath_8 : null));
-                            }
-                            compats_2 &= 0xc;
-                            must_2_0 += 1;
                             must_3_0 += 1;
                         }
                         else

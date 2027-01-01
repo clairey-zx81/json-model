@@ -22,9 +22,8 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     return checker(val, [], rep)
 
 _jm_cst_0: set[str]
-_jm_map_0: dict[str, str]
 _jm_cst_1: set[str]
-_jm_map_1: dict[str, str]
+_jm_map_0: dict[str, str]
 check_model_map: PropMap
 
 # check $oA (.'$oA')
@@ -90,47 +89,43 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     return True
 
-
 # check $oC (.'$oC')
 def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$oC'
     if isinstance(val, dict):
+        # property pressure: 1.000
         # .'$oC'.'|'
         res = True
         compats_0: int = 3
         shared_must_0: int = 0
-        must_0_0: int = 0
-        must_1_0: int = 0
         for prop_0, pval_0 in val.items():
-            if prop_0 == "v":
-                # .'$oC'.'|'.*.v
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
-                if res:
-                    shared_must_0 += 1
-                else:
-                    rep is None or rep.append(("not a 1 strict int [.'$oC'.'|'.*.v]", path))
-                    compats_0 = 0x0
-                    res = True
-            elif prop_0 == "t":
+            if prop_0 == "t":
                 # .'$oC'.'|'.*.t
                 if isinstance(pval_0, str):
                     tpval_0: str = pval_0
                     if tpval_0 == "e":
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "f":
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     elif tpval_0 == "d":
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     else:
                         # unexpected const value
                         compats_0 = 0x0
                 else:
                     # unexpected value type
                     compats_0 = 0x0
+            elif prop_0 == "v":
+                # .'$oC'.'|'.*.v
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
+                if not res:
+                    rep is None or rep.append(("not a 1 strict int [.'$oC'.'|'.*.v]", path))
+                # only true if res
+                shared_must_0 += 1
             else:
                 # unexpected prop
                 pass
@@ -141,7 +136,7 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
                 break
         if res:
             # must checks
-            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1)
+            res = shared_must_0 == 2
             if not res:
                 rep is None or rep.append(("failed mandatory prop check [.'$oC'.'|']", path))
         else:
@@ -220,11 +215,11 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # .
     res: bool = isinstance(val, dict)
     if res:
-        tag_1: Jsonable
-        if (tag_1 := val.get("t", UNDEFINED)) != UNDEFINED:
-            fun_1: CheckFun = _jm_map_1.get(tag_1, UNDEFINED) if isinstance(tag_1, str) else UNDEFINED
-            if fun_1 != UNDEFINED:
-                res = fun_1(val, path, rep)
+        tag_0: Jsonable
+        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
+            if fun_0 != UNDEFINED:
+                res = fun_0(val, path, rep)
             else:
                 res = False
                 rep is None or rep.append(("tag <t> value not found [.'|']", path))
@@ -246,16 +241,10 @@ def check_model_init():
         initialized = True
         global _jm_cst_0
         _jm_cst_0 = {'b', 'c'}
-        global _jm_map_0
-        _jm_map_0 = {
-            "e": json_model_6,
-            "f": json_model_6,
-            "d": json_model_5,
-        }
         global _jm_cst_1
         _jm_cst_1 = {'e', 'f'}
-        global _jm_map_1
-        _jm_map_1 = {
+        global _jm_map_0
+        _jm_map_0 = {
             "a": json_model_2,
             "b": json_model_3,
             "c": json_model_3,

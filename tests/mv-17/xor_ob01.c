@@ -19,6 +19,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$Bb'
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.500
         // .'$Bb'.'|'
         res = true;
         int64_t compats_0 = 3;
@@ -93,6 +94,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$Cc'
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.500
         // .'$Cc'.'|'
         res = true;
         int64_t compats_1 = 3;
@@ -168,6 +170,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     if (likely(json_is_object(val)))
     {
+        // property pressure: 0.583
         // .'|'
         res = true;
         int64_t compats_2 = 15;
@@ -192,18 +195,6 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 must_1_2 += 1;
                 must_2_0 += 1;
             }
-            else if (jm_str_eq_2(prop_2, 0x00000063))
-            {
-                // .'|'.*.c
-                res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'|'.*.c]", path);
-                }
-                compats_2 &= 0xa;
-                must_1_2 += 1;
-                must_3_0 += 1;
-            }
             else if (jm_str_eq_2(prop_2, 0x00000062))
             {
                 // .'|'.*.b
@@ -214,6 +205,18 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 }
                 compats_2 &= 0xc;
                 must_2_0 += 1;
+                must_3_0 += 1;
+            }
+            else if (jm_str_eq_2(prop_2, 0x00000063))
+            {
+                // .'|'.*.c
+                res = json_is_integer(pval_2) && jm_json_integer_value(pval_2) >= 0;
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "not a 0 strict int [.'|'.*.c]", path);
+                }
+                compats_2 &= 0xa;
+                must_1_2 += 1;
                 must_3_0 += 1;
             }
             else

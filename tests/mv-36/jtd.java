@@ -308,6 +308,7 @@ public class jtd extends ModelChecker
         // .'$Properties'
         if (json.isObject(val))
         {
+            // property pressure: 1.000
             // .'$Properties'.'|'
             res = true;
             long must_0_0 = 0;
@@ -539,6 +540,7 @@ public class jtd extends ModelChecker
         // .'$Schema'
         if (json.isObject(val))
         {
+            // property pressure: 0.287
             // .'$Schema'.'|'
             res = true;
             long compats_1 = 511;
@@ -555,16 +557,27 @@ public class jtd extends ModelChecker
             {
                 String prop_1 = prop_1_loop.next();
                 Object pval_1 = json.objectValue(val, prop_1);
-                if (prop_1.compareTo("type") == 0)
+                if (prop_1.compareTo("properties") == 0)
                 {
-                    // .'$Schema'.'|'.*.type
-                    res = json.isScalar(pval_1) && _jm_cst_1_set.contains(pval_1);
+                    // .'$Schema'.'|'.*.properties
+                    res = json_model_4(pval_1, path, rep);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("value not in enum [.'$Schema'.'|'.*.type.'|']", path);
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path);
                     }
-                    compats_1 &= 0x1;
-                    must_0_1 += 1;
+                    compats_1 &= 0x30;
+                    must_4_0 += 1;
+                }
+                else if (prop_1.compareTo("optionalProperties") == 0)
+                {
+                    // .'$Schema'.'|'.*.optionalProperties
+                    res = json_model_4(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path);
+                    }
+                    compats_1 &= 0x30;
+                    must_5_0 += 1;
                 }
                 else if (prop_1.compareTo("ref") == 0)
                 {
@@ -626,38 +639,16 @@ public class jtd extends ModelChecker
                     compats_1 &= 0x4;
                     must_2_0 += 1;
                 }
-                else if (prop_1.compareTo("elements") == 0)
+                else if (prop_1.compareTo("type") == 0)
                 {
-                    // .'$Schema'.'|'.*.elements
-                    res = json_model_14(pval_1, path, rep);
+                    // .'$Schema'.'|'.*.type
+                    res = json.isScalar(pval_1) && _jm_cst_1_set.contains(pval_1);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path);
+                        if (rep != null) rep.addEntry("value not in enum [.'$Schema'.'|'.*.type.'|']", path);
                     }
-                    compats_1 &= 0x8;
-                    must_3_0 += 1;
-                }
-                else if (prop_1.compareTo("properties") == 0)
-                {
-                    // .'$Schema'.'|'.*.properties
-                    res = json_model_4(pval_1, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path);
-                    }
-                    compats_1 &= 0x30;
-                    must_4_0 += 1;
-                }
-                else if (prop_1.compareTo("optionalProperties") == 0)
-                {
-                    // .'$Schema'.'|'.*.optionalProperties
-                    res = json_model_4(pval_1, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path);
-                    }
-                    compats_1 &= 0x30;
-                    must_5_0 += 1;
+                    compats_1 &= 0x1;
+                    must_0_1 += 1;
                 }
                 else if (prop_1.compareTo("values") == 0)
                 {
@@ -670,17 +661,6 @@ public class jtd extends ModelChecker
                     compats_1 &= 0x40;
                     must_6_0 += 1;
                 }
-                else if (prop_1.compareTo("discriminator") == 0)
-                {
-                    // .'$Schema'.'|'.*.discriminator
-                    res = json.isString(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path);
-                    }
-                    compats_1 &= 0x80;
-                    must_7_0 += 1;
-                }
                 else if (prop_1.compareTo("mapping") == 0)
                 {
                     // .'$Schema'.'|'.*.mapping
@@ -688,6 +668,28 @@ public class jtd extends ModelChecker
                     if (! res)
                     {
                         if (rep != null) rep.addEntry("unexpected element [.'$Schema'.'|'.*.mapping]", path);
+                    }
+                    compats_1 &= 0x80;
+                    must_7_0 += 1;
+                }
+                else if (prop_1.compareTo("elements") == 0)
+                {
+                    // .'$Schema'.'|'.*.elements
+                    res = json_model_14(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path);
+                    }
+                    compats_1 &= 0x8;
+                    must_3_0 += 1;
+                }
+                else if (prop_1.compareTo("discriminator") == 0)
+                {
+                    // .'$Schema'.'|'.*.discriminator
+                    res = json.isString(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path);
                     }
                     compats_1 &= 0x80;
                     must_7_0 += 1;
@@ -791,6 +793,7 @@ public class jtd extends ModelChecker
         // .'$RootSchema'
         if (json.isObject(val))
         {
+            // property pressure: 0.342
             // .'$RootSchema'.'|'
             res = true;
             long compats_2 = 511;
@@ -807,16 +810,27 @@ public class jtd extends ModelChecker
             {
                 String prop_2 = prop_2_loop.next();
                 Object pval_2 = json.objectValue(val, prop_2);
-                if (prop_2.compareTo("type") == 0)
+                if (prop_2.compareTo("properties") == 0)
                 {
-                    // .'$RootSchema'.'|'.*.type
-                    res = json.isScalar(pval_2) && _jm_cst_2_set.contains(pval_2);
+                    // .'$RootSchema'.'|'.*.properties
+                    res = json_model_4(pval_2, path, rep);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("value not in enum [.'$RootSchema'.'|'.*.type.'|']", path);
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path);
                     }
-                    compats_2 &= 0x1;
-                    must_0_2 += 1;
+                    compats_2 &= 0x30;
+                    must_4_1 += 1;
+                }
+                else if (prop_2.compareTo("optionalProperties") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.optionalProperties
+                    res = json_model_4(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path);
+                    }
+                    compats_2 &= 0x30;
+                    must_5_1 += 1;
                 }
                 else if (prop_2.compareTo("ref") == 0)
                 {
@@ -878,38 +892,16 @@ public class jtd extends ModelChecker
                     compats_2 &= 0x4;
                     must_2_1 += 1;
                 }
-                else if (prop_2.compareTo("elements") == 0)
+                else if (prop_2.compareTo("type") == 0)
                 {
-                    // .'$RootSchema'.'|'.*.elements
-                    res = json_model_14(pval_2, path, rep);
+                    // .'$RootSchema'.'|'.*.type
+                    res = json.isScalar(pval_2) && _jm_cst_2_set.contains(pval_2);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path);
+                        if (rep != null) rep.addEntry("value not in enum [.'$RootSchema'.'|'.*.type.'|']", path);
                     }
-                    compats_2 &= 0x8;
-                    must_3_1 += 1;
-                }
-                else if (prop_2.compareTo("properties") == 0)
-                {
-                    // .'$RootSchema'.'|'.*.properties
-                    res = json_model_4(pval_2, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path);
-                    }
-                    compats_2 &= 0x30;
-                    must_4_1 += 1;
-                }
-                else if (prop_2.compareTo("optionalProperties") == 0)
-                {
-                    // .'$RootSchema'.'|'.*.optionalProperties
-                    res = json_model_4(pval_2, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path);
-                    }
-                    compats_2 &= 0x30;
-                    must_5_1 += 1;
+                    compats_2 &= 0x1;
+                    must_0_2 += 1;
                 }
                 else if (prop_2.compareTo("values") == 0)
                 {
@@ -922,17 +914,6 @@ public class jtd extends ModelChecker
                     compats_2 &= 0x40;
                     must_6_1 += 1;
                 }
-                else if (prop_2.compareTo("discriminator") == 0)
-                {
-                    // .'$RootSchema'.'|'.*.discriminator
-                    res = json.isString(pval_2);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path);
-                    }
-                    compats_2 &= 0x80;
-                    must_7_1 += 1;
-                }
                 else if (prop_2.compareTo("mapping") == 0)
                 {
                     // .'$RootSchema'.'|'.*.mapping
@@ -944,14 +925,27 @@ public class jtd extends ModelChecker
                     compats_2 &= 0x80;
                     must_7_1 += 1;
                 }
-                else if (prop_2.compareTo("definitions") == 0)
+                else if (prop_2.compareTo("elements") == 0)
                 {
-                    // .'$RootSchema'.'|'.*.definitions
-                    res = json_model_4(pval_2, path, rep);
+                    // .'$RootSchema'.'|'.*.elements
+                    res = json_model_14(pval_2, path, rep);
                     if (! res)
                     {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path);
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path);
                     }
+                    compats_2 &= 0x8;
+                    must_3_1 += 1;
+                }
+                else if (prop_2.compareTo("discriminator") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.discriminator
+                    res = json.isString(pval_2);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path);
+                    }
+                    compats_2 &= 0x80;
+                    must_7_1 += 1;
                 }
                 else if (prop_2.compareTo("metadata") == 0)
                 {
@@ -969,6 +963,15 @@ public class jtd extends ModelChecker
                     if (! res)
                     {
                         if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.*.nullable]", path);
+                    }
+                }
+                else if (prop_2.compareTo("definitions") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.definitions
+                    res = json_model_4(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path);
                     }
                 }
                 else if (prop_2.compareTo("additionalProperties") == 0)

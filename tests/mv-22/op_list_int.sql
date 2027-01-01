@@ -185,107 +185,19 @@ CREATE OR REPLACE FUNCTION json_model_1(val JSONB, path TEXT[], rep jm_report_en
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   res BOOL;
-  compats_0 INT;
-  must_0_0 INT;
-  must_1_0 INT;
-  must_2_0 INT;
-  must_3_0 INT;
-  prop_0 TEXT;
-  pval_0 JSONB;
-  tpval_0 INT;
+  tag_0 JSONB;
+  fun_0 TEXT;
 BEGIN
   -- .
-  IF JSONB_TYPEOF(val) = 'object' THEN
-    -- .'|'
-    res := TRUE;
-    compats_0 := 15;
-    must_0_0 := 0;
-    must_1_0 := 0;
-    must_2_0 := 0;
-    must_3_0 := 0;
-    FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 't' THEN
-        -- .'|'.*.t
-        IF JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 THEN
-          tpval_0 := (pval_0)::INT8;
-          IF tpval_0 = 0 THEN
-            compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
-          ELSEIF tpval_0 = 2 THEN
-            compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
-          ELSEIF tpval_0 = 4 THEN
-            compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
-          ELSEIF tpval_0 = 6 THEN
-            compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
-          ELSEIF tpval_0 = 8 THEN
-            compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
-          ELSEIF tpval_0 = 1 THEN
-            compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
-          ELSEIF tpval_0 = 3 THEN
-            compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
-          ELSEIF tpval_0 = 5 THEN
-            compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
-          ELSEIF tpval_0 = 7 THEN
-            compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
-          ELSEIF tpval_0 = 9 THEN
-            compats_0 := compats_0 & 0x4;
-            must_2_0 := must_2_0 + 1;
-          ELSEIF tpval_0 = 10 THEN
-            compats_0 := compats_0 & 0x8;
-            must_3_0 := must_3_0 + 1;
-          ELSE
-            -- unexpected const value
-            res := FALSE;
-          END IF;
-        ELSE
-          -- unexpected value type
-          res := FALSE;
-        END IF;
-      ELSEIF prop_0 = 'z' THEN
-        -- .'|'.*.z
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 := compats_0 & 0x1;
-        must_0_0 := must_0_0 + 1;
-      ELSEIF prop_0 = 'p' THEN
-        -- .'|'.*.p
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 := compats_0 & 0x2;
-        must_1_0 := must_1_0 + 1;
-      ELSEIF prop_0 = 'i' THEN
-        -- .'|'.*.i
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 := compats_0 & 0x4;
-        must_2_0 := must_2_0 + 1;
-      ELSEIF prop_0 = 'd' THEN
-        -- .'|'.*.d
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 1;
-        compats_0 := compats_0 & 0x8;
-        must_3_0 := must_3_0 + 1;
-      ELSE
-        -- closed
-        res := FALSE;
-      END IF;
-      IF compats_0 = 0x0 THEN
-        res := FALSE;
-      END IF;
-      IF NOT res THEN
-        EXIT;
-      END IF;
-    END LOOP;
-    IF res THEN
-      -- must checks
-      res := (compats_0 & 0x1) <> 0 AND must_0_0 = 2 OR (compats_0 & 0x2) <> 0 AND must_1_0 = 2 OR (compats_0 & 0x4) <> 0 AND must_2_0 = 2 OR (compats_0 & 0x8) <> 0 AND must_3_0 = 2;
+  res := JSONB_TYPEOF(val) = 'object';
+  IF res THEN
+    IF val ? 't' THEN
+      tag_0 := val -> 't';
+      fun_0 := jm_cmap_get('_jm_map_0', tag_0);
+      res := fun_0 IS NOT NULL AND jm_call(fun_0, val, NULL, NULL);
+    ELSE
+      res := FALSE;
     END IF;
-  ELSE
-    res := FALSE;
   END IF;
   RETURN res;
 END;

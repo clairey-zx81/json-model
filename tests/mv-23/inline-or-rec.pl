@@ -12,113 +12,9 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
-sub _jm_obj_0($$$);
-sub _jm_obj_1($$$);
-my %_jm_map_0;
 sub json_model_2($$$);
 sub json_model_1($$$);
 my %check_model_map;
-
-# object .'$ab'.'|'.0
-sub _jm_obj_0($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$ab'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.'\$ab'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"t"})
-    {
-        push @$rep, ["missing mandatory prop <t> [.'\$ab'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "t"] : undef;
-    $pval = $$val{"t"};
-    # .'$ab'.'|'.0.t
-    my $res = jm_is_string($pval) && $pval eq "a";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"a\" [.'\$ab'.'|'.0.t]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <t> [.'\$ab'.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"a"})
-    {
-        push @$rep, ["missing mandatory prop <a> [.'\$ab'.'|'.0]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "a"] : undef;
-    $pval = $$val{"a"};
-    # .'$ab'.'|'.0.a
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.'\$ab'.'|'.0.a]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <a> [.'\$ab'.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
-# object .'$ab'.'|'.1
-sub _jm_obj_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    # check close must only props
-    unless (jm_is_object($val))
-    {
-        push @$rep, ["not an object [.'\$ab'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    if (jm_obj_size($val) != 2)
-    {
-        push @$rep, ["bad property count [.'\$ab'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    my $lpath;
-    my $pval;
-    unless (exists $$val{"t"})
-    {
-        push @$rep, ["missing mandatory prop <t> [.'\$ab'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "t"] : undef;
-    $pval = $$val{"t"};
-    # .'$ab'.'|'.1.t
-    my $res = jm_is_string($pval) && $pval eq "b";
-    unless ($res)
-    {
-        push @$rep, ["unexpected value for model \"b\" [.'\$ab'.'|'.1.t]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <t> [.'\$ab'.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    unless (exists $$val{"b"})
-    {
-        push @$rep, ["missing mandatory prop <b> [.'\$ab'.'|'.1]", $path] if defined $rep;
-        return 0;
-    }
-    $lpath = defined $path ? [@{$path}, "b"] : undef;
-    $pval = $$val{"b"};
-    # .'$ab'.'|'.1.b
-    $res = jm_is_integer($pval) && $pval >= 1;
-    unless ($res)
-    {
-        push @$rep, ["not a 1 strict int [.'\$ab'.'|'.1.b]", defined $path ? $lpath : undef] if defined $rep;
-        push @$rep, ["unexpected value for mandatory prop <b> [.'\$ab'.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
-        return 0;
-    }
-    return 1;
-}
-
 
 # check $ab (.'$ab')
 sub json_model_2($$$)
@@ -128,9 +24,11 @@ sub json_model_2($$$)
     # .'$ab'
     if (jm_is_object($val))
     {
+        # property pressure: 0.667
         # .'$ab'.'|'
         $res = 1;
         my $compats_0 = 3;
+        my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
         scalar keys %$val;
@@ -146,12 +44,12 @@ sub json_model_2($$$)
                     if ($tpval_0 eq "a")
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "b")
                     {
                         $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -197,7 +95,7 @@ sub json_model_2($$$)
         if ($res)
         {
             # must checks
-            $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2;
+            $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1);
             push @$rep, ["failed mandatory prop check [.'\$ab'.'|']", $path] if defined $rep and not $res;
         }
         else
@@ -233,10 +131,6 @@ sub check_model_init()
     if (!$initialized)
     {
         $initialized = 1;
-        %_jm_map_0 = (
-            "a" => \&_jm_obj_0,
-            "b" => \&_jm_obj_1,
-        );
         %check_model_map = (
             "" => \&json_model_2,
             "ab" => \&json_model_2,
@@ -249,7 +143,6 @@ sub check_model_free()
     if ($initialized)
     {
         $initialized = 0;
-        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

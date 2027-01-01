@@ -7723,6 +7723,7 @@ sub json_model_58($$$)
             # .'$DependencyModel'.'&'.1
             if (jm_is_object($val))
             {
+                # property pressure: 0.333
                 # .'$DependencyModel'.'&'.1.'|'
                 $res = 1;
                 my $compats_0 = 7;
@@ -7733,22 +7734,7 @@ sub json_model_58($$$)
                 for my $prop_0 (sort keys %$val)
                 {
                     my $pval_0 = $$val{$prop_0};
-                    if ($prop_0 eq "role")
-                    {
-                        # .'$DependencyModel'.'&'.1.'|'.*.role
-                        $res = jm_is_string($pval_0);
-                        if ($res)
-                        {
-                            $must_0_0++;
-                        }
-                        else
-                        {
-                            push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.*.role]", $path] if defined $rep;
-                            $compats_0 &= 0x6;
-                            $res = 1;
-                        }
-                    }
-                    elsif ($prop_0 eq "src")
+                    if ($prop_0 eq "src")
                     {
                         # .'$DependencyModel'.'&'.1.'|'.*.src
                         $res = jm_is_string($pval_0);
@@ -7775,6 +7761,21 @@ sub json_model_58($$$)
                         {
                             push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.*.name]", $path] if defined $rep;
                             $compats_0 &= 0x3;
+                            $res = 1;
+                        }
+                    }
+                    elsif ($prop_0 eq "role")
+                    {
+                        # .'$DependencyModel'.'&'.1.'|'.*.role
+                        $res = jm_is_string($pval_0);
+                        if ($res)
+                        {
+                            $must_0_0++;
+                        }
+                        else
+                        {
+                            push @$rep, ["unexpected value for model \"\" [.'\$DependencyModel'.'&'.1.'|'.*.role]", $path] if defined $rep;
+                            $compats_0 &= 0x6;
                             $res = 1;
                         }
                     }

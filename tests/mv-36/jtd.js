@@ -279,6 +279,7 @@ function json_model_10(val, path, rep)
     // .'$Properties'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 1.000
         // .'$Properties'.'|'
         res = true
         let must_0_0 = 0
@@ -494,6 +495,7 @@ function json_model_14(val, path, rep)
     // .'$Schema'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.287
         // .'$Schema'.'|'
         res = true
         let compats_1 = 511
@@ -507,14 +509,23 @@ function json_model_14(val, path, rep)
         let must_7_0 = 0
         for (const [prop_1, pval_1] of Object.entries(val))
         {
-            if (prop_1 == "type")
+            if (prop_1 == "properties")
             {
-                // .'$Schema'.'|'.*.type
-                res = ((pval_1 === null || typeof pval_1 == 'number' || typeof pval_1 == 'boolean' || typeof pval_1 == 'string')) && _jm_cst_1.has(pval_1)
+                // .'$Schema'.'|'.*.properties
+                res = json_model_4(pval_1, path, rep)
                 if (! res)
-                    rep !== null && rep.push(["value not in enum [.'$Schema'.'|'.*.type.'|']", path])
-                compats_1 &= 0x1
-                must_0_1 += 1
+                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path])
+                compats_1 &= 0x30
+                must_4_0 += 1
+            }
+            else if (prop_1 == "optionalProperties")
+            {
+                // .'$Schema'.'|'.*.optionalProperties
+                res = json_model_4(pval_1, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path])
+                compats_1 &= 0x30
+                must_5_0 += 1
             }
             else if (prop_1 == "ref")
             {
@@ -557,32 +568,14 @@ function json_model_14(val, path, rep)
                 compats_1 &= 0x4
                 must_2_0 += 1
             }
-            else if (prop_1 == "elements")
+            else if (prop_1 == "type")
             {
-                // .'$Schema'.'|'.*.elements
-                res = json_model_14(pval_1, path, rep)
+                // .'$Schema'.'|'.*.type
+                res = ((pval_1 === null || typeof pval_1 == 'number' || typeof pval_1 == 'boolean' || typeof pval_1 == 'string')) && _jm_cst_1.has(pval_1)
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path])
-                compats_1 &= 0x8
-                must_3_0 += 1
-            }
-            else if (prop_1 == "properties")
-            {
-                // .'$Schema'.'|'.*.properties
-                res = json_model_4(pval_1, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$Schema'.'|'.*.properties]", path])
-                compats_1 &= 0x30
-                must_4_0 += 1
-            }
-            else if (prop_1 == "optionalProperties")
-            {
-                // .'$Schema'.'|'.*.optionalProperties
-                res = json_model_4(pval_1, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path])
-                compats_1 &= 0x30
-                must_5_0 += 1
+                    rep !== null && rep.push(["value not in enum [.'$Schema'.'|'.*.type.'|']", path])
+                compats_1 &= 0x1
+                must_0_1 += 1
             }
             else if (prop_1 == "values")
             {
@@ -593,21 +586,30 @@ function json_model_14(val, path, rep)
                 compats_1 &= 0x40
                 must_6_0 += 1
             }
-            else if (prop_1 == "discriminator")
-            {
-                // .'$Schema'.'|'.*.discriminator
-                res = typeof pval_1 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path])
-                compats_1 &= 0x80
-                must_7_0 += 1
-            }
             else if (prop_1 == "mapping")
             {
                 // .'$Schema'.'|'.*.mapping
                 res = _jm_obj_1(pval_1, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected element [.'$Schema'.'|'.*.mapping]", path])
+                compats_1 &= 0x80
+                must_7_0 += 1
+            }
+            else if (prop_1 == "elements")
+            {
+                // .'$Schema'.'|'.*.elements
+                res = json_model_14(pval_1, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$Schema'.'|'.*.elements]", path])
+                compats_1 &= 0x8
+                must_3_0 += 1
+            }
+            else if (prop_1 == "discriminator")
+            {
+                // .'$Schema'.'|'.*.discriminator
+                res = typeof pval_1 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Schema'.'|'.*.discriminator]", path])
                 compats_1 &= 0x80
                 must_7_0 += 1
             }
@@ -697,6 +699,7 @@ function json_model_15(val, path, rep)
     // .'$RootSchema'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.342
         // .'$RootSchema'.'|'
         res = true
         let compats_2 = 511
@@ -710,14 +713,23 @@ function json_model_15(val, path, rep)
         let must_7_1 = 0
         for (const [prop_2, pval_2] of Object.entries(val))
         {
-            if (prop_2 == "type")
+            if (prop_2 == "properties")
             {
-                // .'$RootSchema'.'|'.*.type
-                res = ((pval_2 === null || typeof pval_2 == 'number' || typeof pval_2 == 'boolean' || typeof pval_2 == 'string')) && _jm_cst_2.has(pval_2)
+                // .'$RootSchema'.'|'.*.properties
+                res = json_model_4(pval_2, path, rep)
                 if (! res)
-                    rep !== null && rep.push(["value not in enum [.'$RootSchema'.'|'.*.type.'|']", path])
-                compats_2 &= 0x1
-                must_0_2 += 1
+                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path])
+                compats_2 &= 0x30
+                must_4_1 += 1
+            }
+            else if (prop_2 == "optionalProperties")
+            {
+                // .'$RootSchema'.'|'.*.optionalProperties
+                res = json_model_4(pval_2, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path])
+                compats_2 &= 0x30
+                must_5_1 += 1
             }
             else if (prop_2 == "ref")
             {
@@ -760,32 +772,14 @@ function json_model_15(val, path, rep)
                 compats_2 &= 0x4
                 must_2_1 += 1
             }
-            else if (prop_2 == "elements")
+            else if (prop_2 == "type")
             {
-                // .'$RootSchema'.'|'.*.elements
-                res = json_model_14(pval_2, path, rep)
+                // .'$RootSchema'.'|'.*.type
+                res = ((pval_2 === null || typeof pval_2 == 'number' || typeof pval_2 == 'boolean' || typeof pval_2 == 'string')) && _jm_cst_2.has(pval_2)
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path])
-                compats_2 &= 0x8
-                must_3_1 += 1
-            }
-            else if (prop_2 == "properties")
-            {
-                // .'$RootSchema'.'|'.*.properties
-                res = json_model_4(pval_2, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.properties]", path])
-                compats_2 &= 0x30
-                must_4_1 += 1
-            }
-            else if (prop_2 == "optionalProperties")
-            {
-                // .'$RootSchema'.'|'.*.optionalProperties
-                res = json_model_4(pval_2, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path])
-                compats_2 &= 0x30
-                must_5_1 += 1
+                    rep !== null && rep.push(["value not in enum [.'$RootSchema'.'|'.*.type.'|']", path])
+                compats_2 &= 0x1
+                must_0_2 += 1
             }
             else if (prop_2 == "values")
             {
@@ -796,15 +790,6 @@ function json_model_15(val, path, rep)
                 compats_2 &= 0x40
                 must_6_1 += 1
             }
-            else if (prop_2 == "discriminator")
-            {
-                // .'$RootSchema'.'|'.*.discriminator
-                res = typeof pval_2 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path])
-                compats_2 &= 0x80
-                must_7_1 += 1
-            }
             else if (prop_2 == "mapping")
             {
                 // .'$RootSchema'.'|'.*.mapping
@@ -814,12 +799,23 @@ function json_model_15(val, path, rep)
                 compats_2 &= 0x80
                 must_7_1 += 1
             }
-            else if (prop_2 == "definitions")
+            else if (prop_2 == "elements")
             {
-                // .'$RootSchema'.'|'.*.definitions
-                res = json_model_4(pval_2, path, rep)
+                // .'$RootSchema'.'|'.*.elements
+                res = json_model_14(pval_2, path, rep)
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path])
+                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$RootSchema'.'|'.*.elements]", path])
+                compats_2 &= 0x8
+                must_3_1 += 1
+            }
+            else if (prop_2 == "discriminator")
+            {
+                // .'$RootSchema'.'|'.*.discriminator
+                res = typeof pval_2 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path])
+                compats_2 &= 0x80
+                must_7_1 += 1
             }
             else if (prop_2 == "metadata")
             {
@@ -834,6 +830,13 @@ function json_model_15(val, path, rep)
                 res = typeof pval_2 == 'boolean'
                 if (! res)
                     rep !== null && rep.push(["not a bool [.'$RootSchema'.'|'.*.nullable]", path])
+            }
+            else if (prop_2 == "definitions")
+            {
+                // .'$RootSchema'.'|'.*.definitions
+                res = json_model_4(pval_2, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path])
             }
             else if (prop_2 == "additionalProperties")
             {

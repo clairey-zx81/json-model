@@ -206,12 +206,12 @@ sub _jm_f_153($$$);
 sub _jm_f_154($$$);
 my %json_model_22_map;
 sub json_model_22($$$);
-my %_jm_map_0;
 sub _jm_obj_2($$$);
 sub _jm_obj_3($$$);
 my %_jm_cst_2;
 sub _jm_obj_4($$$);
 sub _jm_obj_5($$$);
+my %_jm_map_0;
 sub json_model_23($$$);
 sub json_model_24($$$);
 sub _jm_obj_6($$$);
@@ -3608,7 +3608,6 @@ sub json_model_22($$$)
     return 1;
 }
 
-
 # object .'$ObjectSchema'.'|'.*.'$defs'
 sub _jm_obj_2($$$)
 {
@@ -3726,367 +3725,41 @@ sub _jm_obj_5($$$)
     return 1;
 }
 
+
 # check $ObjectSchema (.'$ObjectSchema')
 sub json_model_23($$$)
 {
     my ($val, $path, $rep) = @_;
-    my $res;
     # we could use ^ instead of | below
     # .'$ObjectSchema'
-    if (jm_is_object($val))
+    my $res = jm_is_object($val);
+    if ($res)
     {
-        # .'$ObjectSchema'.'|'
-        $res = 1;
-        my $compats_0 = 16383;
-        my $must_0_0 = 0;
-        my $must_1_0 = 0;
-        my $must_2_0 = 0;
-        my $must_3_0 = 0;
-        my $must_4_0 = 0;
-        my $must_5_0 = 0;
-        my $must_6_0 = 0;
-        my $must_7_0 = 0;
-        my $must_8_0 = 0;
-        my $must_9_0 = 0;
-        my $must_10_0 = 0;
-        my $must_11_0 = 0;
-        my $must_12_0 = 0;
-        scalar keys %$val;
-        for my $prop_0 (sort keys %$val)
+        my $tag_0;
+        if (defined($tag_0 = $$val{"type"}))
         {
-            my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "const")
+            my $fun_0 = $_jm_map_0{$tag_0};
+            if (defined($fun_0))
             {
-                # .'$ObjectSchema'.'|'.*.const
-                $res = json_model_2($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$const\" [.'\$ObjectSchema'.'|'.*.const]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x4;
-                $must_2_0++;
-            }
-            elsif ($prop_0 eq "enum")
-            {
-                # .'$ObjectSchema'.'|'.*.enum
-                $res = json_model_3($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$enum\" [.'\$ObjectSchema'.'|'.*.enum]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x8;
-                $must_3_0++;
-            }
-            elsif ($prop_0 eq "allOf")
-            {
-                # .'$ObjectSchema'.'|'.*.allOf
-                $res = json_model_4($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$schemaArray\" [.'\$ObjectSchema'.'|'.*.allOf]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x200;
-                $must_9_0++;
-            }
-            elsif ($prop_0 eq "anyOf")
-            {
-                # .'$ObjectSchema'.'|'.*.anyOf
-                $res = json_model_4($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$schemaArray\" [.'\$ObjectSchema'.'|'.*.anyOf]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x400;
-                $must_10_0++;
-            }
-            elsif ($prop_0 eq "oneOf")
-            {
-                # .'$ObjectSchema'.'|'.*.oneOf
-                $res = json_model_4($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$schemaArray\" [.'\$ObjectSchema'.'|'.*.oneOf]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x800;
-                $must_11_0++;
-            }
-            elsif ($prop_0 eq "\$ref")
-            {
-                # .'$ObjectSchema'.'|'.*.'$ref'
-                $res = jm_is_string($pval_0) && jm_is_valid_url($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$URL\" [.'\$ObjectSchema'.'|'.*.'\$ref']", $path] if defined $rep and not $res;
-                $compats_0 &= 0x1000;
-                $must_12_0++;
-            }
-            elsif ($prop_0 eq "type")
-            {
-                # .'$ObjectSchema'.'|'.*.type
-                if (jm_is_string($pval_0))
-                {
-                    my $tpval_0 = $pval_0;
-                    if ($tpval_0 eq "null")
-                    {
-                        $compats_0 &= 0x1;
-                        $must_0_0++;
-                    }
-                    elsif ($tpval_0 eq "boolean")
-                    {
-                        $compats_0 &= 0x2;
-                        $must_1_0++;
-                    }
-                    elsif ($tpval_0 eq "integer")
-                    {
-                        $compats_0 &= 0x10;
-                        $must_4_0++;
-                    }
-                    elsif ($tpval_0 eq "number")
-                    {
-                        $compats_0 &= 0x20;
-                        $must_5_0++;
-                    }
-                    elsif ($tpval_0 eq "string")
-                    {
-                        $compats_0 &= 0x40;
-                        $must_6_0++;
-                    }
-                    elsif ($tpval_0 eq "array")
-                    {
-                        $compats_0 &= 0x80;
-                        $must_7_0++;
-                    }
-                    elsif ($tpval_0 eq "object")
-                    {
-                        $compats_0 &= 0x100;
-                        $must_8_0++;
-                    }
-                    else
-                    {
-                        # unexpected const value
-                        $res = 0;
-                    }
-                }
-                else
-                {
-                    # unexpected value type
-                    $res = 0;
-                }
-            }
-            elsif ($prop_0 eq "\$schema")
-            {
-                # .'$ObjectSchema'.'|'.*.'$schema'
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$ObjectSchema'.'|'.*.'\$schema']", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "\$id")
-            {
-                # .'$ObjectSchema'.'|'.*.'$id'
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$ObjectSchema'.'|'.*.'\$id']", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "id")
-            {
-                # .'$ObjectSchema'.'|'.*.id
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$ObjectSchema'.'|'.*.id]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "\$comment")
-            {
-                # .'$ObjectSchema'.'|'.*.'$comment'
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$ObjectSchema'.'|'.*.'\$comment']", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "title")
-            {
-                # .'$ObjectSchema'.'|'.*.title
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$ObjectSchema'.'|'.*.title]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "default")
-            {
-                # .'$ObjectSchema'.'|'.*.default
-                $res = 1;
-            }
-            elsif ($prop_0 eq "examples")
-            {
-                # .'$ObjectSchema'.'|'.*.examples
-                $res = jm_is_array($pval_0);
-                push @$rep, ["not array or unexpected array [.'\$ObjectSchema'.'|'.*.examples]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "description")
-            {
-                # .'$ObjectSchema'.'|'.*.description
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$ObjectSchema'.'|'.*.description]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "\$defs")
-            {
-                # .'$ObjectSchema'.'|'.*.'$defs'
-                $res = _jm_obj_2($pval_0, $path, $rep);
-                push @$rep, ["unexpected element [.'\$ObjectSchema'.'|'.*.'\$defs']", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "definitions")
-            {
-                # .'$ObjectSchema'.'|'.*.definitions
-                $res = _jm_obj_3($pval_0, $path, $rep);
-                push @$rep, ["unexpected element [.'\$ObjectSchema'.'|'.*.definitions]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_0 eq "minimum")
-            {
-                # .'$ObjectSchema'.'|'.*.minimum
-                $res = jm_is_numeric($pval_0);
-                push @$rep, ["not a -1.0 strict float [.'\$ObjectSchema'.'|'.*.minimum]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x30;
-            }
-            elsif ($prop_0 eq "maximum")
-            {
-                # .'$ObjectSchema'.'|'.*.maximum
-                $res = jm_is_numeric($pval_0);
-                push @$rep, ["not a -1.0 strict float [.'\$ObjectSchema'.'|'.*.maximum]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x30;
-            }
-            elsif ($prop_0 eq "pattern")
-            {
-                # .'$ObjectSchema'.'|'.*.pattern
-                $res = jm_is_string($pval_0) && jm_is_valid_regex($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$REGEX\" [.'\$ObjectSchema'.'|'.*.pattern]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x40;
-            }
-            elsif ($prop_0 eq "minLength")
-            {
-                # .'$ObjectSchema'.'|'.*.minLength
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                push @$rep, ["not a 0 strict int [.'\$ObjectSchema'.'|'.*.minLength]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x40;
-            }
-            elsif ($prop_0 eq "maxLength")
-            {
-                # .'$ObjectSchema'.'|'.*.maxLength
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                push @$rep, ["not a 0 strict int [.'\$ObjectSchema'.'|'.*.maxLength]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x40;
-            }
-            elsif ($prop_0 eq "format")
-            {
-                # .'$ObjectSchema'.'|'.*.format
-                $res = jm_is_string($pval_0) && exists $_jm_cst_2{$pval_0};
-                push @$rep, ["value not in enum [.'\$ObjectSchema'.'|'.*.format.'|']", $path] if defined $rep and not $res;
-                $compats_0 &= 0x40;
-            }
-            elsif ($prop_0 eq "prefixItems")
-            {
-                # .'$ObjectSchema'.'|'.*.prefixItems
-                $res = json_model_4($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$schemaArray\" [.'\$ObjectSchema'.'|'.*.prefixItems]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x80;
-            }
-            elsif ($prop_0 eq "items")
-            {
-                # .'$ObjectSchema'.'|'.*.items
-                # .'$ObjectSchema'.'|'.*.items.'|'.0
-                $res = json_model_24($pval_0, $path, $rep);
-                unless ($res)
-                {
-                    push @$rep, ["unexpected value for model \"\$Schema\" [.'\$ObjectSchema'.'|'.*.items.'|'.0]", $path] if defined $rep;
-                    # .'$ObjectSchema'.'|'.*.items.'|'.1
-                    $res = json_model_4($pval_0, $path, $rep);
-                    push @$rep, ["unexpected value for model \"\$schemaArray\" [.'\$ObjectSchema'.'|'.*.items.'|'.1]", $path] if defined $rep and not $res;
-                }
-                if ($res)
-                {
-                    @$rep = () if defined $rep;
-                }
-                else
-                {
-                    push @$rep, ["no model matched [.'\$ObjectSchema'.'|'.*.items.'|']", $path] if defined $rep;
-                }
-                $compats_0 &= 0x80;
-            }
-            elsif ($prop_0 eq "additionalItems")
-            {
-                # .'$ObjectSchema'.'|'.*.additionalItems
-                $res = json_model_24($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$ObjectSchema'.'|'.*.additionalItems]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x80;
-            }
-            elsif ($prop_0 eq "minItems")
-            {
-                # .'$ObjectSchema'.'|'.*.minItems
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                push @$rep, ["not a 0 strict int [.'\$ObjectSchema'.'|'.*.minItems]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x80;
-            }
-            elsif ($prop_0 eq "maxItems")
-            {
-                # .'$ObjectSchema'.'|'.*.maxItems
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                push @$rep, ["not a 0 strict int [.'\$ObjectSchema'.'|'.*.maxItems]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x80;
-            }
-            elsif ($prop_0 eq "uniqueItems")
-            {
-                # .'$ObjectSchema'.'|'.*.uniqueItems
-                $res = jm_is_boolean($pval_0);
-                push @$rep, ["not a bool [.'\$ObjectSchema'.'|'.*.uniqueItems]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x80;
-            }
-            elsif ($prop_0 eq "properties")
-            {
-                # .'$ObjectSchema'.'|'.*.properties
-                $res = _jm_obj_4($pval_0, $path, $rep);
-                push @$rep, ["unexpected element [.'\$ObjectSchema'.'|'.*.properties]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x100;
-            }
-            elsif ($prop_0 eq "required")
-            {
-                # .'$ObjectSchema'.'|'.*.required
-                $res = jm_is_array($pval_0);
-                if ($res)
-                {
-                    for my $arr_7_idx (0 .. $#$pval_0)
-                    {
-                        my $arr_7_item = $$pval_0[$arr_7_idx];
-                        my $arr_7_lpath = defined $path ? [@{$path}, $arr_7_idx] : undef;
-                        # .'$ObjectSchema'.'|'.*.required.0
-                        $res = jm_is_string($arr_7_item);
-                        unless ($res)
-                        {
-                            push @$rep, ["unexpected value for model \"\" [.'\$ObjectSchema'.'|'.*.required.0]", defined $path ? $arr_7_lpath : undef] if defined $rep;
-                            last;
-                        }
-                    }
-                }
-                push @$rep, ["not array or unexpected array [.'\$ObjectSchema'.'|'.*.required]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x100;
-            }
-            elsif ($prop_0 eq "additionalProperties")
-            {
-                # .'$ObjectSchema'.'|'.*.additionalProperties
-                $res = json_model_24($pval_0, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Schema\" [.'\$ObjectSchema'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x100;
-            }
-            elsif ($prop_0 eq "patternProperties")
-            {
-                # .'$ObjectSchema'.'|'.*.patternProperties
-                $res = _jm_obj_5($pval_0, $path, $rep);
-                push @$rep, ["unexpected element [.'\$ObjectSchema'.'|'.*.patternProperties]", $path] if defined $rep and not $res;
-                $compats_0 &= 0x100;
+                $res = &$fun_0($val, $path, $rep);
             }
             else
             {
-                # closed
                 $res = 0;
-                push @$rep, ["unexpected prop on closed object [.'\$ObjectSchema'.'|']", $path] if defined $rep;
+                push @$rep, ["tag <type> value not found [.'\$ObjectSchema'.'|']", $path] if defined $rep;
             }
-            if ($compats_0 == 0x0)
-            {
-                $res = 0;
-                push @$rep, ["no compatible object left [.'\$ObjectSchema'.'|']", $path] if defined $rep;
-            }
-            last unless $res;
-        }
-        if ($res)
-        {
-            # must checks
-            $res = ($compats_0 & 0x2000) || ($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 1 || ($compats_0 & 0x8) && $must_3_0 == 1 || ($compats_0 & 0x10) && $must_4_0 == 1 || ($compats_0 & 0x20) && $must_5_0 == 1 || ($compats_0 & 0x40) && $must_6_0 == 1 || ($compats_0 & 0x80) && $must_7_0 == 1 || ($compats_0 & 0x100) && $must_8_0 == 1 || ($compats_0 & 0x200) && $must_9_0 == 1 || ($compats_0 & 0x400) && $must_10_0 == 1 || ($compats_0 & 0x800) && $must_11_0 == 1 || ($compats_0 & 0x1000) && $must_12_0 == 1;
-            push @$rep, ["failed mandatory prop check [.'\$ObjectSchema'.'|']", $path] if defined $rep and not $res;
         }
         else
         {
-            push @$rep, ["unexpected object [.'\$ObjectSchema'.'|']", $path] if defined $rep;
+            $res = 0;
+            push @$rep, ["tag prop <type> is missing [.'\$ObjectSchema'.'|']", $path] if defined $rep;
         }
     }
     else
     {
-        $res = 0;
-        push @$rep, ["unexpected type [.'\$ObjectSchema'.'|']", $path] if defined $rep;
+        push @$rep, ["value is not an object [.'\$ObjectSchema'.'|']", $path] if defined $rep;
     }
-    return $res;
+    return $res || json_model_9($val, $path, $rep) || json_model_21($val, $path, $rep) || json_model_20($val, $path, $rep) || json_model_17($val, $path, $rep) || json_model_18($val, $path, $rep) || json_model_19($val, $path, $rep) || json_model_22($val, $path, $rep);
 }
 
 # check $Schema (.'$Schema')
@@ -4441,15 +4114,6 @@ sub check_model_init()
             "id" => \&_jm_f_153,
             "title" => \&_jm_f_154,
         );
-        %_jm_map_0 = (
-            "null" => \&json_model_16,
-            "boolean" => \&json_model_15,
-            "integer" => \&json_model_13,
-            "number" => \&json_model_14,
-            "string" => \&json_model_10,
-            "array" => \&json_model_11,
-            "object" => \&json_model_12,
-        );
         %_jm_cst_2 = (
             "uri" => 1,
             "uri-reference" => 1,
@@ -4478,6 +4142,15 @@ sub check_model_init()
             "double" => 1,
             "int" => 1,
             "mime-type" => 1,
+        );
+        %_jm_map_0 = (
+            "null" => \&json_model_16,
+            "boolean" => \&json_model_15,
+            "integer" => \&json_model_13,
+            "number" => \&json_model_14,
+            "string" => \&json_model_10,
+            "array" => \&json_model_11,
+            "object" => \&json_model_12,
         );
         %check_model_map = (
             "" => \&json_model_25,
@@ -4530,8 +4203,8 @@ sub check_model_free()
         %json_model_20_map = ();
         %json_model_21_map = ();
         %json_model_22_map = ();
-        %_jm_map_0 = ();
         %_jm_cst_2 = ();
+        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

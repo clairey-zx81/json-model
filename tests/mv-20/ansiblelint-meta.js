@@ -7448,6 +7448,7 @@ function json_model_58(val, path, rep)
             // .'$DependencyModel'.'&'.1
             if (val !== null && typeof val == 'object' && !Array.isArray(val))
             {
+                // property pressure: 0.333
                 // .'$DependencyModel'.'&'.1.'|'
                 res = true
                 let compats_0 = 7
@@ -7456,20 +7457,7 @@ function json_model_58(val, path, rep)
                 let must_2_0 = 0
                 for (const [prop_0, pval_0] of Object.entries(val))
                 {
-                    if (prop_0 == "role")
-                    {
-                        // .'$DependencyModel'.'&'.1.'|'.*.role
-                        res = typeof pval_0 == 'string'
-                        if (res)
-                            must_0_0 += 1
-                        else
-                        {
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path])
-                            compats_0 &= 0x6
-                            res = true
-                        }
-                    }
-                    else if (prop_0 == "src")
+                    if (prop_0 == "src")
                     {
                         // .'$DependencyModel'.'&'.1.'|'.*.src
                         res = typeof pval_0 == 'string'
@@ -7492,6 +7480,19 @@ function json_model_58(val, path, rep)
                         {
                             rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path])
                             compats_0 &= 0x3
+                            res = true
+                        }
+                    }
+                    else if (prop_0 == "role")
+                    {
+                        // .'$DependencyModel'.'&'.1.'|'.*.role
+                        res = typeof pval_0 == 'string'
+                        if (res)
+                            must_0_0 += 1
+                        else
+                        {
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path])
+                            compats_0 &= 0x6
                             res = true
                         }
                     }

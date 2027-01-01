@@ -14,7 +14,6 @@ use constant JMC_VERSION => "2";
 
 sub json_model_2($$$);
 sub json_model_3($$$);
-my %_jm_map_0;
 sub json_model_4($$$);
 sub json_model_1($$$);
 my %check_model_map;
@@ -59,7 +58,6 @@ sub json_model_3($$$)
     return jm_is_string($pval);
 }
 
-
 # check $furniture (.'$furniture')
 sub json_model_4($$$)
 {
@@ -68,9 +66,11 @@ sub json_model_4($$$)
     # .'$furniture'
     if (jm_is_object($val))
     {
+        # property pressure: 0.667
         # .'$furniture'.'|'
         $res = 1;
         my $compats_0 = 3;
+        my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
         scalar keys %$val;
@@ -86,12 +86,12 @@ sub json_model_4($$$)
                     if ($tpval_0 eq "table")
                     {
                         $compats_0 &= 0x1;
-                        $must_0_0++;
+                        $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "chair")
                     {
                         $compats_0 &= 0x2;
-                        $must_1_0++;
+                        $shared_must_0++;
                     }
                     else
                     {
@@ -127,7 +127,7 @@ sub json_model_4($$$)
             $res = 0 if $compats_0 == 0x0;
             last unless $res;
         }
-        $res = ($compats_0 & 0x1) && $must_0_0 == 2 || ($compats_0 & 0x2) && $must_1_0 == 2 if $res;
+        $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1) if $res;
         # must checks
     }
     else
@@ -173,10 +173,6 @@ sub check_model_init()
     if (!$initialized)
     {
         $initialized = 1;
-        %_jm_map_0 = (
-            "table" => \&json_model_2,
-            "chair" => \&json_model_3,
-        );
         %check_model_map = (
             "" => \&json_model_1,
             "table" => \&json_model_2,
@@ -191,7 +187,6 @@ sub check_model_free()
     if ($initialized)
     {
         $initialized = 0;
-        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

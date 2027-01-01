@@ -26,6 +26,7 @@ public class dis_004 extends ModelChecker
         // .'$Aa'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Aa'.'|'
             res = true;
             long compats_0 = 3;

@@ -36,6 +36,14 @@ function json_model_1(val, path, rep)
                 must_1_0 += 1
                 must_2_0 += 1
             }
+            else if (prop_0 == "c")
+            {
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x38
+                must_3_0 += 1
+                must_4_0 += 1
+                must_5_0 += 1
+            }
             else if (prop_0 == "d")
             {
                 res = typeof pval_0 == 'boolean'
@@ -55,14 +63,6 @@ function json_model_1(val, path, rep)
                 res = typeof pval_0 == 'boolean'
                 compats_0 &= 0x24
                 must_2_0 += 1
-                must_5_0 += 1
-            }
-            else if (prop_0 == "c")
-            {
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x38
-                must_3_0 += 1
-                must_4_0 += 1
                 must_5_0 += 1
             }
             else

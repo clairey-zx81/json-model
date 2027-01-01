@@ -27,6 +27,7 @@ public class prop_discriminant_1 extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.323
             // .'|'
             res = true;
             long compats_0 = 31;
@@ -88,36 +89,6 @@ public class prop_discriminant_1 extends ModelChecker
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x3;
                 }
-                else if (prop_0.compareTo("w") == 0)
-                {
-                    // .'|'.*.w
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x1;
-                }
-                else if (prop_0.compareTo("v") == 0)
-                {
-                    // .'|'.*.v
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x2;
-                }
-                else if (prop_0.compareTo("u") == 0)
-                {
-                    // .'|'.*.u
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x4;
-                }
-                else if (prop_0.compareTo("x") == 0)
-                {
-                    // .'|'.*.x
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x4;
-                }
-                else if (prop_0.compareTo("s") == 0)
-                {
-                    // .'|'.*.s
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x8;
-                }
                 else if (prop_0.compareTo("q") == 0)
                 {
                     // .'|'.*.q
@@ -129,6 +100,36 @@ public class prop_discriminant_1 extends ModelChecker
                     // .'|'.*.r
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x10;
+                }
+                else if (prop_0.compareTo("s") == 0)
+                {
+                    // .'|'.*.s
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x8;
+                }
+                else if (prop_0.compareTo("u") == 0)
+                {
+                    // .'|'.*.u
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x4;
+                }
+                else if (prop_0.compareTo("v") == 0)
+                {
+                    // .'|'.*.v
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x2;
+                }
+                else if (prop_0.compareTo("w") == 0)
+                {
+                    // .'|'.*.w
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x1;
+                }
+                else if (prop_0.compareTo("x") == 0)
+                {
+                    // .'|'.*.x
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x4;
                 }
                 else
                     // closed

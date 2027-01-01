@@ -26,6 +26,7 @@ public class notag extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.667
             // .'|'
             res = true;
             long compats_0 = 3;
@@ -47,17 +48,6 @@ public class notag extends ModelChecker
                     }
                     shared_must_0 += 1;
                 }
-                else if (prop_0.compareTo("foo") == 0)
-                {
-                    // .'|'.*.foo
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'|'.*.foo]", path);
-                    }
-                    compats_0 &= 0x1;
-                    must_0_0 += 1;
-                }
                 else if (prop_0.compareTo("bla") == 0)
                 {
                     // .'|'.*.bla
@@ -68,6 +58,17 @@ public class notag extends ModelChecker
                     }
                     compats_0 &= 0x2;
                     must_1_0 += 1;
+                }
+                else if (prop_0.compareTo("foo") == 0)
+                {
+                    // .'|'.*.foo
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'|'.*.foo]", path);
+                    }
+                    compats_0 &= 0x1;
+                    must_0_0 += 1;
                 }
                 else
                 {

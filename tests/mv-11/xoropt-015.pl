@@ -125,6 +125,7 @@ sub json_model_5($$$)
     # .'$Ee'
     if (jm_is_object($val))
     {
+        # property pressure: 0.667
         # .'$Ee'.'|'
         $res = 1;
         my $compats_0 = 3;

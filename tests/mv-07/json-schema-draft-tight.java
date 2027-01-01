@@ -34,8 +34,8 @@ public class json_schema_draft_tight extends ModelChecker
     Map<String, Checker> json_model_21_map_pmap;
     Map<String, Checker> json_model_22_map_pmap;
     Map<String, Checker> json_model_23_map_pmap;
-    Map<Object, Checker> _jm_map_0_cmap;
     Set<Object> _jm_cst_2_set;
+    Map<Object, Checker> _jm_map_0_cmap;
     public Map<String, Checker> json_schema_draft_tight_map_pmap;
 
     // check $const (.'$const')
@@ -5440,7 +5440,6 @@ public class json_schema_draft_tight extends ModelChecker
         return true;
     }
 
-
     // object .'$ObjectSchema'.'|'.*.'$vocabulary'
     public boolean _jm_obj_2(Object val, Path path, Report rep)
     {
@@ -5593,577 +5592,38 @@ public class json_schema_draft_tight extends ModelChecker
         return true;
     }
 
+
     // check $ObjectSchema (.'$ObjectSchema')
     public boolean json_model_24(Object val, Path path, Report rep)
     {
-        boolean res;
         // we could use ^ instead of | below
         // .'$ObjectSchema'
-        if (json.isObject(val))
+        boolean res = json.isObject(val);
+        if (res)
         {
-            // .'$ObjectSchema'.'|'
-            res = true;
-            long compats_0 = 32767;
-            long must_0_0 = 0;
-            long must_1_0 = 0;
-            long must_2_0 = 0;
-            long must_3_0 = 0;
-            long must_4_0 = 0;
-            long must_5_0 = 0;
-            long must_6_0 = 0;
-            long must_7_0 = 0;
-            long must_8_0 = 0;
-            long must_9_0 = 0;
-            long must_10_0 = 0;
-            long must_11_0 = 0;
-            long must_12_0 = 0;
-            long must_13_0 = 0;
-            Iterator<String> prop_0_loop = json.objectIterator(val);
-            while (prop_0_loop.hasNext())
+            Object tag_0;
+            if ((tag_0 = json.objectValue(val, "type")) != null)
             {
-                String prop_0 = prop_0_loop.next();
-                Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("const") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.const
-                    res = json_model_2(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$const\" [.'$ObjectSchema'.'|'.*.const]", path);
-                    }
-                    compats_0 &= 0x4;
-                    must_2_0 += 1;
-                }
-                else if (prop_0.compareTo("enum") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.enum
-                    res = json_model_3(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$enum\" [.'$ObjectSchema'.'|'.*.enum]", path);
-                    }
-                    compats_0 &= 0x8;
-                    must_3_0 += 1;
-                }
-                else if (prop_0.compareTo("allOf") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.allOf
-                    res = json_model_4(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.allOf]", path);
-                    }
-                    compats_0 &= 0x200;
-                    must_9_0 += 1;
-                }
-                else if (prop_0.compareTo("anyOf") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.anyOf
-                    res = json_model_4(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.anyOf]", path);
-                    }
-                    compats_0 &= 0x400;
-                    must_10_0 += 1;
-                }
-                else if (prop_0.compareTo("oneOf") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.oneOf
-                    res = json_model_4(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.oneOf]", path);
-                    }
-                    compats_0 &= 0x800;
-                    must_11_0 += 1;
-                }
-                else if (prop_0.compareTo("$ref") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$ref'
-                    res = json.isString(pval_0) && rt.is_valid_url(json.asString(pval_0));
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$URI\" [.'$ObjectSchema'.'|'.*.'$ref']", path);
-                    }
-                    compats_0 &= 0x1000;
-                    must_12_0 += 1;
-                }
-                else if (prop_0.compareTo("$dynamicRef") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$dynamicRef'
-                    res = json.isString(pval_0) && rt.is_valid_url(json.asString(pval_0));
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$URI\" [.'$ObjectSchema'.'|'.*.'$dynamicRef']", path);
-                    }
-                    compats_0 &= 0x2000;
-                    must_13_0 += 1;
-                }
-                else if (prop_0.compareTo("type") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.type
-                    if (json.isString(pval_0))
-                    {
-                        String tpval_0 = json.asString(pval_0);
-                        if (tpval_0.compareTo("null") == 0)
-                        {
-                            compats_0 &= 0x1;
-                            must_0_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("boolean") == 0)
-                        {
-                            compats_0 &= 0x2;
-                            must_1_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("integer") == 0)
-                        {
-                            compats_0 &= 0x10;
-                            must_4_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("number") == 0)
-                        {
-                            compats_0 &= 0x20;
-                            must_5_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("string") == 0)
-                        {
-                            compats_0 &= 0x40;
-                            must_6_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("array") == 0)
-                        {
-                            compats_0 &= 0x80;
-                            must_7_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("object") == 0)
-                        {
-                            compats_0 &= 0x100;
-                            must_8_0 += 1;
-                        }
-                        else
-                            // unexpected const value
-                            res = false;
-                    }
-                    else
-                        // unexpected value type
-                        res = false;
-                }
-                else if (prop_0.compareTo("$schema") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$schema'
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$schema']", path);
-                    }
-                }
-                else if (prop_0.compareTo("$id") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$id'
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$id']", path);
-                    }
-                }
-                else if (prop_0.compareTo("$comment") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$comment'
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$comment']", path);
-                    }
-                }
-                else if (prop_0.compareTo("$vocabulary") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$vocabulary'
-                    res = _jm_obj_2(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected element [.'$ObjectSchema'.'|'.*.'$vocabulary']", path);
-                    }
-                }
-                else if (prop_0.compareTo("title") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.title
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.title]", path);
-                    }
-                }
-                else if (prop_0.compareTo("default") == 0)
-                    // .'$ObjectSchema'.'|'.*.default
-                    res = true;
-                else if (prop_0.compareTo("examples") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.examples
-                    res = json.isArray(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not array or unexpected array [.'$ObjectSchema'.'|'.*.examples]", path);
-                    }
-                }
-                else if (prop_0.compareTo("description") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.description
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.description]", path);
-                    }
-                }
-                else if (prop_0.compareTo("$anchor") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$anchor'
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$anchor']", path);
-                    }
-                }
-                else if (prop_0.compareTo("$dynamicAnchor") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$dynamicAnchor'
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$dynamicAnchor']", path);
-                    }
-                }
-                else if (prop_0.compareTo("deprecated") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.deprecated
-                    res = json.isBoolean(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$ObjectSchema'.'|'.*.deprecated]", path);
-                    }
-                }
-                else if (prop_0.compareTo("readOnly") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.readOnly
-                    res = json.isBoolean(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$ObjectSchema'.'|'.*.readOnly]", path);
-                    }
-                }
-                else if (prop_0.compareTo("writeOnly") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.writeOnly
-                    res = json.isBoolean(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$ObjectSchema'.'|'.*.writeOnly]", path);
-                    }
-                }
-                else if (prop_0.compareTo("$defs") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.'$defs'
-                    res = _jm_obj_3(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected element [.'$ObjectSchema'.'|'.*.'$defs']", path);
-                    }
-                }
-                else if (prop_0.compareTo("id") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.id
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.id]", path);
-                    }
-                }
-                else if (prop_0.compareTo("definitions") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.definitions
-                    res = _jm_obj_4(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected element [.'$ObjectSchema'.'|'.*.definitions]", path);
-                    }
-                }
-                else if (prop_0.compareTo("minimum") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.minimum
-                    res = json.isDouble(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 strict float [.'$ObjectSchema'.'|'.*.minimum]", path);
-                    }
-                    compats_0 &= 0x30;
-                }
-                else if (prop_0.compareTo("maximum") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.maximum
-                    res = json.isDouble(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a -1.0 strict float [.'$ObjectSchema'.'|'.*.maximum]", path);
-                    }
-                    compats_0 &= 0x30;
-                }
-                else if (prop_0.compareTo("pattern") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.pattern
-                    res = json.isString(pval_0) && rt.is_valid_regex(json.asString(pval_0));
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$REGEX\" [.'$ObjectSchema'.'|'.*.pattern]", path);
-                    }
-                    compats_0 &= 0x40;
-                }
-                else if (prop_0.compareTo("minLength") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.minLength
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'$ObjectSchema'.'|'.*.minLength]", path);
-                    }
-                    compats_0 &= 0x40;
-                }
-                else if (prop_0.compareTo("maxLength") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.maxLength
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'$ObjectSchema'.'|'.*.maxLength]", path);
-                    }
-                    compats_0 &= 0x40;
-                }
-                else if (prop_0.compareTo("format") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.format
-                    res = json.isScalar(pval_0) && _jm_cst_2_set.contains(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("value not in enum [.'$ObjectSchema'.'|'.*.format.'|']", path);
-                    }
-                    compats_0 &= 0x40;
-                }
-                else if (prop_0.compareTo("prefixItems") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.prefixItems
-                    res = json_model_4(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.prefixItems]", path);
-                    }
-                    compats_0 &= 0x80;
-                }
-                else if (prop_0.compareTo("items") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.items
-                    // .'$ObjectSchema'.'|'.*.items.'|'.0
-                    res = json_model_25(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.items.'|'.0]", path);
-                        // .'$ObjectSchema'.'|'.*.items.'|'.1
-                        res = json_model_4(pval_0, path, rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.items.'|'.1]", path);
-                        }
-                    }
-                    if (res)
-                    {
-                        if (rep != null) rep.clearEntries();
-                    }
-                    else
-                    {
-                        if (rep != null) rep.addEntry("no model matched [.'$ObjectSchema'.'|'.*.items.'|']", path);
-                    }
-                    compats_0 &= 0x80;
-                }
-                else if (prop_0.compareTo("additionalItems") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.additionalItems
-                    res = json_model_25(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.additionalItems]", path);
-                    }
-                    compats_0 &= 0x80;
-                }
-                else if (prop_0.compareTo("unevaluatedItems") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.unevaluatedItems
-                    res = json_model_25(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.unevaluatedItems]", path);
-                    }
-                    compats_0 &= 0x80;
-                }
-                else if (prop_0.compareTo("minItems") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.minItems
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'$ObjectSchema'.'|'.*.minItems]", path);
-                    }
-                    compats_0 &= 0x80;
-                }
-                else if (prop_0.compareTo("maxItems") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.maxItems
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'$ObjectSchema'.'|'.*.maxItems]", path);
-                    }
-                    compats_0 &= 0x80;
-                }
-                else if (prop_0.compareTo("uniqueItems") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.uniqueItems
-                    res = json.isBoolean(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$ObjectSchema'.'|'.*.uniqueItems]", path);
-                    }
-                    compats_0 &= 0x80;
-                }
-                else if (prop_0.compareTo("properties") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.properties
-                    res = _jm_obj_5(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected element [.'$ObjectSchema'.'|'.*.properties]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
-                else if (prop_0.compareTo("required") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.required
-                    res = json.isArray(pval_0);
-                    if (res)
-                    {
-                        int arr_7_idx = -1;
-                        Iterator<Object> arr_7_item_loop = json.arrayIterator(pval_0);
-                        while (arr_7_item_loop.hasNext())
-                        {
-                            arr_7_idx++;
-                            Object arr_7_item = arr_7_item_loop.next();
-                            Path arr_7_lpath = new Path(arr_7_idx, path);
-                            // .'$ObjectSchema'.'|'.*.required.0
-                            res = json.isString(arr_7_item);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.required.0]", (path != null ? arr_7_lpath : null));
-                                break;
-                            }
-                        }
-                    }
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not array or unexpected array [.'$ObjectSchema'.'|'.*.required]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
-                else if (prop_0.compareTo("additionalProperties") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.additionalProperties
-                    res = json_model_25(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.additionalProperties]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
-                else if (prop_0.compareTo("unevaluatedProperties") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.unevaluatedProperties
-                    res = json_model_25(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.unevaluatedProperties]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
-                else if (prop_0.compareTo("minProperties") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.minProperties
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'$ObjectSchema'.'|'.*.minProperties]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
-                else if (prop_0.compareTo("maxProperties") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.maxProperties
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a 0 strict int [.'$ObjectSchema'.'|'.*.maxProperties]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
-                else if (prop_0.compareTo("patternProperties") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.patternProperties
-                    res = _jm_obj_6(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected element [.'$ObjectSchema'.'|'.*.patternProperties]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
-                else if (prop_0.compareTo("propertyNames") == 0)
-                {
-                    // .'$ObjectSchema'.'|'.*.propertyNames
-                    res = json_model_24(pval_0, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$ObjectSchema\" [.'$ObjectSchema'.'|'.*.propertyNames]", path);
-                    }
-                    compats_0 &= 0x100;
-                }
+                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
+                if (fun_0 != null)
+                    res = fun_0.call(val, path, rep);
                 else
                 {
-                    // closed
                     res = false;
-                    if (rep != null) rep.addEntry("unexpected prop on closed object [.'$ObjectSchema'.'|']", path);
-                }
-                if (compats_0 == 0x0)
-                {
-                    res = false;
-                    if (rep != null) rep.addEntry("no compatible object left [.'$ObjectSchema'.'|']", path);
-                }
-                if (! res)
-                    break;
-            }
-            if (res)
-            {
-                // must checks
-                res = (compats_0 & 0x4000) != 0 || (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1 || (compats_0 & 0x8) != 0 && must_3_0 == 1 || (compats_0 & 0x10) != 0 && must_4_0 == 1 || (compats_0 & 0x20) != 0 && must_5_0 == 1 || (compats_0 & 0x40) != 0 && must_6_0 == 1 || (compats_0 & 0x80) != 0 && must_7_0 == 1 || (compats_0 & 0x100) != 0 && must_8_0 == 1 || (compats_0 & 0x200) != 0 && must_9_0 == 1 || (compats_0 & 0x400) != 0 && must_10_0 == 1 || (compats_0 & 0x800) != 0 && must_11_0 == 1 || (compats_0 & 0x1000) != 0 && must_12_0 == 1 || (compats_0 & 0x2000) != 0 && must_13_0 == 1;
-                if (! res)
-                {
-                    if (rep != null) rep.addEntry("failed mandatory prop check [.'$ObjectSchema'.'|']", path);
+                    if (rep != null) rep.addEntry("tag <type> value not found [.'$ObjectSchema'.'|']", path);
                 }
             }
             else
             {
-                if (rep != null) rep.addEntry("unexpected object [.'$ObjectSchema'.'|']", path);
+                res = false;
+                if (rep != null) rep.addEntry("tag prop <type> is missing [.'$ObjectSchema'.'|']", path);
             }
         }
         else
         {
-            res = false;
-            if (rep != null) rep.addEntry("unexpected type [.'$ObjectSchema'.'|']", path);
+            if (rep != null) rep.addEntry("value is not an object [.'$ObjectSchema'.'|']", path);
         }
-        return res;
+        return res || json_model_9(val, path, rep) || json_model_21(val, path, rep) || json_model_20(val, path, rep) || json_model_17(val, path, rep) || json_model_18(val, path, rep) || json_model_19(val, path, rep) || json_model_22(val, path, rep) || json_model_23(val, path, rep);
     }
 
     // check $Schema (.'$Schema')
@@ -6608,14 +6068,6 @@ public class json_schema_draft_tight extends ModelChecker
             json_model_23_map_pmap.put("readOnly", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_254(o, p, r);} });
             json_model_23_map_pmap.put("title", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_255(o, p, r);} });
             json_model_23_map_pmap.put("writeOnly", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_256(o, p, r);} });
-            _jm_map_0_cmap = new HashMap<Object, Checker>();
-            _jm_map_0_cmap.put(json.safeJSON("\"null\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_16(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"boolean\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"integer\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_13(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"number\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"string\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_10(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"array\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_11(o, p, r);} });
-            _jm_map_0_cmap.put(json.safeJSON("\"object\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_12(o, p, r);} });
             _jm_cst_2_set = new HashSet<Object>();
             _jm_cst_2_set.add(json.safeJSON("\"uri\""));
             _jm_cst_2_set.add(json.safeJSON("\"uri-reference\""));
@@ -6644,6 +6096,14 @@ public class json_schema_draft_tight extends ModelChecker
             _jm_cst_2_set.add(json.safeJSON("\"double\""));
             _jm_cst_2_set.add(json.safeJSON("\"int\""));
             _jm_cst_2_set.add(json.safeJSON("\"mime-type\""));
+            _jm_map_0_cmap = new HashMap<Object, Checker>();
+            _jm_map_0_cmap.put(json.safeJSON("\"null\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_16(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"boolean\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"integer\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_13(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"number\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_14(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"string\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_10(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"array\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_11(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"object\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_12(o, p, r);} });
             json_schema_draft_tight_map_pmap = new HashMap<String, Checker>();
             json_schema_draft_tight_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_26(o, p, r);} });
             json_schema_draft_tight_map_pmap.put("const", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
@@ -6701,8 +6161,8 @@ public class json_schema_draft_tight extends ModelChecker
             json_model_21_map_pmap = null;
             json_model_22_map_pmap = null;
             json_model_23_map_pmap = null;
-            _jm_map_0_cmap = null;
             _jm_cst_2_set = null;
+            _jm_map_0_cmap = null;
             json_schema_draft_tight_map_pmap = null;
         }
     }

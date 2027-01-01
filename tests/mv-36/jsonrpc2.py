@@ -187,24 +187,25 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
             arr_0_lpath: Path = (path + [ arr_0_idx ]) if path is not None else None
             # .'$BatchRequest'.'@'.0
             if isinstance(arr_0_item, dict):
+                # property pressure: 0.875
                 # .'$BatchRequest'.'@'.0.'|'
                 res = True
                 compats_0: int = 3
                 shared_must_0: int = 0
                 must_0_0: int = 0
                 for prop_0, pval_0 in arr_0_item.items():
-                    if prop_0 == "jsonrpc":
-                        # .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
-                        res = isinstance(pval_0, str) and pval_0 == "2.0"
-                        if not res:
-                            rep is None or rep.append(("unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", arr_0_lpath if path is not None else None))
-                        shared_must_0 += 1
-                    elif prop_0 == "method":
+                    if prop_0 == "method":
                         # .'$BatchRequest'.'@'.0.'|'.*.method
                         # "/./"
                         res = isinstance(pval_0, str) and _jm_re_0(pval_0, arr_0_lpath if path is not None else None, rep)
                         if not res:
                             rep is None or rep.append(("unexpected value for model \"/./\" [.'$BatchRequest'.'@'.0.'|'.*.method]", arr_0_lpath if path is not None else None))
+                        shared_must_0 += 1
+                    elif prop_0 == "jsonrpc":
+                        # .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
+                        res = isinstance(pval_0, str) and pval_0 == "2.0"
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", arr_0_lpath if path is not None else None))
                         shared_must_0 += 1
                     elif prop_0 == "id":
                         # .'$BatchRequest'.'@'.0.'|'.*.id
@@ -458,6 +459,7 @@ def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
             arr_1_lpath: Path = (path + [ arr_1_idx ]) if path is not None else None
             # .'$BatchResponse'.'@'.0
             if isinstance(arr_1_item, dict):
+                # property pressure: 0.750
                 # .'$BatchResponse'.'@'.0.'|'
                 res = True
                 compats_1: int = 3
@@ -465,23 +467,18 @@ def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
                 must_0_1: int = 0
                 must_1_1: int = 0
                 for prop_1, pval_1 in arr_1_item.items():
-                    if prop_1 == "jsonrpc":
-                        # .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
-                        res = isinstance(pval_1, str) and pval_1 == "2.0"
-                        if not res:
-                            rep is None or rep.append(("unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", arr_1_lpath if path is not None else None))
-                        shared_must_1 += 1
-                    elif prop_1 == "id":
+                    if prop_1 == "id":
                         # .'$BatchResponse'.'@'.0.'|'.*.id
                         res = json_model_2(pval_1, arr_1_lpath if path is not None else None, rep)
                         if not res:
                             rep is None or rep.append(("unexpected value for model \"$Id\" [.'$BatchResponse'.'@'.0.'|'.*.id]", arr_1_lpath if path is not None else None))
                         shared_must_1 += 1
-                    elif prop_1 == "result":
-                        # .'$BatchResponse'.'@'.0.'|'.*.result
-                        res = True
-                        compats_1 &= 0x1
-                        must_0_1 += 1
+                    elif prop_1 == "jsonrpc":
+                        # .'$BatchResponse'.'@'.0.'|'.*.jsonrpc
+                        res = isinstance(pval_1, str) and pval_1 == "2.0"
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"_2.0\" [.'$BatchResponse'.'@'.0.'|'.*.jsonrpc]", arr_1_lpath if path is not None else None))
+                        shared_must_1 += 1
                     elif prop_1 == "error":
                         # .'$BatchResponse'.'@'.0.'|'.*.error
                         res = _jm_obj_1(pval_1, arr_1_lpath if path is not None else None, rep)
@@ -489,6 +486,11 @@ def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
                             rep is None or rep.append(("unexpected element [.'$BatchResponse'.'@'.0.'|'.*.error]", arr_1_lpath if path is not None else None))
                         compats_1 &= 0x2
                         must_1_1 += 1
+                    elif prop_1 == "result":
+                        # .'$BatchResponse'.'@'.0.'|'.*.result
+                        res = True
+                        compats_1 &= 0x1
+                        must_0_1 += 1
                     else:
                         # closed
                         res = False

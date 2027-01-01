@@ -9,12 +9,11 @@
 static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_0_str_test(const char *);
 static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static jm_constmap_t _jm_map_0_tab[3];
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_1_str_test(const char *);
 static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static jm_constmap_t _jm_map_1_tab[3];
+static jm_constmap_t _jm_map_0_tab[3];
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[6];
 const size_t check_model_map_size = 6;
@@ -155,13 +154,6 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return true;
 }
 
-static INLINE jm_check_fun_t _jm_map_0(json_t *val)
-{
-    jm_constant_t cst;
-    jm_set_cst(&cst, val);
-    return jm_search_constmap(&cst, _jm_map_0_tab, 3);
-}
-
 // check $oC (.'$oC')
 static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
@@ -169,30 +161,16 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$oC'
     if (likely(json_is_object(val)))
     {
+        // property pressure: 1.000
         // .'$oC'.'|'
         res = true;
         int64_t compats_0 = 3;
         int64_t shared_must_0 = 0;
-        int64_t must_0_0 = 0;
-        int64_t must_1_0 = 0;
         const char *prop_0;
         json_t *pval_0;
         json_object_foreach((json_t *) val, prop_0, pval_0)
         {
-            if (jm_str_eq_2(prop_0, 0x00000076))
-            {
-                // .'$oC'.'|'.*.v
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                if (likely(res))
-                    shared_must_0 += 1;
-                else
-                {
-                    if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$oC'.'|'.*.v]", path);
-                    compats_0 = 0x0;
-                    res = true;
-                }
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000074))
+            if (jm_str_eq_2(prop_0, 0x00000074))
             {
                 // .'$oC'.'|'.*.t
                 if (json_is_string(pval_0))
@@ -201,17 +179,17 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     if (jm_str_eq_2(tpval_0, 0x00000065))
                     {
                         compats_0 &= 0x1;
-                        must_0_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000066))
                     {
                         compats_0 &= 0x1;
-                        must_0_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000064))
                     {
                         compats_0 &= 0x2;
-                        must_1_0 += 1;
+                        shared_must_0 += 1;
                     }
                     else
                         // unexpected const value
@@ -220,6 +198,17 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 else
                     // unexpected value type
                     compats_0 = 0x0;
+            }
+            else if (jm_str_eq_2(prop_0, 0x00000076))
+            {
+                // .'$oC'.'|'.*.v
+                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'$oC'.'|'.*.v]", path);
+                }
+                // only true if res
+                shared_must_0 += 1;
             }
             else
             {
@@ -236,7 +225,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
         if (res)
         {
             // must checks
-            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1);
+            res = shared_must_0 == 2;
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'$oC'.'|']", path);
@@ -391,11 +380,11 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return true;
 }
 
-static INLINE jm_check_fun_t _jm_map_1(json_t *val)
+static INLINE jm_check_fun_t _jm_map_0(json_t *val)
 {
     jm_constant_t cst;
     jm_set_cst(&cst, val);
-    return jm_search_constmap(&cst, _jm_map_1_tab, 3);
+    return jm_search_constmap(&cst, _jm_map_0_tab, 3);
 }
 
 // check $ (.)
@@ -405,12 +394,12 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     bool res = json_is_object(val);
     if (likely(res))
     {
-        json_t * tag_1;
-        if (likely((tag_1 = json_object_get(val, "t")) != NULL))
+        json_t * tag_0;
+        if (likely((tag_0 = json_object_get(val, "t")) != NULL))
         {
-            jm_check_fun_t fun_1 = _jm_map_1(tag_1);
-            if (likely(fun_1 != NULL))
-                res = fun_1(val, path, rep);
+            jm_check_fun_t fun_0 = _jm_map_0(tag_0);
+            if (likely(fun_0 != NULL))
+                res = fun_0(val, path, rep);
             else
             {
                 res = false;
@@ -443,14 +432,10 @@ const char *check_model_init(void)
     {
         initialized = true;
         jm_version_string = JSON_MODEL_VERSION;
-        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "e" } }, json_model_6 };
-        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "f" } }, json_model_6 };
-        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "d" } }, json_model_5 };
+        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "a" } }, json_model_2 };
+        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "b" } }, json_model_3 };
+        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "c" } }, json_model_3 };
         jm_sort_constmap(_jm_map_0_tab, 3);
-        _jm_map_1_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "a" } }, json_model_2 };
-        _jm_map_1_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "b" } }, json_model_3 };
-        _jm_map_1_tab[2] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "c" } }, json_model_3 };
-        jm_sort_constmap(_jm_map_1_tab, 3);
         check_model_map_tab[0] = (jm_propmap_t) { "", json_model_1 };
         check_model_map_tab[1] = (jm_propmap_t) { "oA", json_model_2 };
         check_model_map_tab[2] = (jm_propmap_t) { "oB", json_model_3 };

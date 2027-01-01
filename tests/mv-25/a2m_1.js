@@ -103,6 +103,7 @@ function json_model_1(val, path, rep)
     // .
     if (Object.prototype.toString.call(val) === '[object Object]')
     {
+        // property pressure: 0.500
         // .'|'
         res = true
         let compats_0 = 3
@@ -125,25 +126,15 @@ function json_model_1(val, path, rep)
             {
                 // .'|'.*.a
                 res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 0
-                if (res)
-                    compats_0 &= 0x1
-                else
-                {
-                    compats_0 = 0x0
-                    res = true
-                }
+                // only true if res
+                compats_0 &= 0x1
             }
             else if (prop_0 == "b")
             {
                 // .'|'.*.b
                 res = ((typeof pval_0 == 'number' || pval_0 instanceof Number) && Number.isInteger(pval_0)) && pval_0 >= 0
-                if (res)
-                    compats_0 &= 0x1
-                else
-                {
-                    compats_0 = 0x0
-                    res = true
-                }
+                // only true if res
+                compats_0 &= 0x1
             }
             else
                 // unexpected prop

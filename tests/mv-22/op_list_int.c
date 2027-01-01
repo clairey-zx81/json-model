@@ -285,166 +285,31 @@ static INLINE jm_check_fun_t _jm_map_0(json_t *val)
 // check $ (.)
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    bool res;
     // .
-    if (likely(json_is_object(val)))
+    bool res = json_is_object(val);
+    if (likely(res))
     {
-        // .'|'
-        res = true;
-        int64_t compats_0 = 15;
-        int64_t must_0_0 = 0;
-        int64_t must_1_0 = 0;
-        int64_t must_2_0 = 0;
-        int64_t must_3_0 = 0;
-        const char *prop_0;
-        json_t *pval_0;
-        json_object_foreach((json_t *) val, prop_0, pval_0)
+        json_t * tag_0;
+        if (likely((tag_0 = json_object_get(val, "t")) != NULL))
         {
-            if (jm_str_eq_2(prop_0, 0x00000074))
-            {
-                // .'|'.*.t
-                if (json_is_integer(pval_0))
-                {
-                    int64_t tpval_0 = jm_json_integer_value(pval_0);
-                    if (tpval_0 == 0)
-                    {
-                        compats_0 &= 0x1;
-                        must_0_0 += 1;
-                    }
-                    else if (tpval_0 == 2)
-                    {
-                        compats_0 &= 0x2;
-                        must_1_0 += 1;
-                    }
-                    else if (tpval_0 == 4)
-                    {
-                        compats_0 &= 0x2;
-                        must_1_0 += 1;
-                    }
-                    else if (tpval_0 == 6)
-                    {
-                        compats_0 &= 0x2;
-                        must_1_0 += 1;
-                    }
-                    else if (tpval_0 == 8)
-                    {
-                        compats_0 &= 0x2;
-                        must_1_0 += 1;
-                    }
-                    else if (tpval_0 == 1)
-                    {
-                        compats_0 &= 0x4;
-                        must_2_0 += 1;
-                    }
-                    else if (tpval_0 == 3)
-                    {
-                        compats_0 &= 0x4;
-                        must_2_0 += 1;
-                    }
-                    else if (tpval_0 == 5)
-                    {
-                        compats_0 &= 0x4;
-                        must_2_0 += 1;
-                    }
-                    else if (tpval_0 == 7)
-                    {
-                        compats_0 &= 0x4;
-                        must_2_0 += 1;
-                    }
-                    else if (tpval_0 == 9)
-                    {
-                        compats_0 &= 0x4;
-                        must_2_0 += 1;
-                    }
-                    else if (tpval_0 == 10)
-                    {
-                        compats_0 &= 0x8;
-                        must_3_0 += 1;
-                    }
-                    else
-                        // unexpected const value
-                        res = false;
-                }
-                else
-                    // unexpected value type
-                    res = false;
-            }
-            else if (jm_str_eq_2(prop_0, 0x0000007a))
-            {
-                // .'|'.*.z
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.*.z]", path);
-                }
-                compats_0 &= 0x1;
-                must_0_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000070))
-            {
-                // .'|'.*.p
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.*.p]", path);
-                }
-                compats_0 &= 0x2;
-                must_1_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000069))
-            {
-                // .'|'.*.i
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.*.i]", path);
-                }
-                compats_0 &= 0x4;
-                must_2_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000064))
-            {
-                // .'|'.*.d
-                res = json_is_integer(pval_0) && jm_json_integer_value(pval_0) >= 1;
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "not a 1 strict int [.'|'.*.d]", path);
-                }
-                compats_0 &= 0x8;
-                must_3_0 += 1;
-            }
+            jm_check_fun_t fun_0 = _jm_map_0(tag_0);
+            if (likely(fun_0 != NULL))
+                res = fun_0(val, path, rep);
             else
             {
-                // closed
                 res = false;
-                if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'|']", path);
-            }
-            if (unlikely(compats_0 == 0x0))
-            {
-                res = false;
-                if (rep) jm_report_add_entry(rep, "no compatible object left [.'|']", path);
-            }
-            if (unlikely(! res))
-                break;
-        }
-        if (res)
-        {
-            // must checks
-            res = (compats_0 & 0x1) && must_0_0 == 2 || (compats_0 & 0x2) && must_1_0 == 2 || (compats_0 & 0x4) && must_2_0 == 2 || (compats_0 & 0x8) && must_3_0 == 2;
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'|']", path);
+                if (rep) jm_report_add_entry(rep, "tag <t> value not found [.'|']", path);
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected object [.'|']", path);
+            res = false;
+            if (rep) jm_report_add_entry(rep, "tag prop <t> is missing [.'|']", path);
         }
     }
     else
     {
-        res = false;
-        if (rep) jm_report_add_entry(rep, "unexpected type [.'|']", path);
+        if (rep) jm_report_add_entry(rep, "value is not an object [.'|']", path);
     }
     return res;
 }

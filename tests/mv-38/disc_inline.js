@@ -11,75 +11,6 @@ const JSON_MODEL_VERSION = "2";
 
 export var check_model_map = new Map()
 
-// object .'$Int'.'|'.0
-function _jm_obj_0(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$Int'.'|'.0.t
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 0
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    // .'$Int'.'|'.0.a
-    return typeof pval == 'string'
-}
-
-// object .'$Int'.'|'.1
-function _jm_obj_1(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$Int'.'|'.1.t
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 1
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("b"))
-        return false
-    pval = val["b"]
-    // .'$Int'.'|'.1.b
-    return typeof pval == 'string'
-}
-
-// object .'$Int'.'|'.2
-function _jm_obj_2(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$Int'.'|'.2.t
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 2
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("c"))
-        return false
-    pval = val["c"]
-    // .'$Int'.'|'.2.c
-    return typeof pval == 'string'
-}
-
 // check $Int (.'$Int')
 function json_model_2(val, path, rep)
 {
@@ -87,9 +18,11 @@ function json_model_2(val, path, rep)
     // .'$Int'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.500
         // .'$Int'.'|'
         res = true
         let compats_0 = 7
+        let shared_must_0 = 0
         let must_0_0 = 0
         let must_1_0 = 0
         let must_2_0 = 0
@@ -104,17 +37,17 @@ function json_model_2(val, path, rep)
                     if (tpval_0 == 0)
                     {
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == 1)
                     {
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == 2)
                     {
                         compats_0 &= 0x4
-                        must_2_0 += 1
+                        shared_must_0 += 1
                     }
                     else
                         // unexpected const value
@@ -155,80 +88,11 @@ function json_model_2(val, path, rep)
         }
         if (res)
             // must checks
-            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2
+            res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1)
     }
     else
         res = false
     return res
-}
-
-// object .'$Str'.'|'.0
-function _jm_obj_3(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$Str'.'|'.0.t
-    let res = typeof pval == 'string' && pval == "a"
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("a"))
-        return false
-    pval = val["a"]
-    // .'$Str'.'|'.0.a
-    return typeof pval == 'string'
-}
-
-// object .'$Str'.'|'.1
-function _jm_obj_4(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$Str'.'|'.1.t
-    let res = typeof pval == 'string' && pval == "b"
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("b"))
-        return false
-    pval = val["b"]
-    // .'$Str'.'|'.1.b
-    return typeof pval == 'string'
-}
-
-// object .'$Str'.'|'.2
-function _jm_obj_5(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-        return false
-    if (Object.keys(val).length != 2)
-        return false
-    let pval
-    if (! val.hasOwnProperty("t"))
-        return false
-    pval = val["t"]
-    // .'$Str'.'|'.2.t
-    let res = typeof pval == 'string' && pval == "c"
-    if (! res)
-        return false
-    if (! val.hasOwnProperty("c"))
-        return false
-    pval = val["c"]
-    // .'$Str'.'|'.2.c
-    return typeof pval == 'string'
 }
 
 // check $Str (.'$Str')
@@ -238,9 +102,11 @@ function json_model_3(val, path, rep)
     // .'$Str'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.500
         // .'$Str'.'|'
         res = true
         let compats_1 = 7
+        let shared_must_1 = 0
         let must_0_1 = 0
         let must_1_1 = 0
         let must_2_1 = 0
@@ -255,17 +121,17 @@ function json_model_3(val, path, rep)
                     if (tpval_1 == "a")
                     {
                         compats_1 &= 0x1
-                        must_0_1 += 1
+                        shared_must_1 += 1
                     }
                     else if (tpval_1 == "b")
                     {
                         compats_1 &= 0x2
-                        must_1_1 += 1
+                        shared_must_1 += 1
                     }
                     else if (tpval_1 == "c")
                     {
                         compats_1 &= 0x4
-                        must_2_1 += 1
+                        shared_must_1 += 1
                     }
                     else
                         // unexpected const value
@@ -306,7 +172,7 @@ function json_model_3(val, path, rep)
         }
         if (res)
             // must checks
-            res = (compats_1 & 0x1) != 0 && must_0_1 == 2 || (compats_1 & 0x2) != 0 && must_1_1 == 2 || (compats_1 & 0x4) != 0 && must_2_1 == 2
+            res = shared_must_1 == 1 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1 || (compats_1 & 0x4) != 0 && must_2_1 == 1)
     }
     else
         res = false
@@ -314,7 +180,7 @@ function json_model_3(val, path, rep)
 }
 
 // object .'$Oops'.'|'.2
-function _jm_obj_6(val, path, rep)
+function _jm_obj_0(val, path, rep)
 {
     // check close must only props
     // value known to be an object
@@ -336,7 +202,7 @@ function _jm_obj_6(val, path, rep)
 }
 
 // object .'$Oops'.'|'.1
-function _jm_obj_7(val, path, rep)
+function _jm_obj_1(val, path, rep)
 {
     // check close must only props
     // value known to be an object
@@ -358,7 +224,7 @@ function _jm_obj_7(val, path, rep)
 }
 
 // object .'$Oops'.'|'.0
-function _jm_obj_8(val, path, rep)
+function _jm_obj_2(val, path, rep)
 {
     // check close must only props
     // value known to be an object
@@ -389,14 +255,14 @@ function json_model_4(val, path, rep)
     {
         if (val.hasOwnProperty("a"))
             // .'$Oops'.'|'.0
-            res = _jm_obj_8(val, null, null)
+            res = _jm_obj_2(val, null, null)
         else
         {
             if (val.hasOwnProperty("b"))
                 // .'$Oops'.'|'.1
-                res = _jm_obj_7(val, null, null)
+                res = _jm_obj_1(val, null, null)
             else
-                res = val.hasOwnProperty("c") && _jm_obj_6(val, null, null)
+                res = val.hasOwnProperty("c") && _jm_obj_0(val, null, null)
         }
     }
     return res

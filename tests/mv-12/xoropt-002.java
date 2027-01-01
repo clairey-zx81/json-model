@@ -27,6 +27,7 @@ public class xoropt_002 extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.333
             // .'|'
             res = true;
             long compats_0 = 7;

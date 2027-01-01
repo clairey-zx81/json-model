@@ -28,6 +28,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$Bb'
     if isinstance(val, dict):
+        # property pressure: 0.500
         # .'$Bb'.'|'
         res = True
         compats_0: int = 3
@@ -74,6 +75,7 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$Cc'
     if isinstance(val, dict):
+        # property pressure: 0.500
         # .'$Cc'.'|'
         res = True
         compats_1: int = 3
@@ -121,6 +123,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # CAUTION ba is currently valid…
     # .
     if isinstance(val, dict):
+        # property pressure: 0.583
         # .'|'
         res = True
         compats_2: int = 15
@@ -138,14 +141,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 must_0_2 += 1
                 must_1_2 += 1
                 must_2_0 += 1
-            elif prop_2 == "c":
-                # .'|'.*.c
-                res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 0
-                if not res:
-                    rep is None or rep.append(("not a 0 strict int [.'|'.*.c]", path))
-                compats_2 &= 0xa
-                must_1_2 += 1
-                must_3_0 += 1
             elif prop_2 == "b":
                 # .'|'.*.b
                 res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 0
@@ -153,6 +148,14 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("not a 0 strict int [.'|'.*.b]", path))
                 compats_2 &= 0xc
                 must_2_0 += 1
+                must_3_0 += 1
+            elif prop_2 == "c":
+                # .'|'.*.c
+                res = isinstance(pval_2, int) and not isinstance(pval_2, bool) and pval_2 >= 0
+                if not res:
+                    rep is None or rep.append(("not a 0 strict int [.'|'.*.c]", path))
+                compats_2 &= 0xa
+                must_1_2 += 1
                 must_3_0 += 1
             else:
                 # closed

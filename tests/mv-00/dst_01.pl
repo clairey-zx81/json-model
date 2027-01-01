@@ -42,6 +42,14 @@ sub json_model_1($$$)
                 $must_1_0++;
                 $must_2_0++;
             }
+            elsif ($prop_0 eq "c")
+            {
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+                $compats_0 &= 0x38;
+                $must_3_0++;
+                $must_4_0++;
+                $must_5_0++;
+            }
             elsif ($prop_0 eq "d")
             {
                 $res = jm_is_string($pval_0);
@@ -61,14 +69,6 @@ sub json_model_1($$$)
                 $res = jm_is_string($pval_0);
                 $compats_0 &= 0x24;
                 $must_2_0++;
-                $must_5_0++;
-            }
-            elsif ($prop_0 eq "c")
-            {
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
-                $compats_0 &= 0x38;
-                $must_3_0++;
-                $must_4_0++;
                 $must_5_0++;
             }
             else

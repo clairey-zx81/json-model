@@ -9,111 +9,7 @@ const require = createRequire(import.meta.url);
 import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
-let _jm_map_0 = new Map()
 export var check_model_map = new Map()
-
-// object .'|'.0
-function _jm_obj_0(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'|'.0]", path])
-        return false
-    }
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'|'.0]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.'|'.0]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .'|'.0.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 10
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"=10\" [.'|'.0.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.'|'.0]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .'|'.1
-function _jm_obj_1(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'|'.1]", path])
-        return false
-    }
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'|'.1]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.'|'.1]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .'|'.1.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 1
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"=1\" [.'|'.1.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.'|'.1]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
-// object .'|'.2
-function _jm_obj_2(val, path, rep)
-{
-    // check close must only props
-    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
-    {
-        rep !== null && rep.push(["not an object [.'|'.2]", path])
-        return false
-    }
-    if (Object.keys(val).length != 1)
-    {
-        rep !== null && rep.push(["bad property count [.'|'.2]", path])
-        return false
-    }
-    let lpath
-    let pval
-    if (! val.hasOwnProperty("a"))
-    {
-        rep !== null && rep.push(["missing mandatory prop <a> [.'|'.2]", path])
-        return false
-    }
-    lpath = path ? path.concat(["a"]) : null
-    pval = val["a"]
-    // .'|'.2.a
-    let res = typeof pval == 'number' && Number.isInteger(pval) && pval == 0
-    if (! res)
-    {
-        rep !== null && rep.push(["unexpected value for model \"=0\" [.'|'.2.a]", (path ? lpath : null)])
-        rep !== null && rep.push(["unexpected value for mandatory prop <a> [.'|'.2]", (path ? lpath : null)])
-        return false
-    }
-    return true
-}
-
 
 // check $ (.)
 function json_model_1(val, path, rep)
@@ -123,12 +19,11 @@ function json_model_1(val, path, rep)
     // .
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 1.000
         // .'|'
         res = true
         let compats_0 = 7
-        let must_0_0 = 0
-        let must_1_0 = 0
-        let must_2_0 = 0
+        let shared_must_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
             if (prop_0 == "a")
@@ -140,17 +35,17 @@ function json_model_1(val, path, rep)
                     if (tpval_0 == 10)
                     {
                         compats_0 &= 0x1
-                        must_0_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == 1)
                     {
                         compats_0 &= 0x2
-                        must_1_0 += 1
+                        shared_must_0 += 1
                     }
                     else if (tpval_0 == 0)
                     {
                         compats_0 &= 0x4
-                        must_2_0 += 1
+                        shared_must_0 += 1
                     }
                     else
                         // unexpected const value
@@ -177,7 +72,7 @@ function json_model_1(val, path, rep)
         if (res)
         {
             // must checks
-            res = (compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1
+            res = shared_must_0 == 1
             if (! res)
                 rep !== null && rep.push(["failed mandatory prop check [.'|']", path])
         }
@@ -202,9 +97,6 @@ export function check_model_init()
     {
         initialized = true;
         runtime.jm_set_rx(RegExp)
-        _jm_map_0.set(10, _jm_obj_0)
-        _jm_map_0.set(1, _jm_obj_1)
-        _jm_map_0.set(0, _jm_obj_2)
         check_model_map.set("", json_model_1)
     }
 }

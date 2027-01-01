@@ -9469,6 +9469,7 @@ static bool json_model_58(const json_t *val, jm_path_t *path, jm_report_t *rep)
             // .'$DependencyModel'.'&'.1
             if (likely(json_is_object(val)))
             {
+                // property pressure: 0.333
                 // .'$DependencyModel'.'&'.1.'|'
                 res = true;
                 int64_t compats_0 = 7;
@@ -9479,20 +9480,7 @@ static bool json_model_58(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 json_t *pval_0;
                 json_object_foreach((json_t *) val, prop_0, pval_0)
                 {
-                    if (jm_str_eq_5(prop_0, 0x00000000656c6f72LL))
-                    {
-                        // .'$DependencyModel'.'&'.1.'|'.*.role
-                        res = json_is_string(pval_0);
-                        if (likely(res))
-                            must_0_0 += 1;
-                        else
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path);
-                            compats_0 &= 0x6;
-                            res = true;
-                        }
-                    }
-                    else if (jm_str_eq_4(prop_0, 0x00637273))
+                    if (jm_str_eq_4(prop_0, 0x00637273))
                     {
                         // .'$DependencyModel'.'&'.1.'|'.*.src
                         res = json_is_string(pval_0);
@@ -9515,6 +9503,19 @@ static bool json_model_58(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         {
                             if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.name]", path);
                             compats_0 &= 0x3;
+                            res = true;
+                        }
+                    }
+                    else if (jm_str_eq_5(prop_0, 0x00000000656c6f72LL))
+                    {
+                        // .'$DependencyModel'.'&'.1.'|'.*.role
+                        res = json_is_string(pval_0);
+                        if (likely(res))
+                            must_0_0 += 1;
+                        else
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$DependencyModel'.'&'.1.'|'.*.role]", path);
+                            compats_0 &= 0x6;
                             res = true;
                         }
                     }

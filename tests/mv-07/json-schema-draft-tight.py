@@ -38,8 +38,8 @@ json_model_20_map: PropMap
 json_model_21_map: PropMap
 json_model_22_map: PropMap
 json_model_23_map: PropMap
-_jm_map_0: dict[str, str]
 _jm_cst_2: set[str]
+_jm_map_0: dict[str, str]
 check_model_map: PropMap
 
 # check $const (.'$const')
@@ -3472,7 +3472,6 @@ def json_model_23(val: Jsonable, path: Path, rep: Report) -> bool:
         return False
     return True
 
-
 # object .'$ObjectSchema'.'|'.*.'$vocabulary'
 def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
     if not isinstance(val, dict):
@@ -3562,351 +3561,27 @@ def _jm_obj_6(val: Jsonable, path: Path, rep: Report) -> bool:
             return False
     return True
 
+
 # check $ObjectSchema (.'$ObjectSchema')
 def json_model_24(val: Jsonable, path: Path, rep: Report) -> bool:
-    res: bool
     # we could use ^ instead of | below
     # .'$ObjectSchema'
-    if isinstance(val, dict):
-        # .'$ObjectSchema'.'|'
-        res = True
-        compats_0: int = 32767
-        must_0_0: int = 0
-        must_1_0: int = 0
-        must_2_0: int = 0
-        must_3_0: int = 0
-        must_4_0: int = 0
-        must_5_0: int = 0
-        must_6_0: int = 0
-        must_7_0: int = 0
-        must_8_0: int = 0
-        must_9_0: int = 0
-        must_10_0: int = 0
-        must_11_0: int = 0
-        must_12_0: int = 0
-        must_13_0: int = 0
-        for prop_0, pval_0 in val.items():
-            if prop_0 == "const":
-                # .'$ObjectSchema'.'|'.*.const
-                res = json_model_2(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$const\" [.'$ObjectSchema'.'|'.*.const]", path))
-                compats_0 &= 0x4
-                must_2_0 += 1
-            elif prop_0 == "enum":
-                # .'$ObjectSchema'.'|'.*.enum
-                res = json_model_3(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$enum\" [.'$ObjectSchema'.'|'.*.enum]", path))
-                compats_0 &= 0x8
-                must_3_0 += 1
-            elif prop_0 == "allOf":
-                # .'$ObjectSchema'.'|'.*.allOf
-                res = json_model_4(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.allOf]", path))
-                compats_0 &= 0x200
-                must_9_0 += 1
-            elif prop_0 == "anyOf":
-                # .'$ObjectSchema'.'|'.*.anyOf
-                res = json_model_4(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.anyOf]", path))
-                compats_0 &= 0x400
-                must_10_0 += 1
-            elif prop_0 == "oneOf":
-                # .'$ObjectSchema'.'|'.*.oneOf
-                res = json_model_4(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.oneOf]", path))
-                compats_0 &= 0x800
-                must_11_0 += 1
-            elif prop_0 == "$ref":
-                # .'$ObjectSchema'.'|'.*.'$ref'
-                res = is_valid_url(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$URI\" [.'$ObjectSchema'.'|'.*.'$ref']", path))
-                compats_0 &= 0x1000
-                must_12_0 += 1
-            elif prop_0 == "$dynamicRef":
-                # .'$ObjectSchema'.'|'.*.'$dynamicRef'
-                res = is_valid_url(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$URI\" [.'$ObjectSchema'.'|'.*.'$dynamicRef']", path))
-                compats_0 &= 0x2000
-                must_13_0 += 1
-            elif prop_0 == "type":
-                # .'$ObjectSchema'.'|'.*.type
-                if isinstance(pval_0, str):
-                    tpval_0: str = pval_0
-                    if tpval_0 == "null":
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    elif tpval_0 == "boolean":
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    elif tpval_0 == "integer":
-                        compats_0 &= 0x10
-                        must_4_0 += 1
-                    elif tpval_0 == "number":
-                        compats_0 &= 0x20
-                        must_5_0 += 1
-                    elif tpval_0 == "string":
-                        compats_0 &= 0x40
-                        must_6_0 += 1
-                    elif tpval_0 == "array":
-                        compats_0 &= 0x80
-                        must_7_0 += 1
-                    elif tpval_0 == "object":
-                        compats_0 &= 0x100
-                        must_8_0 += 1
-                    else:
-                        # unexpected const value
-                        res = False
-                else:
-                    # unexpected value type
-                    res = False
-            elif prop_0 == "$schema":
-                # .'$ObjectSchema'.'|'.*.'$schema'
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$schema']", path))
-            elif prop_0 == "$id":
-                # .'$ObjectSchema'.'|'.*.'$id'
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$id']", path))
-            elif prop_0 == "$comment":
-                # .'$ObjectSchema'.'|'.*.'$comment'
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$comment']", path))
-            elif prop_0 == "$vocabulary":
-                # .'$ObjectSchema'.'|'.*.'$vocabulary'
-                res = _jm_obj_2(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$ObjectSchema'.'|'.*.'$vocabulary']", path))
-            elif prop_0 == "title":
-                # .'$ObjectSchema'.'|'.*.title
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.title]", path))
-            elif prop_0 == "default":
-                # .'$ObjectSchema'.'|'.*.default
-                res = True
-            elif prop_0 == "examples":
-                # .'$ObjectSchema'.'|'.*.examples
-                res = isinstance(pval_0, list)
-                if not res:
-                    rep is None or rep.append(("not array or unexpected array [.'$ObjectSchema'.'|'.*.examples]", path))
-            elif prop_0 == "description":
-                # .'$ObjectSchema'.'|'.*.description
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.description]", path))
-            elif prop_0 == "$anchor":
-                # .'$ObjectSchema'.'|'.*.'$anchor'
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$anchor']", path))
-            elif prop_0 == "$dynamicAnchor":
-                # .'$ObjectSchema'.'|'.*.'$dynamicAnchor'
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.'$dynamicAnchor']", path))
-            elif prop_0 == "deprecated":
-                # .'$ObjectSchema'.'|'.*.deprecated
-                res = isinstance(pval_0, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$ObjectSchema'.'|'.*.deprecated]", path))
-            elif prop_0 == "readOnly":
-                # .'$ObjectSchema'.'|'.*.readOnly
-                res = isinstance(pval_0, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$ObjectSchema'.'|'.*.readOnly]", path))
-            elif prop_0 == "writeOnly":
-                # .'$ObjectSchema'.'|'.*.writeOnly
-                res = isinstance(pval_0, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$ObjectSchema'.'|'.*.writeOnly]", path))
-            elif prop_0 == "$defs":
-                # .'$ObjectSchema'.'|'.*.'$defs'
-                res = _jm_obj_3(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$ObjectSchema'.'|'.*.'$defs']", path))
-            elif prop_0 == "id":
-                # .'$ObjectSchema'.'|'.*.id
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.id]", path))
-            elif prop_0 == "definitions":
-                # .'$ObjectSchema'.'|'.*.definitions
-                res = _jm_obj_4(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$ObjectSchema'.'|'.*.definitions]", path))
-            elif prop_0 == "minimum":
-                # .'$ObjectSchema'.'|'.*.minimum
-                res = isinstance(pval_0, float)
-                if not res:
-                    rep is None or rep.append(("not a -1.0 strict float [.'$ObjectSchema'.'|'.*.minimum]", path))
-                compats_0 &= 0x30
-            elif prop_0 == "maximum":
-                # .'$ObjectSchema'.'|'.*.maximum
-                res = isinstance(pval_0, float)
-                if not res:
-                    rep is None or rep.append(("not a -1.0 strict float [.'$ObjectSchema'.'|'.*.maximum]", path))
-                compats_0 &= 0x30
-            elif prop_0 == "pattern":
-                # .'$ObjectSchema'.'|'.*.pattern
-                res = is_valid_regex(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$REGEX\" [.'$ObjectSchema'.'|'.*.pattern]", path))
-                compats_0 &= 0x40
-            elif prop_0 == "minLength":
-                # .'$ObjectSchema'.'|'.*.minLength
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if not res:
-                    rep is None or rep.append(("not a 0 strict int [.'$ObjectSchema'.'|'.*.minLength]", path))
-                compats_0 &= 0x40
-            elif prop_0 == "maxLength":
-                # .'$ObjectSchema'.'|'.*.maxLength
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if not res:
-                    rep is None or rep.append(("not a 0 strict int [.'$ObjectSchema'.'|'.*.maxLength]", path))
-                compats_0 &= 0x40
-            elif prop_0 == "format":
-                # .'$ObjectSchema'.'|'.*.format
-                res = ((pval_0 is None or isinstance(pval_0, (bool, int, float, str)))) and pval_0 in _jm_cst_2
-                if not res:
-                    rep is None or rep.append(("value not in enum [.'$ObjectSchema'.'|'.*.format.'|']", path))
-                compats_0 &= 0x40
-            elif prop_0 == "prefixItems":
-                # .'$ObjectSchema'.'|'.*.prefixItems
-                res = json_model_4(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.prefixItems]", path))
-                compats_0 &= 0x80
-            elif prop_0 == "items":
-                # .'$ObjectSchema'.'|'.*.items
-                # .'$ObjectSchema'.'|'.*.items.'|'.0
-                res = json_model_25(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.items.'|'.0]", path))
-                    # .'$ObjectSchema'.'|'.*.items.'|'.1
-                    res = json_model_4(pval_0, path, rep)
-                    if not res:
-                        rep is None or rep.append(("unexpected value for model \"$schemaArray\" [.'$ObjectSchema'.'|'.*.items.'|'.1]", path))
-                if res:
-                    rep is None or rep.clear()
-                else:
-                    rep is None or rep.append(("no model matched [.'$ObjectSchema'.'|'.*.items.'|']", path))
-                compats_0 &= 0x80
-            elif prop_0 == "additionalItems":
-                # .'$ObjectSchema'.'|'.*.additionalItems
-                res = json_model_25(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.additionalItems]", path))
-                compats_0 &= 0x80
-            elif prop_0 == "unevaluatedItems":
-                # .'$ObjectSchema'.'|'.*.unevaluatedItems
-                res = json_model_25(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.unevaluatedItems]", path))
-                compats_0 &= 0x80
-            elif prop_0 == "minItems":
-                # .'$ObjectSchema'.'|'.*.minItems
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if not res:
-                    rep is None or rep.append(("not a 0 strict int [.'$ObjectSchema'.'|'.*.minItems]", path))
-                compats_0 &= 0x80
-            elif prop_0 == "maxItems":
-                # .'$ObjectSchema'.'|'.*.maxItems
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if not res:
-                    rep is None or rep.append(("not a 0 strict int [.'$ObjectSchema'.'|'.*.maxItems]", path))
-                compats_0 &= 0x80
-            elif prop_0 == "uniqueItems":
-                # .'$ObjectSchema'.'|'.*.uniqueItems
-                res = isinstance(pval_0, bool)
-                if not res:
-                    rep is None or rep.append(("not a bool [.'$ObjectSchema'.'|'.*.uniqueItems]", path))
-                compats_0 &= 0x80
-            elif prop_0 == "properties":
-                # .'$ObjectSchema'.'|'.*.properties
-                res = _jm_obj_5(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$ObjectSchema'.'|'.*.properties]", path))
-                compats_0 &= 0x100
-            elif prop_0 == "required":
-                # .'$ObjectSchema'.'|'.*.required
-                res = isinstance(pval_0, list)
-                if res:
-                    for arr_7_idx, arr_7_item in enumerate(pval_0):
-                        arr_7_lpath: Path = (path + [ arr_7_idx ]) if path is not None else None
-                        # .'$ObjectSchema'.'|'.*.required.0
-                        res = isinstance(arr_7_item, str)
-                        if not res:
-                            rep is None or rep.append(("unexpected value for model \"\" [.'$ObjectSchema'.'|'.*.required.0]", arr_7_lpath if path is not None else None))
-                            break
-                if not res:
-                    rep is None or rep.append(("not array or unexpected array [.'$ObjectSchema'.'|'.*.required]", path))
-                compats_0 &= 0x100
-            elif prop_0 == "additionalProperties":
-                # .'$ObjectSchema'.'|'.*.additionalProperties
-                res = json_model_25(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.additionalProperties]", path))
-                compats_0 &= 0x100
-            elif prop_0 == "unevaluatedProperties":
-                # .'$ObjectSchema'.'|'.*.unevaluatedProperties
-                res = json_model_25(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$Schema\" [.'$ObjectSchema'.'|'.*.unevaluatedProperties]", path))
-                compats_0 &= 0x100
-            elif prop_0 == "minProperties":
-                # .'$ObjectSchema'.'|'.*.minProperties
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if not res:
-                    rep is None or rep.append(("not a 0 strict int [.'$ObjectSchema'.'|'.*.minProperties]", path))
-                compats_0 &= 0x100
-            elif prop_0 == "maxProperties":
-                # .'$ObjectSchema'.'|'.*.maxProperties
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                if not res:
-                    rep is None or rep.append(("not a 0 strict int [.'$ObjectSchema'.'|'.*.maxProperties]", path))
-                compats_0 &= 0x100
-            elif prop_0 == "patternProperties":
-                # .'$ObjectSchema'.'|'.*.patternProperties
-                res = _jm_obj_6(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected element [.'$ObjectSchema'.'|'.*.patternProperties]", path))
-                compats_0 &= 0x100
-            elif prop_0 == "propertyNames":
-                # .'$ObjectSchema'.'|'.*.propertyNames
-                res = json_model_24(pval_0, path, rep)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"$ObjectSchema\" [.'$ObjectSchema'.'|'.*.propertyNames]", path))
-                compats_0 &= 0x100
+    res: bool = isinstance(val, dict)
+    if res:
+        tag_0: Jsonable
+        if (tag_0 := val.get("type", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
+            if fun_0 != UNDEFINED:
+                res = fun_0(val, path, rep)
             else:
-                # closed
                 res = False
-                rep is None or rep.append(("unexpected prop on closed object [.'$ObjectSchema'.'|']", path))
-            if compats_0 == 0x0:
-                res = False
-                rep is None or rep.append(("no compatible object left [.'$ObjectSchema'.'|']", path))
-            if not res:
-                break
-        if res:
-            # must checks
-            res = (compats_0 & 0x4000) != 0 or (compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 1 or (compats_0 & 0x8) != 0 and must_3_0 == 1 or (compats_0 & 0x10) != 0 and must_4_0 == 1 or (compats_0 & 0x20) != 0 and must_5_0 == 1 or (compats_0 & 0x40) != 0 and must_6_0 == 1 or (compats_0 & 0x80) != 0 and must_7_0 == 1 or (compats_0 & 0x100) != 0 and must_8_0 == 1 or (compats_0 & 0x200) != 0 and must_9_0 == 1 or (compats_0 & 0x400) != 0 and must_10_0 == 1 or (compats_0 & 0x800) != 0 and must_11_0 == 1 or (compats_0 & 0x1000) != 0 and must_12_0 == 1 or (compats_0 & 0x2000) != 0 and must_13_0 == 1
-            if not res:
-                rep is None or rep.append(("failed mandatory prop check [.'$ObjectSchema'.'|']", path))
+                rep is None or rep.append(("tag <type> value not found [.'$ObjectSchema'.'|']", path))
         else:
-            rep is None or rep.append(("unexpected object [.'$ObjectSchema'.'|']", path))
+            res = False
+            rep is None or rep.append(("tag prop <type> is missing [.'$ObjectSchema'.'|']", path))
     else:
-        res = False
-        rep is None or rep.append(("unexpected type [.'$ObjectSchema'.'|']", path))
-    return res
+        rep is None or rep.append(("value is not an object [.'$ObjectSchema'.'|']", path))
+    return res or json_model_9(val, path, rep) or json_model_21(val, path, rep) or json_model_20(val, path, rep) or json_model_17(val, path, rep) or json_model_18(val, path, rep) or json_model_19(val, path, rep) or json_model_22(val, path, rep) or json_model_23(val, path, rep)
 
 # check $Schema (.'$Schema')
 def json_model_25(val: Jsonable, path: Path, rep: Report) -> bool:
@@ -4295,6 +3970,8 @@ def check_model_init():
             "title": _jm_f_255,
             "writeOnly": _jm_f_256,
         }
+        global _jm_cst_2
+        _jm_cst_2 = {'byte', 'date', 'date-time', 'double', 'duration', 'email', 'hostname', 'idn-email', 'idn-hostname', 'int', 'int32', 'int64', 'ipv4', 'ipv6', 'iri', 'iri-reference', 'json-pointer', 'mime-type', 'regex', 'relative-json-pointer', 'time', 'uint', 'uint32', 'uint64', 'uri', 'uri-reference', 'uuid'}
         global _jm_map_0
         _jm_map_0 = {
             "null": json_model_16,
@@ -4305,8 +3982,6 @@ def check_model_init():
             "array": json_model_11,
             "object": json_model_12,
         }
-        global _jm_cst_2
-        _jm_cst_2 = {'byte', 'date', 'date-time', 'double', 'duration', 'email', 'hostname', 'idn-email', 'idn-hostname', 'int', 'int32', 'int64', 'ipv4', 'ipv6', 'iri', 'iri-reference', 'json-pointer', 'mime-type', 'regex', 'relative-json-pointer', 'time', 'uint', 'uint32', 'uint64', 'uri', 'uri-reference', 'uuid'}
         global check_model_map
         check_model_map = {
             "": json_model_26,

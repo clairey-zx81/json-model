@@ -19,6 +19,7 @@ function json_model_1(val, path, rep)
     // .
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.323
         // .'|'
         res = true
         let compats_0 = 31
@@ -35,13 +36,6 @@ function json_model_1(val, path, rep)
                 // .'|'.*.a
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 shared_must_0 += 1
-            }
-            else if (prop_0 == "b")
-            {
-                // .'|'.*.b
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x1
-                must_0_0 += 1
             }
             else if (prop_0 == "c")
             {
@@ -67,41 +61,18 @@ function json_model_1(val, path, rep)
                 must_3_0 += 1
                 must_4_0 += 1
             }
+            else if (prop_0 == "b")
+            {
+                // .'|'.*.b
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x1
+                must_0_0 += 1
+            }
             else if (prop_0 == "z")
             {
                 // .'|'.*.z
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 compats_0 &= 0x3
-            }
-            else if (prop_0 == "w")
-            {
-                // .'|'.*.w
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x1
-            }
-            else if (prop_0 == "v")
-            {
-                // .'|'.*.v
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x2
-            }
-            else if (prop_0 == "u")
-            {
-                // .'|'.*.u
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x4
-            }
-            else if (prop_0 == "x")
-            {
-                // .'|'.*.x
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x4
-            }
-            else if (prop_0 == "s")
-            {
-                // .'|'.*.s
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x8
             }
             else if (prop_0 == "q")
             {
@@ -114,6 +85,36 @@ function json_model_1(val, path, rep)
                 // .'|'.*.r
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 compats_0 &= 0x10
+            }
+            else if (prop_0 == "s")
+            {
+                // .'|'.*.s
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x8
+            }
+            else if (prop_0 == "u")
+            {
+                // .'|'.*.u
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x4
+            }
+            else if (prop_0 == "v")
+            {
+                // .'|'.*.v
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x2
+            }
+            else if (prop_0 == "w")
+            {
+                // .'|'.*.w
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x1
+            }
+            else if (prop_0 == "x")
+            {
+                // .'|'.*.x
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x4
             }
             else
                 // closed

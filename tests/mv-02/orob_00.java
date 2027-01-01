@@ -27,6 +27,7 @@ public class orob_00 extends ModelChecker
         // .
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'|'
             res = true;
             long compats_0 = 3;

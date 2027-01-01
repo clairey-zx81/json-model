@@ -18,6 +18,7 @@ function json_model_1(val, path, rep)
     // .
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
+        // property pressure: 0.667
         // .'|'
         res = true
         let compats_0 = 3
@@ -34,15 +35,6 @@ function json_model_1(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"A\" [.'|'.*.t]", path])
                 shared_must_0 += 1
             }
-            else if (prop_0 == "foo")
-            {
-                // .'|'.*.foo
-                res = typeof pval_0 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'|'.*.foo]", path])
-                compats_0 &= 0x1
-                must_0_0 += 1
-            }
             else if (prop_0 == "bla")
             {
                 // .'|'.*.bla
@@ -51,6 +43,15 @@ function json_model_1(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'|'.*.bla]", path])
                 compats_0 &= 0x2
                 must_1_0 += 1
+            }
+            else if (prop_0 == "foo")
+            {
+                // .'|'.*.foo
+                res = typeof pval_0 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'|'.*.foo]", path])
+                compats_0 &= 0x1
+                must_0_0 += 1
             }
             else
             {

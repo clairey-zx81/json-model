@@ -19,69 +19,6 @@ public class disc_inline extends ModelChecker
 
     public Map<String, Checker> disc_inline_map_pmap;
 
-    // object .'$Int'.'|'.0
-    public boolean _jm_obj_0(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Int'.'|'.0.t
-        boolean res = json.isInteger(pval) && json.asLong(pval) == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-            return false;
-        // .'$Int'.'|'.0.a
-        return json.isString(pval);
-    }
-
-    // object .'$Int'.'|'.1
-    public boolean _jm_obj_1(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Int'.'|'.1.t
-        boolean res = json.isInteger(pval) && json.asLong(pval) == 1;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "b")) != null))
-            return false;
-        // .'$Int'.'|'.1.b
-        return json.isString(pval);
-    }
-
-    // object .'$Int'.'|'.2
-    public boolean _jm_obj_2(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Int'.'|'.2.t
-        boolean res = json.isInteger(pval) && json.asLong(pval) == 2;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "c")) != null))
-            return false;
-        // .'$Int'.'|'.2.c
-        return json.isString(pval);
-    }
-
     // check $Int (.'$Int')
     public boolean json_model_2(Object val, Path path, Report rep)
     {
@@ -89,9 +26,11 @@ public class disc_inline extends ModelChecker
         // .'$Int'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Int'.'|'
             res = true;
             long compats_0 = 7;
+            long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;
             long must_2_0 = 0;
@@ -109,17 +48,17 @@ public class disc_inline extends ModelChecker
                         if (tpval_0 == 0)
                         {
                             compats_0 &= 0x1;
-                            must_0_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0 == 1)
                         {
                             compats_0 &= 0x2;
-                            must_1_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else if (tpval_0 == 2)
                         {
                             compats_0 &= 0x4;
-                            must_2_0 += 1;
+                            shared_must_0 += 1;
                         }
                         else
                             // unexpected const value
@@ -160,74 +99,11 @@ public class disc_inline extends ModelChecker
             }
             if (res)
                 // must checks
-                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2;
+                res = shared_must_0 == 1 && ((compats_0 & 0x1) != 0 && must_0_0 == 1 || (compats_0 & 0x2) != 0 && must_1_0 == 1 || (compats_0 & 0x4) != 0 && must_2_0 == 1);
         }
         else
             res = false;
         return res;
-    }
-
-    // object .'$Str'.'|'.0
-    public boolean _jm_obj_3(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Str'.'|'.0.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("a") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "a")) != null))
-            return false;
-        // .'$Str'.'|'.0.a
-        return json.isString(pval);
-    }
-
-    // object .'$Str'.'|'.1
-    public boolean _jm_obj_4(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Str'.'|'.1.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("b") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "b")) != null))
-            return false;
-        // .'$Str'.'|'.1.b
-        return json.isString(pval);
-    }
-
-    // object .'$Str'.'|'.2
-    public boolean _jm_obj_5(Object val, Path path, Report rep)
-    {
-        // check close must only props
-        if (! json.isObject(val))
-            return false;
-        if (json.objectSize(val) != 2)
-            return false;
-        Object pval;
-        if (! ((pval = json.objectValue(val, "t")) != null))
-            return false;
-        // .'$Str'.'|'.2.t
-        boolean res = json.isString(pval) && json.asString(pval).compareTo("c") == 0;
-        if (! res)
-            return false;
-        if (! ((pval = json.objectValue(val, "c")) != null))
-            return false;
-        // .'$Str'.'|'.2.c
-        return json.isString(pval);
     }
 
     // check $Str (.'$Str')
@@ -237,9 +113,11 @@ public class disc_inline extends ModelChecker
         // .'$Str'
         if (json.isObject(val))
         {
+            // property pressure: 0.500
             // .'$Str'.'|'
             res = true;
             long compats_1 = 7;
+            long shared_must_1 = 0;
             long must_0_1 = 0;
             long must_1_1 = 0;
             long must_2_1 = 0;
@@ -257,17 +135,17 @@ public class disc_inline extends ModelChecker
                         if (tpval_1.compareTo("a") == 0)
                         {
                             compats_1 &= 0x1;
-                            must_0_1 += 1;
+                            shared_must_1 += 1;
                         }
                         else if (tpval_1.compareTo("b") == 0)
                         {
                             compats_1 &= 0x2;
-                            must_1_1 += 1;
+                            shared_must_1 += 1;
                         }
                         else if (tpval_1.compareTo("c") == 0)
                         {
                             compats_1 &= 0x4;
-                            must_2_1 += 1;
+                            shared_must_1 += 1;
                         }
                         else
                             // unexpected const value
@@ -308,7 +186,7 @@ public class disc_inline extends ModelChecker
             }
             if (res)
                 // must checks
-                res = (compats_1 & 0x1) != 0 && must_0_1 == 2 || (compats_1 & 0x2) != 0 && must_1_1 == 2 || (compats_1 & 0x4) != 0 && must_2_1 == 2;
+                res = shared_must_1 == 1 && ((compats_1 & 0x1) != 0 && must_0_1 == 1 || (compats_1 & 0x2) != 0 && must_1_1 == 1 || (compats_1 & 0x4) != 0 && must_2_1 == 1);
         }
         else
             res = false;
@@ -316,7 +194,7 @@ public class disc_inline extends ModelChecker
     }
 
     // object .'$Oops'.'|'.2
-    public boolean _jm_obj_6(Object val, Path path, Report rep)
+    public boolean _jm_obj_0(Object val, Path path, Report rep)
     {
         // check close must only props
         // value known to be an object
@@ -336,7 +214,7 @@ public class disc_inline extends ModelChecker
     }
 
     // object .'$Oops'.'|'.1
-    public boolean _jm_obj_7(Object val, Path path, Report rep)
+    public boolean _jm_obj_1(Object val, Path path, Report rep)
     {
         // check close must only props
         // value known to be an object
@@ -356,7 +234,7 @@ public class disc_inline extends ModelChecker
     }
 
     // object .'$Oops'.'|'.0
-    public boolean _jm_obj_8(Object val, Path path, Report rep)
+    public boolean _jm_obj_2(Object val, Path path, Report rep)
     {
         // check close must only props
         // value known to be an object
@@ -385,14 +263,14 @@ public class disc_inline extends ModelChecker
         {
             if (json.objectHasProp(val, "a"))
                 // .'$Oops'.'|'.0
-                res = _jm_obj_8(val, null, null);
+                res = _jm_obj_2(val, null, null);
             else
             {
                 if (json.objectHasProp(val, "b"))
                     // .'$Oops'.'|'.1
-                    res = _jm_obj_7(val, null, null);
+                    res = _jm_obj_1(val, null, null);
                 else
-                    res = json.objectHasProp(val, "c") && _jm_obj_6(val, null, null);
+                    res = json.objectHasProp(val, "c") && _jm_obj_0(val, null, null);
             }
         }
         return res;
