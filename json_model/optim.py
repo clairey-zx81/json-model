@@ -985,15 +985,17 @@ def _simpler_regex(regex: str) -> str:
         return regex[:-5] + "/"
     elif regex.endswith("(.*)/s") and not regex.endswith("\\(.*)/s"):
         return regex[:-6] + "/s"
-    elif regex.endswith("(.*)\\$/s") and not regex.endswith("\\(.*)\\$/s"):
-        return regex[:-8] + "/s"
-    elif regex.endswith(".+/"):
+    elif regex.endswith("(.*)$/s") and not regex.endswith("\\(.*)$/s"):
+        return regex[:-7] + "/s"
+    elif regex.endswith(".*$/s") and not regex.endswith("\\.*$/s"):
+        return regex[:-5] + "/s"
+    elif regex.endswith(".+/"):  # drop +
         return regex[:-2] + "/"
-    elif regex.endswith(".+/s"):
+    elif regex.endswith(".+/s"):  # drop +
         return regex[:-3] + "/s"
-    elif regex.endswith("(.+)/"):
+    elif regex.endswith("(.+)/"):  # drop +
         return regex[:-3] + ")/"
-    elif regex.endswith("(.+)/s"):
+    elif regex.endswith("(.+)/s"):  # drop +
         return regex[:-4] + ")/s"
     elif re.match(r"^/\[[^\]]*]\*/$", regex):  # unanchored whatever chars repeated from zero
         # FIXME improve regex?
