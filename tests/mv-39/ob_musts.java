@@ -51,15 +51,9 @@ public class ob_musts extends ModelChecker
                             compats_0 &= 0x1;
                             must_0_0 += 1;
                         }
-                        else if (tpval_0.compareTo("B") == 0)
+                        else if (tpval_0.compareTo("B") == 0 || tpval_0.compareTo("C") == 0)
                         {
-                            // "B"
-                            compats_0 &= 0x2;
-                            must_1_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("C") == 0)
-                        {
-                            // "C"
+                            // "B", "C"
                             compats_0 &= 0x2;
                             must_1_0 += 1;
                         }

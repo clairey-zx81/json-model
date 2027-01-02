@@ -43,6 +43,18 @@ function json_model_2(val, path, rep)
                         compats_0 &= 0x1
                         shared_must_0 += 1
                     }
+                    else if (tpval_0 == "copy")
+                    {
+                        // "copy"
+                        compats_0 &= 0x10
+                        shared_must_0 += 1
+                    }
+                    else if (tpval_0 == "move")
+                    {
+                        // "move"
+                        compats_0 &= 0x8
+                        shared_must_0 += 1
+                    }
                     else if (tpval_0 == "remove")
                     {
                         // "remove"
@@ -53,18 +65,6 @@ function json_model_2(val, path, rep)
                     {
                         // "replace"
                         compats_0 &= 0x4
-                        shared_must_0 += 1
-                    }
-                    else if (tpval_0 == "move")
-                    {
-                        // "move"
-                        compats_0 &= 0x8
-                        shared_must_0 += 1
-                    }
-                    else if (tpval_0 == "copy")
-                    {
-                        // "copy"
-                        compats_0 &= 0x10
                         shared_must_0 += 1
                     }
                     else if (tpval_0 == "test")

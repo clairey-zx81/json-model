@@ -19,7 +19,7 @@
 - [x] static: or-bag sort prop checks by compat then must
 - [x] gen: move hexa hint to const instead of num cmp
 - [x] optim: improve regex simplification under singleline, eg `/^x-.*$/s`?
-- [ ] static: generate merged conditions for identical branches in or-bag gen code
+- [x] static: generate merged conditions for identical const branches in or-bag gen code
 - [ ] static: avoid non necessary `res = true` in some cases? see openapi `$Parameter`
 - [ ] models: add openapi 30 and 32 native models
 - [ ] front: add compilation options as comments to generated code

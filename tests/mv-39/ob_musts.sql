@@ -37,12 +37,8 @@ BEGIN
             -- "A"
             compats_0 := compats_0 & 0x1;
             must_0_0 := must_0_0 + 1;
-          ELSEIF tpval_0 = 'B' THEN
-            -- "B"
-            compats_0 := compats_0 & 0x2;
-            must_1_0 := must_1_0 + 1;
-          ELSEIF tpval_0 = 'C' THEN
-            -- "C"
+          ELSEIF tpval_0 = 'B' OR tpval_0 = 'C' THEN
+            -- "B", "C"
             compats_0 := compats_0 & 0x2;
             must_1_0 := must_1_0 + 1;
           ELSEIF tpval_0 = 'D' THEN

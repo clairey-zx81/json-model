@@ -47,6 +47,18 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         compats_0 &= 0x1;
                         shared_must_0 += 1;
                     }
+                    else if (jm_str_eq_5(tpval_0, 0x0000000079706f63LL))
+                    {
+                        // "copy"
+                        compats_0 &= 0x10;
+                        shared_must_0 += 1;
+                    }
+                    else if (jm_str_eq_5(tpval_0, 0x0000000065766f6dLL))
+                    {
+                        // "move"
+                        compats_0 &= 0x8;
+                        shared_must_0 += 1;
+                    }
                     else if (jm_str_eq_7(tpval_0, 0x000065766f6d6572LL))
                     {
                         // "remove"
@@ -57,18 +69,6 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     {
                         // "replace"
                         compats_0 &= 0x4;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_5(tpval_0, 0x0000000065766f6dLL))
-                    {
-                        // "move"
-                        compats_0 &= 0x8;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_5(tpval_0, 0x0000000079706f63LL))
-                    {
-                        // "copy"
-                        compats_0 &= 0x10;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_5(tpval_0, 0x0000000074736574LL))

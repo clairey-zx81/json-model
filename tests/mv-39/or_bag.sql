@@ -124,24 +124,24 @@ BEGIN
         -- .'|'.*.v
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_1 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
-          IF tpval_1 = 'x' THEN
+          IF tpval_1 = 'u' THEN
+            -- "u"
+            compats_0 := compats_0 & 0x3c;
+          ELSEIF tpval_1 = 'x' THEN
             -- "x"
             compats_0 := compats_0 & 0xf;
           ELSEIF tpval_1 = 'y' THEN
             -- "y"
             compats_0 := compats_0 & 0x33;
-          ELSEIF tpval_1 = 'z' THEN
-            -- "z"
-            compats_0 := compats_0 & 0x3;
-          ELSEIF tpval_1 = 'w' THEN
-            -- "w"
-            compats_0 := compats_0 & 0xc;
-          ELSEIF tpval_1 = 'u' THEN
-            -- "u"
-            compats_0 := compats_0 & 0x3c;
           ELSEIF tpval_1 = 't' THEN
             -- "t"
             compats_0 := compats_0 & 0x30;
+          ELSEIF tpval_1 = 'w' THEN
+            -- "w"
+            compats_0 := compats_0 & 0xc;
+          ELSEIF tpval_1 = 'z' THEN
+            -- "z"
+            compats_0 := compats_0 & 0x3;
           ELSE
             -- unexpected const value
             res := FALSE;

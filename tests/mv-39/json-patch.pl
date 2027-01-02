@@ -50,6 +50,18 @@ sub json_model_2($$$)
                         $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
+                    elsif ($tpval_0 eq "copy")
+                    {
+                        # "copy"
+                        $compats_0 &= 0x10;
+                        $shared_must_0++;
+                    }
+                    elsif ($tpval_0 eq "move")
+                    {
+                        # "move"
+                        $compats_0 &= 0x8;
+                        $shared_must_0++;
+                    }
                     elsif ($tpval_0 eq "remove")
                     {
                         # "remove"
@@ -60,18 +72,6 @@ sub json_model_2($$$)
                     {
                         # "replace"
                         $compats_0 &= 0x4;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "move")
-                    {
-                        # "move"
-                        $compats_0 &= 0x8;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "copy")
-                    {
-                        # "copy"
-                        $compats_0 &= 0x10;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "test")

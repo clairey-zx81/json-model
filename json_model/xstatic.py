@@ -791,8 +791,6 @@ class CodeGenerator:
         #
         # const props
         #
-        # TODO merge similar const cases checks?
-        #
         # precompute which props are must for all cases
         for prop, (_, const_cases) in pconsts.items():
             pmust: set[int] = set()
@@ -806,28 +804,42 @@ class CodeGenerator:
         for prop, (vtype, const_cases) in pconsts.items():
             assert vtype in (str, int)
             tpval = gen.ident("tpval")  # extracted value
-            valcode: Block = []
-            if vtype is str:
-                valcode += gen.str_var(tpval, gen.value(pval, str), declare=True)
-            else:
-                valcode += gen.int_var(tpval, gen.value(pval, int), declare=True)
-            # for each values
-            vconds: Conditionals = []
+            valcode: Block = (
+                gen.str_var(tpval, gen.value(pval, str), declare=True) if vtype is str else \
+                gen.int_var(tpval, gen.value(pval, int), declare=True)
+            )
             # which cases are compatibles with expected constant values for prop
             vcompats: set[int] = set()
-            for _, (ccompat, _) in const_cases.items():
+            # group per common code
+            # compats/musts -> list(values), ccompat, cmust
+            value_groups: dict[tuple[int, int], tuple[list[int|str], set[int], set[int]]] = {}
+            for cval, (ccompat, cmust) in const_cases.items():
+                key = (mask(ccompat), mask(cmust))
+                if key not in value_groups:
+                    value_groups[key] = ([], ccompat, cmust)
+                value_groups[key][0].append(cval)
                 vcompats |= ccompat
+            # for each values
+            vconds: Conditionals = []
             # remaining open cases **not** covered by constant values on prop
             open_others = set(open_models) - vcompats
+
             # now generate code on each constants
-            vmusts: set[int] = set()
-            for cval, (ccompat, cmust) in const_cases.items():
-                test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
-                       gen.num_cmp(tpval, "=", gen.const(cval))
-                vmusts |= cmust
+            vmusts: set[int] = set()  # recomputed for sorting
+            # typed comparison
+            compare = gen.str_cmp if vtype is str else gen.num_cmp
+            # sorted by more compats/musts first
+            for key in sorted(value_groups.keys(), key=lambda k: (-len(value_groups[k][1]), -len(value_groups[k][2]), value_groups[k][0])):
+                cvals, ccompat, cmust = value_groups[key]
+                assert len(cvals) > 0
+                if len(cvals) > 1:
+                    test = gen.or_op(*[compare(tpval, "=", gen.const(cval)) for cval in cvals])
+                else:
+                    test = compare(tpval, "=", gen.const(cvals[0]))
                 if len(cmust) == ncases:
                     value_dependent_shared_must = True
-                lcom = gen.lcom(json.dumps(cval)) if vtype is str else []
+                vmusts |= cmust
+                lcom = gen.lcom(", ".join(json.dumps(cval) for cval in cvals)) if vtype is str else []
                 vconds.append((test, None, lcom + update_compats_musts(prop, ccompat | open_others, cmust)))
                 del lcom
 

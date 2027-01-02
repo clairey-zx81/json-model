@@ -54,6 +54,18 @@ public class json_patch extends ModelChecker
                             compats_0 &= 0x1;
                             shared_must_0 += 1;
                         }
+                        else if (tpval_0.compareTo("copy") == 0)
+                        {
+                            // "copy"
+                            compats_0 &= 0x10;
+                            shared_must_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("move") == 0)
+                        {
+                            // "move"
+                            compats_0 &= 0x8;
+                            shared_must_0 += 1;
+                        }
                         else if (tpval_0.compareTo("remove") == 0)
                         {
                             // "remove"
@@ -64,18 +76,6 @@ public class json_patch extends ModelChecker
                         {
                             // "replace"
                             compats_0 &= 0x4;
-                            shared_must_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("move") == 0)
-                        {
-                            // "move"
-                            compats_0 &= 0x8;
-                            shared_must_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("copy") == 0)
-                        {
-                            // "copy"
-                            compats_0 &= 0x10;
                             shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("test") == 0)

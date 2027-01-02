@@ -42,6 +42,14 @@ BEGIN
             -- "add"
             compats_0 := compats_0 & 0x1;
             shared_must_0 := shared_must_0 + 1;
+          ELSEIF tpval_0 = 'copy' THEN
+            -- "copy"
+            compats_0 := compats_0 & 0x10;
+            shared_must_0 := shared_must_0 + 1;
+          ELSEIF tpval_0 = 'move' THEN
+            -- "move"
+            compats_0 := compats_0 & 0x8;
+            shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'remove' THEN
             -- "remove"
             compats_0 := compats_0 & 0x2;
@@ -49,14 +57,6 @@ BEGIN
           ELSEIF tpval_0 = 'replace' THEN
             -- "replace"
             compats_0 := compats_0 & 0x4;
-            shared_must_0 := shared_must_0 + 1;
-          ELSEIF tpval_0 = 'move' THEN
-            -- "move"
-            compats_0 := compats_0 & 0x8;
-            shared_must_0 := shared_must_0 + 1;
-          ELSEIF tpval_0 = 'copy' THEN
-            -- "copy"
-            compats_0 := compats_0 & 0x10;
             shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'test' THEN
             -- "test"

@@ -49,6 +49,14 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                         # "add"
                         compats_0 &= 0x1
                         shared_must_0 += 1
+                    elif tpval_0 == "copy":
+                        # "copy"
+                        compats_0 &= 0x10
+                        shared_must_0 += 1
+                    elif tpval_0 == "move":
+                        # "move"
+                        compats_0 &= 0x8
+                        shared_must_0 += 1
                     elif tpval_0 == "remove":
                         # "remove"
                         compats_0 &= 0x2
@@ -56,14 +64,6 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                     elif tpval_0 == "replace":
                         # "replace"
                         compats_0 &= 0x4
-                        shared_must_0 += 1
-                    elif tpval_0 == "move":
-                        # "move"
-                        compats_0 &= 0x8
-                        shared_must_0 += 1
-                    elif tpval_0 == "copy":
-                        # "copy"
-                        compats_0 &= 0x10
                         shared_must_0 += 1
                     elif tpval_0 == "test":
                         # "test"

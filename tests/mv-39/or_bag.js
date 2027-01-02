@@ -108,24 +108,24 @@ function json_model_1(val, path, rep)
                 if (typeof pval_0 == 'string')
                 {
                     let tpval_1 = pval_0
-                    if (tpval_1 == "x")
+                    if (tpval_1 == "u")
+                        // "u"
+                        compats_0 &= 0x3c
+                    else if (tpval_1 == "x")
                         // "x"
                         compats_0 &= 0xf
                     else if (tpval_1 == "y")
                         // "y"
                         compats_0 &= 0x33
-                    else if (tpval_1 == "z")
-                        // "z"
-                        compats_0 &= 0x3
-                    else if (tpval_1 == "w")
-                        // "w"
-                        compats_0 &= 0xc
-                    else if (tpval_1 == "u")
-                        // "u"
-                        compats_0 &= 0x3c
                     else if (tpval_1 == "t")
                         // "t"
                         compats_0 &= 0x30
+                    else if (tpval_1 == "w")
+                        // "w"
+                        compats_0 &= 0xc
+                    else if (tpval_1 == "z")
+                        // "z"
+                        compats_0 &= 0x3
                     else
                         // unexpected const value
                         res = false

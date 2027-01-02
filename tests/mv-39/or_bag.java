@@ -117,24 +117,24 @@ public class or_bag extends ModelChecker
                     if (json.isString(pval_0))
                     {
                         String tpval_1 = json.asString(pval_0);
-                        if (tpval_1.compareTo("x") == 0)
+                        if (tpval_1.compareTo("u") == 0)
+                            // "u"
+                            compats_0 &= 0x3c;
+                        else if (tpval_1.compareTo("x") == 0)
                             // "x"
                             compats_0 &= 0xf;
                         else if (tpval_1.compareTo("y") == 0)
                             // "y"
                             compats_0 &= 0x33;
-                        else if (tpval_1.compareTo("z") == 0)
-                            // "z"
-                            compats_0 &= 0x3;
-                        else if (tpval_1.compareTo("w") == 0)
-                            // "w"
-                            compats_0 &= 0xc;
-                        else if (tpval_1.compareTo("u") == 0)
-                            // "u"
-                            compats_0 &= 0x3c;
                         else if (tpval_1.compareTo("t") == 0)
                             // "t"
                             compats_0 &= 0x30;
+                        else if (tpval_1.compareTo("w") == 0)
+                            // "w"
+                            compats_0 &= 0xc;
+                        else if (tpval_1.compareTo("z") == 0)
+                            // "z"
+                            compats_0 &= 0x3;
                         else
                             // unexpected const value
                             res = false;

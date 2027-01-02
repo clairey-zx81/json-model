@@ -97,24 +97,24 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'|'.*.v
                 if isinstance(pval_0, str):
                     tpval_1: str = pval_0
-                    if tpval_1 == "x":
+                    if tpval_1 == "u":
+                        # "u"
+                        compats_0 &= 0x3c
+                    elif tpval_1 == "x":
                         # "x"
                         compats_0 &= 0xf
                     elif tpval_1 == "y":
                         # "y"
                         compats_0 &= 0x33
-                    elif tpval_1 == "z":
-                        # "z"
-                        compats_0 &= 0x3
-                    elif tpval_1 == "w":
-                        # "w"
-                        compats_0 &= 0xc
-                    elif tpval_1 == "u":
-                        # "u"
-                        compats_0 &= 0x3c
                     elif tpval_1 == "t":
                         # "t"
                         compats_0 &= 0x30
+                    elif tpval_1 == "w":
+                        # "w"
+                        compats_0 &= 0xc
+                    elif tpval_1 == "z":
+                        # "z"
+                        compats_0 &= 0x3
                     else:
                         # unexpected const value
                         res = False

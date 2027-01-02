@@ -121,7 +121,12 @@ sub json_model_1($$$)
                 if (jm_is_string($pval_0))
                 {
                     my $tpval_1 = $pval_0;
-                    if ($tpval_1 eq "x")
+                    if ($tpval_1 eq "u")
+                    {
+                        # "u"
+                        $compats_0 &= 0x3c;
+                    }
+                    elsif ($tpval_1 eq "x")
                     {
                         # "x"
                         $compats_0 &= 0xf;
@@ -131,25 +136,20 @@ sub json_model_1($$$)
                         # "y"
                         $compats_0 &= 0x33;
                     }
-                    elsif ($tpval_1 eq "z")
+                    elsif ($tpval_1 eq "t")
                     {
-                        # "z"
-                        $compats_0 &= 0x3;
+                        # "t"
+                        $compats_0 &= 0x30;
                     }
                     elsif ($tpval_1 eq "w")
                     {
                         # "w"
                         $compats_0 &= 0xc;
                     }
-                    elsif ($tpval_1 eq "u")
+                    elsif ($tpval_1 eq "z")
                     {
-                        # "u"
-                        $compats_0 &= 0x3c;
-                    }
-                    elsif ($tpval_1 eq "t")
-                    {
-                        # "t"
-                        $compats_0 &= 0x30;
+                        # "z"
+                        $compats_0 &= 0x3;
                     }
                     else
                     {
