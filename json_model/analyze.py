@@ -815,10 +815,8 @@ def or_bag_analyze(jm, model: JsonModel, mpath: ModelPath) -> \
                 props_consts[name] = (const_type, const_cases)
             else:  # no associated values…
                 empty_values += 1
-            pressure += n_models - empty_values
+            pressure += 1   # n_models - empty_values  # only one value is useful!
             nchecks += 1
-
-    # TODO take into account consts and musts
 
     # sanity check, all properties are accounted for
     assert len(pmap) == len(props_models) + len(props_consts) + empty_values + len(miscs), "all props"
