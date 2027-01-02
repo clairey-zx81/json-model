@@ -498,7 +498,7 @@ function json_model_14(val, path, rep)
         // property pressure: 0.287
         // .'$Schema'.'|'
         res = true
-        let compats_1 = 511
+        let compats_1 = 0x1ff
         let must_0_1 = 0
         let must_1_1 = 0
         let must_2_0 = 0
@@ -509,7 +509,21 @@ function json_model_14(val, path, rep)
         let must_7_0 = 0
         for (const [prop_1, pval_1] of Object.entries(val))
         {
-            if (prop_1 == "properties")
+            if (prop_1 == "metadata")
+            {
+                // .'$Schema'.'|'.*.metadata
+                res = json_model_2(pval_1, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Metadata\" [.'$Schema'.'|'.*.metadata]", path])
+            }
+            else if (prop_1 == "nullable")
+            {
+                // .'$Schema'.'|'.*.nullable
+                res = typeof pval_1 == 'boolean'
+                if (! res)
+                    rep !== null && rep.push(["not a bool [.'$Schema'.'|'.*.nullable]", path])
+            }
+            else if (prop_1 == "properties")
             {
                 // .'$Schema'.'|'.*.properties
                 res = json_model_4(pval_1, path, rep)
@@ -526,6 +540,14 @@ function json_model_14(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"$names\" [.'$Schema'.'|'.*.optionalProperties]", path])
                 compats_1 &= 0x30
                 must_5_0 += 1
+            }
+            else if (prop_1 == "additionalProperties")
+            {
+                // .'$Schema'.'|'.*.additionalProperties
+                res = typeof pval_1 == 'boolean'
+                if (! res)
+                    rep !== null && rep.push(["not a bool [.'$Schema'.'|'.*.additionalProperties]", path])
+                compats_1 &= 0x30
             }
             else if (prop_1 == "ref")
             {
@@ -613,28 +635,6 @@ function json_model_14(val, path, rep)
                 compats_1 &= 0x80
                 must_7_0 += 1
             }
-            else if (prop_1 == "metadata")
-            {
-                // .'$Schema'.'|'.*.metadata
-                res = json_model_2(pval_1, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Metadata\" [.'$Schema'.'|'.*.metadata]", path])
-            }
-            else if (prop_1 == "nullable")
-            {
-                // .'$Schema'.'|'.*.nullable
-                res = typeof pval_1 == 'boolean'
-                if (! res)
-                    rep !== null && rep.push(["not a bool [.'$Schema'.'|'.*.nullable]", path])
-            }
-            else if (prop_1 == "additionalProperties")
-            {
-                // .'$Schema'.'|'.*.additionalProperties
-                res = typeof pval_1 == 'boolean'
-                if (! res)
-                    rep !== null && rep.push(["not a bool [.'$Schema'.'|'.*.additionalProperties]", path])
-                compats_1 &= 0x30
-            }
             else
             {
                 // closed
@@ -702,7 +702,7 @@ function json_model_15(val, path, rep)
         // property pressure: 0.342
         // .'$RootSchema'.'|'
         res = true
-        let compats_2 = 511
+        let compats_2 = 0x1ff
         let must_0_2 = 0
         let must_1_2 = 0
         let must_2_1 = 0
@@ -713,7 +713,28 @@ function json_model_15(val, path, rep)
         let must_7_1 = 0
         for (const [prop_2, pval_2] of Object.entries(val))
         {
-            if (prop_2 == "properties")
+            if (prop_2 == "metadata")
+            {
+                // .'$RootSchema'.'|'.*.metadata
+                res = json_model_2(pval_2, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.*.metadata]", path])
+            }
+            else if (prop_2 == "nullable")
+            {
+                // .'$RootSchema'.'|'.*.nullable
+                res = typeof pval_2 == 'boolean'
+                if (! res)
+                    rep !== null && rep.push(["not a bool [.'$RootSchema'.'|'.*.nullable]", path])
+            }
+            else if (prop_2 == "definitions")
+            {
+                // .'$RootSchema'.'|'.*.definitions
+                res = json_model_4(pval_2, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path])
+            }
+            else if (prop_2 == "properties")
             {
                 // .'$RootSchema'.'|'.*.properties
                 res = json_model_4(pval_2, path, rep)
@@ -730,6 +751,14 @@ function json_model_15(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"$names\" [.'$RootSchema'.'|'.*.optionalProperties]", path])
                 compats_2 &= 0x30
                 must_5_1 += 1
+            }
+            else if (prop_2 == "additionalProperties")
+            {
+                // .'$RootSchema'.'|'.*.additionalProperties
+                res = typeof pval_2 == 'boolean'
+                if (! res)
+                    rep !== null && rep.push(["not a bool [.'$RootSchema'.'|'.*.additionalProperties]", path])
+                compats_2 &= 0x30
             }
             else if (prop_2 == "ref")
             {
@@ -816,35 +845,6 @@ function json_model_15(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'$RootSchema'.'|'.*.discriminator]", path])
                 compats_2 &= 0x80
                 must_7_1 += 1
-            }
-            else if (prop_2 == "metadata")
-            {
-                // .'$RootSchema'.'|'.*.metadata
-                res = json_model_2(pval_2, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.*.metadata]", path])
-            }
-            else if (prop_2 == "nullable")
-            {
-                // .'$RootSchema'.'|'.*.nullable
-                res = typeof pval_2 == 'boolean'
-                if (! res)
-                    rep !== null && rep.push(["not a bool [.'$RootSchema'.'|'.*.nullable]", path])
-            }
-            else if (prop_2 == "definitions")
-            {
-                // .'$RootSchema'.'|'.*.definitions
-                res = json_model_4(pval_2, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path])
-            }
-            else if (prop_2 == "additionalProperties")
-            {
-                // .'$RootSchema'.'|'.*.additionalProperties
-                res = typeof pval_2 == 'boolean'
-                if (! res)
-                    rep !== null && rep.push(["not a bool [.'$RootSchema'.'|'.*.additionalProperties]", path])
-                compats_2 &= 0x30
             }
             else
             {

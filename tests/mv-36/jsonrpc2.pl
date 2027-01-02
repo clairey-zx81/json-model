@@ -270,7 +270,7 @@ sub json_model_5($$$)
                 # property pressure: 0.875
                 # .'$BatchRequest'.'@'.0.'|'
                 $res = 1;
-                my $compats_0 = 3;
+                my $compats_0 = 0x3;
                 my $shared_must_0 = 0;
                 my $must_0_0 = 0;
                 scalar keys %$arr_0_item;
@@ -292,14 +292,6 @@ sub json_model_5($$$)
                         push @$rep, ["unexpected value for model \"_2.0\" [.'\$BatchRequest'.'\@'.0.'|'.*.jsonrpc]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
                         $shared_must_0++;
                     }
-                    elsif ($prop_0 eq "id")
-                    {
-                        # .'$BatchRequest'.'@'.0.'|'.*.id
-                        $res = json_model_2($pval_0, defined $path ? $arr_0_lpath : undef, $rep);
-                        push @$rep, ["unexpected value for model \"\$Id\" [.'\$BatchRequest'.'\@'.0.'|'.*.id]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
-                        $compats_0 &= 0x1;
-                        $must_0_0++;
-                    }
                     elsif ($prop_0 eq "params")
                     {
                         # .'$BatchRequest'.'@'.0.'|'.*.params
@@ -319,6 +311,14 @@ sub json_model_5($$$)
                         {
                             push @$rep, ["no model matched [.'\$BatchRequest'.'\@'.0.'|'.*.params.'|']", defined $path ? $arr_0_lpath : undef] if defined $rep;
                         }
+                    }
+                    elsif ($prop_0 eq "id")
+                    {
+                        # .'$BatchRequest'.'@'.0.'|'.*.id
+                        $res = json_model_2($pval_0, defined $path ? $arr_0_lpath : undef, $rep);
+                        push @$rep, ["unexpected value for model \"\$Id\" [.'\$BatchRequest'.'\@'.0.'|'.*.id]", defined $path ? $arr_0_lpath : undef] if defined $rep and not $res;
+                        $compats_0 &= 0x1;
+                        $must_0_0++;
                     }
                     else
                     {
@@ -670,7 +670,7 @@ sub json_model_9($$$)
                 # property pressure: 0.750
                 # .'$BatchResponse'.'@'.0.'|'
                 $res = 1;
-                my $compats_1 = 3;
+                my $compats_1 = 0x3;
                 my $shared_must_1 = 0;
                 my $must_0_1 = 0;
                 my $must_1_1 = 0;

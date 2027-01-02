@@ -899,14 +899,14 @@ class CLangJansson(Language):
             return list(part_code.values())[0]
         elif nparts == 2:
             first, second = min(part_code.keys()), max(part_code.keys())
-            return (f"({self.num_cmp(var, '<=', first, True, True)}) "
+            return (f"({self.num_cmp(var, '<=', self.const(first, hexa=True))}) "
                     f"? (\n           {part_code[first]}\n        ) "
                     f": (\n           {part_code[second]}\n        )")
         else:
             limit = list(sorted(part_code.keys()))[nparts // 2 - 1]
             _ex = self._part_expr
             return (
-                f"({self.num_cmp(var, '<=', limit, True)})"
+                f"({self.num_cmp(var, '<=', self.const(limit, hexa=True))})"
                 f" ? (\n        {_ex(var, {p: s for p, s in part_code.items() if p <= limit})})"
                 f" : (\n        {_ex(var, {p: s for p, s in part_code.items() if p > limit})})"
             )

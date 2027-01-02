@@ -543,7 +543,7 @@ sub json_model_14($$$)
         # property pressure: 0.287
         # .'$Schema'.'|'
         $res = 1;
-        my $compats_1 = 511;
+        my $compats_1 = 0x1ff;
         my $must_0_1 = 0;
         my $must_1_1 = 0;
         my $must_2_0 = 0;
@@ -556,7 +556,19 @@ sub json_model_14($$$)
         for my $prop_1 (sort keys %$val)
         {
             my $pval_1 = $$val{$prop_1};
-            if ($prop_1 eq "properties")
+            if ($prop_1 eq "metadata")
+            {
+                # .'$Schema'.'|'.*.metadata
+                $res = json_model_2($pval_1, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.*.metadata]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_1 eq "nullable")
+            {
+                # .'$Schema'.'|'.*.nullable
+                $res = jm_is_boolean($pval_1);
+                push @$rep, ["not a bool [.'\$Schema'.'|'.*.nullable]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_1 eq "properties")
             {
                 # .'$Schema'.'|'.*.properties
                 $res = json_model_4($pval_1, $path, $rep);
@@ -571,6 +583,13 @@ sub json_model_14($$$)
                 push @$rep, ["unexpected value for model \"\$names\" [.'\$Schema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
                 $compats_1 &= 0x30;
                 $must_5_0++;
+            }
+            elsif ($prop_1 eq "additionalProperties")
+            {
+                # .'$Schema'.'|'.*.additionalProperties
+                $res = jm_is_boolean($pval_1);
+                push @$rep, ["not a bool [.'\$Schema'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
+                $compats_1 &= 0x30;
             }
             elsif ($prop_1 eq "ref")
             {
@@ -653,25 +672,6 @@ sub json_model_14($$$)
                 $compats_1 &= 0x80;
                 $must_7_0++;
             }
-            elsif ($prop_1 eq "metadata")
-            {
-                # .'$Schema'.'|'.*.metadata
-                $res = json_model_2($pval_1, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$Schema'.'|'.*.metadata]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_1 eq "nullable")
-            {
-                # .'$Schema'.'|'.*.nullable
-                $res = jm_is_boolean($pval_1);
-                push @$rep, ["not a bool [.'\$Schema'.'|'.*.nullable]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_1 eq "additionalProperties")
-            {
-                # .'$Schema'.'|'.*.additionalProperties
-                $res = jm_is_boolean($pval_1);
-                push @$rep, ["not a bool [.'\$Schema'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
-                $compats_1 &= 0x30;
-            }
             else
             {
                 # closed
@@ -743,7 +743,7 @@ sub json_model_15($$$)
         # property pressure: 0.342
         # .'$RootSchema'.'|'
         $res = 1;
-        my $compats_2 = 511;
+        my $compats_2 = 0x1ff;
         my $must_0_2 = 0;
         my $must_1_2 = 0;
         my $must_2_1 = 0;
@@ -756,7 +756,25 @@ sub json_model_15($$$)
         for my $prop_2 (sort keys %$val)
         {
             my $pval_2 = $$val{$prop_2};
-            if ($prop_2 eq "properties")
+            if ($prop_2 eq "metadata")
+            {
+                # .'$RootSchema'.'|'.*.metadata
+                $res = json_model_2($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.*.metadata]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_2 eq "nullable")
+            {
+                # .'$RootSchema'.'|'.*.nullable
+                $res = jm_is_boolean($pval_2);
+                push @$rep, ["not a bool [.'\$RootSchema'.'|'.*.nullable]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_2 eq "definitions")
+            {
+                # .'$RootSchema'.'|'.*.definitions
+                $res = json_model_4($pval_2, $path, $rep);
+                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.*.definitions]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_2 eq "properties")
             {
                 # .'$RootSchema'.'|'.*.properties
                 $res = json_model_4($pval_2, $path, $rep);
@@ -771,6 +789,13 @@ sub json_model_15($$$)
                 push @$rep, ["unexpected value for model \"\$names\" [.'\$RootSchema'.'|'.*.optionalProperties]", $path] if defined $rep and not $res;
                 $compats_2 &= 0x30;
                 $must_5_1++;
+            }
+            elsif ($prop_2 eq "additionalProperties")
+            {
+                # .'$RootSchema'.'|'.*.additionalProperties
+                $res = jm_is_boolean($pval_2);
+                push @$rep, ["not a bool [.'\$RootSchema'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
+                $compats_2 &= 0x30;
             }
             elsif ($prop_2 eq "ref")
             {
@@ -852,31 +877,6 @@ sub json_model_15($$$)
                 push @$rep, ["unexpected value for model \"\" [.'\$RootSchema'.'|'.*.discriminator]", $path] if defined $rep and not $res;
                 $compats_2 &= 0x80;
                 $must_7_1++;
-            }
-            elsif ($prop_2 eq "metadata")
-            {
-                # .'$RootSchema'.'|'.*.metadata
-                $res = json_model_2($pval_2, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Metadata\" [.'\$RootSchema'.'|'.*.metadata]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_2 eq "nullable")
-            {
-                # .'$RootSchema'.'|'.*.nullable
-                $res = jm_is_boolean($pval_2);
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.*.nullable]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_2 eq "definitions")
-            {
-                # .'$RootSchema'.'|'.*.definitions
-                $res = json_model_4($pval_2, $path, $rep);
-                push @$rep, ["unexpected value for model \"\$Definitions\" [.'\$RootSchema'.'|'.*.definitions]", $path] if defined $rep and not $res;
-            }
-            elsif ($prop_2 eq "additionalProperties")
-            {
-                # .'$RootSchema'.'|'.*.additionalProperties
-                $res = jm_is_boolean($pval_2);
-                push @$rep, ["not a bool [.'\$RootSchema'.'|'.*.additionalProperties]", $path] if defined $rep and not $res;
-                $compats_2 &= 0x30;
             }
             else
             {

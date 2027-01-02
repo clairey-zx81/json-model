@@ -281,7 +281,7 @@ public class jsonrpc2 extends ModelChecker
                     // property pressure: 0.875
                     // .'$BatchRequest'.'@'.0.'|'
                     res = true;
-                    long compats_0 = 3;
+                    long compats_0 = 0x3;
                     long shared_must_0 = 0;
                     long must_0_0 = 0;
                     Iterator<String> prop_0_loop = json.objectIterator(arr_0_item);
@@ -310,17 +310,6 @@ public class jsonrpc2 extends ModelChecker
                             }
                             shared_must_0 += 1;
                         }
-                        else if (prop_0.compareTo("id") == 0)
-                        {
-                            // .'$BatchRequest'.'@'.0.'|'.*.id
-                            res = json_model_2(pval_0, (path != null ? arr_0_lpath : null), rep);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path != null ? arr_0_lpath : null));
-                            }
-                            compats_0 &= 0x1;
-                            must_0_0 += 1;
-                        }
                         else if (prop_0.compareTo("params") == 0)
                         {
                             // .'$BatchRequest'.'@'.0.'|'.*.params
@@ -340,6 +329,17 @@ public class jsonrpc2 extends ModelChecker
                             {
                                 if (rep != null) rep.addEntry("no model matched [.'$BatchRequest'.'@'.0.'|'.*.params.'|']", (path != null ? arr_0_lpath : null));
                             }
+                        }
+                        else if (prop_0.compareTo("id") == 0)
+                        {
+                            // .'$BatchRequest'.'@'.0.'|'.*.id
+                            res = json_model_2(pval_0, (path != null ? arr_0_lpath : null), rep);
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path != null ? arr_0_lpath : null));
+                            }
+                            compats_0 &= 0x1;
+                            must_0_0 += 1;
                         }
                         else
                         {
@@ -708,7 +708,7 @@ public class jsonrpc2 extends ModelChecker
                     // property pressure: 0.750
                     // .'$BatchResponse'.'@'.0.'|'
                     res = true;
-                    long compats_1 = 3;
+                    long compats_1 = 0x3;
                     long shared_must_1 = 0;
                     long must_0_1 = 0;
                     long must_1_1 = 0;

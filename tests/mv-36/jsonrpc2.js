@@ -247,7 +247,7 @@ function json_model_5(val, path, rep)
                 // property pressure: 0.875
                 // .'$BatchRequest'.'@'.0.'|'
                 res = true
-                let compats_0 = 3
+                let compats_0 = 0x3
                 let shared_must_0 = 0
                 let must_0_0 = 0
                 for (const [prop_0, pval_0] of Object.entries(arr_0_item))
@@ -269,15 +269,6 @@ function json_model_5(val, path, rep)
                             rep !== null && rep.push(["unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", (path ? arr_0_lpath : null)])
                         shared_must_0 += 1
                     }
-                    else if (prop_0 == "id")
-                    {
-                        // .'$BatchRequest'.'@'.0.'|'.*.id
-                        res = json_model_2(pval_0, (path ? arr_0_lpath : null), rep)
-                        if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path ? arr_0_lpath : null)])
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    }
                     else if (prop_0 == "params")
                     {
                         // .'$BatchRequest'.'@'.0.'|'.*.params
@@ -295,6 +286,15 @@ function json_model_5(val, path, rep)
                         }
                         else
                             rep !== null && rep.push(["no model matched [.'$BatchRequest'.'@'.0.'|'.*.params.'|']", (path ? arr_0_lpath : null)])
+                    }
+                    else if (prop_0 == "id")
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.id
+                        res = json_model_2(pval_0, (path ? arr_0_lpath : null), rep)
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path ? arr_0_lpath : null)])
+                        compats_0 &= 0x1
+                        must_0_0 += 1
                     }
                     else
                     {
@@ -639,7 +639,7 @@ function json_model_9(val, path, rep)
                 // property pressure: 0.750
                 // .'$BatchResponse'.'@'.0.'|'
                 res = true
-                let compats_1 = 3
+                let compats_1 = 0x3
                 let shared_must_1 = 0
                 let must_0_1 = 0
                 let must_1_1 = 0

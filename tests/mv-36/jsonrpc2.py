@@ -190,7 +190,7 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
                 # property pressure: 0.875
                 # .'$BatchRequest'.'@'.0.'|'
                 res = True
-                compats_0: int = 3
+                compats_0: int = 0x3
                 shared_must_0: int = 0
                 must_0_0: int = 0
                 for prop_0, pval_0 in arr_0_item.items():
@@ -207,13 +207,6 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
                         if not res:
                             rep is None or rep.append(("unexpected value for model \"_2.0\" [.'$BatchRequest'.'@'.0.'|'.*.jsonrpc]", arr_0_lpath if path is not None else None))
                         shared_must_0 += 1
-                    elif prop_0 == "id":
-                        # .'$BatchRequest'.'@'.0.'|'.*.id
-                        res = json_model_2(pval_0, arr_0_lpath if path is not None else None, rep)
-                        if not res:
-                            rep is None or rep.append(("unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", arr_0_lpath if path is not None else None))
-                        compats_0 &= 0x1
-                        must_0_0 += 1
                     elif prop_0 == "params":
                         # .'$BatchRequest'.'@'.0.'|'.*.params
                         # .'$BatchRequest'.'@'.0.'|'.*.params.'|'.0
@@ -226,6 +219,13 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
                             rep is None or rep.clear()
                         else:
                             rep is None or rep.append(("no model matched [.'$BatchRequest'.'@'.0.'|'.*.params.'|']", arr_0_lpath if path is not None else None))
+                    elif prop_0 == "id":
+                        # .'$BatchRequest'.'@'.0.'|'.*.id
+                        res = json_model_2(pval_0, arr_0_lpath if path is not None else None, rep)
+                        if not res:
+                            rep is None or rep.append(("unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", arr_0_lpath if path is not None else None))
+                        compats_0 &= 0x1
+                        must_0_0 += 1
                     else:
                         # closed
                         res = False
@@ -462,7 +462,7 @@ def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
                 # property pressure: 0.750
                 # .'$BatchResponse'.'@'.0.'|'
                 res = True
-                compats_1: int = 3
+                compats_1: int = 0x3
                 shared_must_1: int = 0
                 must_0_1: int = 0
                 must_1_1: int = 0

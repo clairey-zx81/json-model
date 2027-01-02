@@ -543,7 +543,7 @@ public class jtd extends ModelChecker
             // property pressure: 0.287
             // .'$Schema'.'|'
             res = true;
-            long compats_1 = 511;
+            long compats_1 = 0x1ff;
             long must_0_1 = 0;
             long must_1_1 = 0;
             long must_2_0 = 0;
@@ -557,7 +557,25 @@ public class jtd extends ModelChecker
             {
                 String prop_1 = prop_1_loop.next();
                 Object pval_1 = json.objectValue(val, prop_1);
-                if (prop_1.compareTo("properties") == 0)
+                if (prop_1.compareTo("metadata") == 0)
+                {
+                    // .'$Schema'.'|'.*.metadata
+                    res = json_model_2(pval_1, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.*.metadata]", path);
+                    }
+                }
+                else if (prop_1.compareTo("nullable") == 0)
+                {
+                    // .'$Schema'.'|'.*.nullable
+                    res = json.isBoolean(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.*.nullable]", path);
+                    }
+                }
+                else if (prop_1.compareTo("properties") == 0)
                 {
                     // .'$Schema'.'|'.*.properties
                     res = json_model_4(pval_1, path, rep);
@@ -578,6 +596,16 @@ public class jtd extends ModelChecker
                     }
                     compats_1 &= 0x30;
                     must_5_0 += 1;
+                }
+                else if (prop_1.compareTo("additionalProperties") == 0)
+                {
+                    // .'$Schema'.'|'.*.additionalProperties
+                    res = json.isBoolean(pval_1);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.*.additionalProperties]", path);
+                    }
+                    compats_1 &= 0x30;
                 }
                 else if (prop_1.compareTo("ref") == 0)
                 {
@@ -694,34 +722,6 @@ public class jtd extends ModelChecker
                     compats_1 &= 0x80;
                     must_7_0 += 1;
                 }
-                else if (prop_1.compareTo("metadata") == 0)
-                {
-                    // .'$Schema'.'|'.*.metadata
-                    res = json_model_2(pval_1, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$Schema'.'|'.*.metadata]", path);
-                    }
-                }
-                else if (prop_1.compareTo("nullable") == 0)
-                {
-                    // .'$Schema'.'|'.*.nullable
-                    res = json.isBoolean(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.*.nullable]", path);
-                    }
-                }
-                else if (prop_1.compareTo("additionalProperties") == 0)
-                {
-                    // .'$Schema'.'|'.*.additionalProperties
-                    res = json.isBoolean(pval_1);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$Schema'.'|'.*.additionalProperties]", path);
-                    }
-                    compats_1 &= 0x30;
-                }
                 else
                 {
                     // closed
@@ -796,7 +796,7 @@ public class jtd extends ModelChecker
             // property pressure: 0.342
             // .'$RootSchema'.'|'
             res = true;
-            long compats_2 = 511;
+            long compats_2 = 0x1ff;
             long must_0_2 = 0;
             long must_1_2 = 0;
             long must_2_1 = 0;
@@ -810,7 +810,34 @@ public class jtd extends ModelChecker
             {
                 String prop_2 = prop_2_loop.next();
                 Object pval_2 = json.objectValue(val, prop_2);
-                if (prop_2.compareTo("properties") == 0)
+                if (prop_2.compareTo("metadata") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.metadata
+                    res = json_model_2(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.*.metadata]", path);
+                    }
+                }
+                else if (prop_2.compareTo("nullable") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.nullable
+                    res = json.isBoolean(pval_2);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.*.nullable]", path);
+                    }
+                }
+                else if (prop_2.compareTo("definitions") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.definitions
+                    res = json_model_4(pval_2, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path);
+                    }
+                }
+                else if (prop_2.compareTo("properties") == 0)
                 {
                     // .'$RootSchema'.'|'.*.properties
                     res = json_model_4(pval_2, path, rep);
@@ -831,6 +858,16 @@ public class jtd extends ModelChecker
                     }
                     compats_2 &= 0x30;
                     must_5_1 += 1;
+                }
+                else if (prop_2.compareTo("additionalProperties") == 0)
+                {
+                    // .'$RootSchema'.'|'.*.additionalProperties
+                    res = json.isBoolean(pval_2);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.*.additionalProperties]", path);
+                    }
+                    compats_2 &= 0x30;
                 }
                 else if (prop_2.compareTo("ref") == 0)
                 {
@@ -946,43 +983,6 @@ public class jtd extends ModelChecker
                     }
                     compats_2 &= 0x80;
                     must_7_1 += 1;
-                }
-                else if (prop_2.compareTo("metadata") == 0)
-                {
-                    // .'$RootSchema'.'|'.*.metadata
-                    res = json_model_2(pval_2, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Metadata\" [.'$RootSchema'.'|'.*.metadata]", path);
-                    }
-                }
-                else if (prop_2.compareTo("nullable") == 0)
-                {
-                    // .'$RootSchema'.'|'.*.nullable
-                    res = json.isBoolean(pval_2);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.*.nullable]", path);
-                    }
-                }
-                else if (prop_2.compareTo("definitions") == 0)
-                {
-                    // .'$RootSchema'.'|'.*.definitions
-                    res = json_model_4(pval_2, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Definitions\" [.'$RootSchema'.'|'.*.definitions]", path);
-                    }
-                }
-                else if (prop_2.compareTo("additionalProperties") == 0)
-                {
-                    // .'$RootSchema'.'|'.*.additionalProperties
-                    res = json.isBoolean(pval_2);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("not a bool [.'$RootSchema'.'|'.*.additionalProperties]", path);
-                    }
-                    compats_2 &= 0x30;
                 }
                 else
                 {

@@ -165,7 +165,7 @@ BEGIN
         -- property pressure: 0.875
         -- .'$BatchRequest'.'@'.0.'|'
         res := TRUE;
-        compats_0 := 3;
+        compats_0 := 0x3;
         shared_must_0 := 0;
         must_0_0 := 0;
         FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(arr_0_item) LOOP
@@ -178,16 +178,16 @@ BEGIN
             -- .'$BatchRequest'.'@'.0.'|'.*.jsonrpc
             res := JSONB_TYPEOF(pval_0) = 'string' AND JSON_VALUE(pval_0, '$' RETURNING TEXT) = '2.0';
             shared_must_0 := shared_must_0 + 1;
-          ELSEIF prop_0 = 'id' THEN
-            -- .'$BatchRequest'.'@'.0.'|'.*.id
-            res := json_model_2(pval_0, NULL, NULL);
-            compats_0 := compats_0 & 0x1;
-            must_0_0 := must_0_0 + 1;
           ELSEIF prop_0 = 'params' THEN
             -- .'$BatchRequest'.'@'.0.'|'.*.params
             -- .'$BatchRequest'.'@'.0.'|'.*.params.'|'.0
             -- .'$BatchRequest'.'@'.0.'|'.*.params.'|'.1
             res := JSONB_TYPEOF(pval_0) = 'array' OR JSONB_TYPEOF(pval_0) = 'object';
+          ELSEIF prop_0 = 'id' THEN
+            -- .'$BatchRequest'.'@'.0.'|'.*.id
+            res := json_model_2(pval_0, NULL, NULL);
+            compats_0 := compats_0 & 0x1;
+            must_0_0 := must_0_0 + 1;
           ELSE
             -- closed
             res := FALSE;
@@ -443,7 +443,7 @@ BEGIN
         -- property pressure: 0.750
         -- .'$BatchResponse'.'@'.0.'|'
         res := TRUE;
-        compats_1 := 3;
+        compats_1 := 0x3;
         shared_must_1 := 0;
         must_0_1 := 0;
         must_1_1 := 0;

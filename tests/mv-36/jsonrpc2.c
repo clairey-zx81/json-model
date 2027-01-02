@@ -275,7 +275,7 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // property pressure: 0.875
                 // .'$BatchRequest'.'@'.0.'|'
                 res = true;
-                int64_t compats_0 = 3;
+                int64_t compats_0 = 0x3;
                 int64_t shared_must_0 = 0;
                 int64_t must_0_0 = 0;
                 const char *prop_0;
@@ -303,17 +303,6 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         }
                         shared_must_0 += 1;
                     }
-                    else if (jm_str_eq_3(prop_0, 0x00006469))
-                    {
-                        // .'$BatchRequest'.'@'.0.'|'.*.id
-                        res = json_model_2(pval_0, (path ? &arr_0_lpath : NULL), rep);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path ? &arr_0_lpath : NULL));
-                        }
-                        compats_0 &= 0x1;
-                        must_0_0 += 1;
-                    }
                     else if (jm_str_eq_7(prop_0, 0x0000736d61726170LL))
                     {
                         // .'$BatchRequest'.'@'.0.'|'.*.params
@@ -333,6 +322,17 @@ static bool json_model_5(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         {
                             if (rep) jm_report_add_entry(rep, "no model matched [.'$BatchRequest'.'@'.0.'|'.*.params.'|']", (path ? &arr_0_lpath : NULL));
                         }
+                    }
+                    else if (jm_str_eq_3(prop_0, 0x00006469))
+                    {
+                        // .'$BatchRequest'.'@'.0.'|'.*.id
+                        res = json_model_2(pval_0, (path ? &arr_0_lpath : NULL), rep);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Id\" [.'$BatchRequest'.'@'.0.'|'.*.id]", (path ? &arr_0_lpath : NULL));
+                        }
+                        compats_0 &= 0x1;
+                        must_0_0 += 1;
                     }
                     else
                     {
@@ -742,7 +742,7 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 // property pressure: 0.750
                 // .'$BatchResponse'.'@'.0.'|'
                 res = true;
-                int64_t compats_1 = 3;
+                int64_t compats_1 = 0x3;
                 int64_t shared_must_1 = 0;
                 int64_t must_0_1 = 0;
                 int64_t must_1_1 = 0;
