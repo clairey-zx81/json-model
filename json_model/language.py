@@ -247,7 +247,7 @@ class Language:
         elif name in ("$U32", "$U64"):
             return self.and_op(
                 self.is_a(var, int),
-                self.num_cmp(self.value(var, int), ">=", self.const(0), False, True)
+                self.num_cmp(self.value(var, int), ">=", self.const(0), is_int=True)
             )
         elif name in ("$FLOAT", "$F32", "$F64"):
             return self.is_a(var, float)
