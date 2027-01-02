@@ -2439,10 +2439,10 @@ function json_model_21(val, path, rep)
                 if (typeof pval_6 == 'string')
                 {
                     let tpval_0 = pval_6
-                    if (tpval_0 == "path")
+                    if (tpval_0 == "cookie")
                     {
-                        // "path"
-                        compats_6 &= 0x3
+                        // "cookie"
+                        compats_6 &= 0xc0
                         shared_must_6 += 1
                     }
                     else if (tpval_0 == "header")
@@ -2451,16 +2451,16 @@ function json_model_21(val, path, rep)
                         compats_6 &= 0xc
                         shared_must_6 += 1
                     }
+                    else if (tpval_0 == "path")
+                    {
+                        // "path"
+                        compats_6 &= 0x3
+                        shared_must_6 += 1
+                    }
                     else if (tpval_0 == "query")
                     {
                         // "query"
                         compats_6 &= 0x30
-                        shared_must_6 += 1
-                    }
-                    else if (tpval_0 == "cookie")
-                    {
-                        // "cookie"
-                        compats_6 &= 0xc0
                         shared_must_6 += 1
                     }
                     else
@@ -2485,26 +2485,17 @@ function json_model_21(val, path, rep)
                 if (typeof pval_6 == 'string')
                 {
                     let tpval_1 = pval_6
-                    if (tpval_1 == "matrix")
-                        // "matrix"
-                        compats_6 &= 0x3
-                    else if (tpval_1 == "label")
-                        // "label"
-                        compats_6 &= 0x3
+                    if (tpval_1 == "form")
+                        // "form"
+                        compats_6 &= 0xf0
                     else if (tpval_1 == "simple")
                         // "simple"
                         compats_6 &= 0xf
-                    else if (tpval_1 == "form")
-                        // "form"
-                        compats_6 &= 0xf0
-                    else if (tpval_1 == "spaceDelimited")
-                        // "spaceDelimited"
-                        compats_6 &= 0x30
-                    else if (tpval_1 == "pipeDelimited")
-                        // "pipeDelimited"
-                        compats_6 &= 0x30
-                    else if (tpval_1 == "deepObject")
-                        // "deepObject"
+                    else if (tpval_1 == "matrix" || tpval_1 == "label")
+                        // "matrix", "label"
+                        compats_6 &= 0x3
+                    else if (tpval_1 == "spaceDelimited" || tpval_1 == "pipeDelimited" || tpval_1 == "deepObject")
+                        // "spaceDelimited", "pipeDelimited", "deepObject"
                         compats_6 &= 0x30
                     else
                         // unexpected const value

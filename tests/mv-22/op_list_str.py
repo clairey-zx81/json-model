@@ -44,12 +44,8 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                         # "a"
                         compats_0 &= 0x1
                         shared_must_0 += 1
-                    elif tpval_0 == "b":
-                        # "b"
-                        compats_0 &= 0x2
-                        shared_must_0 += 1
-                    elif tpval_0 == "c":
-                        # "c"
+                    elif tpval_0 == "b" or tpval_0 == "c":
+                        # "b", "c"
                         compats_0 &= 0x2
                         shared_must_0 += 1
                     else:

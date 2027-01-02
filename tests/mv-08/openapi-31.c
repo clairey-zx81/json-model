@@ -3565,10 +3565,10 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 if (json_is_string(pval_9))
                 {
                     const char * tpval_2 = jm_json_string_value(pval_9);
-                    if (jm_str_eq_5(tpval_2, 0x0000000068746170LL))
+                    if (jm_str_eq_7(tpval_2, 0x000065696b6f6f63LL))
                     {
-                        // "path"
-                        compats_9 &= 0x3;
+                        // "cookie"
+                        compats_9 &= 0xc0;
                         shared_must_9 += 1;
                     }
                     else if (jm_str_eq_7(tpval_2, 0x0000726564616568LL))
@@ -3577,16 +3577,16 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         compats_9 &= 0xc;
                         shared_must_9 += 1;
                     }
+                    else if (jm_str_eq_5(tpval_2, 0x0000000068746170LL))
+                    {
+                        // "path"
+                        compats_9 &= 0x3;
+                        shared_must_9 += 1;
+                    }
                     else if (jm_str_eq_6(tpval_2, 0x0000007972657571LL))
                     {
                         // "query"
                         compats_9 &= 0x30;
-                        shared_must_9 += 1;
-                    }
-                    else if (jm_str_eq_7(tpval_2, 0x000065696b6f6f63LL))
-                    {
-                        // "cookie"
-                        compats_9 &= 0xc0;
                         shared_must_9 += 1;
                     }
                     else
@@ -3613,26 +3613,17 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 if (json_is_string(pval_9))
                 {
                     const char * tpval_3 = jm_json_string_value(pval_9);
-                    if (jm_str_eq_7(tpval_3, 0x000078697274616dLL))
-                        // "matrix"
-                        compats_9 &= 0x3;
-                    else if (jm_str_eq_6(tpval_3, 0x0000006c6562616cLL))
-                        // "label"
-                        compats_9 &= 0x3;
+                    if (jm_str_eq_5(tpval_3, 0x000000006d726f66LL))
+                        // "form"
+                        compats_9 &= 0xf0;
                     else if (jm_str_eq_7(tpval_3, 0x0000656c706d6973LL))
                         // "simple"
                         compats_9 &= 0xf;
-                    else if (jm_str_eq_5(tpval_3, 0x000000006d726f66LL))
-                        // "form"
-                        compats_9 &= 0xf0;
-                    else if (jm_str_eq_8(tpval_3, 0x6c65446563617073LL) && jm_str_eq_7(tpval_3 + 8, 0x0000646574696d69LL))
-                        // "spaceDelimited"
-                        compats_9 &= 0x30;
-                    else if (jm_str_eq_8(tpval_3, 0x696c654465706970LL) && jm_str_eq_6(tpval_3 + 8, 0x000000646574696dLL))
-                        // "pipeDelimited"
-                        compats_9 &= 0x30;
-                    else if (jm_str_eq_8(tpval_3, 0x656a624f70656564LL) && jm_str_eq_3(tpval_3 + 8, 0x00007463))
-                        // "deepObject"
+                    else if (jm_str_eq_7(tpval_3, 0x000078697274616dLL) || jm_str_eq_6(tpval_3, 0x0000006c6562616cLL))
+                        // "matrix", "label"
+                        compats_9 &= 0x3;
+                    else if (jm_str_eq_8(tpval_3, 0x6c65446563617073LL) && jm_str_eq_7(tpval_3 + 8, 0x0000646574696d69LL) || jm_str_eq_8(tpval_3, 0x696c654465706970LL) && jm_str_eq_6(tpval_3 + 8, 0x000000646574696dLL) || jm_str_eq_8(tpval_3, 0x656a624f70656564LL) && jm_str_eq_3(tpval_3 + 8, 0x00007463))
+                        // "spaceDelimited", "pipeDelimited", "deepObject"
                         compats_9 &= 0x30;
                     else
                         // unexpected const value

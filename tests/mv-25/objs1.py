@@ -75,13 +75,13 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'$objs0#furniture'.'|'.*.t
                 if isinstance(pval_0, str):
                     tpval_0: str = pval_0
-                    if tpval_0 == "table":
-                        # "table"
-                        compats_0 &= 0x1
-                        shared_must_0 += 1
-                    elif tpval_0 == "chair":
+                    if tpval_0 == "chair":
                         # "chair"
                         compats_0 &= 0x2
+                        shared_must_0 += 1
+                    elif tpval_0 == "table":
+                        # "table"
+                        compats_0 &= 0x1
                         shared_must_0 += 1
                     else:
                         # unexpected const value

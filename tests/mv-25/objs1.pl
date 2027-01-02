@@ -83,16 +83,16 @@ sub json_model_6($$$)
                 if (jm_is_string($pval_0))
                 {
                     my $tpval_0 = $pval_0;
-                    if ($tpval_0 eq "table")
-                    {
-                        # "table"
-                        $compats_0 &= 0x1;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "chair")
+                    if ($tpval_0 eq "chair")
                     {
                         # "chair"
                         $compats_0 &= 0x2;
+                        $shared_must_0++;
+                    }
+                    elsif ($tpval_0 eq "table")
+                    {
+                        # "table"
+                        $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
                     else

@@ -50,15 +50,9 @@ public class op_list_str extends ModelChecker
                             compats_0 &= 0x1;
                             shared_must_0 += 1;
                         }
-                        else if (tpval_0.compareTo("b") == 0)
+                        else if (tpval_0.compareTo("b") == 0 || tpval_0.compareTo("c") == 0)
                         {
-                            // "b"
-                            compats_0 &= 0x2;
-                            shared_must_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("c") == 0)
-                        {
-                            // "c"
+                            // "b", "c"
                             compats_0 &= 0x2;
                             shared_must_0 += 1;
                         }

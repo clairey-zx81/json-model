@@ -106,13 +106,13 @@ BEGIN
         -- .'$objs0#furniture'.'|'.*.t
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
-          IF tpval_0 = 'table' THEN
-            -- "table"
-            compats_0 := compats_0 & 0x1;
-            shared_must_0 := shared_must_0 + 1;
-          ELSEIF tpval_0 = 'chair' THEN
+          IF tpval_0 = 'chair' THEN
             -- "chair"
             compats_0 := compats_0 & 0x2;
+            shared_must_0 := shared_must_0 + 1;
+          ELSEIF tpval_0 = 'table' THEN
+            -- "table"
+            compats_0 := compats_0 & 0x1;
             shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value

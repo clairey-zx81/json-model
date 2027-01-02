@@ -2047,21 +2047,21 @@ def json_model_19(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'$Parameter'.'|'.*.in
                 if isinstance(pval_9, str):
                     tpval_2: str = pval_9
-                    if tpval_2 == "path":
-                        # "path"
-                        compats_9 &= 0x3
+                    if tpval_2 == "cookie":
+                        # "cookie"
+                        compats_9 &= 0xc0
                         shared_must_9 += 1
                     elif tpval_2 == "header":
                         # "header"
                         compats_9 &= 0xc
                         shared_must_9 += 1
+                    elif tpval_2 == "path":
+                        # "path"
+                        compats_9 &= 0x3
+                        shared_must_9 += 1
                     elif tpval_2 == "query":
                         # "query"
                         compats_9 &= 0x30
-                        shared_must_9 += 1
-                    elif tpval_2 == "cookie":
-                        # "cookie"
-                        compats_9 &= 0xc0
                         shared_must_9 += 1
                     else:
                         # unexpected const value
@@ -2079,26 +2079,17 @@ def json_model_19(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'$Parameter'.'|'.*.style
                 if isinstance(pval_9, str):
                     tpval_3: str = pval_9
-                    if tpval_3 == "matrix":
-                        # "matrix"
-                        compats_9 &= 0x3
-                    elif tpval_3 == "label":
-                        # "label"
-                        compats_9 &= 0x3
+                    if tpval_3 == "form":
+                        # "form"
+                        compats_9 &= 0xf0
                     elif tpval_3 == "simple":
                         # "simple"
                         compats_9 &= 0xf
-                    elif tpval_3 == "form":
-                        # "form"
-                        compats_9 &= 0xf0
-                    elif tpval_3 == "spaceDelimited":
-                        # "spaceDelimited"
-                        compats_9 &= 0x30
-                    elif tpval_3 == "pipeDelimited":
-                        # "pipeDelimited"
-                        compats_9 &= 0x30
-                    elif tpval_3 == "deepObject":
-                        # "deepObject"
+                    elif tpval_3 == "matrix" or tpval_3 == "label":
+                        # "matrix", "label"
+                        compats_9 &= 0x3
+                    elif tpval_3 == "spaceDelimited" or tpval_3 == "pipeDelimited" or tpval_3 == "deepObject":
+                        # "spaceDelimited", "pipeDelimited", "deepObject"
                         compats_9 &= 0x30
                     else:
                         # unexpected const value

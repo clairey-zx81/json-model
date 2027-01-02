@@ -119,17 +119,13 @@ BEGIN
         -- .'$oC'.'|'.*.t
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
-          IF tpval_0 = 'e' THEN
-            -- "e"
-            compats_0 := compats_0 & 0x1;
-            shared_must_0 := shared_must_0 + 1;
-          ELSEIF tpval_0 = 'f' THEN
-            -- "f"
-            compats_0 := compats_0 & 0x1;
-            shared_must_0 := shared_must_0 + 1;
-          ELSEIF tpval_0 = 'd' THEN
+          IF tpval_0 = 'd' THEN
             -- "d"
             compats_0 := compats_0 & 0x2;
+            shared_must_0 := shared_must_0 + 1;
+          ELSEIF tpval_0 = 'e' OR tpval_0 = 'f' THEN
+            -- "e", "f"
+            compats_0 := compats_0 & 0x1;
             shared_must_0 := shared_must_0 + 1;
           ELSE
             -- unexpected const value

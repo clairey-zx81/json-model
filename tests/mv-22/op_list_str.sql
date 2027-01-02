@@ -36,12 +36,8 @@ BEGIN
             -- "a"
             compats_0 := compats_0 & 0x1;
             shared_must_0 := shared_must_0 + 1;
-          ELSEIF tpval_0 = 'b' THEN
-            -- "b"
-            compats_0 := compats_0 & 0x2;
-            shared_must_0 := shared_must_0 + 1;
-          ELSEIF tpval_0 = 'c' THEN
-            -- "c"
+          ELSEIF tpval_0 = 'b' OR tpval_0 = 'c' THEN
+            -- "b", "c"
             compats_0 := compats_0 & 0x2;
             shared_must_0 := shared_must_0 + 1;
           ELSE

@@ -176,22 +176,16 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 if (json_is_string(pval_0))
                 {
                     const char * tpval_0 = jm_json_string_value(pval_0);
-                    if (jm_str_eq_2(tpval_0, 0x00000065))
-                    {
-                        // "e"
-                        compats_0 &= 0x1;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000066))
-                    {
-                        // "f"
-                        compats_0 &= 0x1;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000064))
+                    if (jm_str_eq_2(tpval_0, 0x00000064))
                     {
                         // "d"
                         compats_0 &= 0x2;
+                        shared_must_0 += 1;
+                    }
+                    else if (jm_str_eq_2(tpval_0, 0x00000065) || jm_str_eq_2(tpval_0, 0x00000066))
+                    {
+                        // "e", "f"
+                        compats_0 &= 0x1;
                         shared_must_0 += 1;
                     }
                     else

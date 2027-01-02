@@ -139,22 +139,16 @@ sub json_model_4($$$)
                 if (jm_is_string($pval_0))
                 {
                     my $tpval_0 = $pval_0;
-                    if ($tpval_0 eq "e")
-                    {
-                        # "e"
-                        $compats_0 &= 0x1;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "f")
-                    {
-                        # "f"
-                        $compats_0 &= 0x1;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "d")
+                    if ($tpval_0 eq "d")
                     {
                         # "d"
                         $compats_0 &= 0x2;
+                        $shared_must_0++;
+                    }
+                    elsif ($tpval_0 eq "e" || $tpval_0 eq "f")
+                    {
+                        # "e", "f"
+                        $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
                     else

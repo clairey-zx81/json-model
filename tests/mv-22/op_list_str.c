@@ -40,15 +40,9 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                         compats_0 &= 0x1;
                         shared_must_0 += 1;
                     }
-                    else if (jm_str_eq_2(tpval_0, 0x00000062))
+                    else if (jm_str_eq_2(tpval_0, 0x00000062) || jm_str_eq_2(tpval_0, 0x00000063))
                     {
-                        // "b"
-                        compats_0 &= 0x2;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000063))
-                    {
-                        // "c"
+                        // "b", "c"
                         compats_0 &= 0x2;
                         shared_must_0 += 1;
                     }

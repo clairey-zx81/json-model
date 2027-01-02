@@ -111,16 +111,16 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 if (json_is_string(pval_0))
                 {
                     const char * tpval_0 = jm_json_string_value(pval_0);
-                    if (jm_str_eq_6(tpval_0, 0x000000656c626174LL))
-                    {
-                        // "table"
-                        compats_0 &= 0x1;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_6(tpval_0, 0x0000007269616863LL))
+                    if (jm_str_eq_6(tpval_0, 0x0000007269616863LL))
                     {
                         // "chair"
                         compats_0 &= 0x2;
+                        shared_must_0 += 1;
+                    }
+                    else if (jm_str_eq_6(tpval_0, 0x000000656c626174LL))
+                    {
+                        // "table"
+                        compats_0 &= 0x1;
                         shared_must_0 += 1;
                     }
                     else

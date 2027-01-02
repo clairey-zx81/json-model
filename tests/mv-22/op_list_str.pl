@@ -46,15 +46,9 @@ sub json_model_1($$$)
                         $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
-                    elsif ($tpval_0 eq "b")
+                    elsif ($tpval_0 eq "b" || $tpval_0 eq "c")
                     {
-                        # "b"
-                        $compats_0 &= 0x2;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "c")
-                    {
-                        # "c"
+                        # "b", "c"
                         $compats_0 &= 0x2;
                         $shared_must_0++;
                     }

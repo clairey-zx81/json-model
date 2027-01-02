@@ -3111,10 +3111,10 @@ sub json_model_19($$$)
                 if (jm_is_string($pval_9))
                 {
                     my $tpval_2 = $pval_9;
-                    if ($tpval_2 eq "path")
+                    if ($tpval_2 eq "cookie")
                     {
-                        # "path"
-                        $compats_9 &= 0x3;
+                        # "cookie"
+                        $compats_9 &= 0xc0;
                         $shared_must_9++;
                     }
                     elsif ($tpval_2 eq "header")
@@ -3123,16 +3123,16 @@ sub json_model_19($$$)
                         $compats_9 &= 0xc;
                         $shared_must_9++;
                     }
+                    elsif ($tpval_2 eq "path")
+                    {
+                        # "path"
+                        $compats_9 &= 0x3;
+                        $shared_must_9++;
+                    }
                     elsif ($tpval_2 eq "query")
                     {
                         # "query"
                         $compats_9 &= 0x30;
-                        $shared_must_9++;
-                    }
-                    elsif ($tpval_2 eq "cookie")
-                    {
-                        # "cookie"
-                        $compats_9 &= 0xc0;
                         $shared_must_9++;
                     }
                     else
@@ -3160,39 +3160,24 @@ sub json_model_19($$$)
                 if (jm_is_string($pval_9))
                 {
                     my $tpval_3 = $pval_9;
-                    if ($tpval_3 eq "matrix")
+                    if ($tpval_3 eq "form")
                     {
-                        # "matrix"
-                        $compats_9 &= 0x3;
-                    }
-                    elsif ($tpval_3 eq "label")
-                    {
-                        # "label"
-                        $compats_9 &= 0x3;
+                        # "form"
+                        $compats_9 &= 0xf0;
                     }
                     elsif ($tpval_3 eq "simple")
                     {
                         # "simple"
                         $compats_9 &= 0xf;
                     }
-                    elsif ($tpval_3 eq "form")
+                    elsif ($tpval_3 eq "matrix" || $tpval_3 eq "label")
                     {
-                        # "form"
-                        $compats_9 &= 0xf0;
+                        # "matrix", "label"
+                        $compats_9 &= 0x3;
                     }
-                    elsif ($tpval_3 eq "spaceDelimited")
+                    elsif ($tpval_3 eq "spaceDelimited" || $tpval_3 eq "pipeDelimited" || $tpval_3 eq "deepObject")
                     {
-                        # "spaceDelimited"
-                        $compats_9 &= 0x30;
-                    }
-                    elsif ($tpval_3 eq "pipeDelimited")
-                    {
-                        # "pipeDelimited"
-                        $compats_9 &= 0x30;
-                    }
-                    elsif ($tpval_3 eq "deepObject")
-                    {
-                        # "deepObject"
+                        # "spaceDelimited", "pipeDelimited", "deepObject"
                         $compats_9 &= 0x30;
                     }
                     else

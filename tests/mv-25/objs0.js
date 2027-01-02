@@ -81,16 +81,16 @@ function json_model_4(val, path, rep)
                 if ((typeof pval_0 == 'string' || pval_0 instanceof String))
                 {
                     let tpval_0 = pval_0
-                    if (tpval_0 == "table")
-                    {
-                        // "table"
-                        compats_0 &= 0x1
-                        shared_must_0 += 1
-                    }
-                    else if (tpval_0 == "chair")
+                    if (tpval_0 == "chair")
                     {
                         // "chair"
                         compats_0 &= 0x2
+                        shared_must_0 += 1
+                    }
+                    else if (tpval_0 == "table")
+                    {
+                        // "table"
+                        compats_0 &= 0x1
                         shared_must_0 += 1
                     }
                     else

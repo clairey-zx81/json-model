@@ -1,3 +1,4 @@
+[0.010s][warning][perf,memops] Cannot use file /tmp/hsperfdata_fabien/931986 because it is locked by another process (errno = 11)
 only_may.values.json[0]: PASS
 only_may.values.json[1]: PASS
 only_may.values.json[2]: PASS

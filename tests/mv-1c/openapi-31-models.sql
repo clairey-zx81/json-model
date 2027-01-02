@@ -1684,21 +1684,21 @@ BEGIN
         -- .'$openapi#Parameter'.'|'.*.in
         IF JSONB_TYPEOF(pval_6) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_6, '$' RETURNING TEXT);
-          IF tpval_0 = 'path' THEN
-            -- "path"
-            compats_6 := compats_6 & 0x3;
+          IF tpval_0 = 'cookie' THEN
+            -- "cookie"
+            compats_6 := compats_6 & 0xc0;
             shared_must_6 := shared_must_6 + 1;
           ELSEIF tpval_0 = 'header' THEN
             -- "header"
             compats_6 := compats_6 & 0xc;
             shared_must_6 := shared_must_6 + 1;
+          ELSEIF tpval_0 = 'path' THEN
+            -- "path"
+            compats_6 := compats_6 & 0x3;
+            shared_must_6 := shared_must_6 + 1;
           ELSEIF tpval_0 = 'query' THEN
             -- "query"
             compats_6 := compats_6 & 0x30;
-            shared_must_6 := shared_must_6 + 1;
-          ELSEIF tpval_0 = 'cookie' THEN
-            -- "cookie"
-            compats_6 := compats_6 & 0xc0;
             shared_must_6 := shared_must_6 + 1;
           ELSE
             -- unexpected const value
@@ -1716,26 +1716,17 @@ BEGIN
         -- .'$openapi#Parameter'.'|'.*.style
         IF JSONB_TYPEOF(pval_6) = 'string' THEN
           tpval_1 := JSON_VALUE(pval_6, '$' RETURNING TEXT);
-          IF tpval_1 = 'matrix' THEN
-            -- "matrix"
-            compats_6 := compats_6 & 0x3;
-          ELSEIF tpval_1 = 'label' THEN
-            -- "label"
-            compats_6 := compats_6 & 0x3;
+          IF tpval_1 = 'form' THEN
+            -- "form"
+            compats_6 := compats_6 & 0xf0;
           ELSEIF tpval_1 = 'simple' THEN
             -- "simple"
             compats_6 := compats_6 & 0xf;
-          ELSEIF tpval_1 = 'form' THEN
-            -- "form"
-            compats_6 := compats_6 & 0xf0;
-          ELSEIF tpval_1 = 'spaceDelimited' THEN
-            -- "spaceDelimited"
-            compats_6 := compats_6 & 0x30;
-          ELSEIF tpval_1 = 'pipeDelimited' THEN
-            -- "pipeDelimited"
-            compats_6 := compats_6 & 0x30;
-          ELSEIF tpval_1 = 'deepObject' THEN
-            -- "deepObject"
+          ELSEIF tpval_1 = 'matrix' OR tpval_1 = 'label' THEN
+            -- "matrix", "label"
+            compats_6 := compats_6 & 0x3;
+          ELSEIF tpval_1 = 'spaceDelimited' OR tpval_1 = 'pipeDelimited' OR tpval_1 = 'deepObject' THEN
+            -- "spaceDelimited", "pipeDelimited", "deepObject"
             compats_6 := compats_6 & 0x30;
           ELSE
             -- unexpected const value

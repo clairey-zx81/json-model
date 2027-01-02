@@ -91,16 +91,16 @@ public class objs1 extends ModelChecker
                     if (json.isString(pval_0))
                     {
                         String tpval_0 = json.asString(pval_0);
-                        if (tpval_0.compareTo("table") == 0)
-                        {
-                            // "table"
-                            compats_0 &= 0x1;
-                            shared_must_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("chair") == 0)
+                        if (tpval_0.compareTo("chair") == 0)
                         {
                             // "chair"
                             compats_0 &= 0x2;
+                            shared_must_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("table") == 0)
+                        {
+                            // "table"
+                            compats_0 &= 0x1;
                             shared_must_0 += 1;
                         }
                         else

@@ -39,15 +39,9 @@ function json_model_1(val, path, rep)
                         compats_0 &= 0x1
                         shared_must_0 += 1
                     }
-                    else if (tpval_0 == "b")
+                    else if (tpval_0 == "b" || tpval_0 == "c")
                     {
-                        // "b"
-                        compats_0 &= 0x2
-                        shared_must_0 += 1
-                    }
-                    else if (tpval_0 == "c")
-                    {
-                        // "c"
+                        // "b", "c"
                         compats_0 &= 0x2
                         shared_must_0 += 1
                     }

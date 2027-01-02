@@ -3350,10 +3350,10 @@ public class openapi_31 extends ModelChecker
                     if (json.isString(pval_9))
                     {
                         String tpval_2 = json.asString(pval_9);
-                        if (tpval_2.compareTo("path") == 0)
+                        if (tpval_2.compareTo("cookie") == 0)
                         {
-                            // "path"
-                            compats_9 &= 0x3;
+                            // "cookie"
+                            compats_9 &= 0xc0;
                             shared_must_9 += 1;
                         }
                         else if (tpval_2.compareTo("header") == 0)
@@ -3362,16 +3362,16 @@ public class openapi_31 extends ModelChecker
                             compats_9 &= 0xc;
                             shared_must_9 += 1;
                         }
+                        else if (tpval_2.compareTo("path") == 0)
+                        {
+                            // "path"
+                            compats_9 &= 0x3;
+                            shared_must_9 += 1;
+                        }
                         else if (tpval_2.compareTo("query") == 0)
                         {
                             // "query"
                             compats_9 &= 0x30;
-                            shared_must_9 += 1;
-                        }
-                        else if (tpval_2.compareTo("cookie") == 0)
-                        {
-                            // "cookie"
-                            compats_9 &= 0xc0;
                             shared_must_9 += 1;
                         }
                         else
@@ -3398,26 +3398,17 @@ public class openapi_31 extends ModelChecker
                     if (json.isString(pval_9))
                     {
                         String tpval_3 = json.asString(pval_9);
-                        if (tpval_3.compareTo("matrix") == 0)
-                            // "matrix"
-                            compats_9 &= 0x3;
-                        else if (tpval_3.compareTo("label") == 0)
-                            // "label"
-                            compats_9 &= 0x3;
+                        if (tpval_3.compareTo("form") == 0)
+                            // "form"
+                            compats_9 &= 0xf0;
                         else if (tpval_3.compareTo("simple") == 0)
                             // "simple"
                             compats_9 &= 0xf;
-                        else if (tpval_3.compareTo("form") == 0)
-                            // "form"
-                            compats_9 &= 0xf0;
-                        else if (tpval_3.compareTo("spaceDelimited") == 0)
-                            // "spaceDelimited"
-                            compats_9 &= 0x30;
-                        else if (tpval_3.compareTo("pipeDelimited") == 0)
-                            // "pipeDelimited"
-                            compats_9 &= 0x30;
-                        else if (tpval_3.compareTo("deepObject") == 0)
-                            // "deepObject"
+                        else if (tpval_3.compareTo("matrix") == 0 || tpval_3.compareTo("label") == 0)
+                            // "matrix", "label"
+                            compats_9 &= 0x3;
+                        else if (tpval_3.compareTo("spaceDelimited") == 0 || tpval_3.compareTo("pipeDelimited") == 0 || tpval_3.compareTo("deepObject") == 0)
+                            // "spaceDelimited", "pipeDelimited", "deepObject"
                             compats_9 &= 0x30;
                         else
                             // unexpected const value

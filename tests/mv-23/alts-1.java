@@ -132,22 +132,16 @@ public class alts_1 extends ModelChecker
                     if (json.isString(pval_0))
                     {
                         String tpval_0 = json.asString(pval_0);
-                        if (tpval_0.compareTo("e") == 0)
-                        {
-                            // "e"
-                            compats_0 &= 0x1;
-                            shared_must_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("f") == 0)
-                        {
-                            // "f"
-                            compats_0 &= 0x1;
-                            shared_must_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("d") == 0)
+                        if (tpval_0.compareTo("d") == 0)
                         {
                             // "d"
                             compats_0 &= 0x2;
+                            shared_must_0 += 1;
+                        }
+                        else if (tpval_0.compareTo("e") == 0 || tpval_0.compareTo("f") == 0)
+                        {
+                            // "e", "f"
+                            compats_0 &= 0x1;
                             shared_must_0 += 1;
                         }
                         else
