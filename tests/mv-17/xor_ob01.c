@@ -22,7 +22,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.500
         // .'$Bb'.'|'
         res = true;
-        int64_t compats_0 = 3;
+        int64_t compats_0 = 0x3;
         int64_t must_0_0 = 0;
         int64_t must_1_0 = 0;
         const char *prop_0;
@@ -97,7 +97,7 @@ static bool json_model_3(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.500
         // .'$Cc'.'|'
         res = true;
-        int64_t compats_1 = 3;
+        int64_t compats_1 = 0x3;
         int64_t must_0_1 = 0;
         int64_t must_1_1 = 0;
         const char *prop_1;
@@ -173,7 +173,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.583
         // .'|'
         res = true;
-        int64_t compats_2 = 15;
+        int64_t compats_2 = 0xf;
         int64_t must_0_2 = 0;
         int64_t must_1_2 = 0;
         int64_t must_2_0 = 0;

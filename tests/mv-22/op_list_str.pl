@@ -26,7 +26,7 @@ sub json_model_1($$$)
         # property pressure: 0.500
         # .'|'
         $res = 1;
-        my $compats_0 = 3;
+        my $compats_0 = 0x3;
         my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
@@ -42,16 +42,19 @@ sub json_model_1($$$)
                     my $tpval_0 = $pval_0;
                     if ($tpval_0 eq "a")
                     {
+                        # "a"
                         $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "b")
                     {
+                        # "b"
                         $compats_0 &= 0x2;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "c")
                     {
+                        # "c"
                         $compats_0 &= 0x2;
                         $shared_must_0++;
                     }

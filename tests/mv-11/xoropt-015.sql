@@ -94,11 +94,14 @@ BEGIN
     -- property pressure: 0.667
     -- .'$Ee'.'|'
     res := TRUE;
-    compats_0 := 3;
+    compats_0 := 0x3;
     must_0_0 := 0;
     must_1_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_0 = 'X' THEN
+      IF prop_0 = 'Z' THEN
+        -- .'$Ee'.'|'.*.Z
+        res := JSONB_TYPEOF(pval_0) = 'string';
+      ELSEIF prop_0 = 'X' THEN
         -- .'$Ee'.'|'.*.X
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x1;
@@ -108,9 +111,6 @@ BEGIN
         res := JSONB_TYPEOF(pval_0) = 'string';
         compats_0 := compats_0 & 0x2;
         must_1_0 := must_1_0 + 1;
-      ELSEIF prop_0 = 'Z' THEN
-        -- .'$Ee'.'|'.*.Z
-        res := JSONB_TYPEOF(pval_0) = 'string';
       ELSE
         -- closed
         res := FALSE;

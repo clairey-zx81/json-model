@@ -27,7 +27,7 @@ sub json_model_1($$$)
         # property pressure: 0.444
         # .'|'
         $res = 1;
-        my $compats_0 = 7;
+        my $compats_0 = 0x7;
         my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
@@ -41,6 +41,12 @@ sub json_model_1($$$)
                 # .'|'.*.a
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $shared_must_0++;
+            }
+            elsif ($prop_0 eq "z")
+            {
+                # .'|'.*.z
+                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
+                $compats_0 &= 0x3;
             }
             elsif ($prop_0 eq "b")
             {
@@ -62,12 +68,6 @@ sub json_model_1($$$)
                 $res = jm_is_integer($pval_0) && $pval_0 >= 0;
                 $compats_0 &= 0x4;
                 $must_2_0++;
-            }
-            elsif ($prop_0 eq "z")
-            {
-                # .'|'.*.z
-                $res = jm_is_integer($pval_0) && $pval_0 >= 0;
-                $compats_0 &= 0x3;
             }
             elsif ($prop_0 eq "u")
             {

@@ -31,7 +31,7 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.500
         # .'$Aa'.'|'
         res = True
-        compats_0: int = 3
+        compats_0: int = 0x3
         must_0_0: int = 0
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
@@ -78,7 +78,7 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.500
         # .'$Bb'.'|'
         res = True
-        compats_1: int = 3
+        compats_1: int = 0x3
         must_0_1: int = 0
         must_1_1: int = 0
         for prop_1, pval_1 in val.items():
@@ -125,7 +125,7 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.500
         # .'$Cc'.'|'
         res = True
-        compats_2: int = 3
+        compats_2: int = 0x3
         must_0_2: int = 0
         must_1_2: int = 0
         for prop_2, pval_2 in val.items():
@@ -173,7 +173,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.750
         # .'|'
         res = True
-        compats_3: int = 15
+        compats_3: int = 0xf
         must_0_3: int = 0
         must_1_3: int = 0
         must_2_0: int = 0

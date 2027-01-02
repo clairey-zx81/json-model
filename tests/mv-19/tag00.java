@@ -125,7 +125,7 @@ public class tag00 extends ModelChecker
             // property pressure: 0.500
             // .'|'
             res = true;
-            long compats_0 = 3;
+            long compats_0 = 0x3;
             long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;

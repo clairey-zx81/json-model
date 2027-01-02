@@ -401,7 +401,7 @@ BEGIN
     -- property pressure: 0.667
     -- .'$License'.'|'
     res := TRUE;
-    compats_2 := 7;
+    compats_2 := 0x7;
     shared_must_2 := 0;
     must_0_2 := 0;
     must_1_2 := 0;
@@ -646,20 +646,20 @@ BEGIN
       -- property pressure: 0.750
       -- .'$Components'.examples.''.'|'
       res := TRUE;
-      compats_3 := 3;
+      compats_3 := 0x3;
       must_1_3 := 0;
       FOR prop_3, pval_3 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_3 = '$ref' THEN
-          -- .'$Components'.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_3) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_3, '$' RETURNING TEXT), NULL, NULL);
-          compats_3 := compats_3 & 0x2;
-          must_1_3 := must_1_3 + 1;
-        ELSEIF prop_3 = 'summary' THEN
+        IF prop_3 = 'summary' THEN
           -- .'$Components'.examples.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_3) = 'string';
         ELSEIF prop_3 = 'description' THEN
           -- .'$Components'.examples.''.'|'.*.description
           res := JSONB_TYPEOF(pval_3) = 'string';
+        ELSEIF prop_3 = '$ref' THEN
+          -- .'$Components'.examples.''.'|'.*.'$ref'
+          res := JSONB_TYPEOF(pval_3) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_3, '$' RETURNING TEXT), NULL, NULL);
+          compats_3 := compats_3 & 0x2;
+          must_1_3 := must_1_3 + 1;
         ELSEIF prop_3 = 'value' THEN
           -- .'$Components'.examples.''.'|'.*.value
           res := TRUE;
@@ -847,17 +847,17 @@ BEGIN
       -- property pressure: 0.667
       -- .'$Components'.requestBodies.''.'|'
       res := TRUE;
-      compats_4 := 3;
+      compats_4 := 0x3;
       must_1_4 := 0;
       FOR prop_4, pval_4 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_4 = '$ref' THEN
+        IF prop_4 = 'description' THEN
+          -- .'$Components'.requestBodies.''.'|'.*.description
+          res := JSONB_TYPEOF(pval_4) = 'string';
+        ELSEIF prop_4 = '$ref' THEN
           -- .'$Components'.requestBodies.''.'|'.*.'$ref'
           res := JSONB_TYPEOF(pval_4) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_4, '$' RETURNING TEXT), NULL, NULL);
           compats_4 := compats_4 & 0x2;
           must_1_4 := must_1_4 + 1;
-        ELSEIF prop_4 = 'description' THEN
-          -- .'$Components'.requestBodies.''.'|'.*.description
-          res := JSONB_TYPEOF(pval_4) = 'string';
         ELSEIF prop_4 = 'content' THEN
           -- .'$Components'.requestBodies.''.'|'.*.content
           res := _jm_obj_3(pval_4, NULL, NULL);
@@ -995,17 +995,17 @@ BEGIN
       -- property pressure: 0.643
       -- .'$Components'.responses.''.'|'
       res := TRUE;
-      compats_5 := 3;
+      compats_5 := 0x3;
       must_1_5 := 0;
       FOR prop_5, pval_5 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_5 = '$ref' THEN
+        IF prop_5 = 'description' THEN
+          -- .'$Components'.responses.''.'|'.*.description
+          res := JSONB_TYPEOF(pval_5) = 'string';
+        ELSEIF prop_5 = '$ref' THEN
           -- .'$Components'.responses.''.'|'.*.'$ref'
           res := JSONB_TYPEOF(pval_5) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_5, '$' RETURNING TEXT), NULL, NULL);
           compats_5 := compats_5 & 0x2;
           must_1_5 := must_1_5 + 1;
-        ELSEIF prop_5 = 'description' THEN
-          -- .'$Components'.responses.''.'|'.*.description
-          res := JSONB_TYPEOF(pval_5) = 'string';
         ELSEIF prop_5 = 'links' THEN
           -- .'$Components'.responses.''.'|'.*.links
           res := _jm_obj_6(pval_5, NULL, NULL);
@@ -1403,17 +1403,17 @@ BEGIN
     -- property pressure: 0.667
     -- .'$Operation'.requestBody.'|'
     res := TRUE;
-    compats_6 := 3;
+    compats_6 := 0x3;
     must_1_6 := 0;
     FOR prop_6, pval_6 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_6 = '$ref' THEN
+      IF prop_6 = 'description' THEN
+        -- .'$Operation'.requestBody.'|'.*.description
+        res := JSONB_TYPEOF(pval_6) = 'string';
+      ELSEIF prop_6 = '$ref' THEN
         -- .'$Operation'.requestBody.'|'.*.'$ref'
         res := JSONB_TYPEOF(pval_6) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_6, '$' RETURNING TEXT), NULL, NULL);
         compats_6 := compats_6 & 0x2;
         must_1_6 := must_1_6 + 1;
-      ELSEIF prop_6 = 'description' THEN
-        -- .'$Operation'.requestBody.'|'.*.description
-        res := JSONB_TYPEOF(pval_6) = 'string';
       ELSEIF prop_6 = 'content' THEN
         -- .'$Operation'.requestBody.'|'.*.content
         res := _jm_obj_7(pval_6, NULL, NULL);
@@ -1689,20 +1689,20 @@ BEGIN
       -- property pressure: 0.750
       -- .'$parameterSchemaOnly'.examples.''.'|'
       res := TRUE;
-      compats_7 := 3;
+      compats_7 := 0x3;
       must_1_7 := 0;
       FOR prop_7, pval_7 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_7 = '$ref' THEN
-          -- .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_7) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_7, '$' RETURNING TEXT), NULL, NULL);
-          compats_7 := compats_7 & 0x2;
-          must_1_7 := must_1_7 + 1;
-        ELSEIF prop_7 = 'summary' THEN
+        IF prop_7 = 'summary' THEN
           -- .'$parameterSchemaOnly'.examples.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_7) = 'string';
         ELSEIF prop_7 = 'description' THEN
           -- .'$parameterSchemaOnly'.examples.''.'|'.*.description
           res := JSONB_TYPEOF(pval_7) = 'string';
+        ELSEIF prop_7 = '$ref' THEN
+          -- .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
+          res := JSONB_TYPEOF(pval_7) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_7, '$' RETURNING TEXT), NULL, NULL);
+          compats_7 := compats_7 & 0x2;
+          must_1_7 := must_1_7 + 1;
         ELSEIF prop_7 = 'value' THEN
           -- .'$parameterSchemaOnly'.examples.''.'|'.*.value
           res := TRUE;
@@ -2082,20 +2082,20 @@ BEGIN
       -- property pressure: 0.750
       -- .'$Parameter'.'|'.*.examples.''.'|'
       res := TRUE;
-      compats_10 := 3;
+      compats_10 := 0x3;
       must_1_10 := 0;
       FOR prop_10, pval_10 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_10 = '$ref' THEN
-          -- .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_10) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_10, '$' RETURNING TEXT), NULL, NULL);
-          compats_10 := compats_10 & 0x2;
-          must_1_10 := must_1_10 + 1;
-        ELSEIF prop_10 = 'summary' THEN
+        IF prop_10 = 'summary' THEN
           -- .'$Parameter'.'|'.*.examples.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_10) = 'string';
         ELSEIF prop_10 = 'description' THEN
           -- .'$Parameter'.'|'.*.examples.''.'|'.*.description
           res := JSONB_TYPEOF(pval_10) = 'string';
+        ELSEIF prop_10 = '$ref' THEN
+          -- .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
+          res := JSONB_TYPEOF(pval_10) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_10, '$' RETURNING TEXT), NULL, NULL);
+          compats_10 := compats_10 & 0x2;
+          must_1_10 := must_1_10 + 1;
         ELSEIF prop_10 = 'value' THEN
           -- .'$Parameter'.'|'.*.examples.''.'|'.*.value
           res := TRUE;
@@ -2174,15 +2174,15 @@ DECLARE
   prop_9 TEXT;
   pval_9 JSONB;
   tpval_2 TEXT;
-  ival_1 INT;
   tpval_3 TEXT;
+  ival_1 INT;
 BEGIN
   -- .'$Parameter'
   IF JSONB_TYPEOF(val) = 'object' THEN
     -- property pressure: 0.661
     -- .'$Parameter'.'|'
     res := TRUE;
-    compats_9 := 255;
+    compats_9 := 0xff;
     shared_must_9 := 0;
     must_0_9 := 0;
     must_1_9 := 0;
@@ -2198,15 +2198,19 @@ BEGIN
         IF JSONB_TYPEOF(pval_9) = 'string' THEN
           tpval_2 := JSON_VALUE(pval_9, '$' RETURNING TEXT);
           IF tpval_2 = 'path' THEN
+            -- "path"
             compats_9 := compats_9 & 0x3;
             shared_must_9 := shared_must_9 + 1;
           ELSEIF tpval_2 = 'header' THEN
+            -- "header"
             compats_9 := compats_9 & 0xc;
             shared_must_9 := shared_must_9 + 1;
           ELSEIF tpval_2 = 'query' THEN
+            -- "query"
             compats_9 := compats_9 & 0x30;
             shared_must_9 := shared_must_9 + 1;
           ELSEIF tpval_2 = 'cookie' THEN
+            -- "cookie"
             compats_9 := compats_9 & 0xc0;
             shared_must_9 := shared_must_9 + 1;
           ELSE
@@ -2221,44 +2225,30 @@ BEGIN
         -- .'$Parameter'.'|'.*.name
         res := JSONB_TYPEOF(pval_9) = 'string';
         shared_must_9 := shared_must_9 + 1;
-      ELSEIF prop_9 = 'schema' THEN
-        -- .'$Parameter'.'|'.*.schema
-        res := json_model_33(pval_9, NULL, NULL);
-        compats_9 := compats_9 & 0x55;
-        must_0_9 := must_0_9 + 1;
-        must_2_4 := must_2_4 + 1;
-        must_4_0 := must_4_0 + 1;
-        must_6_0 := must_6_0 + 1;
-      ELSEIF prop_9 = 'content' THEN
-        -- .'$Parameter'.'|'.*.content
-        -- .'$Parameter'.'|'.*.content.'@'
-        res := _jm_obj_15(pval_9, NULL, NULL);
-        IF res THEN
-          ival_1 := jm_object_size(pval_9);
-          res := ival_1 = 1;
-        END IF;
-        compats_9 := compats_9 & 0xaa;
-        must_1_9 := must_1_9 + 1;
-        must_3_1 := must_3_1 + 1;
-        must_5_0 := must_5_0 + 1;
-        must_7_0 := must_7_0 + 1;
       ELSEIF prop_9 = 'style' THEN
         -- .'$Parameter'.'|'.*.style
         IF JSONB_TYPEOF(pval_9) = 'string' THEN
           tpval_3 := JSON_VALUE(pval_9, '$' RETURNING TEXT);
           IF tpval_3 = 'matrix' THEN
+            -- "matrix"
             compats_9 := compats_9 & 0x3;
           ELSEIF tpval_3 = 'label' THEN
+            -- "label"
             compats_9 := compats_9 & 0x3;
           ELSEIF tpval_3 = 'simple' THEN
+            -- "simple"
             compats_9 := compats_9 & 0xf;
           ELSEIF tpval_3 = 'form' THEN
+            -- "form"
             compats_9 := compats_9 & 0xf0;
           ELSEIF tpval_3 = 'spaceDelimited' THEN
+            -- "spaceDelimited"
             compats_9 := compats_9 & 0x30;
           ELSEIF tpval_3 = 'pipeDelimited' THEN
+            -- "pipeDelimited"
             compats_9 := compats_9 & 0x30;
           ELSEIF tpval_3 = 'deepObject' THEN
+            -- "deepObject"
             compats_9 := compats_9 & 0x30;
           ELSE
             -- unexpected const value
@@ -2280,6 +2270,27 @@ BEGIN
       ELSEIF prop_9 = 'allowEmptyValue' THEN
         -- .'$Parameter'.'|'.*.allowEmptyValue
         res := JSONB_TYPEOF(pval_9) = 'boolean';
+      ELSEIF prop_9 = 'schema' THEN
+        -- .'$Parameter'.'|'.*.schema
+        res := json_model_33(pval_9, NULL, NULL);
+        compats_9 := compats_9 & 0x55;
+        must_0_9 := must_0_9 + 1;
+        must_2_4 := must_2_4 + 1;
+        must_4_0 := must_4_0 + 1;
+        must_6_0 := must_6_0 + 1;
+      ELSEIF prop_9 = 'content' THEN
+        -- .'$Parameter'.'|'.*.content
+        -- .'$Parameter'.'|'.*.content.'@'
+        res := _jm_obj_15(pval_9, NULL, NULL);
+        IF res THEN
+          ival_1 := jm_object_size(pval_9);
+          res := ival_1 = 1;
+        END IF;
+        compats_9 := compats_9 & 0xaa;
+        must_1_9 := must_1_9 + 1;
+        must_3_1 := must_3_1 + 1;
+        must_5_0 := must_5_0 + 1;
+        must_7_0 := must_7_0 + 1;
       ELSEIF prop_9 = 'example' THEN
         -- .'$Parameter'.'|'.*.example
         res := TRUE;
@@ -2416,20 +2427,20 @@ BEGIN
       -- property pressure: 0.750
       -- .'$MediaType'.examples.''.'|'
       res := TRUE;
-      compats_11 := 3;
+      compats_11 := 0x3;
       must_1_11 := 0;
       FOR prop_11, pval_11 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_11 = '$ref' THEN
-          -- .'$MediaType'.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_11) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_11, '$' RETURNING TEXT), NULL, NULL);
-          compats_11 := compats_11 & 0x2;
-          must_1_11 := must_1_11 + 1;
-        ELSEIF prop_11 = 'summary' THEN
+        IF prop_11 = 'summary' THEN
           -- .'$MediaType'.examples.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_11) = 'string';
         ELSEIF prop_11 = 'description' THEN
           -- .'$MediaType'.examples.''.'|'.*.description
           res := JSONB_TYPEOF(pval_11) = 'string';
+        ELSEIF prop_11 = '$ref' THEN
+          -- .'$MediaType'.examples.''.'|'.*.'$ref'
+          res := JSONB_TYPEOF(pval_11) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_11, '$' RETURNING TEXT), NULL, NULL);
+          compats_11 := compats_11 & 0x2;
+          must_1_11 := must_1_11 + 1;
         ELSEIF prop_11 = 'value' THEN
           -- .'$MediaType'.examples.''.'|'.*.value
           res := TRUE;
@@ -2845,17 +2856,17 @@ BEGIN
         -- property pressure: 0.643
         -- .'$Responses'.'&'.0.default.'|'
         res := TRUE;
-        compats_12 := 3;
+        compats_12 := 0x3;
         must_1_12 := 0;
         FOR prop_12, pval_12 IN SELECT * FROM JSONB_EACH(pval) LOOP
-          IF prop_12 = '$ref' THEN
+          IF prop_12 = 'description' THEN
+            -- .'$Responses'.'&'.0.default.'|'.*.description
+            res := JSONB_TYPEOF(pval_12) = 'string';
+          ELSEIF prop_12 = '$ref' THEN
             -- .'$Responses'.'&'.0.default.'|'.*.'$ref'
             res := JSONB_TYPEOF(pval_12) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_12, '$' RETURNING TEXT), NULL, NULL);
             compats_12 := compats_12 & 0x2;
             must_1_12 := must_1_12 + 1;
-          ELSEIF prop_12 = 'description' THEN
-            -- .'$Responses'.'&'.0.default.'|'.*.description
-            res := JSONB_TYPEOF(pval_12) = 'string';
           ELSEIF prop_12 = 'links' THEN
             -- .'$Responses'.'&'.0.default.'|'.*.links
             res := _jm_obj_24(pval_12, NULL, NULL);
@@ -2905,17 +2916,17 @@ BEGIN
         -- property pressure: 0.643
         -- .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
         res := TRUE;
-        compats_13 := 3;
+        compats_13 := 0x3;
         must_1_13 := 0;
         FOR prop_13, pval_13 IN SELECT * FROM JSONB_EACH(pval) LOOP
-          IF prop_13 = '$ref' THEN
+          IF prop_13 = 'description' THEN
+            -- .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
+            res := JSONB_TYPEOF(pval_13) = 'string';
+          ELSEIF prop_13 = '$ref' THEN
             -- .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
             res := JSONB_TYPEOF(pval_13) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_13, '$' RETURNING TEXT), NULL, NULL);
             compats_13 := compats_13 & 0x2;
             must_1_13 := must_1_13 + 1;
-          ELSEIF prop_13 = 'description' THEN
-            -- .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-            res := JSONB_TYPEOF(pval_13) = 'string';
           ELSEIF prop_13 = 'links' THEN
             -- .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
             res := _jm_obj_27(pval_13, NULL, NULL);
@@ -3226,21 +3237,11 @@ BEGIN
     -- property pressure: 0.857
     -- .'$Link'.'|'
     res := TRUE;
-    compats_14 := 3;
+    compats_14 := 0x3;
     must_0_14 := 0;
     must_1_14 := 0;
     FOR prop_14, pval_14 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_14 = 'operationId' THEN
-        -- .'$Link'.'|'.*.operationId
-        res := JSONB_TYPEOF(pval_14) = 'string';
-        compats_14 := compats_14 & 0x2;
-        must_1_14 := must_1_14 + 1;
-      ELSEIF prop_14 = 'operationRef' THEN
-        -- .'$Link'.'|'.*.operationRef
-        res := JSONB_TYPEOF(pval_14) = 'string';
-        compats_14 := compats_14 & 0x1;
-        must_0_14 := must_0_14 + 1;
-      ELSEIF prop_14 = 'server' THEN
+      IF prop_14 = 'server' THEN
         -- .'$Link'.'|'.*.server
         res := json_model_8(pval_14, NULL, NULL);
       ELSEIF prop_14 = 'parameters' THEN
@@ -3252,6 +3253,16 @@ BEGIN
       ELSEIF prop_14 = 'requestBody' THEN
         -- .'$Link'.'|'.*.requestBody
         res := TRUE;
+      ELSEIF prop_14 = 'operationId' THEN
+        -- .'$Link'.'|'.*.operationId
+        res := JSONB_TYPEOF(pval_14) = 'string';
+        compats_14 := compats_14 & 0x2;
+        must_1_14 := must_1_14 + 1;
+      ELSEIF prop_14 = 'operationRef' THEN
+        -- .'$Link'.'|'.*.operationRef
+        res := JSONB_TYPEOF(pval_14) = 'string';
+        compats_14 := compats_14 & 0x1;
+        must_0_14 := must_0_14 + 1;
       ELSEIF STARTS_WITH(prop_14, 'x-') THEN
         -- .'$Link'.'|'.*.'/^x-/'
         res := TRUE;
@@ -3299,20 +3310,20 @@ BEGIN
       -- property pressure: 0.750
       -- .'$Header'.'|'.*.examples.''.'|'
       res := TRUE;
-      compats_16 := 3;
+      compats_16 := 0x3;
       must_1_16 := 0;
       FOR prop_16, pval_16 IN SELECT * FROM JSONB_EACH(pval) LOOP
-        IF prop_16 = '$ref' THEN
-          -- .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
-          res := JSONB_TYPEOF(pval_16) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_16, '$' RETURNING TEXT), NULL, NULL);
-          compats_16 := compats_16 & 0x2;
-          must_1_16 := must_1_16 + 1;
-        ELSEIF prop_16 = 'summary' THEN
+        IF prop_16 = 'summary' THEN
           -- .'$Header'.'|'.*.examples.''.'|'.*.summary
           res := JSONB_TYPEOF(pval_16) = 'string';
         ELSEIF prop_16 = 'description' THEN
           -- .'$Header'.'|'.*.examples.''.'|'.*.description
           res := JSONB_TYPEOF(pval_16) = 'string';
+        ELSEIF prop_16 = '$ref' THEN
+          -- .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
+          res := JSONB_TYPEOF(pval_16) = 'string' AND jm_is_url_rel(JSON_VALUE(pval_16, '$' RETURNING TEXT), NULL, NULL);
+          compats_16 := compats_16 & 0x2;
+          must_1_16 := must_1_16 + 1;
         ELSEIF prop_16 = 'value' THEN
           -- .'$Header'.'|'.*.examples.''.'|'.*.value
           res := TRUE;
@@ -3391,11 +3402,23 @@ BEGIN
     -- property pressure: 0.727
     -- .'$Header'.'|'
     res := TRUE;
-    compats_15 := 3;
+    compats_15 := 0x3;
     must_0_15 := 0;
     must_1_15 := 0;
     FOR prop_15, pval_15 IN SELECT * FROM JSONB_EACH(val) LOOP
-      IF prop_15 = 'schema' THEN
+      IF prop_15 = 'style' THEN
+        -- .'$Header'.'|'.*.style
+        res := JSONB_TYPEOF(pval_15) = 'string' AND JSON_VALUE(pval_15, '$' RETURNING TEXT) = 'simple';
+      ELSEIF prop_15 = 'required' THEN
+        -- .'$Header'.'|'.*.required
+        res := JSONB_TYPEOF(pval_15) = 'boolean';
+      ELSEIF prop_15 = 'deprecated' THEN
+        -- .'$Header'.'|'.*.deprecated
+        res := JSONB_TYPEOF(pval_15) = 'boolean';
+      ELSEIF prop_15 = 'description' THEN
+        -- .'$Header'.'|'.*.description
+        res := JSONB_TYPEOF(pval_15) = 'string';
+      ELSEIF prop_15 = 'schema' THEN
         -- .'$Header'.'|'.*.schema
         res := json_model_33(pval_15, NULL, NULL);
         compats_15 := compats_15 & 0x1;
@@ -3410,18 +3433,6 @@ BEGIN
         END IF;
         compats_15 := compats_15 & 0x2;
         must_1_15 := must_1_15 + 1;
-      ELSEIF prop_15 = 'style' THEN
-        -- .'$Header'.'|'.*.style
-        res := JSONB_TYPEOF(pval_15) = 'string' AND JSON_VALUE(pval_15, '$' RETURNING TEXT) = 'simple';
-      ELSEIF prop_15 = 'required' THEN
-        -- .'$Header'.'|'.*.required
-        res := JSONB_TYPEOF(pval_15) = 'boolean';
-      ELSEIF prop_15 = 'deprecated' THEN
-        -- .'$Header'.'|'.*.deprecated
-        res := JSONB_TYPEOF(pval_15) = 'boolean';
-      ELSEIF prop_15 = 'description' THEN
-        -- .'$Header'.'|'.*.description
-        res := JSONB_TYPEOF(pval_15) = 'string';
       ELSEIF prop_15 = 'example' THEN
         -- .'$Header'.'|'.*.example
         res := TRUE;

@@ -32,7 +32,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.308
         # .'|'
         res = True
-        compats_0: int = 31
+        compats_0: int = 0x1f
         shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
@@ -56,6 +56,10 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 compats_0 &= 0x18
                 must_3_0 += 1
                 must_4_0 += 1
+            elif prop_0 == "z":
+                # .'|'.*.z
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
+                compats_0 &= 0x3
             elif prop_0 == "b":
                 # .'|'.*.b
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
@@ -66,10 +70,6 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
                 compats_0 &= 0x4
                 must_2_0 += 1
-            elif prop_0 == "z":
-                # .'|'.*.z
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0
-                compats_0 &= 0x3
             elif prop_0 == "q":
                 # .'|'.*.q
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 0

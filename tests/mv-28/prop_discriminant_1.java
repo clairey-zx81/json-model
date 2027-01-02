@@ -30,7 +30,7 @@ public class prop_discriminant_1 extends ModelChecker
             // property pressure: 0.323
             // .'|'
             res = true;
-            long compats_0 = 31;
+            long compats_0 = 0x1f;
             long must_0_0 = 0;
             long must_1_0 = 0;
             long must_2_0 = 0;

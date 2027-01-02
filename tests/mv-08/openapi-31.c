@@ -729,7 +729,7 @@ static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.667
         // .'$License'.'|'
         res = true;
-        int64_t compats_2 = 7;
+        int64_t compats_2 = 0x7;
         int64_t shared_must_2 = 0;
         int64_t must_0_2 = 0;
         int64_t must_1_2 = 0;
@@ -1336,13 +1336,22 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
             // property pressure: 0.643
             // .'$Components'.responses.''.'|'
             res = true;
-            int64_t compats_3 = 3;
+            int64_t compats_3 = 0x3;
             int64_t must_1_3 = 0;
             const char *prop_3;
             json_t *pval_3;
             json_object_foreach((json_t *) pval, prop_3, pval_3)
             {
-                if (jm_str_eq_5(prop_3, 0x0000000066657224LL))
+                if (jm_str_eq_8(prop_3, 0x7470697263736564LL) && jm_str_eq_4(prop_3 + 8, 0x006e6f69))
+                {
+                    // .'$Components'.responses.''.'|'.*.description
+                    res = json_is_string(pval_3);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.description]", (path ? &lpath_14 : NULL));
+                    }
+                }
+                else if (jm_str_eq_5(prop_3, 0x0000000066657224LL))
                 {
                     // .'$Components'.responses.''.'|'.*.'$ref'
                     res = json_is_string(pval_3) && jm_is_valid_url_rel(jm_json_string_value(pval_3), (path ? &lpath_14 : NULL), rep);
@@ -1352,15 +1361,6 @@ static INLINE bool _jm_obj_8(const json_t *val, jm_path_t *path, jm_report_t *re
                     }
                     compats_3 &= 0x2;
                     must_1_3 += 1;
-                }
-                else if (jm_str_eq_8(prop_3, 0x7470697263736564LL) && jm_str_eq_4(prop_3 + 8, 0x006e6f69))
-                {
-                    // .'$Components'.responses.''.'|'.*.description
-                    res = json_is_string(pval_3);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.description]", (path ? &lpath_14 : NULL));
-                    }
                 }
                 else if (jm_str_eq_6(prop_3, 0x000000736b6e696cLL))
                 {
@@ -1465,24 +1465,13 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
             // property pressure: 0.750
             // .'$Components'.examples.''.'|'
             res = true;
-            int64_t compats_4 = 3;
+            int64_t compats_4 = 0x3;
             int64_t must_1_4 = 0;
             const char *prop_4;
             json_t *pval_4;
             json_object_foreach((json_t *) pval, prop_4, pval_4)
             {
-                if (jm_str_eq_5(prop_4, 0x0000000066657224LL))
-                {
-                    // .'$Components'.examples.''.'|'.*.'$ref'
-                    res = json_is_string(pval_4) && jm_is_valid_url_rel(jm_json_string_value(pval_4), (path ? &lpath_18 : NULL), rep);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$Components'.examples.''.'|'.*.'$ref']", (path ? &lpath_18 : NULL));
-                    }
-                    compats_4 &= 0x2;
-                    must_1_4 += 1;
-                }
-                else if (jm_str_eq_8(prop_4, 0x007972616d6d7573LL))
+                if (jm_str_eq_8(prop_4, 0x007972616d6d7573LL))
                 {
                     // .'$Components'.examples.''.'|'.*.summary
                     res = json_is_string(pval_4);
@@ -1499,6 +1488,17 @@ static INLINE bool _jm_obj_12(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Components'.examples.''.'|'.*.description]", (path ? &lpath_18 : NULL));
                     }
+                }
+                else if (jm_str_eq_5(prop_4, 0x0000000066657224LL))
+                {
+                    // .'$Components'.examples.''.'|'.*.'$ref'
+                    res = json_is_string(pval_4) && jm_is_valid_url_rel(jm_json_string_value(pval_4), (path ? &lpath_18 : NULL), rep);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$Components'.examples.''.'|'.*.'$ref']", (path ? &lpath_18 : NULL));
+                    }
+                    compats_4 &= 0x2;
+                    must_1_4 += 1;
                 }
                 else if (jm_str_eq_6(prop_4, 0x00000065756c6176LL))
                 {
@@ -1605,13 +1605,22 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
             // property pressure: 0.667
             // .'$Components'.requestBodies.''.'|'
             res = true;
-            int64_t compats_5 = 3;
+            int64_t compats_5 = 0x3;
             int64_t must_1_5 = 0;
             const char *prop_5;
             json_t *pval_5;
             json_object_foreach((json_t *) pval, prop_5, pval_5)
             {
-                if (jm_str_eq_5(prop_5, 0x0000000066657224LL))
+                if (jm_str_eq_8(prop_5, 0x7470697263736564LL) && jm_str_eq_4(prop_5 + 8, 0x006e6f69))
+                {
+                    // .'$Components'.requestBodies.''.'|'.*.description
+                    res = json_is_string(pval_5);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.description]", (path ? &lpath_19 : NULL));
+                    }
+                }
+                else if (jm_str_eq_5(prop_5, 0x0000000066657224LL))
                 {
                     // .'$Components'.requestBodies.''.'|'.*.'$ref'
                     res = json_is_string(pval_5) && jm_is_valid_url_rel(jm_json_string_value(pval_5), (path ? &lpath_19 : NULL), rep);
@@ -1621,15 +1630,6 @@ static INLINE bool _jm_obj_13(const json_t *val, jm_path_t *path, jm_report_t *r
                     }
                     compats_5 &= 0x2;
                     must_1_5 += 1;
-                }
-                else if (jm_str_eq_8(prop_5, 0x7470697263736564LL) && jm_str_eq_4(prop_5 + 8, 0x006e6f69))
-                {
-                    // .'$Components'.requestBodies.''.'|'.*.description
-                    res = json_is_string(pval_5);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.description]", (path ? &lpath_19 : NULL));
-                    }
                 }
                 else if (jm_str_eq_8(prop_5, 0x00746e65746e6f63LL))
                 {
@@ -2488,13 +2488,22 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     // property pressure: 0.667
                     // .'$Operation'.requestBody.'|'
                     res = true;
-                    int64_t compats_6 = 3;
+                    int64_t compats_6 = 0x3;
                     int64_t must_1_6 = 0;
                     const char *prop_6;
                     json_t *pval_6;
                     json_object_foreach((json_t *) pval, prop_6, pval_6)
                     {
-                        if (jm_str_eq_5(prop_6, 0x0000000066657224LL))
+                        if (jm_str_eq_8(prop_6, 0x7470697263736564LL) && jm_str_eq_4(prop_6 + 8, 0x006e6f69))
+                        {
+                            // .'$Operation'.requestBody.'|'.*.description
+                            res = json_is_string(pval_6);
+                            if (unlikely(! res))
+                            {
+                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.description]", (path ? &lpath_25 : NULL));
+                            }
+                        }
+                        else if (jm_str_eq_5(prop_6, 0x0000000066657224LL))
                         {
                             // .'$Operation'.requestBody.'|'.*.'$ref'
                             res = json_is_string(pval_6) && jm_is_valid_url_rel(jm_json_string_value(pval_6), (path ? &lpath_25 : NULL), rep);
@@ -2504,15 +2513,6 @@ static bool json_model_13(const json_t *val, jm_path_t *path, jm_report_t *rep)
                             }
                             compats_6 &= 0x2;
                             must_1_6 += 1;
-                        }
-                        else if (jm_str_eq_8(prop_6, 0x7470697263736564LL) && jm_str_eq_4(prop_6 + 8, 0x006e6f69))
-                        {
-                            // .'$Operation'.requestBody.'|'.*.description
-                            res = json_is_string(pval_6);
-                            if (unlikely(! res))
-                            {
-                                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.description]", (path ? &lpath_25 : NULL));
-                            }
                         }
                         else if (jm_str_eq_8(prop_6, 0x00746e65746e6f63LL))
                         {
@@ -2828,24 +2828,13 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
             // property pressure: 0.750
             // .'$parameterSchemaOnly'.examples.''.'|'
             res = true;
-            int64_t compats_7 = 3;
+            int64_t compats_7 = 0x3;
             int64_t must_1_7 = 0;
             const char *prop_7;
             json_t *pval_7;
             json_object_foreach((json_t *) pval, prop_7, pval_7)
             {
-                if (jm_str_eq_5(prop_7, 0x0000000066657224LL))
-                {
-                    // .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
-                    res = json_is_string(pval_7) && jm_is_valid_url_rel(jm_json_string_value(pval_7), (path ? &lpath_31 : NULL), rep);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$parameterSchemaOnly'.examples.''.'|'.*.'$ref']", (path ? &lpath_31 : NULL));
-                    }
-                    compats_7 &= 0x2;
-                    must_1_7 += 1;
-                }
-                else if (jm_str_eq_8(prop_7, 0x007972616d6d7573LL))
+                if (jm_str_eq_8(prop_7, 0x007972616d6d7573LL))
                 {
                     // .'$parameterSchemaOnly'.examples.''.'|'.*.summary
                     res = json_is_string(pval_7);
@@ -2862,6 +2851,17 @@ static INLINE bool _jm_obj_19(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$parameterSchemaOnly'.examples.''.'|'.*.description]", (path ? &lpath_31 : NULL));
                     }
+                }
+                else if (jm_str_eq_5(prop_7, 0x0000000066657224LL))
+                {
+                    // .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
+                    res = json_is_string(pval_7) && jm_is_valid_url_rel(jm_json_string_value(pval_7), (path ? &lpath_31 : NULL), rep);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$parameterSchemaOnly'.examples.''.'|'.*.'$ref']", (path ? &lpath_31 : NULL));
+                    }
+                    compats_7 &= 0x2;
+                    must_1_7 += 1;
                 }
                 else if (jm_str_eq_6(prop_7, 0x00000065756c6176LL))
                 {
@@ -3416,24 +3416,13 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
             // property pressure: 0.750
             // .'$Parameter'.'|'.*.examples.''.'|'
             res = true;
-            int64_t compats_10 = 3;
+            int64_t compats_10 = 0x3;
             int64_t must_1_10 = 0;
             const char *prop_10;
             json_t *pval_10;
             json_object_foreach((json_t *) pval, prop_10, pval_10)
             {
-                if (jm_str_eq_5(prop_10, 0x0000000066657224LL))
-                {
-                    // .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = json_is_string(pval_10) && jm_is_valid_url_rel(jm_json_string_value(pval_10), (path ? &lpath_38 : NULL), rep);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? &lpath_38 : NULL));
-                    }
-                    compats_10 &= 0x2;
-                    must_1_10 += 1;
-                }
-                else if (jm_str_eq_8(prop_10, 0x007972616d6d7573LL))
+                if (jm_str_eq_8(prop_10, 0x007972616d6d7573LL))
                 {
                     // .'$Parameter'.'|'.*.examples.''.'|'.*.summary
                     res = json_is_string(pval_10);
@@ -3450,6 +3439,17 @@ static INLINE bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.description]", (path ? &lpath_38 : NULL));
                     }
+                }
+                else if (jm_str_eq_5(prop_10, 0x0000000066657224LL))
+                {
+                    // .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
+                    res = json_is_string(pval_10) && jm_is_valid_url_rel(jm_json_string_value(pval_10), (path ? &lpath_38 : NULL), rep);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? &lpath_38 : NULL));
+                    }
+                    compats_10 &= 0x2;
+                    must_1_10 += 1;
                 }
                 else if (jm_str_eq_6(prop_10, 0x00000065756c6176LL))
                 {
@@ -3545,7 +3545,7 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.661
         // .'$Parameter'.'|'
         res = true;
-        int64_t compats_9 = 255;
+        int64_t compats_9 = 0xff;
         int64_t shared_must_9 = 0;
         int64_t must_0_9 = 0;
         int64_t must_1_9 = 0;
@@ -3567,21 +3567,25 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     const char * tpval_2 = jm_json_string_value(pval_9);
                     if (jm_str_eq_5(tpval_2, 0x0000000068746170LL))
                     {
+                        // "path"
                         compats_9 &= 0x3;
                         shared_must_9 += 1;
                     }
                     else if (jm_str_eq_7(tpval_2, 0x0000726564616568LL))
                     {
+                        // "header"
                         compats_9 &= 0xc;
                         shared_must_9 += 1;
                     }
                     else if (jm_str_eq_6(tpval_2, 0x0000007972657571LL))
                     {
+                        // "query"
                         compats_9 &= 0x30;
                         shared_must_9 += 1;
                     }
                     else if (jm_str_eq_7(tpval_2, 0x000065696b6f6f63LL))
                     {
+                        // "cookie"
                         compats_9 &= 0xc0;
                         shared_must_9 += 1;
                     }
@@ -3603,44 +3607,6 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 }
                 shared_must_9 += 1;
             }
-            else if (jm_str_eq_7(prop_9, 0x0000616d65686373LL))
-            {
-                // .'$Parameter'.'|'.*.schema
-                res = json_model_33(pval_9, path, rep);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Parameter'.'|'.*.schema]", path);
-                }
-                compats_9 &= 0x55;
-                must_0_9 += 1;
-                must_2_4 += 1;
-                must_4_0 += 1;
-                must_6_0 += 1;
-            }
-            else if (jm_str_eq_8(prop_9, 0x00746e65746e6f63LL))
-            {
-                // .'$Parameter'.'|'.*.content
-                // .'$Parameter'.'|'.*.content.'@'
-                res = _jm_obj_26(pval_9, path, rep);
-                if (likely(res))
-                {
-                    int64_t ival_1 = jm_json_object_size(pval_9);
-                    res = ival_1 == 1;
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "constraints failed [.'$Parameter'.'|'.*.content]", path);
-                    }
-                }
-                else
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Parameter'.'|'.*.content.'@']", path);
-                }
-                compats_9 &= 0xaa;
-                must_1_9 += 1;
-                must_3_1 += 1;
-                must_5_0 += 1;
-                must_7_0 += 1;
-            }
             else if (jm_str_eq_6(prop_9, 0x000000656c797473LL))
             {
                 // .'$Parameter'.'|'.*.style
@@ -3648,18 +3614,25 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     const char * tpval_3 = jm_json_string_value(pval_9);
                     if (jm_str_eq_7(tpval_3, 0x000078697274616dLL))
+                        // "matrix"
                         compats_9 &= 0x3;
                     else if (jm_str_eq_6(tpval_3, 0x0000006c6562616cLL))
+                        // "label"
                         compats_9 &= 0x3;
                     else if (jm_str_eq_7(tpval_3, 0x0000656c706d6973LL))
+                        // "simple"
                         compats_9 &= 0xf;
                     else if (jm_str_eq_5(tpval_3, 0x000000006d726f66LL))
+                        // "form"
                         compats_9 &= 0xf0;
                     else if (jm_str_eq_8(tpval_3, 0x6c65446563617073LL) && jm_str_eq_7(tpval_3 + 8, 0x0000646574696d69LL))
+                        // "spaceDelimited"
                         compats_9 &= 0x30;
                     else if (jm_str_eq_8(tpval_3, 0x696c654465706970LL) && jm_str_eq_6(tpval_3 + 8, 0x000000646574696dLL))
+                        // "pipeDelimited"
                         compats_9 &= 0x30;
                     else if (jm_str_eq_8(tpval_3, 0x656a624f70656564LL) && jm_str_eq_3(tpval_3 + 8, 0x00007463))
+                        // "deepObject"
                         compats_9 &= 0x30;
                     else
                         // unexpected const value
@@ -3704,6 +3677,44 @@ static bool json_model_19(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     if (rep) jm_report_add_entry(rep, "not a bool [.'$Parameter'.'|'.*.allowEmptyValue]", path);
                 }
+            }
+            else if (jm_str_eq_7(prop_9, 0x0000616d65686373LL))
+            {
+                // .'$Parameter'.'|'.*.schema
+                res = json_model_33(pval_9, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Parameter'.'|'.*.schema]", path);
+                }
+                compats_9 &= 0x55;
+                must_0_9 += 1;
+                must_2_4 += 1;
+                must_4_0 += 1;
+                must_6_0 += 1;
+            }
+            else if (jm_str_eq_8(prop_9, 0x00746e65746e6f63LL))
+            {
+                // .'$Parameter'.'|'.*.content
+                // .'$Parameter'.'|'.*.content.'@'
+                res = _jm_obj_26(pval_9, path, rep);
+                if (likely(res))
+                {
+                    int64_t ival_1 = jm_json_object_size(pval_9);
+                    res = ival_1 == 1;
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "constraints failed [.'$Parameter'.'|'.*.content]", path);
+                    }
+                }
+                else
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Parameter'.'|'.*.content.'@']", path);
+                }
+                compats_9 &= 0xaa;
+                must_1_9 += 1;
+                must_3_1 += 1;
+                must_5_0 += 1;
+                must_7_0 += 1;
             }
             else if (jm_str_eq_8(prop_9, 0x00656c706d617865LL))
             {
@@ -3894,24 +3905,13 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
             // property pressure: 0.750
             // .'$MediaType'.examples.''.'|'
             res = true;
-            int64_t compats_11 = 3;
+            int64_t compats_11 = 0x3;
             int64_t must_1_11 = 0;
             const char *prop_11;
             json_t *pval_11;
             json_object_foreach((json_t *) pval, prop_11, pval_11)
             {
-                if (jm_str_eq_5(prop_11, 0x0000000066657224LL))
-                {
-                    // .'$MediaType'.examples.''.'|'.*.'$ref'
-                    res = json_is_string(pval_11) && jm_is_valid_url_rel(jm_json_string_value(pval_11), (path ? &lpath_43 : NULL), rep);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path ? &lpath_43 : NULL));
-                    }
-                    compats_11 &= 0x2;
-                    must_1_11 += 1;
-                }
-                else if (jm_str_eq_8(prop_11, 0x007972616d6d7573LL))
+                if (jm_str_eq_8(prop_11, 0x007972616d6d7573LL))
                 {
                     // .'$MediaType'.examples.''.'|'.*.summary
                     res = json_is_string(pval_11);
@@ -3928,6 +3928,17 @@ static INLINE bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.description]", (path ? &lpath_43 : NULL));
                     }
+                }
+                else if (jm_str_eq_5(prop_11, 0x0000000066657224LL))
+                {
+                    // .'$MediaType'.examples.''.'|'.*.'$ref'
+                    res = json_is_string(pval_11) && jm_is_valid_url_rel(jm_json_string_value(pval_11), (path ? &lpath_43 : NULL), rep);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path ? &lpath_43 : NULL));
+                    }
+                    compats_11 &= 0x2;
+                    must_1_11 += 1;
                 }
                 else if (jm_str_eq_6(prop_11, 0x00000065756c6176LL))
                 {
@@ -4498,13 +4509,22 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
                 // property pressure: 0.643
                 // .'$Responses'.'&'.0.default.'|'
                 res = true;
-                int64_t compats_12 = 3;
+                int64_t compats_12 = 0x3;
                 int64_t must_1_12 = 0;
                 const char *prop_12;
                 json_t *pval_12;
                 json_object_foreach((json_t *) pval, prop_12, pval_12)
                 {
-                    if (jm_str_eq_5(prop_12, 0x0000000066657224LL))
+                    if (jm_str_eq_8(prop_12, 0x7470697263736564LL) && jm_str_eq_4(prop_12 + 8, 0x006e6f69))
+                    {
+                        // .'$Responses'.'&'.0.default.'|'.*.description
+                        res = json_is_string(pval_12);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path ? &lpath_48 : NULL));
+                        }
+                    }
+                    else if (jm_str_eq_5(prop_12, 0x0000000066657224LL))
                     {
                         // .'$Responses'.'&'.0.default.'|'.*.'$ref'
                         res = json_is_string(pval_12) && jm_is_valid_url_rel(jm_json_string_value(pval_12), (path ? &lpath_48 : NULL), rep);
@@ -4514,15 +4534,6 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
                         }
                         compats_12 &= 0x2;
                         must_1_12 += 1;
-                    }
-                    else if (jm_str_eq_8(prop_12, 0x7470697263736564LL) && jm_str_eq_4(prop_12 + 8, 0x006e6f69))
-                    {
-                        // .'$Responses'.'&'.0.default.'|'.*.description
-                        res = json_is_string(pval_12);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path ? &lpath_48 : NULL));
-                        }
                     }
                     else if (jm_str_eq_6(prop_12, 0x000000736b6e696cLL))
                     {
@@ -4616,13 +4627,22 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
                 // property pressure: 0.643
                 // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
                 res = true;
-                int64_t compats_13 = 3;
+                int64_t compats_13 = 0x3;
                 int64_t must_1_13 = 0;
                 const char *prop_13;
                 json_t *pval_13;
                 json_object_foreach((json_t *) pval, prop_13, pval_13)
                 {
-                    if (jm_str_eq_5(prop_13, 0x0000000066657224LL))
+                    if (jm_str_eq_8(prop_13, 0x7470697263736564LL) && jm_str_eq_4(prop_13 + 8, 0x006e6f69))
+                    {
+                        // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
+                        res = json_is_string(pval_13);
+                        if (unlikely(! res))
+                        {
+                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? &lpath_48 : NULL));
+                        }
+                    }
+                    else if (jm_str_eq_5(prop_13, 0x0000000066657224LL))
                     {
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
                         res = json_is_string(pval_13) && jm_is_valid_url_rel(jm_json_string_value(pval_13), (path ? &lpath_48 : NULL), rep);
@@ -4632,15 +4652,6 @@ static INLINE bool _jm_obj_32(const json_t *val, jm_path_t *path, jm_report_t *r
                         }
                         compats_13 &= 0x2;
                         must_1_13 += 1;
-                    }
-                    else if (jm_str_eq_8(prop_13, 0x7470697263736564LL) && jm_str_eq_4(prop_13 + 8, 0x006e6f69))
-                    {
-                        // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-                        res = json_is_string(pval_13);
-                        if (unlikely(! res))
-                        {
-                            if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? &lpath_48 : NULL));
-                        }
                     }
                     else if (jm_str_eq_6(prop_13, 0x000000736b6e696cLL))
                     {
@@ -5117,36 +5128,14 @@ static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.857
         // .'$Link'.'|'
         res = true;
-        int64_t compats_14 = 3;
+        int64_t compats_14 = 0x3;
         int64_t must_0_14 = 0;
         int64_t must_1_14 = 0;
         const char *prop_14;
         json_t *pval_14;
         json_object_foreach((json_t *) val, prop_14, pval_14)
         {
-            if (jm_str_eq_8(prop_14, 0x6f6974617265706fLL) && jm_str_eq_4(prop_14 + 8, 0x0064496e))
-            {
-                // .'$Link'.'|'.*.operationId
-                res = json_is_string(pval_14);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Link'.'|'.*.operationId]", path);
-                }
-                compats_14 &= 0x2;
-                must_1_14 += 1;
-            }
-            else if (jm_str_eq_8(prop_14, 0x6f6974617265706fLL) && jm_str_eq_5(prop_14 + 8, 0x000000006665526eLL))
-            {
-                // .'$Link'.'|'.*.operationRef
-                res = json_is_string(pval_14);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Link'.'|'.*.operationRef]", path);
-                }
-                compats_14 &= 0x1;
-                must_0_14 += 1;
-            }
-            else if (jm_str_eq_7(prop_14, 0x0000726576726573LL))
+            if (jm_str_eq_7(prop_14, 0x0000726576726573LL))
             {
                 // .'$Link'.'|'.*.server
                 res = json_model_8(pval_14, path, rep);
@@ -5170,6 +5159,28 @@ static bool json_model_28(const json_t *val, jm_path_t *path, jm_report_t *rep)
             else if (jm_str_eq_8(prop_14, 0x4274736575716572LL) && jm_str_eq_4(prop_14 + 8, 0x0079646f))
                 // .'$Link'.'|'.*.requestBody
                 res = true;
+            else if (jm_str_eq_8(prop_14, 0x6f6974617265706fLL) && jm_str_eq_4(prop_14 + 8, 0x0064496e))
+            {
+                // .'$Link'.'|'.*.operationId
+                res = json_is_string(pval_14);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Link'.'|'.*.operationId]", path);
+                }
+                compats_14 &= 0x2;
+                must_1_14 += 1;
+            }
+            else if (jm_str_eq_8(prop_14, 0x6f6974617265706fLL) && jm_str_eq_5(prop_14 + 8, 0x000000006665526eLL))
+            {
+                // .'$Link'.'|'.*.operationRef
+                res = json_is_string(pval_14);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Link'.'|'.*.operationRef]", path);
+                }
+                compats_14 &= 0x1;
+                must_0_14 += 1;
+            }
             else if (jm_str_eq_2(prop_14, 0x00002d78))
                 // .'$Link'.'|'.*.'/^x-/'
                 res = true;
@@ -5230,24 +5241,13 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
             // property pressure: 0.750
             // .'$Header'.'|'.*.examples.''.'|'
             res = true;
-            int64_t compats_16 = 3;
+            int64_t compats_16 = 0x3;
             int64_t must_1_16 = 0;
             const char *prop_16;
             json_t *pval_16;
             json_object_foreach((json_t *) pval, prop_16, pval_16)
             {
-                if (jm_str_eq_5(prop_16, 0x0000000066657224LL))
-                {
-                    // .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = json_is_string(pval_16) && jm_is_valid_url_rel(jm_json_string_value(pval_16), (path ? &lpath_61 : NULL), rep);
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? &lpath_61 : NULL));
-                    }
-                    compats_16 &= 0x2;
-                    must_1_16 += 1;
-                }
-                else if (jm_str_eq_8(prop_16, 0x007972616d6d7573LL))
+                if (jm_str_eq_8(prop_16, 0x007972616d6d7573LL))
                 {
                     // .'$Header'.'|'.*.examples.''.'|'.*.summary
                     res = json_is_string(pval_16);
@@ -5264,6 +5264,17 @@ static INLINE bool _jm_obj_42(const json_t *val, jm_path_t *path, jm_report_t *r
                     {
                         if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.description]", (path ? &lpath_61 : NULL));
                     }
+                }
+                else if (jm_str_eq_5(prop_16, 0x0000000066657224LL))
+                {
+                    // .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
+                    res = json_is_string(pval_16) && jm_is_valid_url_rel(jm_json_string_value(pval_16), (path ? &lpath_61 : NULL), rep);
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? &lpath_61 : NULL));
+                    }
+                    compats_16 &= 0x2;
+                    must_1_16 += 1;
                 }
                 else if (jm_str_eq_6(prop_16, 0x00000065756c6176LL))
                 {
@@ -5360,46 +5371,14 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.727
         // .'$Header'.'|'
         res = true;
-        int64_t compats_15 = 3;
+        int64_t compats_15 = 0x3;
         int64_t must_0_15 = 0;
         int64_t must_1_15 = 0;
         const char *prop_15;
         json_t *pval_15;
         json_object_foreach((json_t *) val, prop_15, pval_15)
         {
-            if (jm_str_eq_7(prop_15, 0x0000616d65686373LL))
-            {
-                // .'$Header'.'|'.*.schema
-                res = json_model_33(pval_15, path, rep);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Header'.'|'.*.schema]", path);
-                }
-                compats_15 &= 0x1;
-                must_0_15 += 1;
-            }
-            else if (jm_str_eq_8(prop_15, 0x00746e65746e6f63LL))
-            {
-                // .'$Header'.'|'.*.content
-                // .'$Header'.'|'.*.content.'@'
-                res = _jm_obj_43(pval_15, path, rep);
-                if (likely(res))
-                {
-                    int64_t ival_2 = jm_json_object_size(pval_15);
-                    res = ival_2 == 1;
-                    if (unlikely(! res))
-                    {
-                        if (rep) jm_report_add_entry(rep, "constraints failed [.'$Header'.'|'.*.content]", path);
-                    }
-                }
-                else
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Header'.'|'.*.content.'@']", path);
-                }
-                compats_15 &= 0x2;
-                must_1_15 += 1;
-            }
-            else if (jm_str_eq_6(prop_15, 0x000000656c797473LL))
+            if (jm_str_eq_6(prop_15, 0x000000656c797473LL))
             {
                 // .'$Header'.'|'.*.style
                 res = json_is_string(pval_15) && jm_str_eq_7(jm_json_string_value(pval_15), 0x0000656c706d6973LL);
@@ -5434,6 +5413,38 @@ static bool json_model_29(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'$Header'.'|'.*.description]", path);
                 }
+            }
+            else if (jm_str_eq_7(prop_15, 0x0000616d65686373LL))
+            {
+                // .'$Header'.'|'.*.schema
+                res = json_model_33(pval_15, path, rep);
+                if (unlikely(! res))
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"$Schema\" [.'$Header'.'|'.*.schema]", path);
+                }
+                compats_15 &= 0x1;
+                must_0_15 += 1;
+            }
+            else if (jm_str_eq_8(prop_15, 0x00746e65746e6f63LL))
+            {
+                // .'$Header'.'|'.*.content
+                // .'$Header'.'|'.*.content.'@'
+                res = _jm_obj_43(pval_15, path, rep);
+                if (likely(res))
+                {
+                    int64_t ival_2 = jm_json_object_size(pval_15);
+                    res = ival_2 == 1;
+                    if (unlikely(! res))
+                    {
+                        if (rep) jm_report_add_entry(rep, "constraints failed [.'$Header'.'|'.*.content]", path);
+                    }
+                }
+                else
+                {
+                    if (rep) jm_report_add_entry(rep, "unexpected element [.'$Header'.'|'.*.content.'@']", path);
+                }
+                compats_15 &= 0x2;
+                must_1_15 += 1;
             }
             else if (jm_str_eq_8(prop_15, 0x00656c706d617865LL))
             {

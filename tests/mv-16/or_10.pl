@@ -26,7 +26,7 @@ sub json_model_1($$$)
         # property pressure: 0.500
         # .'|'
         $res = 1;
-        my $compats_0 = 3;
+        my $compats_0 = 0x3;
         my $must_1_0 = 0;
         scalar keys %$val;
         for my $prop_0 (sort keys %$val)

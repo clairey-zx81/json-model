@@ -22,7 +22,7 @@ function json_model_1(val, path, rep)
         // property pressure: 0.444
         // .'|'
         res = true
-        let compats_0 = 7
+        let compats_0 = 0x7
         let shared_must_0 = 0
         let must_0_0 = 0
         let must_1_0 = 0
@@ -34,6 +34,12 @@ function json_model_1(val, path, rep)
                 // .'|'.*.a
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 shared_must_0 += 1
+            }
+            else if (prop_0 == "z")
+            {
+                // .'|'.*.z
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
+                compats_0 &= 0x3
             }
             else if (prop_0 == "b")
             {
@@ -55,12 +61,6 @@ function json_model_1(val, path, rep)
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
                 compats_0 &= 0x4
                 must_2_0 += 1
-            }
-            else if (prop_0 == "z")
-            {
-                // .'|'.*.z
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 0
-                compats_0 &= 0x3
             }
             else if (prop_0 == "u")
             {

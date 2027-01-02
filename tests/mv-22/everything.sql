@@ -1299,7 +1299,7 @@ BEGIN
         -- property pressure: 0.667
         -- .merge.m1.'|'
         res := TRUE;
-        compats_0 := 3;
+        compats_0 := 0x3;
         shared_must_0 := 0;
         must_0_0 := 0;
         must_1_0 := 0;
@@ -1347,7 +1347,7 @@ BEGIN
         -- property pressure: 0.667
         -- .merge.m2.'|'
         res := TRUE;
-        compats_1 := 3;
+        compats_1 := 0x3;
         shared_must_1 := 0;
         must_0_1 := 0;
         must_1_1 := 0;
@@ -1395,7 +1395,7 @@ BEGIN
         -- property pressure: 0.500
         -- .merge.m3.'|'
         res := TRUE;
-        compats_2 := 15;
+        compats_2 := 0xf;
         must_0_2 := 0;
         must_1_2 := 0;
         must_2_0 := 0;

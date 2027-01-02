@@ -1632,7 +1632,7 @@ public class everything extends ModelChecker
                     // property pressure: 0.667
                     // .merge.m1.'|'
                     res = true;
-                    long compats_0 = 3;
+                    long compats_0 = 0x3;
                     long shared_must_0 = 0;
                     long must_0_0 = 0;
                     long must_1_0 = 0;
@@ -1722,7 +1722,7 @@ public class everything extends ModelChecker
                     // property pressure: 0.667
                     // .merge.m2.'|'
                     res = true;
-                    long compats_1 = 3;
+                    long compats_1 = 0x3;
                     long shared_must_1 = 0;
                     long must_0_1 = 0;
                     long must_1_1 = 0;
@@ -1812,7 +1812,7 @@ public class everything extends ModelChecker
                     // property pressure: 0.500
                     // .merge.m3.'|'
                     res = true;
-                    long compats_2 = 15;
+                    long compats_2 = 0xf;
                     long must_0_2 = 0;
                     long must_1_2 = 0;
                     long must_2_0 = 0;

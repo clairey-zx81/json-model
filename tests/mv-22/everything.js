@@ -2194,7 +2194,7 @@ function _jm_obj_19(val, path, rep)
                 // property pressure: 0.667
                 // .merge.m1.'|'
                 res = true
-                let compats_0 = 3
+                let compats_0 = 0x3
                 let shared_must_0 = 0
                 let must_0_0 = 0
                 let must_1_0 = 0
@@ -2271,7 +2271,7 @@ function _jm_obj_19(val, path, rep)
                 // property pressure: 0.667
                 // .merge.m2.'|'
                 res = true
-                let compats_1 = 3
+                let compats_1 = 0x3
                 let shared_must_1 = 0
                 let must_0_1 = 0
                 let must_1_1 = 0
@@ -2348,7 +2348,7 @@ function _jm_obj_19(val, path, rep)
                 // property pressure: 0.500
                 // .merge.m3.'|'
                 res = true
-                let compats_2 = 15
+                let compats_2 = 0xf
                 let must_0_2 = 0
                 let must_1_2 = 0
                 let must_2_0 = 0

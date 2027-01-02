@@ -21,7 +21,7 @@ public class dst_02 extends ModelChecker
         if (json.isObject(val))
         {
             res = true;
-            long compats_0 = 63;
+            long compats_0 = 0x3f;
             long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;

@@ -618,7 +618,7 @@ public class openapi_31 extends ModelChecker
             // property pressure: 0.667
             // .'$License'.'|'
             res = true;
-            long compats_2 = 7;
+            long compats_2 = 0x7;
             long shared_must_2 = 0;
             long must_0_2 = 0;
             long must_1_2 = 0;
@@ -1071,14 +1071,23 @@ public class openapi_31 extends ModelChecker
                 // property pressure: 0.643
                 // .'$Components'.responses.''.'|'
                 res = true;
-                long compats_3 = 3;
+                long compats_3 = 0x3;
                 long must_1_3 = 0;
                 Iterator<String> prop_3_loop = json.objectIterator(pval);
                 while (prop_3_loop.hasNext())
                 {
                     String prop_3 = prop_3_loop.next();
                     Object pval_3 = json.objectValue(pval, prop_3);
-                    if (prop_3.compareTo("$ref") == 0)
+                    if (prop_3.compareTo("description") == 0)
+                    {
+                        // .'$Components'.responses.''.'|'.*.description
+                        res = json.isString(pval_3);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.description]", (path != null ? lpath_10 : null));
+                        }
+                    }
+                    else if (prop_3.compareTo("$ref") == 0)
                     {
                         // .'$Components'.responses.''.'|'.*.'$ref'
                         res = json.isString(pval_3) && jm_is_url_rel(json.asString(pval_3), (path != null ? lpath_10 : null), rep);
@@ -1088,15 +1097,6 @@ public class openapi_31 extends ModelChecker
                         }
                         compats_3 &= 0x2;
                         must_1_3 += 1;
-                    }
-                    else if (prop_3.compareTo("description") == 0)
-                    {
-                        // .'$Components'.responses.''.'|'.*.description
-                        res = json.isString(pval_3);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.description]", (path != null ? lpath_10 : null));
-                        }
                     }
                     else if (prop_3.compareTo("links") == 0)
                     {
@@ -1244,25 +1244,14 @@ public class openapi_31 extends ModelChecker
                 // property pressure: 0.750
                 // .'$Components'.examples.''.'|'
                 res = true;
-                long compats_4 = 3;
+                long compats_4 = 0x3;
                 long must_1_4 = 0;
                 Iterator<String> prop_4_loop = json.objectIterator(pval);
                 while (prop_4_loop.hasNext())
                 {
                     String prop_4 = prop_4_loop.next();
                     Object pval_4 = json.objectValue(pval, prop_4);
-                    if (prop_4.compareTo("$ref") == 0)
-                    {
-                        // .'$Components'.examples.''.'|'.*.'$ref'
-                        res = json.isString(pval_4) && jm_is_url_rel(json.asString(pval_4), (path != null ? lpath_15 : null), rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$Components'.examples.''.'|'.*.'$ref']", (path != null ? lpath_15 : null));
-                        }
-                        compats_4 &= 0x2;
-                        must_1_4 += 1;
-                    }
-                    else if (prop_4.compareTo("summary") == 0)
+                    if (prop_4.compareTo("summary") == 0)
                     {
                         // .'$Components'.examples.''.'|'.*.summary
                         res = json.isString(pval_4);
@@ -1279,6 +1268,17 @@ public class openapi_31 extends ModelChecker
                         {
                             if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Components'.examples.''.'|'.*.description]", (path != null ? lpath_15 : null));
                         }
+                    }
+                    else if (prop_4.compareTo("$ref") == 0)
+                    {
+                        // .'$Components'.examples.''.'|'.*.'$ref'
+                        res = json.isString(pval_4) && jm_is_url_rel(json.asString(pval_4), (path != null ? lpath_15 : null), rep);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$Components'.examples.''.'|'.*.'$ref']", (path != null ? lpath_15 : null));
+                        }
+                        compats_4 &= 0x2;
+                        must_1_4 += 1;
                     }
                     else if (prop_4.compareTo("value") == 0)
                     {
@@ -1387,14 +1387,23 @@ public class openapi_31 extends ModelChecker
                 // property pressure: 0.667
                 // .'$Components'.requestBodies.''.'|'
                 res = true;
-                long compats_5 = 3;
+                long compats_5 = 0x3;
                 long must_1_5 = 0;
                 Iterator<String> prop_5_loop = json.objectIterator(pval);
                 while (prop_5_loop.hasNext())
                 {
                     String prop_5 = prop_5_loop.next();
                     Object pval_5 = json.objectValue(pval, prop_5);
-                    if (prop_5.compareTo("$ref") == 0)
+                    if (prop_5.compareTo("description") == 0)
+                    {
+                        // .'$Components'.requestBodies.''.'|'.*.description
+                        res = json.isString(pval_5);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.description]", (path != null ? lpath_16 : null));
+                        }
+                    }
+                    else if (prop_5.compareTo("$ref") == 0)
                     {
                         // .'$Components'.requestBodies.''.'|'.*.'$ref'
                         res = json.isString(pval_5) && jm_is_url_rel(json.asString(pval_5), (path != null ? lpath_16 : null), rep);
@@ -1404,15 +1413,6 @@ public class openapi_31 extends ModelChecker
                         }
                         compats_5 &= 0x2;
                         must_1_5 += 1;
-                    }
-                    else if (prop_5.compareTo("description") == 0)
-                    {
-                        // .'$Components'.requestBodies.''.'|'.*.description
-                        res = json.isString(pval_5);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.description]", (path != null ? lpath_16 : null));
-                        }
                     }
                     else if (prop_5.compareTo("content") == 0)
                     {
@@ -2265,14 +2265,23 @@ public class openapi_31 extends ModelChecker
                     // property pressure: 0.667
                     // .'$Operation'.requestBody.'|'
                     res = true;
-                    long compats_6 = 3;
+                    long compats_6 = 0x3;
                     long must_1_6 = 0;
                     Iterator<String> prop_6_loop = json.objectIterator(pval);
                     while (prop_6_loop.hasNext())
                     {
                         String prop_6 = prop_6_loop.next();
                         Object pval_6 = json.objectValue(pval, prop_6);
-                        if (prop_6.compareTo("$ref") == 0)
+                        if (prop_6.compareTo("description") == 0)
+                        {
+                            // .'$Operation'.requestBody.'|'.*.description
+                            res = json.isString(pval_6);
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.description]", (path != null ? lpath_25 : null));
+                            }
+                        }
+                        else if (prop_6.compareTo("$ref") == 0)
                         {
                             // .'$Operation'.requestBody.'|'.*.'$ref'
                             res = json.isString(pval_6) && jm_is_url_rel(json.asString(pval_6), (path != null ? lpath_25 : null), rep);
@@ -2282,15 +2291,6 @@ public class openapi_31 extends ModelChecker
                             }
                             compats_6 &= 0x2;
                             must_1_6 += 1;
-                        }
-                        else if (prop_6.compareTo("description") == 0)
-                        {
-                            // .'$Operation'.requestBody.'|'.*.description
-                            res = json.isString(pval_6);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.description]", (path != null ? lpath_25 : null));
-                            }
                         }
                         else if (prop_6.compareTo("content") == 0)
                         {
@@ -2638,25 +2638,14 @@ public class openapi_31 extends ModelChecker
                 // property pressure: 0.750
                 // .'$parameterSchemaOnly'.examples.''.'|'
                 res = true;
-                long compats_7 = 3;
+                long compats_7 = 0x3;
                 long must_1_7 = 0;
                 Iterator<String> prop_7_loop = json.objectIterator(pval);
                 while (prop_7_loop.hasNext())
                 {
                     String prop_7 = prop_7_loop.next();
                     Object pval_7 = json.objectValue(pval, prop_7);
-                    if (prop_7.compareTo("$ref") == 0)
-                    {
-                        // .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
-                        res = json.isString(pval_7) && jm_is_url_rel(json.asString(pval_7), (path != null ? lpath_31 : null), rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$parameterSchemaOnly'.examples.''.'|'.*.'$ref']", (path != null ? lpath_31 : null));
-                        }
-                        compats_7 &= 0x2;
-                        must_1_7 += 1;
-                    }
-                    else if (prop_7.compareTo("summary") == 0)
+                    if (prop_7.compareTo("summary") == 0)
                     {
                         // .'$parameterSchemaOnly'.examples.''.'|'.*.summary
                         res = json.isString(pval_7);
@@ -2673,6 +2662,17 @@ public class openapi_31 extends ModelChecker
                         {
                             if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$parameterSchemaOnly'.examples.''.'|'.*.description]", (path != null ? lpath_31 : null));
                         }
+                    }
+                    else if (prop_7.compareTo("$ref") == 0)
+                    {
+                        // .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
+                        res = json.isString(pval_7) && jm_is_url_rel(json.asString(pval_7), (path != null ? lpath_31 : null), rep);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$parameterSchemaOnly'.examples.''.'|'.*.'$ref']", (path != null ? lpath_31 : null));
+                        }
+                        compats_7 &= 0x2;
+                        must_1_7 += 1;
                     }
                     else if (prop_7.compareTo("value") == 0)
                     {
@@ -3198,25 +3198,14 @@ public class openapi_31 extends ModelChecker
                 // property pressure: 0.750
                 // .'$Parameter'.'|'.*.examples.''.'|'
                 res = true;
-                long compats_10 = 3;
+                long compats_10 = 0x3;
                 long must_1_10 = 0;
                 Iterator<String> prop_10_loop = json.objectIterator(pval);
                 while (prop_10_loop.hasNext())
                 {
                     String prop_10 = prop_10_loop.next();
                     Object pval_10 = json.objectValue(pval, prop_10);
-                    if (prop_10.compareTo("$ref") == 0)
-                    {
-                        // .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
-                        res = json.isString(pval_10) && jm_is_url_rel(json.asString(pval_10), (path != null ? lpath_37 : null), rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path != null ? lpath_37 : null));
-                        }
-                        compats_10 &= 0x2;
-                        must_1_10 += 1;
-                    }
-                    else if (prop_10.compareTo("summary") == 0)
+                    if (prop_10.compareTo("summary") == 0)
                     {
                         // .'$Parameter'.'|'.*.examples.''.'|'.*.summary
                         res = json.isString(pval_10);
@@ -3233,6 +3222,17 @@ public class openapi_31 extends ModelChecker
                         {
                             if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.description]", (path != null ? lpath_37 : null));
                         }
+                    }
+                    else if (prop_10.compareTo("$ref") == 0)
+                    {
+                        // .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
+                        res = json.isString(pval_10) && jm_is_url_rel(json.asString(pval_10), (path != null ? lpath_37 : null), rep);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path != null ? lpath_37 : null));
+                        }
+                        compats_10 &= 0x2;
+                        must_1_10 += 1;
                     }
                     else if (prop_10.compareTo("value") == 0)
                     {
@@ -3329,7 +3329,7 @@ public class openapi_31 extends ModelChecker
             // property pressure: 0.661
             // .'$Parameter'.'|'
             res = true;
-            long compats_9 = 255;
+            long compats_9 = 0xff;
             long shared_must_9 = 0;
             long must_0_9 = 0;
             long must_1_9 = 0;
@@ -3352,21 +3352,25 @@ public class openapi_31 extends ModelChecker
                         String tpval_2 = json.asString(pval_9);
                         if (tpval_2.compareTo("path") == 0)
                         {
+                            // "path"
                             compats_9 &= 0x3;
                             shared_must_9 += 1;
                         }
                         else if (tpval_2.compareTo("header") == 0)
                         {
+                            // "header"
                             compats_9 &= 0xc;
                             shared_must_9 += 1;
                         }
                         else if (tpval_2.compareTo("query") == 0)
                         {
+                            // "query"
                             compats_9 &= 0x30;
                             shared_must_9 += 1;
                         }
                         else if (tpval_2.compareTo("cookie") == 0)
                         {
+                            // "cookie"
                             compats_9 &= 0xc0;
                             shared_must_9 += 1;
                         }
@@ -3388,44 +3392,6 @@ public class openapi_31 extends ModelChecker
                     }
                     shared_must_9 += 1;
                 }
-                else if (prop_9.compareTo("schema") == 0)
-                {
-                    // .'$Parameter'.'|'.*.schema
-                    res = json_model_33(pval_9, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Parameter'.'|'.*.schema]", path);
-                    }
-                    compats_9 &= 0x55;
-                    must_0_9 += 1;
-                    must_2_4 += 1;
-                    must_4_0 += 1;
-                    must_6_0 += 1;
-                }
-                else if (prop_9.compareTo("content") == 0)
-                {
-                    // .'$Parameter'.'|'.*.content
-                    // .'$Parameter'.'|'.*.content.'@'
-                    res = _jm_obj_26(pval_9, path, rep);
-                    if (res)
-                    {
-                        long ival_1 = json.objectSize(pval_9);
-                        res = ival_1 == 1;
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("constraints failed [.'$Parameter'.'|'.*.content]", path);
-                        }
-                    }
-                    else
-                    {
-                        if (rep != null) rep.addEntry("unexpected element [.'$Parameter'.'|'.*.content.'@']", path);
-                    }
-                    compats_9 &= 0xaa;
-                    must_1_9 += 1;
-                    must_3_1 += 1;
-                    must_5_0 += 1;
-                    must_7_0 += 1;
-                }
                 else if (prop_9.compareTo("style") == 0)
                 {
                     // .'$Parameter'.'|'.*.style
@@ -3433,18 +3399,25 @@ public class openapi_31 extends ModelChecker
                     {
                         String tpval_3 = json.asString(pval_9);
                         if (tpval_3.compareTo("matrix") == 0)
+                            // "matrix"
                             compats_9 &= 0x3;
                         else if (tpval_3.compareTo("label") == 0)
+                            // "label"
                             compats_9 &= 0x3;
                         else if (tpval_3.compareTo("simple") == 0)
+                            // "simple"
                             compats_9 &= 0xf;
                         else if (tpval_3.compareTo("form") == 0)
+                            // "form"
                             compats_9 &= 0xf0;
                         else if (tpval_3.compareTo("spaceDelimited") == 0)
+                            // "spaceDelimited"
                             compats_9 &= 0x30;
                         else if (tpval_3.compareTo("pipeDelimited") == 0)
+                            // "pipeDelimited"
                             compats_9 &= 0x30;
                         else if (tpval_3.compareTo("deepObject") == 0)
+                            // "deepObject"
                             compats_9 &= 0x30;
                         else
                             // unexpected const value
@@ -3489,6 +3462,44 @@ public class openapi_31 extends ModelChecker
                     {
                         if (rep != null) rep.addEntry("not a bool [.'$Parameter'.'|'.*.allowEmptyValue]", path);
                     }
+                }
+                else if (prop_9.compareTo("schema") == 0)
+                {
+                    // .'$Parameter'.'|'.*.schema
+                    res = json_model_33(pval_9, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Parameter'.'|'.*.schema]", path);
+                    }
+                    compats_9 &= 0x55;
+                    must_0_9 += 1;
+                    must_2_4 += 1;
+                    must_4_0 += 1;
+                    must_6_0 += 1;
+                }
+                else if (prop_9.compareTo("content") == 0)
+                {
+                    // .'$Parameter'.'|'.*.content
+                    // .'$Parameter'.'|'.*.content.'@'
+                    res = _jm_obj_26(pval_9, path, rep);
+                    if (res)
+                    {
+                        long ival_1 = json.objectSize(pval_9);
+                        res = ival_1 == 1;
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("constraints failed [.'$Parameter'.'|'.*.content]", path);
+                        }
+                    }
+                    else
+                    {
+                        if (rep != null) rep.addEntry("unexpected element [.'$Parameter'.'|'.*.content.'@']", path);
+                    }
+                    compats_9 &= 0xaa;
+                    must_1_9 += 1;
+                    must_3_1 += 1;
+                    must_5_0 += 1;
+                    must_7_0 += 1;
                 }
                 else if (prop_9.compareTo("example") == 0)
                 {
@@ -3682,25 +3693,14 @@ public class openapi_31 extends ModelChecker
                 // property pressure: 0.750
                 // .'$MediaType'.examples.''.'|'
                 res = true;
-                long compats_11 = 3;
+                long compats_11 = 0x3;
                 long must_1_11 = 0;
                 Iterator<String> prop_11_loop = json.objectIterator(pval);
                 while (prop_11_loop.hasNext())
                 {
                     String prop_11 = prop_11_loop.next();
                     Object pval_11 = json.objectValue(pval, prop_11);
-                    if (prop_11.compareTo("$ref") == 0)
-                    {
-                        // .'$MediaType'.examples.''.'|'.*.'$ref'
-                        res = json.isString(pval_11) && jm_is_url_rel(json.asString(pval_11), (path != null ? lpath_42 : null), rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path != null ? lpath_42 : null));
-                        }
-                        compats_11 &= 0x2;
-                        must_1_11 += 1;
-                    }
-                    else if (prop_11.compareTo("summary") == 0)
+                    if (prop_11.compareTo("summary") == 0)
                     {
                         // .'$MediaType'.examples.''.'|'.*.summary
                         res = json.isString(pval_11);
@@ -3717,6 +3717,17 @@ public class openapi_31 extends ModelChecker
                         {
                             if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.description]", (path != null ? lpath_42 : null));
                         }
+                    }
+                    else if (prop_11.compareTo("$ref") == 0)
+                    {
+                        // .'$MediaType'.examples.''.'|'.*.'$ref'
+                        res = json.isString(pval_11) && jm_is_url_rel(json.asString(pval_11), (path != null ? lpath_42 : null), rep);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path != null ? lpath_42 : null));
+                        }
+                        compats_11 &= 0x2;
+                        must_1_11 += 1;
                     }
                     else if (prop_11.compareTo("value") == 0)
                     {
@@ -4289,14 +4300,23 @@ public class openapi_31 extends ModelChecker
                     // property pressure: 0.643
                     // .'$Responses'.'&'.0.default.'|'
                     res = true;
-                    long compats_12 = 3;
+                    long compats_12 = 0x3;
                     long must_1_12 = 0;
                     Iterator<String> prop_12_loop = json.objectIterator(pval);
                     while (prop_12_loop.hasNext())
                     {
                         String prop_12 = prop_12_loop.next();
                         Object pval_12 = json.objectValue(pval, prop_12);
-                        if (prop_12.compareTo("$ref") == 0)
+                        if (prop_12.compareTo("description") == 0)
+                        {
+                            // .'$Responses'.'&'.0.default.'|'.*.description
+                            res = json.isString(pval_12);
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path != null ? lpath_47 : null));
+                            }
+                        }
+                        else if (prop_12.compareTo("$ref") == 0)
                         {
                             // .'$Responses'.'&'.0.default.'|'.*.'$ref'
                             res = json.isString(pval_12) && jm_is_url_rel(json.asString(pval_12), (path != null ? lpath_47 : null), rep);
@@ -4306,15 +4326,6 @@ public class openapi_31 extends ModelChecker
                             }
                             compats_12 &= 0x2;
                             must_1_12 += 1;
-                        }
-                        else if (prop_12.compareTo("description") == 0)
-                        {
-                            // .'$Responses'.'&'.0.default.'|'.*.description
-                            res = json.isString(pval_12);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path != null ? lpath_47 : null));
-                            }
                         }
                         else if (prop_12.compareTo("links") == 0)
                         {
@@ -4408,14 +4419,23 @@ public class openapi_31 extends ModelChecker
                     // property pressure: 0.643
                     // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
                     res = true;
-                    long compats_13 = 3;
+                    long compats_13 = 0x3;
                     long must_1_13 = 0;
                     Iterator<String> prop_13_loop = json.objectIterator(pval);
                     while (prop_13_loop.hasNext())
                     {
                         String prop_13 = prop_13_loop.next();
                         Object pval_13 = json.objectValue(pval, prop_13);
-                        if (prop_13.compareTo("$ref") == 0)
+                        if (prop_13.compareTo("description") == 0)
+                        {
+                            // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
+                            res = json.isString(pval_13);
+                            if (! res)
+                            {
+                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path != null ? lpath_47 : null));
+                            }
+                        }
+                        else if (prop_13.compareTo("$ref") == 0)
                         {
                             // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
                             res = json.isString(pval_13) && jm_is_url_rel(json.asString(pval_13), (path != null ? lpath_47 : null), rep);
@@ -4425,15 +4445,6 @@ public class openapi_31 extends ModelChecker
                             }
                             compats_13 &= 0x2;
                             must_1_13 += 1;
-                        }
-                        else if (prop_13.compareTo("description") == 0)
-                        {
-                            // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-                            res = json.isString(pval_13);
-                            if (! res)
-                            {
-                                if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path != null ? lpath_47 : null));
-                            }
                         }
                         else if (prop_13.compareTo("links") == 0)
                         {
@@ -4916,7 +4927,7 @@ public class openapi_31 extends ModelChecker
             // property pressure: 0.857
             // .'$Link'.'|'
             res = true;
-            long compats_14 = 3;
+            long compats_14 = 0x3;
             long must_0_14 = 0;
             long must_1_14 = 0;
             Iterator<String> prop_14_loop = json.objectIterator(val);
@@ -4924,29 +4935,7 @@ public class openapi_31 extends ModelChecker
             {
                 String prop_14 = prop_14_loop.next();
                 Object pval_14 = json.objectValue(val, prop_14);
-                if (prop_14.compareTo("operationId") == 0)
-                {
-                    // .'$Link'.'|'.*.operationId
-                    res = json.isString(pval_14);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Link'.'|'.*.operationId]", path);
-                    }
-                    compats_14 &= 0x2;
-                    must_1_14 += 1;
-                }
-                else if (prop_14.compareTo("operationRef") == 0)
-                {
-                    // .'$Link'.'|'.*.operationRef
-                    res = json.isString(pval_14);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Link'.'|'.*.operationRef]", path);
-                    }
-                    compats_14 &= 0x1;
-                    must_0_14 += 1;
-                }
-                else if (prop_14.compareTo("server") == 0)
+                if (prop_14.compareTo("server") == 0)
                 {
                     // .'$Link'.'|'.*.server
                     res = json_model_8(pval_14, path, rep);
@@ -4970,6 +4959,28 @@ public class openapi_31 extends ModelChecker
                 else if (prop_14.compareTo("requestBody") == 0)
                     // .'$Link'.'|'.*.requestBody
                     res = true;
+                else if (prop_14.compareTo("operationId") == 0)
+                {
+                    // .'$Link'.'|'.*.operationId
+                    res = json.isString(pval_14);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Link'.'|'.*.operationId]", path);
+                    }
+                    compats_14 &= 0x2;
+                    must_1_14 += 1;
+                }
+                else if (prop_14.compareTo("operationRef") == 0)
+                {
+                    // .'$Link'.'|'.*.operationRef
+                    res = json.isString(pval_14);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Link'.'|'.*.operationRef]", path);
+                    }
+                    compats_14 &= 0x1;
+                    must_0_14 += 1;
+                }
                 else if (prop_14.startsWith("x-"))
                     // .'$Link'.'|'.*.'/^x-/'
                     res = true;
@@ -5031,25 +5042,14 @@ public class openapi_31 extends ModelChecker
                 // property pressure: 0.750
                 // .'$Header'.'|'.*.examples.''.'|'
                 res = true;
-                long compats_16 = 3;
+                long compats_16 = 0x3;
                 long must_1_16 = 0;
                 Iterator<String> prop_16_loop = json.objectIterator(pval);
                 while (prop_16_loop.hasNext())
                 {
                     String prop_16 = prop_16_loop.next();
                     Object pval_16 = json.objectValue(pval, prop_16);
-                    if (prop_16.compareTo("$ref") == 0)
-                    {
-                        // .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
-                        res = json.isString(pval_16) && jm_is_url_rel(json.asString(pval_16), (path != null ? lpath_60 : null), rep);
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path != null ? lpath_60 : null));
-                        }
-                        compats_16 &= 0x2;
-                        must_1_16 += 1;
-                    }
-                    else if (prop_16.compareTo("summary") == 0)
+                    if (prop_16.compareTo("summary") == 0)
                     {
                         // .'$Header'.'|'.*.examples.''.'|'.*.summary
                         res = json.isString(pval_16);
@@ -5066,6 +5066,17 @@ public class openapi_31 extends ModelChecker
                         {
                             if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.description]", (path != null ? lpath_60 : null));
                         }
+                    }
+                    else if (prop_16.compareTo("$ref") == 0)
+                    {
+                        // .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
+                        res = json.isString(pval_16) && jm_is_url_rel(json.asString(pval_16), (path != null ? lpath_60 : null), rep);
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path != null ? lpath_60 : null));
+                        }
+                        compats_16 &= 0x2;
+                        must_1_16 += 1;
                     }
                     else if (prop_16.compareTo("value") == 0)
                     {
@@ -5163,7 +5174,7 @@ public class openapi_31 extends ModelChecker
             // property pressure: 0.727
             // .'$Header'.'|'
             res = true;
-            long compats_15 = 3;
+            long compats_15 = 0x3;
             long must_0_15 = 0;
             long must_1_15 = 0;
             Iterator<String> prop_15_loop = json.objectIterator(val);
@@ -5171,39 +5182,7 @@ public class openapi_31 extends ModelChecker
             {
                 String prop_15 = prop_15_loop.next();
                 Object pval_15 = json.objectValue(val, prop_15);
-                if (prop_15.compareTo("schema") == 0)
-                {
-                    // .'$Header'.'|'.*.schema
-                    res = json_model_33(pval_15, path, rep);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Header'.'|'.*.schema]", path);
-                    }
-                    compats_15 &= 0x1;
-                    must_0_15 += 1;
-                }
-                else if (prop_15.compareTo("content") == 0)
-                {
-                    // .'$Header'.'|'.*.content
-                    // .'$Header'.'|'.*.content.'@'
-                    res = _jm_obj_43(pval_15, path, rep);
-                    if (res)
-                    {
-                        long ival_2 = json.objectSize(pval_15);
-                        res = ival_2 == 1;
-                        if (! res)
-                        {
-                            if (rep != null) rep.addEntry("constraints failed [.'$Header'.'|'.*.content]", path);
-                        }
-                    }
-                    else
-                    {
-                        if (rep != null) rep.addEntry("unexpected element [.'$Header'.'|'.*.content.'@']", path);
-                    }
-                    compats_15 &= 0x2;
-                    must_1_15 += 1;
-                }
-                else if (prop_15.compareTo("style") == 0)
+                if (prop_15.compareTo("style") == 0)
                 {
                     // .'$Header'.'|'.*.style
                     res = json.isString(pval_15) && json.asString(pval_15).compareTo("simple") == 0;
@@ -5238,6 +5217,38 @@ public class openapi_31 extends ModelChecker
                     {
                         if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Header'.'|'.*.description]", path);
                     }
+                }
+                else if (prop_15.compareTo("schema") == 0)
+                {
+                    // .'$Header'.'|'.*.schema
+                    res = json_model_33(pval_15, path, rep);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"$Schema\" [.'$Header'.'|'.*.schema]", path);
+                    }
+                    compats_15 &= 0x1;
+                    must_0_15 += 1;
+                }
+                else if (prop_15.compareTo("content") == 0)
+                {
+                    // .'$Header'.'|'.*.content
+                    // .'$Header'.'|'.*.content.'@'
+                    res = _jm_obj_43(pval_15, path, rep);
+                    if (res)
+                    {
+                        long ival_2 = json.objectSize(pval_15);
+                        res = ival_2 == 1;
+                        if (! res)
+                        {
+                            if (rep != null) rep.addEntry("constraints failed [.'$Header'.'|'.*.content]", path);
+                        }
+                    }
+                    else
+                    {
+                        if (rep != null) rep.addEntry("unexpected element [.'$Header'.'|'.*.content.'@']", path);
+                    }
+                    compats_15 &= 0x2;
+                    must_1_15 += 1;
                 }
                 else if (prop_15.compareTo("example") == 0)
                 {

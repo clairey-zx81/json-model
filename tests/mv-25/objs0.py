@@ -71,7 +71,7 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.500
         # .'$furniture'.'|'
         res = True
-        compats_0: int = 3
+        compats_0: int = 0x3
         shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0
@@ -81,9 +81,11 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
                 if isinstance(pval_0, str):
                     tpval_0: str = pval_0
                     if tpval_0 == "table":
+                        # "table"
                         compats_0 &= 0x1
                         shared_must_0 += 1
                     elif tpval_0 == "chair":
+                        # "chair"
                         compats_0 &= 0x2
                         shared_must_0 += 1
                     else:

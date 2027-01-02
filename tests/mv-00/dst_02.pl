@@ -17,7 +17,7 @@ sub json_model_1($$$)
     if (jm_is_object($val))
     {
         $res = 1;
-        my $compats_0 = 63;
+        my $compats_0 = 0x3f;
         my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;

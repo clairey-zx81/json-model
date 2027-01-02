@@ -1124,7 +1124,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                 # property pressure: 0.667
                 # .merge.m1.'|'
                 res = True
-                compats_0: int = 3
+                compats_0: int = 0x3
                 shared_must_0: int = 0
                 must_0_0: int = 0
                 must_1_0: int = 0
@@ -1179,7 +1179,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                 # property pressure: 0.667
                 # .merge.m2.'|'
                 res = True
-                compats_1: int = 3
+                compats_1: int = 0x3
                 shared_must_1: int = 0
                 must_0_1: int = 0
                 must_1_1: int = 0
@@ -1234,7 +1234,7 @@ def _jm_f_43(val: Jsonable, path: Path, rep: Report) -> bool:
                 # property pressure: 0.500
                 # .merge.m3.'|'
                 res = True
-                compats_2: int = 15
+                compats_2: int = 0xf
                 must_0_2: int = 0
                 must_1_2: int = 0
                 must_2_0: int = 0

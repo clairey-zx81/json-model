@@ -97,7 +97,7 @@ BEGIN
     -- property pressure: 0.500
     -- .'$objs0#furniture'.'|'
     res := TRUE;
-    compats_0 := 3;
+    compats_0 := 0x3;
     shared_must_0 := 0;
     must_0_0 := 0;
     must_1_0 := 0;
@@ -107,9 +107,11 @@ BEGIN
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'table' THEN
+            -- "table"
             compats_0 := compats_0 & 0x1;
             shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'chair' THEN
+            -- "chair"
             compats_0 := compats_0 & 0x2;
             shared_must_0 := shared_must_0 + 1;
           ELSE

@@ -114,12 +114,19 @@ function json_model_5(val, path, rep)
         // property pressure: 0.667
         // .'$Ee'.'|'
         res = true
-        let compats_0 = 3
+        let compats_0 = 0x3
         let must_0_0 = 0
         let must_1_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {
-            if (prop_0 == "X")
+            if (prop_0 == "Z")
+            {
+                // .'$Ee'.'|'.*.Z
+                res = typeof pval_0 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path])
+            }
+            else if (prop_0 == "X")
             {
                 // .'$Ee'.'|'.*.X
                 res = typeof pval_0 == 'string'
@@ -136,13 +143,6 @@ function json_model_5(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'$Ee'.'|'.*.Y]", path])
                 compats_0 &= 0x2
                 must_1_0 += 1
-            }
-            else if (prop_0 == "Z")
-            {
-                // .'$Ee'.'|'.*.Z
-                res = typeof pval_0 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path])
             }
             else
             {

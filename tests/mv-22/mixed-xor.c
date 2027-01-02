@@ -24,7 +24,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.500
         // .'$cs'.'|'
         res = true;
-        int64_t compats_0 = 3;
+        int64_t compats_0 = 0x3;
         int64_t shared_must_0 = 0;
         int64_t must_0_0 = 0;
         int64_t must_1_0 = 0;
@@ -40,11 +40,13 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     const char * tpval_0 = jm_json_string_value(pval_0);
                     if (jm_str_eq_2(tpval_0, 0x00000063))
                     {
+                        // "c"
                         compats_0 &= 0x1;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000073))
                     {
+                        // "s"
                         compats_0 &= 0x2;
                         shared_must_0 += 1;
                     }

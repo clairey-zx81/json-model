@@ -1714,7 +1714,7 @@ sub _jm_f_52($$$)
                 # property pressure: 0.667
                 # .merge.m1.'|'
                 $res = 1;
-                my $compats_0 = 3;
+                my $compats_0 = 0x3;
                 my $shared_must_0 = 0;
                 my $must_0_0 = 0;
                 my $must_1_0 = 0;
@@ -1790,7 +1790,7 @@ sub _jm_f_52($$$)
                 # property pressure: 0.667
                 # .merge.m2.'|'
                 $res = 1;
-                my $compats_1 = 3;
+                my $compats_1 = 0x3;
                 my $shared_must_1 = 0;
                 my $must_0_1 = 0;
                 my $must_1_1 = 0;
@@ -1866,7 +1866,7 @@ sub _jm_f_52($$$)
                 # property pressure: 0.500
                 # .merge.m3.'|'
                 $res = 1;
-                my $compats_2 = 15;
+                my $compats_2 = 0xf;
                 my $must_0_2 = 0;
                 my $must_1_2 = 0;
                 my $must_2_0 = 0;

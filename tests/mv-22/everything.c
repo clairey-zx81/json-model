@@ -3250,7 +3250,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                 // property pressure: 0.667
                 // .merge.m1.'|'
                 res = true;
-                int64_t compats_0 = 3;
+                int64_t compats_0 = 0x3;
                 int64_t shared_must_0 = 0;
                 int64_t must_0_0 = 0;
                 int64_t must_1_0 = 0;
@@ -3339,7 +3339,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                 // property pressure: 0.667
                 // .merge.m2.'|'
                 res = true;
-                int64_t compats_1 = 3;
+                int64_t compats_1 = 0x3;
                 int64_t shared_must_1 = 0;
                 int64_t must_0_1 = 0;
                 int64_t must_1_1 = 0;
@@ -3428,7 +3428,7 @@ static INLINE bool _jm_obj_20(const json_t *val, jm_path_t *path, jm_report_t *r
                 // property pressure: 0.500
                 // .merge.m3.'|'
                 res = true;
-                int64_t compats_2 = 15;
+                int64_t compats_2 = 0xf;
                 int64_t must_0_2 = 0;
                 int64_t must_1_2 = 0;
                 int64_t must_2_0 = 0;

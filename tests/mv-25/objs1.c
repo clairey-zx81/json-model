@@ -88,7 +88,7 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.500
         // .'$objs0#furniture'.'|'
         res = true;
-        int64_t compats_0 = 3;
+        int64_t compats_0 = 0x3;
         int64_t shared_must_0 = 0;
         int64_t must_0_0 = 0;
         int64_t must_1_0 = 0;
@@ -104,11 +104,13 @@ static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     const char * tpval_0 = jm_json_string_value(pval_0);
                     if (jm_str_eq_6(tpval_0, 0x000000656c626174LL))
                     {
+                        // "table"
                         compats_0 &= 0x1;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_6(tpval_0, 0x0000007269616863LL))
                     {
+                        // "chair"
                         compats_0 &= 0x2;
                         shared_must_0 += 1;
                     }

@@ -29,7 +29,7 @@ public class dis_005 extends ModelChecker
             // property pressure: 0.750
             // .'|'
             res = true;
-            long compats_0 = 3;
+            long compats_0 = 0x3;
             long shared_must_0 = 0;
             long must_0_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);

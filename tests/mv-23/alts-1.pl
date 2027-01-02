@@ -127,7 +127,7 @@ sub json_model_4($$$)
         # property pressure: 0.750
         # .'$oC'.'|'
         $res = 1;
-        my $compats_0 = 3;
+        my $compats_0 = 0x3;
         my $shared_must_0 = 0;
         scalar keys %$val;
         for my $prop_0 (sort keys %$val)
@@ -141,16 +141,19 @@ sub json_model_4($$$)
                     my $tpval_0 = $pval_0;
                     if ($tpval_0 eq "e")
                     {
+                        # "e"
                         $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "f")
                     {
+                        # "f"
                         $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "d")
                     {
+                        # "d"
                         $compats_0 &= 0x2;
                         $shared_must_0++;
                     }

@@ -21,7 +21,7 @@ BEGIN
     -- property pressure: 0.500
     -- .'$Aa'.'|'
     res := TRUE;
-    compats_0 := 3;
+    compats_0 := 0x3;
     must_0_0 := 0;
     must_1_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP
@@ -73,7 +73,7 @@ BEGIN
     -- property pressure: 0.500
     -- .'$Bb'.'|'
     res := TRUE;
-    compats_1 := 3;
+    compats_1 := 0x3;
     must_0_1 := 0;
     must_1_1 := 0;
     FOR prop_1, pval_1 IN SELECT * FROM JSONB_EACH(val) LOOP
@@ -128,7 +128,7 @@ BEGIN
     -- property pressure: 0.500
     -- .'|'
     res := TRUE;
-    compats_2 := 15;
+    compats_2 := 0xf;
     must_0_2 := 0;
     must_1_2 := 0;
     must_2_0 := 0;

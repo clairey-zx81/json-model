@@ -97,7 +97,7 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.750
         # .'$oC'.'|'
         res = True
-        compats_0: int = 3
+        compats_0: int = 0x3
         shared_must_0: int = 0
         for prop_0, pval_0 in val.items():
             if prop_0 == "t":
@@ -105,12 +105,15 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
                 if isinstance(pval_0, str):
                     tpval_0: str = pval_0
                     if tpval_0 == "e":
+                        # "e"
                         compats_0 &= 0x1
                         shared_must_0 += 1
                     elif tpval_0 == "f":
+                        # "f"
                         compats_0 &= 0x1
                         shared_must_0 += 1
                     elif tpval_0 == "d":
+                        # "d"
                         compats_0 &= 0x2
                         shared_must_0 += 1
                     else:

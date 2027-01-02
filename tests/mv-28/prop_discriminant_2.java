@@ -30,7 +30,7 @@ public class prop_discriminant_2 extends ModelChecker
             // property pressure: 0.323
             // .'|'
             res = true;
-            long compats_0 = 31;
+            long compats_0 = 0x1f;
             long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;
@@ -72,18 +72,18 @@ public class prop_discriminant_2 extends ModelChecker
                     must_3_0 += 1;
                     must_4_0 += 1;
                 }
+                else if (prop_0.compareTo("z") == 0)
+                {
+                    // .'|'.*.z
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
+                    compats_0 &= 0x3;
+                }
                 else if (prop_0.compareTo("b") == 0)
                 {
                     // .'|'.*.b
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
                     compats_0 &= 0x1;
                     must_0_0 += 1;
-                }
-                else if (prop_0.compareTo("z") == 0)
-                {
-                    // .'|'.*.z
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 0;
-                    compats_0 &= 0x3;
                 }
                 else if (prop_0.compareTo("q") == 0)
                 {

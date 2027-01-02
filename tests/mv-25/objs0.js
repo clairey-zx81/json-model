@@ -69,7 +69,7 @@ function json_model_4(val, path, rep)
         // property pressure: 0.500
         // .'$furniture'.'|'
         res = true
-        let compats_0 = 3
+        let compats_0 = 0x3
         let shared_must_0 = 0
         let must_0_0 = 0
         let must_1_0 = 0
@@ -83,11 +83,13 @@ function json_model_4(val, path, rep)
                     let tpval_0 = pval_0
                     if (tpval_0 == "table")
                     {
+                        // "table"
                         compats_0 &= 0x1
                         shared_must_0 += 1
                     }
                     else if (tpval_0 == "chair")
                     {
+                        // "chair"
                         compats_0 &= 0x2
                         shared_must_0 += 1
                     }

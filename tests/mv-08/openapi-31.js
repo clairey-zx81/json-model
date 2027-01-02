@@ -538,7 +538,7 @@ function json_model_7(val, path, rep)
         // property pressure: 0.667
         // .'$License'.'|'
         res = true
-        let compats_2 = 7
+        let compats_2 = 0x7
         let shared_must_2 = 0
         let must_0_2 = 0
         let must_1_2 = 0
@@ -940,11 +940,18 @@ function _jm_obj_4(val, path, rep)
             // property pressure: 0.643
             // .'$Components'.responses.''.'|'
             res = true
-            let compats_3 = 3
+            let compats_3 = 0x3
             let must_1_3 = 0
             for (const [prop_3, pval_3] of Object.entries(pval))
             {
-                if (prop_3 == "$ref")
+                if (prop_3 == "description")
+                {
+                    // .'$Components'.responses.''.'|'.*.description
+                    res = typeof pval_3 == 'string'
+                    if (! res)
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.description]", (path ? lpath_10 : null)])
+                }
+                else if (prop_3 == "$ref")
                 {
                     // .'$Components'.responses.''.'|'.*.'$ref'
                     res = typeof pval_3 == 'string' && jm_is_url_rel(pval_3, (path ? lpath_10 : null), rep)
@@ -952,13 +959,6 @@ function _jm_obj_4(val, path, rep)
                         rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Components'.responses.''.'|'.*.'$ref']", (path ? lpath_10 : null)])
                     compats_3 &= 0x2
                     must_1_3 += 1
-                }
-                else if (prop_3 == "description")
-                {
-                    // .'$Components'.responses.''.'|'.*.description
-                    res = typeof pval_3 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Components'.responses.''.'|'.*.description]", (path ? lpath_10 : null)])
                 }
                 else if (prop_3 == "links")
                 {
@@ -1086,20 +1086,11 @@ function _jm_obj_9(val, path, rep)
             // property pressure: 0.750
             // .'$Components'.examples.''.'|'
             res = true
-            let compats_4 = 3
+            let compats_4 = 0x3
             let must_1_4 = 0
             for (const [prop_4, pval_4] of Object.entries(pval))
             {
-                if (prop_4 == "$ref")
-                {
-                    // .'$Components'.examples.''.'|'.*.'$ref'
-                    res = typeof pval_4 == 'string' && jm_is_url_rel(pval_4, (path ? lpath_15 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Components'.examples.''.'|'.*.'$ref']", (path ? lpath_15 : null)])
-                    compats_4 &= 0x2
-                    must_1_4 += 1
-                }
-                else if (prop_4 == "summary")
+                if (prop_4 == "summary")
                 {
                     // .'$Components'.examples.''.'|'.*.summary
                     res = typeof pval_4 == 'string'
@@ -1112,6 +1103,15 @@ function _jm_obj_9(val, path, rep)
                     res = typeof pval_4 == 'string'
                     if (! res)
                         rep !== null && rep.push(["unexpected value for model \"\" [.'$Components'.examples.''.'|'.*.description]", (path ? lpath_15 : null)])
+                }
+                else if (prop_4 == "$ref")
+                {
+                    // .'$Components'.examples.''.'|'.*.'$ref'
+                    res = typeof pval_4 == 'string' && jm_is_url_rel(pval_4, (path ? lpath_15 : null), rep)
+                    if (! res)
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Components'.examples.''.'|'.*.'$ref']", (path ? lpath_15 : null)])
+                    compats_4 &= 0x2
+                    must_1_4 += 1
                 }
                 else if (prop_4 == "value")
                 {
@@ -1208,11 +1208,18 @@ function _jm_obj_10(val, path, rep)
             // property pressure: 0.667
             // .'$Components'.requestBodies.''.'|'
             res = true
-            let compats_5 = 3
+            let compats_5 = 0x3
             let must_1_5 = 0
             for (const [prop_5, pval_5] of Object.entries(pval))
             {
-                if (prop_5 == "$ref")
+                if (prop_5 == "description")
+                {
+                    // .'$Components'.requestBodies.''.'|'.*.description
+                    res = typeof pval_5 == 'string'
+                    if (! res)
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.description]", (path ? lpath_16 : null)])
+                }
+                else if (prop_5 == "$ref")
                 {
                     // .'$Components'.requestBodies.''.'|'.*.'$ref'
                     res = typeof pval_5 == 'string' && jm_is_url_rel(pval_5, (path ? lpath_16 : null), rep)
@@ -1220,13 +1227,6 @@ function _jm_obj_10(val, path, rep)
                         rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Components'.requestBodies.''.'|'.*.'$ref']", (path ? lpath_16 : null)])
                     compats_5 &= 0x2
                     must_1_5 += 1
-                }
-                else if (prop_5 == "description")
-                {
-                    // .'$Components'.requestBodies.''.'|'.*.description
-                    res = typeof pval_5 == 'string'
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Components'.requestBodies.''.'|'.*.description]", (path ? lpath_16 : null)])
                 }
                 else if (prop_5 == "content")
                 {
@@ -2110,11 +2110,18 @@ function json_model_13(val, path, rep)
                 // property pressure: 0.667
                 // .'$Operation'.requestBody.'|'
                 res = true
-                let compats_6 = 3
+                let compats_6 = 0x3
                 let must_1_6 = 0
                 for (const [prop_6, pval_6] of Object.entries(pval))
                 {
-                    if (prop_6 == "$ref")
+                    if (prop_6 == "description")
+                    {
+                        // .'$Operation'.requestBody.'|'.*.description
+                        res = typeof pval_6 == 'string'
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.description]", (path ? lpath_25 : null)])
+                    }
+                    else if (prop_6 == "$ref")
                     {
                         // .'$Operation'.requestBody.'|'.*.'$ref'
                         res = typeof pval_6 == 'string' && jm_is_url_rel(pval_6, (path ? lpath_25 : null), rep)
@@ -2122,13 +2129,6 @@ function json_model_13(val, path, rep)
                             rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Operation'.requestBody.'|'.*.'$ref']", (path ? lpath_25 : null)])
                         compats_6 &= 0x2
                         must_1_6 += 1
-                    }
-                    else if (prop_6 == "description")
-                    {
-                        // .'$Operation'.requestBody.'|'.*.description
-                        res = typeof pval_6 == 'string'
-                        if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Operation'.requestBody.'|'.*.description]", (path ? lpath_25 : null)])
                     }
                     else if (prop_6 == "content")
                     {
@@ -2449,20 +2449,11 @@ function _jm_obj_19(val, path, rep)
             // property pressure: 0.750
             // .'$parameterSchemaOnly'.examples.''.'|'
             res = true
-            let compats_7 = 3
+            let compats_7 = 0x3
             let must_1_7 = 0
             for (const [prop_7, pval_7] of Object.entries(pval))
             {
-                if (prop_7 == "$ref")
-                {
-                    // .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
-                    res = typeof pval_7 == 'string' && jm_is_url_rel(pval_7, (path ? lpath_31 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$parameterSchemaOnly'.examples.''.'|'.*.'$ref']", (path ? lpath_31 : null)])
-                    compats_7 &= 0x2
-                    must_1_7 += 1
-                }
-                else if (prop_7 == "summary")
+                if (prop_7 == "summary")
                 {
                     // .'$parameterSchemaOnly'.examples.''.'|'.*.summary
                     res = typeof pval_7 == 'string'
@@ -2475,6 +2466,15 @@ function _jm_obj_19(val, path, rep)
                     res = typeof pval_7 == 'string'
                     if (! res)
                         rep !== null && rep.push(["unexpected value for model \"\" [.'$parameterSchemaOnly'.examples.''.'|'.*.description]", (path ? lpath_31 : null)])
+                }
+                else if (prop_7 == "$ref")
+                {
+                    // .'$parameterSchemaOnly'.examples.''.'|'.*.'$ref'
+                    res = typeof pval_7 == 'string' && jm_is_url_rel(pval_7, (path ? lpath_31 : null), rep)
+                    if (! res)
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$parameterSchemaOnly'.examples.''.'|'.*.'$ref']", (path ? lpath_31 : null)])
+                    compats_7 &= 0x2
+                    must_1_7 += 1
                 }
                 else if (prop_7 == "value")
                 {
@@ -2958,20 +2958,11 @@ function _jm_obj_25(val, path, rep)
             // property pressure: 0.750
             // .'$Parameter'.'|'.*.examples.''.'|'
             res = true
-            let compats_10 = 3
+            let compats_10 = 0x3
             let must_1_10 = 0
             for (const [prop_10, pval_10] of Object.entries(pval))
             {
-                if (prop_10 == "$ref")
-                {
-                    // .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = typeof pval_10 == 'string' && jm_is_url_rel(pval_10, (path ? lpath_37 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_37 : null)])
-                    compats_10 &= 0x2
-                    must_1_10 += 1
-                }
-                else if (prop_10 == "summary")
+                if (prop_10 == "summary")
                 {
                     // .'$Parameter'.'|'.*.examples.''.'|'.*.summary
                     res = typeof pval_10 == 'string'
@@ -2984,6 +2975,15 @@ function _jm_obj_25(val, path, rep)
                     res = typeof pval_10 == 'string'
                     if (! res)
                         rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_37 : null)])
+                }
+                else if (prop_10 == "$ref")
+                {
+                    // .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
+                    res = typeof pval_10 == 'string' && jm_is_url_rel(pval_10, (path ? lpath_37 : null), rep)
+                    if (! res)
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_37 : null)])
+                    compats_10 &= 0x2
+                    must_1_10 += 1
                 }
                 else if (prop_10 == "value")
                 {
@@ -3071,7 +3071,7 @@ function json_model_19(val, path, rep)
         // property pressure: 0.661
         // .'$Parameter'.'|'
         res = true
-        let compats_9 = 255
+        let compats_9 = 0xff
         let shared_must_9 = 0
         let must_0_9 = 0
         let must_1_9 = 0
@@ -3091,21 +3091,25 @@ function json_model_19(val, path, rep)
                     let tpval_2 = pval_9
                     if (tpval_2 == "path")
                     {
+                        // "path"
                         compats_9 &= 0x3
                         shared_must_9 += 1
                     }
                     else if (tpval_2 == "header")
                     {
+                        // "header"
                         compats_9 &= 0xc
                         shared_must_9 += 1
                     }
                     else if (tpval_2 == "query")
                     {
+                        // "query"
                         compats_9 &= 0x30
                         shared_must_9 += 1
                     }
                     else if (tpval_2 == "cookie")
                     {
+                        // "cookie"
                         compats_9 &= 0xc0
                         shared_must_9 += 1
                     }
@@ -3125,38 +3129,6 @@ function json_model_19(val, path, rep)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.name]", path])
                 shared_must_9 += 1
             }
-            else if (prop_9 == "schema")
-            {
-                // .'$Parameter'.'|'.*.schema
-                res = json_model_33(pval_9, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$Parameter'.'|'.*.schema]", path])
-                compats_9 &= 0x55
-                must_0_9 += 1
-                must_2_4 += 1
-                must_4_0 += 1
-                must_6_0 += 1
-            }
-            else if (prop_9 == "content")
-            {
-                // .'$Parameter'.'|'.*.content
-                // .'$Parameter'.'|'.*.content.'@'
-                res = _jm_obj_26(pval_9, path, rep)
-                if (res)
-                {
-                    let ival_1 = Object.keys(pval_9).length
-                    res = ival_1 == 1
-                    if (! res)
-                        rep !== null && rep.push(["constraints failed [.'$Parameter'.'|'.*.content]", path])
-                }
-                else
-                    rep !== null && rep.push(["unexpected element [.'$Parameter'.'|'.*.content.'@']", path])
-                compats_9 &= 0xaa
-                must_1_9 += 1
-                must_3_1 += 1
-                must_5_0 += 1
-                must_7_0 += 1
-            }
             else if (prop_9 == "style")
             {
                 // .'$Parameter'.'|'.*.style
@@ -3164,18 +3136,25 @@ function json_model_19(val, path, rep)
                 {
                     let tpval_3 = pval_9
                     if (tpval_3 == "matrix")
+                        // "matrix"
                         compats_9 &= 0x3
                     else if (tpval_3 == "label")
+                        // "label"
                         compats_9 &= 0x3
                     else if (tpval_3 == "simple")
+                        // "simple"
                         compats_9 &= 0xf
                     else if (tpval_3 == "form")
+                        // "form"
                         compats_9 &= 0xf0
                     else if (tpval_3 == "spaceDelimited")
+                        // "spaceDelimited"
                         compats_9 &= 0x30
                     else if (tpval_3 == "pipeDelimited")
+                        // "pipeDelimited"
                         compats_9 &= 0x30
                     else if (tpval_3 == "deepObject")
+                        // "deepObject"
                         compats_9 &= 0x30
                     else
                         // unexpected const value
@@ -3212,6 +3191,38 @@ function json_model_19(val, path, rep)
                 res = typeof pval_9 == 'boolean'
                 if (! res)
                     rep !== null && rep.push(["not a bool [.'$Parameter'.'|'.*.allowEmptyValue]", path])
+            }
+            else if (prop_9 == "schema")
+            {
+                // .'$Parameter'.'|'.*.schema
+                res = json_model_33(pval_9, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$Parameter'.'|'.*.schema]", path])
+                compats_9 &= 0x55
+                must_0_9 += 1
+                must_2_4 += 1
+                must_4_0 += 1
+                must_6_0 += 1
+            }
+            else if (prop_9 == "content")
+            {
+                // .'$Parameter'.'|'.*.content
+                // .'$Parameter'.'|'.*.content.'@'
+                res = _jm_obj_26(pval_9, path, rep)
+                if (res)
+                {
+                    let ival_1 = Object.keys(pval_9).length
+                    res = ival_1 == 1
+                    if (! res)
+                        rep !== null && rep.push(["constraints failed [.'$Parameter'.'|'.*.content]", path])
+                }
+                else
+                    rep !== null && rep.push(["unexpected element [.'$Parameter'.'|'.*.content.'@']", path])
+                compats_9 &= 0xaa
+                must_1_9 += 1
+                must_3_1 += 1
+                must_5_0 += 1
+                must_7_0 += 1
             }
             else if (prop_9 == "example")
             {
@@ -3386,20 +3397,11 @@ function _jm_obj_28(val, path, rep)
             // property pressure: 0.750
             // .'$MediaType'.examples.''.'|'
             res = true
-            let compats_11 = 3
+            let compats_11 = 0x3
             let must_1_11 = 0
             for (const [prop_11, pval_11] of Object.entries(pval))
             {
-                if (prop_11 == "$ref")
-                {
-                    // .'$MediaType'.examples.''.'|'.*.'$ref'
-                    res = typeof pval_11 == 'string' && jm_is_url_rel(pval_11, (path ? lpath_42 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path ? lpath_42 : null)])
-                    compats_11 &= 0x2
-                    must_1_11 += 1
-                }
-                else if (prop_11 == "summary")
+                if (prop_11 == "summary")
                 {
                     // .'$MediaType'.examples.''.'|'.*.summary
                     res = typeof pval_11 == 'string'
@@ -3412,6 +3414,15 @@ function _jm_obj_28(val, path, rep)
                     res = typeof pval_11 == 'string'
                     if (! res)
                         rep !== null && rep.push(["unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.description]", (path ? lpath_42 : null)])
+                }
+                else if (prop_11 == "$ref")
+                {
+                    // .'$MediaType'.examples.''.'|'.*.'$ref'
+                    res = typeof pval_11 == 'string' && jm_is_url_rel(pval_11, (path ? lpath_42 : null), rep)
+                    if (! res)
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path ? lpath_42 : null)])
+                    compats_11 &= 0x2
+                    must_1_11 += 1
                 }
                 else if (prop_11 == "value")
                 {
@@ -3929,11 +3940,18 @@ function _jm_obj_32(val, path, rep)
                 // property pressure: 0.643
                 // .'$Responses'.'&'.0.default.'|'
                 res = true
-                let compats_12 = 3
+                let compats_12 = 0x3
                 let must_1_12 = 0
                 for (const [prop_12, pval_12] of Object.entries(pval))
                 {
-                    if (prop_12 == "$ref")
+                    if (prop_12 == "description")
+                    {
+                        // .'$Responses'.'&'.0.default.'|'.*.description
+                        res = typeof pval_12 == 'string'
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path ? lpath_47 : null)])
+                    }
+                    else if (prop_12 == "$ref")
                     {
                         // .'$Responses'.'&'.0.default.'|'.*.'$ref'
                         res = typeof pval_12 == 'string' && jm_is_url_rel(pval_12, (path ? lpath_47 : null), rep)
@@ -3941,13 +3959,6 @@ function _jm_obj_32(val, path, rep)
                             rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.default.'|'.*.'$ref']", (path ? lpath_47 : null)])
                         compats_12 &= 0x2
                         must_1_12 += 1
-                    }
-                    else if (prop_12 == "description")
-                    {
-                        // .'$Responses'.'&'.0.default.'|'.*.description
-                        res = typeof pval_12 == 'string'
-                        if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path ? lpath_47 : null)])
                     }
                     else if (prop_12 == "links")
                     {
@@ -4029,11 +4040,18 @@ function _jm_obj_32(val, path, rep)
                 // property pressure: 0.643
                 // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'
                 res = true
-                let compats_13 = 3
+                let compats_13 = 0x3
                 let must_1_13 = 0
                 for (const [prop_13, pval_13] of Object.entries(pval))
                 {
-                    if (prop_13 == "$ref")
+                    if (prop_13 == "description")
+                    {
+                        // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
+                        res = typeof pval_13 == 'string'
+                        if (! res)
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? lpath_47 : null)])
+                    }
+                    else if (prop_13 == "$ref")
                     {
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
                         res = typeof pval_13 == 'string' && jm_is_url_rel(pval_13, (path ? lpath_47 : null), rep)
@@ -4041,13 +4059,6 @@ function _jm_obj_32(val, path, rep)
                             rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", (path ? lpath_47 : null)])
                         compats_13 &= 0x2
                         must_1_13 += 1
-                    }
-                    else if (prop_13 == "description")
-                    {
-                        // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
-                        res = typeof pval_13 == 'string'
-                        if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? lpath_47 : null)])
                     }
                     else if (prop_13 == "links")
                     {
@@ -4484,30 +4495,12 @@ function json_model_28(val, path, rep)
         // property pressure: 0.857
         // .'$Link'.'|'
         res = true
-        let compats_14 = 3
+        let compats_14 = 0x3
         let must_0_14 = 0
         let must_1_14 = 0
         for (const [prop_14, pval_14] of Object.entries(val))
         {
-            if (prop_14 == "operationId")
-            {
-                // .'$Link'.'|'.*.operationId
-                res = typeof pval_14 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Link'.'|'.*.operationId]", path])
-                compats_14 &= 0x2
-                must_1_14 += 1
-            }
-            else if (prop_14 == "operationRef")
-            {
-                // .'$Link'.'|'.*.operationRef
-                res = typeof pval_14 == 'string'
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Link'.'|'.*.operationRef]", path])
-                compats_14 &= 0x1
-                must_0_14 += 1
-            }
-            else if (prop_14 == "server")
+            if (prop_14 == "server")
             {
                 // .'$Link'.'|'.*.server
                 res = json_model_8(pval_14, path, rep)
@@ -4527,6 +4520,24 @@ function json_model_28(val, path, rep)
             else if (prop_14 == "requestBody")
                 // .'$Link'.'|'.*.requestBody
                 res = true
+            else if (prop_14 == "operationId")
+            {
+                // .'$Link'.'|'.*.operationId
+                res = typeof pval_14 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Link'.'|'.*.operationId]", path])
+                compats_14 &= 0x2
+                must_1_14 += 1
+            }
+            else if (prop_14 == "operationRef")
+            {
+                // .'$Link'.'|'.*.operationRef
+                res = typeof pval_14 == 'string'
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$Link'.'|'.*.operationRef]", path])
+                compats_14 &= 0x1
+                must_0_14 += 1
+            }
             else if (prop_14.startsWith("x-"))
                 // .'$Link'.'|'.*.'/^x-/'
                 res = true
@@ -4581,20 +4592,11 @@ function _jm_obj_42(val, path, rep)
             // property pressure: 0.750
             // .'$Header'.'|'.*.examples.''.'|'
             res = true
-            let compats_16 = 3
+            let compats_16 = 0x3
             let must_1_16 = 0
             for (const [prop_16, pval_16] of Object.entries(pval))
             {
-                if (prop_16 == "$ref")
-                {
-                    // .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = typeof pval_16 == 'string' && jm_is_url_rel(pval_16, (path ? lpath_60 : null), rep)
-                    if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_60 : null)])
-                    compats_16 &= 0x2
-                    must_1_16 += 1
-                }
-                else if (prop_16 == "summary")
+                if (prop_16 == "summary")
                 {
                     // .'$Header'.'|'.*.examples.''.'|'.*.summary
                     res = typeof pval_16 == 'string'
@@ -4607,6 +4609,15 @@ function _jm_obj_42(val, path, rep)
                     res = typeof pval_16 == 'string'
                     if (! res)
                         rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_60 : null)])
+                }
+                else if (prop_16 == "$ref")
+                {
+                    // .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
+                    res = typeof pval_16 == 'string' && jm_is_url_rel(pval_16, (path ? lpath_60 : null), rep)
+                    if (! res)
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_60 : null)])
+                    compats_16 &= 0x2
+                    must_1_16 += 1
                 }
                 else if (prop_16 == "value")
                 {
@@ -4695,38 +4706,12 @@ function json_model_29(val, path, rep)
         // property pressure: 0.727
         // .'$Header'.'|'
         res = true
-        let compats_15 = 3
+        let compats_15 = 0x3
         let must_0_15 = 0
         let must_1_15 = 0
         for (const [prop_15, pval_15] of Object.entries(val))
         {
-            if (prop_15 == "schema")
-            {
-                // .'$Header'.'|'.*.schema
-                res = json_model_33(pval_15, path, rep)
-                if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$Header'.'|'.*.schema]", path])
-                compats_15 &= 0x1
-                must_0_15 += 1
-            }
-            else if (prop_15 == "content")
-            {
-                // .'$Header'.'|'.*.content
-                // .'$Header'.'|'.*.content.'@'
-                res = _jm_obj_43(pval_15, path, rep)
-                if (res)
-                {
-                    let ival_2 = Object.keys(pval_15).length
-                    res = ival_2 == 1
-                    if (! res)
-                        rep !== null && rep.push(["constraints failed [.'$Header'.'|'.*.content]", path])
-                }
-                else
-                    rep !== null && rep.push(["unexpected element [.'$Header'.'|'.*.content.'@']", path])
-                compats_15 &= 0x2
-                must_1_15 += 1
-            }
-            else if (prop_15 == "style")
+            if (prop_15 == "style")
             {
                 // .'$Header'.'|'.*.style
                 res = typeof pval_15 == 'string' && pval_15 == "simple"
@@ -4753,6 +4738,32 @@ function json_model_29(val, path, rep)
                 res = typeof pval_15 == 'string'
                 if (! res)
                     rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.description]", path])
+            }
+            else if (prop_15 == "schema")
+            {
+                // .'$Header'.'|'.*.schema
+                res = json_model_33(pval_15, path, rep)
+                if (! res)
+                    rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$Header'.'|'.*.schema]", path])
+                compats_15 &= 0x1
+                must_0_15 += 1
+            }
+            else if (prop_15 == "content")
+            {
+                // .'$Header'.'|'.*.content
+                // .'$Header'.'|'.*.content.'@'
+                res = _jm_obj_43(pval_15, path, rep)
+                if (res)
+                {
+                    let ival_2 = Object.keys(pval_15).length
+                    res = ival_2 == 1
+                    if (! res)
+                        rep !== null && rep.push(["constraints failed [.'$Header'.'|'.*.content]", path])
+                }
+                else
+                    rep !== null && rep.push(["unexpected element [.'$Header'.'|'.*.content.'@']", path])
+                compats_15 &= 0x2
+                must_1_15 += 1
             }
             else if (prop_15 == "example")
             {

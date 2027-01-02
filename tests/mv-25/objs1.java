@@ -76,7 +76,7 @@ public class objs1 extends ModelChecker
             // property pressure: 0.500
             // .'$objs0#furniture'.'|'
             res = true;
-            long compats_0 = 3;
+            long compats_0 = 0x3;
             long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;
@@ -93,11 +93,13 @@ public class objs1 extends ModelChecker
                         String tpval_0 = json.asString(pval_0);
                         if (tpval_0.compareTo("table") == 0)
                         {
+                            // "table"
                             compats_0 &= 0x1;
                             shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("chair") == 0)
                         {
+                            // "chair"
                             compats_0 &= 0x2;
                             shared_must_0 += 1;
                         }

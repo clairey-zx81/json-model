@@ -128,14 +128,20 @@ sub json_model_5($$$)
         # property pressure: 0.667
         # .'$Ee'.'|'
         $res = 1;
-        my $compats_0 = 3;
+        my $compats_0 = 0x3;
         my $must_0_0 = 0;
         my $must_1_0 = 0;
         scalar keys %$val;
         for my $prop_0 (sort keys %$val)
         {
             my $pval_0 = $$val{$prop_0};
-            if ($prop_0 eq "X")
+            if ($prop_0 eq "Z")
+            {
+                # .'$Ee'.'|'.*.Z
+                $res = jm_is_string($pval_0);
+                push @$rep, ["unexpected value for model \"\" [.'\$Ee'.'|'.*.Z]", $path] if defined $rep and not $res;
+            }
+            elsif ($prop_0 eq "X")
             {
                 # .'$Ee'.'|'.*.X
                 $res = jm_is_string($pval_0);
@@ -150,12 +156,6 @@ sub json_model_5($$$)
                 push @$rep, ["unexpected value for model \"\" [.'\$Ee'.'|'.*.Y]", $path] if defined $rep and not $res;
                 $compats_0 &= 0x2;
                 $must_1_0++;
-            }
-            elsif ($prop_0 eq "Z")
-            {
-                # .'$Ee'.'|'.*.Z
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.'\$Ee'.'|'.*.Z]", $path] if defined $rep and not $res;
             }
             else
             {

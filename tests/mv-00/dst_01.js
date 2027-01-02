@@ -13,7 +13,7 @@ function json_model_1(val, path, rep)
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
         res = true
-        let compats_0 = 63
+        let compats_0 = 0x3f
         let shared_must_0 = 0
         let must_0_0 = 0
         let must_1_0 = 0

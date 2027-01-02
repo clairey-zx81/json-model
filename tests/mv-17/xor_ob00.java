@@ -29,7 +29,7 @@ public class xor_ob00 extends ModelChecker
             // property pressure: 0.500
             // .'$Aa'.'|'
             res = true;
-            long compats_0 = 3;
+            long compats_0 = 0x3;
             long must_0_0 = 0;
             long must_1_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
@@ -105,7 +105,7 @@ public class xor_ob00 extends ModelChecker
             // property pressure: 0.500
             // .'$Bb'.'|'
             res = true;
-            long compats_1 = 3;
+            long compats_1 = 0x3;
             long must_0_1 = 0;
             long must_1_1 = 0;
             Iterator<String> prop_1_loop = json.objectIterator(val);
@@ -182,7 +182,7 @@ public class xor_ob00 extends ModelChecker
             // property pressure: 0.500
             // .'|'
             res = true;
-            long compats_2 = 15;
+            long compats_2 = 0xf;
             long must_0_2 = 0;
             long must_1_2 = 0;
             long must_2_0 = 0;

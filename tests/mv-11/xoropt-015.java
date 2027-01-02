@@ -124,7 +124,7 @@ public class xoropt_015 extends ModelChecker
             // property pressure: 0.667
             // .'$Ee'.'|'
             res = true;
-            long compats_0 = 3;
+            long compats_0 = 0x3;
             long must_0_0 = 0;
             long must_1_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
@@ -132,7 +132,16 @@ public class xoropt_015 extends ModelChecker
             {
                 String prop_0 = prop_0_loop.next();
                 Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("X") == 0)
+                if (prop_0.compareTo("Z") == 0)
+                {
+                    // .'$Ee'.'|'.*.Z
+                    res = json.isString(pval_0);
+                    if (! res)
+                    {
+                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path);
+                    }
+                }
+                else if (prop_0.compareTo("X") == 0)
                 {
                     // .'$Ee'.'|'.*.X
                     res = json.isString(pval_0);
@@ -153,15 +162,6 @@ public class xoropt_015 extends ModelChecker
                     }
                     compats_0 &= 0x2;
                     must_1_0 += 1;
-                }
-                else if (prop_0.compareTo("Z") == 0)
-                {
-                    // .'$Ee'.'|'.*.Z
-                    res = json.isString(pval_0);
-                    if (! res)
-                    {
-                        if (rep != null) rep.addEntry("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path);
-                    }
                 }
                 else
                 {

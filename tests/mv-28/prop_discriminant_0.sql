@@ -24,7 +24,7 @@ BEGIN
     -- property pressure: 0.444
     -- .'|'
     res := TRUE;
-    compats_0 := 7;
+    compats_0 := 0x7;
     shared_must_0 := 0;
     must_0_0 := 0;
     must_1_0 := 0;
@@ -34,6 +34,10 @@ BEGIN
         -- .'|'.*.a
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         shared_must_0 := shared_must_0 + 1;
+      ELSEIF prop_0 = 'z' THEN
+        -- .'|'.*.z
+        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
+        compats_0 := compats_0 & 0x3;
       ELSEIF prop_0 = 'b' THEN
         -- .'|'.*.b
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
@@ -49,10 +53,6 @@ BEGIN
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
         compats_0 := compats_0 & 0x4;
         must_2_0 := must_2_0 + 1;
-      ELSEIF prop_0 = 'z' THEN
-        -- .'|'.*.z
-        res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;
-        compats_0 := compats_0 & 0x3;
       ELSEIF prop_0 = 'u' THEN
         -- .'|'.*.u
         res := JSONB_TYPEOF(pval_0) = 'number' AND (pval_0)::NUMERIC(24) = (pval_0)::FLOAT8 AND (pval_0)::INT8 >= 0;

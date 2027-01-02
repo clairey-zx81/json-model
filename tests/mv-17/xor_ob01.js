@@ -21,7 +21,7 @@ function json_model_2(val, path, rep)
         // property pressure: 0.500
         // .'$Bb'.'|'
         res = true
-        let compats_0 = 3
+        let compats_0 = 0x3
         let must_0_0 = 0
         let must_1_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
@@ -86,7 +86,7 @@ function json_model_3(val, path, rep)
         // property pressure: 0.500
         // .'$Cc'.'|'
         res = true
-        let compats_1 = 3
+        let compats_1 = 0x3
         let must_0_1 = 0
         let must_1_1 = 0
         for (const [prop_1, pval_1] of Object.entries(val))
@@ -152,7 +152,7 @@ function json_model_1(val, path, rep)
         // property pressure: 0.583
         // .'|'
         res = true
-        let compats_2 = 15
+        let compats_2 = 0xf
         let must_0_2 = 0
         let must_1_2 = 0
         let must_2_0 = 0

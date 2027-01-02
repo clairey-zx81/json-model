@@ -21,7 +21,7 @@ public class dst_03 extends ModelChecker
         if (json.isObject(val))
         {
             res = true;
-            long compats_0 = 3;
+            long compats_0 = 0x3;
             long shared_must_0 = 0;
             long must_1_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);

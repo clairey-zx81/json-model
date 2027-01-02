@@ -21,7 +21,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.323
         // .'|'
         res = true;
-        int64_t compats_0 = 31;
+        int64_t compats_0 = 0x1f;
         int64_t must_0_0 = 0;
         int64_t must_1_0 = 0;
         int64_t must_2_0 = 0;

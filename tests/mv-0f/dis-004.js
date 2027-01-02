@@ -21,7 +21,7 @@ function json_model_2(val, path, rep)
         // property pressure: 0.500
         // .'$Aa'.'|'
         res = true
-        let compats_0 = 3
+        let compats_0 = 0x3
         let must_0_0 = 0
         let must_1_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))

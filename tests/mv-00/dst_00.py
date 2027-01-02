@@ -23,7 +23,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     if isinstance(val, dict):
         res = True
-        compats_0: int = 3
+        compats_0: int = 0x3
         shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0

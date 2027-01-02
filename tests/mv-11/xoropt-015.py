@@ -96,11 +96,16 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.667
         # .'$Ee'.'|'
         res = True
-        compats_0: int = 3
+        compats_0: int = 0x3
         must_0_0: int = 0
         must_1_0: int = 0
         for prop_0, pval_0 in val.items():
-            if prop_0 == "X":
+            if prop_0 == "Z":
+                # .'$Ee'.'|'.*.Z
+                res = isinstance(pval_0, str)
+                if not res:
+                    rep is None or rep.append(("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path))
+            elif prop_0 == "X":
                 # .'$Ee'.'|'.*.X
                 res = isinstance(pval_0, str)
                 if not res:
@@ -114,11 +119,6 @@ def json_model_5(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected value for model \"\" [.'$Ee'.'|'.*.Y]", path))
                 compats_0 &= 0x2
                 must_1_0 += 1
-            elif prop_0 == "Z":
-                # .'$Ee'.'|'.*.Z
-                res = isinstance(pval_0, str)
-                if not res:
-                    rep is None or rep.append(("unexpected value for model \"\" [.'$Ee'.'|'.*.Z]", path))
             else:
                 # closed
                 res = False
