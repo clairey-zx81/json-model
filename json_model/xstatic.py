@@ -786,7 +786,7 @@ class CodeGenerator:
             if len(pmust) == ncases:
                 shared_must_props.add(prop)
             cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
-            conds.append(((-len(pmust), -len(pcompat), len(prop.encode("utf8")), prop), cond))
+            conds.append(((-len(pcompat), -len(pmust), len(prop.encode("utf8")), prop), cond))
 
         #
         # const props
@@ -804,7 +804,6 @@ class CodeGenerator:
             del pmust
         # proceed to generate constant handling code
         for prop, (vtype, const_cases) in pconsts.items():
-            p_musts: set[int] = set()
             assert vtype in (str, int)
             tpval = gen.ident("tpval")  # extracted value
             valcode: Block = []
@@ -821,10 +820,11 @@ class CodeGenerator:
             # remaining open cases **not** covered by constant values on prop
             open_others = set(open_models) - vcompats
             # now generate code on each constants
+            vmusts: set[int] = set()
             for cval, (ccompat, cmust) in const_cases.items():
                 test = gen.str_cmp(tpval, "=", gen.const(cval)) if vtype is str else \
                        gen.num_cmp(tpval, "=", gen.const(cval))
-                p_musts |= cmust
+                vmusts |= cmust
                 if len(cmust) == ncases:
                     value_dependent_shared_must = True
                 lcom = gen.lcom(json.dumps(cval)) if vtype is str else []
@@ -851,7 +851,7 @@ class CodeGenerator:
             )
 
             cond = (gen.str_cmp(pname, "=", gen.const(prop)), None, valcode)
-            conds.append(((-len(p_musts), -len(vcompats), len(prop.encode("utf8")), prop), cond))
+            conds.append(((-len(vcompats), -len(vmusts), len(prop.encode("utf8")), prop), cond))
 
         for prop, (pmodel, pcompat) in pmiscs.items():
             lpath = mpath + [None, prop]
@@ -876,7 +876,7 @@ class CodeGenerator:
                 update_compats_musts(prop, pcompat, set())
 
             cond = (test, None, valcode)
-            conds.append(((1, -len(pcompat), len(prop), prop), cond))
+            conds.append(((ncases + 1 - len(pcompat), 1, len(prop), prop), cond))
 
         # final else branch for unexpected props
         if open_models:  # allowed for open objects

@@ -47,17 +47,17 @@ sub json_model_1($$$)
                 $res = jm_is_integer($pval_0) && $pval_0 >= 1;
                 $must_1_0++;
             }
+            elsif ($prop_0 eq "w")
+            {
+                # .'|'.*.w
+                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
+            }
             elsif ($prop_0 eq "u")
             {
                 # .'|'.*.u
                 $res = jm_is_integer($pval_0) && $pval_0 >= 1;
                 $compats_0 &= 0x3;
                 $must_0_0++;
-            }
-            elsif ($prop_0 eq "w")
-            {
-                # .'|'.*.w
-                $res = jm_is_integer($pval_0) && $pval_0 >= 1;
             }
             else
             {

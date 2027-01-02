@@ -51,6 +51,9 @@ public class ob_musts_opts extends ModelChecker
                     res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
                     must_1_0 += 1;
                 }
+                else if (prop_0.compareTo("w") == 0)
+                    // .'|'.*.w
+                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
                 else if (prop_0.compareTo("u") == 0)
                 {
                     // .'|'.*.u
@@ -58,9 +61,6 @@ public class ob_musts_opts extends ModelChecker
                     compats_0 &= 0x3;
                     must_0_0 += 1;
                 }
-                else if (prop_0.compareTo("w") == 0)
-                    // .'|'.*.w
-                    res = json.isInteger(pval_0) && json.asLong(pval_0) >= 1;
                 else
                     // closed
                     res = false;

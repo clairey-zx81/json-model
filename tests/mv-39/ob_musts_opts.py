@@ -45,14 +45,14 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
                 # .'|'.*.v
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
                 must_1_0 += 1
+            elif prop_0 == "w":
+                # .'|'.*.w
+                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
             elif prop_0 == "u":
                 # .'|'.*.u
                 res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
                 compats_0 &= 0x3
                 must_0_0 += 1
-            elif prop_0 == "w":
-                # .'|'.*.w
-                res = isinstance(pval_0, int) and not isinstance(pval_0, bool) and pval_0 >= 1
             else:
                 # closed
                 res = False

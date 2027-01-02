@@ -40,6 +40,9 @@ function json_model_1(val, path, rep)
                 res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
                 must_1_0 += 1
             }
+            else if (prop_0 == "w")
+                // .'|'.*.w
+                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
             else if (prop_0 == "u")
             {
                 // .'|'.*.u
@@ -47,9 +50,6 @@ function json_model_1(val, path, rep)
                 compats_0 &= 0x3
                 must_0_0 += 1
             }
-            else if (prop_0 == "w")
-                // .'|'.*.w
-                res = typeof pval_0 == 'number' && Number.isInteger(pval_0) && pval_0 >= 1
             else
                 // closed
                 res = false

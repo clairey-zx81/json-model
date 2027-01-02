@@ -16,9 +16,9 @@
 - [x] model: fix or-bag unoptimized regex
 - [x] static: extend pressure computation to include constants
 - [x] static: show string constants as comments in or-bag gen code
+- [x] static: or-bag sort prop checks by compat then must
 - [ ] static: generate merged conditions for identical branches in or-bag gen code
 - [ ] static: avoid non necessary `res = true` in some cases? see openapi `$Parameter`
-- [ ] static: or-bag sort by compat or must first?
 - [ ] gen: move hexa hint to const
 - [ ] front: add compilation options as comments to generated code
 - [ ] static: improve startswith regex option under singleline, eg `/^x\\-.*$/`?
