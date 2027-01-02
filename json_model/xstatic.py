@@ -695,7 +695,7 @@ class CodeGenerator:
     def _is_or_bag(
                 self, jm: JsonModel, model: ModelType, mpath: ModelPath,
                 res: str, val: str, vpath: str, known: set[BoolExpr]|None = None,
-            ) -> tuple(Block, float)|None:
+            ) -> tuple[Block, float]|None:
         """Generate optimized or-bag check, return None if failed."""
 
         assert isinstance(model, dict) and "|" in model and isinstance(model["|"], list)
