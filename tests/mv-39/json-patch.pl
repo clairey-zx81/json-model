@@ -46,31 +46,37 @@ sub json_model_2($$$)
                     my $tpval_0 = $pval_0;
                     if ($tpval_0 eq "add")
                     {
+                        # "add"
                         $compats_0 &= 0x1;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "remove")
                     {
+                        # "remove"
                         $compats_0 &= 0x2;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "replace")
                     {
+                        # "replace"
                         $compats_0 &= 0x4;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "move")
                     {
+                        # "move"
                         $compats_0 &= 0x8;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "copy")
                     {
+                        # "copy"
                         $compats_0 &= 0x10;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "test")
                     {
+                        # "test"
                         $compats_0 &= 0x20;
                         $shared_must_0++;
                     }

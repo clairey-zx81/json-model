@@ -43,31 +43,37 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     const char * tpval_0 = jm_json_string_value(pval_0);
                     if (jm_str_eq_4(tpval_0, 0x00646461))
                     {
+                        // "add"
                         compats_0 &= 0x1;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_7(tpval_0, 0x000065766f6d6572LL))
                     {
+                        // "remove"
                         compats_0 &= 0x2;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_8(tpval_0, 0x006563616c706572LL))
                     {
+                        // "replace"
                         compats_0 &= 0x4;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_5(tpval_0, 0x0000000065766f6dLL))
                     {
+                        // "move"
                         compats_0 &= 0x8;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_5(tpval_0, 0x0000000079706f63LL))
                     {
+                        // "copy"
                         compats_0 &= 0x10;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_5(tpval_0, 0x0000000074736574LL))
                     {
+                        // "test"
                         compats_0 &= 0x20;
                         shared_must_0 += 1;
                     }

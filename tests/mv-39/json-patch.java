@@ -50,31 +50,37 @@ public class json_patch extends ModelChecker
                         String tpval_0 = json.asString(pval_0);
                         if (tpval_0.compareTo("add") == 0)
                         {
+                            // "add"
                             compats_0 &= 0x1;
                             shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("remove") == 0)
                         {
+                            // "remove"
                             compats_0 &= 0x2;
                             shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("replace") == 0)
                         {
+                            // "replace"
                             compats_0 &= 0x4;
                             shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("move") == 0)
                         {
+                            // "move"
                             compats_0 &= 0x8;
                             shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("copy") == 0)
                         {
+                            // "copy"
                             compats_0 &= 0x10;
                             shared_must_0 += 1;
                         }
                         else if (tpval_0.compareTo("test") == 0)
                         {
+                            // "test"
                             compats_0 &= 0x20;
                             shared_must_0 += 1;
                         }

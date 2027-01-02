@@ -827,7 +827,9 @@ class CodeGenerator:
                 p_musts |= cmust
                 if len(cmust) == ncases:
                     value_dependent_shared_must = True
-                vconds.append((test, None, update_compats_musts(prop, ccompat | open_others, cmust)))
+                lcom = gen.lcom(json.dumps(cval)) if vtype is str else []
+                vconds.append((test, None, lcom + update_compats_musts(prop, ccompat | open_others, cmust)))
+                del lcom
 
             # else final branch for non expected constants or type
             final = gen.iand_op(compats, gen.const(mask(open_others))) if open_models else \

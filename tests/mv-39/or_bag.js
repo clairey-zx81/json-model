@@ -72,16 +72,19 @@ function json_model_1(val, path, rep)
                     let tpval_0 = pval_0
                     if (tpval_0 == "a")
                     {
+                        // "a"
                         compats_0 &= 0x3
                         shared_must_0 += 1
                     }
                     else if (tpval_0 == "b")
                     {
+                        // "b"
                         compats_0 &= 0xc
                         shared_must_0 += 1
                     }
                     else if (tpval_0 == "c")
                     {
+                        // "c"
                         compats_0 &= 0x30
                         shared_must_0 += 1
                     }
@@ -106,16 +109,22 @@ function json_model_1(val, path, rep)
                 {
                     let tpval_1 = pval_0
                     if (tpval_1 == "x")
+                        // "x"
                         compats_0 &= 0xf
                     else if (tpval_1 == "y")
+                        // "y"
                         compats_0 &= 0x33
                     else if (tpval_1 == "z")
+                        // "z"
                         compats_0 &= 0x3
                     else if (tpval_1 == "w")
+                        // "w"
                         compats_0 &= 0xc
                     else if (tpval_1 == "u")
+                        // "u"
                         compats_0 &= 0x3c
                     else if (tpval_1 == "t")
+                        // "t"
                         compats_0 &= 0x30
                     else
                         // unexpected const value

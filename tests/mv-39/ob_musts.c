@@ -37,20 +37,24 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     const char * tpval_0 = jm_json_string_value(pval_0);
                     if (jm_str_eq_2(tpval_0, 0x00000041))
                     {
+                        // "A"
                         compats_0 &= 0x1;
                         must_0_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000042))
                     {
+                        // "B"
                         compats_0 &= 0x2;
                         must_1_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000043))
                     {
+                        // "C"
                         compats_0 &= 0x2;
                         must_1_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000044))
+                        // "D"
                         compats_0 &= 0x4;
                     else
                         // unexpected const value

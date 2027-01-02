@@ -34,15 +34,19 @@ BEGIN
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'A' THEN
+            -- "A"
             compats_0 := compats_0 & 0x1;
             must_0_0 := must_0_0 + 1;
           ELSEIF tpval_0 = 'B' THEN
+            -- "B"
             compats_0 := compats_0 & 0x2;
             must_1_0 := must_1_0 + 1;
           ELSEIF tpval_0 = 'C' THEN
+            -- "C"
             compats_0 := compats_0 & 0x2;
             must_1_0 := must_1_0 + 1;
           ELSEIF tpval_0 = 'D' THEN
+            -- "D"
             compats_0 := compats_0 & 0x4;
           ELSE
             -- unexpected const value

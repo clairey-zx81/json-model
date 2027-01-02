@@ -15,7 +15,7 @@
 - [x] bench: reactivate clang-22
 - [x] model: fix or-bag unoptimized regex
 - [x] static: extend pressure computation to include constants
-- [ ] static: show constants as comments in or-bag gen code
+- [x] static: show string constants as comments in or-bag gen code
 - [ ] static: generate merged conditions for identical branches in or-bag gen code
 - [ ] static: avoid non necessary `res = true` in some cases? see openapi `$Parameter`
 - [ ] static: or-bag sort by compat or must first?

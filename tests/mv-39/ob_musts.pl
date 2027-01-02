@@ -43,21 +43,25 @@ sub json_model_1($$$)
                     my $tpval_0 = $pval_0;
                     if ($tpval_0 eq "A")
                     {
+                        # "A"
                         $compats_0 &= 0x1;
                         $must_0_0++;
                     }
                     elsif ($tpval_0 eq "B")
                     {
+                        # "B"
                         $compats_0 &= 0x2;
                         $must_1_0++;
                     }
                     elsif ($tpval_0 eq "C")
                     {
+                        # "C"
                         $compats_0 &= 0x2;
                         $must_1_0++;
                     }
                     elsif ($tpval_0 eq "D")
                     {
+                        # "D"
                         $compats_0 &= 0x4;
                     }
                     else

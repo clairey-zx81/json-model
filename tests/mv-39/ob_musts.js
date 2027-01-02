@@ -36,20 +36,24 @@ function json_model_1(val, path, rep)
                     let tpval_0 = pval_0
                     if (tpval_0 == "A")
                     {
+                        // "A"
                         compats_0 &= 0x1
                         must_0_0 += 1
                     }
                     else if (tpval_0 == "B")
                     {
+                        // "B"
                         compats_0 &= 0x2
                         must_1_0 += 1
                     }
                     else if (tpval_0 == "C")
                     {
+                        // "C"
                         compats_0 &= 0x2
                         must_1_0 += 1
                     }
                     else if (tpval_0 == "D")
+                        // "D"
                         compats_0 &= 0x4
                     else
                         // unexpected const value

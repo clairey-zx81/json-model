@@ -47,20 +47,24 @@ public class ob_musts extends ModelChecker
                         String tpval_0 = json.asString(pval_0);
                         if (tpval_0.compareTo("A") == 0)
                         {
+                            // "A"
                             compats_0 &= 0x1;
                             must_0_0 += 1;
                         }
                         else if (tpval_0.compareTo("B") == 0)
                         {
+                            // "B"
                             compats_0 &= 0x2;
                             must_1_0 += 1;
                         }
                         else if (tpval_0.compareTo("C") == 0)
                         {
+                            // "C"
                             compats_0 &= 0x2;
                             must_1_0 += 1;
                         }
                         else if (tpval_0.compareTo("D") == 0)
+                            // "D"
                             compats_0 &= 0x4;
                         else
                             // unexpected const value

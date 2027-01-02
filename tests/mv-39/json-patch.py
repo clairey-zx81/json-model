@@ -46,21 +46,27 @@ def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
                 if isinstance(pval_0, str):
                     tpval_0: str = pval_0
                     if tpval_0 == "add":
+                        # "add"
                         compats_0 &= 0x1
                         shared_must_0 += 1
                     elif tpval_0 == "remove":
+                        # "remove"
                         compats_0 &= 0x2
                         shared_must_0 += 1
                     elif tpval_0 == "replace":
+                        # "replace"
                         compats_0 &= 0x4
                         shared_must_0 += 1
                     elif tpval_0 == "move":
+                        # "move"
                         compats_0 &= 0x8
                         shared_must_0 += 1
                     elif tpval_0 == "copy":
+                        # "copy"
                         compats_0 &= 0x10
                         shared_must_0 += 1
                     elif tpval_0 == "test":
+                        # "test"
                         compats_0 &= 0x20
                         shared_must_0 += 1
                     else:

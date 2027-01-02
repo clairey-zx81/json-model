@@ -95,16 +95,19 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                     const char * tpval_0 = jm_json_string_value(pval_0);
                     if (jm_str_eq_2(tpval_0, 0x00000061))
                     {
+                        // "a"
                         compats_0 &= 0x3;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000062))
                     {
+                        // "b"
                         compats_0 &= 0xc;
                         shared_must_0 += 1;
                     }
                     else if (jm_str_eq_2(tpval_0, 0x00000063))
                     {
+                        // "c"
                         compats_0 &= 0x30;
                         shared_must_0 += 1;
                     }
@@ -129,16 +132,22 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 {
                     const char * tpval_1 = jm_json_string_value(pval_0);
                     if (jm_str_eq_2(tpval_1, 0x00000078))
+                        // "x"
                         compats_0 &= 0xf;
                     else if (jm_str_eq_2(tpval_1, 0x00000079))
+                        // "y"
                         compats_0 &= 0x33;
                     else if (jm_str_eq_2(tpval_1, 0x0000007a))
+                        // "z"
                         compats_0 &= 0x3;
                     else if (jm_str_eq_2(tpval_1, 0x00000077))
+                        // "w"
                         compats_0 &= 0xc;
                     else if (jm_str_eq_2(tpval_1, 0x00000075))
+                        // "u"
                         compats_0 &= 0x3c;
                     else if (jm_str_eq_2(tpval_1, 0x00000074))
+                        // "t"
                         compats_0 &= 0x30;
                     else
                         // unexpected const value

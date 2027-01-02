@@ -95,12 +95,15 @@ BEGIN
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_0 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_0 = 'a' THEN
+            -- "a"
             compats_0 := compats_0 & 0x3;
             shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'b' THEN
+            -- "b"
             compats_0 := compats_0 & 0xc;
             shared_must_0 := shared_must_0 + 1;
           ELSEIF tpval_0 = 'c' THEN
+            -- "c"
             compats_0 := compats_0 & 0x30;
             shared_must_0 := shared_must_0 + 1;
           ELSE
@@ -122,16 +125,22 @@ BEGIN
         IF JSONB_TYPEOF(pval_0) = 'string' THEN
           tpval_1 := JSON_VALUE(pval_0, '$' RETURNING TEXT);
           IF tpval_1 = 'x' THEN
+            -- "x"
             compats_0 := compats_0 & 0xf;
           ELSEIF tpval_1 = 'y' THEN
+            -- "y"
             compats_0 := compats_0 & 0x33;
           ELSEIF tpval_1 = 'z' THEN
+            -- "z"
             compats_0 := compats_0 & 0x3;
           ELSEIF tpval_1 = 'w' THEN
+            -- "w"
             compats_0 := compats_0 & 0xc;
           ELSEIF tpval_1 = 'u' THEN
+            -- "u"
             compats_0 := compats_0 & 0x3c;
           ELSEIF tpval_1 = 't' THEN
+            -- "t"
             compats_0 := compats_0 & 0x30;
           ELSE
             -- unexpected const value

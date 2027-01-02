@@ -77,16 +77,19 @@ sub json_model_1($$$)
                     my $tpval_0 = $pval_0;
                     if ($tpval_0 eq "a")
                     {
+                        # "a"
                         $compats_0 &= 0x3;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "b")
                     {
+                        # "b"
                         $compats_0 &= 0xc;
                         $shared_must_0++;
                     }
                     elsif ($tpval_0 eq "c")
                     {
+                        # "c"
                         $compats_0 &= 0x30;
                         $shared_must_0++;
                     }
@@ -120,26 +123,32 @@ sub json_model_1($$$)
                     my $tpval_1 = $pval_0;
                     if ($tpval_1 eq "x")
                     {
+                        # "x"
                         $compats_0 &= 0xf;
                     }
                     elsif ($tpval_1 eq "y")
                     {
+                        # "y"
                         $compats_0 &= 0x33;
                     }
                     elsif ($tpval_1 eq "z")
                     {
+                        # "z"
                         $compats_0 &= 0x3;
                     }
                     elsif ($tpval_1 eq "w")
                     {
+                        # "w"
                         $compats_0 &= 0xc;
                     }
                     elsif ($tpval_1 eq "u")
                     {
+                        # "u"
                         $compats_0 &= 0x3c;
                     }
                     elsif ($tpval_1 eq "t")
                     {
+                        # "t"
                         $compats_0 &= 0x30;
                     }
                     else
