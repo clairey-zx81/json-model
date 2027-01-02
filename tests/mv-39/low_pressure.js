@@ -19,7 +19,7 @@ function json_model_1(val, path, rep)
     // .
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        // property pressure: 0.074
+        // property pressure: 0.038
         // .'|'
         res = true
         let compats_0 = 67108863

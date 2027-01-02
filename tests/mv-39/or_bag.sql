@@ -80,7 +80,7 @@ BEGIN
   -- a bag of objects with commonalities
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
-    -- property pressure: 0.875
+    -- property pressure: 0.667
     -- .'|'
     res := TRUE;
     compats_0 := 63;

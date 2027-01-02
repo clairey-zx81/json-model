@@ -29,7 +29,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
     # low or-bag pressure
     # .
     if isinstance(val, dict):
-        # property pressure: 0.074
+        # property pressure: 0.038
         # .'|'
         res = True
         compats_0: int = 67108863

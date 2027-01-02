@@ -27,7 +27,7 @@ public class low_pressure_2 extends ModelChecker
         // .
         if (json.isObject(val))
         {
-            // property pressure: 0.074
+            // property pressure: 0.038
             // .'|'
             res = true;
             long compats_0 = 67108863;

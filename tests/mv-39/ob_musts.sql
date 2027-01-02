@@ -21,7 +21,7 @@ BEGIN
   -- distinct mandatory props
   -- .
   IF JSONB_TYPEOF(val) = 'object' THEN
-    -- property pressure: 0.667
+    -- property pressure: 0.556
     -- .'|'
     res := TRUE;
     compats_0 := 7;

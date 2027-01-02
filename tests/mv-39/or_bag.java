@@ -57,7 +57,7 @@ public class or_bag extends ModelChecker
         // .
         if (json.isObject(val))
         {
-            // property pressure: 0.875
+            // property pressure: 0.667
             // .'|'
             res = true;
             long compats_0 = 63;

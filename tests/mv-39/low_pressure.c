@@ -18,7 +18,7 @@ static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .
     if (likely(json_is_object(val)))
     {
-        // property pressure: 0.074
+        // property pressure: 0.038
         // .'|'
         res = true;
         int64_t compats_0 = 67108863;
