@@ -107,7 +107,9 @@ jmc.tag: .build.jmc
 .PHONY: jmc.push
 jmc.push: jmc.tag
 	# if needed: docker login
-	$(POD) push -a $(ZX80)/jmc
+	$(POD) push $(ZX80)/jmc:$(TAG)
+	$(POD) push $(ZX80)/jmc:$(BRANCH)
+	[ "$(BRANCH)" = "main" ] && $(POD) push $(ZX80)/jmc:$$(JMC=$(BRANCH) ./jmc --version)
 
 .PHONY: base.push
 base.push: .build.base
@@ -116,8 +118,8 @@ base.push: .build.base
 
 .PHONY: quick-jmc.push
 quick-jmc.push: jmc.tag
-	$(POD) push $(ZX80)/jmc:$(BRANCH)
 	$(POD) push $(ZX80)/jmc:$(TAG)
+	$(POD) push $(ZX80)/jmc:$(BRANCH)
 
 #
 # run

@@ -20,11 +20,11 @@
 - [x] gen: move hexa hint to const instead of num cmp
 - [x] optim: improve regex simplification under singleline, eg `/^x-.*$/s`?
 - [x] static: generate merged conditions for identical const branches in or-bag gen code
+- [x] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] static: avoid non necessary `res = true` in some cases? see openapi `$Parameter`
 - [ ] models: add openapi 30 and 32 native models
 - [ ] front: add compilation options as comments to generated code
 - [ ] bench: investigate why some python runs are so slow (helm, cypress, deno, jsconfig, stylecop, unreal)
-- [ ] docker: check `jmc.push` target consistency wrt `latest` tag
 - [ ] model: replacing a definition from `$#` with `*` does not seem to work
 - [ ] iropt: optimize "if ... then X else X" as "X"
 - [ ] iropt: optimize "ifs ... then X ... then X ..." as "if or(...) then X"
