@@ -990,7 +990,6 @@ class CodeGenerator:
         # generate final check code
         if muchecks or smexpr:
             if muchecks:
-                log.warning(f"muchecks: {muchecks}")
                 check = gen.or_op(*muchecks)
                 if smexpr:
                     check = gen.and_op(smexpr, check)
