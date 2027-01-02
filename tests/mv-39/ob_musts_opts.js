@@ -22,7 +22,7 @@ function json_model_1(val, path, rep)
         // property pressure: 0.917
         // .'|'
         res = true
-        let compats_0 = 7
+        let compats_0 = 0x7
         let shared_must_0 = 0
         let must_0_0 = 0
         let must_1_0 = 0

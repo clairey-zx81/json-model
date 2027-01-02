@@ -60,7 +60,7 @@ public class or_bag extends ModelChecker
             // property pressure: 0.667
             // .'|'
             res = true;
-            long compats_0 = 63;
+            long compats_0 = 0x3f;
             long shared_must_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
             while (prop_0_loop.hasNext())

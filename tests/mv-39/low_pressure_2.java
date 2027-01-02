@@ -30,7 +30,7 @@ public class low_pressure_2 extends ModelChecker
             // property pressure: 0.038
             // .'|'
             res = true;
-            long compats_0 = 67108863;
+            long compats_0 = 0x3ffffff;
             long shared_must_0 = 0;
             Iterator<String> prop_0_loop = json.objectIterator(val);
             while (prop_0_loop.hasNext())

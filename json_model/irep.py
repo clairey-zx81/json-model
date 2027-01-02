@@ -151,8 +151,8 @@ class IRep(Language):
     def json_cst(self, j: Jsonable) -> JsonExpr:
         return _j("jc", j=j)
 
-    def const(self, c: Jsonable) -> Expr:
-        return _j("cst", c=c)
+    def const(self, c: Jsonable, hexa: bool = False) -> Expr:
+        return _j("cst", c=c, hexa=hexa)
 
     def has_prop(self, obj: Var, prop: str) -> BoolExpr:
         return _j("hp", obj=_l(obj), prop=prop)
@@ -223,10 +223,8 @@ class IRep(Language):
     def str_cmp(self, e1: StrExpr, op: str, e2: StrExpr) -> BoolExpr:
         return _j("sc", e1=_l(e1), op=op, e2=_l(e2))
 
-    def num_cmp(
-            self, e1: NumExpr, op: str, e2: NumExpr, hexa: bool = False, is_int: bool = True
-        ) -> BoolExpr:
-        return _j("nc", e1=_l(e1), op=op, e2=_l(e2), hexa=hexa, is_int=is_int)
+    def num_cmp(self, e1: NumExpr, op: str, e2: NumExpr, is_int: bool = True) -> BoolExpr:
+        return _j("nc", e1=_l(e1), op=op, e2=_l(e2), is_int=is_int)
 
     def iadd(self, e1: NumExpr, e2: NumExpr) -> NumExpr:
         return _j("+i", e1=_l(e1), e2=_l(e2))
@@ -471,7 +469,7 @@ def _eval(jv: Jsonable, gen: Language) -> Block|Expr:
             case "isa": return gen.is_a(var=ev("var"), tval=_s2t(jv["tval"]), loose=jv["loose"])
             case "esc": return gen.esc(s=jv["s"])
             case "jc": return gen.json_cst(j=jv["j"])
-            case "cst": return gen.const(c=jv["c"])
+            case "cst": return gen.const(c=jv["c"], hexa=jv["hexa"])
             case "hp": return gen.has_prop(obj=ev("obj"), prop=jv["prop"])
             case "pre": return gen.predef(
                 var=ev("var"), name=jv["name"], path=ev("path"), is_str=jv["is_str"], is_val=jv["is_val"]
@@ -505,9 +503,7 @@ def _eval(jv: Jsonable, gen: Language) -> Block|Expr:
                 op=jv["op"], vop=jv["vop"], val=ev("val"), path=ev("path")
             )
             case "sc": return gen.str_cmp(e1=ev("e1"), op=jv["op"], e2=ev("e2"))
-            case "nc": return gen.num_cmp(
-                e1=ev("e1"), op=jv["op"], e2=ev("e2"), hexa=jv["hexa"], is_int=jv["is_int"]
-            )
+            case "nc": return gen.num_cmp(e1=ev("e1"), op=jv["op"], e2=ev("e2"), is_int=jv["is_int"])
             case "+i": return gen.iadd(e1=ev("e1"), e2=ev("e2"))
             case "()": return gen.paren(e=ev("e"))
             case "not": return gen.not_op(e=ev("e"))

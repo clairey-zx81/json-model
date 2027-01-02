@@ -155,11 +155,8 @@ class PLpgSQL(Language):
     def json_cst(self, j: Jsonable) -> JsonExpr:
         return f"JSONB '{json.dumps(j, separators=(',', ':')).translate(self._json_esc_table)}'"
 
-    def const(self, c: Jsonable) -> Expr:
-        if isinstance(c, (list, dict)):
-            return self.json_cst(c)
-        else:
-            return super().const(c)
+    def const(self, c: Jsonable, hexa: bool = False) -> Expr:
+        return self.json_cst(c) if isinstance(c, (list, dict)) else super().const(c, hexa)
 
     def has_prop(self, obj: Var, prop: str) -> BoolExpr:
         return f"{obj} ? {self.esc(prop)}"
@@ -205,22 +202,16 @@ class PLpgSQL(Language):
     def obj_prop_val(self, obj: Var, prop: str|Var, is_var: bool = False) -> JsonExpr:
         return f"{obj} -> {prop}" if is_var else f"{obj} -> {self.esc(prop)}"
 
-    def num_cmp(
-            self, e1: NumExpr, op: str, e2: NumExpr, hexa: bool = False, is_int: bool = False
-        ) -> BoolExpr:
+    def num_cmp(self, e1: NumExpr, op: str, e2: NumExpr, is_int: bool = False) -> BoolExpr:
         if op == ".mo" and not is_int:
             return f"({e1}::NUMERIC % {e2}) = 0.0"
-        return super().num_cmp(e1, op, e2, hexa, is_int)
+        return super().num_cmp(e1, op, e2, is_int)
 
     def iand_op(self, res: Var, e: IntExpr) -> Block:
-        try:
-            se = hex(int(e))
-        except:
-            se = e
-        if se == "0x0":
-            return [ f"{res} := {se};" ]
+        if e == "0x0":
+            return [ f"{res} := {e};" ]
         else:
-            return [ f"{res} := {res} & {se};" ]
+            return [ f"{res} := {res} & {e};" ]
 
     #
     # inlined length computation

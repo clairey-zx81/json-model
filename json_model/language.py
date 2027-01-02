@@ -284,7 +284,7 @@ class Language:
     #
     # constants
     #
-    def const(self, c: Jsonable) -> Expr:
+    def const(self, c: Jsonable, hexa: bool = False) -> Expr:
         """Build a constant expression for a value."""
         if c is None:
             return self._null
@@ -292,12 +292,13 @@ class Language:
             return self._true if c else self._false
         elif isinstance(c, str):
             return self.esc(c)
-        elif isinstance(c, int) and self._clamp_ints:
-            if c > _MAX_INT64:
-                c = _MAX_INT64
-            elif c < _MIN_INT64:
-                c = _MIN_INT64
-            return str(c)
+        elif isinstance(c, int):
+            if self._clamp_ints:
+                if c > _MAX_INT64:
+                    c = _MAX_INT64
+                elif c < _MIN_INT64:
+                    c = _MIN_INT64
+            return hex(c) if hexa else str(c)
         else:
             return str(c)
 
@@ -450,18 +451,9 @@ class Language:
     #
     # inline comparison expressions for numbers
     #
-    def num_cmp(self, e1: NumExpr, op: str, e2: NumExpr,
-                hexa: bool = False, is_int: bool = False) -> BoolExpr:
+    def num_cmp(self, e1: NumExpr, op: str, e2: NumExpr, is_int: bool = False) -> BoolExpr:
         """Numerical comparison."""
         assert op in ("=", "!=", "<", "<=", ">=", ">", ".mo", "&")
-        if hexa:
-            if isinstance(e2, int):
-                e2 = hex(e2)
-            else:
-                try:
-                    e2 = hex(int(e2))
-                except:
-                    pass
         if op == "=":
             return f"{e1} {self._eq} {e2}"
         elif op == "!=":
@@ -590,14 +582,10 @@ class Language:
 
     def iand_op(self, res: Var, e: IntExpr) -> Block:
         """And-update int variable."""
-        try:
-            se = hex(int(e))
-        except:
-            se = e
-        if se == "0x0":
-            return [ f"{res} {self._assign} {se}{self._eoi}" ]
+        if e == "0x0":
+            return [ f"{res} {self._assign} {e}{self._eoi}" ]
         else:
-            return [ f"{res} &= {se}{self._eoi}" ]
+            return [ f"{res} &= {e}{self._eoi}" ]
 
     def inc_var(self, var: Var) -> Block:
         """Increment integer variable."""

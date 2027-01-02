@@ -22,7 +22,7 @@ function json_model_2(val, path, rep)
         // property pressure: 0.500
         // .'$Operation'.'|'
         res = true
-        let compats_0 = 63
+        let compats_0 = 0x3f
         let shared_must_0 = 0
         let must_0_0 = 0
         let must_2_0 = 0

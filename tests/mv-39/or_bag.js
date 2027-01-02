@@ -54,7 +54,7 @@ function json_model_1(val, path, rep)
         // property pressure: 0.667
         // .'|'
         res = true
-        let compats_0 = 63
+        let compats_0 = 0x3f
         let shared_must_0 = 0
         for (const [prop_0, pval_0] of Object.entries(val))
         {

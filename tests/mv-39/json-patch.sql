@@ -26,7 +26,7 @@ BEGIN
     -- property pressure: 0.500
     -- .'$Operation'.'|'
     res := TRUE;
-    compats_0 := 63;
+    compats_0 := 0x3f;
     shared_must_0 := 0;
     must_0_0 := 0;
     must_2_0 := 0;

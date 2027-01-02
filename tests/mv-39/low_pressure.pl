@@ -27,7 +27,7 @@ sub json_model_1($$$)
         # property pressure: 0.038
         # .'|'
         $res = 1;
-        my $compats_0 = 67108863;
+        my $compats_0 = 0x3ffffff;
         my $shared_must_0 = 0;
         my $must_0_0 = 0;
         my $must_1_0 = 0;

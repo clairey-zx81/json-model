@@ -23,7 +23,7 @@ BEGIN
     -- property pressure: 0.917
     -- .'|'
     res := TRUE;
-    compats_0 := 7;
+    compats_0 := 0x7;
     shared_must_0 := 0;
     must_0_0 := 0;
     must_1_0 := 0;

@@ -22,7 +22,7 @@ BEGIN
     -- property pressure: 0.667
     -- .'|'
     res := TRUE;
-    compats_0 := 3;
+    compats_0 := 0x3;
     must_0_0 := 0;
     must_1_0 := 0;
     FOR prop_0, pval_0 IN SELECT * FROM JSONB_EACH(val) LOOP

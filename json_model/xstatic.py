@@ -742,7 +742,7 @@ class CodeGenerator:
             code: Block = []
             if len(icompat) != ncases:
                 needed.add(compats)
-                code += gen.iand_op(compats, gen.const(mask(icompat)))
+                code += gen.iand_op(compats, gen.const(mask(icompat), hexa=True))
             # else property is compatible with all cases
             if prop in shared_must_props or len(imust) == ncases:
                 needed.add(musts)
@@ -755,7 +755,7 @@ class CodeGenerator:
                     code += gen.inc_var(mvar)
             return code
 
-        # build multi-if on property, must/shared/may-only
+        # build multi-if on property with sorting criterion
         conds: tuple[tuple[int, int, int, str], Conditionals] = []
 
         #
@@ -832,7 +832,7 @@ class CodeGenerator:
                 del lcom
 
             # else final branch for non expected constants or type
-            final = gen.iand_op(compats, gen.const(mask(open_others))) if open_models else \
+            final = gen.iand_op(compats, gen.const(mask(open_others), hexa=True)) if open_models else \
                     gen.bool_var(res, gen.false())
 
             # ifs conds then code else final
@@ -896,7 +896,7 @@ class CodeGenerator:
         # exit property loop if no compatible
         if compats in needed:
             body += gen.if_stmt(                                              # if
-                gen.num_cmp(compats, "=", gen.const(0), hexa=True),           #   compats == 0
+                gen.num_cmp(compats, "=", gen.const(0, hexa=True)),           #   compats == 0
                 gen.bool_var(res, gen.false()) +                              # then res = F
                 gen.report(f"no compatible object left [{smpath}]", vpath),   #    and report
                 likely=False,
@@ -911,8 +911,7 @@ class CodeGenerator:
             gen.bool_var(res, gen.true(), declare=False)         # res = False
         )
         if compats in needed:
-            # TODO show const as hexadecimal
-            code += gen.int_var(compats, gen.const(2 ** ncases - 1), declare=True)  # compats = 0xff
+            code += gen.int_var(compats, gen.const(2 ** ncases - 1, hexa=True), declare=True)  # compats = 0xff
         # counters
         for mu in [musts] + cases:
             if mu in needed:
@@ -944,14 +943,14 @@ class CodeGenerator:
                     assert mvar in needed
                     mexpr = gen.num_cmp(gen.get_value(mvar, int), "=", gen.const(n_musts_i))
                     if compats in needed:
-                        muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True), mexpr))
+                        muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i, hexa=True)), mexpr))
                     else:
                         muchecks.append(mexpr)
                 else:
                     # we may still need to check for this case
                     no_must_check.add(i)
             if muchecks and no_must_check and compats in needed:
-                muchecks.insert(0, gen.num_cmp(compats, "&", mask(no_must_check), hexa=True))
+                muchecks.insert(0, gen.num_cmp(compats, "&", gen.const(mask(no_must_check), hexa=True)))
             del no_must_check, n_shared_must
         else:
             # check for each case independently, with guards against var availability
@@ -968,17 +967,18 @@ class CodeGenerator:
                         mval = gen.get_value(mvar, int)
                     mexpr = gen.num_cmp(mval, "=", gen.const(must_cases[i]))
                     if compats in needed:
-                        muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i), hexa=True), mexpr))
+                        muchecks.append(gen.and_op(gen.num_cmp(compats, "&", gen.const(1 << i, hexa=True)), mexpr))
                     else:
                         muchecks.append(mexpr)
                 else:
                     no_must_check.add(i)
             if muchecks and no_must_check and compats in needed:
-                muchecks.insert(0, gen.num_cmp(compats, "&", mask(no_must_check), hexa=True))
+                muchecks.insert(0, gen.num_cmp(compats, "&", gen.const(mask(no_must_check), hexa=True)))
             del no_must_check
         # generate final check code
         if muchecks or smexpr:
             if muchecks:
+                log.warning(f"muchecks: {muchecks}")
                 check = gen.or_op(*muchecks)
                 if smexpr:
                     check = gen.and_op(smexpr, check)
@@ -1208,13 +1208,13 @@ class CodeGenerator:
         if len(codes) == 2:
             first, second = min(codes.keys()), max(codes.keys())
             return gen.if_stmt(
-                gen.num_cmp(var, "<=", first, hexa=True, is_int=True),
+                gen.num_cmp(var, "<=", gen.const(first, hexa=True), is_int=True),
                 codes[first], codes[second]
             )
         else:
             limit = list(sorted(codes.keys()))[len(codes) // 2 - 1]
             return gen.if_stmt(
-                gen.num_cmp(var, "<=", limit, hexa=True, is_int=True),
+                gen.num_cmp(var, "<=", gen.const(limit, hexa=True), is_int=True),
                 self._gen_parts(var, { v: c for v, c in codes.items() if v <= limit }),
                 self._gen_parts(var, { v: c for v, c in codes.items() if v > limit })
             )

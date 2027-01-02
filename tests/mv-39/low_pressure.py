@@ -32,7 +32,7 @@ def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
         # property pressure: 0.038
         # .'|'
         res = True
-        compats_0: int = 67108863
+        compats_0: int = 0x3ffffff
         shared_must_0: int = 0
         must_0_0: int = 0
         must_1_0: int = 0

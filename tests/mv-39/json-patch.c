@@ -24,7 +24,7 @@ static bool json_model_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
         // property pressure: 0.500
         // .'$Operation'.'|'
         res = true;
-        int64_t compats_0 = 63;
+        int64_t compats_0 = 0x3f;
         int64_t shared_must_0 = 0;
         int64_t must_0_0 = 0;
         int64_t must_2_0 = 0;

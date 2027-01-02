@@ -167,11 +167,11 @@ class JavaScript(Language):
     def json_cst(self, j: Jsonable) -> JsonExpr:
         return f"json_loads({self._json_str(j)}, JSON_DECODE_ANY|JSON_ALLOW_NUL, NULL)"
 
-    def const(self, c: Jsonable) -> Expr:
+    def const(self, c: Jsonable, hexa: bool = False) -> Expr:
         if isinstance(c, (list, dict)):
             return self.json_cst(c)
         else:
-            return super().const(c)
+            return super().const(c, hexa)
 
     def obj_prop_val(self, obj: Var, prop: Expr, is_var: bool = False) -> JsonExpr:
         return (

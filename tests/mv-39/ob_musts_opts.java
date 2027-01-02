@@ -30,7 +30,7 @@ public class ob_musts_opts extends ModelChecker
             // property pressure: 0.917
             // .'|'
             res = true;
-            long compats_0 = 7;
+            long compats_0 = 0x7;
             long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;

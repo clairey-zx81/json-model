@@ -163,14 +163,14 @@ class Java(Language):
     def esc(self, s: str) -> StrExpr:
         return json.dumps(s)
 
-    def const(self, c: Jsonable) -> Expr:
+    def const(self, c: Jsonable, hexa: bool = False) -> Expr:
         if isinstance(c, (list, dict)):
             return self.json_cst(c)
         elif isinstance(c, int) and not isinstance(c, bool):
-            return super().const(c) + \
+            return super().const(c, hexa) + \
                 ("" if -2147483648 <= c <= 2147483647 else "L")  # java long constant
         else:
-            return super().const(c)
+            return super().const(c, hexa)
 
     def has_prop(self, obj: Var, prop: str) -> BoolExpr:
         return f"json.objectHasProp({obj}, {self.esc(prop)})"
@@ -292,12 +292,10 @@ class Java(Language):
         else:
             raise Exception(f"str_cmp unexpected operator {op}")
 
-    def num_cmp(
-            self, e1: NumExpr, op: str, e2: NumExpr, hexa: bool = False, is_int: bool = False
-        ) -> BoolExpr:
+    def num_cmp(self, e1: NumExpr, op: str, e2: NumExpr, is_int: bool = False) -> BoolExpr:
         if op == ".mo" and not is_int:
             return f"rt.float_modulo({e1}, {e2}) == 0.0"
-        return super().num_cmp(e1, op, e2, hexa, is_int)
+        return super().num_cmp(e1, op, e2, is_int)
 
     #
     # simple instructions

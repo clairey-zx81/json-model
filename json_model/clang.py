@@ -392,7 +392,7 @@ class CLangJansson(Language):
     def json_cst(self, j: Jsonable) -> JsonExpr:
         return f"json_loads({self._json_str(j)}, JSON_DECODE_ANY|JSON_ALLOW_NUL, NULL)"
 
-    def const(self, c: Jsonable) -> Expr:
+    def const(self, c: Jsonable, hexa: bool = False) -> Expr:
         if isinstance(c, (list, dict)):
             return self.json_cst(c)
         elif isinstance(c, str):
@@ -412,12 +412,12 @@ class CLangJansson(Language):
             elif c == INT32_MAX:
                 cs = "INT32_MAX"
             else:
-                cs = super().const(c)
+                cs = super().const(c, hexa)
                 if c > INT32_MAX or c < INT32_MIN:
                     cs += "LL"
             return cs
         else:
-            return super().const(c)
+            return super().const(c, hexa)
 
     def has_prop(self, obj: Var, prop: str) -> BoolExpr:
         return f"json_object_get({obj}, {self.esc(prop)}) != NULL"
@@ -591,18 +591,12 @@ class CLangJansson(Language):
         else:
             raise Exception(f"str_cmp unexpected operator {op}")
 
-    def num_cmp(
-            self, e1: NumExpr, op: str, e2: NumExpr, hexa: bool = False, is_int: bool = False
-        ) -> BoolExpr:
+    def num_cmp(self, e1: NumExpr, op: str, e2: NumExpr, is_int: bool = False) -> BoolExpr:
         if op == ".mo" and not is_int:
             return f"jm_float_modulo({e1}, {e2}) == 0.0"
         elif op == "&":
-            try:  # try forcing hexa
-                e2 = hex(int(e2))
-            except:
-                pass
             return f"({e1} & {e2})"
-        return super().num_cmp(e1, op, e2, hexa, is_int)
+        return super().num_cmp(e1, op, e2, is_int)
 
     #
     # simple instructions

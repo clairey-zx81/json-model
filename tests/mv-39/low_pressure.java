@@ -30,7 +30,7 @@ public class low_pressure extends ModelChecker
             // property pressure: 0.038
             // .'|'
             res = true;
-            long compats_0 = 67108863;
+            long compats_0 = 0x3ffffff;
             long shared_must_0 = 0;
             long must_0_0 = 0;
             long must_1_0 = 0;

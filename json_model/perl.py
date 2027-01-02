@@ -120,19 +120,15 @@ class Perl(Language):
         return self._val(var)
 
     def num_cmp(
-            self, e1: NumExpr, op: str, e2: NumExpr, hexa: bool = False, is_int: bool = False
+            self, e1: NumExpr, op: str, e2: NumExpr, is_int: bool = False
         ) -> BoolExpr:
         ve1: Expr = self._val(e1)
         if op == ".mo" and not is_int:
             return f"jm_float_modulo({ve1}, {e2}) == 0.0"
         elif op == "&":
-            try:
-                e2 = hex(int(e2))
-            except:
-                pass
             return f"({ve1} & {e2})"
         # use defaults
-        return super().num_cmp(ve1, op, e2, hexa, is_int)
+        return super().num_cmp(ve1, op, e2, is_int)
 
     def str_cmp(self, e1: StrExpr, op: str, e2: StrExpr) -> BoolExpr:
         e1 = self._val(e1)  # type: ignore
@@ -253,13 +249,13 @@ class Perl(Language):
     def assign_prop_fun(self, fun: str, prop: str, mapname: str) -> BoolExpr:
         return f"(${fun} = ${mapname}{{{self._val(prop)}}})"
 
-    def const(self, c: Jsonable) -> Expr:
+    def const(self, c: Jsonable, hexa: bool = False) -> Expr:
         if c is None:
             return "undef"
         elif isinstance(c, bool):
             return "1" if c else "0"
         elif isinstance(c, int):
-            return str(c)
+            return hex(c) if hexa else str(c)
         elif isinstance(c, float):
             return str(c)
         elif isinstance(c, str):

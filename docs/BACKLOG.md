@@ -17,9 +17,10 @@
 - [x] static: extend pressure computation to include constants
 - [x] static: show string constants as comments in or-bag gen code
 - [x] static: or-bag sort prop checks by compat then must
+- [x] gen: move hexa hint to const instead of num cmp
 - [ ] static: generate merged conditions for identical branches in or-bag gen code
 - [ ] static: avoid non necessary `res = true` in some cases? see openapi `$Parameter`
-- [ ] gen: move hexa hint to const
+- [ ] models: add openapi 30 and 32 native models
 - [ ] front: add compilation options as comments to generated code
 - [ ] static: improve startswith regex option under singleline, eg `/^x\\-.*$/`?
 - [ ] bench: investigate why some python runs are so slow (helm, cypress, deno, jsconfig, stylecop, unreal)
@@ -223,8 +224,7 @@
 - [ ] c-backend: generate thread-safe code? option? this currently would require malloc'ed stuff
 - [ ] tests: put generated exe in `/dev/shm` instead of locally from `Makefile`?
 - [ ] static: improve constraint failing message (length, unique…)
-- [ ] schema: inline external references to generate working schemas in more cases? (openapi-311)
-- [ ] perf: geo, ansible meta, openapi
+- [ ] perf: geo, ansible meta
 - [ ] c-backend: multithreading? one one value??
 - [ ] pr: deb and rpm packaging? github package distribution?
 - [ ] pl-backend: run perltidy?

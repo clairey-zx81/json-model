@@ -25,7 +25,7 @@
     "ExprOp": {
       "#": "IR expression operators",
       "|": [
-        {"o": "cst", "c": "$Cst"},
+        {"o": "cst", "c": "$Cst", "hexa": true},
         {"o": "jc", "j": "$ANY"},
         {"o": {"|": ["in", "is", "id", "ol", "al", "sl", "nl", "mko"]}, "var": "$Expr"},
         {"o": "isa", "var": "$Expr", "tval": "$Type", "loose": "$optBool"},
@@ -49,7 +49,7 @@
         {"o": "ct", "val": "$Expr", "path": "$Expr", "op": "$Op", "vop": "$SIFCst"},
         {"o": "sc", "e1": "$Expr", "op": "$Op", "e2": "$Expr"},
         {"o": "+i", "e1": "$Expr", "e2": "$Expr"},
-        {"o": "nc", "e1": "$Expr", "op": "$Op", "e2": "$Expr", "hexa": true, "is_int": true},
+        {"o": "nc", "e1": "$Expr", "op": "$Op", "e2": "$Expr", "is_int": true},
         {"o": "_()", "e": "$Expr"},
         {"o": "not", "e": "$Expr"},
         {"o": "isr"},
