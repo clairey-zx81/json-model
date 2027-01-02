@@ -124,7 +124,7 @@ sub json_model_4($$$)
     # .'$oC'
     if (jm_is_object($val))
     {
-        # property pressure: 1.000
+        # property pressure: 0.750
         # .'$oC'.'|'
         $res = 1;
         my $compats_0 = 3;

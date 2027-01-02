@@ -116,7 +116,7 @@ public class alts_1 extends ModelChecker
         // .'$oC'
         if (json.isObject(val))
         {
-            // property pressure: 1.000
+            // property pressure: 0.750
             // .'$oC'.'|'
             res = true;
             long compats_0 = 3;

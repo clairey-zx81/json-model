@@ -12,8 +12,163 @@ use JSON::JsonModel;
 use constant JMC_VERSION => "2";
 
 
+sub _jm_obj_0($$$);
+sub _jm_obj_1($$$);
+sub _jm_obj_2($$$);
+my %_jm_map_0;
 sub json_model_1($$$);
 my %check_model_map;
+
+# object .movie.'|'.0
+sub _jm_obj_0($$$)
+{
+    my ($val, $path, $rep) = @_;
+    # check close must only props
+    unless (jm_is_object($val))
+    {
+        push @$rep, ["not an object [.movie.'|'.0]", $path] if defined $rep;
+        return 0;
+    }
+    if (jm_obj_size($val) != 2)
+    {
+        push @$rep, ["bad property count [.movie.'|'.0]", $path] if defined $rep;
+        return 0;
+    }
+    my $lpath;
+    my $pval;
+    unless (exists $$val{"t"})
+    {
+        push @$rep, ["missing mandatory prop <t> [.movie.'|'.0]", $path] if defined $rep;
+        return 0;
+    }
+    $lpath = defined $path ? [@{$path}, "t"] : undef;
+    $pval = $$val{"t"};
+    # .movie.'|'.0.t
+    my $res = jm_is_string($pval) && $pval eq "fr";
+    unless ($res)
+    {
+        push @$rep, ["unexpected value for model \"fr\" [.movie.'|'.0.t]", defined $path ? $lpath : undef] if defined $rep;
+        push @$rep, ["unexpected value for mandatory prop <t> [.movie.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
+        return 0;
+    }
+    unless (exists $$val{"titre"})
+    {
+        push @$rep, ["missing mandatory prop <titre> [.movie.'|'.0]", $path] if defined $rep;
+        return 0;
+    }
+    $lpath = defined $path ? [@{$path}, "titre"] : undef;
+    $pval = $$val{"titre"};
+    # .movie.'|'.0.titre
+    $res = jm_is_string($pval);
+    unless ($res)
+    {
+        push @$rep, ["unexpected value for model \"\" [.movie.'|'.0.titre]", defined $path ? $lpath : undef] if defined $rep;
+        push @$rep, ["unexpected value for mandatory prop <titre> [.movie.'|'.0]", defined $path ? $lpath : undef] if defined $rep;
+        return 0;
+    }
+    return 1;
+}
+
+# object .movie.'|'.1
+sub _jm_obj_1($$$)
+{
+    my ($val, $path, $rep) = @_;
+    # check close must only props
+    unless (jm_is_object($val))
+    {
+        push @$rep, ["not an object [.movie.'|'.1]", $path] if defined $rep;
+        return 0;
+    }
+    if (jm_obj_size($val) != 2)
+    {
+        push @$rep, ["bad property count [.movie.'|'.1]", $path] if defined $rep;
+        return 0;
+    }
+    my $lpath;
+    my $pval;
+    unless (exists $$val{"t"})
+    {
+        push @$rep, ["missing mandatory prop <t> [.movie.'|'.1]", $path] if defined $rep;
+        return 0;
+    }
+    $lpath = defined $path ? [@{$path}, "t"] : undef;
+    $pval = $$val{"t"};
+    # .movie.'|'.1.t
+    my $res = jm_is_string($pval) && $pval eq "en";
+    unless ($res)
+    {
+        push @$rep, ["unexpected value for model \"en\" [.movie.'|'.1.t]", defined $path ? $lpath : undef] if defined $rep;
+        push @$rep, ["unexpected value for mandatory prop <t> [.movie.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
+        return 0;
+    }
+    unless (exists $$val{"title"})
+    {
+        push @$rep, ["missing mandatory prop <title> [.movie.'|'.1]", $path] if defined $rep;
+        return 0;
+    }
+    $lpath = defined $path ? [@{$path}, "title"] : undef;
+    $pval = $$val{"title"};
+    # .movie.'|'.1.title
+    $res = jm_is_string($pval);
+    unless ($res)
+    {
+        push @$rep, ["unexpected value for model \"\" [.movie.'|'.1.title]", defined $path ? $lpath : undef] if defined $rep;
+        push @$rep, ["unexpected value for mandatory prop <title> [.movie.'|'.1]", defined $path ? $lpath : undef] if defined $rep;
+        return 0;
+    }
+    return 1;
+}
+
+# object .movie.'|'.2
+sub _jm_obj_2($$$)
+{
+    my ($val, $path, $rep) = @_;
+    # check close must only props
+    unless (jm_is_object($val))
+    {
+        push @$rep, ["not an object [.movie.'|'.2]", $path] if defined $rep;
+        return 0;
+    }
+    if (jm_obj_size($val) != 2)
+    {
+        push @$rep, ["bad property count [.movie.'|'.2]", $path] if defined $rep;
+        return 0;
+    }
+    my $lpath;
+    my $pval;
+    unless (exists $$val{"t"})
+    {
+        push @$rep, ["missing mandatory prop <t> [.movie.'|'.2]", $path] if defined $rep;
+        return 0;
+    }
+    $lpath = defined $path ? [@{$path}, "t"] : undef;
+    $pval = $$val{"t"};
+    # .movie.'|'.2.t
+    my $res = jm_is_string($pval) && $pval eq "ru";
+    unless ($res)
+    {
+        push @$rep, ["unexpected value for model \"ru\" [.movie.'|'.2.t]", defined $path ? $lpath : undef] if defined $rep;
+        push @$rep, ["unexpected value for mandatory prop <t> [.movie.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
+        return 0;
+    }
+    unless (exists $$val{"suti"})
+    {
+        push @$rep, ["missing mandatory prop <suti> [.movie.'|'.2]", $path] if defined $rep;
+        return 0;
+    }
+    $lpath = defined $path ? [@{$path}, "suti"] : undef;
+    $pval = $$val{"suti"};
+    # .movie.'|'.2.suti
+    $res = jm_is_string($pval);
+    unless ($res)
+    {
+        push @$rep, ["unexpected value for model \"\" [.movie.'|'.2.suti]", defined $path ? $lpath : undef] if defined $rep;
+        push @$rep, ["unexpected value for mandatory prop <suti> [.movie.'|'.2]", defined $path ? $lpath : undef] if defined $rep;
+        return 0;
+    }
+    return 1;
+}
+
 
 # check $ (.)
 sub json_model_1($$$)
@@ -34,7 +189,6 @@ sub json_model_1($$$)
     }
     my $lpath;
     my $pval;
-    my $res;
     unless (exists $$val{"movie"})
     {
         push @$rep, ["missing mandatory prop <movie> [.]", $path] if defined $rep;
@@ -43,105 +197,32 @@ sub json_model_1($$$)
     $lpath = defined $path ? [@{$path}, "movie"] : undef;
     $pval = $$val{"movie"};
     # .movie
-    if (jm_is_object($pval))
+    my $res = jm_is_object($pval);
+    if ($res)
     {
-        # property pressure: 0.500
-        # .movie.'|'
-        $res = 1;
-        my $compats_0 = 7;
-        my $shared_must_0 = 0;
-        my $must_0_0 = 0;
-        my $must_1_0 = 0;
-        my $must_2_0 = 0;
-        scalar keys %$pval;
-        for my $prop_0 (sort keys %$pval)
+        my $tag_0;
+        if (defined($tag_0 = $$pval{"t"}))
         {
-            my $pval_0 = $$pval{$prop_0};
-            if ($prop_0 eq "t")
+            my $fun_0 = $_jm_map_0{$tag_0};
+            if (defined($fun_0))
             {
-                # .movie.'|'.*.t
-                if (jm_is_string($pval_0))
-                {
-                    my $tpval_0 = $pval_0;
-                    if ($tpval_0 eq "fr")
-                    {
-                        $compats_0 &= 0x1;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "en")
-                    {
-                        $compats_0 &= 0x2;
-                        $shared_must_0++;
-                    }
-                    elsif ($tpval_0 eq "ru")
-                    {
-                        $compats_0 &= 0x4;
-                        $shared_must_0++;
-                    }
-                    else
-                    {
-                        # unexpected const value
-                        $res = 0;
-                    }
-                }
-                else
-                {
-                    # unexpected value type
-                    $res = 0;
-                }
-            }
-            elsif ($prop_0 eq "suti")
-            {
-                # .movie.'|'.*.suti
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.movie.'|'.*.suti]", defined $path ? $lpath : undef] if defined $rep and not $res;
-                $compats_0 &= 0x4;
-                $must_2_0++;
-            }
-            elsif ($prop_0 eq "title")
-            {
-                # .movie.'|'.*.title
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.movie.'|'.*.title]", defined $path ? $lpath : undef] if defined $rep and not $res;
-                $compats_0 &= 0x2;
-                $must_1_0++;
-            }
-            elsif ($prop_0 eq "titre")
-            {
-                # .movie.'|'.*.titre
-                $res = jm_is_string($pval_0);
-                push @$rep, ["unexpected value for model \"\" [.movie.'|'.*.titre]", defined $path ? $lpath : undef] if defined $rep and not $res;
-                $compats_0 &= 0x1;
-                $must_0_0++;
+                $res = &$fun_0($pval, defined $path ? $lpath : undef, $rep);
             }
             else
             {
-                # closed
                 $res = 0;
-                push @$rep, ["unexpected prop on closed object [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
+                push @$rep, ["tag <t> value not found [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
             }
-            if ($compats_0 == 0x0)
-            {
-                $res = 0;
-                push @$rep, ["no compatible object left [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
-            }
-            last unless $res;
-        }
-        if ($res)
-        {
-            # must checks
-            $res = $shared_must_0 == 1 && (($compats_0 & 0x1) && $must_0_0 == 1 || ($compats_0 & 0x2) && $must_1_0 == 1 || ($compats_0 & 0x4) && $must_2_0 == 1);
-            push @$rep, ["failed mandatory prop check [.movie.'|']", defined $path ? $lpath : undef] if defined $rep and not $res;
         }
         else
         {
-            push @$rep, ["unexpected object [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
+            $res = 0;
+            push @$rep, ["tag prop <t> is missing [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
         }
     }
     else
     {
-        $res = 0;
-        push @$rep, ["unexpected type [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
+        push @$rep, ["value is not an object [.movie.'|']", defined $path ? $lpath : undef] if defined $rep;
     }
     unless ($res)
     {
@@ -161,6 +242,11 @@ sub check_model_init()
     if (!$initialized)
     {
         $initialized = 1;
+        %_jm_map_0 = (
+            "fr" => \&_jm_obj_0,
+            "en" => \&_jm_obj_1,
+            "ru" => \&_jm_obj_2,
+        );
         %check_model_map = (
             "" => \&json_model_1,
         );
@@ -172,6 +258,7 @@ sub check_model_free()
     if ($initialized)
     {
         $initialized = 0;
+        %_jm_map_0 = ();
         %check_model_map = ();
     }
 }

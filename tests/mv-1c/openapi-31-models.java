@@ -19,30 +19,29 @@ public class openapi_31_models extends ModelChecker
 
     public Pattern _jm_re_0_pat = null;
     public Pattern _jm_re_1_pat = null;
-    public Pattern _jm_re_2_pat = null;
     Map<String, Checker> json_model_14_map_pmap;
     Set<Object> _jm_cst_0_set;
-    public Pattern _jm_re_3_pat = null;
+    public Pattern _jm_re_2_pat = null;
     Set<Object> _jm_cst_1_set;
-    public Pattern _jm_re_4_pat = null;
+    public Pattern _jm_re_3_pat = null;
     Map<Object, Checker> _jm_map_0_cmap;
+    public Pattern _jm_re_4_pat = null;
     public Pattern _jm_re_5_pat = null;
     public Pattern _jm_re_6_pat = null;
     public Pattern _jm_re_7_pat = null;
-    public Pattern _jm_re_8_pat = null;
     Set<Object> _jm_cst_2_set;
     public Pattern _jm_xre_0_re_pat = null;
     public Pattern _jm_xre_1_re_pat = null;
+    public Pattern _jm_re_8_pat = null;
     public Pattern _jm_re_9_pat = null;
     public Pattern _jm_re_10_pat = null;
     public Pattern _jm_re_11_pat = null;
-    public Pattern _jm_re_12_pat = null;
     public Pattern _jm_xre_2_re_pat = null;
     public Pattern _jm_xre_3_re_pat = null;
-    public Pattern _jm_re_13_pat = null;
+    public Pattern _jm_re_12_pat = null;
     Set<Object> _jm_cst_3_set;
     Set<Object> _jm_cst_4_set;
-    public Pattern _jm_re_14_pat = null;
+    public Pattern _jm_re_13_pat = null;
     public Map<String, Checker> openapi_31_models_map_pmap;
     public Pattern jm_is_email_pat = null;
     public Pattern jm_is_url_rel_pat = null;
@@ -512,11 +511,6 @@ public class openapi_31_models extends ModelChecker
         return true;
     }
 
-    public boolean _jm_re_1(String val, Path path, Report rep)
-    {
-        return _jm_re_1_pat.matcher(val).find();
-    }
-
     // check $openapi#License (.'$openapi#License')
     public boolean json_model_9(Object val, Path path, Report rep)
     {
@@ -568,8 +562,8 @@ public class openapi_31_models extends ModelChecker
                     compats_1 &= 0x1;
                     must_0_1 += 1;
                 }
-                else if (_jm_re_1(prop_1, path, rep))
-                    // .'$openapi#License'.'|'.*.'/^x\\-.*$/'
+                else if (prop_1.startsWith("x-"))
+                    // .'$openapi#License'.'|'.*.'/^x-/'
                     res = true;
                 else
                 {
@@ -607,9 +601,9 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
-    public boolean _jm_re_2(String val, Path path, Report rep)
+    public boolean _jm_re_1(String val, Path path, Report rep)
     {
-        return _jm_re_2_pat.matcher(val).find();
+        return _jm_re_1_pat.matcher(val).find();
     }
 
     // object .'$openapi#Server'.variables
@@ -662,7 +656,7 @@ public class openapi_31_models extends ModelChecker
                 must_count += 1;
                 // .'$openapi#Server'.url
                 // "/^[^ ]+$/"
-                res = json.isString(pval) && _jm_re_2(json.asString(pval), (path != null ? lpath_3 : null), rep);
+                res = json.isString(pval) && _jm_re_1(json.asString(pval), (path != null ? lpath_3 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected value for model \"/^[^ ]+$/\" [.'$openapi#Server'.url]", (path != null ? lpath_3 : null));
@@ -2619,7 +2613,7 @@ public class openapi_31_models extends ModelChecker
         // .'$openapi#Parameter'
         if (json.isObject(val))
         {
-            // property pressure: 0.786
+            // property pressure: 0.661
             // .'$openapi#Parameter'.'|'
             res = true;
             long compats_6 = 255;
@@ -3339,9 +3333,9 @@ public class openapi_31_models extends ModelChecker
         return true;
     }
 
-    public boolean _jm_re_3(String val, Path path, Report rep)
+    public boolean _jm_re_2(String val, Path path, Report rep)
     {
-        return _jm_re_3_pat.matcher(val).find();
+        return _jm_re_2_pat.matcher(val).find();
     }
 
     // object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
@@ -3589,7 +3583,7 @@ public class openapi_31_models extends ModelChecker
                 }
                 continue;
             }
-            if (_jm_re_3(prop, path, rep))
+            if (_jm_re_2(prop, path, rep))
             {
                 // handle 2 re props
                 // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
@@ -4494,9 +4488,9 @@ public class openapi_31_models extends ModelChecker
         return true;
     }
 
-    public boolean _jm_re_4(String val, Path path, Report rep)
+    public boolean _jm_re_3(String val, Path path, Report rep)
     {
-        return _jm_re_4_pat.matcher(val).find();
+        return _jm_re_3_pat.matcher(val).find();
     }
 
     // object .'$openapi#SecurityScheme'.'|'.1
@@ -4535,7 +4529,7 @@ public class openapi_31_models extends ModelChecker
                 must_count += 1;
                 // .'$openapi#SecurityScheme'.'|'.1.scheme
                 // "/bearer/i"
-                res = json.isString(pval) && _jm_re_4(json.asString(pval), (path != null ? lpath_48 : null), rep);
+                res = json.isString(pval) && _jm_re_3(json.asString(pval), (path != null ? lpath_48 : null), rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path != null ? lpath_48 : null));
@@ -5670,9 +5664,9 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
-    public boolean _jm_re_5(String val, Path path, Report rep)
+    public boolean _jm_re_4(String val, Path path, Report rep)
     {
-        return _jm_re_5_pat.matcher(val).find();
+        return _jm_re_4_pat.matcher(val).find();
     }
 
     // object .'$openapi#model#Element'.'|'.5
@@ -5710,7 +5704,7 @@ public class openapi_31_models extends ModelChecker
                     return false;
                 }
             }
-            else if (_jm_re_5(prop, path, rep))
+            else if (_jm_re_4(prop, path, rep))
                 // handle 1 re props
                 // .'$openapi#model#Element'.'|'.5.'/^#./s'
                 res = true;
@@ -5780,7 +5774,7 @@ public class openapi_31_models extends ModelChecker
                 }
                 continue;
             }
-            if (_jm_re_5(prop, path, rep))
+            if (_jm_re_4(prop, path, rep))
                 // handle 1 re props
                 // .'$openapi#model#Element'.'|'.4.'/^#./s'
                 res = true;
@@ -5861,7 +5855,7 @@ public class openapi_31_models extends ModelChecker
                 }
                 continue;
             }
-            if (_jm_re_5(prop, path, rep))
+            if (_jm_re_4(prop, path, rep))
                 // handle 1 re props
                 // .'$openapi#model#Element'.'|'.3.'/^#./s'
                 res = true;
@@ -5942,7 +5936,7 @@ public class openapi_31_models extends ModelChecker
                 }
                 continue;
             }
-            if (_jm_re_5(prop, path, rep))
+            if (_jm_re_4(prop, path, rep))
                 // handle 1 re props
                 // .'$openapi#model#Element'.'|'.2.'/^#./s'
                 res = true;
@@ -6023,7 +6017,7 @@ public class openapi_31_models extends ModelChecker
                 }
                 continue;
             }
-            if (_jm_re_5(prop, path, rep))
+            if (_jm_re_4(prop, path, rep))
                 // handle 1 re props
                 // .'$openapi#model#Element'.'|'.1.'/^#./s'
                 res = true;
@@ -6047,14 +6041,14 @@ public class openapi_31_models extends ModelChecker
         return true;
     }
 
+    public boolean _jm_re_5(String val, Path path, Report rep)
+    {
+        return _jm_re_5_pat.matcher(val).find();
+    }
+
     public boolean _jm_re_6(String val, Path path, Report rep)
     {
         return _jm_re_6_pat.matcher(val).find();
-    }
-
-    public boolean _jm_re_7(String val, Path path, Report rep)
-    {
-        return _jm_re_7_pat.matcher(val).find();
     }
 
     // object .'$openapi#model#Element'.'|'.0
@@ -6109,11 +6103,11 @@ public class openapi_31_models extends ModelChecker
                 }
                 continue;
             }
-            if (_jm_re_5(prop, path, rep))
+            if (_jm_re_4(prop, path, rep))
                 // handle 3 re props
                 // .'$openapi#model#Element'.'|'.0.'/^#./s'
                 res = true;
-            else if (_jm_re_6(prop, path, rep))
+            else if (_jm_re_5(prop, path, rep))
             {
                 // handle 3 re props
                 // .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
@@ -6124,7 +6118,7 @@ public class openapi_31_models extends ModelChecker
                     return false;
                 }
             }
-            else if (_jm_re_7(prop, path, rep))
+            else if (_jm_re_6(prop, path, rep))
             {
                 // handle 3 re props
                 // .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
@@ -6280,9 +6274,9 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
-    public boolean _jm_re_8(String val, Path path, Report rep)
+    public boolean _jm_re_7(String val, Path path, Report rep)
     {
-        return _jm_re_8_pat.matcher(val).find();
+        return _jm_re_7_pat.matcher(val).find();
     }
 
     // check $openapi#model#Prop (.'$openapi#model#Prop')
@@ -6291,7 +6285,7 @@ public class openapi_31_models extends ModelChecker
         // .'$openapi#model#Prop'
         // .'$openapi#model#Prop'.'|'.0
         // "/^[?!]/"
-        boolean res = json.isString(val) && _jm_re_8(json.asString(val), path, rep);
+        boolean res = json.isString(val) && _jm_re_7(json.asString(val), path, rep);
         if (! res)
         {
             if (rep != null) rep.addEntry("unexpected value for model \"/^[?!]/\" [.'$openapi#model#Prop'.'|'.0]", path);
@@ -6427,9 +6421,9 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
-    public boolean _jm_re_9(String val, Path path, Report rep)
+    public boolean _jm_re_8(String val, Path path, Report rep)
     {
-        return _jm_re_9_pat.matcher(val).find();
+        return _jm_re_8_pat.matcher(val).find();
     }
 
     // check $openapi#model#Url (.'$openapi#model#Url')
@@ -6437,7 +6431,7 @@ public class openapi_31_models extends ModelChecker
     {
         // .'$openapi#model#Url'
         // "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-        boolean res = json.isString(val) && _jm_re_9(json.asString(val), path, rep);
+        boolean res = json.isString(val) && _jm_re_8(json.asString(val), path, rep);
         if (! res)
         {
             if (rep != null) rep.addEntry("unexpected value for model \"/^((file|https?)://.+|\\\\./.*|\\\\.\\\\./.*|[^#]*#.*)$/\" [.'$openapi#model#Url']", path);
@@ -6445,14 +6439,14 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
+    public boolean _jm_re_9(String val, Path path, Report rep)
+    {
+        return _jm_re_9_pat.matcher(val).find();
+    }
+
     public boolean _jm_re_10(String val, Path path, Report rep)
     {
         return _jm_re_10_pat.matcher(val).find();
-    }
-
-    public boolean _jm_re_11(String val, Path path, Report rep)
-    {
-        return _jm_re_11_pat.matcher(val).find();
     }
 
     // check $openapi#model#Identifier (.'$openapi#model#Identifier')
@@ -6464,12 +6458,12 @@ public class openapi_31_models extends ModelChecker
         {
             // .'$openapi#model#Identifier'.'&'.0
             // "/^\\w(\\w|-)*$/"
-            res = _jm_re_11(json.asString(val), path, rep);
+            res = _jm_re_10(json.asString(val), path, rep);
             if (res)
             {
                 // .'$openapi#model#Identifier'.'&'.1
                 // "/[^A-Z0-9]/"
-                res = _jm_re_10(json.asString(val), path, rep);
+                res = _jm_re_9(json.asString(val), path, rep);
                 if (! res)
                 {
                     if (rep != null) rep.addEntry("unexpected value for model \"/[^A-Z0-9]/\" [.'$openapi#model#Identifier'.'&'.1]", path);
@@ -6491,9 +6485,9 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
-    public boolean _jm_re_12(String val, Path path, Report rep)
+    public boolean _jm_re_11(String val, Path path, Report rep)
     {
-        return _jm_re_12_pat.matcher(val).find();
+        return _jm_re_11_pat.matcher(val).find();
     }
 
     // check $openapi#model#StrConst (.'$openapi#model#StrConst')
@@ -6501,7 +6495,7 @@ public class openapi_31_models extends ModelChecker
     {
         // .'$openapi#model#StrConst'
         // "/^[A-Za-z0-9_]/"
-        boolean res = json.isString(val) && _jm_re_12(json.asString(val), path, rep);
+        boolean res = json.isString(val) && _jm_re_11(json.asString(val), path, rep);
         if (! res)
         {
             if (rep != null) rep.addEntry("unexpected value for model \"/^[A-Za-z0-9_]/\" [.'$openapi#model#StrConst']", path);
@@ -6580,9 +6574,9 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
-    public boolean _jm_re_13(String val, Path path, Report rep)
+    public boolean _jm_re_12(String val, Path path, Report rep)
     {
-        return _jm_re_13_pat.matcher(val).find();
+        return _jm_re_12_pat.matcher(val).find();
     }
 
     // check $openapi#model#Name (.'$openapi#model#Name')
@@ -6590,7 +6584,7 @@ public class openapi_31_models extends ModelChecker
     {
         // .'$openapi#model#Name'
         // "/^\\..+$/"
-        boolean res = json.isString(val) && _jm_re_13(json.asString(val), path, rep);
+        boolean res = json.isString(val) && _jm_re_12(json.asString(val), path, rep);
         if (! res)
         {
             if (rep != null) rep.addEntry("unexpected value for model \"/^\\\\..+$/\" [.'$openapi#model#Name']", path);
@@ -6713,9 +6707,9 @@ public class openapi_31_models extends ModelChecker
         return res;
     }
 
-    public boolean _jm_re_14(String val, Path path, Report rep)
+    public boolean _jm_re_13(String val, Path path, Report rep)
     {
-        return _jm_re_14_pat.matcher(val).find();
+        return _jm_re_13_pat.matcher(val).find();
     }
 
     // check $openapi#model#ValConst (.'$openapi#model#ValConst')
@@ -6723,7 +6717,7 @@ public class openapi_31_models extends ModelChecker
     {
         // .'$openapi#model#ValConst'
         // "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-        boolean res = json.isString(val) && _jm_re_14(json.asString(val), path, rep);
+        boolean res = json.isString(val) && _jm_re_13(json.asString(val), path, rep);
         if (! res)
         {
             if (rep != null) rep.addEntry("unexpected value for model \"/^=(null|true|false|[-+]?\\\\d+(\\\\.\\\\d+)?([Ee][-+]?\\\\d+)?)$/\" [.'$openapi#model#ValConst']", path);
@@ -6748,8 +6742,7 @@ public class openapi_31_models extends ModelChecker
         {
             try {
             _jm_re_0_pat = Pattern.compile("^3\\.1\\.\\d+(-.+)?$");
-            _jm_re_1_pat = Pattern.compile("^x\\-.*$");
-            _jm_re_2_pat = Pattern.compile("^[^ ]+$");
+            _jm_re_1_pat = Pattern.compile("^[^ ]+$");
             json_model_14_map_pmap = new HashMap<String, Checker>();
             json_model_14_map_pmap.put("$ref", new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_f_0(o, p, r);} });
             json_model_14_map_pmap.put("delete", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_15(o, p, r);} });
@@ -6769,22 +6762,22 @@ public class openapi_31_models extends ModelChecker
             _jm_cst_0_set.add(json.safeJSON("\"spaceDelimited\""));
             _jm_cst_0_set.add(json.safeJSON("\"pipeDelimited\""));
             _jm_cst_0_set.add(json.safeJSON("\"deepObject\""));
-            _jm_re_3_pat = Pattern.compile("^[1-5](\\d\\d|XX)$");
+            _jm_re_2_pat = Pattern.compile("^[1-5](\\d\\d|XX)$");
             _jm_cst_1_set = new HashSet<Object>();
             _jm_cst_1_set.add(json.safeJSON("\"query\""));
             _jm_cst_1_set.add(json.safeJSON("\"header\""));
             _jm_cst_1_set.add(json.safeJSON("\"cookie\""));
-            _jm_re_4_pat = Pattern.compile("(?i)bearer");
+            _jm_re_3_pat = Pattern.compile("(?i)bearer");
             _jm_map_0_cmap = new HashMap<Object, Checker>();
             _jm_map_0_cmap.put(json.safeJSON("\"apiKey\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_33(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"http\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_34(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"mutualTLS\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_36(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"oauth2\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_37(o, p, r);} });
             _jm_map_0_cmap.put(json.safeJSON("\"openIdConnect\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_38(o, p, r);} });
-            _jm_re_5_pat = Pattern.compile("(?s)^#.");
-            _jm_re_6_pat = Pattern.compile("^(<=|>=|<|>)$");
-            _jm_re_7_pat = Pattern.compile("^(=|!=)$");
-            _jm_re_8_pat = Pattern.compile("^[?!]");
+            _jm_re_4_pat = Pattern.compile("(?s)^#.");
+            _jm_re_5_pat = Pattern.compile("^(<=|>=|<|>)$");
+            _jm_re_6_pat = Pattern.compile("^(=|!=)$");
+            _jm_re_7_pat = Pattern.compile("^[?!]");
             _jm_cst_2_set = new HashSet<Object>();
             _jm_cst_2_set.add(json.safeJSON("\"$STRING\""));
             _jm_cst_2_set.add(json.safeJSON("\"$DATE\""));
@@ -6809,13 +6802,13 @@ public class openapi_31_models extends ModelChecker
             _jm_cst_2_set.add(json.safeJSON("\"$CARD\""));
             _jm_xre_0_re_pat = Pattern.compile("^\\$(?<s1>.*)$");
             _jm_xre_1_re_pat = Pattern.compile("^\\$(?<s1>.*)$");
-            _jm_re_9_pat = Pattern.compile("^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$");
-            _jm_re_10_pat = Pattern.compile("[^A-Z0-9]");
-            _jm_re_11_pat = Pattern.compile("^\\w(\\w|-)*$");
-            _jm_re_12_pat = Pattern.compile("^[A-Za-z0-9_]");
+            _jm_re_8_pat = Pattern.compile("^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$");
+            _jm_re_9_pat = Pattern.compile("[^A-Z0-9]");
+            _jm_re_10_pat = Pattern.compile("^\\w(\\w|-)*$");
+            _jm_re_11_pat = Pattern.compile("^[A-Za-z0-9_]");
             _jm_xre_2_re_pat = Pattern.compile("^/(?<s1>.*)/[a-z]*$");
             _jm_xre_3_re_pat = Pattern.compile("^/(?<s1>.*)/[a-z]*X[a-z]*$");
-            _jm_re_13_pat = Pattern.compile("^\\..+$");
+            _jm_re_12_pat = Pattern.compile("^\\..+$");
             _jm_cst_3_set = new HashSet<Object>();
             _jm_cst_3_set.add(json.safeJSON("null"));
             _jm_cst_3_set.add(json.safeJSON("true"));
@@ -6847,7 +6840,7 @@ public class openapi_31_models extends ModelChecker
             _jm_cst_4_set.add(json.safeJSON("\"$U64\""));
             _jm_cst_4_set.add(json.safeJSON("\"$NONE\""));
             _jm_cst_4_set.add(json.safeJSON("\"$ANY\""));
-            _jm_re_14_pat = Pattern.compile("^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$");
+            _jm_re_13_pat = Pattern.compile("^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$");
             openapi_31_models_map_pmap = new HashMap<String, Checker>();
             openapi_31_models_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_6(o, p, r);} });
             openapi_31_models_map_pmap.put("openapi", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_6(o, p, r);} });
@@ -6868,30 +6861,29 @@ public class openapi_31_models extends ModelChecker
             super.free();
             _jm_re_0_pat = null;
             _jm_re_1_pat = null;
-            _jm_re_2_pat = null;
             json_model_14_map_pmap = null;
             _jm_cst_0_set = null;
-            _jm_re_3_pat = null;
+            _jm_re_2_pat = null;
             _jm_cst_1_set = null;
-            _jm_re_4_pat = null;
+            _jm_re_3_pat = null;
             _jm_map_0_cmap = null;
+            _jm_re_4_pat = null;
             _jm_re_5_pat = null;
             _jm_re_6_pat = null;
             _jm_re_7_pat = null;
-            _jm_re_8_pat = null;
             _jm_cst_2_set = null;
             _jm_xre_0_re_pat = null;
             _jm_xre_1_re_pat = null;
+            _jm_re_8_pat = null;
             _jm_re_9_pat = null;
             _jm_re_10_pat = null;
             _jm_re_11_pat = null;
-            _jm_re_12_pat = null;
             _jm_xre_2_re_pat = null;
             _jm_xre_3_re_pat = null;
-            _jm_re_13_pat = null;
+            _jm_re_12_pat = null;
             _jm_cst_3_set = null;
             _jm_cst_4_set = null;
-            _jm_re_14_pat = null;
+            _jm_re_13_pat = null;
             openapi_31_models_map_pmap = null;
             jm_is_email_pat = null;
             jm_is_url_rel_pat = null;

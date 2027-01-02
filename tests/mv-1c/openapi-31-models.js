@@ -10,30 +10,29 @@ import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
 const _jm_re_0_re = new runtime.RX("^3\\.1\\.\\d+(-.+)?$", "")
-const _jm_re_1_re = new runtime.RX("^x\\-.*$", "")
-const _jm_re_2_re = new runtime.RX("^[^ ]+$", "")
+const _jm_re_1_re = new runtime.RX("^[^ ]+$", "")
 let _jm_cst_0 = new Set()
-const _jm_re_3_re = new runtime.RX("^[1-5](\\d\\d|XX)$", "")
+const _jm_re_2_re = new runtime.RX("^[1-5](\\d\\d|XX)$", "")
 let _jm_cst_1 = new Set()
-const _jm_re_4_re = new runtime.RX("bearer", "i")
+const _jm_re_3_re = new runtime.RX("bearer", "i")
 let _jm_map_0 = new Map()
-const _jm_re_5_re = new runtime.RX("^#.", "s")
-const _jm_re_6_re = new runtime.RX("^(<=|>=|<|>)$", "")
-const _jm_re_7_re = new runtime.RX("^(=|!=)$", "")
-const _jm_re_8_re = new runtime.RX("^[?!]", "")
+const _jm_re_4_re = new runtime.RX("^#.", "s")
+const _jm_re_5_re = new runtime.RX("^(<=|>=|<|>)$", "")
+const _jm_re_6_re = new runtime.RX("^(=|!=)$", "")
+const _jm_re_7_re = new runtime.RX("^[?!]", "")
 let _jm_cst_2 = new Set()
 const _jm_xre_0_re_re = new runtime.RX("^\\$(?<s1>.*)$", "")
 const _jm_xre_1_re_re = new runtime.RX("^\\$(?<s1>.*)$", "")
-const _jm_re_9_re = new runtime.RX("^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$", "")
-const _jm_re_10_re = new runtime.RX("[^A-Z0-9]", "")
-const _jm_re_11_re = new runtime.RX("^\\w(\\w|-)*$", "")
-const _jm_re_12_re = new runtime.RX("^[A-Za-z0-9_]", "")
+const _jm_re_8_re = new runtime.RX("^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$", "")
+const _jm_re_9_re = new runtime.RX("[^A-Z0-9]", "")
+const _jm_re_10_re = new runtime.RX("^\\w(\\w|-)*$", "")
+const _jm_re_11_re = new runtime.RX("^[A-Za-z0-9_]", "")
 const _jm_xre_2_re_re = new runtime.RX("^/(?<s1>.*)/[a-z]*$", "")
 const _jm_xre_3_re_re = new runtime.RX("^/(?<s1>.*)/[a-z]*X[a-z]*$", "")
-const _jm_re_13_re = new runtime.RX("^\\..+$", "")
+const _jm_re_12_re = new runtime.RX("^\\..+$", "")
 let _jm_cst_3 = new Set()
 let _jm_cst_4 = new Set()
-const _jm_re_14_re = new runtime.RX("^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$", "")
+const _jm_re_13_re = new runtime.RX("^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$", "")
 export var check_model_map = new Map()
 const jm_is_email_re = new runtime.RX("^([-+!#$%&'`*/=?^{}|~_a-z0-9]+)(\\.([-+!#$%&'`*/=?^{}|~_a-z0-9]+))*@([a-z0-9][-a-z0-9]{0,62})(\\.([a-z0-9][-a-z0-9]{0,62}))*$", "i")
 const jm_is_url_rel_re = new runtime.RX("^(((https?|s?ftp|rtsps?|s3|cm|oci|amqp|wss)://([\\w.-]+(:[^@\\s]*@)?([-\\w.]*|\\[[a-fA-F0-9:.]+\\])(:\\d+)?)?(/[^/?#\\s]*)*(\\?[^#\\s]*)?(#\\S*)?|file:([^?#\\s:/<>{}()!=*]+)?(/[^?#\\s/]*)*(\\?[^#\\s]*)?(#\\S*)?|(ssh|telnet|mailto):([-+!#$%&'`*/=?^{}|~_a-z0-9]+)(\\.([-+!#$%&'`*/=?^{}|~_a-z0-9]+))*@([a-z0-9][-a-z0-9]{0,62})(\\.([a-z0-9][-a-z0-9]{0,62}))*|urn:[\\w.:-]+)|([^?#\\s:/<>{}()!=*]+)?(/[^?#\\s/]*)*(\\?[^#\\s]*)?(#\\S*)?)$", "")
@@ -447,8 +446,6 @@ function json_model_8(val, path, rep)
     return true
 }
 
-const _jm_re_1 = (s) => _jm_re_1_re.exec(s) !== null
-
 // check $openapi#License (.'$openapi#License')
 function json_model_9(val, path, rep)
 {
@@ -491,8 +488,8 @@ function json_model_9(val, path, rep)
                 compats_1 &= 0x1
                 must_0_1 += 1
             }
-            else if (_jm_re_1(prop_1, path, rep))
-                // .'$openapi#License'.'|'.*.'/^x\\-.*$/'
+            else if (prop_1.startsWith("x-"))
+                // .'$openapi#License'.'|'.*.'/^x-/'
                 res = true
             else
             {
@@ -526,7 +523,7 @@ function json_model_9(val, path, rep)
     return res
 }
 
-const _jm_re_2 = (s) => _jm_re_2_re.exec(s) !== null
+const _jm_re_1 = (s) => _jm_re_1_re.exec(s) !== null
 
 // object .'$openapi#Server'.variables
 function _jm_obj_1(val, path, rep)
@@ -572,7 +569,7 @@ function json_model_10(val, path, rep)
             must_count += 1
             // .'$openapi#Server'.url
             // "/^[^ ]+$/"
-            res = typeof pval == 'string' && _jm_re_2(pval, (path ? lpath_3 : null), rep)
+            res = typeof pval == 'string' && _jm_re_1(pval, (path ? lpath_3 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected value for model \"/^[^ ]+$/\" [.'$openapi#Server'.url]", (path ? lpath_3 : null)])
@@ -2425,7 +2422,7 @@ function json_model_21(val, path, rep)
     // .'$openapi#Parameter'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        // property pressure: 0.786
+        // property pressure: 0.661
         // .'$openapi#Parameter'.'|'
         res = true
         let compats_6 = 255
@@ -3068,7 +3065,7 @@ function _jm_obj_27(val, path, rep)
     return true
 }
 
-const _jm_re_3 = (s) => _jm_re_3_re.exec(s) !== null
+const _jm_re_2 = (s) => _jm_re_2_re.exec(s) !== null
 
 // object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
 function _jm_obj_28(val, path, rep)
@@ -3280,7 +3277,7 @@ function _jm_obj_24(val, path, rep)
             }
             continue
         }
-        if (_jm_re_3(prop, path, rep))
+        if (_jm_re_2(prop, path, rep))
         {
             // handle 2 re props
             // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
@@ -4069,7 +4066,7 @@ function _jm_obj_33(val, path, rep)
     return true
 }
 
-const _jm_re_4 = (s) => _jm_re_4_re.exec(s) !== null
+const _jm_re_3 = (s) => _jm_re_3_re.exec(s) !== null
 
 // object .'$openapi#SecurityScheme'.'|'.1
 function _jm_obj_34(val, path, rep)
@@ -4104,7 +4101,7 @@ function _jm_obj_34(val, path, rep)
             must_count += 1
             // .'$openapi#SecurityScheme'.'|'.1.scheme
             // "/bearer/i"
-            res = typeof pval == 'string' && _jm_re_4(pval, (path ? lpath_48 : null), rep)
+            res = typeof pval == 'string' && _jm_re_3(pval, (path ? lpath_48 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? lpath_48 : null)])
@@ -5137,7 +5134,7 @@ function json_model_73(val, path, rep)
     return res
 }
 
-const _jm_re_5 = (s) => _jm_re_5_re.exec(s) !== null
+const _jm_re_4 = (s) => _jm_re_4_re.exec(s) !== null
 
 // object .'$openapi#model#Element'.'|'.5
 function _jm_obj_47(val, path, rep)
@@ -5171,7 +5168,7 @@ function _jm_obj_47(val, path, rep)
                 return false
             }
         }
-        else if (_jm_re_5(prop, path, rep))
+        else if (_jm_re_4(prop, path, rep))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.5.'/^#./s'
             res = true
@@ -5235,7 +5232,7 @@ function _jm_obj_48(val, path, rep)
             }
             continue
         }
-        if (_jm_re_5(prop, path, rep))
+        if (_jm_re_4(prop, path, rep))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.4.'/^#./s'
             res = true
@@ -5308,7 +5305,7 @@ function _jm_obj_49(val, path, rep)
             }
             continue
         }
-        if (_jm_re_5(prop, path, rep))
+        if (_jm_re_4(prop, path, rep))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.3.'/^#./s'
             res = true
@@ -5381,7 +5378,7 @@ function _jm_obj_50(val, path, rep)
             }
             continue
         }
-        if (_jm_re_5(prop, path, rep))
+        if (_jm_re_4(prop, path, rep))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.2.'/^#./s'
             res = true
@@ -5454,7 +5451,7 @@ function _jm_obj_51(val, path, rep)
             }
             continue
         }
-        if (_jm_re_5(prop, path, rep))
+        if (_jm_re_4(prop, path, rep))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.1.'/^#./s'
             res = true
@@ -5476,9 +5473,9 @@ function _jm_obj_51(val, path, rep)
     return true
 }
 
-const _jm_re_6 = (s) => _jm_re_6_re.exec(s) !== null
+const _jm_re_5 = (s) => _jm_re_5_re.exec(s) !== null
 
-const _jm_re_7 = (s) => _jm_re_7_re.exec(s) !== null
+const _jm_re_6 = (s) => _jm_re_6_re.exec(s) !== null
 
 // object .'$openapi#model#Element'.'|'.0
 function _jm_obj_52(val, path, rep)
@@ -5529,11 +5526,11 @@ function _jm_obj_52(val, path, rep)
             }
             continue
         }
-        if (_jm_re_5(prop, path, rep))
+        if (_jm_re_4(prop, path, rep))
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^#./s'
             res = true
-        else if (_jm_re_6(prop, path, rep))
+        else if (_jm_re_5(prop, path, rep))
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
@@ -5544,7 +5541,7 @@ function _jm_obj_52(val, path, rep)
                 return false
             }
         }
-        else if (_jm_re_7(prop, path, rep))
+        else if (_jm_re_6(prop, path, rep))
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
@@ -5684,7 +5681,7 @@ function json_model_81(val, path, rep)
     return res
 }
 
-const _jm_re_8 = (s) => _jm_re_8_re.exec(s) !== null
+const _jm_re_7 = (s) => _jm_re_7_re.exec(s) !== null
 
 // check $openapi#model#Prop (.'$openapi#model#Prop')
 function json_model_94(val, path, rep)
@@ -5692,7 +5689,7 @@ function json_model_94(val, path, rep)
     // .'$openapi#model#Prop'
     // .'$openapi#model#Prop'.'|'.0
     // "/^[?!]/"
-    let res = typeof val == 'string' && _jm_re_8(val, path, rep)
+    let res = typeof val == 'string' && _jm_re_7(val, path, rep)
     if (! res)
     {
         rep !== null && rep.push(["unexpected value for model \"/^[?!]/\" [.'$openapi#model#Prop'.'|'.0]", path])
@@ -5810,22 +5807,22 @@ function json_model_75(val, path, rep)
     return res
 }
 
-const _jm_re_9 = (s) => _jm_re_9_re.exec(s) !== null
+const _jm_re_8 = (s) => _jm_re_8_re.exec(s) !== null
 
 // check $openapi#model#Url (.'$openapi#model#Url')
 function json_model_69(val, path, rep)
 {
     // .'$openapi#model#Url'
     // "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-    let res = typeof val == 'string' && _jm_re_9(val, path, rep)
+    let res = typeof val == 'string' && _jm_re_8(val, path, rep)
     if (! res)
         rep !== null && rep.push(["unexpected value for model \"/^((file|https?)://.+|\\\\./.*|\\\\.\\\\./.*|[^#]*#.*)$/\" [.'$openapi#model#Url']", path])
     return res
 }
 
-const _jm_re_10 = (s) => _jm_re_10_re.exec(s) !== null
+const _jm_re_9 = (s) => _jm_re_9_re.exec(s) !== null
 
-const _jm_re_11 = (s) => _jm_re_11_re.exec(s) !== null
+const _jm_re_10 = (s) => _jm_re_10_re.exec(s) !== null
 
 // check $openapi#model#Identifier (.'$openapi#model#Identifier')
 function json_model_72(val, path, rep)
@@ -5836,12 +5833,12 @@ function json_model_72(val, path, rep)
     {
         // .'$openapi#model#Identifier'.'&'.0
         // "/^\\w(\\w|-)*$/"
-        res = _jm_re_11(val, path, rep)
+        res = _jm_re_10(val, path, rep)
         if (res)
         {
             // .'$openapi#model#Identifier'.'&'.1
             // "/[^A-Z0-9]/"
-            res = _jm_re_10(val, path, rep)
+            res = _jm_re_9(val, path, rep)
             if (! res)
                 rep !== null && rep.push(["unexpected value for model \"/[^A-Z0-9]/\" [.'$openapi#model#Identifier'.'&'.1]", path])
         }
@@ -5857,14 +5854,14 @@ function json_model_72(val, path, rep)
     return res
 }
 
-const _jm_re_12 = (s) => _jm_re_12_re.exec(s) !== null
+const _jm_re_11 = (s) => _jm_re_11_re.exec(s) !== null
 
 // check $openapi#model#StrConst (.'$openapi#model#StrConst')
 function json_model_77(val, path, rep)
 {
     // .'$openapi#model#StrConst'
     // "/^[A-Za-z0-9_]/"
-    let res = typeof val == 'string' && _jm_re_12(val, path, rep)
+    let res = typeof val == 'string' && _jm_re_11(val, path, rep)
     if (! res)
         rep !== null && rep.push(["unexpected value for model \"/^[A-Za-z0-9_]/\" [.'$openapi#model#StrConst']", path])
     return res
@@ -5929,14 +5926,14 @@ function json_model_78(val, path, rep)
     return res
 }
 
-const _jm_re_13 = (s) => _jm_re_13_re.exec(s) !== null
+const _jm_re_12 = (s) => _jm_re_12_re.exec(s) !== null
 
 // check $openapi#model#Name (.'$openapi#model#Name')
 function json_model_79(val, path, rep)
 {
     // .'$openapi#model#Name'
     // "/^\\..+$/"
-    let res = typeof val == 'string' && _jm_re_13(val, path, rep)
+    let res = typeof val == 'string' && _jm_re_12(val, path, rep)
     if (! res)
         rep !== null && rep.push(["unexpected value for model \"/^\\\\..+$/\" [.'$openapi#model#Name']", path])
     return res
@@ -6047,14 +6044,14 @@ function json_model_71(val, path, rep)
     return res
 }
 
-const _jm_re_14 = (s) => _jm_re_14_re.exec(s) !== null
+const _jm_re_13 = (s) => _jm_re_13_re.exec(s) !== null
 
 // check $openapi#model#ValConst (.'$openapi#model#ValConst')
 function json_model_76(val, path, rep)
 {
     // .'$openapi#model#ValConst'
     // "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-    let res = typeof val == 'string' && _jm_re_14(val, path, rep)
+    let res = typeof val == 'string' && _jm_re_13(val, path, rep)
     if (! res)
         rep !== null && rep.push(["unexpected value for model \"/^=(null|true|false|[-+]?\\\\d+(\\\\.\\\\d+)?([Ee][-+]?\\\\d+)?)$/\" [.'$openapi#model#ValConst']", path])
     return res

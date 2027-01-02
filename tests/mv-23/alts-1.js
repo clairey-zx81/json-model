@@ -112,7 +112,7 @@ function json_model_4(val, path, rep)
     // .'$oC'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        // property pressure: 1.000
+        // property pressure: 0.750
         // .'$oC'.'|'
         res = true
         let compats_0 = 3

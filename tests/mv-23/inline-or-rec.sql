@@ -20,7 +20,7 @@ DECLARE
 BEGIN
   -- .'$ab'
   IF JSONB_TYPEOF(val) = 'object' THEN
-    -- property pressure: 0.667
+    -- property pressure: 0.500
     -- .'$ab'.'|'
     res := TRUE;
     compats_0 := 3;

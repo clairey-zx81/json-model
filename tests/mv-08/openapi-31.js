@@ -10,16 +10,18 @@ import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
 const _jm_re_0_re = new runtime.RX("^3\\.1\\.\\d+(-.+)?$", "")
-const _jm_re_1_re = new runtime.RX("^x\\-.*$", "")
-const _jm_re_2_re = new runtime.RX("^[^ ]+$", "")
+const _jm_re_1_re = new runtime.RX("^[^ ]+$", "")
 let _jm_cst_0 = new Set()
-const _jm_re_3_re = new runtime.RX("^[1-5](\\d\\d|XX)$", "")
-var json_model_33_map = new Map()
 let _jm_cst_1 = new Set()
-const _jm_re_4_re = new runtime.RX("bearer", "i")
-let _jm_cst_2 = new Set()
 let _jm_map_0 = new Map()
+let _jm_cst_2 = new Set()
+const _jm_re_2_re = new runtime.RX("^[1-5](\\d\\d|XX)$", "")
+var json_model_33_map = new Map()
 let _jm_cst_3 = new Set()
+const _jm_re_3_re = new runtime.RX("bearer", "i")
+let _jm_cst_4 = new Set()
+let _jm_map_1 = new Map()
+let _jm_cst_5 = new Set()
 var json_model_62_map = new Map()
 export var check_model_map = new Map()
 const jm_is_email_re = new runtime.RX("^([-+!#$%&'`*/=?^{}|~_a-z0-9]+)(\\.([-+!#$%&'`*/=?^{}|~_a-z0-9]+))*@([a-z0-9][-a-z0-9]{0,62})(\\.([a-z0-9][-a-z0-9]{0,62}))*$", "i")
@@ -526,8 +528,6 @@ function json_model_6(val, path, rep)
     return true
 }
 
-const _jm_re_1 = (s) => _jm_re_1_re.exec(s) !== null
-
 // check $License (.'$License')
 function json_model_7(val, path, rep)
 {
@@ -570,8 +570,8 @@ function json_model_7(val, path, rep)
                 compats_2 &= 0x1
                 must_0_2 += 1
             }
-            else if (_jm_re_1(prop_2, path, rep))
-                // .'$License'.'|'.*.'/^x\\-.*$/'
+            else if (prop_2.startsWith("x-"))
+                // .'$License'.'|'.*.'/^x-/'
                 res = true
             else
             {
@@ -605,7 +605,7 @@ function json_model_7(val, path, rep)
     return res
 }
 
-const _jm_re_2 = (s) => _jm_re_2_re.exec(s) !== null
+const _jm_re_1 = (s) => _jm_re_1_re.exec(s) !== null
 
 // object .'$Server'.variables
 function _jm_obj_2(val, path, rep)
@@ -651,7 +651,7 @@ function json_model_8(val, path, rep)
             must_count += 1
             // .'$Server'.url
             // "/^[^ ]+$/"
-            res = typeof pval == 'string' && _jm_re_2(pval, (path ? lpath_5 : null), rep)
+            res = typeof pval == 'string' && _jm_re_1(pval, (path ? lpath_5 : null), rep)
             if (! res)
             {
                 rep !== null && rep.push(["unexpected value for model \"/^[^ ]+$/\" [.'$Server'.url]", (path ? lpath_5 : null)])
@@ -2685,117 +2685,262 @@ function json_model_17(val, path, rep)
     return true
 }
 
+
+// object .'$inStyles'.'|'.0
+function _jm_obj_21(val, path, rep)
+{
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+    {
+        rep !== null && rep.push(["not an object [.'$inStyles'.'|'.0]", path])
+        return false
+    }
+    let res
+    let must_count = 0
+    for (const [prop, pval] of Object.entries(val))
+    {
+        let lpath_33 = path ? path.concat([prop]) : null
+        if (prop == "in")
+        {
+            // handle must in property
+            must_count += 1
+            // .'$inStyles'.'|'.0.in
+            res = typeof pval == 'string' && pval == "path"
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"_path\" [.'$inStyles'.'|'.0.in]", (path ? lpath_33 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$inStyles'.'|'.0.in]", (path ? lpath_33 : null)])
+                return false
+            }
+            continue
+        }
+        if (prop == "style")
+        {
+            // handle may style property
+            // .'$inStyles'.'|'.0.style
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_0.has(pval)
+            if (! res)
+            {
+                rep !== null && rep.push(["value not in enum [.'$inStyles'.'|'.0.style.'|']", (path ? lpath_33 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$inStyles'.'|'.0.style]", (path ? lpath_33 : null)])
+                return false
+            }
+            continue
+        }
+        rep !== null && rep.push(["unexpected prop [.'$inStyles'.'|'.0]", (path ? lpath_33 : null)])
+        return false
+    }
+    if (must_count != 1)
+    {
+        if (rep !== null)
+        {
+            if (! (val.in !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <in> [.'$inStyles'.'|'.0]", path])
+        }
+        return false
+    }
+    return true
+}
+
+// object .'$inStyles'.'|'.1
+function _jm_obj_22(val, path, rep)
+{
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+    {
+        rep !== null && rep.push(["not an object [.'$inStyles'.'|'.1]", path])
+        return false
+    }
+    let res
+    let must_count = 0
+    for (const [prop, pval] of Object.entries(val))
+    {
+        let lpath_34 = path ? path.concat([prop]) : null
+        if (prop == "in")
+        {
+            // handle must in property
+            must_count += 1
+            // .'$inStyles'.'|'.1.in
+            res = typeof pval == 'string' && pval == "header"
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"_header\" [.'$inStyles'.'|'.1.in]", (path ? lpath_34 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$inStyles'.'|'.1.in]", (path ? lpath_34 : null)])
+                return false
+            }
+            continue
+        }
+        if (prop == "style")
+        {
+            // handle may style property
+            // .'$inStyles'.'|'.1.style
+            res = typeof pval == 'string' && pval == "simple"
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"_simple\" [.'$inStyles'.'|'.1.style]", (path ? lpath_34 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$inStyles'.'|'.1.style]", (path ? lpath_34 : null)])
+                return false
+            }
+            continue
+        }
+        rep !== null && rep.push(["unexpected prop [.'$inStyles'.'|'.1]", (path ? lpath_34 : null)])
+        return false
+    }
+    if (must_count != 1)
+    {
+        if (rep !== null)
+        {
+            if (! (val.in !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <in> [.'$inStyles'.'|'.1]", path])
+        }
+        return false
+    }
+    return true
+}
+
+
+// object .'$inStyles'.'|'.2
+function _jm_obj_23(val, path, rep)
+{
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+    {
+        rep !== null && rep.push(["not an object [.'$inStyles'.'|'.2]", path])
+        return false
+    }
+    let res
+    let must_count = 0
+    for (const [prop, pval] of Object.entries(val))
+    {
+        let lpath_35 = path ? path.concat([prop]) : null
+        if (prop == "in")
+        {
+            // handle must in property
+            must_count += 1
+            // .'$inStyles'.'|'.2.in
+            res = typeof pval == 'string' && pval == "query"
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"_query\" [.'$inStyles'.'|'.2.in]", (path ? lpath_35 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$inStyles'.'|'.2.in]", (path ? lpath_35 : null)])
+                return false
+            }
+            continue
+        }
+        if (prop == "style")
+        {
+            // handle may style property
+            // .'$inStyles'.'|'.2.style
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_1.has(pval)
+            if (! res)
+            {
+                rep !== null && rep.push(["value not in enum [.'$inStyles'.'|'.2.style.'|']", (path ? lpath_35 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$inStyles'.'|'.2.style]", (path ? lpath_35 : null)])
+                return false
+            }
+            continue
+        }
+        rep !== null && rep.push(["unexpected prop [.'$inStyles'.'|'.2]", (path ? lpath_35 : null)])
+        return false
+    }
+    if (must_count != 1)
+    {
+        if (rep !== null)
+        {
+            if (! (val.in !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <in> [.'$inStyles'.'|'.2]", path])
+        }
+        return false
+    }
+    return true
+}
+
+// object .'$inStyles'.'|'.3
+function _jm_obj_24(val, path, rep)
+{
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+    {
+        rep !== null && rep.push(["not an object [.'$inStyles'.'|'.3]", path])
+        return false
+    }
+    let res
+    let must_count = 0
+    for (const [prop, pval] of Object.entries(val))
+    {
+        let lpath_36 = path ? path.concat([prop]) : null
+        if (prop == "in")
+        {
+            // handle must in property
+            must_count += 1
+            // .'$inStyles'.'|'.3.in
+            res = typeof pval == 'string' && pval == "cookie"
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"_cookie\" [.'$inStyles'.'|'.3.in]", (path ? lpath_36 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$inStyles'.'|'.3.in]", (path ? lpath_36 : null)])
+                return false
+            }
+            continue
+        }
+        if (prop == "style")
+        {
+            // handle may style property
+            // .'$inStyles'.'|'.3.style
+            res = typeof pval == 'string' && pval == "form"
+            if (! res)
+            {
+                rep !== null && rep.push(["unexpected value for model \"_form\" [.'$inStyles'.'|'.3.style]", (path ? lpath_36 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$inStyles'.'|'.3.style]", (path ? lpath_36 : null)])
+                return false
+            }
+            continue
+        }
+        rep !== null && rep.push(["unexpected prop [.'$inStyles'.'|'.3]", (path ? lpath_36 : null)])
+        return false
+    }
+    if (must_count != 1)
+    {
+        if (rep !== null)
+        {
+            if (! (val.in !== undefined))
+                rep !== null && rep.push(["missing mandatory prop <in> [.'$inStyles'.'|'.3]", path])
+        }
+        return false
+    }
+    return true
+}
+
+
 // check $inStyles (.'$inStyles')
 function json_model_18(val, path, rep)
 {
-    let res
     // parameter in and styles consistency (4.8.12.3)
     // .'$inStyles'
-    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    let res = val !== null && typeof val == 'object' && !Array.isArray(val)
+    if (res)
     {
-        // property pressure: 1.000
-        // .'$inStyles'.'|'
-        res = true
-        let compats_8 = 15
-        let shared_must_8 = 0
-        for (const [prop_8, pval_8] of Object.entries(val))
+        let tag_0
+        if ((tag_0 = val.in) != null)
         {
-            if (prop_8 == "in")
-            {
-                // .'$inStyles'.'|'.*.in
-                if (typeof pval_8 == 'string')
-                {
-                    let tpval_0 = pval_8
-                    if (tpval_0 == "path")
-                    {
-                        compats_8 &= 0x1
-                        shared_must_8 += 1
-                    }
-                    else if (tpval_0 == "header")
-                    {
-                        compats_8 &= 0x2
-                        shared_must_8 += 1
-                    }
-                    else if (tpval_0 == "query")
-                    {
-                        compats_8 &= 0x4
-                        shared_must_8 += 1
-                    }
-                    else if (tpval_0 == "cookie")
-                    {
-                        compats_8 &= 0x8
-                        shared_must_8 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
-            }
-            else if (prop_8 == "style")
-            {
-                // .'$inStyles'.'|'.*.style
-                if (typeof pval_8 == 'string')
-                {
-                    let tpval_1 = pval_8
-                    if (tpval_1 == "matrix")
-                        compats_8 &= 0x1
-                    else if (tpval_1 == "label")
-                        compats_8 &= 0x1
-                    else if (tpval_1 == "simple")
-                        compats_8 &= 0x3
-                    else if (tpval_1 == "form")
-                        compats_8 &= 0xc
-                    else if (tpval_1 == "spaceDelimited")
-                        compats_8 &= 0x4
-                    else if (tpval_1 == "pipeDelimited")
-                        compats_8 &= 0x4
-                    else if (tpval_1 == "deepObject")
-                        compats_8 &= 0x4
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
-            }
+            let fun_0 = _jm_map_0.get(tag_0)
+            if (fun_0 !== undefined)
+                res = fun_0(val, path, rep)
             else
             {
-                // closed
                 res = false
-                rep !== null && rep.push(["unexpected prop on closed object [.'$inStyles'.'|']", path])
+                rep !== null && rep.push(["tag <in> value not found [.'$inStyles'.'|']", path])
             }
-            if (compats_8 == 0x0)
-            {
-                res = false
-                rep !== null && rep.push(["no compatible object left [.'$inStyles'.'|']", path])
-            }
-            if (! res)
-                break
-        }
-        if (res)
-        {
-            // must checks
-            res = shared_must_8 == 1
-            if (! res)
-                rep !== null && rep.push(["failed mandatory prop check [.'$inStyles'.'|']", path])
         }
         else
-            rep !== null && rep.push(["unexpected object [.'$inStyles'.'|']", path])
+        {
+            res = false
+            rep !== null && rep.push(["tag prop <in> is missing [.'$inStyles'.'|']", path])
+        }
     }
     else
-    {
-        res = false
-        rep !== null && rep.push(["unexpected type [.'$inStyles'.'|']", path])
-    }
+        rep !== null && rep.push(["value is not an object [.'$inStyles'.'|']", path])
     return res
 }
 
 // object .'$Parameter'.'|'.*.examples
-function _jm_obj_21(val, path, rep)
+function _jm_obj_25(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2805,7 +2950,7 @@ function _jm_obj_21(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_33 = path ? path.concat([prop]) : null
+        let lpath_37 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Parameter'.'|'.*.examples.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
@@ -2820,9 +2965,9 @@ function _jm_obj_21(val, path, rep)
                 if (prop_10 == "$ref")
                 {
                     // .'$Parameter'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = typeof pval_10 == 'string' && jm_is_url_rel(pval_10, (path ? lpath_33 : null), rep)
+                    res = typeof pval_10 == 'string' && jm_is_url_rel(pval_10, (path ? lpath_37 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_33 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Parameter'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_37 : null)])
                     compats_10 &= 0x2
                     must_1_10 += 1
                 }
@@ -2831,14 +2976,14 @@ function _jm_obj_21(val, path, rep)
                     // .'$Parameter'.'|'.*.examples.''.'|'.*.summary
                     res = typeof pval_10 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_33 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_37 : null)])
                 }
                 else if (prop_10 == "description")
                 {
                     // .'$Parameter'.'|'.*.examples.''.'|'.*.description
                     res = typeof pval_10 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_33 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_37 : null)])
                 }
                 else if (prop_10 == "value")
                 {
@@ -2851,7 +2996,7 @@ function _jm_obj_21(val, path, rep)
                     // .'$Parameter'.'|'.*.examples.''.'|'.*.externalValue
                     res = typeof pval_10 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_33 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Parameter'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_37 : null)])
                     compats_10 &= 0x1
                 }
                 else if (prop_10.startsWith("x-"))
@@ -2861,12 +3006,12 @@ function _jm_obj_21(val, path, rep)
                 {
                     // closed
                     res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_33 : null)])
+                    rep !== null && rep.push(["unexpected prop on closed object [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_37 : null)])
                 }
                 if (compats_10 == 0x0)
                 {
                     res = false
-                    rep !== null && rep.push(["no compatible object left [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_33 : null)])
+                    rep !== null && rep.push(["no compatible object left [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_37 : null)])
                 }
                 if (! res)
                     break
@@ -2876,15 +3021,15 @@ function _jm_obj_21(val, path, rep)
                 // must checks
                 res = (compats_10 & 0x1) != 0 || (compats_10 & 0x2) != 0 && must_1_10 == 1
                 if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_33 : null)])
+                    rep !== null && rep.push(["failed mandatory prop check [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_37 : null)])
             }
             else
-                rep !== null && rep.push(["unexpected object [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_33 : null)])
+                rep !== null && rep.push(["unexpected object [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_37 : null)])
         }
         else
         {
             res = false
-            rep !== null && rep.push(["unexpected type [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_33 : null)])
+            rep !== null && rep.push(["unexpected type [.'$Parameter'.'|'.*.examples.''.'|']", (path ? lpath_37 : null)])
         }
         if (! res)
             return false
@@ -2893,7 +3038,7 @@ function _jm_obj_21(val, path, rep)
 }
 
 // object .'$Parameter'.'|'.*.content.'@'
-function _jm_obj_22(val, path, rep)
+function _jm_obj_26(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -2903,13 +3048,13 @@ function _jm_obj_22(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_34 = path ? path.concat([prop]) : null
+        let lpath_38 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Parameter'.'|'.*.content.'@'.''
-        res = json_model_21(pval, (path ? lpath_34 : null), rep)
+        res = json_model_21(pval, (path ? lpath_38 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Parameter'.'|'.*.content.'@'.'']", (path ? lpath_34 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Parameter'.'|'.*.content.'@'.'']", (path ? lpath_38 : null)])
             return false
         }
     }
@@ -2923,7 +3068,7 @@ function json_model_19(val, path, rep)
     // .'$Parameter'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        // property pressure: 0.786
+        // property pressure: 0.661
         // .'$Parameter'.'|'
         res = true
         let compats_9 = 255
@@ -2996,7 +3141,7 @@ function json_model_19(val, path, rep)
             {
                 // .'$Parameter'.'|'.*.content
                 // .'$Parameter'.'|'.*.content.'@'
-                res = _jm_obj_22(pval_9, path, rep)
+                res = _jm_obj_26(pval_9, path, rep)
                 if (res)
                 {
                     let ival_1 = Object.keys(pval_9).length
@@ -3085,7 +3230,7 @@ function json_model_19(val, path, rep)
             else if (prop_9 == "examples")
             {
                 // .'$Parameter'.'|'.*.examples
-                res = _jm_obj_21(pval_9, path, rep)
+                res = _jm_obj_25(pval_9, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected element [.'$Parameter'.'|'.*.examples]", path])
                 compats_9 &= 0x55
@@ -3134,7 +3279,7 @@ function json_model_19(val, path, rep)
 }
 
 // object .'$RequestBody'.content
-function _jm_obj_23(val, path, rep)
+function _jm_obj_27(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3144,13 +3289,13 @@ function _jm_obj_23(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_36 = path ? path.concat([prop]) : null
+        let lpath_40 = path ? path.concat([prop]) : null
         // handle other props
         // .'$RequestBody'.content.''
-        res = json_model_21(pval, (path ? lpath_36 : null), rep)
+        res = json_model_21(pval, (path ? lpath_40 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$RequestBody'.content.'']", (path ? lpath_36 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$RequestBody'.content.'']", (path ? lpath_40 : null)])
             return false
         }
     }
@@ -3169,7 +3314,7 @@ function json_model_20(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_35 = path ? path.concat([prop]) : null
+        let lpath_39 = path ? path.concat([prop]) : null
         if (prop == "description")
         {
             // handle may description property
@@ -3177,8 +3322,8 @@ function json_model_20(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$RequestBody'.description]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$RequestBody'.description]", (path ? lpath_35 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$RequestBody'.description]", (path ? lpath_39 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$RequestBody'.description]", (path ? lpath_39 : null)])
                 return false
             }
             continue
@@ -3187,11 +3332,11 @@ function json_model_20(val, path, rep)
         {
             // handle may content property
             // .'$RequestBody'.content
-            res = _jm_obj_23(pval, (path ? lpath_35 : null), rep)
+            res = _jm_obj_27(pval, (path ? lpath_39 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$RequestBody'.content]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$RequestBody'.content]", (path ? lpath_35 : null)])
+                rep !== null && rep.push(["unexpected element [.'$RequestBody'.content]", (path ? lpath_39 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$RequestBody'.content]", (path ? lpath_39 : null)])
                 return false
             }
             continue
@@ -3203,8 +3348,8 @@ function json_model_20(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$RequestBody'.required]", (path ? lpath_35 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$RequestBody'.required]", (path ? lpath_35 : null)])
+                rep !== null && rep.push(["not a bool [.'$RequestBody'.required]", (path ? lpath_39 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$RequestBody'.required]", (path ? lpath_39 : null)])
                 return false
             }
             continue
@@ -3215,7 +3360,7 @@ function json_model_20(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$RequestBody']", (path ? lpath_35 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$RequestBody']", (path ? lpath_39 : null)])
             return false
         }
     }
@@ -3223,7 +3368,7 @@ function json_model_20(val, path, rep)
 }
 
 // object .'$MediaType'.examples
-function _jm_obj_24(val, path, rep)
+function _jm_obj_28(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3233,7 +3378,7 @@ function _jm_obj_24(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_38 = path ? path.concat([prop]) : null
+        let lpath_42 = path ? path.concat([prop]) : null
         // handle other props
         // .'$MediaType'.examples.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
@@ -3248,9 +3393,9 @@ function _jm_obj_24(val, path, rep)
                 if (prop_11 == "$ref")
                 {
                     // .'$MediaType'.examples.''.'|'.*.'$ref'
-                    res = typeof pval_11 == 'string' && jm_is_url_rel(pval_11, (path ? lpath_38 : null), rep)
+                    res = typeof pval_11 == 'string' && jm_is_url_rel(pval_11, (path ? lpath_42 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path ? lpath_38 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$MediaType'.examples.''.'|'.*.'$ref']", (path ? lpath_42 : null)])
                     compats_11 &= 0x2
                     must_1_11 += 1
                 }
@@ -3259,14 +3404,14 @@ function _jm_obj_24(val, path, rep)
                     // .'$MediaType'.examples.''.'|'.*.summary
                     res = typeof pval_11 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.summary]", (path ? lpath_38 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.summary]", (path ? lpath_42 : null)])
                 }
                 else if (prop_11 == "description")
                 {
                     // .'$MediaType'.examples.''.'|'.*.description
                     res = typeof pval_11 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.description]", (path ? lpath_38 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.description]", (path ? lpath_42 : null)])
                 }
                 else if (prop_11 == "value")
                 {
@@ -3279,7 +3424,7 @@ function _jm_obj_24(val, path, rep)
                     // .'$MediaType'.examples.''.'|'.*.externalValue
                     res = typeof pval_11 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.externalValue]", (path ? lpath_38 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$MediaType'.examples.''.'|'.*.externalValue]", (path ? lpath_42 : null)])
                     compats_11 &= 0x1
                 }
                 else if (prop_11.startsWith("x-"))
@@ -3289,12 +3434,12 @@ function _jm_obj_24(val, path, rep)
                 {
                     // closed
                     res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$MediaType'.examples.''.'|']", (path ? lpath_38 : null)])
+                    rep !== null && rep.push(["unexpected prop on closed object [.'$MediaType'.examples.''.'|']", (path ? lpath_42 : null)])
                 }
                 if (compats_11 == 0x0)
                 {
                     res = false
-                    rep !== null && rep.push(["no compatible object left [.'$MediaType'.examples.''.'|']", (path ? lpath_38 : null)])
+                    rep !== null && rep.push(["no compatible object left [.'$MediaType'.examples.''.'|']", (path ? lpath_42 : null)])
                 }
                 if (! res)
                     break
@@ -3304,15 +3449,15 @@ function _jm_obj_24(val, path, rep)
                 // must checks
                 res = (compats_11 & 0x1) != 0 || (compats_11 & 0x2) != 0 && must_1_11 == 1
                 if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$MediaType'.examples.''.'|']", (path ? lpath_38 : null)])
+                    rep !== null && rep.push(["failed mandatory prop check [.'$MediaType'.examples.''.'|']", (path ? lpath_42 : null)])
             }
             else
-                rep !== null && rep.push(["unexpected object [.'$MediaType'.examples.''.'|']", (path ? lpath_38 : null)])
+                rep !== null && rep.push(["unexpected object [.'$MediaType'.examples.''.'|']", (path ? lpath_42 : null)])
         }
         else
         {
             res = false
-            rep !== null && rep.push(["unexpected type [.'$MediaType'.examples.''.'|']", (path ? lpath_38 : null)])
+            rep !== null && rep.push(["unexpected type [.'$MediaType'.examples.''.'|']", (path ? lpath_42 : null)])
         }
         if (! res)
             return false
@@ -3321,7 +3466,7 @@ function _jm_obj_24(val, path, rep)
 }
 
 // object .'$MediaType'.encoding
-function _jm_obj_25(val, path, rep)
+function _jm_obj_29(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3331,13 +3476,13 @@ function _jm_obj_25(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_39 = path ? path.concat([prop]) : null
+        let lpath_43 = path ? path.concat([prop]) : null
         // handle other props
         // .'$MediaType'.encoding.''
-        res = json_model_22(pval, (path ? lpath_39 : null), rep)
+        res = json_model_22(pval, (path ? lpath_43 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Encoding\" [.'$MediaType'.encoding.'']", (path ? lpath_39 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Encoding\" [.'$MediaType'.encoding.'']", (path ? lpath_43 : null)])
             return false
         }
     }
@@ -3356,16 +3501,16 @@ function json_model_21(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_37 = path ? path.concat([prop]) : null
+        let lpath_41 = path ? path.concat([prop]) : null
         if (prop == "schema")
         {
             // handle may schema property
             // .'$MediaType'.schema
-            res = json_model_33(pval, (path ? lpath_37 : null), rep)
+            res = json_model_33(pval, (path ? lpath_41 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$MediaType'.schema]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$MediaType'.schema]", (path ? lpath_37 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$MediaType'.schema]", (path ? lpath_41 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$MediaType'.schema]", (path ? lpath_41 : null)])
                 return false
             }
             continue
@@ -3381,11 +3526,11 @@ function json_model_21(val, path, rep)
         {
             // handle may examples property
             // .'$MediaType'.examples
-            res = _jm_obj_24(pval, (path ? lpath_37 : null), rep)
+            res = _jm_obj_28(pval, (path ? lpath_41 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$MediaType'.examples]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$MediaType'.examples]", (path ? lpath_37 : null)])
+                rep !== null && rep.push(["unexpected element [.'$MediaType'.examples]", (path ? lpath_41 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$MediaType'.examples]", (path ? lpath_41 : null)])
                 return false
             }
             continue
@@ -3394,11 +3539,11 @@ function json_model_21(val, path, rep)
         {
             // handle may encoding property
             // .'$MediaType'.encoding
-            res = _jm_obj_25(pval, (path ? lpath_37 : null), rep)
+            res = _jm_obj_29(pval, (path ? lpath_41 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$MediaType'.encoding]", (path ? lpath_37 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$MediaType'.encoding]", (path ? lpath_37 : null)])
+                rep !== null && rep.push(["unexpected element [.'$MediaType'.encoding]", (path ? lpath_41 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$MediaType'.encoding]", (path ? lpath_41 : null)])
                 return false
             }
             continue
@@ -3409,7 +3554,7 @@ function json_model_21(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$MediaType']", (path ? lpath_37 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$MediaType']", (path ? lpath_41 : null)])
             return false
         }
     }
@@ -3417,7 +3562,7 @@ function json_model_21(val, path, rep)
 }
 
 // object .'$Encoding'.headers
-function _jm_obj_26(val, path, rep)
+function _jm_obj_30(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3427,18 +3572,18 @@ function _jm_obj_26(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_41 = path ? path.concat([prop]) : null
+        let lpath_45 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Encoding'.headers.''
         // .'$Encoding'.headers.''.'|'.0
-        res = json_model_29(pval, (path ? lpath_41 : null), rep)
+        res = json_model_29(pval, (path ? lpath_45 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Encoding'.headers.''.'|'.0]", (path ? lpath_41 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Encoding'.headers.''.'|'.0]", (path ? lpath_45 : null)])
             // .'$Encoding'.headers.''.'|'.1
-            res = json_model_31(pval, (path ? lpath_41 : null), rep)
+            res = json_model_31(pval, (path ? lpath_45 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Encoding'.headers.''.'|'.1]", (path ? lpath_41 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Encoding'.headers.''.'|'.1]", (path ? lpath_45 : null)])
         }
         if (res)
         {
@@ -3446,7 +3591,7 @@ function _jm_obj_26(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$Encoding'.headers.''.'|']", (path ? lpath_41 : null)])
+            rep !== null && rep.push(["no model matched [.'$Encoding'.headers.''.'|']", (path ? lpath_45 : null)])
             return false
         }
     }
@@ -3466,7 +3611,7 @@ function json_model_22(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_40 = path ? path.concat([prop]) : null
+        let lpath_44 = path ? path.concat([prop]) : null
         if (prop == "contentType")
         {
             // handle may contentType property
@@ -3474,8 +3619,8 @@ function json_model_22(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Encoding'.contentType]", (path ? lpath_40 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.contentType]", (path ? lpath_40 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Encoding'.contentType]", (path ? lpath_44 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.contentType]", (path ? lpath_44 : null)])
                 return false
             }
             continue
@@ -3484,11 +3629,11 @@ function json_model_22(val, path, rep)
         {
             // handle may headers property
             // .'$Encoding'.headers
-            res = _jm_obj_26(pval, (path ? lpath_40 : null), rep)
+            res = _jm_obj_30(pval, (path ? lpath_44 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$Encoding'.headers]", (path ? lpath_40 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.headers]", (path ? lpath_40 : null)])
+                rep !== null && rep.push(["unexpected element [.'$Encoding'.headers]", (path ? lpath_44 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.headers]", (path ? lpath_44 : null)])
                 return false
             }
             continue
@@ -3497,11 +3642,11 @@ function json_model_22(val, path, rep)
         {
             // handle may style property
             // .'$Encoding'.style
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_0.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_2.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.'$Encoding'.style.'|']", (path ? lpath_40 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.style]", (path ? lpath_40 : null)])
+                rep !== null && rep.push(["value not in enum [.'$Encoding'.style.'|']", (path ? lpath_44 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.style]", (path ? lpath_44 : null)])
                 return false
             }
             continue
@@ -3513,8 +3658,8 @@ function json_model_22(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$Encoding'.explode]", (path ? lpath_40 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.explode]", (path ? lpath_40 : null)])
+                rep !== null && rep.push(["not a bool [.'$Encoding'.explode]", (path ? lpath_44 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.explode]", (path ? lpath_44 : null)])
                 return false
             }
             continue
@@ -3526,8 +3671,8 @@ function json_model_22(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$Encoding'.allowReserved]", (path ? lpath_40 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.allowReserved]", (path ? lpath_40 : null)])
+                rep !== null && rep.push(["not a bool [.'$Encoding'.allowReserved]", (path ? lpath_44 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Encoding'.allowReserved]", (path ? lpath_44 : null)])
                 return false
             }
             continue
@@ -3538,7 +3683,7 @@ function json_model_22(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Encoding']", (path ? lpath_40 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Encoding']", (path ? lpath_44 : null)])
             return false
         }
     }
@@ -3546,7 +3691,7 @@ function json_model_22(val, path, rep)
 }
 
 // object .'$Responses'.'&'.1.'^'.1
-function _jm_obj_27(val, path, rep)
+function _jm_obj_31(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3555,10 +3700,10 @@ function _jm_obj_27(val, path, rep)
     }
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_42 = path ? path.concat([prop]) : null
+        let lpath_46 = path ? path.concat([prop]) : null
         if (! prop.startsWith("x-"))
         {
-            rep !== null && rep.push(["unexpected prop [.'$Responses'.'&'.1.'^'.1]", (path ? lpath_42 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Responses'.'&'.1.'^'.1]", (path ? lpath_46 : null)])
             return false
         }
     }
@@ -3566,7 +3711,7 @@ function _jm_obj_27(val, path, rep)
 }
 
 // object .'$Responses'.'&'.0.default.'|'.*.headers
-function _jm_obj_29(val, path, rep)
+function _jm_obj_33(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3576,18 +3721,18 @@ function _jm_obj_29(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_44 = path ? path.concat([prop]) : null
+        let lpath_48 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Responses'.'&'.0.default.'|'.*.headers.''
         // .'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0
-        res = json_model_29(pval, (path ? lpath_44 : null), rep)
+        res = json_model_29(pval, (path ? lpath_48 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", (path ? lpath_44 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.0]", (path ? lpath_48 : null)])
             // .'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1
-            res = json_model_31(pval, (path ? lpath_44 : null), rep)
+            res = json_model_31(pval, (path ? lpath_48 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", (path ? lpath_44 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|'.1]", (path ? lpath_48 : null)])
         }
         if (res)
         {
@@ -3595,7 +3740,7 @@ function _jm_obj_29(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|']", (path ? lpath_44 : null)])
+            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.default.'|'.*.headers.''.'|']", (path ? lpath_48 : null)])
             return false
         }
     }
@@ -3603,7 +3748,7 @@ function _jm_obj_29(val, path, rep)
 }
 
 // object .'$Responses'.'&'.0.default.'|'.*.content
-function _jm_obj_30(val, path, rep)
+function _jm_obj_34(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3613,13 +3758,13 @@ function _jm_obj_30(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_45 = path ? path.concat([prop]) : null
+        let lpath_49 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Responses'.'&'.0.default.'|'.*.content.''
-        res = json_model_21(pval, (path ? lpath_45 : null), rep)
+        res = json_model_21(pval, (path ? lpath_49 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Responses'.'&'.0.default.'|'.*.content.'']", (path ? lpath_45 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Responses'.'&'.0.default.'|'.*.content.'']", (path ? lpath_49 : null)])
             return false
         }
     }
@@ -3627,7 +3772,7 @@ function _jm_obj_30(val, path, rep)
 }
 
 // object .'$Responses'.'&'.0.default.'|'.*.links
-function _jm_obj_31(val, path, rep)
+function _jm_obj_35(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3637,18 +3782,18 @@ function _jm_obj_31(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_46 = path ? path.concat([prop]) : null
+        let lpath_50 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Responses'.'&'.0.default.'|'.*.links.''
         // .'$Responses'.'&'.0.default.'|'.*.links.''.'|'.0
-        res = json_model_28(pval, (path ? lpath_46 : null), rep)
+        res = json_model_28(pval, (path ? lpath_50 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", (path ? lpath_46 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$Responses'.'&'.0.default.'|'.*.links.''.'|'.0]", (path ? lpath_50 : null)])
             // .'$Responses'.'&'.0.default.'|'.*.links.''.'|'.1
-            res = json_model_31(pval, (path ? lpath_46 : null), rep)
+            res = json_model_31(pval, (path ? lpath_50 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", (path ? lpath_46 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.default.'|'.*.links.''.'|'.1]", (path ? lpath_50 : null)])
         }
         if (res)
         {
@@ -3656,17 +3801,17 @@ function _jm_obj_31(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.default.'|'.*.links.''.'|']", (path ? lpath_46 : null)])
+            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.default.'|'.*.links.''.'|']", (path ? lpath_50 : null)])
             return false
         }
     }
     return true
 }
 
-const _jm_re_3 = (s) => _jm_re_3_re.exec(s) !== null
+const _jm_re_2 = (s) => _jm_re_2_re.exec(s) !== null
 
 // object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-function _jm_obj_32(val, path, rep)
+function _jm_obj_36(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3676,18 +3821,18 @@ function _jm_obj_32(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_47 = path ? path.concat([prop]) : null
+        let lpath_51 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''
         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.0
-        res = json_model_29(pval, (path ? lpath_47 : null), rep)
+        res = json_model_29(pval, (path ? lpath_51 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.0]", (path ? lpath_47 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.0]", (path ? lpath_51 : null)])
             // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers.''.'|'.1
-            res = json_model_31(pval, (path ? lpath_47 : null), rep)
+            res = json_model_31(pval, (path ? lpath_51 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.1]", (path ? lpath_47 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|'.1]", (path ? lpath_51 : null)])
         }
         if (res)
         {
@@ -3695,7 +3840,7 @@ function _jm_obj_32(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|']", (path ? lpath_47 : null)])
+            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers.''.'|']", (path ? lpath_51 : null)])
             return false
         }
     }
@@ -3703,7 +3848,7 @@ function _jm_obj_32(val, path, rep)
 }
 
 // object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-function _jm_obj_33(val, path, rep)
+function _jm_obj_37(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3713,13 +3858,13 @@ function _jm_obj_33(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_48 = path ? path.concat([prop]) : null
+        let lpath_52 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content.''
-        res = json_model_21(pval, (path ? lpath_48 : null), rep)
+        res = json_model_21(pval, (path ? lpath_52 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content.'']", (path ? lpath_48 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content.'']", (path ? lpath_52 : null)])
             return false
         }
     }
@@ -3727,7 +3872,7 @@ function _jm_obj_33(val, path, rep)
 }
 
 // object .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-function _jm_obj_34(val, path, rep)
+function _jm_obj_38(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3737,18 +3882,18 @@ function _jm_obj_34(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_49 = path ? path.concat([prop]) : null
+        let lpath_53 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''
         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.0
-        res = json_model_28(pval, (path ? lpath_49 : null), rep)
+        res = json_model_28(pval, (path ? lpath_53 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.0]", (path ? lpath_49 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.0]", (path ? lpath_53 : null)])
             // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links.''.'|'.1
-            res = json_model_31(pval, (path ? lpath_49 : null), rep)
+            res = json_model_31(pval, (path ? lpath_53 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.1]", (path ? lpath_49 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|'.1]", (path ? lpath_53 : null)])
         }
         if (res)
         {
@@ -3756,7 +3901,7 @@ function _jm_obj_34(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|']", (path ? lpath_49 : null)])
+            rep !== null && rep.push(["no model matched [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links.''.'|']", (path ? lpath_53 : null)])
             return false
         }
     }
@@ -3764,7 +3909,7 @@ function _jm_obj_34(val, path, rep)
 }
 
 // object .'$Responses'.'&'.0
-function _jm_obj_28(val, path, rep)
+function _jm_obj_32(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -3774,7 +3919,7 @@ function _jm_obj_28(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_43 = path ? path.concat([prop]) : null
+        let lpath_47 = path ? path.concat([prop]) : null
         if (prop == "default")
         {
             // handle may default property
@@ -3791,9 +3936,9 @@ function _jm_obj_28(val, path, rep)
                     if (prop_12 == "$ref")
                     {
                         // .'$Responses'.'&'.0.default.'|'.*.'$ref'
-                        res = typeof pval_12 == 'string' && jm_is_url_rel(pval_12, (path ? lpath_43 : null), rep)
+                        res = typeof pval_12 == 'string' && jm_is_url_rel(pval_12, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.default.'|'.*.'$ref']", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.default.'|'.*.'$ref']", (path ? lpath_47 : null)])
                         compats_12 &= 0x2
                         must_1_12 += 1
                     }
@@ -3802,30 +3947,30 @@ function _jm_obj_28(val, path, rep)
                         // .'$Responses'.'&'.0.default.'|'.*.description
                         res = typeof pval_12 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.description]", (path ? lpath_47 : null)])
                     }
                     else if (prop_12 == "links")
                     {
                         // .'$Responses'.'&'.0.default.'|'.*.links
-                        res = _jm_obj_31(pval_12, (path ? lpath_43 : null), rep)
+                        res = _jm_obj_35(pval_12, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.default.'|'.*.links]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.default.'|'.*.links]", (path ? lpath_47 : null)])
                         compats_12 &= 0x1
                     }
                     else if (prop_12 == "content")
                     {
                         // .'$Responses'.'&'.0.default.'|'.*.content
-                        res = _jm_obj_30(pval_12, (path ? lpath_43 : null), rep)
+                        res = _jm_obj_34(pval_12, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.default.'|'.*.content]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.default.'|'.*.content]", (path ? lpath_47 : null)])
                         compats_12 &= 0x1
                     }
                     else if (prop_12 == "headers")
                     {
                         // .'$Responses'.'&'.0.default.'|'.*.headers
-                        res = _jm_obj_29(pval_12, (path ? lpath_43 : null), rep)
+                        res = _jm_obj_33(pval_12, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.default.'|'.*.headers]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.default.'|'.*.headers]", (path ? lpath_47 : null)])
                         compats_12 &= 0x1
                     }
                     else if (prop_12 == "summary")
@@ -3833,7 +3978,7 @@ function _jm_obj_28(val, path, rep)
                         // .'$Responses'.'&'.0.default.'|'.*.summary
                         res = typeof pval_12 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.summary]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.default.'|'.*.summary]", (path ? lpath_47 : null)])
                         compats_12 &= 0x2
                     }
                     else if (prop_12.startsWith("x-"))
@@ -3843,12 +3988,12 @@ function _jm_obj_28(val, path, rep)
                     {
                         // closed
                         res = false
-                        rep !== null && rep.push(["unexpected prop on closed object [.'$Responses'.'&'.0.default.'|']", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$Responses'.'&'.0.default.'|']", (path ? lpath_47 : null)])
                     }
                     if (compats_12 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no compatible object left [.'$Responses'.'&'.0.default.'|']", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$Responses'.'&'.0.default.'|']", (path ? lpath_47 : null)])
                     }
                     if (! res)
                         break
@@ -3858,24 +4003,24 @@ function _jm_obj_28(val, path, rep)
                     // must checks
                     res = (compats_12 & 0x1) != 0 || (compats_12 & 0x2) != 0 && must_1_12 == 1
                     if (! res)
-                        rep !== null && rep.push(["failed mandatory prop check [.'$Responses'.'&'.0.default.'|']", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["failed mandatory prop check [.'$Responses'.'&'.0.default.'|']", (path ? lpath_47 : null)])
                 }
                 else
-                    rep !== null && rep.push(["unexpected object [.'$Responses'.'&'.0.default.'|']", (path ? lpath_43 : null)])
+                    rep !== null && rep.push(["unexpected object [.'$Responses'.'&'.0.default.'|']", (path ? lpath_47 : null)])
             }
             else
             {
                 res = false
-                rep !== null && rep.push(["unexpected type [.'$Responses'.'&'.0.default.'|']", (path ? lpath_43 : null)])
+                rep !== null && rep.push(["unexpected type [.'$Responses'.'&'.0.default.'|']", (path ? lpath_47 : null)])
             }
             if (! res)
             {
-                rep !== null && rep.push(["invalid optional prop value [.'$Responses'.'&'.0.default]", (path ? lpath_43 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Responses'.'&'.0.default]", (path ? lpath_47 : null)])
                 return false
             }
             continue
         }
-        if (_jm_re_3(prop, path, rep))
+        if (_jm_re_2(prop, path, rep))
         {
             // handle 2 re props
             // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
@@ -3891,9 +4036,9 @@ function _jm_obj_28(val, path, rep)
                     if (prop_13 == "$ref")
                     {
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.'$ref'
-                        res = typeof pval_13 == 'string' && jm_is_url_rel(pval_13, (path ? lpath_43 : null), rep)
+                        res = typeof pval_13 == 'string' && jm_is_url_rel(pval_13, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.'$ref']", (path ? lpath_47 : null)])
                         compats_13 &= 0x2
                         must_1_13 += 1
                     }
@@ -3902,30 +4047,30 @@ function _jm_obj_28(val, path, rep)
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.description
                         res = typeof pval_13 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.description]", (path ? lpath_47 : null)])
                     }
                     else if (prop_13 == "links")
                     {
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.links
-                        res = _jm_obj_34(pval_13, (path ? lpath_43 : null), rep)
+                        res = _jm_obj_38(pval_13, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.links]", (path ? lpath_47 : null)])
                         compats_13 &= 0x1
                     }
                     else if (prop_13 == "content")
                     {
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.content
-                        res = _jm_obj_33(pval_13, (path ? lpath_43 : null), rep)
+                        res = _jm_obj_37(pval_13, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.content]", (path ? lpath_47 : null)])
                         compats_13 &= 0x1
                     }
                     else if (prop_13 == "headers")
                     {
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
-                        res = _jm_obj_32(pval_13, (path ? lpath_43 : null), rep)
+                        res = _jm_obj_36(pval_13, (path ? lpath_47 : null), rep)
                         if (! res)
-                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.headers]", (path ? lpath_47 : null)])
                         compats_13 &= 0x1
                     }
                     else if (prop_13 == "summary")
@@ -3933,7 +4078,7 @@ function _jm_obj_28(val, path, rep)
                         // .'$Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.summary
                         res = typeof pval_13 == 'string'
                         if (! res)
-                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.summary]", (path ? lpath_43 : null)])
+                            rep !== null && rep.push(["unexpected value for model \"\" [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|'.*.summary]", (path ? lpath_47 : null)])
                         compats_13 &= 0x2
                     }
                     else if (prop_13.startsWith("x-"))
@@ -3943,12 +4088,12 @@ function _jm_obj_28(val, path, rep)
                     {
                         // closed
                         res = false
-                        rep !== null && rep.push(["unexpected prop on closed object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["unexpected prop on closed object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_47 : null)])
                     }
                     if (compats_13 == 0x0)
                     {
                         res = false
-                        rep !== null && rep.push(["no compatible object left [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["no compatible object left [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_47 : null)])
                     }
                     if (! res)
                         break
@@ -3958,15 +4103,15 @@ function _jm_obj_28(val, path, rep)
                     // must checks
                     res = (compats_13 & 0x1) != 0 || (compats_13 & 0x2) != 0 && must_1_13 == 1
                     if (! res)
-                        rep !== null && rep.push(["failed mandatory prop check [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_43 : null)])
+                        rep !== null && rep.push(["failed mandatory prop check [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_47 : null)])
                 }
                 else
-                    rep !== null && rep.push(["unexpected object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_43 : null)])
+                    rep !== null && rep.push(["unexpected object [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_47 : null)])
             }
             else
             {
                 res = false
-                rep !== null && rep.push(["unexpected type [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_43 : null)])
+                rep !== null && rep.push(["unexpected type [.'$Responses'.'&'.0.'/^[1-5](\\\\d\\\\d|XX)$/'.'|']", (path ? lpath_47 : null)])
             }
             if (! res)
                 return false
@@ -3977,7 +4122,7 @@ function _jm_obj_28(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Responses'.'&'.0]", (path ? lpath_43 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Responses'.'&'.0]", (path ? lpath_47 : null)])
             return false
         }
     }
@@ -3992,13 +4137,13 @@ function json_model_23(val, path, rep)
     if (res)
     {
         // .'$Responses'.'&'.0
-        res = _jm_obj_28(val, path, rep)
+        res = _jm_obj_32(val, path, rep)
         if (res)
         {
             // .'$Responses'.'&'.1
             // not-case xor list
             // .'$Responses'.'&'.1.'^'.1
-            let is_0 = _jm_obj_27(val, path, rep)
+            let is_0 = _jm_obj_31(val, path, rep)
             if (! is_0)
                 rep !== null && rep.push(["unexpected element [.'$Responses'.'&'.1.'^'.1]", path])
             res = ! is_0
@@ -4022,7 +4167,7 @@ function json_model_23(val, path, rep)
 }
 
 // object .'$Response'.headers
-function _jm_obj_35(val, path, rep)
+function _jm_obj_39(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4032,18 +4177,18 @@ function _jm_obj_35(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_51 = path ? path.concat([prop]) : null
+        let lpath_55 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Response'.headers.''
         // .'$Response'.headers.''.'|'.0
-        res = json_model_29(pval, (path ? lpath_51 : null), rep)
+        res = json_model_29(pval, (path ? lpath_55 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Response'.headers.''.'|'.0]", (path ? lpath_51 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Header\" [.'$Response'.headers.''.'|'.0]", (path ? lpath_55 : null)])
             // .'$Response'.headers.''.'|'.1
-            res = json_model_31(pval, (path ? lpath_51 : null), rep)
+            res = json_model_31(pval, (path ? lpath_55 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Response'.headers.''.'|'.1]", (path ? lpath_51 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Response'.headers.''.'|'.1]", (path ? lpath_55 : null)])
         }
         if (res)
         {
@@ -4051,7 +4196,7 @@ function _jm_obj_35(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$Response'.headers.''.'|']", (path ? lpath_51 : null)])
+            rep !== null && rep.push(["no model matched [.'$Response'.headers.''.'|']", (path ? lpath_55 : null)])
             return false
         }
     }
@@ -4059,7 +4204,7 @@ function _jm_obj_35(val, path, rep)
 }
 
 // object .'$Response'.content
-function _jm_obj_36(val, path, rep)
+function _jm_obj_40(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4069,13 +4214,13 @@ function _jm_obj_36(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_52 = path ? path.concat([prop]) : null
+        let lpath_56 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Response'.content.''
-        res = json_model_21(pval, (path ? lpath_52 : null), rep)
+        res = json_model_21(pval, (path ? lpath_56 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Response'.content.'']", (path ? lpath_52 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Response'.content.'']", (path ? lpath_56 : null)])
             return false
         }
     }
@@ -4083,7 +4228,7 @@ function _jm_obj_36(val, path, rep)
 }
 
 // object .'$Response'.links
-function _jm_obj_37(val, path, rep)
+function _jm_obj_41(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4093,18 +4238,18 @@ function _jm_obj_37(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_53 = path ? path.concat([prop]) : null
+        let lpath_57 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Response'.links.''
         // .'$Response'.links.''.'|'.0
-        res = json_model_28(pval, (path ? lpath_53 : null), rep)
+        res = json_model_28(pval, (path ? lpath_57 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$Response'.links.''.'|'.0]", (path ? lpath_53 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Link\" [.'$Response'.links.''.'|'.0]", (path ? lpath_57 : null)])
             // .'$Response'.links.''.'|'.1
-            res = json_model_31(pval, (path ? lpath_53 : null), rep)
+            res = json_model_31(pval, (path ? lpath_57 : null), rep)
             if (! res)
-                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Response'.links.''.'|'.1]", (path ? lpath_53 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Response'.links.''.'|'.1]", (path ? lpath_57 : null)])
         }
         if (res)
         {
@@ -4112,7 +4257,7 @@ function _jm_obj_37(val, path, rep)
         }
         else
         {
-            rep !== null && rep.push(["no model matched [.'$Response'.links.''.'|']", (path ? lpath_53 : null)])
+            rep !== null && rep.push(["no model matched [.'$Response'.links.''.'|']", (path ? lpath_57 : null)])
             return false
         }
     }
@@ -4131,7 +4276,7 @@ function json_model_24(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_50 = path ? path.concat([prop]) : null
+        let lpath_54 = path ? path.concat([prop]) : null
         if (prop == "description")
         {
             // handle may description property
@@ -4139,8 +4284,8 @@ function json_model_24(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Response'.description]", (path ? lpath_50 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Response'.description]", (path ? lpath_50 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Response'.description]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Response'.description]", (path ? lpath_54 : null)])
                 return false
             }
             continue
@@ -4149,11 +4294,11 @@ function json_model_24(val, path, rep)
         {
             // handle may headers property
             // .'$Response'.headers
-            res = _jm_obj_35(pval, (path ? lpath_50 : null), rep)
+            res = _jm_obj_39(pval, (path ? lpath_54 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$Response'.headers]", (path ? lpath_50 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Response'.headers]", (path ? lpath_50 : null)])
+                rep !== null && rep.push(["unexpected element [.'$Response'.headers]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Response'.headers]", (path ? lpath_54 : null)])
                 return false
             }
             continue
@@ -4162,11 +4307,11 @@ function json_model_24(val, path, rep)
         {
             // handle may content property
             // .'$Response'.content
-            res = _jm_obj_36(pval, (path ? lpath_50 : null), rep)
+            res = _jm_obj_40(pval, (path ? lpath_54 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$Response'.content]", (path ? lpath_50 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Response'.content]", (path ? lpath_50 : null)])
+                rep !== null && rep.push(["unexpected element [.'$Response'.content]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Response'.content]", (path ? lpath_54 : null)])
                 return false
             }
             continue
@@ -4175,11 +4320,11 @@ function json_model_24(val, path, rep)
         {
             // handle may links property
             // .'$Response'.links
-            res = _jm_obj_37(pval, (path ? lpath_50 : null), rep)
+            res = _jm_obj_41(pval, (path ? lpath_54 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$Response'.links]", (path ? lpath_50 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Response'.links]", (path ? lpath_50 : null)])
+                rep !== null && rep.push(["unexpected element [.'$Response'.links]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Response'.links]", (path ? lpath_54 : null)])
                 return false
             }
             continue
@@ -4190,7 +4335,7 @@ function json_model_24(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Response']", (path ? lpath_50 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Response']", (path ? lpath_54 : null)])
             return false
         }
     }
@@ -4209,20 +4354,20 @@ function json_model_25(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_54 = path ? path.concat([prop]) : null
-        if (json_model_27(prop, (path ? lpath_54 : null), rep))
+        let lpath_58 = path ? path.concat([prop]) : null
+        if (json_model_27(prop, (path ? lpath_58 : null), rep))
         {
             // handle 1 key props
             // .'$Callback'.'$Expression'
             // .'$Callback'.'$Expression'.'|'.0
-            res = json_model_12(pval, (path ? lpath_54 : null), rep)
+            res = json_model_12(pval, (path ? lpath_58 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$PathItem\" [.'$Callback'.'$Expression'.'|'.0]", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$PathItem\" [.'$Callback'.'$Expression'.'|'.0]", (path ? lpath_58 : null)])
                 // .'$Callback'.'$Expression'.'|'.1
-                res = json_model_31(pval, (path ? lpath_54 : null), rep)
+                res = json_model_31(pval, (path ? lpath_58 : null), rep)
                 if (! res)
-                    rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Callback'.'$Expression'.'|'.1]", (path ? lpath_54 : null)])
+                    rep !== null && rep.push(["unexpected value for model \"$Reference\" [.'$Callback'.'$Expression'.'|'.1]", (path ? lpath_58 : null)])
             }
             if (res)
             {
@@ -4230,7 +4375,7 @@ function json_model_25(val, path, rep)
             }
             else
             {
-                rep !== null && rep.push(["no model matched [.'$Callback'.'$Expression'.'|']", (path ? lpath_54 : null)])
+                rep !== null && rep.push(["no model matched [.'$Callback'.'$Expression'.'|']", (path ? lpath_58 : null)])
                 return false
             }
         }
@@ -4240,7 +4385,7 @@ function json_model_25(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Callback']", (path ? lpath_54 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Callback']", (path ? lpath_58 : null)])
             return false
         }
     }
@@ -4259,7 +4404,7 @@ function json_model_26(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_55 = path ? path.concat([prop]) : null
+        let lpath_59 = path ? path.concat([prop]) : null
         if (prop == "summary")
         {
             // handle may summary property
@@ -4267,8 +4412,8 @@ function json_model_26(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Example'.summary]", (path ? lpath_55 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Example'.summary]", (path ? lpath_55 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Example'.summary]", (path ? lpath_59 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Example'.summary]", (path ? lpath_59 : null)])
                 return false
             }
             continue
@@ -4280,8 +4425,8 @@ function json_model_26(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Example'.description]", (path ? lpath_55 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Example'.description]", (path ? lpath_55 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Example'.description]", (path ? lpath_59 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Example'.description]", (path ? lpath_59 : null)])
                 return false
             }
             continue
@@ -4300,8 +4445,8 @@ function json_model_26(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Example'.externalValue]", (path ? lpath_55 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Example'.externalValue]", (path ? lpath_55 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Example'.externalValue]", (path ? lpath_59 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Example'.externalValue]", (path ? lpath_59 : null)])
                 return false
             }
             continue
@@ -4312,7 +4457,7 @@ function json_model_26(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Example']", (path ? lpath_55 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Example']", (path ? lpath_59 : null)])
             return false
         }
     }
@@ -4418,7 +4563,7 @@ function json_model_28(val, path, rep)
 }
 
 // object .'$Header'.'|'.*.examples
-function _jm_obj_38(val, path, rep)
+function _jm_obj_42(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4428,7 +4573,7 @@ function _jm_obj_38(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_56 = path ? path.concat([prop]) : null
+        let lpath_60 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Header'.'|'.*.examples.''
         if (pval !== null && typeof pval == 'object' && !Array.isArray(pval))
@@ -4443,9 +4588,9 @@ function _jm_obj_38(val, path, rep)
                 if (prop_16 == "$ref")
                 {
                     // .'$Header'.'|'.*.examples.''.'|'.*.'$ref'
-                    res = typeof pval_16 == 'string' && jm_is_url_rel(pval_16, (path ? lpath_56 : null), rep)
+                    res = typeof pval_16 == 'string' && jm_is_url_rel(pval_16, (path ? lpath_60 : null), rep)
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_56 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Header'.'|'.*.examples.''.'|'.*.'$ref']", (path ? lpath_60 : null)])
                     compats_16 &= 0x2
                     must_1_16 += 1
                 }
@@ -4454,14 +4599,14 @@ function _jm_obj_38(val, path, rep)
                     // .'$Header'.'|'.*.examples.''.'|'.*.summary
                     res = typeof pval_16 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_56 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.summary]", (path ? lpath_60 : null)])
                 }
                 else if (prop_16 == "description")
                 {
                     // .'$Header'.'|'.*.examples.''.'|'.*.description
                     res = typeof pval_16 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_56 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.description]", (path ? lpath_60 : null)])
                 }
                 else if (prop_16 == "value")
                 {
@@ -4474,7 +4619,7 @@ function _jm_obj_38(val, path, rep)
                     // .'$Header'.'|'.*.examples.''.'|'.*.externalValue
                     res = typeof pval_16 == 'string'
                     if (! res)
-                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_56 : null)])
+                        rep !== null && rep.push(["unexpected value for model \"\" [.'$Header'.'|'.*.examples.''.'|'.*.externalValue]", (path ? lpath_60 : null)])
                     compats_16 &= 0x1
                 }
                 else if (prop_16.startsWith("x-"))
@@ -4484,12 +4629,12 @@ function _jm_obj_38(val, path, rep)
                 {
                     // closed
                     res = false
-                    rep !== null && rep.push(["unexpected prop on closed object [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_56 : null)])
+                    rep !== null && rep.push(["unexpected prop on closed object [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_60 : null)])
                 }
                 if (compats_16 == 0x0)
                 {
                     res = false
-                    rep !== null && rep.push(["no compatible object left [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_56 : null)])
+                    rep !== null && rep.push(["no compatible object left [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_60 : null)])
                 }
                 if (! res)
                     break
@@ -4499,15 +4644,15 @@ function _jm_obj_38(val, path, rep)
                 // must checks
                 res = (compats_16 & 0x1) != 0 || (compats_16 & 0x2) != 0 && must_1_16 == 1
                 if (! res)
-                    rep !== null && rep.push(["failed mandatory prop check [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_56 : null)])
+                    rep !== null && rep.push(["failed mandatory prop check [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_60 : null)])
             }
             else
-                rep !== null && rep.push(["unexpected object [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_56 : null)])
+                rep !== null && rep.push(["unexpected object [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_60 : null)])
         }
         else
         {
             res = false
-            rep !== null && rep.push(["unexpected type [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_56 : null)])
+            rep !== null && rep.push(["unexpected type [.'$Header'.'|'.*.examples.''.'|']", (path ? lpath_60 : null)])
         }
         if (! res)
             return false
@@ -4516,7 +4661,7 @@ function _jm_obj_38(val, path, rep)
 }
 
 // object .'$Header'.'|'.*.content.'@'
-function _jm_obj_39(val, path, rep)
+function _jm_obj_43(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -4526,13 +4671,13 @@ function _jm_obj_39(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_57 = path ? path.concat([prop]) : null
+        let lpath_61 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Header'.'|'.*.content.'@'.''
-        res = json_model_21(pval, (path ? lpath_57 : null), rep)
+        res = json_model_21(pval, (path ? lpath_61 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Header'.'|'.*.content.'@'.'']", (path ? lpath_57 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$MediaType\" [.'$Header'.'|'.*.content.'@'.'']", (path ? lpath_61 : null)])
             return false
         }
     }
@@ -4568,7 +4713,7 @@ function json_model_29(val, path, rep)
             {
                 // .'$Header'.'|'.*.content
                 // .'$Header'.'|'.*.content.'@'
-                res = _jm_obj_39(pval_15, path, rep)
+                res = _jm_obj_43(pval_15, path, rep)
                 if (res)
                 {
                     let ival_2 = Object.keys(pval_15).length
@@ -4626,7 +4771,7 @@ function json_model_29(val, path, rep)
             else if (prop_15 == "examples")
             {
                 // .'$Header'.'|'.*.examples
-                res = _jm_obj_38(pval_15, path, rep)
+                res = _jm_obj_42(pval_15, path, rep)
                 if (! res)
                     rep !== null && rep.push(["unexpected element [.'$Header'.'|'.*.examples]", path])
                 compats_15 &= 0x1
@@ -4687,7 +4832,7 @@ function json_model_30(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_58 = path ? path.concat([prop]) : null
+        let lpath_62 = path ? path.concat([prop]) : null
         if (prop == "name")
         {
             // handle must name property
@@ -4696,8 +4841,8 @@ function json_model_30(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Tag'.name]", (path ? lpath_58 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Tag'.name]", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Tag'.name]", (path ? lpath_62 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Tag'.name]", (path ? lpath_62 : null)])
                 return false
             }
             continue
@@ -4709,8 +4854,8 @@ function json_model_30(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Tag'.description]", (path ? lpath_58 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Tag'.description]", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Tag'.description]", (path ? lpath_62 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Tag'.description]", (path ? lpath_62 : null)])
                 return false
             }
             continue
@@ -4719,11 +4864,11 @@ function json_model_30(val, path, rep)
         {
             // handle may externalDocs property
             // .'$Tag'.externalDocs
-            res = json_model_14(pval, (path ? lpath_58 : null), rep)
+            res = json_model_14(pval, (path ? lpath_62 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$ExternalDocumentation\" [.'$Tag'.externalDocs]", (path ? lpath_58 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Tag'.externalDocs]", (path ? lpath_58 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$ExternalDocumentation\" [.'$Tag'.externalDocs]", (path ? lpath_62 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Tag'.externalDocs]", (path ? lpath_62 : null)])
                 return false
             }
             continue
@@ -4734,7 +4879,7 @@ function json_model_30(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Tag']", (path ? lpath_58 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Tag']", (path ? lpath_62 : null)])
             return false
         }
     }
@@ -4763,17 +4908,17 @@ function json_model_31(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_59 = path ? path.concat([prop]) : null
+        let lpath_63 = path ? path.concat([prop]) : null
         if (prop == "$ref")
         {
             // handle must $ref property
             must_count += 1
             // .'$Reference'.'$ref'
-            res = typeof pval == 'string' && jm_is_url_rel(pval, (path ? lpath_59 : null), rep)
+            res = typeof pval == 'string' && jm_is_url_rel(pval, (path ? lpath_63 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Reference'.'$ref']", (path ? lpath_59 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Reference'.'$ref']", (path ? lpath_59 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL_REL\" [.'$Reference'.'$ref']", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Reference'.'$ref']", (path ? lpath_63 : null)])
                 return false
             }
             continue
@@ -4785,8 +4930,8 @@ function json_model_31(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Reference'.summary]", (path ? lpath_59 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Reference'.summary]", (path ? lpath_59 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Reference'.summary]", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Reference'.summary]", (path ? lpath_63 : null)])
                 return false
             }
             continue
@@ -4798,13 +4943,13 @@ function json_model_31(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Reference'.description]", (path ? lpath_59 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Reference'.description]", (path ? lpath_59 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Reference'.description]", (path ? lpath_63 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Reference'.description]", (path ? lpath_63 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$Reference']", (path ? lpath_59 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$Reference']", (path ? lpath_63 : null)])
         return false
     }
     if (must_count != 1)
@@ -4853,13 +4998,13 @@ function _jm_f_1(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_61 = path ? path.concat([prop]) : null
+        let lpath_65 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Schema'.'$defs'.''
-        res = json_model_63(pval, (path ? lpath_61 : null), rep)
+        res = json_model_63(pval, (path ? lpath_65 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.'$defs'.'']", (path ? lpath_61 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.'$defs'.'']", (path ? lpath_65 : null)])
             return false
         }
     }
@@ -4888,21 +5033,21 @@ function _jm_f_3(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_62 = path ? path.concat([prop]) : null
-        if (runtime.jm_is_valid_url(prop, (path ? lpath_62 : null), rep))
+        let lpath_66 = path ? path.concat([prop]) : null
+        if (runtime.jm_is_valid_url(prop, (path ? lpath_66 : null), rep))
         {
             // handle 1 key props
             // .'$Schema'.'$vocabulary'.'$URI'
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$Schema'.'$vocabulary'.'$URI']", (path ? lpath_62 : null)])
+                rep !== null && rep.push(["not a bool [.'$Schema'.'$vocabulary'.'$URI']", (path ? lpath_66 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Schema'.'$vocabulary']", (path ? lpath_62 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Schema'.'$vocabulary']", (path ? lpath_66 : null)])
             return false
         }
     }
@@ -4955,13 +5100,13 @@ function _jm_f_8(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_63 = path ? path.concat([prop]) : null
+        let lpath_67 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Schema'.dependentRequired.''
-        res = json_model_57(pval, (path ? lpath_63 : null), rep)
+        res = json_model_57(pval, (path ? lpath_67 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$schema#stringArray\" [.'$Schema'.dependentRequired.'']", (path ? lpath_63 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$schema#stringArray\" [.'$Schema'.dependentRequired.'']", (path ? lpath_67 : null)])
             return false
         }
     }
@@ -4980,13 +5125,13 @@ function _jm_f_9(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_64 = path ? path.concat([prop]) : null
+        let lpath_68 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Schema'.dependentSchemas.''
-        res = json_model_63(pval, (path ? lpath_64 : null), rep)
+        res = json_model_63(pval, (path ? lpath_68 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.dependentSchemas.'']", (path ? lpath_64 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.dependentSchemas.'']", (path ? lpath_68 : null)])
             return false
         }
     }
@@ -5122,21 +5267,21 @@ function _jm_f_22(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_65 = path ? path.concat([prop]) : null
+        let lpath_69 = path ? path.concat([prop]) : null
         if (runtime.jm_is_valid_regex(prop, false))
         {
             // handle 1 key props
             // .'$Schema'.patternProperties.'$REGEX'
-            res = json_model_63(pval, (path ? lpath_65 : null), rep)
+            res = json_model_63(pval, (path ? lpath_69 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.patternProperties.'$REGEX']", (path ? lpath_65 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.patternProperties.'$REGEX']", (path ? lpath_69 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Schema'.patternProperties]", (path ? lpath_65 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Schema'.patternProperties]", (path ? lpath_69 : null)])
             return false
         }
     }
@@ -5155,13 +5300,13 @@ function _jm_f_23(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_66 = path ? path.concat([prop]) : null
+        let lpath_70 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Schema'.properties.''
-        res = json_model_63(pval, (path ? lpath_66 : null), rep)
+        res = json_model_63(pval, (path ? lpath_70 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.properties.'']", (path ? lpath_66 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$schema#Schema\" [.'$Schema'.properties.'']", (path ? lpath_70 : null)])
             return false
         }
     }
@@ -5244,25 +5389,25 @@ function json_model_33(val, path, rep)
     let pfun
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_60 = path ? path.concat([prop]) : null
+        let lpath_64 = path ? path.concat([prop]) : null
         if ((pfun = json_model_33_map.get(prop)))
         {
             // handle 61 may props
-            if (pfun !== undefined && ! pfun(pval, (path ? lpath_60 : null), rep))
+            if (pfun !== undefined && ! pfun(pval, (path ? lpath_64 : null), rep))
             {
-                rep !== null && rep.push(["invalid optional prop value [.'$Schema']", (path ? lpath_60 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Schema']", (path ? lpath_64 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$Schema']", (path ? lpath_60 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$Schema']", (path ? lpath_64 : null)])
         return false
     }
     return true
 }
 
 // object .'$Discriminator'.mapping
-function _jm_obj_40(val, path, rep)
+function _jm_obj_44(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5272,13 +5417,13 @@ function _jm_obj_40(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_68 = path ? path.concat([prop]) : null
+        let lpath_72 = path ? path.concat([prop]) : null
         // handle other props
         // .'$Discriminator'.mapping.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$Discriminator'.mapping.'']", (path ? lpath_68 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$Discriminator'.mapping.'']", (path ? lpath_72 : null)])
             return false
         }
     }
@@ -5298,7 +5443,7 @@ function json_model_34(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_67 = path ? path.concat([prop]) : null
+        let lpath_71 = path ? path.concat([prop]) : null
         if (prop == "propertyName")
         {
             // handle must propertyName property
@@ -5307,8 +5452,8 @@ function json_model_34(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$Discriminator'.propertyName]", (path ? lpath_67 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$Discriminator'.propertyName]", (path ? lpath_67 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$Discriminator'.propertyName]", (path ? lpath_71 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$Discriminator'.propertyName]", (path ? lpath_71 : null)])
                 return false
             }
             continue
@@ -5317,11 +5462,11 @@ function json_model_34(val, path, rep)
         {
             // handle may mapping property
             // .'$Discriminator'.mapping
-            res = _jm_obj_40(pval, (path ? lpath_67 : null), rep)
+            res = _jm_obj_44(pval, (path ? lpath_71 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$Discriminator'.mapping]", (path ? lpath_67 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$Discriminator'.mapping]", (path ? lpath_67 : null)])
+                rep !== null && rep.push(["unexpected element [.'$Discriminator'.mapping]", (path ? lpath_71 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$Discriminator'.mapping]", (path ? lpath_71 : null)])
                 return false
             }
             continue
@@ -5332,7 +5477,7 @@ function json_model_34(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$Discriminator']", (path ? lpath_67 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$Discriminator']", (path ? lpath_71 : null)])
             return false
         }
     }
@@ -5360,7 +5505,7 @@ function json_model_35(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_69 = path ? path.concat([prop]) : null
+        let lpath_73 = path ? path.concat([prop]) : null
         if (prop == "name")
         {
             // handle may name property
@@ -5368,8 +5513,8 @@ function json_model_35(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$xml'.name]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$xml'.name]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$xml'.name]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$xml'.name]", (path ? lpath_73 : null)])
                 return false
             }
             continue
@@ -5381,8 +5526,8 @@ function json_model_35(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$xml'.namespace]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$xml'.namespace]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$xml'.namespace]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$xml'.namespace]", (path ? lpath_73 : null)])
                 return false
             }
             continue
@@ -5394,8 +5539,8 @@ function json_model_35(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$xml'.prefix]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$xml'.prefix]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$xml'.prefix]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$xml'.prefix]", (path ? lpath_73 : null)])
                 return false
             }
             continue
@@ -5407,8 +5552,8 @@ function json_model_35(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$xml'.attribute]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$xml'.attribute]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["not a bool [.'$xml'.attribute]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$xml'.attribute]", (path ? lpath_73 : null)])
                 return false
             }
             continue
@@ -5420,8 +5565,8 @@ function json_model_35(val, path, rep)
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$xml'.wrapped]", (path ? lpath_69 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$xml'.wrapped]", (path ? lpath_69 : null)])
+                rep !== null && rep.push(["not a bool [.'$xml'.wrapped]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$xml'.wrapped]", (path ? lpath_73 : null)])
                 return false
             }
             continue
@@ -5432,7 +5577,7 @@ function json_model_35(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$xml']", (path ? lpath_69 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$xml']", (path ? lpath_73 : null)])
             return false
         }
     }
@@ -5495,7 +5640,7 @@ function json_model_36(val, path, rep)
     lpath = path ? path.concat(["in"]) : null
     pval = val.in
     // .'$SS-apikey'.in
-    res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_1.has(pval)
+    res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_3.has(pval)
     if (! res)
     {
         rep !== null && rep.push(["value not in enum [.'$SS-apikey'.in.'|']", (path ? lpath : null)])
@@ -5590,7 +5735,7 @@ function json_model_38(val, path, rep)
     return true
 }
 
-const _jm_re_4 = (s) => _jm_re_4_re.exec(s) !== null
+const _jm_re_3 = (s) => _jm_re_3_re.exec(s) !== null
 
 // check $SS-http-bearer (.'$SS-http-bearer')
 function json_model_39(val, path, rep)
@@ -5605,7 +5750,7 @@ function json_model_39(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_70 = path ? path.concat([prop]) : null
+        let lpath_74 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -5614,8 +5759,8 @@ function json_model_39(val, path, rep)
             res = typeof pval == 'string' && pval == "http"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$SS-http-bearer'.type]", (path ? lpath_70 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SS-http-bearer'.type]", (path ? lpath_70 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$SS-http-bearer'.type]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SS-http-bearer'.type]", (path ? lpath_74 : null)])
                 return false
             }
             continue
@@ -5626,11 +5771,11 @@ function json_model_39(val, path, rep)
             must_count += 1
             // .'$SS-http-bearer'.scheme
             // "/bearer/i"
-            res = typeof pval == 'string' && _jm_re_4(pval, (path ? lpath_70 : null), rep)
+            res = typeof pval == 'string' && _jm_re_3(pval, (path ? lpath_74 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"/bearer/i\" [.'$SS-http-bearer'.scheme]", (path ? lpath_70 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SS-http-bearer'.scheme]", (path ? lpath_70 : null)])
+                rep !== null && rep.push(["unexpected value for model \"/bearer/i\" [.'$SS-http-bearer'.scheme]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SS-http-bearer'.scheme]", (path ? lpath_74 : null)])
                 return false
             }
             continue
@@ -5642,13 +5787,13 @@ function json_model_39(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SS-http-bearer'.bearerFormat]", (path ? lpath_70 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SS-http-bearer'.bearerFormat]", (path ? lpath_70 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SS-http-bearer'.bearerFormat]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SS-http-bearer'.bearerFormat]", (path ? lpath_74 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$SS-http-bearer']", (path ? lpath_70 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$SS-http-bearer']", (path ? lpath_74 : null)])
         return false
     }
     if (must_count != 2)
@@ -5767,7 +5912,7 @@ function json_model_41(val, path, rep)
 
 
 // object .'$SecurityScheme'.'|'.0
-function _jm_obj_41(val, path, rep)
+function _jm_obj_45(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5778,7 +5923,7 @@ function _jm_obj_41(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_71 = path ? path.concat([prop]) : null
+        let lpath_75 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -5787,8 +5932,8 @@ function _jm_obj_41(val, path, rep)
             res = typeof pval == 'string' && pval == "apiKey"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_apiKey\" [.'$SecurityScheme'.'|'.0.type]", (path ? lpath_71 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.0.type]", (path ? lpath_71 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_apiKey\" [.'$SecurityScheme'.'|'.0.type]", (path ? lpath_75 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.0.type]", (path ? lpath_75 : null)])
                 return false
             }
             continue
@@ -5801,8 +5946,8 @@ function _jm_obj_41(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.name]", (path ? lpath_71 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.0.name]", (path ? lpath_71 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.name]", (path ? lpath_75 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.0.name]", (path ? lpath_75 : null)])
                 return false
             }
             continue
@@ -5812,11 +5957,11 @@ function _jm_obj_41(val, path, rep)
             // handle must in property
             must_count += 1
             // .'$SecurityScheme'.'|'.0.in
-            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_2.has(pval)
+            res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_4.has(pval)
             if (! res)
             {
-                rep !== null && rep.push(["value not in enum [.'$SecurityScheme'.'|'.0.in.'|']", (path ? lpath_71 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.0.in]", (path ? lpath_71 : null)])
+                rep !== null && rep.push(["value not in enum [.'$SecurityScheme'.'|'.0.in.'|']", (path ? lpath_75 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.0.in]", (path ? lpath_75 : null)])
                 return false
             }
             continue
@@ -5828,8 +5973,8 @@ function _jm_obj_41(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.description]", (path ? lpath_71 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.0.description]", (path ? lpath_71 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.0.description]", (path ? lpath_75 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.0.description]", (path ? lpath_75 : null)])
                 return false
             }
             continue
@@ -5840,7 +5985,7 @@ function _jm_obj_41(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.0]", (path ? lpath_71 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.0]", (path ? lpath_75 : null)])
             return false
         }
     }
@@ -5861,7 +6006,7 @@ function _jm_obj_41(val, path, rep)
 }
 
 // object .'$SecurityScheme'.'|'.1
-function _jm_obj_42(val, path, rep)
+function _jm_obj_46(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5872,7 +6017,7 @@ function _jm_obj_42(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_72 = path ? path.concat([prop]) : null
+        let lpath_76 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -5881,8 +6026,8 @@ function _jm_obj_42(val, path, rep)
             res = typeof pval == 'string' && pval == "http"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.1.type]", (path ? lpath_72 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.1.type]", (path ? lpath_72 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.1.type]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.1.type]", (path ? lpath_76 : null)])
                 return false
             }
             continue
@@ -5893,11 +6038,11 @@ function _jm_obj_42(val, path, rep)
             must_count += 1
             // .'$SecurityScheme'.'|'.1.scheme
             // "/bearer/i"
-            res = typeof pval == 'string' && _jm_re_4(pval, (path ? lpath_72 : null), rep)
+            res = typeof pval == 'string' && _jm_re_3(pval, (path ? lpath_76 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"/bearer/i\" [.'$SecurityScheme'.'|'.1.scheme]", (path ? lpath_72 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.1.scheme]", (path ? lpath_72 : null)])
+                rep !== null && rep.push(["unexpected value for model \"/bearer/i\" [.'$SecurityScheme'.'|'.1.scheme]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.1.scheme]", (path ? lpath_76 : null)])
                 return false
             }
             continue
@@ -5909,8 +6054,8 @@ function _jm_obj_42(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_72 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_72 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.1.bearerFormat]", (path ? lpath_76 : null)])
                 return false
             }
             continue
@@ -5922,8 +6067,8 @@ function _jm_obj_42(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.description]", (path ? lpath_72 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.1.description]", (path ? lpath_72 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.1.description]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.1.description]", (path ? lpath_76 : null)])
                 return false
             }
             continue
@@ -5934,7 +6079,7 @@ function _jm_obj_42(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.1]", (path ? lpath_72 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.1]", (path ? lpath_76 : null)])
             return false
         }
     }
@@ -5953,7 +6098,7 @@ function _jm_obj_42(val, path, rep)
 }
 
 // object .'$SecurityScheme'.'|'.2
-function _jm_obj_43(val, path, rep)
+function _jm_obj_47(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -5964,7 +6109,7 @@ function _jm_obj_43(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_73 = path ? path.concat([prop]) : null
+        let lpath_77 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -5973,8 +6118,8 @@ function _jm_obj_43(val, path, rep)
             res = typeof pval == 'string' && pval == "http"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.2.type]", (path ? lpath_73 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.2.type]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_http\" [.'$SecurityScheme'.'|'.2.type]", (path ? lpath_77 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.2.type]", (path ? lpath_77 : null)])
                 return false
             }
             continue
@@ -5987,8 +6132,8 @@ function _jm_obj_43(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.scheme]", (path ? lpath_73 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.2.scheme]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.scheme]", (path ? lpath_77 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.2.scheme]", (path ? lpath_77 : null)])
                 return false
             }
             continue
@@ -6000,8 +6145,8 @@ function _jm_obj_43(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.description]", (path ? lpath_73 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.2.description]", (path ? lpath_73 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.2.description]", (path ? lpath_77 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.2.description]", (path ? lpath_77 : null)])
                 return false
             }
             continue
@@ -6012,7 +6157,7 @@ function _jm_obj_43(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.2]", (path ? lpath_73 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.2]", (path ? lpath_77 : null)])
             return false
         }
     }
@@ -6031,7 +6176,7 @@ function _jm_obj_43(val, path, rep)
 }
 
 // object .'$SecurityScheme'.'|'.3
-function _jm_obj_44(val, path, rep)
+function _jm_obj_48(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6042,7 +6187,7 @@ function _jm_obj_44(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_74 = path ? path.concat([prop]) : null
+        let lpath_78 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -6051,8 +6196,8 @@ function _jm_obj_44(val, path, rep)
             res = typeof pval == 'string' && pval == "mutualTLS"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_mutualTLS\" [.'$SecurityScheme'.'|'.3.type]", (path ? lpath_74 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.3.type]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_mutualTLS\" [.'$SecurityScheme'.'|'.3.type]", (path ? lpath_78 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.3.type]", (path ? lpath_78 : null)])
                 return false
             }
             continue
@@ -6064,8 +6209,8 @@ function _jm_obj_44(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.3.description]", (path ? lpath_74 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.3.description]", (path ? lpath_74 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.3.description]", (path ? lpath_78 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.3.description]", (path ? lpath_78 : null)])
                 return false
             }
             continue
@@ -6076,7 +6221,7 @@ function _jm_obj_44(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.3]", (path ? lpath_74 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.3]", (path ? lpath_78 : null)])
             return false
         }
     }
@@ -6093,7 +6238,7 @@ function _jm_obj_44(val, path, rep)
 }
 
 // object .'$SecurityScheme'.'|'.4
-function _jm_obj_45(val, path, rep)
+function _jm_obj_49(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6104,7 +6249,7 @@ function _jm_obj_45(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_75 = path ? path.concat([prop]) : null
+        let lpath_79 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -6113,8 +6258,8 @@ function _jm_obj_45(val, path, rep)
             res = typeof pval == 'string' && pval == "oauth2"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_oauth2\" [.'$SecurityScheme'.'|'.4.type]", (path ? lpath_75 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.4.type]", (path ? lpath_75 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_oauth2\" [.'$SecurityScheme'.'|'.4.type]", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.4.type]", (path ? lpath_79 : null)])
                 return false
             }
             continue
@@ -6124,11 +6269,11 @@ function _jm_obj_45(val, path, rep)
             // handle must flows property
             must_count += 1
             // .'$SecurityScheme'.'|'.4.flows
-            res = json_model_46(pval, (path ? lpath_75 : null), rep)
+            res = json_model_46(pval, (path ? lpath_79 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$OAuthFlows\" [.'$SecurityScheme'.'|'.4.flows]", (path ? lpath_75 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.4.flows]", (path ? lpath_75 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$OAuthFlows\" [.'$SecurityScheme'.'|'.4.flows]", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.4.flows]", (path ? lpath_79 : null)])
                 return false
             }
             continue
@@ -6140,8 +6285,8 @@ function _jm_obj_45(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.4.description]", (path ? lpath_75 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.4.description]", (path ? lpath_75 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.4.description]", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.4.description]", (path ? lpath_79 : null)])
                 return false
             }
             continue
@@ -6152,7 +6297,7 @@ function _jm_obj_45(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.4]", (path ? lpath_75 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.4]", (path ? lpath_79 : null)])
             return false
         }
     }
@@ -6171,7 +6316,7 @@ function _jm_obj_45(val, path, rep)
 }
 
 // object .'$SecurityScheme'.'|'.5
-function _jm_obj_46(val, path, rep)
+function _jm_obj_50(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6182,7 +6327,7 @@ function _jm_obj_46(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_76 = path ? path.concat([prop]) : null
+        let lpath_80 = path ? path.concat([prop]) : null
         if (prop == "type")
         {
             // handle must type property
@@ -6191,8 +6336,8 @@ function _jm_obj_46(val, path, rep)
             res = typeof pval == 'string' && pval == "openIdConnect"
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"_openIdConnect\" [.'$SecurityScheme'.'|'.5.type]", (path ? lpath_76 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.5.type]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["unexpected value for model \"_openIdConnect\" [.'$SecurityScheme'.'|'.5.type]", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.5.type]", (path ? lpath_80 : null)])
                 return false
             }
             continue
@@ -6202,11 +6347,11 @@ function _jm_obj_46(val, path, rep)
             // handle must openIdConnectUrl property
             must_count += 1
             // .'$SecurityScheme'.'|'.5.openIdConnectUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_76 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_80 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_76 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$SecurityScheme'.'|'.5.openIdConnectUrl]", (path ? lpath_80 : null)])
                 return false
             }
             continue
@@ -6218,8 +6363,8 @@ function _jm_obj_46(val, path, rep)
             res = typeof pval == 'string'
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.5.description]", (path ? lpath_76 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.5.description]", (path ? lpath_76 : null)])
+                rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityScheme'.'|'.5.description]", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$SecurityScheme'.'|'.5.description]", (path ? lpath_80 : null)])
                 return false
             }
             continue
@@ -6230,7 +6375,7 @@ function _jm_obj_46(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.5]", (path ? lpath_76 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$SecurityScheme'.'|'.5]", (path ? lpath_80 : null)])
             return false
         }
     }
@@ -6256,12 +6401,12 @@ function json_model_42(val, path, rep)
     let res = val !== null && typeof val == 'object' && !Array.isArray(val)
     if (res)
     {
-        let tag_0
-        if ((tag_0 = val.type) != null)
+        let tag_1
+        if ((tag_1 = val.type) != null)
         {
-            let fun_0 = _jm_map_0.get(tag_0)
-            if (fun_0 !== undefined)
-                res = fun_0(val, path, rep)
+            let fun_1 = _jm_map_1.get(tag_1)
+            if (fun_1 !== undefined)
+                res = fun_1(val, path, rep)
             else
             {
                 res = false
@@ -6279,7 +6424,7 @@ function json_model_42(val, path, rep)
     if (! res)
     {
         // .'$SecurityScheme'.'|'.2
-        res = _jm_obj_43(val, path, rep)
+        res = _jm_obj_47(val, path, rep)
         if (! res)
             rep !== null && rep.push(["unexpected element [.'$SecurityScheme'.'|'.2]", path])
     }
@@ -6287,7 +6432,7 @@ function json_model_42(val, path, rep)
 }
 
 // object .'$commonOAuthFlow'.scopes
-function _jm_obj_47(val, path, rep)
+function _jm_obj_51(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6297,13 +6442,13 @@ function _jm_obj_47(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_78 = path ? path.concat([prop]) : null
+        let lpath_82 = path ? path.concat([prop]) : null
         // handle other props
         // .'$commonOAuthFlow'.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$commonOAuthFlow'.scopes.'']", (path ? lpath_78 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$commonOAuthFlow'.scopes.'']", (path ? lpath_82 : null)])
             return false
         }
     }
@@ -6323,17 +6468,17 @@ function json_model_43(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_77 = path ? path.concat([prop]) : null
+        let lpath_81 = path ? path.concat([prop]) : null
         if (prop == "scopes")
         {
             // handle must scopes property
             must_count += 1
             // .'$commonOAuthFlow'.scopes
-            res = _jm_obj_47(pval, (path ? lpath_77 : null), rep)
+            res = _jm_obj_51(pval, (path ? lpath_81 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$commonOAuthFlow'.scopes]", (path ? lpath_77 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$commonOAuthFlow'.scopes]", (path ? lpath_77 : null)])
+                rep !== null && rep.push(["unexpected element [.'$commonOAuthFlow'.scopes]", (path ? lpath_81 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$commonOAuthFlow'.scopes]", (path ? lpath_81 : null)])
                 return false
             }
             continue
@@ -6342,11 +6487,11 @@ function json_model_43(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$commonOAuthFlow'.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_77 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_81 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$commonOAuthFlow'.refreshUrl]", (path ? lpath_77 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$commonOAuthFlow'.refreshUrl]", (path ? lpath_77 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$commonOAuthFlow'.refreshUrl]", (path ? lpath_81 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$commonOAuthFlow'.refreshUrl]", (path ? lpath_81 : null)])
                 return false
             }
             continue
@@ -6357,7 +6502,7 @@ function json_model_43(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$commonOAuthFlow']", (path ? lpath_77 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$commonOAuthFlow']", (path ? lpath_81 : null)])
             return false
         }
     }
@@ -6444,7 +6589,7 @@ function json_model_45(val, path, rep)
 }
 
 // object .'$OAuthFlows'.implicit.scopes
-function _jm_obj_49(val, path, rep)
+function _jm_obj_53(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6454,13 +6599,13 @@ function _jm_obj_49(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_81 = path ? path.concat([prop]) : null
+        let lpath_85 = path ? path.concat([prop]) : null
         // handle other props
         // .'$OAuthFlows'.implicit.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.implicit.scopes.'']", (path ? lpath_81 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.implicit.scopes.'']", (path ? lpath_85 : null)])
             return false
         }
     }
@@ -6468,7 +6613,7 @@ function _jm_obj_49(val, path, rep)
 }
 
 // object .'$OAuthFlows'.implicit
-function _jm_obj_48(val, path, rep)
+function _jm_obj_52(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6479,17 +6624,17 @@ function _jm_obj_48(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_80 = path ? path.concat([prop]) : null
+        let lpath_84 = path ? path.concat([prop]) : null
         if (prop == "authorizationUrl")
         {
             // handle must authorizationUrl property
             must_count += 1
             // .'$OAuthFlows'.implicit.authorizationUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_80 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_84 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_80 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.implicit.authorizationUrl]", (path ? lpath_84 : null)])
                 return false
             }
             continue
@@ -6499,11 +6644,11 @@ function _jm_obj_48(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$OAuthFlows'.implicit.scopes
-            res = _jm_obj_49(pval, (path ? lpath_80 : null), rep)
+            res = _jm_obj_53(pval, (path ? lpath_84 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.implicit.scopes]", (path ? lpath_80 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.implicit.scopes]", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.implicit.scopes]", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.implicit.scopes]", (path ? lpath_84 : null)])
                 return false
             }
             continue
@@ -6512,11 +6657,11 @@ function _jm_obj_48(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$OAuthFlows'.implicit.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_80 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_84 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.implicit.refreshUrl]", (path ? lpath_80 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.implicit.refreshUrl]", (path ? lpath_80 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.implicit.refreshUrl]", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.implicit.refreshUrl]", (path ? lpath_84 : null)])
                 return false
             }
             continue
@@ -6527,7 +6672,7 @@ function _jm_obj_48(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.implicit]", (path ? lpath_80 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.implicit]", (path ? lpath_84 : null)])
             return false
         }
     }
@@ -6546,7 +6691,7 @@ function _jm_obj_48(val, path, rep)
 }
 
 // object .'$OAuthFlows'.password.scopes
-function _jm_obj_51(val, path, rep)
+function _jm_obj_55(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6556,13 +6701,13 @@ function _jm_obj_51(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_83 = path ? path.concat([prop]) : null
+        let lpath_87 = path ? path.concat([prop]) : null
         // handle other props
         // .'$OAuthFlows'.password.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.password.scopes.'']", (path ? lpath_83 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.password.scopes.'']", (path ? lpath_87 : null)])
             return false
         }
     }
@@ -6570,7 +6715,7 @@ function _jm_obj_51(val, path, rep)
 }
 
 // object .'$OAuthFlows'.password
-function _jm_obj_50(val, path, rep)
+function _jm_obj_54(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6581,17 +6726,17 @@ function _jm_obj_50(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_82 = path ? path.concat([prop]) : null
+        let lpath_86 = path ? path.concat([prop]) : null
         if (prop == "tokenUrl")
         {
             // handle must tokenUrl property
             must_count += 1
             // .'$OAuthFlows'.password.tokenUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_82 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_86 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.password.tokenUrl]", (path ? lpath_82 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.password.tokenUrl]", (path ? lpath_82 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.password.tokenUrl]", (path ? lpath_86 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.password.tokenUrl]", (path ? lpath_86 : null)])
                 return false
             }
             continue
@@ -6601,11 +6746,11 @@ function _jm_obj_50(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$OAuthFlows'.password.scopes
-            res = _jm_obj_51(pval, (path ? lpath_82 : null), rep)
+            res = _jm_obj_55(pval, (path ? lpath_86 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.password.scopes]", (path ? lpath_82 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.password.scopes]", (path ? lpath_82 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.password.scopes]", (path ? lpath_86 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.password.scopes]", (path ? lpath_86 : null)])
                 return false
             }
             continue
@@ -6614,11 +6759,11 @@ function _jm_obj_50(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$OAuthFlows'.password.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_82 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_86 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.password.refreshUrl]", (path ? lpath_82 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.password.refreshUrl]", (path ? lpath_82 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.password.refreshUrl]", (path ? lpath_86 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.password.refreshUrl]", (path ? lpath_86 : null)])
                 return false
             }
             continue
@@ -6629,7 +6774,7 @@ function _jm_obj_50(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.password]", (path ? lpath_82 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.password]", (path ? lpath_86 : null)])
             return false
         }
     }
@@ -6648,7 +6793,7 @@ function _jm_obj_50(val, path, rep)
 }
 
 // object .'$OAuthFlows'.clientCredentials.scopes
-function _jm_obj_53(val, path, rep)
+function _jm_obj_57(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6658,13 +6803,13 @@ function _jm_obj_53(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_85 = path ? path.concat([prop]) : null
+        let lpath_89 = path ? path.concat([prop]) : null
         // handle other props
         // .'$OAuthFlows'.clientCredentials.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.clientCredentials.scopes.'']", (path ? lpath_85 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.clientCredentials.scopes.'']", (path ? lpath_89 : null)])
             return false
         }
     }
@@ -6672,7 +6817,7 @@ function _jm_obj_53(val, path, rep)
 }
 
 // object .'$OAuthFlows'.clientCredentials
-function _jm_obj_52(val, path, rep)
+function _jm_obj_56(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6683,17 +6828,17 @@ function _jm_obj_52(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_84 = path ? path.concat([prop]) : null
+        let lpath_88 = path ? path.concat([prop]) : null
         if (prop == "tokenUrl")
         {
             // handle must tokenUrl property
             must_count += 1
             // .'$OAuthFlows'.clientCredentials.tokenUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_84 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_88 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_84 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_88 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.clientCredentials.tokenUrl]", (path ? lpath_88 : null)])
                 return false
             }
             continue
@@ -6703,11 +6848,11 @@ function _jm_obj_52(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$OAuthFlows'.clientCredentials.scopes
-            res = _jm_obj_53(pval, (path ? lpath_84 : null), rep)
+            res = _jm_obj_57(pval, (path ? lpath_88 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.clientCredentials.scopes]", (path ? lpath_84 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.clientCredentials.scopes]", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.clientCredentials.scopes]", (path ? lpath_88 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.clientCredentials.scopes]", (path ? lpath_88 : null)])
                 return false
             }
             continue
@@ -6716,11 +6861,11 @@ function _jm_obj_52(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$OAuthFlows'.clientCredentials.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_84 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_88 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_84 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_84 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_88 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.clientCredentials.refreshUrl]", (path ? lpath_88 : null)])
                 return false
             }
             continue
@@ -6731,7 +6876,7 @@ function _jm_obj_52(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.clientCredentials]", (path ? lpath_84 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.clientCredentials]", (path ? lpath_88 : null)])
             return false
         }
     }
@@ -6750,7 +6895,7 @@ function _jm_obj_52(val, path, rep)
 }
 
 // object .'$OAuthFlows'.authorizationCode.scopes
-function _jm_obj_55(val, path, rep)
+function _jm_obj_59(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6760,13 +6905,13 @@ function _jm_obj_55(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_87 = path ? path.concat([prop]) : null
+        let lpath_91 = path ? path.concat([prop]) : null
         // handle other props
         // .'$OAuthFlows'.authorizationCode.scopes.''
         res = typeof pval == 'string'
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.authorizationCode.scopes.'']", (path ? lpath_87 : null)])
+            rep !== null && rep.push(["unexpected value for model \"\" [.'$OAuthFlows'.authorizationCode.scopes.'']", (path ? lpath_91 : null)])
             return false
         }
     }
@@ -6774,7 +6919,7 @@ function _jm_obj_55(val, path, rep)
 }
 
 // object .'$OAuthFlows'.authorizationCode
-function _jm_obj_54(val, path, rep)
+function _jm_obj_58(val, path, rep)
 {
     if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
     {
@@ -6785,17 +6930,17 @@ function _jm_obj_54(val, path, rep)
     let must_count = 0
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_86 = path ? path.concat([prop]) : null
+        let lpath_90 = path ? path.concat([prop]) : null
         if (prop == "authorizationUrl")
         {
             // handle must authorizationUrl property
             must_count += 1
             // .'$OAuthFlows'.authorizationCode.authorizationUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_86 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_90 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_86 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_86 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_90 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.authorizationUrl]", (path ? lpath_90 : null)])
                 return false
             }
             continue
@@ -6805,11 +6950,11 @@ function _jm_obj_54(val, path, rep)
             // handle must tokenUrl property
             must_count += 1
             // .'$OAuthFlows'.authorizationCode.tokenUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_86 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_90 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_86 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_86 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_90 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.tokenUrl]", (path ? lpath_90 : null)])
                 return false
             }
             continue
@@ -6819,11 +6964,11 @@ function _jm_obj_54(val, path, rep)
             // handle must scopes property
             must_count += 1
             // .'$OAuthFlows'.authorizationCode.scopes
-            res = _jm_obj_55(pval, (path ? lpath_86 : null), rep)
+            res = _jm_obj_59(pval, (path ? lpath_90 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.authorizationCode.scopes]", (path ? lpath_86 : null)])
-                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.scopes]", (path ? lpath_86 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.authorizationCode.scopes]", (path ? lpath_90 : null)])
+                rep !== null && rep.push(["invalid mandatory prop value [.'$OAuthFlows'.authorizationCode.scopes]", (path ? lpath_90 : null)])
                 return false
             }
             continue
@@ -6832,11 +6977,11 @@ function _jm_obj_54(val, path, rep)
         {
             // handle may refreshUrl property
             // .'$OAuthFlows'.authorizationCode.refreshUrl
-            res = runtime.jm_is_valid_url(pval, (path ? lpath_86 : null), rep)
+            res = runtime.jm_is_valid_url(pval, (path ? lpath_90 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_86 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_86 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$URL\" [.'$OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_90 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.authorizationCode.refreshUrl]", (path ? lpath_90 : null)])
                 return false
             }
             continue
@@ -6847,7 +6992,7 @@ function _jm_obj_54(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.authorizationCode]", (path ? lpath_86 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows'.authorizationCode]", (path ? lpath_90 : null)])
             return false
         }
     }
@@ -6879,16 +7024,16 @@ function json_model_46(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_79 = path ? path.concat([prop]) : null
+        let lpath_83 = path ? path.concat([prop]) : null
         if (prop == "implicit")
         {
             // handle may implicit property
             // .'$OAuthFlows'.implicit
-            res = _jm_obj_48(pval, (path ? lpath_79 : null), rep)
+            res = _jm_obj_52(pval, (path ? lpath_83 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.implicit]", (path ? lpath_79 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.implicit]", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.implicit]", (path ? lpath_83 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.implicit]", (path ? lpath_83 : null)])
                 return false
             }
             continue
@@ -6897,11 +7042,11 @@ function json_model_46(val, path, rep)
         {
             // handle may password property
             // .'$OAuthFlows'.password
-            res = _jm_obj_50(pval, (path ? lpath_79 : null), rep)
+            res = _jm_obj_54(pval, (path ? lpath_83 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.password]", (path ? lpath_79 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.password]", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.password]", (path ? lpath_83 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.password]", (path ? lpath_83 : null)])
                 return false
             }
             continue
@@ -6910,11 +7055,11 @@ function json_model_46(val, path, rep)
         {
             // handle may clientCredentials property
             // .'$OAuthFlows'.clientCredentials
-            res = _jm_obj_52(pval, (path ? lpath_79 : null), rep)
+            res = _jm_obj_56(pval, (path ? lpath_83 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.clientCredentials]", (path ? lpath_79 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.clientCredentials]", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.clientCredentials]", (path ? lpath_83 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.clientCredentials]", (path ? lpath_83 : null)])
                 return false
             }
             continue
@@ -6923,11 +7068,11 @@ function json_model_46(val, path, rep)
         {
             // handle may authorizationCode property
             // .'$OAuthFlows'.authorizationCode
-            res = _jm_obj_54(pval, (path ? lpath_79 : null), rep)
+            res = _jm_obj_58(pval, (path ? lpath_83 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.authorizationCode]", (path ? lpath_79 : null)])
-                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.authorizationCode]", (path ? lpath_79 : null)])
+                rep !== null && rep.push(["unexpected element [.'$OAuthFlows'.authorizationCode]", (path ? lpath_83 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$OAuthFlows'.authorizationCode]", (path ? lpath_83 : null)])
                 return false
             }
             continue
@@ -6938,7 +7083,7 @@ function json_model_46(val, path, rep)
             res = true
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows']", (path ? lpath_79 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$OAuthFlows']", (path ? lpath_83 : null)])
             return false
         }
     }
@@ -6957,7 +7102,7 @@ function json_model_47(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_88 = path ? path.concat([prop]) : null
+        let lpath_92 = path ? path.concat([prop]) : null
         // handle other props
         // .'$SecurityRequirement'.''
         res = Array.isArray(pval)
@@ -6966,19 +7111,19 @@ function json_model_47(val, path, rep)
             for (let arr_10_idx = 0; arr_10_idx < pval.length; arr_10_idx++)
             {
                 let arr_10_item = pval[arr_10_idx]
-                let arr_10_lpath = (path ? lpath_88 : null) ? (path ? lpath_88 : null).concat([arr_10_idx]) : null
+                let arr_10_lpath = (path ? lpath_92 : null) ? (path ? lpath_92 : null).concat([arr_10_idx]) : null
                 // .'$SecurityRequirement'.''.0
                 res = typeof arr_10_item == 'string'
                 if (! res)
                 {
-                    rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityRequirement'.''.0]", ((path ? lpath_88 : null) ? arr_10_lpath : null)])
+                    rep !== null && rep.push(["unexpected value for model \"\" [.'$SecurityRequirement'.''.0]", ((path ? lpath_92 : null) ? arr_10_lpath : null)])
                     break
                 }
             }
         }
         if (! res)
         {
-            rep !== null && rep.push(["not array or unexpected array [.'$SecurityRequirement'.'']", (path ? lpath_88 : null)])
+            rep !== null && rep.push(["not array or unexpected array [.'$SecurityRequirement'.'']", (path ? lpath_92 : null)])
             return false
         }
     }
@@ -7010,7 +7155,7 @@ function json_model_49(val, path, rep)
 function json_model_55(val, path, rep)
 {
     // .'$schema#simpleTypes'
-    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_3.has(val)
+    let res = ((val === null || typeof val == 'number' || typeof val == 'boolean' || typeof val == 'string')) && _jm_cst_5.has(val)
     if (! res)
         rep !== null && rep.push(["value not in enum [.'$schema#simpleTypes'.'|']", path])
     return res
@@ -7169,13 +7314,13 @@ function _jm_f_30(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_90 = path ? path.concat([prop]) : null
+        let lpath_94 = path ? path.concat([prop]) : null
         // handle other props
         // .'$schema#ObjectSchema'.'$defs'.''
-        res = json_model_63(pval, (path ? lpath_90 : null), rep)
+        res = json_model_63(pval, (path ? lpath_94 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.'$defs'.'']", (path ? lpath_90 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.'$defs'.'']", (path ? lpath_94 : null)])
             return false
         }
     }
@@ -7204,21 +7349,21 @@ function _jm_f_32(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_91 = path ? path.concat([prop]) : null
-        if (runtime.jm_is_valid_url(prop, (path ? lpath_91 : null), rep))
+        let lpath_95 = path ? path.concat([prop]) : null
+        if (runtime.jm_is_valid_url(prop, (path ? lpath_95 : null), rep))
         {
             // handle 1 key props
             // .'$schema#ObjectSchema'.'$vocabulary'.'$URI'
             res = typeof pval == 'boolean'
             if (! res)
             {
-                rep !== null && rep.push(["not a bool [.'$schema#ObjectSchema'.'$vocabulary'.'$URI']", (path ? lpath_91 : null)])
+                rep !== null && rep.push(["not a bool [.'$schema#ObjectSchema'.'$vocabulary'.'$URI']", (path ? lpath_95 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$schema#ObjectSchema'.'$vocabulary']", (path ? lpath_91 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$schema#ObjectSchema'.'$vocabulary']", (path ? lpath_95 : null)])
             return false
         }
     }
@@ -7271,13 +7416,13 @@ function _jm_f_37(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_92 = path ? path.concat([prop]) : null
+        let lpath_96 = path ? path.concat([prop]) : null
         // handle other props
         // .'$schema#ObjectSchema'.dependentRequired.''
-        res = json_model_57(pval, (path ? lpath_92 : null), rep)
+        res = json_model_57(pval, (path ? lpath_96 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$stringArray\" [.'$schema#ObjectSchema'.dependentRequired.'']", (path ? lpath_92 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$stringArray\" [.'$schema#ObjectSchema'.dependentRequired.'']", (path ? lpath_96 : null)])
             return false
         }
     }
@@ -7296,13 +7441,13 @@ function _jm_f_38(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_93 = path ? path.concat([prop]) : null
+        let lpath_97 = path ? path.concat([prop]) : null
         // handle other props
         // .'$schema#ObjectSchema'.dependentSchemas.''
-        res = json_model_63(pval, (path ? lpath_93 : null), rep)
+        res = json_model_63(pval, (path ? lpath_97 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.dependentSchemas.'']", (path ? lpath_93 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.dependentSchemas.'']", (path ? lpath_97 : null)])
             return false
         }
     }
@@ -7431,21 +7576,21 @@ function _jm_f_50(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_94 = path ? path.concat([prop]) : null
+        let lpath_98 = path ? path.concat([prop]) : null
         if (runtime.jm_is_valid_regex(prop, false))
         {
             // handle 1 key props
             // .'$schema#ObjectSchema'.patternProperties.'$REGEX'
-            res = json_model_63(pval, (path ? lpath_94 : null), rep)
+            res = json_model_63(pval, (path ? lpath_98 : null), rep)
             if (! res)
             {
-                rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.patternProperties.'$REGEX']", (path ? lpath_94 : null)])
+                rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.patternProperties.'$REGEX']", (path ? lpath_98 : null)])
                 return false
             }
         }
         else
         {
-            rep !== null && rep.push(["unexpected prop [.'$schema#ObjectSchema'.patternProperties]", (path ? lpath_94 : null)])
+            rep !== null && rep.push(["unexpected prop [.'$schema#ObjectSchema'.patternProperties]", (path ? lpath_98 : null)])
             return false
         }
     }
@@ -7464,13 +7609,13 @@ function _jm_f_51(val, path, rep)
     let res
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_95 = path ? path.concat([prop]) : null
+        let lpath_99 = path ? path.concat([prop]) : null
         // handle other props
         // .'$schema#ObjectSchema'.properties.''
-        res = json_model_63(pval, (path ? lpath_95 : null), rep)
+        res = json_model_63(pval, (path ? lpath_99 : null), rep)
         if (! res)
         {
-            rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.properties.'']", (path ? lpath_95 : null)])
+            rep !== null && rep.push(["unexpected value for model \"$Schema\" [.'$schema#ObjectSchema'.properties.'']", (path ? lpath_99 : null)])
             return false
         }
     }
@@ -7553,18 +7698,18 @@ function json_model_62(val, path, rep)
     let pfun
     for (const [prop, pval] of Object.entries(val))
     {
-        let lpath_89 = path ? path.concat([prop]) : null
+        let lpath_93 = path ? path.concat([prop]) : null
         if ((pfun = json_model_62_map.get(prop)))
         {
             // handle 57 may props
-            if (pfun !== undefined && ! pfun(pval, (path ? lpath_89 : null), rep))
+            if (pfun !== undefined && ! pfun(pval, (path ? lpath_93 : null), rep))
             {
-                rep !== null && rep.push(["invalid optional prop value [.'$schema#ObjectSchema']", (path ? lpath_89 : null)])
+                rep !== null && rep.push(["invalid optional prop value [.'$schema#ObjectSchema']", (path ? lpath_93 : null)])
                 return false
             }
             continue
         }
-        rep !== null && rep.push(["unexpected prop [.'$schema#ObjectSchema']", (path ? lpath_89 : null)])
+        rep !== null && rep.push(["unexpected prop [.'$schema#ObjectSchema']", (path ? lpath_93 : null)])
         return false
     }
     return true
@@ -7584,10 +7729,21 @@ export function check_model_init()
     {
         initialized = true;
         runtime.jm_set_rx(RegExp)
-        _jm_cst_0.add("form")
-        _jm_cst_0.add("spaceDelimited")
-        _jm_cst_0.add("pipeDelimited")
-        _jm_cst_0.add("deepObject")
+        _jm_cst_0.add("matrix")
+        _jm_cst_0.add("label")
+        _jm_cst_0.add("simple")
+        _jm_cst_1.add("form")
+        _jm_cst_1.add("spaceDelimited")
+        _jm_cst_1.add("pipeDelimited")
+        _jm_cst_1.add("deepObject")
+        _jm_map_0.set("path", _jm_obj_21)
+        _jm_map_0.set("header", _jm_obj_22)
+        _jm_map_0.set("query", _jm_obj_23)
+        _jm_map_0.set("cookie", _jm_obj_24)
+        _jm_cst_2.add("form")
+        _jm_cst_2.add("spaceDelimited")
+        _jm_cst_2.add("pipeDelimited")
+        _jm_cst_2.add("deepObject")
         json_model_33_map.set("$anchor", json_model_49)
         json_model_33_map.set("$comment", _jm_f_0)
         json_model_33_map.set("$defs", _jm_f_1)
@@ -7649,24 +7805,24 @@ export function check_model_init()
         json_model_33_map.set("uniqueItems", _jm_f_27)
         json_model_33_map.set("writeOnly", _jm_f_28)
         json_model_33_map.set("xml", json_model_35)
-        _jm_cst_1.add("query")
-        _jm_cst_1.add("header")
-        _jm_cst_1.add("cookie")
-        _jm_cst_2.add("query")
-        _jm_cst_2.add("header")
-        _jm_cst_2.add("cookie")
-        _jm_map_0.set("apiKey", _jm_obj_41)
-        _jm_map_0.set("http", _jm_obj_42)
-        _jm_map_0.set("mutualTLS", _jm_obj_44)
-        _jm_map_0.set("oauth2", _jm_obj_45)
-        _jm_map_0.set("openIdConnect", _jm_obj_46)
-        _jm_cst_3.add("array")
-        _jm_cst_3.add("boolean")
-        _jm_cst_3.add("integer")
-        _jm_cst_3.add("null")
-        _jm_cst_3.add("number")
-        _jm_cst_3.add("object")
-        _jm_cst_3.add("string")
+        _jm_cst_3.add("query")
+        _jm_cst_3.add("header")
+        _jm_cst_3.add("cookie")
+        _jm_cst_4.add("query")
+        _jm_cst_4.add("header")
+        _jm_cst_4.add("cookie")
+        _jm_map_1.set("apiKey", _jm_obj_45)
+        _jm_map_1.set("http", _jm_obj_46)
+        _jm_map_1.set("mutualTLS", _jm_obj_48)
+        _jm_map_1.set("oauth2", _jm_obj_49)
+        _jm_map_1.set("openIdConnect", _jm_obj_50)
+        _jm_cst_5.add("array")
+        _jm_cst_5.add("boolean")
+        _jm_cst_5.add("integer")
+        _jm_cst_5.add("null")
+        _jm_cst_5.add("number")
+        _jm_cst_5.add("object")
+        _jm_cst_5.add("string")
         json_model_62_map.set("$anchor", json_model_49)
         json_model_62_map.set("$comment", _jm_f_29)
         json_model_62_map.set("$defs", _jm_f_30)

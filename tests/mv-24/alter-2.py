@@ -22,6 +22,9 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     return checker(val, [], rep)
 
 _jm_cst_0: set[str]
+_jm_cst_1: set[str]
+_jm_map_0: dict[str, str]
+_jm_map_1: dict[str, str]
 check_model_map: PropMap
 
 # check $d (.'$d')
@@ -65,94 +68,69 @@ def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$efg'.efg
     return isinstance(pval, str)
 
+# object .'$alternative'.'|'.0
+def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$alternative'.'|'.0.t
+    res: bool = isinstance(pval, str) and pval == "a"
+    if not res:
+        return False
+    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$alternative'.'|'.0.a
+    return isinstance(pval, str)
+
+
+# object .'$alternative'.'|'.1
+def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("u", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$alternative'.'|'.1.u
+    res: bool = ((pval is None or isinstance(pval, (bool, int, float, str)))) and pval in _jm_cst_1
+    if not res:
+        return False
+    if not ((pval := val.get("bc", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$alternative'.'|'.1.bc
+    return isinstance(pval, str)
+
+
+
 # check $alternative (.'$alternative')
 def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
-    res: bool
     # expecting xor-to-or and tag detection
     # .'$alternative'
-    if isinstance(val, dict):
-        # property pressure: 0.500
-        # .'$alternative'.'|'
-        res = True
-        compats_0: int = 15
-        must_0_0: int = 0
-        must_1_0: int = 0
-        must_2_0: int = 0
-        must_3_0: int = 0
-        for prop_0, pval_0 in val.items():
-            if prop_0 == "t":
-                # .'$alternative'.'|'.*.t
-                if isinstance(pval_0, str):
-                    tpval_0: str = pval_0
-                    if tpval_0 == "a":
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    elif tpval_0 == "e":
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    elif tpval_0 == "f":
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    elif tpval_0 == "g":
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    else:
-                        # unexpected const value
-                        res = False
-                else:
-                    # unexpected value type
-                    res = False
-            elif prop_0 == "u":
-                # .'$alternative'.'|'.*.u
-                if isinstance(pval_0, str):
-                    tpval_1: str = pval_0
-                    if tpval_1 == "b":
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    elif tpval_1 == "c":
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    elif tpval_1 == "d":
-                        compats_0 &= 0x4
-                        must_2_0 += 1
-                    else:
-                        # unexpected const value
-                        res = False
-                else:
-                    # unexpected value type
-                    res = False
-            elif prop_0 == "a":
-                # .'$alternative'.'|'.*.a
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x1
-                must_0_0 += 1
-            elif prop_0 == "d":
-                # .'$alternative'.'|'.*.d
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x4
-                must_2_0 += 1
-            elif prop_0 == "bc":
-                # .'$alternative'.'|'.*.bc
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x2
-                must_1_0 += 1
-            elif prop_0 == "efg":
-                # .'$alternative'.'|'.*.efg
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x8
-                must_3_0 += 1
-            else:
-                # closed
-                res = False
-            if compats_0 == 0x0:
-                res = False
-            if not res:
-                break
+    iso_0: bool = isinstance(val, dict)
+    res: bool = iso_0
+    if res:
+        tag_0: Jsonable
+        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED) if isinstance(tag_0, str) else UNDEFINED
+            res = fun_0 != UNDEFINED and fun_0(val, None, None)
+        else:
+            res = False
+    if not res:
+        res = iso_0
         if res:
-            # must checks
-            res = (compats_0 & 0x1) != 0 and must_0_0 == 2 or (compats_0 & 0x2) != 0 and must_1_0 == 2 or (compats_0 & 0x4) != 0 and must_2_0 == 2 or (compats_0 & 0x8) != 0 and must_3_0 == 2
-    else:
-        res = False
+            tag_1: Jsonable
+            if (tag_1 := val.get("u", UNDEFINED)) != UNDEFINED:
+                fun_1: CheckFun = _jm_map_1.get(tag_1, UNDEFINED) if isinstance(tag_1, str) else UNDEFINED
+                res = fun_1 != UNDEFINED and fun_1(val, None, None)
+            else:
+                res = False
     return res
 
 # check $ (.)
@@ -171,6 +149,21 @@ def check_model_init():
         initialized = True
         global _jm_cst_0
         _jm_cst_0 = {'e', 'f', 'g'}
+        global _jm_cst_1
+        _jm_cst_1 = {'b', 'c'}
+        global _jm_map_0
+        _jm_map_0 = {
+            "a": _jm_obj_0,
+            "e": json_model_3,
+            "f": json_model_3,
+            "g": json_model_3,
+        }
+        global _jm_map_1
+        _jm_map_1 = {
+            "b": _jm_obj_1,
+            "c": _jm_obj_1,
+            "d": json_model_2,
+        }
         global check_model_map
         check_model_map = {
             "": json_model_4,

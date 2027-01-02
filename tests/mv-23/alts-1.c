@@ -161,7 +161,7 @@ static bool json_model_4(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$oC'
     if (likely(json_is_object(val)))
     {
-        // property pressure: 1.000
+        // property pressure: 0.750
         // .'$oC'.'|'
         res = true;
         int64_t compats_0 = 3;

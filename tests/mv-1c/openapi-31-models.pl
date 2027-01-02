@@ -560,13 +560,6 @@ sub json_model_8($$$)
     return 1;
 }
 
-sub _jm_re_1($$$)
-{
-    my ($val, $path, $rep) = @_;
-    my $res = $val =~ /^x\-.*$/;
-    return $res;
-}
-
 # check $openapi#License (.'$openapi#License')
 sub json_model_9($$$)
 {
@@ -609,9 +602,9 @@ sub json_model_9($$$)
                 $compats_1 &= 0x1;
                 $must_0_1++;
             }
-            elsif (_jm_re_1($prop_1, $path, $rep))
+            elsif (jm_starts_with($prop_1, "x-"))
             {
-                # .'$openapi#License'.'|'.*.'/^x\\-.*$/'
+                # .'$openapi#License'.'|'.*.'/^x-/'
                 $res = 1;
             }
             else
@@ -646,7 +639,7 @@ sub json_model_9($$$)
     return $res;
 }
 
-sub _jm_re_2($$$)
+sub _jm_re_1($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^[^ ]+$/;
@@ -703,7 +696,7 @@ sub json_model_10($$$)
             $must_count++;
             # .'$openapi#Server'.url
             # "/^[^ ]+$/"
-            $res = jm_is_string($pval) && _jm_re_2($pval, defined $path ? $lpath_3 : undef, $rep);
+            $res = jm_is_string($pval) && _jm_re_1($pval, defined $path ? $lpath_3 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected value for model \"/^[^ ]+\$/\" [.'\$openapi#Server'.url]", defined $path ? $lpath_3 : undef] if defined $rep;
@@ -2351,7 +2344,7 @@ sub json_model_21($$$)
     # .'$openapi#Parameter'
     if (jm_is_object($val))
     {
-        # property pressure: 0.786
+        # property pressure: 0.661
         # .'$openapi#Parameter'.'|'
         $res = 1;
         my $compats_6 = 255;
@@ -3039,7 +3032,7 @@ sub _jm_obj_17($$$)
     return 1;
 }
 
-sub _jm_re_3($$$)
+sub _jm_re_2($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^[1-5](\d\d|XX)$/;
@@ -3264,7 +3257,7 @@ sub _jm_obj_14($$$)
             }
             next;
         }
-        if (_jm_re_3($prop, $path, $rep))
+        if (_jm_re_2($prop, $path, $rep))
         {
             # handle 2 re props
             # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
@@ -4078,7 +4071,7 @@ sub _jm_obj_23($$$)
     return 1;
 }
 
-sub _jm_re_4($$$)
+sub _jm_re_3($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /bearer/i;
@@ -4121,7 +4114,7 @@ sub _jm_obj_24($$$)
             $must_count++;
             # .'$openapi#SecurityScheme'.'|'.1.scheme
             # "/bearer/i"
-            $res = jm_is_string($pval) && _jm_re_4($pval, defined $path ? $lpath_48 : undef, $rep);
+            $res = jm_is_string($pval) && _jm_re_3($pval, defined $path ? $lpath_48 : undef, $rep);
             unless ($res)
             {
                 push @$rep, ["unexpected value for model \"/bearer/i\" [.'\$openapi#SecurityScheme'.'|'.1.scheme]", defined $path ? $lpath_48 : undef] if defined $rep;
@@ -5206,7 +5199,7 @@ sub json_model_73($$$)
     return $res;
 }
 
-sub _jm_re_5($$$)
+sub _jm_re_4($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^#./s;
@@ -5248,7 +5241,7 @@ sub _jm_obj_37($$$)
                 return 0;
             }
         }
-        elsif (_jm_re_5($prop, $path, $rep))
+        elsif (_jm_re_4($prop, $path, $rep))
         {
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.5.'/^#./s'
@@ -5317,7 +5310,7 @@ sub _jm_obj_38($$$)
             }
             next;
         }
-        if (_jm_re_5($prop, $path, $rep))
+        if (_jm_re_4($prop, $path, $rep))
         {
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.4.'/^#./s'
@@ -5394,7 +5387,7 @@ sub _jm_obj_39($$$)
             }
             next;
         }
-        if (_jm_re_5($prop, $path, $rep))
+        if (_jm_re_4($prop, $path, $rep))
         {
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.3.'/^#./s'
@@ -5471,7 +5464,7 @@ sub _jm_obj_40($$$)
             }
             next;
         }
-        if (_jm_re_5($prop, $path, $rep))
+        if (_jm_re_4($prop, $path, $rep))
         {
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.2.'/^#./s'
@@ -5548,7 +5541,7 @@ sub _jm_obj_41($$$)
             }
             next;
         }
-        if (_jm_re_5($prop, $path, $rep))
+        if (_jm_re_4($prop, $path, $rep))
         {
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.1.'/^#./s'
@@ -5571,14 +5564,14 @@ sub _jm_obj_41($$$)
     return 1;
 }
 
-sub _jm_re_6($$$)
+sub _jm_re_5($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^(<=|>=|<|>)$/;
     return $res;
 }
 
-sub _jm_re_7($$$)
+sub _jm_re_6($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^(=|!=)$/;
@@ -5637,13 +5630,13 @@ sub _jm_obj_42($$$)
             }
             next;
         }
-        if (_jm_re_5($prop, $path, $rep))
+        if (_jm_re_4($prop, $path, $rep))
         {
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^#./s'
             $res = 1;
         }
-        elsif (_jm_re_6($prop, $path, $rep))
+        elsif (_jm_re_5($prop, $path, $rep))
         {
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
@@ -5654,7 +5647,7 @@ sub _jm_obj_42($$$)
                 return 0;
             }
         }
-        elsif (_jm_re_7($prop, $path, $rep))
+        elsif (_jm_re_6($prop, $path, $rep))
         {
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
@@ -5801,7 +5794,7 @@ sub json_model_81($$$)
     return $res;
 }
 
-sub _jm_re_8($$$)
+sub _jm_re_7($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^[?!]/;
@@ -5815,7 +5808,7 @@ sub json_model_94($$$)
     # .'$openapi#model#Prop'
     # .'$openapi#model#Prop'.'|'.0
     # "/^[?!]/"
-    my $res = jm_is_string($val) && _jm_re_8($val, $path, $rep);
+    my $res = jm_is_string($val) && _jm_re_7($val, $path, $rep);
     unless ($res)
     {
         push @$rep, ["unexpected value for model \"/^[?!]/\" [.'\$openapi#model#Prop'.'|'.0]", $path] if defined $rep;
@@ -5946,7 +5939,7 @@ sub json_model_75($$$)
     return $res;
 }
 
-sub _jm_re_9($$$)
+sub _jm_re_8($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^((file|https?):\/\/.+|\.\/.*|\.\.\/.*|[^#]*#.*)$/;
@@ -5959,19 +5952,19 @@ sub json_model_69($$$)
     my ($val, $path, $rep) = @_;
     # .'$openapi#model#Url'
     # "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-    my $res = jm_is_string($val) && _jm_re_9($val, $path, $rep);
+    my $res = jm_is_string($val) && _jm_re_8($val, $path, $rep);
     push @$rep, ["unexpected value for model \"/^((file|https?)://.+|\\\\./.*|\\\\.\\\\./.*|[^#]*#.*)\$/\" [.'\$openapi#model#Url']", $path] if defined $rep and not $res;
     return $res;
 }
 
-sub _jm_re_10($$$)
+sub _jm_re_9($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /[^A-Z0-9]/;
     return $res;
 }
 
-sub _jm_re_11($$$)
+sub _jm_re_10($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^\w(\w|-)*$/;
@@ -5988,12 +5981,12 @@ sub json_model_72($$$)
     {
         # .'$openapi#model#Identifier'.'&'.0
         # "/^\\w(\\w|-)*$/"
-        $res = _jm_re_11($val, $path, $rep);
+        $res = _jm_re_10($val, $path, $rep);
         if ($res)
         {
             # .'$openapi#model#Identifier'.'&'.1
             # "/[^A-Z0-9]/"
-            $res = _jm_re_10($val, $path, $rep);
+            $res = _jm_re_9($val, $path, $rep);
             push @$rep, ["unexpected value for model \"/[^A-Z0-9]/\" [.'\$openapi#model#Identifier'.'&'.1]", $path] if defined $rep and not $res;
         }
         else
@@ -6012,7 +6005,7 @@ sub json_model_72($$$)
     return $res;
 }
 
-sub _jm_re_12($$$)
+sub _jm_re_11($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^[A-Za-z0-9_]/;
@@ -6025,7 +6018,7 @@ sub json_model_77($$$)
     my ($val, $path, $rep) = @_;
     # .'$openapi#model#StrConst'
     # "/^[A-Za-z0-9_]/"
-    my $res = jm_is_string($val) && _jm_re_12($val, $path, $rep);
+    my $res = jm_is_string($val) && _jm_re_11($val, $path, $rep);
     push @$rep, ["unexpected value for model \"/^[A-Za-z0-9_]/\" [.'\$openapi#model#StrConst']", $path] if defined $rep and not $res;
     return $res;
 }
@@ -6101,7 +6094,7 @@ sub json_model_78($$$)
     return $res;
 }
 
-sub _jm_re_13($$$)
+sub _jm_re_12($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^\..+$/;
@@ -6114,7 +6107,7 @@ sub json_model_79($$$)
     my ($val, $path, $rep) = @_;
     # .'$openapi#model#Name'
     # "/^\\..+$/"
-    my $res = jm_is_string($val) && _jm_re_13($val, $path, $rep);
+    my $res = jm_is_string($val) && _jm_re_12($val, $path, $rep);
     push @$rep, ["unexpected value for model \"/^\\\\..+\$/\" [.'\$openapi#model#Name']", $path] if defined $rep and not $res;
     return $res;
 }
@@ -6279,7 +6272,7 @@ sub json_model_71($$$)
     return $res;
 }
 
-sub _jm_re_14($$$)
+sub _jm_re_13($$$)
 {
     my ($val, $path, $rep) = @_;
     my $res = $val =~ /^=(null|true|false|[-+]?\d+(\.\d+)?([Ee][-+]?\d+)?)$/;
@@ -6292,7 +6285,7 @@ sub json_model_76($$$)
     my ($val, $path, $rep) = @_;
     # .'$openapi#model#ValConst'
     # "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-    my $res = jm_is_string($val) && _jm_re_14($val, $path, $rep);
+    my $res = jm_is_string($val) && _jm_re_13($val, $path, $rep);
     push @$rep, ["unexpected value for model \"/^=(null|true|false|[-+]?\\\\d+(\\\\.\\\\d+)?([Ee][-+]?\\\\d+)?)\$/\" [.'\$openapi#model#ValConst']", $path] if defined $rep and not $res;
     return $res;
 }

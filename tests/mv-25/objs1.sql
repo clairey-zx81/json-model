@@ -94,7 +94,7 @@ DECLARE
 BEGIN
   -- .'$objs0#furniture'
   IF JSONB_TYPEOF(val) = 'object' THEN
-    -- property pressure: 0.667
+    -- property pressure: 0.500
     -- .'$objs0#furniture'.'|'
     res := TRUE;
     compats_0 := 3;

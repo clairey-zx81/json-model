@@ -64,7 +64,7 @@ function json_model_6(val, path, rep)
     // .'$objs0#furniture'
     if (Object.prototype.toString.call(val) === '[object Object]')
     {
-        // property pressure: 0.667
+        // property pressure: 0.500
         // .'$objs0#furniture'.'|'
         res = true
         let compats_0 = 3

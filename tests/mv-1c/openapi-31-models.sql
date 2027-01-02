@@ -307,14 +307,6 @@ BEGIN
 END;
 $$ LANGUAGE PLpgSQL;
 
--- regex=^x\-.*$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_1(val TEXT, path TEXT[], rep jm_report_entry[])
-RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
-BEGIN
-  RETURN regexp_like(val, '^x\-.*$', 'n');
-END;
-$$ LANGUAGE plpgsql;
-
 -- check $openapi#License (.'$openapi#License')
 CREATE OR REPLACE FUNCTION json_model_9(val JSONB, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
@@ -351,8 +343,8 @@ BEGIN
         res := JSONB_TYPEOF(pval_1) = 'string';
         compats_1 := compats_1 & 0x1;
         must_0_1 := must_0_1 + 1;
-      ELSEIF _jm_re_1(prop_1, NULL, NULL) THEN
-        -- .'$openapi#License'.'|'.*.'/^x\\-.*$/'
+      ELSEIF STARTS_WITH(prop_1, 'x-') THEN
+        -- .'$openapi#License'.'|'.*.'/^x-/'
         res := TRUE;
       ELSE
         -- closed
@@ -377,7 +369,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^[^ ]+$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_2(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_1(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^[^ ]+$', 'n');
@@ -427,7 +419,7 @@ BEGIN
       must_count := must_count + 1;
       -- .'$openapi#Server'.url
       -- "/^[^ ]+$/"
-      res := JSONB_TYPEOF(pval) = 'string' AND _jm_re_2(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL);
+      res := JSONB_TYPEOF(pval) = 'string' AND _jm_re_1(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -1678,7 +1670,7 @@ DECLARE
 BEGIN
   -- .'$openapi#Parameter'
   IF JSONB_TYPEOF(val) = 'object' THEN
-    -- property pressure: 0.786
+    -- property pressure: 0.661
     -- .'$openapi#Parameter'.'|'
     res := TRUE;
     compats_6 := 255;
@@ -2156,7 +2148,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^[1-5](\d\d|XX)$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_3(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_2(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^[1-5](\d\d|XX)$', 'n');
@@ -2316,7 +2308,7 @@ BEGIN
       END IF;
       CONTINUE;
     END IF;
-    IF _jm_re_3(prop, NULL, NULL) THEN
+    IF _jm_re_2(prop, NULL, NULL) THEN
       -- handle 2 re props
       -- .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
       IF JSONB_TYPEOF(pval) = 'object' THEN
@@ -2867,7 +2859,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=bearer opts=ni
-CREATE OR REPLACE FUNCTION _jm_re_4(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_3(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, 'bearer', 'ni');
@@ -2902,7 +2894,7 @@ BEGIN
       must_count := must_count + 1;
       -- .'$openapi#SecurityScheme'.'|'.1.scheme
       -- "/bearer/i"
-      res := JSONB_TYPEOF(pval) = 'string' AND _jm_re_4(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL);
+      res := JSONB_TYPEOF(pval) = 'string' AND _jm_re_3(JSON_VALUE(pval, '$' RETURNING TEXT), NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
@@ -3647,7 +3639,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^#. opts=s
-CREATE OR REPLACE FUNCTION _jm_re_5(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_4(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^#.', 's');
@@ -3680,7 +3672,7 @@ BEGIN
       IF NOT res THEN
         RETURN FALSE;
       END IF;
-    ELSEIF _jm_re_5(prop, NULL, NULL) THEN
+    ELSEIF _jm_re_4(prop, NULL, NULL) THEN
       -- handle 1 re props
       -- .'$openapi#model#Element'.'|'.5.'/^#./s'
       res := TRUE;
@@ -3735,7 +3727,7 @@ BEGIN
       END IF;
       CONTINUE;
     END IF;
-    IF _jm_re_5(prop, NULL, NULL) THEN
+    IF _jm_re_4(prop, NULL, NULL) THEN
       -- handle 1 re props
       -- .'$openapi#model#Element'.'|'.4.'/^#./s'
       res := TRUE;
@@ -3790,7 +3782,7 @@ BEGIN
       END IF;
       CONTINUE;
     END IF;
-    IF _jm_re_5(prop, NULL, NULL) THEN
+    IF _jm_re_4(prop, NULL, NULL) THEN
       -- handle 1 re props
       -- .'$openapi#model#Element'.'|'.3.'/^#./s'
       res := TRUE;
@@ -3845,7 +3837,7 @@ BEGIN
       END IF;
       CONTINUE;
     END IF;
-    IF _jm_re_5(prop, NULL, NULL) THEN
+    IF _jm_re_4(prop, NULL, NULL) THEN
       -- handle 1 re props
       -- .'$openapi#model#Element'.'|'.2.'/^#./s'
       res := TRUE;
@@ -3900,7 +3892,7 @@ BEGIN
       END IF;
       CONTINUE;
     END IF;
-    IF _jm_re_5(prop, NULL, NULL) THEN
+    IF _jm_re_4(prop, NULL, NULL) THEN
       -- handle 1 re props
       -- .'$openapi#model#Element'.'|'.1.'/^#./s'
       res := TRUE;
@@ -3913,7 +3905,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^(<=|>=|<|>)$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_6(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_5(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^(<=|>=|<|>)$', 'n');
@@ -3921,7 +3913,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- regex=^(=|!=)$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_7(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_6(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^(=|!=)$', 'n');
@@ -3967,18 +3959,18 @@ BEGIN
       END IF;
       CONTINUE;
     END IF;
-    IF _jm_re_5(prop, NULL, NULL) THEN
+    IF _jm_re_4(prop, NULL, NULL) THEN
       -- handle 3 re props
       -- .'$openapi#model#Element'.'|'.0.'/^#./s'
       res := TRUE;
-    ELSEIF _jm_re_6(prop, NULL, NULL) THEN
+    ELSEIF _jm_re_5(prop, NULL, NULL) THEN
       -- handle 3 re props
       -- .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
       res := json_model_80(pval, NULL, NULL);
       IF NOT res THEN
         RETURN FALSE;
       END IF;
-    ELSEIF _jm_re_7(prop, NULL, NULL) THEN
+    ELSEIF _jm_re_6(prop, NULL, NULL) THEN
       -- handle 3 re props
       -- .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
       res := json_model_81(pval, NULL, NULL);
@@ -4033,7 +4025,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^[?!] opts=n
-CREATE OR REPLACE FUNCTION _jm_re_8(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_7(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^[?!]', 'n');
@@ -4053,7 +4045,7 @@ BEGIN
   -- .'$openapi#model#Prop'.'|'.4
   -- .'$openapi#model#Prop'.'|'.5
   -- .'$openapi#model#Prop'.'|'.6
-  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_8(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL) OR json_model_77(val, NULL, NULL) OR json_model_78(val, NULL, NULL) OR json_model_70(val, NULL, NULL) OR json_model_75(val, NULL, NULL) OR json_model_79(val, NULL, NULL) OR JSONB_TYPEOF(val) = 'string' AND JSON_VALUE(val, '$' RETURNING TEXT) = '';
+  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_7(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL) OR json_model_77(val, NULL, NULL) OR json_model_78(val, NULL, NULL) OR json_model_70(val, NULL, NULL) OR json_model_75(val, NULL, NULL) OR json_model_79(val, NULL, NULL) OR JSONB_TYPEOF(val) = 'string' AND JSON_VALUE(val, '$' RETURNING TEXT) = '';
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -4141,7 +4133,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^((file|https?)://.+|\./.*|\.\./.*|[^#]*#.*)$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_9(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_8(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^((file|https?)://.+|\./.*|\.\./.*|[^#]*#.*)$', 'n');
@@ -4154,12 +4146,12 @@ RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$openapi#model#Url'
   -- "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_9(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
+  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_8(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=[^A-Z0-9] opts=n
-CREATE OR REPLACE FUNCTION _jm_re_10(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_9(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '[^A-Z0-9]', 'n');
@@ -4167,7 +4159,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- regex=^\w(\w|-)*$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_11(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_10(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^\w(\w|-)*$', 'n');
@@ -4183,12 +4175,12 @@ BEGIN
   -- "/^\\w(\\w|-)*$/"
   -- .'$openapi#model#Identifier'.'&'.1
   -- "/[^A-Z0-9]/"
-  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_11(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL) AND _jm_re_10(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
+  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_10(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL) AND _jm_re_9(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^[A-Za-z0-9_] opts=n
-CREATE OR REPLACE FUNCTION _jm_re_12(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_11(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^[A-Za-z0-9_]', 'n');
@@ -4201,7 +4193,7 @@ RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$openapi#model#StrConst'
   -- "/^[A-Za-z0-9_]/"
-  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_12(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
+  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_11(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -4271,7 +4263,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^\..+$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_13(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_12(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^\..+$', 'n');
@@ -4284,7 +4276,7 @@ RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$openapi#model#Name'
   -- "/^\\..+$/"
-  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_13(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
+  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_12(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 
@@ -4352,7 +4344,7 @@ END;
 $$ LANGUAGE PLpgSQL;
 
 -- regex=^=(null|true|false|[-+]?\d+(\.\d+)?([Ee][-+]?\d+)?)$ opts=n
-CREATE OR REPLACE FUNCTION _jm_re_14(val TEXT, path TEXT[], rep jm_report_entry[])
+CREATE OR REPLACE FUNCTION _jm_re_13(val TEXT, path TEXT[], rep jm_report_entry[])
 RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   RETURN regexp_like(val, '^=(null|true|false|[-+]?\d+(\.\d+)?([Ee][-+]?\d+)?)$', 'n');
@@ -4365,7 +4357,7 @@ RETURNS BOOLEAN CALLED ON NULL INPUT IMMUTABLE PARALLEL SAFE AS $$
 BEGIN
   -- .'$openapi#model#ValConst'
   -- "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_14(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
+  RETURN JSONB_TYPEOF(val) = 'string' AND _jm_re_13(JSON_VALUE(val, '$' RETURNING TEXT), NULL, NULL);
 END;
 $$ LANGUAGE PLpgSQL;
 

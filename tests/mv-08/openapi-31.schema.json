@@ -315,7 +315,7 @@
         {
           "type": "object",
           "patternProperties": {
-            "^x\\-.*$": true
+            "^x-": true
           },
           "properties": {
             "name": {
@@ -334,7 +334,7 @@
         {
           "type": "object",
           "patternProperties": {
-            "^x\\-.*$": true
+            "^x-": true
           },
           "properties": {
             "name": {
@@ -354,7 +354,7 @@
         {
           "type": "object",
           "patternProperties": {
-            "^x\\-.*$": true
+            "^x-": true
           },
           "properties": {
             "name": {

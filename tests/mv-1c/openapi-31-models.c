@@ -15,13 +15,10 @@ static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_6(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_7(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_re_1_re2 = NULL;
 static int _jm_re_1_nn = 0;
 static bool _jm_re_1(const char *s, jm_path_t *path, jm_report_t *rep);
-static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_2_re2 = NULL;
-static int _jm_re_2_nn = 0;
-static bool _jm_re_2(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_11(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -59,9 +56,9 @@ static bool _jm_obj_23(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_25(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_26(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_3_re2 = NULL;
-static int _jm_re_3_nn = 0;
-static bool _jm_re_3(const char *s, jm_path_t *path, jm_report_t *rep);
+static cre2_regexp_t *_jm_re_2_re2 = NULL;
+static int _jm_re_2_nn = 0;
+static bool _jm_re_2(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_28(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_29(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_30(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -77,9 +74,9 @@ static bool json_model_32(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_33(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_1_str_test(const char *);
 static bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_4_re2 = NULL;
-static int _jm_re_4_nn = 0;
-static bool _jm_re_4(const char *s, jm_path_t *path, jm_report_t *rep);
+static cre2_regexp_t *_jm_re_3_re2 = NULL;
+static int _jm_re_3_nn = 0;
+static bool _jm_re_3(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_35(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_36(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -102,23 +99,23 @@ static bool json_model_102(const json_t *val, jm_path_t *path, jm_report_t *rep)
 static bool json_model_87(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_86(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_73(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_5_re2 = NULL;
-static int _jm_re_5_nn = 0;
-static bool _jm_re_5(const char *s, jm_path_t *path, jm_report_t *rep);
+static cre2_regexp_t *_jm_re_4_re2 = NULL;
+static int _jm_re_4_nn = 0;
+static bool _jm_re_4(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_47(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_48(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_49(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_50(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_51(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_re_5(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_re_6(const char *s, jm_path_t *path, jm_report_t *rep);
-static bool _jm_re_7(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool _jm_obj_52(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_97(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_80(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_81(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_8_re2 = NULL;
-static int _jm_re_8_nn = 0;
-static bool _jm_re_8(const char *s, jm_path_t *path, jm_report_t *rep);
+static cre2_regexp_t *_jm_re_7_re2 = NULL;
+static int _jm_re_7_nn = 0;
+static bool _jm_re_7(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_94(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_2_str_test(const char *);
 static bool json_model_70(const json_t *val, jm_path_t *path, jm_report_t *rep);
@@ -131,18 +128,18 @@ static int _jm_xre_1_re_nn = 0;
 static bool _jm_xre_1_re(const char *s, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_xre_1(const char *, jm_path_t *, jm_report_t *);
 static bool json_model_75(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static cre2_regexp_t *_jm_re_8_re2 = NULL;
+static int _jm_re_8_nn = 0;
+static bool _jm_re_8(const char *s, jm_path_t *path, jm_report_t *rep);
+static bool json_model_69(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_re_9_re2 = NULL;
 static int _jm_re_9_nn = 0;
 static bool _jm_re_9(const char *s, jm_path_t *path, jm_report_t *rep);
-static bool json_model_69(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_re_10_re2 = NULL;
 static int _jm_re_10_nn = 0;
 static bool _jm_re_10(const char *s, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_11_re2 = NULL;
-static int _jm_re_11_nn = 0;
-static bool _jm_re_11(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_72(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static bool _jm_re_12(const char *s, jm_path_t *path, jm_report_t *rep);
+static bool _jm_re_11(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_77(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static cre2_regexp_t *_jm_xre_2_re_re2 = NULL;
 static int _jm_xre_2_re_nn = 0;
@@ -153,9 +150,9 @@ static int _jm_xre_3_re_nn = 0;
 static bool _jm_xre_3_re(const char *s, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_xre_3(const char *, jm_path_t *, jm_report_t *);
 static bool json_model_78(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_13_re2 = NULL;
-static int _jm_re_13_nn = 0;
-static bool _jm_re_13(const char *s, jm_path_t *path, jm_report_t *rep);
+static cre2_regexp_t *_jm_re_12_re2 = NULL;
+static int _jm_re_12_nn = 0;
+static bool _jm_re_12(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_79(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_101(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool _jm_cst_3_test(const json_t *);
@@ -164,9 +161,9 @@ static bool json_model_82(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static bool json_model_83(const json_t *val, jm_path_t *path, jm_report_t *rep);
 static INLINE bool _jm_cst_4_str_test(const char *);
 static bool json_model_71(const json_t *val, jm_path_t *path, jm_report_t *rep);
-static cre2_regexp_t *_jm_re_14_re2 = NULL;
-static int _jm_re_14_nn = 0;
-static bool _jm_re_14(const char *s, jm_path_t *path, jm_report_t *rep);
+static cre2_regexp_t *_jm_re_13_re2 = NULL;
+static int _jm_re_13_nn = 0;
+static bool _jm_re_13(const char *s, jm_path_t *path, jm_report_t *rep);
 static bool json_model_76(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[2];
 const size_t check_model_map_size = 2;
@@ -630,12 +627,6 @@ static bool json_model_8(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return true;
 }
 
-static bool _jm_re_1(const char *s, jm_path_t *path, jm_report_t *rep)
-{
-    size_t slen = strlen(s);
-    return cre2_match(_jm_re_1_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
-}
-
 // check $openapi#License (.'$openapi#License')
 static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
@@ -686,8 +677,8 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
                 compats_1 &= 0x1;
                 must_0_1 += 1;
             }
-            else if (_jm_re_1(prop_1, path, rep))
-                // .'$openapi#License'.'|'.*.'/^x\\-.*$/'
+            else if (jm_str_eq_2(prop_1, 0x00002d78))
+                // .'$openapi#License'.'|'.*.'/^x-/'
                 res = true;
             else
             {
@@ -725,10 +716,10 @@ static bool json_model_9(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-static bool _jm_re_2(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_1(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_2_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_1_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // object .'$openapi#Server'.variables
@@ -779,7 +770,7 @@ static bool json_model_10(const json_t *val, jm_path_t *path, jm_report_t *rep)
             must_count += 1;
             // .'$openapi#Server'.url
             // "/^[^ ]+$/"
-            res = json_is_string(pval) && _jm_re_2(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_1(jm_json_string_value(pval), (path ? &lpath_3 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[^ ]+$/\" [.'$openapi#Server'.url]", (path ? &lpath_3 : NULL));
@@ -2816,7 +2807,7 @@ static bool json_model_21(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$openapi#Parameter'
     if (likely(json_is_object(val)))
     {
-        // property pressure: 0.786
+        // property pressure: 0.661
         // .'$openapi#Parameter'.'|'
         res = true;
         int64_t compats_6 = 255;
@@ -3534,10 +3525,10 @@ static INLINE bool _jm_obj_27(const json_t *val, jm_path_t *path, jm_report_t *r
     return true;
 }
 
-static bool _jm_re_3(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_2(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_3_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_2_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // object .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'.'|'.*.headers
@@ -3780,7 +3771,7 @@ static INLINE bool _jm_obj_24(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             continue;
         }
-        if (_jm_re_3(prop, path, rep))
+        if (_jm_re_2(prop, path, rep))
         {
             // handle 2 re props
             // .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
@@ -4683,10 +4674,10 @@ static INLINE bool _jm_obj_33(const json_t *val, jm_path_t *path, jm_report_t *r
     return true;
 }
 
-static bool _jm_re_4(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_3(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_4_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_3_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // object .'$openapi#SecurityScheme'.'|'.1
@@ -4724,7 +4715,7 @@ static INLINE bool _jm_obj_34(const json_t *val, jm_path_t *path, jm_report_t *r
             must_count += 1;
             // .'$openapi#SecurityScheme'.'|'.1.scheme
             // "/bearer/i"
-            res = json_is_string(pval) && _jm_re_4(jm_json_string_value(pval), (path ? &lpath_48 : NULL), rep);
+            res = json_is_string(pval) && _jm_re_3(jm_json_string_value(pval), (path ? &lpath_48 : NULL), rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", (path ? &lpath_48 : NULL));
@@ -5849,10 +5840,10 @@ static bool json_model_73(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-static bool _jm_re_5(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_4(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_5_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_4_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // object .'$openapi#model#Element'.'|'.5
@@ -5889,7 +5880,7 @@ static INLINE bool _jm_obj_47(const json_t *val, jm_path_t *path, jm_report_t *r
                 return false;
             }
         }
-        else if (likely(_jm_re_5(prop, path, rep)))
+        else if (likely(_jm_re_4(prop, path, rep)))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.5.'/^#./s'
             res = true;
@@ -5956,7 +5947,7 @@ static INLINE bool _jm_obj_48(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             continue;
         }
-        if (likely(_jm_re_5(prop, path, rep)))
+        if (likely(_jm_re_4(prop, path, rep)))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.4.'/^#./s'
             res = true;
@@ -6034,7 +6025,7 @@ static INLINE bool _jm_obj_49(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             continue;
         }
-        if (likely(_jm_re_5(prop, path, rep)))
+        if (likely(_jm_re_4(prop, path, rep)))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.3.'/^#./s'
             res = true;
@@ -6112,7 +6103,7 @@ static INLINE bool _jm_obj_50(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             continue;
         }
-        if (likely(_jm_re_5(prop, path, rep)))
+        if (likely(_jm_re_4(prop, path, rep)))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.2.'/^#./s'
             res = true;
@@ -6190,7 +6181,7 @@ static INLINE bool _jm_obj_51(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             continue;
         }
-        if (likely(_jm_re_5(prop, path, rep)))
+        if (likely(_jm_re_4(prop, path, rep)))
             // handle 1 re props
             // .'$openapi#model#Element'.'|'.1.'/^#./s'
             res = true;
@@ -6214,7 +6205,7 @@ static INLINE bool _jm_obj_51(const json_t *val, jm_path_t *path, jm_report_t *r
     return true;
 }
 
-static INLINE bool _jm_re_6(const char *s, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_re_5(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     return jm_str_eq_2(s, 0x0000003c)  // "<"
         || jm_str_eq_3(s, 0x00003d3c)  // "<="
@@ -6223,7 +6214,7 @@ static INLINE bool _jm_re_6(const char *s, jm_path_t *path, jm_report_t *rep)
     ;
 }
 
-static INLINE bool _jm_re_7(const char *s, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_re_6(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     return jm_str_eq_3(s, 0x00003d21)  // "!="
         || jm_str_eq_2(s, 0x0000003d)  // "="
@@ -6281,11 +6272,11 @@ static INLINE bool _jm_obj_52(const json_t *val, jm_path_t *path, jm_report_t *r
             }
             continue;
         }
-        if (unlikely(_jm_re_5(prop, path, rep)))
+        if (unlikely(_jm_re_4(prop, path, rep)))
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^#./s'
             res = true;
-        else if (_jm_re_6(prop, path, rep))
+        else if (_jm_re_5(prop, path, rep))
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
@@ -6296,7 +6287,7 @@ static INLINE bool _jm_obj_52(const json_t *val, jm_path_t *path, jm_report_t *r
                 return false;
             }
         }
-        else if (likely(_jm_re_7(prop, path, rep)))
+        else if (likely(_jm_re_6(prop, path, rep)))
         {
             // handle 3 re props
             // .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
@@ -6452,10 +6443,10 @@ static bool json_model_81(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-static bool _jm_re_8(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_7(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_8_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_7_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // check $openapi#model#Prop (.'$openapi#model#Prop')
@@ -6464,7 +6455,7 @@ static bool json_model_94(const json_t *val, jm_path_t *path, jm_report_t *rep)
     // .'$openapi#model#Prop'
     // .'$openapi#model#Prop'.'|'.0
     // "/^[?!]/"
-    bool res = json_is_string(val) && _jm_re_8(jm_json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_7(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[?!]/\" [.'$openapi#model#Prop'.'|'.0]", path);
@@ -6638,10 +6629,10 @@ static bool json_model_75(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-static bool _jm_re_9(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_8(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_9_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_8_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // check $openapi#model#Url (.'$openapi#model#Url')
@@ -6649,7 +6640,7 @@ static bool json_model_69(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#Url'
     // "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-    bool res = json_is_string(val) && _jm_re_9(jm_json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_8(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^((file|https?)://.+|\\\\./.*|\\\\.\\\\./.*|[^#]*#.*)$/\" [.'$openapi#model#Url']", path);
@@ -6657,16 +6648,16 @@ static bool json_model_69(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
+static bool _jm_re_9(const char *s, jm_path_t *path, jm_report_t *rep)
+{
+    size_t slen = strlen(s);
+    return cre2_match(_jm_re_9_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+}
+
 static bool _jm_re_10(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
     return cre2_match(_jm_re_10_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
-}
-
-static bool _jm_re_11(const char *s, jm_path_t *path, jm_report_t *rep)
-{
-    size_t slen = strlen(s);
-    return cre2_match(_jm_re_11_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // check $openapi#model#Identifier (.'$openapi#model#Identifier')
@@ -6678,12 +6669,12 @@ static bool json_model_72(const json_t *val, jm_path_t *path, jm_report_t *rep)
     {
         // .'$openapi#model#Identifier'.'&'.0
         // "/^\\w(\\w|-)*$/"
-        res = _jm_re_11(jm_json_string_value(val), path, rep);
+        res = _jm_re_10(jm_json_string_value(val), path, rep);
         if (likely(res))
         {
             // .'$openapi#model#Identifier'.'&'.1
             // "/[^A-Z0-9]/"
-            res = _jm_re_10(jm_json_string_value(val), path, rep);
+            res = _jm_re_9(jm_json_string_value(val), path, rep);
             if (unlikely(! res))
             {
                 if (rep) jm_report_add_entry(rep, "unexpected value for model \"/[^A-Z0-9]/\" [.'$openapi#model#Identifier'.'&'.1]", path);
@@ -6705,7 +6696,7 @@ static bool json_model_72(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-static INLINE bool _jm_re_12(const char *s, jm_path_t *path, jm_report_t *rep)
+static INLINE bool _jm_re_11(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     if (unlikely(!jm_isident(*s++)))
         return false;
@@ -6717,7 +6708,7 @@ static bool json_model_77(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#StrConst'
     // "/^[A-Za-z0-9_]/"
-    bool res = json_is_string(val) && _jm_re_12(jm_json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_11(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^[A-Za-z0-9_]/\" [.'$openapi#model#StrConst']", path);
@@ -6808,10 +6799,10 @@ static bool json_model_78(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-static bool _jm_re_13(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_12(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_13_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_12_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // check $openapi#model#Name (.'$openapi#model#Name')
@@ -6819,7 +6810,7 @@ static bool json_model_79(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#Name'
     // "/^\\..+$/"
-    bool res = json_is_string(val) && _jm_re_13(jm_json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_12(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^\\\\..+$/\" [.'$openapi#model#Name']", path);
@@ -6974,10 +6965,10 @@ static bool json_model_71(const json_t *val, jm_path_t *path, jm_report_t *rep)
     return res;
 }
 
-static bool _jm_re_14(const char *s, jm_path_t *path, jm_report_t *rep)
+static bool _jm_re_13(const char *s, jm_path_t *path, jm_report_t *rep)
 {
     size_t slen = strlen(s);
-    return cre2_match(_jm_re_14_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
+    return cre2_match(_jm_re_13_re2, s, slen, 0, slen, CRE2_UNANCHORED, NULL, 0);
 }
 
 // check $openapi#model#ValConst (.'$openapi#model#ValConst')
@@ -6985,7 +6976,7 @@ static bool json_model_76(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
     // .'$openapi#model#ValConst'
     // "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-    bool res = json_is_string(val) && _jm_re_14(jm_json_string_value(val), path, rep);
+    bool res = json_is_string(val) && _jm_re_13(jm_json_string_value(val), path, rep);
     if (unlikely(! res))
     {
         if (rep) jm_report_add_entry(rep, "unexpected value for model \"/^=(null|true|false|[-+]?\\\\d+(\\\\.\\\\d+)?([Ee][-+]?\\\\d+)?)$/\" [.'$openapi#model#ValConst']", path);
@@ -7017,42 +7008,37 @@ const char *check_model_init(void)
         if (cre2_error_code(_jm_re_0_re2))
             return cre2_error_string(_jm_re_0_re2);
         _jm_re_0_nn = cre2_num_capturing_groups(_jm_re_0_re2) + 1;
-        const char * _jm_re_1_rx = "^x\\-.*$";
+        const char * _jm_re_1_rx = "^[^ ]+$";
         _jm_re_1_re2 = cre2_new(_jm_re_1_rx, strlen(_jm_re_1_rx), NULL);
         if (cre2_error_code(_jm_re_1_re2))
             return cre2_error_string(_jm_re_1_re2);
         _jm_re_1_nn = cre2_num_capturing_groups(_jm_re_1_re2) + 1;
-        const char * _jm_re_2_rx = "^[^ ]+$";
+        const char * _jm_re_2_rx = "^[1-5](\\d\\d|XX)$";
         _jm_re_2_re2 = cre2_new(_jm_re_2_rx, strlen(_jm_re_2_rx), NULL);
         if (cre2_error_code(_jm_re_2_re2))
             return cre2_error_string(_jm_re_2_re2);
         _jm_re_2_nn = cre2_num_capturing_groups(_jm_re_2_re2) + 1;
-        const char * _jm_re_3_rx = "^[1-5](\\d\\d|XX)$";
+        const char * _jm_re_3_rx = "(?i)bearer";
         _jm_re_3_re2 = cre2_new(_jm_re_3_rx, strlen(_jm_re_3_rx), NULL);
         if (cre2_error_code(_jm_re_3_re2))
             return cre2_error_string(_jm_re_3_re2);
         _jm_re_3_nn = cre2_num_capturing_groups(_jm_re_3_re2) + 1;
-        const char * _jm_re_4_rx = "(?i)bearer";
-        _jm_re_4_re2 = cre2_new(_jm_re_4_rx, strlen(_jm_re_4_rx), NULL);
-        if (cre2_error_code(_jm_re_4_re2))
-            return cre2_error_string(_jm_re_4_re2);
-        _jm_re_4_nn = cre2_num_capturing_groups(_jm_re_4_re2) + 1;
         _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 7, { .s = "apiKey" } }, _jm_obj_33 };
         _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 5, { .s = "http" } }, _jm_obj_34 };
         _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 10, { .s = "mutualTLS" } }, _jm_obj_36 };
         _jm_map_0_tab[3] = (jm_constmap_t) { (jm_constant_t) { 7, { .s = "oauth2" } }, _jm_obj_37 };
         _jm_map_0_tab[4] = (jm_constmap_t) { (jm_constant_t) { 14, { .s = "openIdConnect" } }, _jm_obj_38 };
         jm_sort_constmap(_jm_map_0_tab, 5);
-        const char * _jm_re_5_rx = "(?s)^#.";
-        _jm_re_5_re2 = cre2_new(_jm_re_5_rx, strlen(_jm_re_5_rx), NULL);
-        if (cre2_error_code(_jm_re_5_re2))
-            return cre2_error_string(_jm_re_5_re2);
-        _jm_re_5_nn = cre2_num_capturing_groups(_jm_re_5_re2) + 1;
-        const char * _jm_re_8_rx = "^[?!]";
-        _jm_re_8_re2 = cre2_new(_jm_re_8_rx, strlen(_jm_re_8_rx), NULL);
-        if (cre2_error_code(_jm_re_8_re2))
-            return cre2_error_string(_jm_re_8_re2);
-        _jm_re_8_nn = cre2_num_capturing_groups(_jm_re_8_re2) + 1;
+        const char * _jm_re_4_rx = "(?s)^#.";
+        _jm_re_4_re2 = cre2_new(_jm_re_4_rx, strlen(_jm_re_4_rx), NULL);
+        if (cre2_error_code(_jm_re_4_re2))
+            return cre2_error_string(_jm_re_4_re2);
+        _jm_re_4_nn = cre2_num_capturing_groups(_jm_re_4_re2) + 1;
+        const char * _jm_re_7_rx = "^[?!]";
+        _jm_re_7_re2 = cre2_new(_jm_re_7_rx, strlen(_jm_re_7_rx), NULL);
+        if (cre2_error_code(_jm_re_7_re2))
+            return cre2_error_string(_jm_re_7_re2);
+        _jm_re_7_nn = cre2_num_capturing_groups(_jm_re_7_re2) + 1;
         const char * _jm_xre_0_re_rx = "^\\$(?P<s1>.*)$";
         _jm_xre_0_re_re2 = cre2_new(_jm_xre_0_re_rx, strlen(_jm_xre_0_re_rx), NULL);
         if (cre2_error_code(_jm_xre_0_re_re2))
@@ -7063,21 +7049,21 @@ const char *check_model_init(void)
         if (cre2_error_code(_jm_xre_1_re_re2))
             return cre2_error_string(_jm_xre_1_re_re2);
         _jm_xre_1_re_nn = cre2_num_capturing_groups(_jm_xre_1_re_re2) + 1;
-        const char * _jm_re_9_rx = "^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$";
+        const char * _jm_re_8_rx = "^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$";
+        _jm_re_8_re2 = cre2_new(_jm_re_8_rx, strlen(_jm_re_8_rx), NULL);
+        if (cre2_error_code(_jm_re_8_re2))
+            return cre2_error_string(_jm_re_8_re2);
+        _jm_re_8_nn = cre2_num_capturing_groups(_jm_re_8_re2) + 1;
+        const char * _jm_re_9_rx = "[^A-Z0-9]";
         _jm_re_9_re2 = cre2_new(_jm_re_9_rx, strlen(_jm_re_9_rx), NULL);
         if (cre2_error_code(_jm_re_9_re2))
             return cre2_error_string(_jm_re_9_re2);
         _jm_re_9_nn = cre2_num_capturing_groups(_jm_re_9_re2) + 1;
-        const char * _jm_re_10_rx = "[^A-Z0-9]";
+        const char * _jm_re_10_rx = "^\\w(\\w|-)*$";
         _jm_re_10_re2 = cre2_new(_jm_re_10_rx, strlen(_jm_re_10_rx), NULL);
         if (cre2_error_code(_jm_re_10_re2))
             return cre2_error_string(_jm_re_10_re2);
         _jm_re_10_nn = cre2_num_capturing_groups(_jm_re_10_re2) + 1;
-        const char * _jm_re_11_rx = "^\\w(\\w|-)*$";
-        _jm_re_11_re2 = cre2_new(_jm_re_11_rx, strlen(_jm_re_11_rx), NULL);
-        if (cre2_error_code(_jm_re_11_re2))
-            return cre2_error_string(_jm_re_11_re2);
-        _jm_re_11_nn = cre2_num_capturing_groups(_jm_re_11_re2) + 1;
         const char * _jm_xre_2_re_rx = "^/(?P<s1>.*)/[a-z]*$";
         _jm_xre_2_re_re2 = cre2_new(_jm_xre_2_re_rx, strlen(_jm_xre_2_re_rx), NULL);
         if (cre2_error_code(_jm_xre_2_re_re2))
@@ -7088,11 +7074,11 @@ const char *check_model_init(void)
         if (cre2_error_code(_jm_xre_3_re_re2))
             return cre2_error_string(_jm_xre_3_re_re2);
         _jm_xre_3_re_nn = cre2_num_capturing_groups(_jm_xre_3_re_re2) + 1;
-        const char * _jm_re_13_rx = "^\\..+$";
-        _jm_re_13_re2 = cre2_new(_jm_re_13_rx, strlen(_jm_re_13_rx), NULL);
-        if (cre2_error_code(_jm_re_13_re2))
-            return cre2_error_string(_jm_re_13_re2);
-        _jm_re_13_nn = cre2_num_capturing_groups(_jm_re_13_re2) + 1;
+        const char * _jm_re_12_rx = "^\\..+$";
+        _jm_re_12_re2 = cre2_new(_jm_re_12_rx, strlen(_jm_re_12_rx), NULL);
+        if (cre2_error_code(_jm_re_12_re2))
+            return cre2_error_string(_jm_re_12_re2);
+        _jm_re_12_nn = cre2_num_capturing_groups(_jm_re_12_re2) + 1;
         // initialize sorted set _jm_cst_3
         _jm_cst_3[0] = (jm_constant_t) { cst_is_null, { .s = NULL } };
         _jm_cst_3[1] = (jm_constant_t) { cst_is_bool, { .b = true } };
@@ -7103,11 +7089,11 @@ const char *check_model_init(void)
         _jm_cst_3[6] = (jm_constant_t) { cst_is_float, { .f = 1.0 } };
         _jm_cst_3[7] = (jm_constant_t) { cst_is_float, { .f = -1.0 } };
         jm_sort_cst(_jm_cst_3, 8);
-        const char * _jm_re_14_rx = "^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$";
-        _jm_re_14_re2 = cre2_new(_jm_re_14_rx, strlen(_jm_re_14_rx), NULL);
-        if (cre2_error_code(_jm_re_14_re2))
-            return cre2_error_string(_jm_re_14_re2);
-        _jm_re_14_nn = cre2_num_capturing_groups(_jm_re_14_re2) + 1;
+        const char * _jm_re_13_rx = "^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$";
+        _jm_re_13_re2 = cre2_new(_jm_re_13_rx, strlen(_jm_re_13_rx), NULL);
+        if (cre2_error_code(_jm_re_13_re2))
+            return cre2_error_string(_jm_re_13_re2);
+        _jm_re_13_nn = cre2_num_capturing_groups(_jm_re_13_re2) + 1;
         check_model_map_tab[0] = (jm_propmap_t) { "", json_model_6 };
         check_model_map_tab[1] = (jm_propmap_t) { "openapi", json_model_6 };
         jm_sort_propmap(check_model_map_tab, 2);
@@ -7142,39 +7128,36 @@ void check_model_free(void)
         cre2_delete(_jm_re_4_re2);
         _jm_re_4_re2 = NULL;
         _jm_re_4_nn = 0;
-        cre2_delete(_jm_re_5_re2);
-        _jm_re_5_re2 = NULL;
-        _jm_re_5_nn = 0;
-        cre2_delete(_jm_re_8_re2);
-        _jm_re_8_re2 = NULL;
-        _jm_re_8_nn = 0;
+        cre2_delete(_jm_re_7_re2);
+        _jm_re_7_re2 = NULL;
+        _jm_re_7_nn = 0;
         cre2_delete(_jm_xre_0_re_re2);
         _jm_xre_0_re_re2 = NULL;
         _jm_xre_0_re_nn = 0;
         cre2_delete(_jm_xre_1_re_re2);
         _jm_xre_1_re_re2 = NULL;
         _jm_xre_1_re_nn = 0;
+        cre2_delete(_jm_re_8_re2);
+        _jm_re_8_re2 = NULL;
+        _jm_re_8_nn = 0;
         cre2_delete(_jm_re_9_re2);
         _jm_re_9_re2 = NULL;
         _jm_re_9_nn = 0;
         cre2_delete(_jm_re_10_re2);
         _jm_re_10_re2 = NULL;
         _jm_re_10_nn = 0;
-        cre2_delete(_jm_re_11_re2);
-        _jm_re_11_re2 = NULL;
-        _jm_re_11_nn = 0;
         cre2_delete(_jm_xre_2_re_re2);
         _jm_xre_2_re_re2 = NULL;
         _jm_xre_2_re_nn = 0;
         cre2_delete(_jm_xre_3_re_re2);
         _jm_xre_3_re_re2 = NULL;
         _jm_xre_3_re_nn = 0;
+        cre2_delete(_jm_re_12_re2);
+        _jm_re_12_re2 = NULL;
+        _jm_re_12_nn = 0;
         cre2_delete(_jm_re_13_re2);
         _jm_re_13_re2 = NULL;
         _jm_re_13_nn = 0;
-        cre2_delete(_jm_re_14_re2);
-        _jm_re_14_re2 = NULL;
-        _jm_re_14_nn = 0;
         cre2_delete(jm_is_email_re2);
         jm_is_email_re2 = NULL;
         jm_is_email_nn = 0;

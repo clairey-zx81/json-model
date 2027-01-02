@@ -66,7 +66,7 @@ sub json_model_4($$$)
     # .'$furniture'
     if (jm_is_object($val))
     {
-        # property pressure: 0.667
+        # property pressure: 0.500
         # .'$furniture'.'|'
         $res = 1;
         my $compats_0 = 3;

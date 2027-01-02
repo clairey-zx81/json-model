@@ -28,7 +28,7 @@ sub json_model_2($$$)
     # .'$ab'
     if (jm_is_object($val))
     {
-        # property pressure: 0.667
+        # property pressure: 0.500
         # .'$ab'.'|'
         $res = 1;
         my $compats_0 = 3;

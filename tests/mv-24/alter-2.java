@@ -18,6 +18,9 @@ public class alter_2 extends ModelChecker
     static public final String VERSION = "2";
 
     Set<Object> _jm_cst_0_set;
+    Set<Object> _jm_cst_1_set;
+    Map<Object, Checker> _jm_map_0_cmap;
+    Map<Object, Checker> _jm_map_1_cmap;
     public Map<String, Checker> alter_2_map_pmap;
 
     // check $d (.'$d')
@@ -65,132 +68,84 @@ public class alter_2 extends ModelChecker
         return json.isString(pval);
     }
 
+    // object .'$alternative'.'|'.0
+    public boolean _jm_obj_0(Object val, Path path, Report rep)
+    {
+        // check close must only props
+        if (! json.isObject(val))
+            return false;
+        if (json.objectSize(val) != 2)
+            return false;
+        Object pval;
+        if (! ((pval = json.objectValue(val, "t")) != null))
+            return false;
+        // .'$alternative'.'|'.0.t
+        boolean res = json.isString(pval) && json.asString(pval).compareTo("a") == 0;
+        if (! res)
+            return false;
+        if (! ((pval = json.objectValue(val, "a")) != null))
+            return false;
+        // .'$alternative'.'|'.0.a
+        return json.isString(pval);
+    }
+
+
+    // object .'$alternative'.'|'.1
+    public boolean _jm_obj_1(Object val, Path path, Report rep)
+    {
+        // check close must only props
+        if (! json.isObject(val))
+            return false;
+        if (json.objectSize(val) != 2)
+            return false;
+        Object pval;
+        if (! ((pval = json.objectValue(val, "u")) != null))
+            return false;
+        // .'$alternative'.'|'.1.u
+        boolean res = json.isScalar(pval) && _jm_cst_1_set.contains(pval);
+        if (! res)
+            return false;
+        if (! ((pval = json.objectValue(val, "bc")) != null))
+            return false;
+        // .'$alternative'.'|'.1.bc
+        return json.isString(pval);
+    }
+
+
+
     // check $alternative (.'$alternative')
     public boolean json_model_4(Object val, Path path, Report rep)
     {
-        boolean res;
         // expecting xor-to-or and tag detection
         // .'$alternative'
-        if (json.isObject(val))
+        boolean iso_0 = json.isObject(val);
+        boolean res = iso_0;
+        if (res)
         {
-            // property pressure: 0.500
-            // .'$alternative'.'|'
-            res = true;
-            long compats_0 = 15;
-            long must_0_0 = 0;
-            long must_1_0 = 0;
-            long must_2_0 = 0;
-            long must_3_0 = 0;
-            Iterator<String> prop_0_loop = json.objectIterator(val);
-            while (prop_0_loop.hasNext())
+            Object tag_0;
+            if ((tag_0 = json.objectValue(val, "t")) != null)
             {
-                String prop_0 = prop_0_loop.next();
-                Object pval_0 = json.objectValue(val, prop_0);
-                if (prop_0.compareTo("t") == 0)
+                Checker fun_0 = _jm_map_0_cmap.get(tag_0);
+                res = fun_0 != null && fun_0.call(val, null, null);
+            }
+            else
+                res = false;
+        }
+        if (! res)
+        {
+            res = iso_0;
+            if (res)
+            {
+                Object tag_1;
+                if ((tag_1 = json.objectValue(val, "u")) != null)
                 {
-                    // .'$alternative'.'|'.*.t
-                    if (json.isString(pval_0))
-                    {
-                        String tpval_0 = json.asString(pval_0);
-                        if (tpval_0.compareTo("a") == 0)
-                        {
-                            compats_0 &= 0x1;
-                            must_0_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("e") == 0)
-                        {
-                            compats_0 &= 0x8;
-                            must_3_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("f") == 0)
-                        {
-                            compats_0 &= 0x8;
-                            must_3_0 += 1;
-                        }
-                        else if (tpval_0.compareTo("g") == 0)
-                        {
-                            compats_0 &= 0x8;
-                            must_3_0 += 1;
-                        }
-                        else
-                            // unexpected const value
-                            res = false;
-                    }
-                    else
-                        // unexpected value type
-                        res = false;
-                }
-                else if (prop_0.compareTo("u") == 0)
-                {
-                    // .'$alternative'.'|'.*.u
-                    if (json.isString(pval_0))
-                    {
-                        String tpval_1 = json.asString(pval_0);
-                        if (tpval_1.compareTo("b") == 0)
-                        {
-                            compats_0 &= 0x2;
-                            must_1_0 += 1;
-                        }
-                        else if (tpval_1.compareTo("c") == 0)
-                        {
-                            compats_0 &= 0x2;
-                            must_1_0 += 1;
-                        }
-                        else if (tpval_1.compareTo("d") == 0)
-                        {
-                            compats_0 &= 0x4;
-                            must_2_0 += 1;
-                        }
-                        else
-                            // unexpected const value
-                            res = false;
-                    }
-                    else
-                        // unexpected value type
-                        res = false;
-                }
-                else if (prop_0.compareTo("a") == 0)
-                {
-                    // .'$alternative'.'|'.*.a
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x1;
-                    must_0_0 += 1;
-                }
-                else if (prop_0.compareTo("d") == 0)
-                {
-                    // .'$alternative'.'|'.*.d
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x4;
-                    must_2_0 += 1;
-                }
-                else if (prop_0.compareTo("bc") == 0)
-                {
-                    // .'$alternative'.'|'.*.bc
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x2;
-                    must_1_0 += 1;
-                }
-                else if (prop_0.compareTo("efg") == 0)
-                {
-                    // .'$alternative'.'|'.*.efg
-                    res = json.isString(pval_0);
-                    compats_0 &= 0x8;
-                    must_3_0 += 1;
+                    Checker fun_1 = _jm_map_1_cmap.get(tag_1);
+                    res = fun_1 != null && fun_1.call(val, null, null);
                 }
                 else
-                    // closed
                     res = false;
-                if (compats_0 == 0x0)
-                    res = false;
-                if (! res)
-                    break;
             }
-            if (res)
-                // must checks
-                res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2;
         }
-        else
-            res = false;
         return res;
     }
 
@@ -211,6 +166,18 @@ public class alter_2 extends ModelChecker
             _jm_cst_0_set.add(json.safeJSON("\"e\""));
             _jm_cst_0_set.add(json.safeJSON("\"f\""));
             _jm_cst_0_set.add(json.safeJSON("\"g\""));
+            _jm_cst_1_set = new HashSet<Object>();
+            _jm_cst_1_set.add(json.safeJSON("\"b\""));
+            _jm_cst_1_set.add(json.safeJSON("\"c\""));
+            _jm_map_0_cmap = new HashMap<Object, Checker>();
+            _jm_map_0_cmap.put(json.safeJSON("\"a\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_0(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"e\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"f\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
+            _jm_map_0_cmap.put(json.safeJSON("\"g\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_3(o, p, r);} });
+            _jm_map_1_cmap = new HashMap<Object, Checker>();
+            _jm_map_1_cmap.put(json.safeJSON("\"b\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
+            _jm_map_1_cmap.put(json.safeJSON("\"c\""), new Checker() { public boolean call(Object o, Path p, Report r) { return _jm_obj_1(o, p, r);} });
+            _jm_map_1_cmap.put(json.safeJSON("\"d\""), new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
             alter_2_map_pmap = new HashMap<String, Checker>();
             alter_2_map_pmap.put("", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_4(o, p, r);} });
             alter_2_map_pmap.put("d", new Checker() { public boolean call(Object o, Path p, Report r) { return json_model_2(o, p, r);} });
@@ -230,6 +197,9 @@ public class alter_2 extends ModelChecker
         {
             super.free();
             _jm_cst_0_set = null;
+            _jm_cst_1_set = null;
+            _jm_map_0_cmap = null;
+            _jm_map_1_cmap = null;
             alter_2_map_pmap = null;
         }
     }

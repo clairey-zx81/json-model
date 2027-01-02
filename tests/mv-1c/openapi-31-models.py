@@ -25,25 +25,23 @@ _jm_re_0_reco: object
 _jm_re_0: RegexFun
 _jm_re_1_reco: object
 _jm_re_1: RegexFun
-_jm_re_2_reco: object
-_jm_re_2: RegexFun
 json_model_14_map: PropMap
 json_model_15_map: PropMap
 _jm_cst_0: set[str]
+_jm_re_2_reco: object
+_jm_re_2: RegexFun
+_jm_cst_1: set[str]
 _jm_re_3_reco: object
 _jm_re_3: RegexFun
-_jm_cst_1: set[str]
+_jm_map_0: dict[str, str]
 _jm_re_4_reco: object
 _jm_re_4: RegexFun
-_jm_map_0: dict[str, str]
 _jm_re_5_reco: object
 _jm_re_5: RegexFun
 _jm_re_6_reco: object
 _jm_re_6: RegexFun
 _jm_re_7_reco: object
 _jm_re_7: RegexFun
-_jm_re_8_reco: object
-_jm_re_8: RegexFun
 _jm_cst_2: set[str]
 _jm_xre_0_re_reco: object
 _jm_xre_0_re: RegexFun
@@ -51,25 +49,25 @@ _jm_xre_0: RegexFun
 _jm_xre_1_re_reco: object
 _jm_xre_1_re: RegexFun
 _jm_xre_1: RegexFun
+_jm_re_8_reco: object
+_jm_re_8: RegexFun
 _jm_re_9_reco: object
 _jm_re_9: RegexFun
 _jm_re_10_reco: object
 _jm_re_10: RegexFun
 _jm_re_11_reco: object
 _jm_re_11: RegexFun
-_jm_re_12_reco: object
-_jm_re_12: RegexFun
 _jm_xre_2_re_reco: object
 _jm_xre_2_re: RegexFun
 _jm_xre_2: RegexFun
 _jm_xre_3_re_reco: object
 _jm_xre_3_re: RegexFun
 _jm_xre_3: RegexFun
+_jm_re_12_reco: object
+_jm_re_12: RegexFun
+_jm_cst_3: set[str]
 _jm_re_13_reco: object
 _jm_re_13: RegexFun
-_jm_cst_3: set[str]
-_jm_re_14_reco: object
-_jm_re_14: RegexFun
 check_model_map: PropMap
 jm_is_url_rel_reco: object
 jm_is_url_rel: RegexFun
@@ -357,7 +355,6 @@ def json_model_8(val: Jsonable, path: Path, rep: Report) -> bool:
             return False
     return True
 
-
 # check $openapi#License (.'$openapi#License')
 def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
@@ -391,8 +388,8 @@ def json_model_9(val: Jsonable, path: Path, rep: Report) -> bool:
                     rep is None or rep.append(("unexpected value for model \"\" [.'$openapi#License'.'|'.*.identifier]", path))
                 compats_1 &= 0x1
                 must_0_1 += 1
-            elif _jm_re_1(prop_1, path, rep):
-                # .'$openapi#License'.'|'.*.'/^x\\-.*$/'
+            elif prop_1.startswith("x-"):
+                # .'$openapi#License'.'|'.*.'/^x-/'
                 res = True
             else:
                 # closed
@@ -447,7 +444,7 @@ def json_model_10(val: Jsonable, path: Path, rep: Report) -> bool:
             must_count += 1
             # .'$openapi#Server'.url
             # "/^[^ ]+$/"
-            res = isinstance(pval, str) and _jm_re_2(pval, lpath_3 if path is not None else None, rep)
+            res = isinstance(pval, str) and _jm_re_1(pval, lpath_3 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"/^[^ ]+$/\" [.'$openapi#Server'.url]", lpath_3 if path is not None else None))
                 rep is None or rep.append(("invalid mandatory prop value [.'$openapi#Server'.url]", lpath_3 if path is not None else None))
@@ -1608,7 +1605,7 @@ def json_model_21(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$openapi#Parameter'
     if isinstance(val, dict):
-        # property pressure: 0.786
+        # property pressure: 0.661
         # .'$openapi#Parameter'.'|'
         res = True
         compats_6: int = 255
@@ -2208,7 +2205,7 @@ def _jm_obj_23(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("invalid optional prop value [.'$openapi#Responses'.'&'.0.default]", lpath_35 if path is not None else None))
                 return False
             continue
-        if _jm_re_3(prop, path, rep):
+        if _jm_re_2(prop, path, rep):
             # handle 2 re props
             # .'$openapi#Responses'.'&'.0.'/^[1-5](\\d\\d|XX)$/'
             if isinstance(pval, dict):
@@ -2796,7 +2793,7 @@ def _jm_obj_33(val: Jsonable, path: Path, rep: Report) -> bool:
             must_count += 1
             # .'$openapi#SecurityScheme'.'|'.1.scheme
             # "/bearer/i"
-            res = isinstance(pval, str) and _jm_re_4(pval, lpath_48 if path is not None else None, rep)
+            res = isinstance(pval, str) and _jm_re_3(pval, lpath_48 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"/bearer/i\" [.'$openapi#SecurityScheme'.'|'.1.scheme]", lpath_48 if path is not None else None))
                 rep is None or rep.append(("invalid mandatory prop value [.'$openapi#SecurityScheme'.'|'.1.scheme]", lpath_48 if path is not None else None))
@@ -3531,7 +3528,7 @@ def _jm_obj_46(val: Jsonable, path: Path, rep: Report) -> bool:
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$Model\" [.'$openapi#model#Element'.'|'.5.'$Prop']", lpath_63 if path is not None else None))
                 return False
-        elif _jm_re_5(prop, path, rep):
+        elif _jm_re_4(prop, path, rep):
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.5.'/^#./s'
             res = True
@@ -3574,7 +3571,7 @@ def _jm_obj_47(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.4.'#']", lpath_64 if path is not None else None))
                 return False
             continue
-        if _jm_re_5(prop, path, rep):
+        if _jm_re_4(prop, path, rep):
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.4.'/^#./s'
             res = True
@@ -3622,7 +3619,7 @@ def _jm_obj_48(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.3.'#']", lpath_65 if path is not None else None))
                 return False
             continue
-        if _jm_re_5(prop, path, rep):
+        if _jm_re_4(prop, path, rep):
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.3.'/^#./s'
             res = True
@@ -3670,7 +3667,7 @@ def _jm_obj_49(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.2.'#']", lpath_66 if path is not None else None))
                 return False
             continue
-        if _jm_re_5(prop, path, rep):
+        if _jm_re_4(prop, path, rep):
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.2.'/^#./s'
             res = True
@@ -3718,7 +3715,7 @@ def _jm_obj_50(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.1.'#']", lpath_67 if path is not None else None))
                 return False
             continue
-        if _jm_re_5(prop, path, rep):
+        if _jm_re_4(prop, path, rep):
             # handle 1 re props
             # .'$openapi#model#Element'.'|'.1.'/^#./s'
             res = True
@@ -3769,18 +3766,18 @@ def _jm_obj_51(val: Jsonable, path: Path, rep: Report) -> bool:
                 rep is None or rep.append(("invalid optional prop value [.'$openapi#model#Element'.'|'.0.'!']", lpath_68 if path is not None else None))
                 return False
             continue
-        if _jm_re_5(prop, path, rep):
+        if _jm_re_4(prop, path, rep):
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^#./s'
             res = True
-        elif _jm_re_6(prop, path, rep):
+        elif _jm_re_5(prop, path, rep):
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/'
             res = json_model_80(pval, lpath_68 if path is not None else None, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"$CmpValue\" [.'$openapi#model#Element'.'|'.0.'/^(<=|>=|<|>)$/']", lpath_68 if path is not None else None))
                 return False
-        elif _jm_re_7(prop, path, rep):
+        elif _jm_re_6(prop, path, rep):
             # handle 3 re props
             # .'$openapi#model#Element'.'|'.0.'/^(=|!=)$/'
             res = json_model_81(pval, lpath_68 if path is not None else None, rep)
@@ -3882,7 +3879,7 @@ def json_model_94(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$openapi#model#Prop'
     # .'$openapi#model#Prop'.'|'.0
     # "/^[?!]/"
-    res: bool = isinstance(val, str) and _jm_re_8(val, path, rep)
+    res: bool = isinstance(val, str) and _jm_re_7(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"/^[?!]/\" [.'$openapi#model#Prop'.'|'.0]", path))
         # .'$openapi#model#Prop'.'|'.1
@@ -3974,7 +3971,7 @@ def json_model_75(val: Jsonable, path: Path, rep: Report) -> bool:
 def json_model_69(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$openapi#model#Url'
     # "/^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$/"
-    res: bool = isinstance(val, str) and _jm_re_9(val, path, rep)
+    res: bool = isinstance(val, str) and _jm_re_8(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"/^((file|https?)://.+|\\\\./.*|\\\\.\\\\./.*|[^#]*#.*)$/\" [.'$openapi#model#Url']", path))
     return res
@@ -3988,11 +3985,11 @@ def json_model_72(val: Jsonable, path: Path, rep: Report) -> bool:
     if res:
         # .'$openapi#model#Identifier'.'&'.0
         # "/^\\w(\\w|-)*$/"
-        res = _jm_re_11(val, path, rep)
+        res = _jm_re_10(val, path, rep)
         if res:
             # .'$openapi#model#Identifier'.'&'.1
             # "/[^A-Z0-9]/"
-            res = _jm_re_10(val, path, rep)
+            res = _jm_re_9(val, path, rep)
             if not res:
                 rep is None or rep.append(("unexpected value for model \"/[^A-Z0-9]/\" [.'$openapi#model#Identifier'.'&'.1]", path))
         else:
@@ -4008,7 +4005,7 @@ def json_model_72(val: Jsonable, path: Path, rep: Report) -> bool:
 def json_model_77(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$openapi#model#StrConst'
     # "/^[A-Za-z0-9_]/"
-    res: bool = isinstance(val, str) and _jm_re_12(val, path, rep)
+    res: bool = isinstance(val, str) and _jm_re_11(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"/^[A-Za-z0-9_]/\" [.'$openapi#model#StrConst']", path))
     return res
@@ -4063,7 +4060,7 @@ def json_model_78(val: Jsonable, path: Path, rep: Report) -> bool:
 def json_model_79(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$openapi#model#Name'
     # "/^\\..+$/"
-    res: bool = isinstance(val, str) and _jm_re_13(val, path, rep)
+    res: bool = isinstance(val, str) and _jm_re_12(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"/^\\\\..+$/\" [.'$openapi#model#Name']", path))
     return res
@@ -4180,7 +4177,7 @@ def json_model_71(val: Jsonable, path: Path, rep: Report) -> bool:
 def json_model_76(val: Jsonable, path: Path, rep: Report) -> bool:
     # .'$openapi#model#ValConst'
     # "/^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$/"
-    res: bool = isinstance(val, str) and _jm_re_14(val, path, rep)
+    res: bool = isinstance(val, str) and _jm_re_13(val, path, rep)
     if not res:
         rep is None or rep.append(("unexpected value for model \"/^=(null|true|false|[-+]?\\\\d+(\\\\.\\\\d+)?([Ee][-+]?\\\\d+)?)$/\" [.'$openapi#model#ValConst']", path))
     return res
@@ -4199,11 +4196,8 @@ def check_model_init():
         _jm_re_0_reco = re.compile("^3\\.1\\.\\d+(-.+)?$")
         _jm_re_0 = lambda s, p, r: _jm_re_0_reco.search(s) is not None
         global _jm_re_1_reco, _jm_re_1
-        _jm_re_1_reco = re.compile("^x\\-.*$")
+        _jm_re_1_reco = re.compile("^[^ ]+$")
         _jm_re_1 = lambda s, p, r: _jm_re_1_reco.search(s) is not None
-        global _jm_re_2_reco, _jm_re_2
-        _jm_re_2_reco = re.compile("^[^ ]+$")
-        _jm_re_2 = lambda s, p, r: _jm_re_2_reco.search(s) is not None
         global json_model_14_map
         json_model_14_map = {
             "$ref": _jm_f_0,
@@ -4237,14 +4231,14 @@ def check_model_init():
         }
         global _jm_cst_0
         _jm_cst_0 = {'deepObject', 'form', 'pipeDelimited', 'spaceDelimited'}
-        global _jm_re_3_reco, _jm_re_3
-        _jm_re_3_reco = re.compile("^[1-5](\\d\\d|XX)$")
-        _jm_re_3 = lambda s, p, r: _jm_re_3_reco.search(s) is not None
+        global _jm_re_2_reco, _jm_re_2
+        _jm_re_2_reco = re.compile("^[1-5](\\d\\d|XX)$")
+        _jm_re_2 = lambda s, p, r: _jm_re_2_reco.search(s) is not None
         global _jm_cst_1
         _jm_cst_1 = {'cookie', 'header', 'query'}
-        global _jm_re_4_reco, _jm_re_4
-        _jm_re_4_reco = re.compile("(?i)bearer")
-        _jm_re_4 = lambda s, p, r: _jm_re_4_reco.search(s) is not None
+        global _jm_re_3_reco, _jm_re_3
+        _jm_re_3_reco = re.compile("(?i)bearer")
+        _jm_re_3 = lambda s, p, r: _jm_re_3_reco.search(s) is not None
         global _jm_map_0
         _jm_map_0 = {
             "apiKey": _jm_obj_32,
@@ -4253,18 +4247,18 @@ def check_model_init():
             "oauth2": _jm_obj_36,
             "openIdConnect": _jm_obj_37,
         }
+        global _jm_re_4_reco, _jm_re_4
+        _jm_re_4_reco = re.compile("(?s)^#.")
+        _jm_re_4 = lambda s, p, r: _jm_re_4_reco.search(s) is not None
         global _jm_re_5_reco, _jm_re_5
-        _jm_re_5_reco = re.compile("(?s)^#.")
+        _jm_re_5_reco = re.compile("^(<=|>=|<|>)$")
         _jm_re_5 = lambda s, p, r: _jm_re_5_reco.search(s) is not None
         global _jm_re_6_reco, _jm_re_6
-        _jm_re_6_reco = re.compile("^(<=|>=|<|>)$")
+        _jm_re_6_reco = re.compile("^(=|!=)$")
         _jm_re_6 = lambda s, p, r: _jm_re_6_reco.search(s) is not None
         global _jm_re_7_reco, _jm_re_7
-        _jm_re_7_reco = re.compile("^(=|!=)$")
+        _jm_re_7_reco = re.compile("^[?!]")
         _jm_re_7 = lambda s, p, r: _jm_re_7_reco.search(s) is not None
-        global _jm_re_8_reco, _jm_re_8
-        _jm_re_8_reco = re.compile("^[?!]")
-        _jm_re_8 = lambda s, p, r: _jm_re_8_reco.search(s) is not None
         global _jm_cst_2
         _jm_cst_2 = {'$CARD', '$DATE', '$DATETIME', '$DURATION', '$EMAIL', '$ETH', '$EXREG', '$HOST', '$IP4', '$IP6', '$JSON', '$JSONPT', '$REGEX', '$SEMVER', '$STRING', '$TIME', '$TIMETZ', '$URI', '$URL', '$URL_REL', '$UUID'}
         global _jm_xre_0_re_reco, _jm_xre_0_re
@@ -4273,32 +4267,32 @@ def check_model_init():
         global _jm_xre_1_re_reco, _jm_xre_1_re
         _jm_xre_1_re_reco = re.compile("^\\$(?<s1>.*)$")
         _jm_xre_1_re = lambda s, p, r: _jm_xre_1_re_reco.search(s) is not None
+        global _jm_re_8_reco, _jm_re_8
+        _jm_re_8_reco = re.compile("^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$")
+        _jm_re_8 = lambda s, p, r: _jm_re_8_reco.search(s) is not None
         global _jm_re_9_reco, _jm_re_9
-        _jm_re_9_reco = re.compile("^((file|https?)://.+|\\./.*|\\.\\./.*|[^#]*#.*)$")
+        _jm_re_9_reco = re.compile("[^A-Z0-9]")
         _jm_re_9 = lambda s, p, r: _jm_re_9_reco.search(s) is not None
         global _jm_re_10_reco, _jm_re_10
-        _jm_re_10_reco = re.compile("[^A-Z0-9]")
+        _jm_re_10_reco = re.compile("^\\w(\\w|-)*$")
         _jm_re_10 = lambda s, p, r: _jm_re_10_reco.search(s) is not None
         global _jm_re_11_reco, _jm_re_11
-        _jm_re_11_reco = re.compile("^\\w(\\w|-)*$")
+        _jm_re_11_reco = re.compile("^[A-Za-z0-9_]")
         _jm_re_11 = lambda s, p, r: _jm_re_11_reco.search(s) is not None
-        global _jm_re_12_reco, _jm_re_12
-        _jm_re_12_reco = re.compile("^[A-Za-z0-9_]")
-        _jm_re_12 = lambda s, p, r: _jm_re_12_reco.search(s) is not None
         global _jm_xre_2_re_reco, _jm_xre_2_re
         _jm_xre_2_re_reco = re.compile("^/(?<s1>.*)/[a-z]*$")
         _jm_xre_2_re = lambda s, p, r: _jm_xre_2_re_reco.search(s) is not None
         global _jm_xre_3_re_reco, _jm_xre_3_re
         _jm_xre_3_re_reco = re.compile("^/(?<s1>.*)/[a-z]*X[a-z]*$")
         _jm_xre_3_re = lambda s, p, r: _jm_xre_3_re_reco.search(s) is not None
-        global _jm_re_13_reco, _jm_re_13
-        _jm_re_13_reco = re.compile("^\\..+$")
-        _jm_re_13 = lambda s, p, r: _jm_re_13_reco.search(s) is not None
+        global _jm_re_12_reco, _jm_re_12
+        _jm_re_12_reco = re.compile("^\\..+$")
+        _jm_re_12 = lambda s, p, r: _jm_re_12_reco.search(s) is not None
         global _jm_cst_3
         _jm_cst_3 = {'$ANY', '$BOOL', '$BOOLEAN', '$F16', '$F32', '$F64', '$FLOAT', '$I16', '$I32', '$I64', '$I8', '$INT', '$INTEGER', '$NONE', '$NULL', '$NUMBER', '$RATE', '$U16', '$U32', '$U64', '$U8'}
-        global _jm_re_14_reco, _jm_re_14
-        _jm_re_14_reco = re.compile("^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$")
-        _jm_re_14 = lambda s, p, r: _jm_re_14_reco.search(s) is not None
+        global _jm_re_13_reco, _jm_re_13
+        _jm_re_13_reco = re.compile("^=(null|true|false|[-+]?\\d+(\\.\\d+)?([Ee][-+]?\\d+)?)$")
+        _jm_re_13 = lambda s, p, r: _jm_re_13_reco.search(s) is not None
         global check_model_map
         check_model_map = {
             "": json_model_6,
@@ -4337,15 +4331,15 @@ def check_model_free():
         global _jm_re_7_reco, _jm_re_7
         _jm_re_7_reco = None
         _jm_re_7 = None
-        global _jm_re_8_reco, _jm_re_8
-        _jm_re_8_reco = None
-        _jm_re_8 = None
         global _jm_xre_0_re_reco, _jm_xre_0_re
         _jm_xre_0_re_reco = None
         _jm_xre_0_re = None
         global _jm_xre_1_re_reco, _jm_xre_1_re
         _jm_xre_1_re_reco = None
         _jm_xre_1_re = None
+        global _jm_re_8_reco, _jm_re_8
+        _jm_re_8_reco = None
+        _jm_re_8 = None
         global _jm_re_9_reco, _jm_re_9
         _jm_re_9_reco = None
         _jm_re_9 = None
@@ -4355,21 +4349,18 @@ def check_model_free():
         global _jm_re_11_reco, _jm_re_11
         _jm_re_11_reco = None
         _jm_re_11 = None
-        global _jm_re_12_reco, _jm_re_12
-        _jm_re_12_reco = None
-        _jm_re_12 = None
         global _jm_xre_2_re_reco, _jm_xre_2_re
         _jm_xre_2_re_reco = None
         _jm_xre_2_re = None
         global _jm_xre_3_re_reco, _jm_xre_3_re
         _jm_xre_3_re_reco = None
         _jm_xre_3_re = None
+        global _jm_re_12_reco, _jm_re_12
+        _jm_re_12_reco = None
+        _jm_re_12 = None
         global _jm_re_13_reco, _jm_re_13
         _jm_re_13_reco = None
         _jm_re_13 = None
-        global _jm_re_14_reco, _jm_re_14
-        _jm_re_14_reco = None
-        _jm_re_14 = None
         global jm_is_url_rel_reco, jm_is_url_rel
         jm_is_url_rel_reco = None
         jm_is_url_rel = None

@@ -70,7 +70,7 @@ public class objs0 extends ModelChecker
         // .'$furniture'
         if (json.isObject(val))
         {
-            // property pressure: 0.667
+            // property pressure: 0.500
             // .'$furniture'.'|'
             res = true;
             long compats_0 = 3;

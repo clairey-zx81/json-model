@@ -21,58 +21,98 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
     checker = check_model_map[name]
     return checker(val, [], rep)
 
+_jm_map_0: ConstMap = ConstMap()
 check_model_map: PropMap
+
+# object .'|'.0
+def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'|'.0]", path))
+        return False
+    if len(val) != 1:
+        rep is None or rep.append(("bad property count [.'|'.0]", path))
+        return False
+    lpath: Path
+    pval: Jsonable
+    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
+        rep is None or rep.append(("missing mandatory prop <a> [.'|'.0]", path))
+        return False
+    lpath = (path + [ "a" ]) if path is not None else None
+    # .'|'.0.a
+    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 10
+    if not res:
+        rep is None or rep.append(("unexpected value for model \"=10\" [.'|'.0.a]", lpath if path is not None else None))
+        rep is None or rep.append(("unexpected value for mandatory prop <a> [.'|'.0]", lpath if path is not None else None))
+        return False
+    return True
+
+# object .'|'.1
+def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'|'.1]", path))
+        return False
+    if len(val) != 1:
+        rep is None or rep.append(("bad property count [.'|'.1]", path))
+        return False
+    lpath: Path
+    pval: Jsonable
+    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
+        rep is None or rep.append(("missing mandatory prop <a> [.'|'.1]", path))
+        return False
+    lpath = (path + [ "a" ]) if path is not None else None
+    # .'|'.1.a
+    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 1
+    if not res:
+        rep is None or rep.append(("unexpected value for model \"=1\" [.'|'.1.a]", lpath if path is not None else None))
+        rep is None or rep.append(("unexpected value for mandatory prop <a> [.'|'.1]", lpath if path is not None else None))
+        return False
+    return True
+
+# object .'|'.2
+def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        rep is None or rep.append(("not an object [.'|'.2]", path))
+        return False
+    if len(val) != 1:
+        rep is None or rep.append(("bad property count [.'|'.2]", path))
+        return False
+    lpath: Path
+    pval: Jsonable
+    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
+        rep is None or rep.append(("missing mandatory prop <a> [.'|'.2]", path))
+        return False
+    lpath = (path + [ "a" ]) if path is not None else None
+    # .'|'.2.a
+    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 0
+    if not res:
+        rep is None or rep.append(("unexpected value for model \"=0\" [.'|'.2.a]", lpath if path is not None else None))
+        rep is None or rep.append(("unexpected value for mandatory prop <a> [.'|'.2]", lpath if path is not None else None))
+        return False
+    return True
+
 
 # check $ (.)
 def json_model_1(val: Jsonable, path: Path, rep: Report) -> bool:
-    res: bool
     # ^ to | on constants
     # .
-    if isinstance(val, dict):
-        # property pressure: 1.000
-        # .'|'
-        res = True
-        compats_0: int = 7
-        shared_must_0: int = 0
-        for prop_0, pval_0 in val.items():
-            if prop_0 == "a":
-                # .'|'.*.a
-                if isinstance(pval_0, int) and not isinstance(pval_0, bool):
-                    tpval_0: int = pval_0
-                    if tpval_0 == 10:
-                        compats_0 &= 0x1
-                        shared_must_0 += 1
-                    elif tpval_0 == 1:
-                        compats_0 &= 0x2
-                        shared_must_0 += 1
-                    elif tpval_0 == 0:
-                        compats_0 &= 0x4
-                        shared_must_0 += 1
-                    else:
-                        # unexpected const value
-                        res = False
-                else:
-                    # unexpected value type
-                    res = False
+    res: bool = isinstance(val, dict)
+    if res:
+        tag_0: Jsonable
+        if (tag_0 := val.get("a", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun = _jm_map_0.get(tag_0, UNDEFINED)
+            if fun_0 != UNDEFINED:
+                res = fun_0(val, path, rep)
             else:
-                # closed
                 res = False
-                rep is None or rep.append(("unexpected prop on closed object [.'|']", path))
-            if compats_0 == 0x0:
-                res = False
-                rep is None or rep.append(("no compatible object left [.'|']", path))
-            if not res:
-                break
-        if res:
-            # must checks
-            res = shared_must_0 == 1
-            if not res:
-                rep is None or rep.append(("failed mandatory prop check [.'|']", path))
+                rep is None or rep.append(("tag <a> value not found [.'|']", path))
         else:
-            rep is None or rep.append(("unexpected object [.'|']", path))
+            res = False
+            rep is None or rep.append(("tag prop <a> is missing [.'|']", path))
     else:
-        res = False
-        rep is None or rep.append(("unexpected type [.'|']", path))
+        rep is None or rep.append(("value is not an object [.'|']", path))
     return res
 
 
@@ -84,6 +124,10 @@ def check_model_init():
     global initialized
     if not initialized:
         initialized = True
+        global _jm_map_0
+        _jm_map_0[10] = _jm_obj_0
+        _jm_map_0[1] = _jm_obj_1
+        _jm_map_0[0] = _jm_obj_2
         global check_model_map
         check_model_map = {
             "": json_model_1,

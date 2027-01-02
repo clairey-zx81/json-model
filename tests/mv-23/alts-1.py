@@ -94,7 +94,7 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$oC'
     if isinstance(val, dict):
-        # property pressure: 1.000
+        # property pressure: 0.750
         # .'$oC'.'|'
         res = True
         compats_0: int = 3

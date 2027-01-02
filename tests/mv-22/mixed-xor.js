@@ -19,7 +19,7 @@ function json_model_2(val, path, rep)
     // .'$cs'
     if (val !== null && typeof val == 'object' && !Array.isArray(val))
     {
-        // property pressure: 0.667
+        // property pressure: 0.500
         // .'$cs'.'|'
         res = true
         let compats_0 = 3

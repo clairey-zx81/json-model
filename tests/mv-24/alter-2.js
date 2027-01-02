@@ -10,6 +10,9 @@ import * as runtime from "json_model_runtime"
 const JSON_MODEL_VERSION = "2";
 
 let _jm_cst_0 = new Set()
+let _jm_cst_1 = new Set()
+let _jm_map_0 = new Map()
+let _jm_map_1 = new Map()
 export var check_model_map = new Map()
 
 // check $d (.'$d')
@@ -61,129 +64,88 @@ function json_model_3(val, path, rep)
     return typeof pval == 'string'
 }
 
+// object .'$alternative'.'|'.0
+function _jm_obj_0(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("t"))
+        return false
+    pval = val["t"]
+    // .'$alternative'.'|'.0.t
+    let res = typeof pval == 'string' && pval == "a"
+    if (! res)
+        return false
+    if (! val.hasOwnProperty("a"))
+        return false
+    pval = val["a"]
+    // .'$alternative'.'|'.0.a
+    return typeof pval == 'string'
+}
+
+
+// object .'$alternative'.'|'.1
+function _jm_obj_1(val, path, rep)
+{
+    // check close must only props
+    if (! (val !== null && typeof val == 'object' && !Array.isArray(val)))
+        return false
+    if (Object.keys(val).length != 2)
+        return false
+    let pval
+    if (! val.hasOwnProperty("u"))
+        return false
+    pval = val["u"]
+    // .'$alternative'.'|'.1.u
+    let res = ((pval === null || typeof pval == 'number' || typeof pval == 'boolean' || typeof pval == 'string')) && _jm_cst_1.has(pval)
+    if (! res)
+        return false
+    if (! (val.bc !== undefined))
+        return false
+    pval = val.bc
+    // .'$alternative'.'|'.1.bc
+    return typeof pval == 'string'
+}
+
+
+
 // check $alternative (.'$alternative')
 function json_model_4(val, path, rep)
 {
-    let res
     // expecting xor-to-or and tag detection
     // .'$alternative'
-    if (val !== null && typeof val == 'object' && !Array.isArray(val))
+    let iso_0 = val !== null && typeof val == 'object' && !Array.isArray(val)
+    let res = iso_0
+    if (res)
     {
-        // property pressure: 0.500
-        // .'$alternative'.'|'
-        res = true
-        let compats_0 = 15
-        let must_0_0 = 0
-        let must_1_0 = 0
-        let must_2_0 = 0
-        let must_3_0 = 0
-        for (const [prop_0, pval_0] of Object.entries(val))
+        let tag_0
+        if ((tag_0 = val["t"]) != null)
         {
-            if (prop_0 == "t")
+            let fun_0 = _jm_map_0.get(tag_0)
+            res = fun_0 !== undefined && fun_0(val, null, null)
+        }
+        else
+            res = false
+    }
+    if (! res)
+    {
+        res = iso_0
+        if (res)
+        {
+            let tag_1
+            if ((tag_1 = val["u"]) != null)
             {
-                // .'$alternative'.'|'.*.t
-                if (typeof pval_0 == 'string')
-                {
-                    let tpval_0 = pval_0
-                    if (tpval_0 == "a")
-                    {
-                        compats_0 &= 0x1
-                        must_0_0 += 1
-                    }
-                    else if (tpval_0 == "e")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else if (tpval_0 == "f")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else if (tpval_0 == "g")
-                    {
-                        compats_0 &= 0x8
-                        must_3_0 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
-            }
-            else if (prop_0 == "u")
-            {
-                // .'$alternative'.'|'.*.u
-                if (typeof pval_0 == 'string')
-                {
-                    let tpval_1 = pval_0
-                    if (tpval_1 == "b")
-                    {
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    }
-                    else if (tpval_1 == "c")
-                    {
-                        compats_0 &= 0x2
-                        must_1_0 += 1
-                    }
-                    else if (tpval_1 == "d")
-                    {
-                        compats_0 &= 0x4
-                        must_2_0 += 1
-                    }
-                    else
-                        // unexpected const value
-                        res = false
-                }
-                else
-                    // unexpected value type
-                    res = false
-            }
-            else if (prop_0 == "a")
-            {
-                // .'$alternative'.'|'.*.a
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x1
-                must_0_0 += 1
-            }
-            else if (prop_0 == "d")
-            {
-                // .'$alternative'.'|'.*.d
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x4
-                must_2_0 += 1
-            }
-            else if (prop_0 == "bc")
-            {
-                // .'$alternative'.'|'.*.bc
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x2
-                must_1_0 += 1
-            }
-            else if (prop_0 == "efg")
-            {
-                // .'$alternative'.'|'.*.efg
-                res = typeof pval_0 == 'string'
-                compats_0 &= 0x8
-                must_3_0 += 1
+                let fun_1 = _jm_map_1.get(tag_1)
+                res = fun_1 !== undefined && fun_1(val, null, null)
             }
             else
-                // closed
                 res = false
-            if (compats_0 == 0x0)
-                res = false
-            if (! res)
-                break
         }
-        if (res)
-            // must checks
-            res = (compats_0 & 0x1) != 0 && must_0_0 == 2 || (compats_0 & 0x2) != 0 && must_1_0 == 2 || (compats_0 & 0x4) != 0 && must_2_0 == 2 || (compats_0 & 0x8) != 0 && must_3_0 == 2
     }
-    else
-        res = false
     return res
 }
 
@@ -207,6 +169,15 @@ export function check_model_init()
         _jm_cst_0.add("e")
         _jm_cst_0.add("f")
         _jm_cst_0.add("g")
+        _jm_cst_1.add("b")
+        _jm_cst_1.add("c")
+        _jm_map_0.set("a", _jm_obj_0)
+        _jm_map_0.set("e", json_model_3)
+        _jm_map_0.set("f", json_model_3)
+        _jm_map_0.set("g", json_model_3)
+        _jm_map_1.set("b", _jm_obj_1)
+        _jm_map_1.set("c", _jm_obj_1)
+        _jm_map_1.set("d", json_model_2)
         check_model_map.set("", json_model_4)
         check_model_map.set("d", json_model_2)
         check_model_map.set("efg", json_model_3)

@@ -23,132 +23,172 @@ def check_model(val: Jsonable, name: str = "", rep: Report = None) -> bool:
 
 check_model_map: PropMap
 
+# object .'$Int'.'|'.0
+def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Int'.'|'.0.t
+    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 0
+    if not res:
+        return False
+    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Int'.'|'.0.a
+    return isinstance(pval, str)
+
+# object .'$Int'.'|'.1
+def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Int'.'|'.1.t
+    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 1
+    if not res:
+        return False
+    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Int'.'|'.1.b
+    return isinstance(pval, str)
+
+# object .'$Int'.'|'.2
+def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Int'.'|'.2.t
+    res: bool = isinstance(pval, int) and not isinstance(pval, bool) and pval == 2
+    if not res:
+        return False
+    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Int'.'|'.2.c
+    return isinstance(pval, str)
+
 # check $Int (.'$Int')
 def json_model_2(val: Jsonable, path: Path, rep: Report) -> bool:
-    res: bool
     # .'$Int'
-    if isinstance(val, dict):
-        # property pressure: 0.500
-        # .'$Int'.'|'
-        res = True
-        compats_0: int = 7
-        shared_must_0: int = 0
-        must_0_0: int = 0
-        must_1_0: int = 0
-        must_2_0: int = 0
-        for prop_0, pval_0 in val.items():
-            if prop_0 == "t":
-                # .'$Int'.'|'.*.t
-                if isinstance(pval_0, int) and not isinstance(pval_0, bool):
-                    tpval_0: int = pval_0
-                    if tpval_0 == 0:
-                        compats_0 &= 0x1
-                        shared_must_0 += 1
-                    elif tpval_0 == 1:
-                        compats_0 &= 0x2
-                        shared_must_0 += 1
-                    elif tpval_0 == 2:
-                        compats_0 &= 0x4
-                        shared_must_0 += 1
-                    else:
-                        # unexpected const value
-                        res = False
+    res: bool = isinstance(val, dict)
+    if res:
+        tag_0: Jsonable
+        if (tag_0 := val.get("t", UNDEFINED)) != UNDEFINED:
+            fun_0: CheckFun
+            if isinstance(tag_0, int) and not isinstance(tag_0, bool):
+                vtag_0: int = tag_0
+                if vtag_0 == 0:
+                    fun_0 = _jm_obj_0
+                elif vtag_0 == 1:
+                    fun_0 = _jm_obj_1
+                elif vtag_0 == 2:
+                    fun_0 = _jm_obj_2
                 else:
-                    # unexpected value type
-                    res = False
-            elif prop_0 == "a":
-                # .'$Int'.'|'.*.a
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x1
-                must_0_0 += 1
-            elif prop_0 == "b":
-                # .'$Int'.'|'.*.b
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x2
-                must_1_0 += 1
-            elif prop_0 == "c":
-                # .'$Int'.'|'.*.c
-                res = isinstance(pval_0, str)
-                compats_0 &= 0x4
-                must_2_0 += 1
+                    fun_0 = UNDEFINED
             else:
-                # closed
-                res = False
-            if compats_0 == 0x0:
-                res = False
-            if not res:
-                break
-        if res:
-            # must checks
-            res = shared_must_0 == 1 and ((compats_0 & 0x1) != 0 and must_0_0 == 1 or (compats_0 & 0x2) != 0 and must_1_0 == 1 or (compats_0 & 0x4) != 0 and must_2_0 == 1)
-    else:
-        res = False
+                fun_0 = UNDEFINED
+            res = fun_0 != UNDEFINED and fun_0(val, None, None)
+        else:
+            res = False
     return res
+
+# object .'$Str'.'|'.0
+def _jm_obj_3(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Str'.'|'.0.t
+    res: bool = isinstance(pval, str) and pval == "a"
+    if not res:
+        return False
+    if not ((pval := val.get("a", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Str'.'|'.0.a
+    return isinstance(pval, str)
+
+# object .'$Str'.'|'.1
+def _jm_obj_4(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Str'.'|'.1.t
+    res: bool = isinstance(pval, str) and pval == "b"
+    if not res:
+        return False
+    if not ((pval := val.get("b", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Str'.'|'.1.b
+    return isinstance(pval, str)
+
+# object .'$Str'.'|'.2
+def _jm_obj_5(val: Jsonable, path: Path, rep: Report) -> bool:
+    # check close must only props
+    if not isinstance(val, dict):
+        return False
+    if len(val) != 2:
+        return False
+    pval: Jsonable
+    if not ((pval := val.get("t", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Str'.'|'.2.t
+    res: bool = isinstance(pval, str) and pval == "c"
+    if not res:
+        return False
+    if not ((pval := val.get("c", UNDEFINED)) != UNDEFINED):
+        return False
+    # .'$Str'.'|'.2.c
+    return isinstance(pval, str)
 
 # check $Str (.'$Str')
 def json_model_3(val: Jsonable, path: Path, rep: Report) -> bool:
-    res: bool
     # .'$Str'
-    if isinstance(val, dict):
-        # property pressure: 0.500
-        # .'$Str'.'|'
-        res = True
-        compats_1: int = 7
-        shared_must_1: int = 0
-        must_0_1: int = 0
-        must_1_1: int = 0
-        must_2_1: int = 0
-        for prop_1, pval_1 in val.items():
-            if prop_1 == "t":
-                # .'$Str'.'|'.*.t
-                if isinstance(pval_1, str):
-                    tpval_1: str = pval_1
-                    if tpval_1 == "a":
-                        compats_1 &= 0x1
-                        shared_must_1 += 1
-                    elif tpval_1 == "b":
-                        compats_1 &= 0x2
-                        shared_must_1 += 1
-                    elif tpval_1 == "c":
-                        compats_1 &= 0x4
-                        shared_must_1 += 1
-                    else:
-                        # unexpected const value
-                        res = False
+    res: bool = isinstance(val, dict)
+    if res:
+        tag_1: Jsonable
+        if (tag_1 := val.get("t", UNDEFINED)) != UNDEFINED:
+            fun_1: CheckFun
+            if isinstance(tag_1, str):
+                vtag_1: str = tag_1
+                if vtag_1 == "a":
+                    fun_1 = _jm_obj_3
+                elif vtag_1 == "b":
+                    fun_1 = _jm_obj_4
+                elif vtag_1 == "c":
+                    fun_1 = _jm_obj_5
                 else:
-                    # unexpected value type
-                    res = False
-            elif prop_1 == "a":
-                # .'$Str'.'|'.*.a
-                res = isinstance(pval_1, str)
-                compats_1 &= 0x1
-                must_0_1 += 1
-            elif prop_1 == "b":
-                # .'$Str'.'|'.*.b
-                res = isinstance(pval_1, str)
-                compats_1 &= 0x2
-                must_1_1 += 1
-            elif prop_1 == "c":
-                # .'$Str'.'|'.*.c
-                res = isinstance(pval_1, str)
-                compats_1 &= 0x4
-                must_2_1 += 1
+                    fun_1 = UNDEFINED
             else:
-                # closed
-                res = False
-            if compats_1 == 0x0:
-                res = False
-            if not res:
-                break
-        if res:
-            # must checks
-            res = shared_must_1 == 1 and ((compats_1 & 0x1) != 0 and must_0_1 == 1 or (compats_1 & 0x2) != 0 and must_1_1 == 1 or (compats_1 & 0x4) != 0 and must_2_1 == 1)
-    else:
-        res = False
+                fun_1 = UNDEFINED
+            res = fun_1 != UNDEFINED and fun_1(val, None, None)
+        else:
+            res = False
     return res
 
 # object .'$Oops'.'|'.2
-def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_6(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     # value known to be an object
     if len(val) != 2:
@@ -166,7 +206,7 @@ def _jm_obj_0(val: Jsonable, path: Path, rep: Report) -> bool:
     return isinstance(pval, str)
 
 # object .'$Oops'.'|'.1
-def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_7(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     # value known to be an object
     if len(val) != 2:
@@ -184,7 +224,7 @@ def _jm_obj_1(val: Jsonable, path: Path, rep: Report) -> bool:
     return isinstance(pval, str)
 
 # object .'$Oops'.'|'.0
-def _jm_obj_2(val: Jsonable, path: Path, rep: Report) -> bool:
+def _jm_obj_8(val: Jsonable, path: Path, rep: Report) -> bool:
     # check close must only props
     # value known to be an object
     if len(val) != 2:
@@ -209,13 +249,13 @@ def json_model_4(val: Jsonable, path: Path, rep: Report) -> bool:
     if res:
         if "a" in val:
             # .'$Oops'.'|'.0
-            res = _jm_obj_2(val, None, None)
+            res = _jm_obj_8(val, None, None)
         else:
             if "b" in val:
                 # .'$Oops'.'|'.1
-                res = _jm_obj_1(val, None, None)
+                res = _jm_obj_7(val, None, None)
             else:
-                res = "c" in val and _jm_obj_0(val, None, None)
+                res = "c" in val and _jm_obj_6(val, None, None)
     return res
 
 # check $Root (.'$Root')

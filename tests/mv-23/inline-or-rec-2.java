@@ -27,7 +27,7 @@ public class inline_or_rec_2 extends ModelChecker
         // .'$ab'
         if (json.isObject(val))
         {
-            // property pressure: 0.667
+            // property pressure: 0.500
             // .'$ab'.'|'
             res = true;
             long compats_0 = 3;

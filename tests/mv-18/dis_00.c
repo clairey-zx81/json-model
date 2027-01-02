@@ -6,124 +6,242 @@
 #include <json-model.h>
 #define JSON_MODEL_VERSION "2"
 
+static bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep);
+static jm_constmap_t _jm_map_0_tab[3];
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep);
 jm_propmap_t check_model_map_tab[1];
 const size_t check_model_map_size = 1;
 
+// object .'|'.0
+static INLINE bool _jm_obj_0(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    if (unlikely(! json_is_object(val)))
+    {
+        if (rep) jm_report_add_entry(rep, "not an object [.'|'.0]", path);
+        return false;
+    }
+    bool res;
+    int64_t must_count = 0;
+    const char *prop;
+    json_t *pval;
+    json_object_foreach((json_t *) val, prop, pval)
+    {
+        jm_path_t lpath_0 = (jm_path_t) { prop, 0, path, NULL };
+        if (jm_str_eq_4(prop, 0x00676174))
+        {
+            // handle must tag property
+            must_count += 1;
+            // .'|'.0.tag
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000061);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"a\" [.'|'.0.tag]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.0.tag]", (path ? &lpath_0 : NULL));
+                return false;
+            }
+            continue;
+        }
+        else if (likely(jm_str_eq_2(prop, 0x00000061)))
+        {
+            // handle must a property
+            must_count += 1;
+            // .'|'.0.a
+            res = json_is_string(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.0.a]", (path ? &lpath_0 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.0.a]", (path ? &lpath_0 : NULL));
+                return false;
+            }
+            continue;
+        }
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'|'.0]", (path ? &lpath_0 : NULL));
+        return false;
+    }
+    if (unlikely(must_count != 2))
+    {
+        if (likely(rep != NULL))
+        {
+            if (! (json_object_get(val, "a") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <a> [.'|'.0]", path);
+            }
+            if (! (json_object_get(val, "tag") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <tag> [.'|'.0]", path);
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
+// object .'|'.1
+static INLINE bool _jm_obj_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    if (unlikely(! json_is_object(val)))
+    {
+        if (rep) jm_report_add_entry(rep, "not an object [.'|'.1]", path);
+        return false;
+    }
+    bool res;
+    int64_t must_count = 0;
+    const char *prop;
+    json_t *pval;
+    json_object_foreach((json_t *) val, prop, pval)
+    {
+        jm_path_t lpath_1 = (jm_path_t) { prop, 0, path, NULL };
+        if (jm_str_eq_4(prop, 0x00676174))
+        {
+            // handle must tag property
+            must_count += 1;
+            // .'|'.1.tag
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000062);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"b\" [.'|'.1.tag]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.1.tag]", (path ? &lpath_1 : NULL));
+                return false;
+            }
+            continue;
+        }
+        else if (likely(jm_str_eq_2(prop, 0x00000062)))
+        {
+            // handle must b property
+            must_count += 1;
+            // .'|'.1.b
+            res = json_is_string(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.1.b]", (path ? &lpath_1 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.1.b]", (path ? &lpath_1 : NULL));
+                return false;
+            }
+            continue;
+        }
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'|'.1]", (path ? &lpath_1 : NULL));
+        return false;
+    }
+    if (unlikely(must_count != 2))
+    {
+        if (likely(rep != NULL))
+        {
+            if (! (json_object_get(val, "b") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <b> [.'|'.1]", path);
+            }
+            if (! (json_object_get(val, "tag") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <tag> [.'|'.1]", path);
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
+// object .'|'.2
+static INLINE bool _jm_obj_2(const json_t *val, jm_path_t *path, jm_report_t *rep)
+{
+    if (unlikely(! json_is_object(val)))
+    {
+        if (rep) jm_report_add_entry(rep, "not an object [.'|'.2]", path);
+        return false;
+    }
+    bool res;
+    int64_t must_count = 0;
+    const char *prop;
+    json_t *pval;
+    json_object_foreach((json_t *) val, prop, pval)
+    {
+        jm_path_t lpath_2 = (jm_path_t) { prop, 0, path, NULL };
+        if (jm_str_eq_4(prop, 0x00676174))
+        {
+            // handle must tag property
+            must_count += 1;
+            // .'|'.2.tag
+            res = json_is_string(pval) && jm_str_eq_2(jm_json_string_value(pval), 0x00000063);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"c\" [.'|'.2.tag]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.2.tag]", (path ? &lpath_2 : NULL));
+                return false;
+            }
+            continue;
+        }
+        else if (likely(jm_str_eq_2(prop, 0x00000063)))
+        {
+            // handle must c property
+            must_count += 1;
+            // .'|'.2.c
+            res = json_is_string(pval);
+            if (unlikely(! res))
+            {
+                if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.2.c]", (path ? &lpath_2 : NULL));
+                if (rep) jm_report_add_entry(rep, "invalid mandatory prop value [.'|'.2.c]", (path ? &lpath_2 : NULL));
+                return false;
+            }
+            continue;
+        }
+        if (rep) jm_report_add_entry(rep, "unexpected prop [.'|'.2]", (path ? &lpath_2 : NULL));
+        return false;
+    }
+    if (unlikely(must_count != 2))
+    {
+        if (likely(rep != NULL))
+        {
+            if (! (json_object_get(val, "c") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <c> [.'|'.2]", path);
+            }
+            if (! (json_object_get(val, "tag") != NULL))
+            {
+                if (rep) jm_report_add_entry(rep, "missing mandatory prop <tag> [.'|'.2]", path);
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
+static INLINE jm_check_fun_t _jm_map_0(json_t *val)
+{
+    jm_constant_t cst;
+    jm_set_cst(&cst, val);
+    return jm_search_constmap(&cst, _jm_map_0_tab, 3);
+}
+
 // check $ (.)
 static bool json_model_1(const json_t *val, jm_path_t *path, jm_report_t *rep)
 {
-    bool res;
     // string discriminant
     // .
-    if (likely(json_is_object(val)))
+    bool res = json_is_object(val);
+    if (likely(res))
     {
-        // property pressure: 0.500
-        // .'|'
-        res = true;
-        int64_t compats_0 = 7;
-        int64_t shared_must_0 = 0;
-        int64_t must_0_0 = 0;
-        int64_t must_1_0 = 0;
-        int64_t must_2_0 = 0;
-        const char *prop_0;
-        json_t *pval_0;
-        json_object_foreach((json_t *) val, prop_0, pval_0)
+        json_t * tag_0;
+        if (likely((tag_0 = json_object_get(val, "tag")) != NULL))
         {
-            if (jm_str_eq_4(prop_0, 0x00676174))
-            {
-                // .'|'.*.tag
-                if (json_is_string(pval_0))
-                {
-                    const char * tpval_0 = jm_json_string_value(pval_0);
-                    if (jm_str_eq_2(tpval_0, 0x00000061))
-                    {
-                        compats_0 &= 0x1;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000062))
-                    {
-                        compats_0 &= 0x2;
-                        shared_must_0 += 1;
-                    }
-                    else if (jm_str_eq_2(tpval_0, 0x00000063))
-                    {
-                        compats_0 &= 0x4;
-                        shared_must_0 += 1;
-                    }
-                    else
-                        // unexpected const value
-                        res = false;
-                }
-                else
-                    // unexpected value type
-                    res = false;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000061))
-            {
-                // .'|'.*.a
-                res = json_is_string(pval_0);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.*.a]", path);
-                }
-                compats_0 &= 0x1;
-                must_0_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000062))
-            {
-                // .'|'.*.b
-                res = json_is_string(pval_0);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.*.b]", path);
-                }
-                compats_0 &= 0x2;
-                must_1_0 += 1;
-            }
-            else if (jm_str_eq_2(prop_0, 0x00000063))
-            {
-                // .'|'.*.c
-                res = json_is_string(pval_0);
-                if (unlikely(! res))
-                {
-                    if (rep) jm_report_add_entry(rep, "unexpected value for model \"\" [.'|'.*.c]", path);
-                }
-                compats_0 &= 0x4;
-                must_2_0 += 1;
-            }
+            jm_check_fun_t fun_0 = _jm_map_0(tag_0);
+            if (likely(fun_0 != NULL))
+                res = fun_0(val, path, rep);
             else
             {
-                // closed
                 res = false;
-                if (rep) jm_report_add_entry(rep, "unexpected prop on closed object [.'|']", path);
-            }
-            if (unlikely(compats_0 == 0x0))
-            {
-                res = false;
-                if (rep) jm_report_add_entry(rep, "no compatible object left [.'|']", path);
-            }
-            if (unlikely(! res))
-                break;
-        }
-        if (res)
-        {
-            // must checks
-            res = shared_must_0 == 1 && ((compats_0 & 0x1) && must_0_0 == 1 || (compats_0 & 0x2) && must_1_0 == 1 || (compats_0 & 0x4) && must_2_0 == 1);
-            if (unlikely(! res))
-            {
-                if (rep) jm_report_add_entry(rep, "failed mandatory prop check [.'|']", path);
+                if (rep) jm_report_add_entry(rep, "tag <tag> value not found [.'|']", path);
             }
         }
         else
         {
-            if (rep) jm_report_add_entry(rep, "unexpected object [.'|']", path);
+            res = false;
+            if (rep) jm_report_add_entry(rep, "tag prop <tag> is missing [.'|']", path);
         }
     }
     else
     {
-        res = false;
-        if (rep) jm_report_add_entry(rep, "unexpected type [.'|']", path);
+        if (rep) jm_report_add_entry(rep, "value is not an object [.'|']", path);
     }
     return res;
 }
@@ -141,6 +259,10 @@ const char *check_model_init(void)
     {
         initialized = true;
         jm_version_string = JSON_MODEL_VERSION;
+        _jm_map_0_tab[0] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "a" } }, _jm_obj_0 };
+        _jm_map_0_tab[1] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "b" } }, _jm_obj_1 };
+        _jm_map_0_tab[2] = (jm_constmap_t) { (jm_constant_t) { 2, { .s = "c" } }, _jm_obj_2 };
+        jm_sort_constmap(_jm_map_0_tab, 3);
         check_model_map_tab[0] = (jm_propmap_t) { "", json_model_1 };
         jm_sort_propmap(check_model_map_tab, 1);
     }

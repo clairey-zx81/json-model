@@ -27,7 +27,7 @@ public class mixed_xor extends ModelChecker
         // .'$cs'
         if (json.isObject(val))
         {
-            // property pressure: 0.667
+            // property pressure: 0.500
             // .'$cs'.'|'
             res = true;
             long compats_0 = 3;

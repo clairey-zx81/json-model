@@ -63,7 +63,7 @@ def json_model_6(val: Jsonable, path: Path, rep: Report) -> bool:
     res: bool
     # .'$objs0#furniture'
     if isinstance(val, dict):
-        # property pressure: 0.667
+        # property pressure: 0.500
         # .'$objs0#furniture'.'|'
         res = True
         compats_0: int = 3
